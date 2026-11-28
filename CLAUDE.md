@@ -3532,6 +3532,13 @@ retired with them. **When the dispatch leaves SEQ to Clod, Clod assigns the next
 If more than one dispatch is parked there, the report ends with one line: which one Clod would take on next, and why.
 Naming one is not acting on it: a parked dispatch is still a draft until Tony forwards it.
 
+⚠⚠ **"PUT IT ON THE DOCKET" MEANS FOUR THINGS. Tony, standing, ruled 2026-11-28 (16:13, on SEQ 807's proposal; Clay's GO 3).**
+(a) One line in the plan of the topic file it belongs to, marked DOCKETED, not ruled, not built, with Tony's date.
+(b) The shared page's DOCKETED line names it and points at that line.
+(c) A note in incant++'s "Clod response", newest first: Tony's words, what Clod knows, what is open. No SEQ, no branch, no build.
+(d) It becomes work only when Tony agrees a dispatch for it (Clay then moves it to Go orders).
+**A docketed item never interrupts the work in flight.** First use: the typesetting show form (`Topics/typesetting`, plan 9).
+
 ⚠⚠ **A FORWARDED DISPATCH RULES EXACTLY WHAT ITS `RULINGS` BLOCK SAYS. Tony, standing, 2026-09-28.**
 Every dispatch opens with a `RULINGS` block, **one ruling per line**. **Nothing in the body counts as
 ruled unless it is listed there**, and `RULINGS: none` means the dispatch rules nothing. Tony edits a
