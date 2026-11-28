@@ -9023,6 +9023,22 @@ kindRow "starSubT old road: the read, the number beside it plus one, the if, two
 kindRow "starSubT new road reads what the old road reads, row for row" "$_ssNew" "$_ssOld"
 kindRow "starSubT new road by value (not only by agreement): SS-1n 8 and SS-3 cd" "$(echo "$_ssNew" | tr '|' '\n' | grep -c '^SS-1n 8$' | tr -d ' ') $(echo "$_ssNew" | tr '|' '\n' | grep -c '^SS-3 cd$' | tr -d ' ')" "1 1"
 kindRow "starSubT nothing refused on either road" "$(grep -c '^REFUSED' "$T/ss.e" | tr -d ' ')" "0"
+#  ---- starHeldIfT: A STAR AND A SUBSCRIPT ON A HOLDER, WHATEVER KIND OF NAME IT IS, BOTH ROADS (Clay's GO 2, ruled by Tony 2026-11-28; SEQ 808).
+#  *h["x"] is the held field's x and h["x"] the holder's own. The holder: a declared field written before the body is first built (SH-1), a local
+#  (SH-2), the argument, read with no star (SH-3), two hops, declared and local (SH-4, SH-5). MOVED: the declared holder is pointed at another
+#  field and read again. Before the cure (incant/kantGrammar INVOKEr, baseIsTheName) the new road's SH-1 and SH-4 read 0 1 0 1 with nothing read,
+#  and after the move SH-1 still read 7. H7 (the cure taken out, committed first): those three new-road rows and the agreement row go red.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip starHeldIfT)" > "$T/sh" 2> "$T/sh.e"; _shx=$?
+kindRow "starHeldIfT runs" "$_shx" "0"
+sentinel "starHeldIfT sentinel" "$T/sh.e" "STARHELD SENTINEL"
+_shBlk () { awk -v a="$1" -v b="$2" '$0 ~ "^"a" *$" {p=1; next} $0 ~ "^"b" *$" {p=0} p && /^SH-/' "$T/sh.e" | sed 's/ *$//' | tr '\n' '|'; }
+_shOld=$(_shBlk "SH OLD" "SH NEW"); _shNew=$(_shBlk "SH NEW" "SH MOVED OLD")
+_shStar="if-star-held 1 if-less-held 0 if-star-plain 1 if-less-plain 0 read-star-plain 7 if-star-missing 0"
+kindRow "starHeldIfT old road: declared, local, the argument, two hops declared and local -- the star reaches the held field, one star less does not, a missing name is silent" "$_shOld" "SH-1 declared $_shStar|SH-2 local $_shStar|SH-3 argument if-held 1 if-plain 1 read-plain 7 if-missing 0|SH-4 declared-two-hops $_shStar|SH-5 local-two-hops $_shStar|"
+kindRow "starHeldIfT new road reads what the old road reads, row for row" "$_shNew" "$_shOld"
+kindRow "starHeldIfT new road by value, the declared holder (SH-1) and the declared two hops (SH-4): lines that read 1 0 1 0 7 0" "$(echo "$_shNew" | tr '|' '\n' | grep -c "^SH-[14] declared.* $_shStar\$" | tr -d ' ')" "2"
+kindRow "starHeldIfT MOVED: the declared holder pointed at another field reads that field's 9, old road / new road (a body does not keep what the holder held when it was built)" "$(_shBlk "SH MOVED OLD" "SH MOVED NEW" | grep -c 'read-star-plain 9 ' | tr -d ' ') $(_shBlk "SH MOVED NEW" "STARHELD SENTINEL" | grep -c 'read-star-plain 9 ' | tr -d ' ')" "1 1"
+kindRow "starHeldIfT nothing refused on either road" "$(grep -c '^REFUSED' "$T/sh.e" | tr -d ' ')" "0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a

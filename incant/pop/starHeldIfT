@@ -1,0 +1,207 @@
+Start();
+include(utilities);
+register(StarHeldIfT);
+define
+    shWall = 5;
+    shLook held:=shWall plain=7;
+    shOther held:=shWall plain=9;
+    shDecl;
+    shDecl2;
+    shSet code={
+        shDecl := shLook;
+        shDecl2 := shDecl;
+        };
+    shMove code={
+        shDecl := shOther;
+        };
+    shOld1 code={
+        a = 0;
+        if *shDecl["held"];     a = 1;
+        b = 0;
+        if shDecl["held"];      b = 1;
+        c = 0;
+        if *shDecl["plain"];    c = 1;
+        d = 0;
+        if shDecl["plain"];     d = 1;
+        e = 0;
+        e = *shDecl["plain"];
+        m = 0;
+        if *shDecl["nosuch"];   m = 1;
+        cerr "SH-1 declared if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shOld2 code={
+        shLoc := shLook;
+        a = 0;
+        if *shLoc["held"];     a = 1;
+        b = 0;
+        if shLoc["held"];      b = 1;
+        c = 0;
+        if *shLoc["plain"];    c = 1;
+        d = 0;
+        if shLoc["plain"];     d = 1;
+        e = 0;
+        e = *shLoc["plain"];
+        m = 0;
+        if *shLoc["nosuch"];   m = 1;
+        cerr "SH-2 local if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shOld3 code={
+        a = 0;
+        if argument["held"];    a = 1;
+        c = 0;
+        if argument["plain"];   c = 1;
+        e = 0;
+        e = argument["plain"];
+        m = 0;
+        if argument["nosuch"];  m = 1;
+        cerr "SH-3 argument if-held" a "if-plain" c "read-plain" e "if-missing" m:;
+        };
+    shOld4 code={
+        a = 0;
+        if **shDecl2["held"];     a = 1;
+        b = 0;
+        if *shDecl2["held"];      b = 1;
+        c = 0;
+        if **shDecl2["plain"];    c = 1;
+        d = 0;
+        if *shDecl2["plain"];     d = 1;
+        e = 0;
+        e = **shDecl2["plain"];
+        m = 0;
+        if **shDecl2["nosuch"];   m = 1;
+        cerr "SH-4 declared-two-hops if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shOld5 code={
+        shL1 := shLook;
+        shL2 := shL1;
+        a = 0;
+        if **shL2["held"];     a = 1;
+        b = 0;
+        if *shL2["held"];      b = 1;
+        c = 0;
+        if **shL2["plain"];    c = 1;
+        d = 0;
+        if *shL2["plain"];     d = 1;
+        e = 0;
+        e = **shL2["plain"];
+        m = 0;
+        if **shL2["nosuch"];   m = 1;
+        cerr "SH-5 local-two-hops if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shNew1 newRoad code={
+        a = 0;
+        if *shDecl["held"];     a = 1;
+        b = 0;
+        if shDecl["held"];      b = 1;
+        c = 0;
+        if *shDecl["plain"];    c = 1;
+        d = 0;
+        if shDecl["plain"];     d = 1;
+        e = 0;
+        e = *shDecl["plain"];
+        m = 0;
+        if *shDecl["nosuch"];   m = 1;
+        cerr "SH-1 declared if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shNew2 newRoad code={
+        shLoc := shLook;
+        a = 0;
+        if *shLoc["held"];     a = 1;
+        b = 0;
+        if shLoc["held"];      b = 1;
+        c = 0;
+        if *shLoc["plain"];    c = 1;
+        d = 0;
+        if shLoc["plain"];     d = 1;
+        e = 0;
+        e = *shLoc["plain"];
+        m = 0;
+        if *shLoc["nosuch"];   m = 1;
+        cerr "SH-2 local if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shNew3 newRoad code={
+        a = 0;
+        if argument["held"];    a = 1;
+        c = 0;
+        if argument["plain"];   c = 1;
+        e = 0;
+        e = argument["plain"];
+        m = 0;
+        if argument["nosuch"];  m = 1;
+        cerr "SH-3 argument if-held" a "if-plain" c "read-plain" e "if-missing" m:;
+        };
+    shNew4 newRoad code={
+        a = 0;
+        if **shDecl2["held"];     a = 1;
+        b = 0;
+        if *shDecl2["held"];      b = 1;
+        c = 0;
+        if **shDecl2["plain"];    c = 1;
+        d = 0;
+        if *shDecl2["plain"];     d = 1;
+        e = 0;
+        e = **shDecl2["plain"];
+        m = 0;
+        if **shDecl2["nosuch"];   m = 1;
+        cerr "SH-4 declared-two-hops if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    shNew5 newRoad code={
+        shL1 := shLook;
+        shL2 := shL1;
+        a = 0;
+        if **shL2["held"];     a = 1;
+        b = 0;
+        if *shL2["held"];      b = 1;
+        c = 0;
+        if **shL2["plain"];    c = 1;
+        d = 0;
+        if *shL2["plain"];     d = 1;
+        e = 0;
+        e = **shL2["plain"];
+        m = 0;
+        if **shL2["nosuch"];   m = 1;
+        cerr "SH-5 local-two-hops if-star-held" a "if-less-held" b "if-star-plain" c "if-less-plain" d "read-star-plain" e "if-star-missing" m:;
+        };
+    ;
+search StarHeldIfT Utilities list;
+shSet();
+cerr "SH OLD":;
+shOld1();
+shOld2();
+shOld3(shLook);
+shOld4();
+shOld5();
+cerr "SH NEW":;
+shNew1();
+shNew2();
+shNew3(shLook);
+shNew4();
+shNew5();
+shMove();
+cerr "SH MOVED OLD":;
+shOld1();
+cerr "SH MOVED NEW":;
+shNew1();
+cerr "STARHELD SENTINEL":;
+stop();
+
+starHeldIfT -- a star and a subscript on a holder, old road and new (2026-11-28, SEQ 808; Clay's GO 2, ruled by Tony on SEQ 807).
+Rows in genLadder/pop.sh.
+
+THE LAW: nothing looks through a holder unless the star is written, and a star binds to the name before a subscript
+(seal 555). So  *h["x"]  is the held field's x and  h["x"]  is the holder's own x, on both roads, whatever kind of
+name h is. shLook holds  held:=shWall  (an entry that is itself held) and  plain=7.
+
+Each action makes the same six reads through one holder: the starred subscript as an if (a held entry, a plain entry),
+the same with one star less (the holder's own entry: there is none, so 0), the starred read of plain (7), and a name the
+held field lacks (silent, 0, as ruled 2026-11-27). The holder is a declared field written before the body is first
+built (SH-1), a local written in the body (SH-2), and two hops away, declared and local (SH-4, SH-5: two stars reach
+the field, one star reaches only the middle holder).
+SH-3, THE ARGUMENT: argument is a binding and bare argument reads it, so the field is passed and read with no star
+(a starred argument is refused by name on both roads; measured here 2026-11-28, not this stroke's subject).
+MOVED: shDecl is then pointed at shOther (plain=9) and SH-1 runs again on each road: the read is 9.
+
+WHAT WAS WRONG (found stopping full monty group 4): on the new road the subscript's base was unwrapped through every
+holder when the body was first built, so a declared holder that already held something was replaced by what it held:
+SH-1 and SH-4 read 0 1 0 1 with nothing read, and after the move SH-1 still read the first field. A local holds nothing
+when its body is built, which is why SH-2 was always right.
