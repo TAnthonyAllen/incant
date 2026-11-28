@@ -1,0 +1,54 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    mergeStyles code={
+        // noListNoWalk a field with no list has no style to merge, no placeholder to re-point and no member to visit: leave before the loops, since a for over a field with no list prints an error line for each (firstLight's space printed two on every show; fixit mergeStylesNoList)
+        msGo = 0;
+        if argument.listLengtH;     msGo = 1;
+        if msGo == 0;   return;
+        for grup in argument; attributes
+            msTag = *grup.taG;
+            msIs = 0;
+            if msTag == "style";    msIs = 1;
+            msHeld = *grup.isGrouP;
+            // notHeld style:= is the only spelling (SEQ 624 R0): a quoted or copied style name is refused by name, here since F-156 took the floor's own style read away, and the field has no style
+            if msIs == 1;
+                if msHeld == 0;
+                    cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
+            if msHeld == 0;         msIs = 0;
+            if msIs == 1;
+                msOwn := copyDeep(**grup);
+                *msOwn :. mergeON;
+                argument :. mergeON;
+                argument +% *msOwn;
+        resolveLook(argument);
+        // pourDepth the fields under a poured field are its template: each is lawful there (resolveLook reads psDepth)
+        msPoured = 0;
+        if argument.listLengtH;
+            if argument["pour"];    msPoured = 1;
+        if msPoured == 1;   psDepth += 1;
+        if hasMemberS;
+            for grup in argument; members
+                mergeStyles(*grup);
+        msPoured = 0;
+        if argument.listLengtH;
+            if argument["pour"];    msPoured = 1;
+        if msPoured == 1;   psDepth -= 1;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyMergeOldT -- full monty step 3, group 4 (2026-11-28, SEQ 809): resolveLook, mergeStyles and setLook are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked, their filtered for loops in the old road's spelling: the word after the semicolon)
+ahead of Utilities before the first show: montyOld4T copies all three, montyResolveOldT, montyMergeOldT and
+montyLookOldT one each. The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads, per run: how many
+calls of each body went through the new-road reader (resolveLook 16, mergeStyles 16, setLook 2, or 0 where its old
+copy answered), and the PDF with its dates and trailer ID blanked. Every run's PDF must be the same bytes. A count of
+0 where a call is wanted fails by name: that run measured the old road. The harness also checks that each copy here
+is still the text of utilities' body, the mark and the loop's spelling aside.
