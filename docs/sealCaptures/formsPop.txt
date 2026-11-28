@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2286608 bytes  Nov 28 11:41
+  bin   2286608 bytes  Nov 28 17:31
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -639,5 +639,28 @@
   ok    typesetT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    passageT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    typesetT reaches typeset's insert path on the new road: inserts in its texts / warnings by name it draws out (anti-vacuity: both more than 0) = [inserts warnings]
-  ok    utilities marks exactly the eight: newRoad bodies named = [8 drawBorder drawFill drawImage drawKids drawText drawWalk tsBoxWarn typeset ]
-FORMS POP FAILED -- 557 green, see above
+-- full monty step 3, group 4: resolveLook, mergeStyles, setLook on the new road (montyNewT and four more old-road twins; seven fixtures for the paths firstLight never reaches).
+  ok    montyNewT (group 4) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read = [0 1 0 same]
+  ok    montyNewT resolveLook: calls through the new-road reader = [16]
+  ok    montyNewT mergeStyles: calls through the new-road reader = [16]
+  ok    montyNewT setLook: calls through the new-road reader = [2]
+  ok    montyOld4T exit / sentinel / the old copies answered: new-road calls resolve merge look / group 1's three still on the new: fill border image = [0 1 / 0 0 0 / 16 16 16]
+  ok    montyOld4T THE MILESTONE CHECK: firstLight's PDF with group 4's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked) = [same]
+  ok    montyResolveOldT exit / sentinel / only resolveLook on the old road: new-road calls resolve merge look = [0 1 / 0 16 2]
+  ok    montyResolveOldT resolveLook alone on the old road draws the same PDF as on the new = [same]
+  ok    montyMergeOldT exit / sentinel / only mergeStyles on the old road: new-road calls resolve merge look = [0 1 / 16 0 2]
+  ok    montyMergeOldT mergeStyles alone on the old road draws the same PDF as on the new = [same]
+  ok    montyLookOldT exit / sentinel / only setLook on the old road: new-road calls resolve merge look = [0 1 / 16 16 0]
+  ok    montyLookOldT setLook alone on the old road draws the same PDF as on the new = [same]
+  ok    montyOld4T its three copies are utilities' bodies, the mark and the loop's spelling aside (bodies that differ or are missing) = [0]
+  ok    montyOld4T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three = [3 / 0]
+  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    styleScopeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    styleMergeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    lookT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    runLookT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    looksByNameT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    mergeNoListT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    the seven reach what firstLight does not (anti-vacuity, each more than 0): pourT each outside a poured field / lookT a placeholder no look holds / styleScopeT a style not held / looksByNameT a held form under a look its list lacks, a look the list lacks = [each noLook notHeld heldUnder lacks]
+  ok    utilities marks exactly the eleven: newRoad bodies named = [11 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles resolveLook setLook tsBoxWarn typeset ]
+FORMS POP FAILED -- 579 green, see above
