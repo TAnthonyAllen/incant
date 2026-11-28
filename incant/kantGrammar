@@ -205,7 +205,9 @@ define
             if *startBox == "(";    op := Operators["call"];
             else                    op := Operators["=["];
             instruct    +% *op;
-            instruct    +% unWrap(ANYtoken);
+            // baseIsTheName a subscript's base is the NAME written, never what it holds: unWrap follows every holder, so a declared holder already holding something when the body was first built was replaced by what it held, and h["x"] read the held field while *h["x"] starred it once too often (SEQ 808; the star law). Two stars take off the label's two wrappings and stop at the name. A call keeps unWrap: not measured, not changed
+            if *startBox == "(";    instruct    +% unWrap(ANYtoken);
+            else                    instruct    +% **ANYtoken;
             if hasArg == 1;
                 arg     = *EXPRESSIOn;
                 instruct    +% *arg;
