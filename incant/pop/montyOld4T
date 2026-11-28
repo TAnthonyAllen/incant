@@ -1,0 +1,132 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    setLook code={
+        slReq := argument;
+        // heldOnce placeForm raises lkHeld for the one setFrame it calls: 1 the host's look is a look field, 2 it was picked by name from the host's list (SEQ 723 R4)
+        slHeld = lkHeld;
+        lkHeld = 0;
+        lkRefused = 0;
+        slForm := *slReq["form"];
+        slF := **slForm;
+        slHasList = 0;
+        if *slF["looks"];       slHasList = 1;
+        slAsk = 0;
+        if *slReq["look"];      slAsk = 1;
+        slLook := *slReq["look"];
+        slByName = 0;
+        if slHasList == 1;      slByName = 1;
+        if slHeld == 2;         slByName = 1;
+        lkHas = 0;
+        lkNamed = 0;
+        if slByName == 0;
+            if slAsk == 1;      lkHas = 1;
+            if slAsk == 1;      lkLook := **slLook;
+        lnHeld = slHeld;
+        if slByName == 1;   setLookByName(*slReq);
+        lkBaseHas = 0;
+        slBase := sTYLEs["defaultLook"];
+        if *slBase.listLengtH;  lkBaseHas = 1;
+        if lkBaseHas == 1;      lkBase := *slBase;
+        };
+    resolveLook code={
+        // placeholders an attribute that holds a placeholder (fill:=pageFill) is re-pointed, on the copy, at what the request's look holds under that name, else at what defaultLook holds; found in neither, it is refused by name and left as written (SEQ 652 R2, R3)
+        for grup in argument; attributes
+            msHolds = *grup.isGrouP;
+            // emptyHeldField kant cannot read the virtual flag, so a placeholder is known by what it is: a held field with no value, no list and nothing held. A colour has a value, a font and an action have a list, a holder holds
+            msPh = 0;
+            if msHolds == 1;
+                msPh = 1;
+                msData = **grup.datA;
+                msList = **grup.listLengtH;
+                msVia = **grup.isGrouP;
+                if msData != 0;     msPh = 0;
+                if msList != 0;     msPh = 0;
+                if msVia != 0;      msPh = 0;
+            // eachAndContrast each is resolved per poured copy and contrast from the field's own fill (pour, pourContrast), never through a look; each outside a poured field is refused by name
+            if msPh == 1;
+                msPn = string $**grup.taG$;
+                msAn = string $*grup.taG$;
+                // pourHoldsARegistry an empty registry is a held field with nothing in it, as a placeholder is: pour's own refusal names it
+                if msAn == "pour";      msPh = 0;
+                // theMarkIsNoPlaceholder a poured row's each holds its entry, and stays that entry: an empty sTYLEs entry there is the row's source, not a placeholder to read through the look (and the entry named each is not each used outside a pour). Derived rows carry each since popups stroke 4b
+                msMark = 0;
+                if msAn == "each";      msMark = 1;
+                if msMark == 1;         msPh = 0;
+                if msPn == "contrast";  msPh = 0;
+                if msMark == 0;
+                    if msPn == "each";
+                        msPh = 0;
+                        if psDepth == 0;
+                            msAttr = *grup.taG;
+                            cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
+            if msPh == 1;
+                msName := **grup.taG;
+                msDone = 0;
+                if lkHas == 1;
+                    if *lkLook[*msName];
+                        msTo := *lkLook[*msName];
+                        *grup := **msTo;
+                        msDone = 1;
+                if msDone == 0;
+                    if lkBaseHas == 1;
+                        if *lkBase[*msName];
+                            msTo := *lkBase[*msName];
+                            *grup := **msTo;
+                            msDone = 1;
+                if msDone == 0;
+                    msAttr = *grup.taG;
+                    cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook":;
+        pourContrast(argument);
+        };
+    mergeStyles code={
+        // noListNoWalk a field with no list has no style to merge, no placeholder to re-point and no member to visit: leave before the loops, since a for over a field with no list prints an error line for each (firstLight's space printed two on every show; fixit mergeStylesNoList)
+        msGo = 0;
+        if argument.listLengtH;     msGo = 1;
+        if msGo == 0;   return;
+        for grup in argument; attributes
+            msTag = *grup.taG;
+            msIs = 0;
+            if msTag == "style";    msIs = 1;
+            msHeld = *grup.isGrouP;
+            // notHeld style:= is the only spelling (SEQ 624 R0): a quoted or copied style name is refused by name, here since F-156 took the floor's own style read away, and the field has no style
+            if msIs == 1;
+                if msHeld == 0;
+                    cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
+            if msHeld == 0;         msIs = 0;
+            if msIs == 1;
+                msOwn := copyDeep(**grup);
+                *msOwn :. mergeON;
+                argument :. mergeON;
+                argument +% *msOwn;
+        resolveLook(argument);
+        // pourDepth the fields under a poured field are its template: each is lawful there (resolveLook reads psDepth)
+        msPoured = 0;
+        if argument.listLengtH;
+            if argument["pour"];    msPoured = 1;
+        if msPoured == 1;   psDepth += 1;
+        if hasMemberS;
+            for grup in argument; members
+                mergeStyles(*grup);
+        msPoured = 0;
+        if argument.listLengtH;
+            if argument["pour"];    msPoured = 1;
+        if msPoured == 1;   psDepth -= 1;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyOld4T -- full monty step 3, group 4 (2026-11-28, SEQ 809): resolveLook, mergeStyles and setLook are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked, their filtered for loops in the old road's spelling: the word after the semicolon)
+ahead of Utilities before the first show: montyOld4T copies all three, montyResolveOldT, montyMergeOldT and
+montyLookOldT one each. The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads, per run: how many
+calls of each body went through the new-road reader (resolveLook 16, mergeStyles 16, setLook 2, or 0 where its old
+copy answered), and the PDF with its dates and trailer ID blanked. Every run's PDF must be the same bytes. A count of
+0 where a call is wanted fails by name: that run measured the old road. The harness also checks that each copy here
+is still the text of utilities' body, the mark and the loop's spelling aside.

@@ -1,0 +1,48 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    setLook code={
+        slReq := argument;
+        // heldOnce placeForm raises lkHeld for the one setFrame it calls: 1 the host's look is a look field, 2 it was picked by name from the host's list (SEQ 723 R4)
+        slHeld = lkHeld;
+        lkHeld = 0;
+        lkRefused = 0;
+        slForm := *slReq["form"];
+        slF := **slForm;
+        slHasList = 0;
+        if *slF["looks"];       slHasList = 1;
+        slAsk = 0;
+        if *slReq["look"];      slAsk = 1;
+        slLook := *slReq["look"];
+        slByName = 0;
+        if slHasList == 1;      slByName = 1;
+        if slHeld == 2;         slByName = 1;
+        lkHas = 0;
+        lkNamed = 0;
+        if slByName == 0;
+            if slAsk == 1;      lkHas = 1;
+            if slAsk == 1;      lkLook := **slLook;
+        lnHeld = slHeld;
+        if slByName == 1;   setLookByName(*slReq);
+        lkBaseHas = 0;
+        slBase := sTYLEs["defaultLook"];
+        if *slBase.listLengtH;  lkBaseHas = 1;
+        if lkBaseHas == 1;      lkBase := *slBase;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyLookOldT -- full monty step 3, group 4 (2026-11-28, SEQ 809): resolveLook, mergeStyles and setLook are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked, their filtered for loops in the old road's spelling: the word after the semicolon)
+ahead of Utilities before the first show: montyOld4T copies all three, montyResolveOldT, montyMergeOldT and
+montyLookOldT one each. The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads, per run: how many
+calls of each body went through the new-road reader (resolveLook 16, mergeStyles 16, setLook 2, or 0 where its old
+copy answered), and the PDF with its dates and trailer ID blanked. Every run's PDF must be the same bytes. A count of
+0 where a call is wanted fails by name: that run measured the old road. The harness also checks that each copy here
+is still the text of utilities' body, the mark and the loop's spelling aside.

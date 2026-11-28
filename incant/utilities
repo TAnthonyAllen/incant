@@ -1243,7 +1243,7 @@ define
         defaultLook (IncantForms/Controls/styles) is the second, when the styles
         file is loaded. mergeStyles reads the four fields this writes.
     ***************************************************************************/
-    setLook code={
+    setLook newRoad code={
         slReq := argument;
         // heldOnce placeForm raises lkHeld for the one setFrame it calls: 1 the host's look is a look field, 2 it was picked by name from the host's list (SEQ 723 R4)
         slHeld = lkHeld;
@@ -1340,9 +1340,9 @@ define
         Its attributes are re-pointed; nothing under it is walked. rlSays is the
         word the refusal opens with: setFrame's, or drawSpans' for a run.
     ***************************************************************************/
-    resolveLook code={
+    resolveLook newRoad code={
         // placeholders an attribute that holds a placeholder (fill:=pageFill) is re-pointed, on the copy, at what the request's look holds under that name, else at what defaultLook holds; found in neither, it is refused by name and left as written (SEQ 652 R2, R3)
-        for grup in argument; attributes
+        for attributes grup in argument;
             msHolds = *grup.isGrouP;
             // emptyHeldField kant cannot read the virtual flag, so a placeholder is known by what it is: a held field with no value, no list and nothing held. A colour has a value, a font and an action have a list, a holder holds
             msPh = 0;
@@ -1400,12 +1400,12 @@ define
         definition and the style are never written. A style:= inside a style
         is not followed: styles are composed from styles by merge in a define.
     ***************************************************************************/
-    mergeStyles code={
+    mergeStyles newRoad code={
         // noListNoWalk a field with no list has no style to merge, no placeholder to re-point and no member to visit: leave before the loops, since a for over a field with no list prints an error line for each (firstLight's space printed two on every show; fixit mergeStylesNoList)
         msGo = 0;
         if argument.listLengtH;     msGo = 1;
         if msGo == 0;   return;
-        for grup in argument; attributes
+        for attributes grup in argument;
             msTag = *grup.taG;
             msIs = 0;
             if msTag == "style";    msIs = 1;
@@ -1427,7 +1427,7 @@ define
             if argument["pour"];    msPoured = 1;
         if msPoured == 1;   psDepth += 1;
         if hasMemberS;
-            for grup in argument; members
+            for members grup in argument;
                 mergeStyles(*grup);
         msPoured = 0;
         if argument.listLengtH;

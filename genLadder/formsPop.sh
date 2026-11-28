@@ -1668,7 +1668,55 @@ for _mgB in "typesetT ty 120" "passageT pg 60"; do
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m3x $(cmp -s "$T/m3.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m3.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "0 same same"; fi
 done
 _ofeq "typesetT reaches typeset's insert path on the new road: inserts in its texts / warnings by name it draws out (anti-vacuity: both more than 0)" "$([ "$(grep -c '{[A-Za-z][A-Za-z.]*}' "$(ip typesetT)")" -gt 0 ] && echo inserts || echo none) $([ "$(grep -c 'WARNING' "$T/ty.e")" -gt 0 ] && echo warnings || echo none)" "inserts warnings"
-_ofeq "utilities marks exactly the eight: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "8 drawBorder drawFill drawImage drawKids drawText drawWalk tsBoxWarn typeset "
+echo "-- full monty step 3, group 4: resolveLook, mergeStyles, setLook on the new road (montyNewT and four more old-road twins; seven fixtures for the paths firstLight never reaches)."
+#  GO 1 (Clay, agreed by Tony 2026-11-28; SEQ 809), resumed after the subscript cure (seal 562; SEQ 807 stopped on resolveLook's if *lkLook[*msName];).
+#  The three bodies are marked newRoad in incant/utilities; resolveLook's one filtered loop and mergeStyles' two are respelled for kantGrammar. The
+#  twins keep the old road's spelling. Counts in show(firstLight): resolveLook 16, mergeStyles 16, setLook 2.
+#  WHAT firstLight NEVER REACHES. setLook: a request's own look:= with no looks list (lkLook := **slLook), and a looks list that lacks the name.
+#  resolveLook: each, contrast and pour (it pours nothing); a placeholder no look holds (the refusal); a placeholder found only in defaultLook.
+#  mergeStyles: a style:= to merge, a style that is not held (the refusal), the pour depth, a field with no list. They are read on the new road by
+#  the fleet's own rows above (pourT, styleScopeT, styleMergeT, lookT, runLookT, looksByNameT, mergeNoListT), which pass with the marks on; the rows
+#  here prove those seven files went through the new-road reader and that arming the witness changes nothing they print.
+#  H7 (setLook's mark taken off in utilities, committed file, measured; setLook because its text has no respelled loop, so the mark is the one
+#  variable): montyNewT's setLook row and the five witness rows that want setLook fail by name; the PDF rows hold.
+_m4Run () {                     # _m4Run <fixture>: as _mgRun, and sets _m4Counts "resolve merge look"
+    _mgRun "$1"
+    _m4Counts="$(grep -c '^NEWROADCALL resolveLook$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL mergeStyles$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL setLook$' "$T/mg.e" | tr -d ' ')"
+}
+_m4Run montyNewT
+_ofeq "montyNewT (group 4) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise $([ "$_mgPdf" = "$_mgNewPdf" ] && echo same || echo differs)" "0 1 0 same"
+for _mgB in "resolveLook 1 16" "mergeStyles 2 16" "setLook 3 2"; do
+    set -- $_mgB
+    _mgN=$(echo "$_m4Counts" | awk -v c="$2" '{print $c}')
+    if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
+    else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
+done
+_m4Run montyOld4T
+_ofeq "montyOld4T exit / sentinel / the old copies answered: new-road calls resolve merge look / group 1's three still on the new: fill border image" "$_mgx $_mgSent / $_m4Counts / $_mgCounts" "0 1 / 0 0 0 / 16 16 16"
+_ofeq "montyOld4T THE MILESTONE CHECK: firstLight's PDF with group 4's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+for _mgB in "montyResolveOldT resolveLook 0_16_2" "montyMergeOldT mergeStyles 16_0_2" "montyLookOldT setLook 16_16_0"; do
+    set -- $_mgB
+    _m4Run "$1"
+    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls resolve merge look" "$_mgx $_mgSent / $_m4Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
+    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
+done
+_mgDrift=0
+for _mgB in resolveLook mergeStyles setLook; do
+    [ -n "$(_m2Body incant/utilities $_mgB)" ] && [ "$(_m2Body incant/utilities $_mgB)" = "$(_m2Body "$(ip montyOld4T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
+done
+_ofeq "montyOld4T its three copies are utilities' bodies, the mark and the loop's spelling aside (bodies that differ or are missing)" "$_mgDrift" "0"
+_ofeq "montyOld4T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three" "$(grep -c '; \(members\|attributes\)$' "$(ip montyOld4T)" | tr -d ' ') / $(for _mgB in resolveLook mergeStyles setLook; do _mgBody incant/utilities $_mgB; done | grep -c '; \(members\|attributes\)$' | tr -d ' ')" "3 / 0"
+#  the paths firstLight never reaches: the seven fixtures run again with the witness armed. <fixture> <its capture above> <alarm> <wants setLook: 1 or 0>
+for _mgB in "pourT pt 60 1" "styleScopeT ss 20 0" "styleMergeT sm 60 1" "lookT lk 60 1" "runLookT rl 60 1" "looksByNameT lb 60 1" "mergeNoListT mn 60 0"; do
+    set -- $_mgB
+    INCANT_NEWROAD_CALLS=1 perl -e 'alarm '"$3"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m4.o" 2> "$T/m4.e"; _m4x=$?
+    _m4M=$(grep -c '^NEWROADCALL mergeStyles$' "$T/m4.e" | tr -d ' '); _m4R=$(grep -c '^NEWROADCALL resolveLook$' "$T/m4.e" | tr -d ' '); _m4L=$(grep -c '^NEWROADCALL setLook$' "$T/m4.e" | tr -d ' ')
+    if [ "$_m4M" = "0" ] || [ "$_m4R" = "0" ] || { [ "$4" = "1" ] && [ "$_m4L" = "0" ]; }; then echo "  FAIL  $1 mergeStyles, resolveLook or setLook NEVER RAN ON THE NEW ROAD (mergeStyles $_m4M, resolveLook $_m4R, setLook $_m4L): its rows above measured the old road"; fail=1
+    else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m4x $(cmp -s "$T/m4.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m4.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "0 same same"; fi
+done
+_ofeq "the seven reach what firstLight does not (anti-vacuity, each more than 0): pourT each outside a poured field / lookT a placeholder no look holds / styleScopeT a style not held / looksByNameT a held form under a look its list lacks, a look the list lacks" "$([ "$(grep -c 'names each outside a poured field' "$T/pt.e")" -gt 0 ] && echo each || echo none) $([ "$(grep -c 'and no look holds it' "$T/lk.e")" -gt 0 ] && echo noLook || echo none) $([ "$(grep -c 'its style is not held' "$T/ss.e")" -gt 0 ] && echo notHeld || echo none) $([ "$(grep -c 'is held under the look' "$T/lb.o")" -gt 0 ] && echo heldUnder || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/lb.e")" -gt 0 ] && echo lacks || echo none)" "each noLook notHeld heldUnder lacks"
+#  the row 'utilities marks exactly the eight' is retired by mapping to this one
+_ofeq "utilities marks exactly the eleven: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "11 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles resolveLook setLook tsBoxWarn typeset "
 if [ "$green" -lt 1 ]; then
     echo "FORMS POP FAILED -- ZERO green checks were recorded."
     echo "  That is not 'everything failed'. It is almost certainly a HELPER that"

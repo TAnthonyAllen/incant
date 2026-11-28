@@ -1,0 +1,59 @@
+Start();
+include(utilities);
+register(CallHeld);
+define
+    chA code={
+        cerr "    ran chA":;
+        };
+    chB code={
+        cerr "    ran chB":;
+        };
+    chH;
+    chSet code={
+        chH := chA;
+        };
+    chMove code={
+        chH := chB;
+        };
+    chOld code={
+        cerr "OLD calls chH:":;
+        chH();
+        };
+    chNew newRoad code={
+        cerr "NEW calls chH:":;
+        chH();
+        };
+    ;
+search CallHeld Utilities list;
+chSet();
+chOld();
+chNew();
+chMove();
+cerr "MOVED to chB":;
+chOld();
+chNew();
+cerr "CH SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's added line to GO 1 of 2026-11-28, Tony's yes: file it, do not chase it)
+
+newRoadCallThroughHolder -- a call through a declared holder, chH(), where chH := chA was written before the body was
+first built. The two roads disagree, and the new road keeps the first action for good. Found 2026-11-28 (SEQ 808) while
+curing the same thing for a subscript: INVOKEr builds a call's callee with unWrap(ANYtoken), which follows every holder
+when the body is first built, so the holder is replaced by the action it held then.
+Measured today:
+    old road    REFUSED chH -- a call to a name with nothing to call      (before the move and after it)
+    new road    ran chA                                                   (before the move, and STILL chA after chH := chB)
+Not measured: a holder that is a local; a holder written after the body is built; what Tony wants a call through a
+holder to do (the star law says nothing looks through a holder unless the star is written, which is the old road's
+reading; a call that follows the holder each time it runs is the other candidate).
+No body in incant/utilities marked newRoad calls through a declared holder (the callees of the eleven are actions).
+
+NEXT: OPEN
+  A ruling first: what chH() means when chH holds an action. Then the roads are made to agree, and the new road stops
+  keeping the first action.
+  Taken (if the old road's reading is ruled): both NEW lines are followed by the same REFUSED line the OLD ones are.
+  Taken (if a call follows the holder): OLD and NEW both print ran chA, and ran chB after the move.
+  Not taken (today): OLD refuses twice; NEW prints ran chA twice.
