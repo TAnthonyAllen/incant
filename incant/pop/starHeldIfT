@@ -1,0 +1,57 @@
+Start();
+include(utilities);
+register(StarIfT);
+define
+    siWall = 5;
+    siLook pageFill:=siWall;
+    siHold;
+    siName;
+    siSet code={
+        siHold := siLook;
+        siName := "pageFill";
+        };
+    siOld code={
+        a = 0;
+        if *siHold["pageFill"];     a = 1;
+        b = 0;
+        if *siHold[*siName];        b = 1;
+        c = 0;
+        if siHold["pageFill"];      c = 1;
+        d = 0;
+        if siLook["pageFill"];      d = 1;
+        e = 0;
+        if *siHold["nosuch"];       e = 1;
+        cerr "OLD starLiteral" a "starStarred" b "noStar" c "direct" d "missing" e:;
+        };
+    siNew newRoad code={
+        a = 0;
+        if *siHold["pageFill"];     a = 1;
+        b = 0;
+        if *siHold[*siName];        b = 1;
+        c = 0;
+        if siHold["pageFill"];      c = 1;
+        d = 0;
+        if siLook["pageFill"];      d = 1;
+        e = 0;
+        if *siHold["nosuch"];       e = 1;
+        cerr "NEW starLiteral" a "starStarred" b "noStar" c "direct" d "missing" e:;
+        };
+    ;
+search StarIfT Utilities list;
+siSet();
+siOld();
+siNew();
+cerr "SI SENTINEL":;
+stop();
+
+starHeldIfT -- found stopping full monty step 3, group 4 (2026-11-28, SEQ 807). NOT WIRED into any pop: a repro on the
+branch monty-group4, kept so the stop can be read again.
+
+siHold is a declared field written  siHold := siLook;  and siLook's pageFill is a held field (pageFill:=siWall).
+The same five tests, in an old-road body and in a newRoad body, today:
+    OLD starLiteral 1 starStarred 1 noStar 0 direct 1 missing 0
+    NEW starLiteral 0 starStarred 0 noStar 1 direct 1 missing 0
+So  if *siHold["pageFill"];  is true on the old road and false on the new, and  if siHold["pageFill"];  the reverse.
+resolveLook's  if *lkLook[*msName];  and  if *lkBase[*msName];  are that statement: marked newRoad it finds no
+placeholder in any look, firstLight's fill:=pageFill is refused by name and the PDF differs.
+Not chased: why setLook's  if *slF["looks"];  (slF a local written := in the same body) reads the same on both roads.
