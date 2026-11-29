@@ -1,0 +1,49 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    placeForm code={
+        pfHost := argument;
+        pfRef := *pfHost["form"];
+        // heldThroughAField the reference may name a field of its own that holds the form (shown := aForm); writing that field swaps the form (G2 stroke 2)
+        pfTarget := **pfRef;
+        pfVia = *pfTarget.isGrouP;
+        if pfVia == 1;      pfTarget := **pfTarget;
+        placeReq.form := *pfTarget;
+        placeReq.frame := argument;
+        // lookGoesDown the held form is laid out under its host's look (SEQ 655, stroke 4)
+        placeReq.look = 0;
+        if lkHas == 1;      placeReq.look := *lkLook;
+        // hostLookKept the held form may take a look of its own (SEQ 723 R4), so the host's is kept and put back after it is laid out
+        pfHas = lkHas;
+        pfNamed = lkNamed;
+        pfKeep := *lkLook;
+        lkHeld = 1;
+        if lkNamed == 1;    lkHeld = 2;
+        // heldLayout tells the setFrame called next that its form is held in a field: it writes heldIn on its copy's top (the copy handed back here is a copy of that top, and the fields under it climb to the one setFrame made)
+        sfHeldNext = 1;
+        pfLaid := setFrame(placeReq);
+        sfHeldNext = 0;
+        lkHas = pfHas;
+        lkNamed = pfNamed;
+        if pfHas == 1;      lkLook := *pfKeep;
+        pfGot = 0;
+        if *pfLaid.listLengtH;      pfGot = 1;
+        if pfGot == 1;              argument +/ *pfLaid;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyPlaceOldT -- full monty step 3, group 5 (2026-11-29, SEQ 810): setFrame, placeForm and redrawForm are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked) ahead of Utilities before the first show: montyOld5T copies all three,
+montyFrameOldT, montyPlaceOldT and montyRedrawOldT one each. None of the three bodies has a filtered for loop, so the
+copies differ from utilities' text by the mark alone. The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS
+and reads, per run: how many calls of each body went through the new-road reader (setFrame 2, placeForm 1,
+redrawForm 1, or 0 where its old copy answered), and the PDF with its dates and trailer ID blanked. Every run's PDF
+must be the same bytes. A count of 0 where a call is wanted fails by name: that run measured the old road. The harness
+also checks that each copy here is still the text of utilities' body, the mark aside.
