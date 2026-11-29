@@ -1,0 +1,30 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    frameWhole code={
+        =:argument x y width height;
+        fwOk = 1;
+        if x.datA == 0;         fwOk = 0;
+        if y.datA == 0;         fwOk = 0;
+        if width.datA == 0;     fwOk = 0;
+        if height.datA == 0;    fwOk = 0;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyWholeOldT -- full monty step 3, group 6 (2026-11-29, SEQ 812): frameMembers, frameWhole and fillDownAcross are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked) ahead of Utilities before the first show: montyOld6T copies all three,
+montyMembersOldT, montyWholeOldT and montyFillDownOldT one each. The copies keep the old road's loop spelling
+(for x in y; members), which is the only one incant/grammar reads; utilities' marked bodies spell it
+for members x in y; -- five loops, three in frameMembers and two in fillDownAcross. The harness
+(genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads, per run: how many calls of each body went through the
+new-road reader (frameMembers 7, frameWhole 1, fillDownAcross 3, or 0 where its old copy answered), and the PDF with
+its dates and trailer ID blanked. Every run's PDF must be the same bytes. A count of 0 where a call is wanted fails by
+name: that run measured the old road. The harness also checks that each copy here is still the text of utilities'
+body, the mark and the loop's spelling aside.
