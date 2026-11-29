@@ -1,0 +1,76 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    fillDownAcross code={
+        pValue = argument[tARGET];
+        direct = argument[dIRECTion];
+        memberCount=0;
+        for grup in argument; members
+            ++memberCount;
+            target = *grup[tARGET];
+            if target.isPercenT;    target = argument[tARGET] * target / 100;
+            if target.datA != 0;    pValue -= target;
+        // bareHasNoCount a bare down or across holds no number: its value reads as its own name, and comparing that with 0 printed a warning for every such field at every layout (tester's 16 lines a run; SEQ 745). The count is compared only when the direction holds one, and "*" only when it does not
+        fdDirAt := argument[dIRECTion];
+        fdDirKind = *fdDirAt.datA;
+        fdCounts = 0;
+        if fdDirKind == 5;      fdCounts = 1;
+        if fdDirKind == 9;      fdCounts = 1;
+        // starIsNotACount and a counted direction (down=3) is not compared with "*": that is the same warning from the other side
+        fdStar = 0;
+        if fdCounts == 0;
+            if direct == "*";   fdStar = 1;
+        if fdStar == 1;
+            if memberCount > 1; print argument.taG "can only have one member when" $dIRECTion "=*":;
+            valueCount = 0;
+            fdStep = target;
+            if dIRECTion == "down";
+                if argument["gap"];     fdStep = target + argument["gap"];
+            valueCount = pValue / fdStep;
+            if valueCount * fdStep > pValue;    --valueCount;
+            // pourCount a poured field repeats its template once per member of its registry, whatever fits (P1); the copies are marked after the repeat
+            fdPour = 0;
+            if argument["pour"];    fdPour = 1;
+            if fdPour == 1;
+                psN = 0;
+                psOk = 0;
+                pourOpen(argument);
+                if psOk == 1;   valueCount = psN - 1;
+                // refusedPour the template row stays single: it is not repeated to fit
+                if psOk == 0;   valueCount = 0;
+                if psOk == 0;   fdPour = 0;
+        else
+            if fdCounts == 1;
+                if direct > 0;
+                    valueCount = direct - 1;
+        // repeatInPlace the repeats are deep copies added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
+        while valueCount > 0;
+            --valueCount;
+            fdSeen = 0;
+            for grup in argument; members
+                if fdSeen < memberCount;    argument +/ copyDeep(*grup);
+                ++fdSeen;
+        if fdPour == 1;
+            psField := argument;
+            psI = 0;
+            pourStamp(*psReg);
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyFillDownOldT -- full monty step 3, group 6 (2026-11-29, SEQ 812): frameMembers, frameWhole and fillDownAcross are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked) ahead of Utilities before the first show: montyOld6T copies all three,
+montyMembersOldT, montyWholeOldT and montyFillDownOldT one each. The copies keep the old road's loop spelling
+(for x in y; members), which is the only one incant/grammar reads; utilities' marked bodies spell it
+for members x in y; -- five loops, three in frameMembers and two in fillDownAcross. The harness
+(genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads, per run: how many calls of each body went through the
+new-road reader (frameMembers 7, frameWhole 1, fillDownAcross 3, or 0 where its old copy answered), and the PDF with
+its dates and trailer ID blanked. Every run's PDF must be the same bytes. A count of 0 where a call is wanted fails by
+name: that run measured the old road. The harness also checks that each copy here is still the text of utilities'
+body, the mark and the loop's spelling aside.

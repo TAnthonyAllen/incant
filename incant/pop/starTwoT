@@ -1,0 +1,42 @@
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search reset stack Grokking;
+register(FORMs);
+search FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    s2Form window x=0 y=0 width=300 height=200 down fill:=pageFill
+        s2Head height=20;
+        s2Star down="*" height=60
+            s2One height=20;
+            s2Two height=10;
+        s2Foot height=20;
+    ;
+register(StarTwoT);
+search StarTwoT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    s2Req form:=s2Form;
+    s2Run code={
+        s2L := setFrame(s2Req);
+        tsfLine(*s2L);
+        };
+    ;
+print "S2 BEFORE":;
+s2Run();
+print "S2 AFTER":;
+cerr "STARTWOT SENTINEL":;
+stop();
+
+starTwoT -- full monty step 3, group 6 (2026-11-29, SEQ 812): fillDownAcross line 133, the warning for a down="*"
+field that holds more than one member. firstLight never reaches it and no fixture did.
+
+The line read `print taG "can only have one member when" ...`, a bare taG. On the old road a bare accessor reads the
+last thing referenced (the field, s2Star); in a body marked newRoad it reads 1, silently (fixit newRoadBareTagInFor,
+which covers a bare accessor in a loop or out of one). Group 6 stopped on it (SEQ 812) and Tony ruled the respell:
+argument.taG. The bare read on the new road is not cured.
+
+S2-1  the warning names the field: "s2Star can only have one member when down=*".
+S2-2  the layout after it, pinned as the old road read it on trunk before the mark: the two members repeated four times.
+starTwoOldT is this file with an old-road copy of fillDownAcross ahead of Utilities; the harness wants the two files'
+stdout to be the same bytes, and fillDownAcross to have gone through the new-road reader here and not there.

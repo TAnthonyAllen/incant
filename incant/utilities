@@ -110,11 +110,11 @@ define
         should have no target specified. Also, the argument passed in should
         have no data (you can add data after setFrame finishes).
     ***************************************************************************/
-    fillDownAcross code={
+    fillDownAcross newRoad code={
         pValue = argument[tARGET];
         direct = argument[dIRECTion];
         memberCount=0;
-        for grup in argument; members
+        for members grup in argument;
             ++memberCount;
             target = *grup[tARGET];
             if target.isPercenT;    target = argument[tARGET] * target / 100;
@@ -130,7 +130,7 @@ define
         if fdCounts == 0;
             if direct == "*";   fdStar = 1;
         if fdStar == 1;
-            if memberCount > 1; print taG "can only have one member when" $dIRECTion "=*":;
+            if memberCount > 1; print argument.taG "can only have one member when" $dIRECTion "=*":;
             valueCount = 0;
             fdStep = target;
             if dIRECTion == "down";
@@ -156,7 +156,7 @@ define
         while valueCount > 0;
             --valueCount;
             fdSeen = 0;
-            for grup in argument; members
+            for members grup in argument;
                 if fdSeen < memberCount;    argument +/ copyDeep(*grup);
                 ++fdSeen;
         if fdPour == 1;
@@ -911,7 +911,7 @@ define
          layout does not stop. noRoom is written on the laid-out copy only, so
          every run decides it afresh.
     ***************************************************************************/
-    frameMembers code={
+    frameMembers newRoad code={
         =:argument across down overlay width height x y;
         // oneDirection a field names down or across, never both (G3 item 1, Tony 2026-11-21): refused by name, its members are not laid out. A grid is a row level: down on the field, across on the one row it holds, the height on the row
         fmBoth = 0;
@@ -972,7 +972,7 @@ define
    /***************************************************************************
                  Create frame and set width and height
     ***************************************************************************/
-        for grup in argument; members
+        for members grup in argument;
             // hiddenTakesNoRoom an isHidden member is not sized, so it joins no share
             fmHid = *grup.isHiddeN;
             if fmHid == 0;
@@ -1033,7 +1033,7 @@ define
              Set x and y in frame
     ***************************************************************************/
         // fromTheParent under an overlaying parent a child's declared x and y are measured from the parent's origin (R4); under down or across they are not read, as before
-        for grup in argument; members
+        for members grup in argument;
             fmHid = *grup.isHiddeN;
             if fmHid == 0;
                 =:grup width height x y;
@@ -1061,7 +1061,7 @@ define
                     if across.datA == 0;    pY += fmGap;
                 if laysOver == 0;
                     if across.datA != 0;    pX += width;
-        for grup in argument; members
+        for members grup in argument;
             fmSkip = *grup.isHiddeN;
             fmGone = *grup.noRooM;
             if fmGone == 1;     fmSkip = 1;
@@ -1118,7 +1118,7 @@ define
         if *pfLaid.listLengtH;      pfGot = 1;
         if pfGot == 1;              argument +/ *pfLaid;
         };
-    frameWhole code={
+    frameWhole newRoad code={
         =:argument x y width height;
         fwOk = 1;
         if x.datA == 0;         fwOk = 0;

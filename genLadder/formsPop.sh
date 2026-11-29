@@ -1778,8 +1778,75 @@ for _mgB in "formNestT 60 nf 1" "looksByNameT 60 lb 1" "reframeT 30 - 0" "frameS
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed" "$_m5x $(cmp -s "$T/m5.o" "$T/$_m5base.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m5.e" | cmp -s - "$T/$_m5base.e" && echo same || echo differs)" "0 same same"; fi
 done
 _ofeq "the four reach what firstLight does not (anti-vacuity, each more than 0): reframeT a request with no form, a frame lacking a part / formNestT a form that holds itself, a field written form:=aForm directly / frameStoreT the top field laid out from its formFrames entry / looksByNameT a refused look, nothing laid out by redrawForm" "$([ "$(grep -c 'its request holds no form' "$T/m5.reframeT.e")" -gt 0 ] && echo noForm || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m5.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'holds itself, directly or through another form' "$T/m5.formNestT.e")" -gt 0 ] && echo itself || echo none) $([ "$(grep -c ' form:=descriptions;$' "$(ip formNestT)")" -gt 0 ] && echo direct || echo none) $([ "$(grep -c '^firstLight x=300 y=450 w=1200 h=800' "$T/m5.frameStoreT.o")" -gt 0 ] && echo store || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/m5.looksByNameT.e")" -gt 0 ] && echo refusedLook || echo none) $([ "$(grep -c '^redrawForm: nothing laid out for' "$T/m5.looksByNameT.e")" -gt 0 ] && echo nothingLaid || echo none)" "noForm lacks itself direct store refusedLook nothingLaid"
-#  the row 'utilities marks exactly the eleven' (itself the mapping of 'the eight') is retired by mapping to this one
-_ofeq "utilities marks exactly the fourteen: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "14 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles placeForm redrawForm resolveLook setFrame setLook tsBoxWarn typeset "
+echo "-- full monty step 3, group 6: frameMembers, frameWhole, fillDownAcross on the new road (montyNewT and four more old-road twins; starTwoT and its twin; eight fixtures for the paths firstLight never reaches)."
+#  GO 1 (Clay, agreed by Tony 2026-11-29; SEQ 812, assigned by Clod), resumed after the stop on fillDownAcross line 133: a bare taG there read 1
+#  on the new road and the field's name on the old; Tony ruled the respell, argument.taG (the bare read itself is not cured: fixit
+#  newRoadBareTagInFor). The three bodies are marked newRoad in incant/utilities; frameMembers' three filtered loops and fillDownAcross' two are
+#  respelled for kantGrammar (for members x in y;); frameMembers' two unfiltered loops (for grup in upOut; / in sideOut;) are as they were. The
+#  twins keep the old road's spelling. Counts in show(firstLight): frameMembers 7, frameWhole 1, fillDownAcross 3.
+#  BEFORE MARKING (read from the text): none of the three calls through a declared holder (callees fillDownAcross, placeForm, frameMembers,
+#  pourOpen, pourStamp, copyDeep, copyOf are actions); the subscripts are on argument, on the loop's own cursor, and *fmSelf["form"] on a local of
+#  the body. psField and psReg are declared and are written or starred, never subscripted or called.
+#  WHAT firstLight NEVER REACHES, and the fixture that reads it on the new road (each is pinned by its own rows, in pop.sh or above; here each is
+#  shown to have gone through the new-road reader, armed and unarmed alike). frameMembers: a field naming both down and across (reframeT), pour on
+#  a field that is not down="*" (pourT), a hidden member, a member wholly outside, an overlaying parent (noRoomT), margin and gap (pourDeriveT),
+#  a percent width or height (frameStoreT). fillDownAcross: down="*" with more than one member, line 133 (starTwoT), a counted and a bare
+#  direction (layoutQuietT), the pour count and a refused pour (pourT). frameWhole: a frame lacking a part (reframeT).
+#  H7 (frameWhole's mark taken off in utilities, committed file, measured; frameWhole because its text has no respelled loop, so the mark is the
+#  one variable): montyNewT's frameWhole row and the witness rows that want frameWhole fail by name; the PDF rows hold.
+_m6Run () {                     # _m6Run <fixture>: as _mgRun, and sets _m6Counts "members whole fill"
+    _mgRun "$1"
+    _m6Counts="$(grep -c '^NEWROADCALL frameMembers$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL frameWhole$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL fillDownAcross$' "$T/mg.e" | tr -d ' ')"
+}
+_m6Run montyNewT
+_ofeq "montyNewT (group 6) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise $([ "$_mgPdf" = "$_mgNewPdf" ] && echo same || echo differs)" "0 1 0 same"
+for _mgB in "frameMembers 1 7" "frameWhole 2 1" "fillDownAcross 3 3"; do
+    set -- $_mgB
+    _mgN=$(echo "$_m6Counts" | awk -v c="$2" '{print $c}')
+    if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
+    else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
+done
+_m6Run montyOld6T
+_m6G5="$(grep -c '^NEWROADCALL setFrame$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL placeForm$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL redrawForm$' "$T/mg.e" | tr -d ' ')"
+_ofeq "montyOld6T exit / sentinel / the old copies answered: new-road calls members whole fill / group 5's three still on the new: frame place redraw" "$_mgx $_mgSent / $_m6Counts / $_m6G5" "0 1 / 0 0 0 / 2 1 1"
+_ofeq "montyOld6T THE MILESTONE CHECK: firstLight's PDF with group 6's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+for _mgB in "montyMembersOldT frameMembers 0_1_3" "montyWholeOldT frameWhole 7_0_3" "montyFillDownOldT fillDownAcross 7_1_0"; do
+    set -- $_mgB
+    _m6Run "$1"
+    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls members whole fill" "$_mgx $_mgSent / $_m6Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
+    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
+done
+_mgDrift=0
+for _mgB in frameMembers frameWhole fillDownAcross; do
+    [ -n "$(_m2Body incant/utilities $_mgB)" ] && [ "$(_m2Body incant/utilities $_mgB)" = "$(_m2Body "$(ip montyOld6T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
+done
+for _mgB in "montyMembersOldT frameMembers" "montyWholeOldT frameWhole" "montyFillDownOldT fillDownAcross" "starTwoOldT fillDownAcross"; do
+    set -- $_mgB
+    [ -n "$(_m2Body "$(ip "$1")" $2)" ] && [ "$(_m2Body incant/utilities $2)" = "$(_m2Body "$(ip "$1")" $2)" ] || _mgDrift=$((_mgDrift+1))
+done
+_ofeq "group 6's twins: their seven copies are utilities' bodies, the mark and the loop's spelling aside (copies that differ or are missing)" "$_mgDrift" "0"
+_ofeq "montyOld6T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three / new-spelled in utilities' three" "$(grep -c '; \(members\|attributes\)$' "$(ip montyOld6T)" | tr -d ' ') / $(for _mgB in frameMembers frameWhole fillDownAcross; do _mgBody incant/utilities $_mgB; done | grep -c '; \(members\|attributes\)$' | tr -d ' ') / $(for _mgB in frameMembers frameWhole fillDownAcross; do _mgBody incant/utilities $_mgB; done | grep -c '^ *for members ' | tr -d ' ')" "5 / 0 / 5"
+#  starTwoT: line 133, on both roads
+INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip starTwoT)" > "$T/s2.o" 2> "$T/s2.e"; _s2x=$?
+INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip starTwoOldT)" > "$T/s2o.o" 2> "$T/s2o.e"; _s2ox=$?
+sed -n '/^S2 BEFORE/,/^S2 AFTER/p' "$T/s2.o" > "$T/s2.body"; sed -n '/^S2 BEFORE/,/^S2 AFTER/p' "$T/s2o.o" > "$T/s2o.body"
+_ofeq "starTwoT exit / sentinel / fillDownAcross through the new-road reader (more than 0) / marked bodies refused" "$_s2x $(grep -c '^STARTWOT SENTINEL' "$T/s2.e" | tr -d ' ') $([ "$(grep -c '^NEWROADCALL fillDownAcross$' "$T/s2.e")" -gt 0 ] && echo ran || echo NEVER) $(grep -c 'is marked newRoad' "$T/s2.e" | tr -d ' ')" "0 1 ran 0"
+_ofeq "starTwoT S2-1 line 133 names the field on the new road (a bare taG read 1 there: SEQ 812)" "$(sed -n 2p "$T/s2.body")" "s2Star can only have one member when down=*"
+_ofeq "starTwoT S2-2 the layout after it is the old road's, as read on trunk before the mark (md5 of the lines from S2 BEFORE to S2 AFTER) / its lines" "$(md5 -q "$T/s2.body") $(wc -l < "$T/s2.body" | tr -d ' ')" "f43a20dd2a237854211b2452cf30419e 15"
+_ofeq "starTwoOldT exit / sentinel / fillDownAcross on the old road here: new-road calls / the same lines as starTwoT" "$_s2ox $(grep -c '^STARTWOT SENTINEL' "$T/s2o.e" | tr -d ' ') $(grep -c '^NEWROADCALL fillDownAcross$' "$T/s2o.e" | tr -d ' ') $(cmp -s "$T/s2.body" "$T/s2o.body" && [ -s "$T/s2.body" ] && echo same || echo differs)" "0 1 0 same"
+#  the paths firstLight never reaches. <fixture> <alarm> <wants frameWhole: 1 or 0>
+for _mgB in "reframeT 30 1" "pourT 60 0" "noRoomT 60 0" "pourDeriveT 60 0" "frameStoreT 60 1" "layoutQuietT 30 0" "formNestT 60 1" "cardsT 60 0"; do
+    set -- $_mgB
+    INCANT_NOVIEW=1 perl -e 'alarm '"$2"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m6b.o" 2> "$T/m6b.e"
+    INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm '"$2"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m6.o" 2> "$T/m6.e"; _m6x=$?
+    cp "$T/m6.o" "$T/m6.$1.o"; cp "$T/m6.e" "$T/m6.$1.e"
+    _m6M=$(grep -c '^NEWROADCALL frameMembers$' "$T/m6.e" | tr -d ' '); _m6W=$(grep -c '^NEWROADCALL frameWhole$' "$T/m6.e" | tr -d ' '); _m6F=$(grep -c '^NEWROADCALL fillDownAcross$' "$T/m6.e" | tr -d ' ')
+    if [ "$_m6M" = "0" ] || [ "$_m6F" = "0" ] || { [ "$3" = "1" ] && [ "$_m6W" = "0" ]; }; then echo "  FAIL  $1 frameMembers, fillDownAcross or frameWhole NEVER RAN ON THE NEW ROAD (frameMembers $_m6M, fillDownAcross $_m6F, frameWhole $_m6W): its rows measured the old road"; fail=1
+    else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed" "$_m6x $(cmp -s "$T/m6.o" "$T/m6b.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m6.e" | cmp -s - "$T/m6b.e" && echo same || echo differs)" "0 same same"; fi
+done
+_ofeq "the fixtures reach what firstLight does not (anti-vacuity, each more than 0): reframeT a field naming both down and across, a frame lacking a part / pourT pour on a field that is not down=\"*\" / noRoomT a hidden member, an overlaying parent / pourDeriveT margin, gap / frameStoreT a percent / layoutQuietT a counted direction" "$([ "$(grep -c 'names both down and across' "$T/m6.reframeT.e")" -gt 0 ] && echo both || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m6.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'names pour and is not down' "$T/m6.pourT.e")" -gt 0 ] && echo pourNoStar || echo none) $([ "$(grep -c ' isHiddeN$' "$(ip noRoomT)")" -gt 0 ] && echo hidden || echo none) $([ "$(grep -c ' overlay$' "$(ip noRoomT)")" -gt 0 ] && echo overlay || echo none) $([ "$(grep -c 'margin=' "$(ip pourDeriveT)")" -gt 0 ] && echo margin || echo none) $([ "$(grep -c 'gap=' "$(ip pourDeriveT)")" -gt 0 ] && echo gap || echo none) $([ "$(grep -c '=[0-9]*%' "$(ip frameStoreT)")" -gt 0 ] && echo percent || echo none) $([ "$(grep -c 'down=3' "$(ip layoutQuietT)")" -gt 0 ] && echo counted || echo none)" "both lacks pourNoStar hidden overlay margin gap percent counted"
+#  the row 'utilities marks exactly the fourteen' (itself the mapping of 'the eleven') is retired by mapping to this one
+_ofeq "utilities marks exactly the seventeen: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "17 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook tsBoxWarn typeset "
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

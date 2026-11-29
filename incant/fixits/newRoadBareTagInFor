@@ -69,5 +69,14 @@ The OLD/NEW scope pair is SV-9's own shape; the bare pair (no =:) reads the same
 (measured 2026-11-20).
 Not chased: which reference a bare accessor follows on the new road (lastREF on the old road).
 
+WIDENED 2026-11-29 (SEQ 812, Clay's GO 1 item 3): IN A LOOP OR OUT OF ONE. The name says "in for"; the fault is wider.
+A bare accessor reads 1 on the new road anywhere in a marked body. The second case was utilities' fillDownAcross
+line 133, `print taG "can only have one member when" ...`, outside any loop: the old road printed the field's name
+(s2Star), the new road printed 1, silently (incant/pop/starTwoT; full monty group 6 stopped on it). That line was
+RESPELLED by Tony's ruling of 2026-11-29, argument.taG, not cured: this fixit stays open and covers both cases. The
+first sighting of the out-of-loop case is emptyCallT rows b and c (pinned as read).
+FOR A RULING (IncantForms/WorkingOn/parked, pending 3): should the new road read as the old does, or refuse a bare
+accessor by name? Clay's lean: refuse by name.
+
 NEXT: OPEN
   Taken: NEW lines read the member's tag, as the OLD lines do. Not taken (today): NEW lines read 1.
