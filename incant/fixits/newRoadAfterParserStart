@@ -84,6 +84,11 @@ ORDER. Built before parser, called after: runs (nrA). kantGrammar loaded before 
 (this file). kantGrammar loaded AFTER parser(Start): not reachable today -- include(utilities) itself stops after
 parser(Start) ("REFUSED GrouP -- parseLoop: no parse method is installed on the defining rule", then ABANDONED).
 
+TONY, 2026-11-29 14:31, on cause 1 (recorded as said; not ordered, not chased): "fixing the Operators error should be a
+relatively simple fix in the parser incantation. Maybe not so simple to figure out what to do, probably a few lines
+once figured." So the seat he names is the parser incantation (IncantForms/WorkingOn/parser), not C++ and not
+kantGrammar: a third candidate beside A and B below.
+
 NEXT: BEST GUESS  (not a recommendation; a ruling comes first: cure, or keep parser() and the mark apart)
   Candidate A, kantGrammar only: read Operators through a holder taken at load. Measured to cure cause 1; does
     nothing for cause 2, so by itself it does not turn BN-4 green. Grade: measured, partial.

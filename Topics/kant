@@ -36,7 +36,6 @@ The design and its reasoning are in IncantForms/WorkingOn/macros ("Kant in kant:
     refuses by name, new road         a keyword inside an expression; a < b < c; an operator in a prefix position that is no prefix operator; the ten reserved operators; a prefix <-.
     retired                           <- (respelled := everywhere live; a tombstone entry refuses by name); the walkie-talkie.
     collector                         GroupItem, GroupBody, GroupList and RuleStuff are collected, in all three repos (seals 421-422).
-    fleet                             pop.sh 3728 green, FAIL 66 by name; jitLadder exit 0. The numbers of record are on the shared page.
 
 /*****************************************************************************
     Where things live
