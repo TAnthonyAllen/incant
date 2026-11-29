@@ -1,3 +1,4 @@
+# RE-BANKED 2026-11-29 at seal 564 (SEQ 810; Tony's ruling of 07:55, option b): 62 + baselineTestsNew BN-4, banked red with group 5's buy and not cured: a body marked newRoad does not build once parser(Start) has run (fixit newRoadAfterParserStart) = 63.
 # RE-BANKED 2026-11-28 (SEQ 805, GO 4): 63 less newPlusEqT's new-road m6 += 5 row, born red at SEQ 345 and green since testOP picks the per-kind member = 62.
 # Compare by name at the next seal: diff this file against a fresh run's FAIL lines (sed 's/^ *//'), sorted.
 # pop.sh FAIL rows by name -- re-banked 2026-11-08 at seal 388 (F-146 bought, f146-cure merged 8d6c13de): seal 386's 72 less F-146's 10 registered rows, now green (ruleXpresT XP-1/XP-2, ruleDoorT REFUSEs/FELLOFf, ruleForT RF-O, nh's build row).
@@ -16,6 +17,7 @@
 FAIL  ADDROF faSrc field=#3 body=#2 -- moved
 FAIL  anyOrNum.target (generated bodies + the parsed answer)
 FAIL  anyOrNumT census moved -- the isGROUP poison is back or generation changed
+FAIL  baselineTestsNew BN-4 printDefinitions agrees with the old road
 FAIL  carrierT CT-3 sumGrup still in list CodE -- the action BODY survived, by its own local -- MOVED. Wanted: sumGrup
 FAIL  convDriveT CD-4 'does not understand' lines = 0, want 1 -- BORN RED 2026-09-23.
 FAIL  displayForm baseline (interpreter pin)

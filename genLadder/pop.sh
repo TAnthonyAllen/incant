@@ -10960,6 +10960,21 @@ _ofeq "lateAttrT LA-6 a second late attribute goes after the first; a member add
 _ofeq "lateAttrT LA-7 control: no member yet, the attribute is added at the end and the member after it" "$(_lap 7)" "one 1,laLate 1,laMem 0"
 _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land before it, in the order added" "$(_lap 8)" "laLate 1,laLate2 1,laMem 0"
 
+#  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
+#  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
+#  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
+#  row saw it: the refusal is on stderr and BN-3 / BN-4 read stdout). A capture or an action not in the bank fails this row by name.
+#  THE BANK, by fixture: baseN.err is baselineTestsNew's stderr (setFrame, twice: testSetFrame calls it twice; the fault is fixit
+#  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it).
+_nrBank='baseN.err setFrame 2
+nm.e nmBad 2'
+_nrGot="$(for _nf in "$T"/*; do [ -f "$_nf" ] || continue; grep -o 'REFUSED [A-Za-z0-9]* -- is marked newRoad, and its body does not build' "$_nf" 2>/dev/null | awk -v f="${_nf##*/}" '{c[$2]++} END {for (a in c) print f, a, c[a]}'; done | sort)"
+_nrNew="$(printf '%s\n' "$_nrGot" | grep -v '^$' | while IFS= read -r _nl; do printf '%s\n' "$_nrBank" | grep -qxF "$_nl" || echo "$_nl"; done)"
+if [ -n "$_nrNew" ]; then
+    printf '%s\n' "$_nrNew" | while IFS= read -r _nl; do echo "  FAIL  a marked newRoad body was REFUSED and is not in the bank (capture, action, count): $_nl"; done; fail=1
+else
+    _ofeq "marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines)" "$(printf '%s\n' "$_nrGot" | grep -c .) $([ "$_nrGot" = "$_nrBank" ] && echo same || echo "differs: $(printf '%s' "$_nrGot" | tr '\n' ',')")" "$(printf '%s\n' "$_nrBank" | grep -c .) same"
+fi
 #  missingFixtureFoot every fixture a row ran must have existed; a missing one makes the rows that read it measure nothing
 for _mf in "$T"/.missingFixture.*; do
     [ -e "$_mf" ] || continue

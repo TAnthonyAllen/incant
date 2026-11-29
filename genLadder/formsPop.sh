@@ -1780,6 +1780,19 @@ done
 _ofeq "the four reach what firstLight does not (anti-vacuity, each more than 0): reframeT a request with no form, a frame lacking a part / formNestT a form that holds itself, a field written form:=aForm directly / frameStoreT the top field laid out from its formFrames entry / looksByNameT a refused look, nothing laid out by redrawForm" "$([ "$(grep -c 'its request holds no form' "$T/m5.reframeT.e")" -gt 0 ] && echo noForm || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m5.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'holds itself, directly or through another form' "$T/m5.formNestT.e")" -gt 0 ] && echo itself || echo none) $([ "$(grep -c ' form:=descriptions;$' "$(ip formNestT)")" -gt 0 ] && echo direct || echo none) $([ "$(grep -c '^firstLight x=300 y=450 w=1200 h=800' "$T/m5.frameStoreT.o")" -gt 0 ] && echo store || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/m5.looksByNameT.e")" -gt 0 ] && echo refusedLook || echo none) $([ "$(grep -c '^redrawForm: nothing laid out for' "$T/m5.looksByNameT.e")" -gt 0 ] && echo nothingLaid || echo none)" "noForm lacks itself direct store refusedLook nothingLaid"
 #  the row 'utilities marks exactly the eleven' (itself the mapping of 'the eight') is retired by mapping to this one
 _ofeq "utilities marks exactly the fourteen: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "14 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles placeForm redrawForm resolveLook setFrame setLook tsBoxWarn typeset "
+#  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
+#  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
+#  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
+#  row saw it: the refusal is on stderr and BN-3 / BN-4 read stdout). A capture or an action not in the bank fails this row by name.
+#  THE BANK, by fixture: empty. No fixture this script runs has a marked body refused (2026-11-29).
+_nrBank=''
+_nrGot="$(for _nf in "$T"/*; do [ -f "$_nf" ] || continue; grep -o 'REFUSED [A-Za-z0-9]* -- is marked newRoad, and its body does not build' "$_nf" 2>/dev/null | awk -v f="${_nf##*/}" '{c[$2]++} END {for (a in c) print f, a, c[a]}'; done | sort)"
+_nrNew="$(printf '%s\n' "$_nrGot" | grep -v '^$' | while IFS= read -r _nl; do printf '%s\n' "$_nrBank" | grep -qxF "$_nl" || echo "$_nl"; done)"
+if [ -n "$_nrNew" ]; then
+    printf '%s\n' "$_nrNew" | while IFS= read -r _nl; do echo "  FAIL  a marked newRoad body was REFUSED and is not in the bank (capture, action, count): $_nl"; done; fail=1
+else
+    _ofeq "marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines)" "$(printf '%s\n' "$_nrGot" | grep -c .) $([ "$_nrGot" = "$_nrBank" ] && echo same || echo "differs: $(printf '%s' "$_nrGot" | tr '\n' ',')")" "$(printf '%s\n' "$_nrBank" | grep -c .) same"
+fi
 if [ "$green" -lt 1 ]; then
     echo "FORMS POP FAILED -- ZERO green checks were recorded."
     echo "  That is not 'everything failed'. It is almost certainly a HELPER that"

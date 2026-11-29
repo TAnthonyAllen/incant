@@ -1,0 +1,69 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+register(NrAfter);
+define
+    nrA newRoad code={
+        nrX = 1;
+        if nrX == 1;    nrX = 2;
+        cerr "NR ran, x is" nrX:;
+        };
+    nrB newRoad code={
+        nrX = 5;
+        if nrX == 5;    nrX = 6;
+        cerr "NR ran, x is" nrX:;
+        };
+    ;
+search reset stack Grokking;
+search Generating UnitTests NrAfter Utilities list;
+cerr "BEFORE parser(Start), nrA (wants: NR ran, x is 2):":;
+nrA();
+parser(Start);
+cerr "AFTER parser(Start), nrA again, built before it (control):":;
+nrA();
+cerr "AFTER parser(Start), nrB, first built now (wants: NR ran, x is 6):":;
+nrB();
+cerr "NRAFTER SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 3 of 2026-11-29, item 3b, Tony's ruling of 07:55: file it, name it, do not chase it)
+
+newRoadAfterParserStart -- a body marked newRoad does not build once parser(Start) has run. Found 2026-11-29 (SEQ 810)
+when full monty group 5 marked setFrame and the fleet row baselineTestsNew BN-4 went red.
+
+What is seen. parser(Start) installs the generated parse methods; baselineTestsNew runs it and then testUnitTests, so
+every body is first read after it. A marked body first read then is refused:
+    REFUSED setFrame -- is marked newRoad, and its body does not build on kantGrammar; it is not read on the old grammar
+and the lines ahead of that refusal are kantGrammar's OWN rule actions failing to be read:
+    REFUSED instruct -- Operator +% -- an operand that is nothing
+    ERROR processCode: If parse failed          failed at {  opR := ruleOpOf(*actionLabel);
+    ERROR processCode: SHORTCUt parse failed    failed at {  :actionLabel shortcut;
+    ERROR processCode: BLOCk parse failed       failed at {  cur := *actionLabel.firsT;
+So the statement that fails is not in the marked body. In this file's small case the line is
+    REFUSED BlocK -- not an instruct
+and nrB does not run.
+
+It is older than group 5. setLook was marked in group 4 (seal 563, 2026-11-28) and has been refused in
+baselineTestsNew since then: testSetFrame calls setFrame, which called setLook. No row saw it, because the refusal is
+on stderr and BN-3 / BN-4 compare stdout only, and a refused setLook left the frames testSetFrame prints as they were.
+With setFrame itself marked (group 5) the frames are not printed and BN-4 differs. BN-4 is banked red by name
+(docs/sealCaptures/pop.fails.txt). The fleet row that would have seen it is at pop.sh's foot: it counts the
+"is marked newRoad, and its body does not build" lines in every capture of the run, banked by capture and action.
+
+How wide (measured 2026-11-29): tester does not call parser(Start). Seven fleet fixtures do; only baselineTestsNew
+reaches a marked body.
+
+Not measured: why kantGrammar's rule actions are not read after parser(Start) (a guess, graded as a guess: they are
+action bodies read at first use, and after parser(Start) a first use is read by the generated parse methods, which do
+not read them as incant/grammar's interpreted rules do); whether the order of the includes matters.
+Measured by this file: a marked body BUILT before parser(Start) still runs after it (nrA, the control line).
+
+NEXT: OPEN
+  A measurement first: which read fails, kantGrammar's rule action or the marked body's own text, and on which road
+  that read is made after parser(Start). Then a ruling: cure it, or say that parser(Start) and the newRoad mark are
+  not used in one process (the generated parse methods are the older experiment; the mark is scaffolding).
+  Taken: the third line prints "NR ran, x is 6" and baselineTestsNew BN-4 is green again.
+  Not taken (today): the third line is followed by a REFUSED line and nrB prints nothing.
