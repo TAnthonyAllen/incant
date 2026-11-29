@@ -3307,6 +3307,12 @@ decision it asks of Tony, in one sentence.
   - **Without Tony: only read-only work and branch builds, inside the order he set.** No merge to trunk, no buy, no
     reorder, no pick between options.
   - When a task ends, Clod checks "Go orders".
+  - ⚠⚠ **THE PARKED MATERIAL MOVED OUT, 2026-11-29 (Tony's ask, Clay's GO 1).** incant++ holds three sections only:
+    Offline Status, Go orders, Clod response. "Rulings pending for Tony", every parked dispatch and Tony's sections that
+    were below Clod response are in **`IncantForms/WorkingOn/parked`**, tracked; it commits as tester does. Clay parks new
+    dispatches and pending rulings there. The rules are the ones above, unchanged: nothing parked starts until it is in
+    Go orders or Tony sends it in chat, and Clod does not write pending rulings. Where a line above names a section of
+    incant++ that moved, read the parked file.
   - **Before starting any go order, Clod says in chat which one, in one line: its GO number and title (Tony, 2026-11-27,
     GO 5).** No OK is needed; it tells Tony what the commands scrolling by belong to. Clod says it again when moving from
     one numbered item of an order to the next.
@@ -3528,14 +3534,14 @@ commit that holds them is `76e547e9`, so a citation of the form *"clod-to-clay S
 retired with them. **When the dispatch leaves SEQ to Clod, Clod assigns the next number and the seal says so.**
 ⚠ The other files under `ipc/` (the forms, skip and support minion channels) are not named by that ruling and stay.
 
-⚠⚠ **BEFORE A REPORT, CHECK INCANT++'S "Instructions parked" SECTION. Tony, standing, 2026-11-22 (forwarded from Clay).**
+⚠⚠ **BEFORE A REPORT, CHECK THE "Instructions parked" SECTION (in `IncantForms/WorkingOn/parked` since 2026-11-29; in incant++ before). Tony, standing, 2026-11-22 (forwarded from Clay).**
 If more than one dispatch is parked there, the report ends with one line: which one Clod would take on next, and why.
 Naming one is not acting on it: a parked dispatch is still a draft until Tony forwards it.
 
 ⚠⚠ **"PUT IT ON THE DOCKET" MEANS FOUR THINGS. Tony, standing, ruled 2026-11-28 (16:13, on SEQ 807's proposal; Clay's GO 3).**
 (a) One line in the plan of the topic file it belongs to, marked DOCKETED, not ruled, not built, with Tony's date.
 (b) The shared page's DOCKETED line names it and points at that line.
-(c) A note in incant++'s "Clod response", newest first: Tony's words, what Clod knows, what is open. No SEQ, no branch, no build.
+(c) A note in incant++'s "Clod response", newest first: Tony's words, what Clod knows, what is open. No SEQ, no branch, no build. (Clay trims Clod response; a docketed note that must outlive the trim is kept in `IncantForms/WorkingOn/parked` under Docketed notes, since 2026-11-29.)
 (d) It becomes work only when Tony agrees a dispatch for it (Clay then moves it to Go orders).
 **A docketed item never interrupts the work in flight.** First use: the typesetting show form (`Topics/typesetting`, plan 9).
 

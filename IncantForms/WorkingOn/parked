@@ -1,0 +1,205 @@
+/*******************************************************************************
+    parked -- pending rulings and parked dispatches, moved here from incant++ on 2026-11-29 (Clay's GO 1, Tony's ask).
+    Tracked; it commits as tester does. Clay parks new dispatches and pending rulings here, not in incant++.
+    Nothing here is a go: a HOLD line means what it says, and a dispatch starts only from Go orders in incant++
+    or from Tony in chat. Everything below is verbatim from incant++ as it stood (the whole of that file is kept,
+    byte for byte, in Dropbox/data/incant++-2026-11-29).
+*******************************************************************************/
+
+/*******************************************************************************
+    Rulings pending for Tony
+*******************************************************************************/
+From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
+1. NOT FOR TODAY: what a call through a holder means (fixit newRoadCallThroughHolder). The roads disagree: with
+   chH := chA, the old road REFUSES chH() by name; the new road runs chA, and still runs chA after chH := chB.
+   Clay's lean: the new road is wrong on both counts (it looks through a holder with no star, and it keeps the
+   first one); whether *chH() should call what is held is the ruling. No marked body does this, so nothing waits on it.
+2. NOT FOR TODAY (from SEQ 811): at the end of the full monty, does tester run under parser(Start) over the OLD grammar,
+   or under a parser over kantGrammar's own rules? Clay's lean: the second (Tony's end state is the new parse, kantGrammar
+   and jitted actions; his one-grammar idea is never to load both). Then both causes belong to the old road, and until it
+   retires the two are not used in one process (Clod's C; BN-4 stays banked).
+   TONY, 2026-11-29 14:31, on the first cause: "fixing the Operators error should be a relatively simple fix in the
+   parser incantation. Maybe not so simple to figure out what to do, probably a few lines once figured." Not ordered.
+3. NOT FOR TODAY (from SEQ 812): on the new road a bare accessor (taG with no name before it) reads 1, silently, in a
+   loop or out of one; the old road reads the last thing referenced. Should the new road read as the old does, or
+   refuse by name? Clay's lean: refuse by name (the explicit spelling, argument.taG, is the better one). Fixit
+   newRoadBareTagInFor stays open and now covers both cases. Line 133 was respelled meanwhile (Tony, 2026-11-29).
+
+/*******************************************************************************
+    Instructions parked
+*******************************************************************************/
+DISPATCH (fixits, forms lane): describe is declared virtual -- fixit defineAttrWritesField, the ruled part
+From Clay, 2026-11-29. Ruled by Tony 2026-11-20, never built. SEQ assigned by Clod. A gap filler between monty groups.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+Try and buy, its own branch. Kant only: in incant/utilities, describe is declared virtual, so each describe= is
+its own copy. Where it must work: a form's define, read under show and under a search line holding Utilities.
+ROWS: two fields with describe="first" / "second" read their own; Utilities' describe reads its own tag; the action
+still runs; the fixit's own PIN for describe. The eight forms carrying describe= (the fixit lists them): formsPop as
+banked, tester's PDF byte for byte. An H7.
+NOT IN THIS STROKE: the general case (any valued attribute named like a field on the search list) and
+popupAttrBindsAction stay open; the fixit stays filed, its NEXT rewritten to say what is left.
+REPORT: one plain line first; for Tony's buy.
+
+DISPATCH (fixits, kant lane): the old-road fixits on the new road -- a read-only sort
+From Clay, 2026-11-29, Tony's yes. SEQ assigned by Clod. A gap filler between monty groups. No build, no cure.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+Five fixits were measured on the old road only: whileCompoundCondition, refusedLoopSpins, topForNoCursor (top level:
+STARt on the text), termValueNeverEqual, setLeadingSpace. Run each one's shape on the new road (a newRoad body, or
+kantGrammar's top level, whichever the shape needs) beside the old road, one table: fixit, old road reads, new road reads.
+Then sort each: OLD ROAD ONLY (retires with the old road; say so in its NEXT) or BOTH ROADS (real; stays).
+refusedLoopSpins and whileCompoundCondition can hang: bound every run with the alarm.
+Also, read-only: incant/utilities' hexToNumber never returns today (refusedLoopSpins found it). Say who calls it.
+REPORT: one plain line first; the table; the fixit lane count before and after the sort (nothing retires in this
+stroke; the sort only marks). Propose the first cure, do not start it.
+
+DISPATCH (borrowed ideas): the matrix type and the lift -- a read-only recon
+From Clay, 2026-11-27, direction by Tony the same day. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go.
+Tony's direction (not ruled, not built): a matrix is its own kind, its numbers held packed, as its own member of
+the GroupBody union (not gBuffer reused); numbers (doubles) only in the first cut; an interpreted arm and a jitter arm.
+Read-only, into docs/borrowedIdeasRecon.md:
+1. THE OLD ARRAY TYPE: incant once had an Array data type or an isArray flag. Hunt git history: how it was stored,
+   what used it, why it left.
+2. THE LIFT (from ChatGPT via Tony; Clay's lean): do not teach + - * / and += -= *= /= about matrices one by one.
+   One lift applies the ordinary scalar operator across a matrix. Where would it sit on the interpreted road
+   (before runOP's dispatch, at checkOP)? On the kant jitter, can one loop emitter take its body from the
+   operator's own irNUMBER line in incant/setup? What would the operators themselves have to change: nothing?
+3. First cut held to: same-shape matrices, and a number with a matrix. Unequal shapes refuse by name giving both.
+4. The struct (shape and numbers) declared in tok and in groups.ext; what the collector needs for a buffer of
+   doubles that holds no pointers.
+Close with the size again (SEQ 797 said large for packed plus jitter): does the lift change it? No syntax.
+ADDED (Clay, 2026-11-29): say whether the same lift would serve a range as the supplier of elements
+(docs/whatIsARange.md, note c).
+
+DISPATCH (kant topic): replace keeps its place -- a read-only count (from SEQ 789)
+From Clay, 2026-11-27. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go.
+:+ and :% remove the old member and add the new one at the END, so a replaced member loses its place.
+Arguably replace should take the old one's position. Read-only: list every :+ and :% use in the tree,
+and say which would read differently if replace kept the position (pour's each stamp uses :%), and
+which fleet rows would move. No build.
+
+DISPATCH (typesetting topic): typesetting grows its form (docs/typesetGrowsFormRecon.md, SEQ 761; ruled by Tony 2026-11-23)
+From Clay, ruled by Tony. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go. (Popups stroke 0 is done.)
+First step: the measure alone, changing no form; row: the measured height draws every character, one point less
+cuts the last line. Then the passes; then the customers in order: help box, wrapping rows, flow, pages, float.
+
+TO DO (windows topic): after stroke B's watched look (Tony, 2026-11-23). From Clay, ruled by Tony.
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go.
+1. DONE (popups-climb, SEQ 764, bought): a field that is only room is not selectable; the selection climbs.
+2. DESCRIBE TEXT NAMING AN ENTRY (Clod's question 1, stroke B): yes, later, its own small stroke. A help box's
+   describe text that names a dESCRIPTIONs entry shows that entry; otherwise the text as written.
+3. LONG DESCRIPTIONS CUT AT THE BOX (Clod's question 2): fine for now, warning kept. The help box is a first
+   customer for typesetting modifying its form (the resurrection dispatch, piece 3).
+
+DISPATCH (kant topic): registries / warnings, strokes 3-5 -- where defined, the overwrite warning, wARNINGs
+From Clay, 2026-11-22, ruled by Tony on docs/warningsRecon.md (seal 529). SEQ assigned by Clod.
+Strokes 1 (every registry in registries, seal 530) and 2 (tester's noise, seal 531) are done; these three were
+stopped for windows (Tony, 2026-11-22).
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go.
+MODEL: none of this needs Fable 5.2; decide and tell Tony before starting.
+One stroke each, smallest first; stop and report after each.
+
+RULED BY TONY 2026-11-22
+3. WHERE DEFINED: one property per definition recording its file and line (where the entry ends), set when
+   the define runs; readable from kant (=<). No layout change. Name the property and say why.
+4. THE OVERWRITE WARNING (A2, narrowed): when a definition's own name lands on an entry in the same registry
+   with DIFFERENT text, warn, naming the entry, both texts and both places (item 3). Same text (a reload) is
+   silent. The overwrite still happens (last wins). Attributes that are commands never warn.
+   ADDED (Tony, 2026-11-23): a form's own entry hiding a global of the same name ("only this form")
+   is not an overwrite -- a different layer -- and never warns.
+   CONDITION: the eleven intentional overwrites (fixtures, grammar entries) must not warn on every fleet run.
+   Pick the cheaper of (a) a mark on the redefining define saying "on purpose", or (b) a named warning those
+   files turn off (item 5) -- say which and why.
+5. NAMED WARNINGS: a wARNINGs registry holding the 18 literal warnings (11 C++, 7 kant) by name, each on or
+   off, plus one switch for all; refusals stay out of it. The sampler will show it as a list with an on/off
+   show-me per warning (later, not this dispatch).
+   OPEN for Tony with this stroke: tester's stdout still carries the floor's drawSpans trace and stop's lines
+   (fleet rows read them). Lean (Clay): the trace becomes opt-in -- off for show, on for the fleet -- through
+   the same switch mechanism.
+   ADDED (Clod, SEQ 785; Clay): notions 3 and 4 (describe, measuring probes), fieldIndex's statement
+   switches and debug in a body all want an on/off switch. Design ONE switch mechanism before stroke 5
+   builds it for warnings alone.
+ROWS for each item, with negative controls; formsPop and pop.sh as usual.
+
+DISPATCH (forms topic): lighten and darken by a percent -- try on tabForm
+From Clay, 2026-11-23, ruled by Tony. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Tony sends it in chat. Its being here is not a go.
+Try and buy: Tony expects users will tune colours this way until they look just right.
+
+RULED BY TONY 2026-11-23
+- lighten(color, p) mixes the colour toward white by p percent; darken(color, p) toward
+  black. 0 = unchanged, 100 = white / black. Usable wherever a colour is given (a style,
+  a look, a field's own colour). A lightened colour can be stored as a named colour definition
+  (kept as the expression, e.g. tabGreen = lighten(green, 30); Tony, 2026-11-23).
+- Errant: p outside 0..100 is refused by name; a name that is not a colour is refused
+  by name.
+- MEASURE FIRST: say whether anything like this exists already (in kant or the floor).
+- Then: a copy of tabForm (not tabForm itself) with its colours softened, for Tony to
+  look at in a window alongside the original.
+ROWS: known values (lighten(r0 g0 b0, 50) = mid grey; 0 and 100 at the ends), the
+refusals, formsPop and pop.sh as usual.
+REPORT: one plain line first; on its branch for Tony to buy.
+
+/*******************************************************************************
+    Working on but not right now
+*******************************************************************************/
+DISPATCH (kant topic): debug in an action body runs at run time
+From Clay, 2026-11-18, ruled by Tony. SEQ assigned by Clod.
+
+RULED BY TONY 2026-11-18
+- A debug statement in an action body runs when its line runs, every
+  time, not when the body is built. Debug at build time is had by a
+  debug command before the call (it runs during the build when the
+  body is not built yet). Top-level debug is unchanged.
+
+STROKE (on its own branch)
+1. MEASURE FIRST: where debug in a body fires today (the build-time
+   hook), on both roads. Say what the compiled road does with a body
+   holding debug. Stop and report if the cure is more than a small
+   change, or if the compiled road needs more than refusing by name
+   or falling back to the interpreted copy.
+2. Build: debug in a body becomes a run-time statement.
+3. Errant: a debug in a body that never runs does nothing; a debug in
+   an if arm not taken does nothing.
+4. Rows: a body with debug fires it at its line, on each of two calls,
+   and not at build; a debug command before the first call still
+   fires during the build; top-level debug unchanged; the compiled
+   road's reading, as measured.
+
+REPORT
+One plain line first. The canary and the anchors line. On its branch
+for Tony to buy.
+
+
+/*******************************************************************************
+    Forms work
+*******************************************************************************/
+Looking at colorList incantation makes me think, if a color had a description attribute (name to be determined) would not need to use the dESCRIPTIONs defined therein. In any case, whether or not we use dESCRIPTIONs, how to deal with a user defining a new color or a new color placeholder? Maybe let colorList allow user to change or set the color description by changing its text, which becomes an interesting design problem because the text is poured in. Can we modify the pour to set an action or trigger to make the field poured into editable; and then save the edit? Can it be done without adding a bunch of complexity to the pour mechanism? Maybe use a popup set in an attribute in clRows, triggered by selection, so the pour need not be aware.
+
+
+/*******************************************************************************
+    Clean up work
+*******************************************************************************/
+Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-filler pieces as you proposed. Sort every .twk/.rtn file (and GUI/) into four piles: floor, kant now, kant once the engine grows (blocker named), dead. Classify method by method for the five large files. Piece 1 first: the scripted whole-tree caller census for every extern and method, plus a sampled run of tester and the speed loop to name the hot paths by measurement. Pieces 2–4 in any order; piece 5 (jitEmitters, measure, GUI/, then the order of attack, smallest and safest first) last. Each piece commits its own section of one docs/ file. No edits. Fable throughout.
+
+/*******************************************************************************
+    Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
+*******************************************************************************/
+DOCKETED FOR CLAY, 2026-11-28 afternoon (no SEQ: nothing built). Tony's ask after his look at the typesetting tests.
+ONE PLAIN LINE: nothing broke; Tony looked at 20 pictures of the typesetting tests, found that too many, and asked for
+   one form that shows it all; it is docketed, not started, and needs your write-up. GO 1 (group 4) starts when he says.
+WHAT TONY ASKED FOR (his words, shortened): cram all of it into one long input text poured into a form field that can
+   almost but not quite hold it, or a form with a few fields to pour the text across; and a plain text field showing
+   the same text WITHOUT any typesetting, so the typesetting code and what it produces sit side by side in one form.
+   Not now.
+WHAT I KNOW (read, not measured): the rules to cover are the ones typesetT, passageT, runLookT, italicT and textT pin
+   (paragraphs, runs, nesting, {{, unknown style, the space rules, inserts, registry inserts, align, valign, clipping).
+   "Almost holds it" is TY-9's behaviour today: what fits is drawn and the field is named in a warning.
+OPEN, for you and Tony:
+   1. Showing a text as written: drawText typesets every field that holds its own string, and I know of no attribute
+      that turns that off. It needs one (or the text escaped with {{, which would not be the same text). A ruling.
+   2. Pouring across a few fields is typesetting plan step 4 (flow across frames), not built. One field is buildable
+      today; the several-field version waits for step 4 or for source / pour.
+   3. Whether it replaces any of today's rows (my lean: no, it is a thing to look at; the rows stay).
