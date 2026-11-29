@@ -56,14 +56,41 @@ With setFrame itself marked (group 5) the frames are not printed and BN-4 differ
 How wide (measured 2026-11-29): tester does not call parser(Start). Seven fleet fixtures do; only baselineTestsNew
 reaches a marked body.
 
-Not measured: why kantGrammar's rule actions are not read after parser(Start) (a guess, graded as a guess: they are
-action bodies read at first use, and after parser(Start) a first use is read by the generated parse methods, which do
-not read them as incant/grammar's interpreted rules do); whether the order of the includes matters.
-Measured by this file: a marked body BUILT before parser(Start) still runs after it (nrA, the control line).
+MEASURED 2026-11-29 (SEQ 811, the recon; read-only, nothing built). TWO causes, both the same kind: parser() installs
+a parse method on nodes the two grammars share, and the node then answers differently everywhere.
 
-NEXT: OPEN
-  A measurement first: which read fails, kantGrammar's rule action or the marked body's own text, and on which road
-  that read is made after parser(Start). Then a ruling: cure it, or say that parser(Start) and the newRoad mark are
-  not used in one process (the generated parse methods are the older experiment; the mark is scaffolding).
+CAUSE 1, the one this file shows. The old grammar's Token names the Operators registry as a term, so setParseWalk
+(Generate.rtn, the isBIN || isREGISTRY arm) gives the REGISTRY ITSELF a method and raises hasNewParse on it. Read
+through a holder taken before parser ran: Operators methoD 0 -> 1, hasNewParsE 0 -> 1 (UnaryOPS the same under
+parser(Start)). After that, naming Operators in kant code yields nothing: Operators["seq"] reads nothing, and so does
+Operators.listLengtH; the same reads through the holder are right. kantGrammar's actions say Operators["..."] 16
+times, so STARt builds an instruct whose first entry is its own local `op` and testOP refuses it (the line above).
+  One variable at a time: 122 parser roots tried singly. The 24 that break nrB are exactly the roots that reach
+  Token; the eight rules only they generate are ExpressioN Token InvokeArg Parens Braced PrintField PrintXP StringXP.
+  The names kantGrammar borrows (ANYtoken NamE NumbeR QuotE SemI GrouP followedBy PRINTing DEFINing define) are each
+  harmless as a root. Bodies already built are not the problem: an old-road action built before parser and called
+  after it fails the same way at its Operators read.
+  Control: a scratch copy of kantGrammar reading Operators through a holder taken at load (16 reads respelled, 4
+  lines added). With it this file prints "NR ran, x is 6".
+
+CAUSE 2, behind the first (seen only with cause 1 out of the way; baselineTestsNew then refuses setFrame at
+"REFUSED return -- a keyword inside an expression"). After parser(Start), kantGrammar's RETURn, BREAk, CONTINUe,
+RETURNVALUe, Do, the FOr shapes and ELSEIf no longer match, called by name on their own text; If, WHILe, ITERATe,
+PRINt, CERr, COUt and SEARCh still build the same tree. By single root: the old BrancheS bin alone (4 rules) breaks
+RETURn; the old statement rules (WardeD and the 12 roots that reach it) break Do, FOr and ELSEIf as well.
+NOT ISOLATED: which step fails at the keyword, and why if and while survive when do, for and or do not.
+
+ORDER. Built before parser, called after: runs (nrA). kantGrammar loaded before parser, body built after: fails
+(this file). kantGrammar loaded AFTER parser(Start): not reachable today -- include(utilities) itself stops after
+parser(Start) ("REFUSED GrouP -- parseLoop: no parse method is installed on the defining rule", then ABANDONED).
+
+NEXT: BEST GUESS  (not a recommendation; a ruling comes first: cure, or keep parser() and the mark apart)
+  Candidate A, kantGrammar only: read Operators through a holder taken at load. Measured to cure cause 1; does
+    nothing for cause 2, so by itself it does not turn BN-4 green. Grade: measured, partial.
+  Candidate B, C++, one seat: setParseWalk stops installing a method on a node that is not a rule's own (a registry,
+    a Keywords entry), or the reader of a name stops firing one. Would cover both causes if cause 2 is what it
+    looks like. Grade: a guess; cause 2's step is not isolated, and all seven parser(Start) fixtures run through
+    that seat. What promotes it: isolating cause 2's step. What kills it: the generated Token needing the
+    registry's own method to match an operator.
   Taken: the third line prints "NR ran, x is 6" and baselineTestsNew BN-4 is green again.
   Not taken (today): the third line is followed by a REFUSED line and nrB prints nothing.
