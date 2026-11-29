@@ -203,3 +203,19 @@ OPEN, for you and Tony:
    2. Pouring across a few fields is typesetting plan step 4 (flow across frames), not built. One field is buildable
       today; the several-field version waits for step 4 or for source / pour.
    3. Whether it replaces any of today's rows (my lean: no, it is a thing to look at; the rows stay).
+
+ADDED 2026-11-29 (Clod, at the shutdown; Tony's words in chat, still docketed, not ruled, not built):
+TONY: "belay my order on needing a plain text version of typesetting text. Instead I am thinking to use a variation on
+   typeset action. Say given {someStyle} to apply in the text print someStyle in the style except using a default style
+   text color. Same with {someField that injects its text} and {someField that fires its action} both those would show
+   the field tag in a distinct text color so a user can visually pick out the typeset commands and the typesetting
+   then happens accordingly unchanged."
+So OPEN item 1 above (an attribute to draw a text unread) is no longer wanted.
+CLOD'S NOTES (said to Tony the same day; not measured):
+   1. It is better than the twin: one field, and each command sits where it acts.
+   2. "Unchanged" holds for the styles, not for the layout: the names take room, so lines break in other places and
+      the field fills sooner than the real text does. It is a view to learn from, not a proof of the real page.
+   3. To settle: how a run's end is shown (the closing brace, or nothing); whether an action-firing field still fires;
+      what {{ and an unknown style show; the command colour as a name a look can set.
+   4. The simplest rule that covers nesting: draw the command as written, braces included, in the command colour.
+   5. Seat: a switch on the field read by typeset (one more value in its request), not a second action.

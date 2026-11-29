@@ -59,7 +59,7 @@ Not typesetting
     8  The float (RULED, not built; Tony, 2026-11-19): an inserted field is inline by default; float=right / float=left on the
        inserted field takes it out of the line and lets the text run beside it; gap= is the space between them; keep-out boxes are
        the areas the text runs around.
-    9  DOCKETED, not ruled, not built (Tony, 2026-11-28): ONE SHOW FORM for typesetting -- a long text using every rule the tests pin, poured into a field that almost holds it (or across a few fields: needs step 4), beside a plain field showing the same text as written. Open: no way exists yet to draw a text unread; firstLight's words is today's only specimen.
+    9  DOCKETED, not ruled, not built (Tony, 2026-11-28): ONE SHOW FORM for typesetting -- a long text using every rule the tests pin, poured into a field that almost holds it (or across a few fields: needs step 4), beside a plain field showing the same text as written. Open: no way exists yet to draw a text unread; firstLight's words is today's only specimen. BELAYED IN PART (Tony, 2026-11-29, his words to Clod; still docketed, not ruled): no plain-text twin; instead a variation on typeset that also draws each command where it acts, in a distinct default colour -- {someStyle} prints the style's name in that style but the command colour, an injecting field and an action-firing field print their tag in it -- and typesets the rest unchanged. Clod's notes are in IncantForms/WorkingOn/parked, Docketed notes.
 Steps 1 to 3 are forms step 7. This file becomes its own topic when they open.
 
 /*****************************************************************************
