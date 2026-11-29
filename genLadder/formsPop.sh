@@ -1715,8 +1715,71 @@ for _mgB in "pourT pt 60 1" "styleScopeT ss 20 0" "styleMergeT sm 60 1" "lookT l
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m4x $(cmp -s "$T/m4.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m4.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "0 same same"; fi
 done
 _ofeq "the seven reach what firstLight does not (anti-vacuity, each more than 0): pourT each outside a poured field / lookT a placeholder no look holds / styleScopeT a style not held / looksByNameT a held form under a look its list lacks, a look the list lacks" "$([ "$(grep -c 'names each outside a poured field' "$T/pt.e")" -gt 0 ] && echo each || echo none) $([ "$(grep -c 'and no look holds it' "$T/lk.e")" -gt 0 ] && echo noLook || echo none) $([ "$(grep -c 'its style is not held' "$T/ss.e")" -gt 0 ] && echo notHeld || echo none) $([ "$(grep -c 'is held under the look' "$T/lb.o")" -gt 0 ] && echo heldUnder || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/lb.e")" -gt 0 ] && echo lacks || echo none)" "each noLook notHeld heldUnder lacks"
-#  the row 'utilities marks exactly the eight' is retired by mapping to this one
-_ofeq "utilities marks exactly the eleven: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "11 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles resolveLook setLook tsBoxWarn typeset "
+echo "-- full monty step 3, group 5: setFrame, placeForm, redrawForm on the new road (montyNewT and four more old-road twins; four fixtures for the paths firstLight never reaches)."
+#  GO 3 (Clay, agreed by Tony 2026-11-29; SEQ 810, assigned by Clod). The three bodies are marked newRoad in incant/utilities. None has a filtered
+#  for loop, so nothing is respelled and the twins differ from utilities' text by the mark alone. Counts in show(firstLight): setFrame 2 (the form,
+#  and the form its inside field holds), placeForm 1, redrawForm 1.
+#  BEFORE MARKING (measured, isGrouP read before and after a show): none of the three calls through a declared holder (their callees setFrame,
+#  frameWhole, copyDeep, copyOf, framePart, setLook, pourPlan, fitHeight, mergeStyles, cardsPick, selectionPick, describePick, popupEachOn,
+#  frameMembers, drawWalk all read 0; new, openPDF and closePDF are commands). setFrame reads a subscript on two declared fields, sfChain and
+#  formFrames; both are lists, not holders (0 before and after). lkLook is a declared holder after a show, and is only read and written with a
+#  star here, never subscripted or called.
+#  WHAT firstLight NEVER REACHES. setFrame: the two request refusals (no form; a frame lacking a part), the form that holds itself, a formFrames
+#  entry for the top field, the early return after a refused look. placeForm: a field written form:=aForm directly (firstLight's inside names a
+#  field that holds the form), and a held layout that comes back empty. redrawForm: nothing laid out, no PDF written. They are read on the new
+#  road through reframeT and frameStoreT (pop.sh's fixtures, run here unarmed and armed), formNestT and looksByNameT (their own rows above).
+#  H7 (redrawForm's mark taken off in utilities, committed file, measured): montyNewT's redrawForm row and the witness rows that want redrawForm
+#  fail by name; the PDF rows hold.
+_m5Run () {                     # _m5Run <fixture>: as _mgRun, and sets _m5Counts "frame place redraw"
+    _mgRun "$1"
+    _m5Counts="$(grep -c '^NEWROADCALL setFrame$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL placeForm$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL redrawForm$' "$T/mg.e" | tr -d ' ')"
+}
+_m5Run montyNewT
+_ofeq "montyNewT (group 5) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise $([ "$_mgPdf" = "$_mgNewPdf" ] && echo same || echo differs)" "0 1 0 same"
+for _mgB in "setFrame 1 2" "placeForm 2 1" "redrawForm 3 1"; do
+    set -- $_mgB
+    _mgN=$(echo "$_m5Counts" | awk -v c="$2" '{print $c}')
+    if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
+    else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
+done
+_m5Run montyOld5T
+_m5G4="$(grep -c '^NEWROADCALL resolveLook$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL mergeStyles$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL setLook$' "$T/mg.e" | tr -d ' ')"
+_ofeq "montyOld5T exit / sentinel / the old copies answered: new-road calls frame place redraw / group 4's three still on the new: resolve merge look" "$_mgx $_mgSent / $_m5Counts / $_m5G4" "0 1 / 0 0 0 / 16 16 2"
+_ofeq "montyOld5T THE MILESTONE CHECK: firstLight's PDF with group 5's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+for _mgB in "montyFrameOldT setFrame 0_1_1" "montyPlaceOldT placeForm 2_0_1" "montyRedrawOldT redrawForm 2_1_0"; do
+    set -- $_mgB
+    _m5Run "$1"
+    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls frame place redraw" "$_mgx $_mgSent / $_m5Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
+    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
+done
+_mgDrift=0
+for _mgB in setFrame placeForm redrawForm; do
+    [ -n "$(_mgBody incant/utilities $_mgB)" ] && [ "$(_mgBody incant/utilities $_mgB)" = "$(_mgBody "$(ip montyOld5T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
+done
+for _mgB in "montyFrameOldT setFrame" "montyPlaceOldT placeForm" "montyRedrawOldT redrawForm"; do
+    set -- $_mgB
+    [ "$(_mgBody incant/utilities $2)" = "$(_mgBody "$(ip "$1")" $2)" ] || _mgDrift=$((_mgDrift+1))
+done
+_ofeq "group 5's twins: their six copies are utilities' bodies, the mark aside (copies that differ or are missing)" "$_mgDrift" "0"
+_ofeq "group 5's three bodies hold no filtered for loop in either spelling, so nothing was respelled (loops counted in utilities' three)" "$(for _mgB in setFrame placeForm redrawForm; do _mgBody incant/utilities $_mgB; done | grep -c '^ *for ' | tr -d ' ')" "0"
+#  the paths firstLight never reaches. <fixture> <alarm> <capture above, or - to run it unarmed here> <wants placeForm and redrawForm: 1 or 0>
+for _mgB in "formNestT 60 nf 1" "looksByNameT 60 lb 1" "reframeT 30 - 0" "frameStoreT 60 - 1"; do
+    set -- $_mgB
+    _m5base="$3"
+    if [ "$3" = "-" ]; then
+        INCANT_NOVIEW=1 perl -e 'alarm '"$2"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m5b.o" 2> "$T/m5b.e"; _m5base=m5b
+        INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm '"$2"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m5.o" 2> "$T/m5.e"; _m5x=$?
+    else
+        INCANT_NEWROAD_CALLS=1 perl -e 'alarm '"$2"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m5.o" 2> "$T/m5.e"; _m5x=$?
+    fi
+    cp "$T/m5.o" "$T/m5.$1.o"; cp "$T/m5.e" "$T/m5.$1.e"
+    _m5F=$(grep -c '^NEWROADCALL setFrame$' "$T/m5.e" | tr -d ' '); _m5P=$(grep -c '^NEWROADCALL placeForm$' "$T/m5.e" | tr -d ' '); _m5R=$(grep -c '^NEWROADCALL redrawForm$' "$T/m5.e" | tr -d ' ')
+    if [ "$_m5F" = "0" ] || { [ "$4" = "1" ] && { [ "$_m5P" = "0" ] || [ "$_m5R" = "0" ]; }; }; then echo "  FAIL  $1 setFrame, placeForm or redrawForm NEVER RAN ON THE NEW ROAD (setFrame $_m5F, placeForm $_m5P, redrawForm $_m5R): its rows measured the old road"; fail=1
+    else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed" "$_m5x $(cmp -s "$T/m5.o" "$T/$_m5base.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m5.e" | cmp -s - "$T/$_m5base.e" && echo same || echo differs)" "0 same same"; fi
+done
+_ofeq "the four reach what firstLight does not (anti-vacuity, each more than 0): reframeT a request with no form, a frame lacking a part / formNestT a form that holds itself, a field written form:=aForm directly / frameStoreT the top field laid out from its formFrames entry / looksByNameT a refused look, nothing laid out by redrawForm" "$([ "$(grep -c 'its request holds no form' "$T/m5.reframeT.e")" -gt 0 ] && echo noForm || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m5.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'holds itself, directly or through another form' "$T/m5.formNestT.e")" -gt 0 ] && echo itself || echo none) $([ "$(grep -c ' form:=descriptions;$' "$(ip formNestT)")" -gt 0 ] && echo direct || echo none) $([ "$(grep -c '^firstLight x=300 y=450 w=1200 h=800' "$T/m5.frameStoreT.o")" -gt 0 ] && echo store || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/m5.looksByNameT.e")" -gt 0 ] && echo refusedLook || echo none) $([ "$(grep -c '^redrawForm: nothing laid out for' "$T/m5.looksByNameT.e")" -gt 0 ] && echo nothingLaid || echo none)" "noForm lacks itself direct store refusedLook nothingLaid"
+#  the row 'utilities marks exactly the eleven' (itself the mapping of 'the eight') is retired by mapping to this one
+_ofeq "utilities marks exactly the fourteen: newRoad bodies named" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep '^    [A-Za-z]* newRoad code={' incant/utilities | awk '{print $1}' | sort | tr '\n' ' ')" "14 drawBorder drawFill drawImage drawKids drawText drawWalk mergeStyles placeForm redrawForm resolveLook setFrame setLook tsBoxWarn typeset "
 if [ "$green" -lt 1 ]; then
     echo "FORMS POP FAILED -- ZERO green checks were recorded."
     echo "  That is not 'everything failed'. It is almost certainly a HELPER that"

@@ -1,0 +1,37 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    redrawForm code={
+        rdReq := argument;
+        rdLaid := setFrame(argument);
+        rdGot = 0;
+        if *rdLaid.listLengtH;     rdGot = 1;
+        if rdGot == 0;
+            cerr "redrawForm: nothing laid out for" argument.taG "-- no PDF written":;
+            return;
+        pageReq :% copyOf(*rdReq["path"]);
+        pageReq :% copyOf(*rdLaid["width"]);
+        pageReq :% copyOf(*rdLaid["height"]);
+        pageReq.form := *rdLaid;
+        openPDF(pageReq);
+        drawWalk(*rdLaid);
+        closePDF(pageReq);
+        return *rdLaid;
+        };
+    ;
+search MontyOld Utilities list;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyRedrawOldT -- full monty step 3, group 5 (2026-11-29, SEQ 810): setFrame, placeForm and redrawForm are marked newRoad in incant/utilities.
+
+One of four twins beside montyNewT (group 1's file, which shows firstLight as it is). Each puts a registry of OLD-ROAD
+copies (the same bodies, unmarked) ahead of Utilities before the first show: montyOld5T copies all three,
+montyFrameOldT, montyPlaceOldT and montyRedrawOldT one each. None of the three bodies has a filtered for loop, so the
+copies differ from utilities' text by the mark alone. The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS
+and reads, per run: how many calls of each body went through the new-road reader (setFrame 2, placeForm 1,
+redrawForm 1, or 0 where its old copy answered), and the PDF with its dates and trailer ID blanked. Every run's PDF
+must be the same bytes. A count of 0 where a call is wanted fails by name: that run measured the old road. The harness
+also checks that each copy here is still the text of utilities' body, the mark aside.
