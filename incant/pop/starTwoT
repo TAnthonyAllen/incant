@@ -1,0 +1,29 @@
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search reset stack Grokking;
+register(FORMs);
+search FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    s2Form window x=0 y=0 width=300 height=200 down fill:=pageFill
+        s2Head height=20;
+        s2Star down="*" height=60
+            s2One height=20;
+            s2Two height=10;
+        s2Foot height=20;
+    ;
+register(StarTwoT);
+search StarTwoT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    s2Req form:=s2Form;
+    s2Run code={
+        s2L := setFrame(s2Req);
+        tsfLine(*s2L);
+        };
+    ;
+print "S2 BEFORE":;
+s2Run();
+print "S2 AFTER":;
+cerr "STARTWOT SENTINEL":;
+stop();
