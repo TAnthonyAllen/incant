@@ -11,6 +11,7 @@ agenda is better kept by missing primitive than by language. The parking line is
 ## Tony's steal list (2026-11-27): DIRECTION, not ruled, not built
 
 - **APL:** `+ - * /` and `+= -= *= /=` work on whole matrices; an interpreted arm AND a jitter arm (he agreed to both).
+  Ranges, the selection such arithmetic would walk: `docs/whatIsARange.md` (Tony, 2026-11-29; direction, not ruled).
 - **Messages:** merge listening and messaging, as the first step toward object-oriented kant; extend later or not.
 - **Prolog:** only the matching: rules applied to fields instead of input text; no general inference machine.
 - **Forth:** features item 40 stands.

@@ -48,7 +48,7 @@ Clod's fixit incantations waiting: 32 (oldest: defineCapture, since 2026-10-02)
 | `Topics/typesetting` | 118 / 120 | sub-topic of forms until forms step 7. |
 | `Topics/cleanup` | 75 / 120 | clean up; the recorded census and split dispatches. |
 | `Topics/documentation` | 120 / 120 | lookup with no index; the documenter; the goal, IBkant, and its skeleton. |
-| `Topics/features` | 79 / 80 | the parking list; not a session topic. |
+| `Topics/features` | 80 / 80 | the parking list; not a session topic. |
 | `Topics/fieldIndex` | 61 / 80 | the virtual OS: an inverted field lookup, where defined / used, statement switches; parked, not ruled. Step 0 done: docs/fieldIndexRecon.md. |
 | `Topics/measuring` | 51 / 80 | measuring notes; not a session topic. |
 
