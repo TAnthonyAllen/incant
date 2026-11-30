@@ -1,47 +1,56 @@
 /*****************************************************************************
-	This is the tester incantation. It is a working file for testing new features
-    under development so it changes when there is a new feature in the works.
+	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
-include(utilities);
-include(unitTests);
-search reset stack Grokking;
-search Utilities UnitTests list;
-
-registry(cOMMANDs);
-registry(TestStuff);
+windows = 1;
+show(colorList);
+register(dESCRIPTIONs);
 define
-    invokeTEST code={ print "invokeTEST:" taG "=" argument:; return argument; };
-    targetEntry;
-    /*****************************************************************************
-        getTarget checks to see if target is leading edge of an instruction chain
-        and if it is returns the chain as target, otherwise returns just target
-    *****************************************************************************/
-    getTarget code={
-        argument    :. flaG;
-        result  +% targetEntry;
-        result  +% argument;
-        result  :. flaG;
-        result  = 2;
-        targetEntry     := copyOf(result);
-        targetEntry2    := result;
-        $$targetEntry;
-        return  result;
-        };
-    assessReturn code={
-        result = getTarget(invokeTEST);
-        if result.flaG; print "result flaG is set":;
-        else            print "result flaG NOT set":;
-        if *targetEntry.flaG;   print "embedded copy of result flaG is set":;
-        else                    print "embedded copy of result flaG NOT set":;
-        if *targetEntry2.flaG;  print "embedded bare result flaG is set":;
-        else                    print "embedded bare result flaG NOT set":;
-        result  = *targetEntry;
-        if result.flaG; print "result flaG is set":;
-        else            print "result flaG NOT set":;
-        $$targetEntry;
-        };
+    waPick="waPick: a click here opens the Pick popup under it.";
+    waSure="waSure: a click here opens a modal popup.";
+    waTally="waTally: counts the clicks it gets.";
+    waHeld="waHeld: this field holds another form.";
+    wbOne="wbOne: the first field of window B.";
     ;
-
-assessReturn();
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs;
+define
+    waN = 0;
+    waCount code={
+        waN += 1;
+        waT = string $"Clicks counted: " waN$;
+        waF := waHost["waTally"];
+        *waF = waT.texT;
+        cout "=== watch: waTally counted" waN "===":;
+        };
+    waPickIt code={ popupPick(argument); };
+    waOk code={ popupOk(argument); };
+    waNo code={ popupCancel(argument); };
+    waPop window x=0 y=0 width=200 height=130 down fill:=pageFill font:=bodyFont title="Pick"
+        wpApple="apple" text height=30 onClick:=waPickIt;
+        wpPear="pear" text height=30 onClick:=waPickIt;
+        wpOk="OK" text height=30 align=center border onClick:=waOk;
+        wpNo="Cancel" text height=30 align=center border onClick:=waNo;
+    waModal window modal=1 x=0 y=0 width=220 height=80 down fill:=pageFill font:=bodyFont title="Modal"
+        wmMsg="Window A ignores clicks now." text height=40;
+        wmNo="Close" text height=30 align=center border onClick:=waNo;
+    waInner window x=0 y=0 width=300 height=80 down fill:=wall font:=bodyFont
+        wiText="text inside the held form" text height=30;
+        wiRoom height=40;
+    waHost window x=520 y=60 width=340 height=470 margin=10 down fill:=pageFill font:=bodyFont title="Watch A"
+        waPick="Pick: click me" text height=36 border popup:=waPop;
+        waSure="Modal: click me" text height=36 border popup:=waModal;
+        waTally="Clicks counted: 0" text height=36 border onClick:=waCount;
+        waEmpty height=50 border
+            waRoom height=30;
+        waHeld form:=waInner height=90;
+        waHelp describe="Select a field: its description shows here." text height=90 border;
+    wbHost window x=880 y=60 width=300 height=220 margin=10 down fill:=pageFill font:=bodyFont title="Watch B"
+        wbOne="B one" text height=36 border;
+        wbTwo="B two" text height=36 border;
+        wbHelp describe="Window B's own help box." text height=90 border;
+    ;
+search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
+show(waHost);
+show(wbHost);
 stop();
