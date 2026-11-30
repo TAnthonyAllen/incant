@@ -3324,6 +3324,12 @@ decision it asks of Tony, in one sentence.
   report.**
 This widens the tester paragraph below (Clod adds a scaffold, leaves his lines alone) to tester as a whole.
 
+⚠⚠ **TESTER IS CLOD'S; `IncantForms/WorkingOn/scratch` IS TONY'S. Tony, standing, 2026-11-30.** Clod works in tester and
+Tony reads it to see what is in the works; Tony works in scratch and Clod reads it. **Neither writes in the other's
+file.** Both stay tracked and commit with routine work (scratch under Tony's name, as his other WIP does); a failing
+line in scratch is not a finding unless Tony asks. Where a paragraph below says tester is shared, or that Tony marks
+lines in it for Clod, read it as dated: it was true until this ruling.
+
 ⚠⚠ **`IncantForms/WorkingOn/tester` IS TRACKED, IT COMMITS WITH ROUTINE WORK, AND CLOD MAY
 WRITE IN IT. Tony, 2026-09-22: "tester can be committed when you are committing."** This
 **reverses SEQ 105 R4 (2026-09-01)**, which gitignored it; the ignore entry is **removed**, not

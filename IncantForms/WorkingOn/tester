@@ -1,10 +1,8 @@
 /*****************************************************************************
-	This is the tester incantation. It is a working file for testing new features
-    under development so it changes when there is a new feature in the works.
-    Today (2026-11-25, SEQ 777, popups stroke 6): the watched run -- colorList, Watch A and Watch B in real windows; the
-    steps are in Clod's report of that day and in the note just below stop(). The reopen test it replaced is parked there too.
-    Below stop(): what tester is, then Clod's probes still parked (SEQ 726). Cleared 2026-11-22 (Tony): colorListHand,
-    Clod's sampler and G3 specimens, Tony's show test -- all in git history.
+	This is the tester incantation. It is Clod's working file (Tony, 2026-11-30): what Clod is trying out sits here,
+    and Tony reads it to see what is in the works. Tony's own working file is IncantForms/WorkingOn/scratch.
+    Today: the watched run of 2026-11-25 (SEQ 777, popups stroke 6) -- colorList, Watch A and Watch B in real windows.
+    Below stop(): short notes only. What was parked there until 2026-11-30 is in git history (29771b59 has it whole).
 *****************************************************************************/
 Start();
 windows = 1;
@@ -60,174 +58,23 @@ show(waHost);
 show(wbHost);
 stop();
 
-THE WATCHED RUN, POPUPS STROKE 6 (Clod, 2026-11-25, SEQ 777). Three windows open: Colors at the left, Watch A in the
-middle, Watch B at the right. What to click and what to see is
-in docs/popupsRecon.md, section 7. The forms are defined with Utilities OFF the search list and shown with it ON: with
-Utilities searched at the define, popup:=waPop was bound to utilities' own popup action (one name, one field) and every
-popup:= opened the last form written.
+WHAT TESTER IS (since 2026-11-30, Tony)
+tester is Clod's working incantation. Whatever Clod is trying out sits above stop(), so it changes often and is only as
+finished as the work in flight. Tony reads it and does not write in it; his own working file is
+IncantForms/WorkingOn/scratch, which Clod reads and does not write in. Both are tracked and commit with routine work.
+Above stop() is live and below it is dead: nothing below this line is parsed.
 
-PARKED 2026-11-25 (Clod): the reopen test that was above stop() until today:
+THE WATCHED RUN ABOVE (2026-11-25, SEQ 777, popups stroke 6). Three windows open: Colors at the left, Watch A in the
+middle, Watch B at the right. What to click and what to see is in docs/popupsRecon.md, section 7. The forms are defined
+with Utilities OFF the search list and shown with it ON: with Utilities searched at the define, popup:=waPop was bound to
+utilities' own popup action (one name, one field) and every popup:= opened the last form written.
+windows = 1 opens a form written window in a real window; without it, the PDF. Under INCANT_NOVIEW=1 nothing opens.
+
+THE FULL MONTY'S SHAPE (Topics/kant, the plan), for when the watched run leaves:
     Start();
-    windows = 1;
-    show(tabForm);
-    search FORMs cOLOr fONTs sTYLEs;
-    register(FORMs);
-    define
-        reopenClick code={ show(tabForm); };
-        reopener window x=100 y=400 width=220 height=60 fill:=pageFill title="Reopen"
-            again="Click here to open tabForm again" border align=center valign=center onClick:=reopenClick;
-        ;
-    show(reopener);
     show(firstLight);
     stop();
 
-THE REOPEN TEST (Clod, 2026-11-23, SEQ 755). Tony's three lines here were show(tabForm); show(tabForm); show(firstLight);
-and all three opened at once: a show returns at once and the windows only come alive when the script ends (W1), so no
-statement can wait for a close. To close a window and open it again in one run, something must run AFTER the close:
-the small Reopen window above has one button whose click shows tabForm again. Drag tabForm bigger, close it, click the
-button: tabForm should come back at the size and place it was closed at. The program ends when the last window closes.
-
-PARKED 2026-11-23 (Clod, windows stroke 5, the watched run): tester's line until today was
-    show(colorList);
-Put it back above stop() in place of the two window lines when the watched run is over. For firstLight's watched run,
-change show(tabForm) to show(firstLight). windows = 1 opens a form written window in a real window; without it, the PDF.
-
-WHAT TESTER IS
-tester is the shared working incantation: Tony and Clod both use it to try out whatever feature is in the works, so what
-sits above stop() changes often and is only ever as finished as the work in flight. It is tracked in git and commits under
-Tony's name like any of his WIP files. It is not a scratch file (incant++ is the only one of those).
-
-WHAT IT DOES TODAY
-It shows the colorList form, nothing more: a poured form (down="*" pour:=cOLOr, SEQ 741).
-    Start();           fire the Start rule (still the old-grammar version).
-    show(colorList);   look colorList up by name and draw it.
-    stop();            stop reading. Nothing below this line is parsed.
-
-HOW show DOES IT
-show is a bootstrap in incant/setup. On its first call it loads utilities, then hands the work to the real worker,
-showForm. showForm finds the form by name in the stash (registry sTASh, built from the hand-kept list in
-incant/stashList), lays out a copy of it with setFrame (the form's own definition is never changed), draws that copy to
-IncantForms/PDF/output.pdf, and, with the viewer properties field on (the default), opens output.pdf in the system viewer
-in the background. show puts the search list back the way it found it and returns nothing.
-
-HOW TO USE IT
-Above stop() is live and below it is dead, so moving lines across stop() turns them on and off. When Tony and Clod are
-both working in tester, each moves the other's in-progress work below stop() rather than deleting it, and each looks
-over tester to see what the other is up to. Anything parked below this note is someone's work waiting its turn.
-
-CLOD'S PROBES, SEQ 726 (2026-11-21), parked for Topics/forms G3. Each ran from the repo root as its own file (copy a block out above stop() alone,
-or into a scratch file; INCANT_NOVIEW=1). Results: rowProbe -- rA (height on crossing) refuses pValue / and lays out one row; rB (height on the row) lays out 4 rows of 2.
-cheatProbe -- cases 1 and 2 print CHEAT (a body, and utilities' own redrawForm); its case 3 was a bad top-level spelling, replaced by d3. d3_control and d3_cheat --
-identical layouts: CheaT defined but not on the search list leaves the real setFrame untouched.
-
----- rowProbe ----
-Start();
-include(unitTests);
-include(utilities);
-search reset stack Grokking;
-register(RowP);
-define
-    rA="s" height=200 width=250 x=100 y=100 down=*
-        rRow across=2
-            crossing height=50;
-    rB="s" height=200 width=250 x=100 y=100 down=*
-        rRow2 across=2 height=50
-            crossing2;
-    rAreq form:=rA;
-    rBreq form:=rB;
-    rpRun code={
-        rpA := setFrame(argument);
-        print "RP" argument.taG:;
-        tsfLine(*rpA);
-        print "RPEND" argument.taG:;
-        };
-    ;
-search RowP UnitTests Utilities list;
-rpRun(rAreq);
-rpRun(rBreq);
-cout "SENTINEL":;
-stop();
-
----- cheatProbe ----
-Start();
-include(unitTests);
-include(utilities);
-search reset stack Grokking;
-register(CheaT);
-define
-    setFrame code={
-        cout "CHEAT setFrame on" argument.taG:;
-        return 0;
-        };
-    ;
-register(CheatP);
-define
-    cA x=0 y=0 width=200 height=100 down
-        one;
-        two;
-    cAreq form:=cA path="/tmp/incantTest.pdf";
-    cpRun code={
-        cpA := setFrame(argument);
-        print "CP direct" argument.taG:;
-        };
-    ;
-search CheatP UnitTests Utilities list;
-cout "--- 1: direct call from a body":;
-cpRun(cAreq);
-cout "--- 2: through utilities' redrawForm":;
-redrawForm(cAreq);
-cout "--- 3: Utilities.setFrame is still the real one":;
-search CheatP UnitTests Utilities list;
-cpLaid := Utilities.setFrame(cAreq);
-tsfLine(*cpLaid);
-cout "SENTINEL":;
-stop();
-
----- d3_control ----
-Start();
-include(unitTests);
-include(utilities);
-search reset stack Grokking;
-register(CheatP);
-define
-    cA x=0 y=0 width=200 height=100 down
-        one;
-        two;
-    cAreq form:=cA;
-    realRun code={
-        rrA := setFrame(argument);
-        tsfLine(*rrA);
-        };
-    ;
-search CheatP UnitTests Utilities list;
-realRun(cAreq);
-cout "SENTINEL":;
-stop();
-
----- d3_cheat ----
-Start();
-include(unitTests);
-include(utilities);
-search reset stack Grokking;
-register(CheaT);
-define
-    setFrame code={
-        cout "CHEAT setFrame on" argument.taG:;
-        return 0;
-        };
-    ;
-register(CheatP);
-define
-    cA x=0 y=0 width=200 height=100 down
-        one;
-        two;
-    cAreq form:=cA;
-    realRun code={
-        rrA := setFrame(argument);
-        tsfLine(*rrA);
-        };
-    ;
-search CheatP UnitTests Utilities list;
-realRun(cAreq);
-cout "SENTINEL":;
-stop();
+IN GIT HISTORY, not here (git show 29771b59:IncantForms/WorkingOn/tester): the reopen test (SEQ 755: a small Reopen
+window whose click shows tabForm again, since a show returns at once and nothing can wait for a close); how show does
+its work; Clod's four probes of SEQ 726 (rowProbe, cheatProbe, d3_control, d3_cheat).
