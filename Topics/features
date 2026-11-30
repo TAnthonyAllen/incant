@@ -74,6 +74,7 @@ One line per item: the idea, then where it is written down and its date. Tony ru
 40. A tiny stack language, like Forth, as a template for task-specific little languages (Tony, 2026-11-26, SEQ 785 notion 2): small and efficient, perhaps embedded, not general purpose; a web channel language is the first example (items 7, 11). Incant already holds several little languages (kant, drawing, forms). The natural test after the full monty. Nothing built.
 41. Borrowed ideas (Tony, 2026-11-27, SEQ 793): steal the best of Forth, Self, Smalltalk, Scheme, Prolog and APL, kept as four missing primitives (a frame that outlives its call, undo on failure, aggregates as operands, declared effects). Long term; every claim unchecked against the tree. (docs/borrowedIdeas.md)
 42. Ranges (Tony, 2026-11-29, from the first bar visit; direction, not ruled, not built): docs/whatIsARange.md, with Clay's and Clod's notes.
+43. Arrays (Tony, 2026-11-30, his draft for the second bar visit; direction, not ruled, not built): docs/whatIsAnArray.md, with the bar's notes. The recon of implications is docketed (Topics/kant, plan).
 
 ## Not harvested, and why
 

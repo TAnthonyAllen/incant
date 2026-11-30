@@ -262,6 +262,20 @@ Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-fill
 /*******************************************************************************
     Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
 *******************************************************************************/
+DOCKETED, 2026-11-30 evening (no SEQ, no branch: nothing built, nothing measured). THE ARRAY RECON.
+TONY'S WORDS (2026-11-30, at the bar, as Clay posted them): "Basically, I think arrays are going to be useful and we
+   need to make sure of that, which is where the design comes in. An in depth recon of implications would be the first
+   step and please put that on our docket somewhere." Also: "As for count from 1 I agree."
+FILED: Tony's draft from Offline Status, verbatim, with the bar's notes, is docs/whatIsAnArray.md (features 43).
+   Clay: the draft is filed, so Offline Status can be cleared.
+WHAT CLOD KNOWS, from reading only: field[i] does reach get(index) and the stakked check; past it the stacked read
+   looks broken (count from 1 handed to a stak that counts from 0, range test backwards); the stak is refilled from
+   the list whenever the list changes, so an array with no list would be emptied; push never touches stakked; a search
+   by name on a stacked, unsorted registry could miss a name. None of it measured, none of it filed.
+OPEN: owned or borrowed (the bar leans owned; Tony's last word to come); whether attributes take a number; an insert
+   in front of a walk. Where it stands: Topics/kant plan; the shared page's DOCKETED line. It becomes work only when
+   Tony agrees a dispatch (Clay writes it).
+
 DOCKETED, 2026-11-30 (no SEQ, no branch: nothing built; by Clay's GO 1 of that morning, item 3). THE highlight ATTRIBUTE.
 TONY'S WORDS (2026-11-30, as Clay carried them): a highlight colour attribute, a TEXT property inherited as font is (it
    flows to member fields unless one sets its own); on a field it highlights that field's text; as a run,
