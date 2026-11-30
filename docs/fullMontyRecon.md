@@ -111,3 +111,66 @@ kantGrammar carries its own copies of the leaf rules it borrows today, with thei
 - The precedent to read first: rung 1's failed copy (2026-10-27).
 - A later measurement, not now: tester with only kantGrammar loaded, on a scratch copy, to see how far it gets.
 - What it would save, measured 2026-11-27: loading kantGrammar beside the old grammar costs about 0.03 s a process.
+
+## Group 7, read-only (2026-11-30, SEQ 813; nothing marked, nothing built)
+
+The five: show, showStage, showSearch, showFinish (incant/setup) and showForm (incant/utilities). Measured in two scratch
+clones outside Dropbox, on the fleet binary; the live tree was not changed.
+
+**1. Do they build on kantGrammar.** Through `compileIn` with `STARt`, one process each, search list
+`KantGrammar Grokking Utilities`, control `zzNoCode` refused ("carries no code"): **all five build clean.** The helpers
+show calls build too, three of them losing one old-spelling filtered loop each (`for grup in argument; attributes`):
+showAddRegs, showCheckFiles, showLoadFiles. showNow and showPathRoot build clean.
+
+**2. Do they run, marked, through the real door** (show(firstLight), `INCANT_NEWROAD_CALLS` armed; PDF blanked as formsPop does):
+
+| marked | utilities included before show | tester's shape, `Start(); show(firstLight);` |
+|---|---|---|
+| showForm alone | runs new road, 1 call; PDF = old road's, byte for byte; stdout and stderr unchanged | the same |
+| show, showSearch, showStage | run new road, 1 call each; PDF the same bytes | show refused: KantGrammar's STARt is not loaded |
+| showSearch alone, or showStage alone | refused: `REFUSED makeInstruct -- a call to a name with nothing to call`; nothing drawn | -- |
+| showFinish | **exit 139** at `if sfHas == 1; *sfShow(*sfF);` after `opCallTest: sfShowhas no method` | -- |
+
+- **showFinish: a call through a local holder does not reach the action on the new road.** `sfShow := Utilities["showForm"];`
+  then `*sfShow(*sfF)` ends at exit 139; `sfShow(*sfF)` says "has no method" and draws nothing; a declared holder does
+  the same either way; `Utilities["showForm"](*sfF)` does not build ("a keyword inside an expression"). showNow has the
+  same spelling (`*snF(argument)`). This is pending ruling 1 (what a call through a holder means).
+- **The first new-road body a process builds must be built where Utilities is reachable** (on the search list, or the
+  current registry). kantGrammar's own actions call makeInstruct, which lives in Utilities, and bind it when they are
+  first built. Built first under show (after include(utilities) the current registry is Utilities) everything after
+  works; built first in showStage or showSearch, makeInstruct is nothing and stays nothing for the process. This is fixit
+  newRoadBodyNeedsUtilities, and it is why "showSearch alone" fails where "show, showSearch, showStage" works.
+
+**3. Before marking (holder, subscript, bare accessor, filtered loop).**
+- Bare accessor: none in the five (read from the text: every accessor has a name before its dot).
+- Filtered loop: none in the five (text). The three helpers above have one each.
+- Subscript on a declared holder: none in the five. Measured with isGrouP after a show: showReq 0 and showPath 0 (plain
+  fields; showForm subscripts both); showSearchKeep, showSearchUse, showFilesUse, showFormNow, showSaved 1 (holders:
+  written with := or starred as an argument, never subscripted or called in the five); showPending 0.
+- Call through a holder: showFinish, above (a local, not a declared one). The other four call actions and commands by name.
+
+**4. The setup question, measured.**
+- **(a) setup includes kantGrammar.** As the files stand it does not load: kantGrammar's first line is a top-level
+  `if ...; bail();` and its foot a top-level `+%`, and setup is read before Start, where only commands run
+  (`RunRulE: expected a method not if`); the file is abandoned and KantGrammar is not there. A scratch shape that does load:
+  setup includes a copy without those two lines, and kantGrammar's guard asks `registries["KantGrammar"]`. With that,
+  and no new mark: tester's PDF unchanged; **pop.sh 3 rows move** (kgOnceT, newRoadMarkNoKgT, and the refused-bodies
+  foot row for nk.e nkGood), **formsPop 2 rows** (envT EN-1 and EN-6); all five are rows about the loaded mark or about
+  kantGrammar being absent; no drawing row moves. With the marks on four (not showFinish): `Start(); show(firstLight);`
+  still refuses show on makeInstruct; with `search Utilities;` or `register(Utilities);` before the show all four run
+  new road and the PDF is the same bytes. Tony's one-grammar idea: (a) is the other direction until the old grammar
+  retires -- both grammars in every process, where today only a process that loads utilities has both.
+- **(b) the marks wait.** A mark set at run time works (an action at utilities' foot adding a `newRoad` attribute): with
+  utilities included first, show, showSearch, showStage and showForm run new road, PDF the same. In tester's shape
+  show's first call is already built on the old road before utilities loads, and stays old for the process; showStage,
+  the first new-road body built, is refused on makeInstruct (Utilities not reachable there), with or without a search line.
+- **(c) a third: cure what (a) and (b) both stop on.** kantGrammar's helpers (makeInstruct and its kin) reached by
+  the grammar's actions without the caller's search list. Not designed here. With it, (b) needs nothing in setup, and
+  (a) needs only the load.
+
+**5. The 22 is out of date.** A debugger trace of show(firstLight) today (a breakpoint on the call witness, no build)
+shows 17 unmarked bodies the 2026-11-18 census did not have, beyond the five: pourPlan 16, pourContrast 16, cpBars 7,
+cpCards 7, drawOver 7, fitHeight 2, setLookByName 2, cardsPick 2, selectionPick 2, describePick 2, popupEachOn 2,
+showAddRegs 2, lookFirst 1, tsLookFind 1, showCheckFiles 1, showLoadFiles 1, showPathRoot 1 (and showNow when the form
+is already loaded). Seven of them have a filtered loop to respell (pourPlan, cpBars, cpCards, lookFirst, and the three
+show helpers). None was built or run on the new road here except the five helpers in item 1.
