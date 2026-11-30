@@ -28,6 +28,78 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (kant topic): one truth rule for `if field;` and `if !field;` -- a read-only census
+From Clay, 2026-11-30. Tony's proposal (his Offline Status of 2026-11-30), NOT RULED, not built. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler.
+TONY'S PROPOSAL, his words:
+    - if field; takes the branch when the evaluated field's gGroup is nonzero.
+    - if !field; takes the branch when the evaluated field's gGroup is zero.
+    - field == 0 is true when the field's gGroup is zero.
+    - field = 0; clears the destination's gGroup and preserves its type. A computed zero does the same. For example,
+      an isBUFFER field stays isBUFFER with no buffer attached.
+    The existing positive tests for hasTraitS and noPrinT would keep their meaning. Kant would resolve those names
+    against lastREF as it does today and test the temporary result. In particular, if !noPrinT; should take the
+    branch exactly when that result's gGroup is zero.
+    He wants to write: if parseRefused; return;
+Read-only, no build, no cure. Which grammar, and where: both grammars; top level and action bodies; both roads.
+One table per item: the shape, what it reads today on each road, what the proposal would make it read.
+1. TODAY'S TRUTH: if x; and if !x; by kind (count, NUMBER, buffer, a field with members, a holder, a never-assigned
+   local, an attribute, a rule-shaped value). Clod: if x; on a declared field tests existence and is always true
+   today (incant/frontier uses frOk == 1); truth-testing a rule-shaped value fires its action (bear-trap 34).
+2. ! ON AN ACCESSOR: if !noPrinT;, if !hasTraitS;, if !listLengtH; in an action body and at top level (bear-trap 35;
+   unaryClassT UC-3, UC-4). On the new road a bare accessor reads 1 (fixit newRoadBareTagInFor, pending ruling 3):
+   give the bare and the named spelling (grup.noPrinT) side by side.
+3. == 0 AND != 0 by kind, a holder included (compare-holder, 2026-11-19: a holder compared with a plain value
+   refuses by name -- the proposal needs 0 let through as the holds-nothing test).
+4. field = 0 and a computed zero, by kind: what the destination's kind is after; what a field with members keeps;
+   what a cleared buffer prints (a field with no data echoes its tag); a buffer holding an empty string against one
+   with no buffer.
+5. A RULE'S RESULT (2026-11-19: true when it matched, an empty capture included): if rule(); beside t = rule(); if t;
+6. THE COUNT: every incantation and fixture whose reading would change, by item, with the fleet rows that would move.
+   F-168 (an attribute holding 0 tests false) is folded in here; its own census is not run twice.
+7. A misspelled flag (if parseRefusd; return;) mints an empty local and reads false: say so with one row. It bears on
+   the mint warning (the shared page, FOR CLAY TO DECIDE).
+ALSO, Tony's pattern for docs/kantPatterns.md (after the break and continue entry), NOT FILED until item 2 is measured:
+    Guard the loop body when the whole iteration depends on one condition. Put the work under a single if and let
+    the loop advance at the end of the body. For example, in generateParse:
+        iterate grup on argument;
+        while ++grup;
+            if !noPrinT;
+                if notFirstTimeThru > 0;    print _conjunct;
+                ++notFirstTimeThru;
+                print $taG "()";
+    The guard keeps the separator, counter, and term output together. A noPrinT entry skips three statements, and
+    the loop advances without a continue.
+   Say which spelling reads right on both roads (Clay's lean: grup.noPrinT; Clod: the new-road loop would be for).
+REPORT: one plain line first; the tables; the earlier rulings the proposal would change, each by date. No lean needed
+on the proposal itself unless a kind makes it unworkable.
+
+DISPATCH (kant topic): generateParse and the Operators cause -- a read-only look
+From Clay, 2026-11-30, from Tony's Offline Status of the same day (Chati's suggestions and Tony's recollection).
+SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler.
+Read-only, in the parser incantation (generateParse and the parser action), old road as it runs today. No cure.
+1. THE REDIRECT AND THE EARLY RETURN: both main branches reset output with printTO(0), but the empty-list return
+   comes after printTO(codeBuffer) and before the reset. Does return restore the print target? Doctrine says a
+   redirect must not enclose an exit (incant has no finally): if the redirect persists, propose moving the
+   empty-list check above the redirect.
+2. LISTS WITH NO PRINTABLE TERMS: can a nonempty list whose entries are all noPrinT reach { return; } and have
+   pendingParseR attached? If reachable, give the shape.
+3. REFUSAL AND RETRY: does a fresh top-level call start with parseRefused clear; what happens to pendingParseR
+   entries left by an interrupted walk on a retry; would if !parseRefused; compileRules(argument); in the parser
+   action guard the installation. Say whether parseRefused is the same fact as ruler.refused (cleared at each
+   statement) or a second slot.
+4. OPERATORS (fixit newRoadAfterParserStart, cause 1; BN-4). Tony: "our parse generation pooched Operators handling
+   by assuming Operators(); was a valid parse command. In Kant's grammar, Operators is a registry wearing a rule
+   dress. It has no rule action of its own. Operators should keep its registry matcher. The intended matcher is
+   parseContainer() defined in Generate.rtn. Note: Operators, being a registry, may have an inSet in its value.
+   That may play a part in the pooching."
+   Find where generateParse emits the term for Operators; say what the few lines would be that leave it its
+   matcher; measure the inSet lead; and say whether the same cause explains return, break, continue, do, for and or
+   no longer matching (SEQ 811: located, not explained).
+REPORT: one plain line first; each item answered or "not reached"; propose the cure for item 4 as its own
+try-and-buy, do not start it. Add what is found to the fixit's attempt log.
+
 DISPATCH (fixits, forms lane): describe is declared virtual -- fixit defineAttrWritesField, the ruled part
 From Clay, 2026-11-29. Ruled by Tony 2026-11-20, never built. SEQ assigned by Clod. A gap filler between monty groups.
 HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
