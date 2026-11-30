@@ -2,6 +2,13 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+search list;
+register(Scratch)
+define
+    
+stop();
+
+Defines from tester
 windows = 1;
 show(colorList);
 register(dESCRIPTIONs);
@@ -53,4 +60,22 @@ define
 search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
 show(waHost);
 show(wbHost);
-stop();
+
+Clods cautions
+Run as it stands, scratch is read on the old grammar, and only some of the utilities bodies it calls run on kantGrammar.
+
+  - The file's own top level (the Start();, show(...), register, define and search lines) is read on the old grammar,
+    incant/grammar. No file's top level runs on kantGrammar yet; that is the "LATER" campaign in the plan.
+  - The four actions written in scratch (waCount, waPickIt, waOk, waNo) are read on the old grammar too, because none carries the
+    newRoad mark. Put a bare newRoad on one (waCount newRoad code={ ... }) and that body is read on kantGrammar instead.
+  - The 18 marked utilities bodies (showForm, setFrame, drawText, typeset and the rest) are read on kantGrammar when the show
+    calls reach them, the same as in tester.
+  - show itself, showSearch, showStage and the pop-up and pick bodies are still on the old grammar. Those are group 7b onward, and
+    7b waits on tomorrow's warm-up.
+  - "New parse": if you mean the generated parse, no. Start() is still the old-grammar version and nothing in scratch calls
+    parser(...). I would not add parser(Start) to it: a marked body does not build once that has run (fixit
+    newRoadAfterParserStart).
+
+  One caution if you do mark your own actions: before the warm-up lands, the first marked body a process builds needs Utilities on
+  the search list at that moment. Scratch's last search line does name Utilities before the two window shows, so a marked waCount
+  should build there, but I have not run it.
