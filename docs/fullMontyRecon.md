@@ -263,3 +263,77 @@ only their own registry searched); a refused statement still refuses its body th
 the silent half); a completeness row that fails when an action is added and the warm-up does not reach it; H7 with the
 warm-up call removed. Stop first on the five lastREF rows above: they want Tony's word (re-pin by sentence, or the `:.`
 cure first).
+
+## The warm-up, measured (2026-11-30 afternoon, SEQ 816; scratch clone, fleet binary; NOT built, stopped on chanT)
+
+GO 1's item 1, answered yes: a foot can leave lastREF as it found it. `kgKeep := *lastREF;` before the call and
+`lastREF := *kgKeep;` after put it back, whether it held a field or nothing (lastRefOf reads (null) before the include
+and after it; with a field held, the same field after). `clear(lastREF)` does not do it: it clears what is held.
+
+The warm-up is a different shape from SEQ 814's. It fires nothing: it builds each body directly, with compileIn on the
+old road (owner and source the action's CodE, as processCode does for a rule), and attaches the BlocK. Firing cannot
+cover the set: LOOPRESTRICt and FORWORd only refuse out loud, and TOPSTATEMENt is reached only from FILe. The loop
+walks KantGrammar, so every coded rule is reached by construction (18 built), and it prints nothing.
+**Two more bodies must be built there, which SEQ 814's count missed: makeInstruct and makePrint themselves.** They are
+plain actions, built at their own first call, and makePrint calls makeInstruct: with only the 18 rule actions built,
+a body with a cerr or print line still refused on makeInstruct. With the 20 built: the fixit's five bodies run with only
+their own registry searched; a refused statement (`for bogus x in y;`, a trailing `members`) refuses its body and the
+next good body runs (refusalSaid and bodyRefused bound: the silent half, measured). The current registry set to
+Utilities is enough; a temporary `search Utilities` changed nothing (one variable).
+
+```
+registry(Utilities);
+define
+    kgKeep;
+    kgReq owner source result;
+    kgBindOne code={
+        kgH := argument =< "builtinActoR";
+        if kgH.isGrouP == 1;
+            kgC := *kgH =< "CodE";
+            if kgC.isGrouP == 1;
+                kgB := *kgH =< "BlocK";
+                if kgB.isGrouP == 0;
+                    kgReq.owner  := *kgC;
+                    kgReq.source := *kgC;
+                    if compileIn(kgReq);
+                        kgBlk = kgReq.result;
+                        *kgBlk :. noPrinT;
+                        argument :. isActioN;
+                        *kgH +< *kgBlk;
+        };
+    kgBindAction code={
+        kgAC := argument =< "CodE";
+        if kgAC.isGrouP == 1;
+            kgReq.owner  := argument;
+            kgReq.source := *kgAC;
+            if compileIn(kgReq);
+                kgBlk = kgReq.result;
+                *kgBlk :. noPrinT;
+                argument :. isActioN;
+                argument +< *kgBlk;
+        };
+    kgBindAll code={
+        kgBindAction(makeInstruct);
+        kgBindAction(makePrint);
+        for kgR in KantGrammar;
+            kgBindOne(*kgR);
+        };
+    ;
+kgKeep := *lastREF;
+kgBindAll();
+lastREF := *kgKeep;
+registry(KantGrammar);
+```
+
+**What the fleet reads with it (clone, both suites, whole): formsPop 640, F-149 as banked. pop.sh 4296 green; the FAIL
+rows are the bank by name plus ONE: chanT ARGCHANNEL, binds = 74 same = 74 where the row pins 4 / 4.** The other four of
+the five read as banked (jitRefuseFlagT JRS-F, prefixOpT PX-49 ok; setFlagTopT's two banked reds still red).
+- **chanT's row is not a lastREF row.** It counts every action call a process makes (runAction's bind; the invariant it
+  asserts is same = binds, which holds). The warm-up makes 70 calls at the foot of a file chanT includes. Any warm-up
+  that calls an action moves it; restoring lastREF cannot help.
+- **A sixth sensitivity, found and avoided:** a first draft counted its builds with `n = n + 1`, which left tempField
+  holding a value for the rest of the process; sentinelT's two ST-2 rows went red (opRem then hands back the stale
+  value). The warm-up above does no arithmetic and those rows read as banked.
+- **A warm-up with no action call, tried once, not working, not chased:** the same statements at the foot's top level
+  (commands and assignments only; binds stayed 0). Three faults on the first try: `*kgReq.result` refuses at the top
+  level, the top-level `for` built nothing, and a top-level `for` itself leaves lastREF moved (it read `return`).
