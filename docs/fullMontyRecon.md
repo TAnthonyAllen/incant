@@ -168,9 +168,98 @@ showAddRegs, showCheckFiles, showLoadFiles. showNow and showPathRoot build clean
   the grammar's actions without the caller's search list. Not designed here. With it, (b) needs nothing in setup, and
   (a) needs only the load.
 
-**5. The 22 is out of date.** A debugger trace of show(firstLight) today (a breakpoint on the call witness, no build)
+**5. The 22 is out of date: the count is 39.** A debugger trace of show(firstLight) today (a breakpoint on the call witness, no build)
 shows 17 unmarked bodies the 2026-11-18 census did not have, beyond the five: pourPlan 16, pourContrast 16, cpBars 7,
 cpCards 7, drawOver 7, fitHeight 2, setLookByName 2, cardsPick 2, selectionPick 2, describePick 2, popupEachOn 2,
 showAddRegs 2, lookFirst 1, tsLookFind 1, showCheckFiles 1, showLoadFiles 1, showPathRoot 1 (and showNow when the form
 is already loaded). Seven of them have a filtered loop to respell (pourPlan, cpBars, cpCards, lookFirst, and the three
 show helpers). None was built or run on the new road here except the five helpers in item 1.
+
+## Group 7a and the design of (c) (2026-11-30, SEQ 814)
+
+Ruled by Tony, 2026-11-30: group 7 is split in three (7a showForm; 7b show, showSearch, showStage; 7c showFinish and
+showNow); the setup question is (c), cure what (a) and (b) both stop on; on the new road `*h(x)` calls what is held now
+and a bare `h(x)` refuses by name, its cure its own order. 7a is on branch monty-group7a for the buy (its rows:
+genLadder/formsPop.sh, "group 7a").
+
+### The design of (c): fixit newRoadBodyNeedsUtilities (read-only; measured in a scratch clone on the fleet binary; nothing built)
+
+**1. What kantGrammar's actions bind.** By text, 17 of the 18 coded actions in the KantGrammar define name one or more of
+four things outside their own registry, and nothing else that is not in incant/setup (always loaded):
+
+| name | what | lives | used by |
+|---|---|---|---|
+| makeInstruct | action | defined in incant/kantGrammar, under `registry(Utilities)` | STARt, SHORTCUt, OPERATOr, SEARCh, DEBUg, SCOPEVALUe, SCOPEXp, BLOCk |
+| makePrint | action | the same | PRINt, CERr, COUt, STRINGXp |
+| refusalSaid | field | the same | INVOKEr, STARt, LOOPRESTRICt, FORWORd, OPERATOr, TOPSTATEMENt, EXPRESSIOn |
+| bodyRefused | field | the same | STARt; and C++ reads it from the Utilities registry by name (GroupActions.rtn, the mark's reader) |
+
+Each action binds them when it is first built, which is when its rule first fires, with whatever the caller of that
+first new-road build can reach. A call that misses refuses by name (makeInstruct, makePrint: the refusal seen). A FIELD
+that misses becomes a fresh local, silently (bear-trap 39): refusalSaid and bodyRefused would then be one local per
+action, and a refused statement would no longer refuse its body. Expected from the rule, NOT measured.
+Other users of the four names: pop.sh (rows), ruleIfT, IncantForms/WorkingOn/skipperReproGrammar, macros (prose).
+
+**2. Can the four live with kantGrammar itself (Clay's question).** They already are defined in its file; they sit in a
+registry named Utilities, which kantGrammar's own `registry(Utilities)` line creates when it is not there (measured:
+with only kantGrammar loaded, the Utilities registry exists). So the file depends on no other file. What it depends on
+is the caller's reach at the first build.
+- **Moved into the KantGrammar registry: no.** Measured: with the four in KantGrammar's own define, montyNewT (Utilities
+  searched) refuses on makeInstruct at the first marked body. A rule's action does not see its own registry when it is
+  built (SEQ 494's finding, measured again).
+- **The cheapest cure seen: kantGrammar binds its own actions at its own foot.** A warm-up: at the foot, with the current
+  registry set to Utilities, one compileIn through STARt of a throwaway body that uses every construct, so all the
+  actions are built there and bind the four once. kant only, no C++, on today's binary. Measured with a warm-up that
+  covers 15 of the 17 (not SEARCh, not DEBUg): the fixit's repro runs all five bodies (today five refusals); montyNewT's
+  PDF is unchanged; "showSearch alone" no longer depends on who built first.
+  **What the fleet feels (clone, both suites): formsPop unmoved (640); pop.sh five rows.** Three go red (chanT
+  ARGCHANNEL, jitRefuseFlagT JRS-F, prefixOpT PX-49) and setFlagTopT's two banked red rows go green. All five are one
+  family: the warm-up is an action call at a file's foot, and a call at a foot primes lastREF (SEQ 726; it is why the
+  feet mark loadedFiles with no call, and it hides fixits setFlagTopLevel and jitSetFlagTemp). So the warm-up is not
+  free: it wants those five rows re-read, or the `:.` cure (docketed 2026-11-21) first.
+- **Others, not measured.** (i) An action's body is built with its own registry searched (C++, the reader): then the four
+  move into KantGrammar and the answer to Clay's question is yes; it changes what every action body can reach, the whole
+  fleet would need reading. (ii) Qualified reach in the 17 actions (`KantGrammar["makeInstruct"]` through a holder,
+  about 30 sites): kant only, heavy, and the fields become starred holder writes. (iii) A search line in each action:
+  by F-164 it runs at the build and stays on the caller's search list, so every new-road caller would gain Utilities.
+
+**3. Under the warm-up, what tester's shape needs for 7b.** Measured (warm-up, and the marks set at kantGrammar's foot
+by an action adding the `newRoad` attribute to show, showSearch, showStage):
+
+| driver | show | showSearch | showStage | showForm | PDF |
+|---|---|---|---|---|---|
+| `Start(); show(firstLight);` | old road | new, 1 | new, 1 | new, 1 | the same bytes |
+| the same, two shows | old road both times | new, 2 | new, 1 | new, 2 | the same bytes |
+| `Start(); include(utilities); show(firstLight);` | new, 1 | new, 1 | new, 1 | new, 1 | the same bytes |
+
+- kantGrammar is loaded by utilities, as today; nothing loads it from setup (setup is read before Start and cannot run
+  kantGrammar's guard, foot or warm-up). The marks on setup's bodies cannot be written in setup (a static mark refuses
+  show wherever kantGrammar is not loaded: every Start-only file that shows); kantGrammar's foot sets them.
+- **show's own first call stays on the old road in a Start-only file**: it is the bootstrap, built before anything is
+  loaded, and a built body is not rebuilt. It is new-road only where utilities (or kantGrammar) is included before the
+  first show. Whether tester should include utilities first, or show stays the one old-road body until a file's top
+  level runs on kantGrammar, is Tony's.
+- One grammar: the warm-up makes kantGrammar bind itself whoever includes it, which the one-grammar idea needs anyway
+  (kantGrammar loaded alone). It does not load both grammars anywhere they are not loaded today.
+
+**4. The 17 bodies the census did not have: groups proposed (8 on).** Counts are calls in show(firstLight). A filtered
+loop to respell is marked (loop). Not read yet for any of them: bare accessors, holders.
+
+| group | bodies |
+|---|---|
+| 7b, with show, showSearch, showStage | showAddRegs 2 (loop), showCheckFiles 1 (loop), showLoadFiles 1 (loop): setup's helpers, the same cure |
+| 7c, with showFinish | showNow (reached when the form is already loaded) |
+| 8, the layout helpers setFrame calls | pourPlan 16 (loop), pourContrast 16, fitHeight 2 |
+| 9, the look helpers | setLookByName 2, lookFirst 1 (loop), tsLookFind 1 |
+| 10, the picks | cardsPick 2, cpBars 7 (loop), cpCards 7 (loop), selectionPick 2, describePick 2, popupEachOn 2 |
+| 11, the small two | drawOver 7, showPathRoot 1 |
+
+The seven with a filtered loop: pourPlan, cpBars, cpCards, lookFirst, showAddRegs, showCheckFiles, showLoadFiles.
+The count: 22 (2026-11-18) + 17 = 39 bodies, 40 with showNow; 17 marked on trunk, 18 with 7a.
+
+**5. Proposed as its own try-and-buy (not started): the warm-up.** Branch; kantGrammar's foot builds a warm-up body
+covering all 17 actions (SEARCh and DEBUg included). Rows: the fixit's repro retired by mapping (five bodies run with
+only their own registry searched); a refused statement still refuses its body there (refusalSaid and bodyRefused bound:
+the silent half); a completeness row that fails when an action is added and the warm-up does not reach it; H7 with the
+warm-up call removed. Stop first on the five lastREF rows above: they want Tony's word (re-pin by sentence, or the `:.`
+cure first).
