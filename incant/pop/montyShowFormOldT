@@ -1,0 +1,27 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msF := Utilities["showForm"];
+        msM := new("newRoad");
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showForm mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyShowFormOldT -- full monty step 3, group 7a (2026-11-30, SEQ 814): showForm is marked newRoad in incant/utilities.
+
+The old-road twin beside montyNewT (group 1's file, which shows firstLight as it is). showForm is reached by its
+qualified name (Utilities["showForm"], from showFinish and showNow in incant/setup), so a copy in a registry ahead of
+Utilities would never be called. This twin takes the mark off utilities' own showForm before the first show instead,
+so the SAME body is read on the old road: there is no copy to drift. It prints whether the mark is still there (0).
+The harness (genLadder/formsPop.sh) arms INCANT_NEWROAD_CALLS and reads: showForm's calls through the new-road reader
+(1 in montyNewT, 0 here), and the PDF with its dates and trailer ID blanked, which must be the same bytes.
