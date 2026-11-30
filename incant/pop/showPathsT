@@ -1,0 +1,44 @@
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search reset stack Grokking;
+register(ShowPathsT);
+search ShowPathsT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    spLooks
+        standard pageFill:=wall;
+    spNoLook window x=0 y=0 width=200 height=100 down fill:=pageFill font:=normalFont color:=blue looks:=spLooks look="print" path="/tmp/incantTest.pdf"
+        spA="alpha" text;
+    spWin window x=0 y=0 width=200 height=100 down fill:=wall font:=normalFont color:=blue path="/tmp/incantTest.pdf"
+        spB="beta" text;
+    spUnmark code={
+        spuF := Utilities["showForm"];
+        spuM := new("newRoad");
+        *spuF -% *spuM;
+        };
+    spBack code={
+        spLaid := show(argument);
+        spGot = 0;
+        if *spLaid;     spGot = 1;
+        cout "SP returned" spGot:;
+        };
+    ;
+cout "SP PAGE nolook":;     spBack(spNoLook);
+windows = 1;
+cout "SP PAGE win1":;       spBack(spWin);
+windows = 0;
+cout "SP PAGE plain":;      spBack(spWin);
+cout "SP PAGE end":;
+cerr "SHOWPATHS SENTINEL":;
+stop();
+
+showPathsT -- full monty step 3, group 7a (2026-11-30, SEQ 814): two paths of showForm that no other fixture reaches,
+read on the new road. Rows in genLadder/formsPop.sh; showPathsOldT is the same file with showForm's newRoad mark taken
+off first (spUnmark), so the same body is read on the old road, and the two must print the same lines.
+
+nolook  the form names a look its looks list does not hold: the look is refused by name, redrawForm lays nothing out
+        and says so, showForm writes no PDF and hands back nothing (SP returned 0).
+win1    windows = 1 and the form is written window, so showForm means to open a window; the harness sets
+        INCANT_NOVIEW, so showForm asks the shell, turns the window off and writes the PDF (SP returned 1).
+plain   the control: the same form with windows = 0.
