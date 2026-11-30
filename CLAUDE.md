@@ -3313,6 +3313,8 @@ decision it asks of Tony, in one sentence.
     dispatches and pending rulings there. The rules are the ones above, unchanged: nothing parked starts until it is in
     Go orders or Tony sends it in chat, and Clod does not write pending rulings. Where a line above names a section of
     incant++ that moved, read the parked file.
+  - **Every report ends with Clod's own call, one line: PAUSE or CONTINUE, and why in a few words (Tony, standing,
+    2026-11-30).** Tony and Clay may override it.
   - **Before starting any go order, Clod says in chat which one, in one line: its GO number and title (Tony, 2026-11-27,
     GO 5).** No OK is needed; it tells Tony what the commands scrolling by belong to. Clod says it again when moving from
     one numbered item of an order to the next.
