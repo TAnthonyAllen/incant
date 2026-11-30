@@ -710,6 +710,21 @@
   ok    formNestT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    cardsT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    the fixtures reach what firstLight does not (anti-vacuity, each more than 0): reframeT a field naming both down and across, a frame lacking a part / pourT pour on a field that is not down="*" / noRoomT a hidden member, an overlaying parent / pourDeriveT margin, gap / frameStoreT a percent / layoutQuietT a counted direction = [both lacks pourNoStar hidden overlay margin gap percent counted]
-  ok    utilities marks exactly the seventeen: newRoad bodies named = [17 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook tsBoxWarn typeset ]
+-- full monty step 3, group 7a: showForm on the new road (montyNewT and one old-road twin; showPathsT and its twin; three fixtures for the paths firstLight never reaches).
+  ok    montyNewT (group 7a) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read = [0 1 0 same]
+  ok    montyNewT showForm: calls through the new-road reader = [1]
+  ok    montyShowFormOldT exit / sentinel / the mark is off utilities' showForm (0 left) / showForm on the old road: new-road calls / redrawForm, which it calls, still on the new = [0 1 / 0 / 0 / 1]
+  ok    montyShowFormOldT THE MILESTONE CHECK: firstLight's PDF with showForm on the new road = with showForm on the old road, byte for byte (dates and trailer ID blanked) = [same]
+  ok    showForm holds no for loop in either spelling, so nothing was respelled (loops counted in utilities' body) / the body is there (lines) = [0 / there]
+  ok    showPathsT exit / sentinel / showForm through the new-road reader (three shows) / marked bodies refused = [0 1 3 0]
+  ok    showPathsT SP-1 A SHOW THAT LAYS NOTHING OUT (the form names a look its list does not hold): the line, nothing handed back; the refusal and redrawForm's line on stderr = [show spNoLook to /tmp/incantTest.pdf;SP returned 0 / 1 1]
+  ok    showPathsT SP-2 windows = 1 and a form written window, INCANT_NOVIEW set: no window, the PDF, the copy handed back / SP-3 the control, windows = 0 = [show spWin to /tmp/incantTest.pdf;SP returned 1 / show spWin to /tmp/incantTest.pdf;SP returned 1]
+  ok    showPathsOldT exit / sentinel / showForm on the old road here: new-road calls / its stdout (Search list lines aside) and its stderr (the witness lines aside) are showPathsT's = [0 1 0 same same]
+  ok    the twins are showPathsT and montyNewT with the unmark call added, nothing else (lines of the live part that differ: showPathsOldT / montyShowFormOldT's unmark action is called before its show) = [1 / before]
+  ok    showT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
+  ok    viewerT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
+  ok    windowLoopT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
+  ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
+  ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 626 green, see above
+FORMS POP FAILED -- 640 green, see above
