@@ -1,0 +1,50 @@
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search reset stack Grokking;
+register(ShowLookName);
+search ShowLookName FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    slLooks
+        standard pageFill:=wall;
+        dark pageFill:=black;
+    slByName window x=0 y=0 width=200 height=100 down fill:=pageFill font:=normalFont color:=blue looks:=slLooks look="dark" path="/tmp/incantTest.pdf"
+        slA="alpha" text;
+    slPlain window x=0 y=0 width=200 height=100 down fill:=pageFill font:=normalFont color:=blue looks:=slLooks path="/tmp/incantTest.pdf"
+        slB="beta" text;
+    slReq path="/tmp/incantTest.pdf" form:=slPlain look="dark";
+    slAsk code={ redrawForm(argument); };
+    ;
+cerr "ANCHOR showLookNameReadsLook -- a form written look=\"dark\" shown; then the same look asked for in a request":;
+fixShowLookNameReadsLookHere = 0;
+cerr "REQUEST (the control, first: the look is found by its name, nothing refused):":;
+slAsk(slReq);
+cerr "SHOWN (the fault):":;
+show(slByName);
+cerr "SENTINEL showLookNameReadsLook reached the foot":;
+stop();
+
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-11-30, item 4: file it, do not chase it)
+
+showLookNameReadsLook -- a form that names its look by NAME (look="dark", a name held in its own looks list) is
+refused when it is shown: "setFrame: REFUSING slByName -- the request asks for the look look and its looks list holds
+no look by that name; nothing is laid out", and no PDF is written. The look it asked for is dark; the refusal names
+"look", the attribute's own name. A request that carries the same look="dark" (the control here) is laid out under dark.
+SEEN WHILE WRITING THIS, not chased: with the control AFTER the show, the request call printed the show's two lines
+again ("REFUSING slByName", "nothing laid out for showReq"), from a top-level call and from inside an action alike, as
+if the argument had been showReq. With the control first it draws. So the control is first here.
+Where: showForm (incant/utilities) copies the form's look into its request with  showReq.look := **shLook;  which is
+written for a form naming a look FIELD (look:=aLook, showT SH-2, which works). For a name it hands on the attribute
+itself, and its tag is read.
+The same on both roads (measured 2026-11-30, SEQ 814: showPathsT and showPathsOldT, row SP-1 pins the line as read).
+Found while reading showForm's unreached paths for full monty group 7a. Not a road difference, so not a stop there.
+Not measured: whether a form is meant to name its look by name at all (Topics/forms says a REQUEST does; looks by name).
+
+NEXT: OPEN
+  What would say more: a ruling on whether look="name" on a form is legal. If it is, showForm hands the name on as a
+  request does; if it is not, the refusal should say so by name.
+  Taken: SHOWN draws under dark, as REQUEST does, or refuses saying a form's look must be a look field.
+  Not taken (today): SHOWN is refused as asking for "the look look".

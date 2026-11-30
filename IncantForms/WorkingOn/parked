@@ -31,6 +31,28 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (kant topic): kantGrammar binds itself -- the warm-up (fixit newRoadBodyNeedsUtilities), try and buy
+From Clay, 2026-11-30, on SEQ 814's design (docs/fullMontyRecon.md, "the design of (c)"). Tony's yes in chat.
+SEQ assigned by Clod. THE AFTERNOON'S OPENER.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+RULED BY TONY 2026-11-30: the warm-up is the cure, on ONE CONDITION -- the five pop.sh rows it moved in your clean run
+   (chanT ARGCHANNEL, jitRefuseFlagT JRS-F, prefixOpT PX-49, setFlagTopT's two banked reds) DO NOT MOVE. They are not
+   re-pinned: three red would be regressions, and two green would be fixits setFlagTopLevel and jitSetFlagTemp hidden.
+Branch, its own. Which grammar, and where: incant/kantGrammar, its foot; kant only, no C++ expected.
+1. FIRST, measured before the build: can the warm-up leave lastREF as it found it (so a foot that calls it primes
+   nothing)? Say how, in kant. If yes, that is the shape.
+2. IF NOT: size the `:.` cure (docketed 2026-11-21) -- what it is in one sentence for Tony, what it touches, what
+   rows it moves. If it is small, propose it as its own stroke ahead of the warm-up and STOP for Tony's word.
+   If neither is small, STOP and say so. Do not build a warm-up that moves the five rows.
+3. THE BUILD, as you proposed: the warm-up covers all 17 actions (SEARCh and DEBUg included). Rows: the fixit's repro
+   retired by mapping (five bodies run with only their own registry searched); a refused statement still refuses
+   its body (refusalSaid and bodyRefused bound: the silent half, measured this time); a completeness row that fails
+   when an action is added and the warm-up does not reach it; the five rows above read as banked, by name; an H7
+   with the warm-up call removed. The warm-up prints nothing, on any stream.
+4. NOT IN THIS STROKE: the marks on show, showSearch, showStage and the three helpers (group 7b); whether tester
+   includes utilities before its show (Tony's, with 7b); the holder cure (its own order, ruled 2026-11-30).
+REPORT: one plain line first; on its branch for Tony's buy; your PAUSE / CONTINUE line.
+
 DISPATCH (kant topic): one truth rule for `if field;` and `if !field;` -- a read-only census
 From Clay, 2026-11-30. Tony's proposal (his Offline Status of 2026-11-30), NOT RULED, not built. SEQ assigned by Clod.
 HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler.
@@ -262,6 +284,18 @@ Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-fill
 /*******************************************************************************
     Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
 *******************************************************************************/
+DOCKETED, 2026-11-30 (no SEQ, no branch: nothing built; by Clay's GO 1 of that morning, item 3). THE highlight ATTRIBUTE.
+TONY'S WORDS (2026-11-30, as Clay carried them): a highlight colour attribute, a TEXT property inherited as font is (it
+   flows to member fields unless one sets its own); on a field it highlights that field's text; as a run,
+   {highlight: whatever text}, it highlights only the run, through a style of that name; apart from fill (a box
+   property) and from selectStroke (any selection).
+CLAY'S NOTES, for its dispatch when there is one: highlight:=aColour; highlight=off below, as italic=off; the user's
+   selected text paints through the same property when editing arrives (windows); errant cases to settle -- a run that
+   wraps paints each line's piece; a gap is painted only between two highlighted words; the inner run wins; not a
+   colour refuses by name; a justified line's stretched gaps.
+WHAT CLOD KNOWS: nothing measured. Where it stands: Topics/typesetting plan 10; the shared page's DOCKETED line.
+OPEN: everything; it becomes work only when Tony agrees a dispatch.
+
 DOCKETED FOR CLAY, 2026-11-28 afternoon (no SEQ: nothing built). Tony's ask after his look at the typesetting tests.
 ONE PLAIN LINE: nothing broke; Tony looked at 20 pictures of the typesetting tests, found that too many, and asked for
    one form that shows it all; it is docketed, not started, and needs your write-up. GO 1 (group 4) starts when he says.
