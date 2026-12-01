@@ -105,6 +105,16 @@ THIS ORDER IS READ-ONLY: no build, no branch. Into docs/ibFieldsLessonRecon.md.
       registry" that is looked in first, then the search list in order, or what is true instead; what a refused
       definition leaves behind; can a refusal be caught and drawn in a form.
    D. The one incantation Paige runs: its lines, and what must be on her machine for it to run at all.
+      TONY, 2026-12-01 11:16-11:21: Paige will run forms on her mother's iMac (it looks brand new, so probably Apple
+      silicon; chip and macOS not yet confirmed). She uses the repo for incantations only: no Xcode, no build. THE
+      SHAPE HE LIKES: a folder she downloads, holding the built incant binary and the files it reads, with something
+      to double-click that starts it there. Not an app bundle unless the folder cannot work. NO HURRY: it waits until
+      she is ready, and her own ChatGPT will walk her through the setup, so the setup wants to be a short written
+      list. Measure, read-only: how incant finds its startup files today (what is relative to where it is run, what
+      is fixed to Tony's machine); every library the binary needs that is not part of macOS (LLVM, the collector,
+      anything from MacPorts) and whether each can travel in the folder; what macOS does to an unsigned downloaded
+      binary and the fewest steps past it; which fonts the forms ask for that a new Mac may lack; what a window and
+      the PDF viewer need. Then: the folder's contents as a list, and the setup steps as Paige would read them.
    E. The walk-through we will want from the build, as an outline now: one run of the definition and one lookup,
       from what she clicks to what appears; where the input goes, how the definition runs in Practice, how the
       response gets back into the form; the definitions and actions by name.
