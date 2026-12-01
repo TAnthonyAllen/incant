@@ -701,6 +701,52 @@ define
         return  *actionLabel;
         };
     ;
+/*  the warm-up  kantGrammar builds its own actions' bodies here, once, with Utilities the current registry, so each binds
+    makeInstruct, makePrint, refusalSaid and bodyRefused whoever first uses the new road and whatever that caller searches
+    (fixit newRoadBodyNeedsUtilities; Tony's rulings of 2026-11-30). It fires nothing and prints nothing: kgBindAll walks
+    KantGrammar and builds every rule that carries a coded action, and makeInstruct and makePrint themselves. No arithmetic
+    (a count would stay in the shared scratch field). lastREF is kept and put back around the call, so the call primes nothing.  */
+registry(Utilities);
+define
+    kgKeep;
+    kgReq owner source result;
+    kgBindOne code={
+        kgH := argument =< "builtinActoR";
+        if kgH.isGrouP == 1;
+            kgC := *kgH =< "CodE";
+            if kgC.isGrouP == 1;
+                kgB := *kgH =< "BlocK";
+                if kgB.isGrouP == 0;
+                    kgReq.owner  := *kgC;
+                    kgReq.source := *kgC;
+                    if compileIn(kgReq);
+                        kgBlk = kgReq.result;
+                        *kgBlk :. noPrinT;
+                        argument :. isActioN;
+                        *kgH +< *kgBlk;
+        };
+    kgBindAction code={
+        kgAC := argument =< "CodE";
+        if kgAC.isGrouP == 1;
+            kgReq.owner  := argument;
+            kgReq.source := *kgAC;
+            if compileIn(kgReq);
+                kgBlk = kgReq.result;
+                *kgBlk :. noPrinT;
+                argument :. isActioN;
+                argument +< *kgBlk;
+        };
+    kgBindAll code={
+        kgBindAction(makeInstruct);
+        kgBindAction(makePrint);
+        for kgR in KantGrammar;
+            kgBindOne(*kgR);
+        };
+    ;
+kgKeep := *lastREF;
+kgBindAll();
+lastREF := *kgKeep;
+registry(KantGrammar);
 /*  loadedFiles  kantGrammar joins the loaded files (incant/setup), read by its own first line -- marked here with no action call, as utilities and styles are  */
 loadedFiles +% new("kantGrammar");
 bail();

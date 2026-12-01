@@ -3018,16 +3018,21 @@ done
 run2 chanT "$T/chan" "$T/chane"; check "chanT runs" 0 $?
 sentinel "chanT sentinel (no truncation)" "$T/chan" "CHANT SENTINEL"
 chanline=$(grep -m1 '^=== ARGCHANNEL binds' "$T/chane")
-chanwant="=== ARGCHANNEL binds = 4 same = 4 ==="
-if [ "$chanline" = "$chanwant" ]; then
-    echo "  ok    chanT ARGCHANNEL binds = 3 same = 3 -- PINNED BY VALUE"; green=$((green+1))
+#  CHANGED 2026-12-01 (SEQ 818; Tony's ruling of 2026-11-30 14:08, option a): the row asserts that the two numbers are
+#  EQUAL, and the row below that they are more than 0. The count itself is no longer pinned. Why: the counter counts every
+#  action call the process makes, and kantGrammar's foot now calls its warm-up (70 calls: 4 became 74), so a pinned count
+#  moves with any file's foot while saying nothing about the channel. What the row asserts was always same = binds:
+#  every bind stored the field it was handed. A 74 / 73 is still the F-46 shape and still fails.
+chanbinds=$(printf '%s' "$chanline" | sed -n 's/.*binds = \([0-9]*\) .*/\1/p')
+chansame=$(printf '%s' "$chanline" | sed -n 's/.*same = \([0-9]*\) .*/\1/p')
+if [ -n "$chanbinds" ] && [ "$chanbinds" = "$chansame" ]; then
+    echo "  ok    chanT ARGCHANNEL same = binds -- every bind stored the field it was handed (the count is not pinned)"; green=$((green+1))
 else
     echo "  FAIL  chanT ARGCHANNEL pair moved -- a bind did not store the field it was handed"
     echo "          actual:   $chanline"
-    echo "          expected: $chanwant"
+    echo "          expected: same = binds"
     fail=1
 fi
-chanbinds=$(printf '%s' "$chanline" | sed -n 's/.*binds = \([0-9]*\) .*/\1/p')
 if [ -n "$chanbinds" ] && [ "$chanbinds" -gt 0 ]; then
     echo "  ok    chanT anti-vacuity: binds is NON-ZERO ($chanbinds)"; green=$((green+1))
 else
@@ -10861,6 +10866,50 @@ _ofeq "armBindT exit / sentinel" "$_abx $(grep -c '^ARMBINDT SENTINEL' "$T/ab.e"
 _ofeq "armBindT AB-1..AB-7 each binding reads length 2 after its arm (top level, in the arm, after it, subscript, nested, return, computed name)" "$(grep '^AB-[1-7] ' "$T/ab.e" | awk '{print $NF}' | tr '\n' ' ')" "2 2 2 2 2 2 2 "
 _ofeq "armBindT AB-0 control: an arm not taken binds nothing (no value, the tag comes back)" "$(grep '^AB-0 ' "$T/ab.e" | awk '{print $NF}')" "abN0"
 
+echo "-- kantGrammar binds itself: the warm-up at its foot (warmupT; SEQ 818)."
+#  ⚑ warmupT -- fixit newRoadBodyNeedsUtilities, cured (Tony's rulings of 2026-11-30; Clay's GO 1). kantGrammar's foot builds
+#  every coded action's body once, with Utilities the current registry, so makeInstruct, makePrint, refusalSaid and bodyRefused
+#  are bound whoever first uses the new road. It fires nothing, prints nothing, does no arithmetic, and puts lastREF back.
+#  THE FIXIT'S REPRO, RETIRED BY MAPPING (incant/attic/newRoadBodyNeedsUtilities keeps its text): its five bodies, with the
+#  search line naming only the file's own registry, are WU-1; "today five REFUSED pairs" is the standing control WU-H7 below.
+#  CONTROLS, each measured 2026-12-01 on a scratch copy of incant/kantGrammar, one change each:
+#    the three call lines out            WU-3 built 0, plain 0 0; all seven bodies refuse on makeInstruct (WU-H7, run every time)
+#    only the lastREF keep / restore out WU-0 reads "(null) / makePrint": the call primes lastREF
+#    refusalSaid's definition renamed    WU-2: the body holding the refused for RUNS (the silent half: a field that misses is
+#                                        a fresh local in each action, bear-trap 39, and nothing says so)
+_wuK=incant/kantGrammar
+run2 warmupT "$T/wu.o" "$T/wu.e"; check "warmupT runs" 0 $?
+sentinel "warmupT sentinel" "$T/wu.e" "WARMUPT SENTINEL"
+_ofeq "warmupT WU-0 lastREF is as the foot found it: before include(utilities) / after" "$(grep '^LASTREF WU-' "$T/wu.e" | awk '{print $3}' | xargs)" "(null) (null)"
+_ofeq "warmupT WU-1 THE FIXIT'S FIVE: newRoad bodies with a cerr or print line, only their own registry searched, all run" "$(grep '^WU-1 ' "$T/wu.e" "$T/wu.o" | sed 's/^[^:]*://; s/ *$//' | sort | tr '\n' ';') $(grep -c 'REFUSED makeInstruct\|REFUSED makePrint' "$T/wu.e")" "WU-1 A two words 3;WU-1 Bword 3;WU-1 C two words 3;WU-1 D two words 3;WU-1 E plus-equals 4; 0"
+_ofeq "warmupT WU-2 THE SILENT HALF: a refused statement refuses its body (refusal / body refused / body ran) and the next good body runs" "$(grep -c '^REFUSED FOr bogus' "$T/wu.e") $(grep -c '^REFUSED wuBadFor -- is marked newRoad' "$T/wu.e") $(grep -c '^WU-2 the body with a refused for RAN' "$T/wu.e") / $(grep -c '^WU-2 the next good body ran' "$T/wu.e")" "1 1 0 / 1"
+#  WU-3's expected count is read off the file: a rule with its own code={ } plus a rule sharing one by ruleMethod=. A rule added
+#  with an action is walked by construction; this row fails if a walked rule is left unbuilt.
+_wuOwn=$(awk '/^registry\(KantGrammar\);/{on=1} on && /^    ;$/{exit} on' $_wuK | grep -c 'code={')
+_wuShare=$(awk '/^registry\(KantGrammar\);/{on=1} on && /^    ;$/{exit} on' $_wuK | grep -c 'ruleMethod=')
+_ofeq "warmupT WU-3 COMPLETE: every KantGrammar rule that carries a coded action is built before any new-road use (coded / built = own $_wuOwn + shared $_wuShare)" "$(grep '^WU-3 coded' "$T/wu.e" | xargs)" "WU-3 coded $((_wuOwn+_wuShare)) built $((_wuOwn+_wuShare))"
+_ofeq "warmupT WU-3 the two plain actions the rule actions call are built too" "$(grep '^WU-3 plain' "$T/wu.e" | awk '{printf "%s %s;", $3, $5}')" "makeInstruct 1;makePrint 1;"
+#  A plain action added to kantGrammar's first Utilities block is NOT walked: the warm-up names each. This row fails until it does.
+_wuPlain=$(awk '/^registry\(Utilities\);/{on=1} /^registry\(KantGrammar\);/{exit} on' $_wuK | sed -n 's/^    \([A-Za-z]*\) code={.*/\1/p' | sort | xargs)
+_wuNamed=$(sed -n 's/^        kgBindAction(\([A-Za-z]*\));/\1/p' $_wuK | sort | xargs)
+_ofeq "warmupT WU-3 the warm-up names every plain action of kantGrammar's first Utilities block" "$_wuNamed" "$_wuPlain"
+#  WU-4 and WU-H7 run on a scratch copy of kantGrammar with the three call lines out (the cwd's file shadows the tree's).
+mkdir -p "$T/wuNo/incant"
+grep -vxF -e 'kgKeep := *lastREF;' -e 'kgBindAll();' -e 'lastREF := *kgKeep;' $_wuK > "$T/wuNo/incant/kantGrammar"
+printf 'Start();\ninclude(utilities);\ncerr "WQ SENTINEL":;\nstop();\n' > "$T/wuQuiet"
+_wuRoot=$(pwd); _wuF="$_wuRoot/$(ip warmupT)"; _wuSF="$_wuRoot/$(ip sentinelT)"
+#  the control captures go under $T/wuNo, not $T: newRoadRefusedFoot reads every capture in $T, and these refusals are the control's
+perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=$?
+( cd "$T/wuNo" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > wqn.o 2> wqn.e; echo $? > wqn.x
+  INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wun.o 2> wun.e; echo $? > wun.x
+  INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuSF" > wsn.o 2>&1; echo $? > wsn.x )
+_ofeq "warmupT the scratch copy differs from kantGrammar by the three call lines only" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "3 0"
+_ofeq "warmupT WU-4 THE WARM-UP PRINTS NOTHING: Start(); include(utilities); reads the same on both streams with the call and without (exits / stderr lines / same)" "$_wqx $(cat "$T/wuNo/wqn.x") / $(grep -c . "$T/wq.e") / $(cmp -s "$T/wq.o" "$T/wuNo/wqn.o" && cmp -s "$T/wq.e" "$T/wuNo/wqn.e" && echo same)" "0 0 / 1 / same"
+_ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals / bodies run)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}')" "0 1 / 0 00 / 7 7 / 0"
+#  sentinelT's two ST-2 rows (above) are read with the warm-up, since sentinelT includes utilities. This row says they read the
+#  same without it: a first draft of the warm-up counted with n = n + 1, left a value in the shared scratch field, and turned
+#  both red (SEQ 816). The warm-up does no arithmetic.
+_ofeq "warmupT sentinelT's two ST-2 lines read as banked with the warm-up, and the same without it" "$(grep '^ST-2 ' "$T/snt" | sed 's/ *(.*//' | tr '\n' ';') | $(grep '^ST-2 ' "$T/wuNo/wsn.o" | sed 's/ *(.*//' | tr '\n' ';')" "ST-2 caller read       = 222;ST-2 statement after   = 0; | ST-2 caller read       = 222;ST-2 statement after   = 0;"
 echo "-- the stash file and incant's root (SEQ 688)."
 #  ⚑ stashCheck -- incant/stash is GENERATED from the hand-kept list incant/stashList (Tony, 2026-11-17): a fresh regeneration
 #  must equal the committed file. The walk's three refusals (a listed name with no file, with two files, a directory that cannot
@@ -10966,9 +11015,11 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
 #  row saw it: the refusal is on stderr and BN-3 / BN-4 read stdout). A capture or an action not in the bank fails this row by name.
 #  THE BANK, by fixture: baseN.err is baselineTestsNew's stderr (setFrame, twice: testSetFrame calls it twice; the fault is fixit
-#  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it).
+#  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it);
+#  wu.e is warmupT's (wuBadFor, once, refused on purpose: WU-2 reads it; SEQ 818).
 _nrBank='baseN.err setFrame 2
-nm.e nmBad 2'
+nm.e nmBad 2
+wu.e wuBadFor 1'
 _nrGot="$(for _nf in "$T"/*; do [ -f "$_nf" ] || continue; grep -o 'REFUSED [A-Za-z0-9]* -- is marked newRoad, and its body does not build' "$_nf" 2>/dev/null | awk -v f="${_nf##*/}" '{c[$2]++} END {for (a in c) print f, a, c[a]}'; done | sort)"
 _nrNew="$(printf '%s\n' "$_nrGot" | grep -v '^$' | while IFS= read -r _nl; do printf '%s\n' "$_nrBank" | grep -qxF "$_nl" || echo "$_nl"; done)"
 if [ -n "$_nrNew" ]; then

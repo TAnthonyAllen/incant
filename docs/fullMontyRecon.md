@@ -337,3 +337,18 @@ the five read as banked (jitRefuseFlagT JRS-F, prefixOpT PX-49 ok; setFlagTopT's
 - **A warm-up with no action call, tried once, not working, not chased:** the same statements at the foot's top level
   (commands and assignments only; binds stayed 0). Three faults on the first try: `*kgReq.result` refuses at the top
   level, the top-level `for` built nothing, and a top-level `for` itself leaves lastREF moved (it read `return`).
+
+## The warm-up, built (2026-12-01, SEQ 818; branch kant-warmup, for Tony's buy)
+
+Built as measured above, at incant/kantGrammar's foot (the kant in that section, unchanged), under Tony's ruling of
+2026-11-30 14:08: chanT's row now asserts same = binds and more than 0, the count unpinned. Fixture incant/pop/warmupT,
+twelve rows in pop.sh ("kantGrammar binds itself"). The fixit citizen is in incant/attic, retired by mapping (WU-1 and WU-H7).
+- **The coded count is 35, not 18:** 18 rules have their own `code={ }` and 17 more share OPERATOr's by `ruleMethod=`; the
+  walk reaches all 35 (one body, built once). WU-3 computes the 35 from the file's text.
+- **Three controls, one change each on a scratch copy:** the three call lines out (nothing built, seven bodies refuse on
+  makeInstruct; run every time as WU-H7); the lastREF keep and restore out (lastREF reads makePrint after the include);
+  refusalSaid's definition renamed (the body holding a refused `for` runs: the silent half).
+- **Read on the branch:** pop.sh 4309 green (4297 + 12), FAIL rows the bank by name; the four other named rows as banked
+  (JRS-F and PX-49 ok, setFlagTopT's two red); formsPop 644 with F-149; jit ladder passed; printPop, decodePop, ddPop,
+  frontier as banked; fixits 33 (34 less this one).
+
