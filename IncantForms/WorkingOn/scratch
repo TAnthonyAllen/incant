@@ -2,10 +2,9 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
-search list;
-register(Scratch)
-define
-    
+search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
+windows = 1;
+show(IBkant);
 stop();
 
 Defines from tester
