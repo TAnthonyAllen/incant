@@ -681,6 +681,16 @@ _ofeq "ibkantT IB-5 THE WORDS COME FROM THE TEXT FILE: each body draws all of it
 _ofeq "ibkantT IB-6 (gap 1) THE PASSAGE'S OWN RUNS: welcome 1, fields 2, forms 1; and the counts above are numbers, not a missing passage" "$(_ibu first ibWelcomeBody) / $(_ibu fields ibFieldsBody) / $(_ibu forms ibFormsBody) / $(_ibn welcome) $(_ibn fields) $(_ibn forms)" "runs 1 / runs 2 / runs 1 / 438 460 416"
 
 echo ""
+#  ⚑ ibStashT -- IBkant shown through the stash (Tony's ruling, 2026-12-01, on SEQ 817): tester's shape, Start(); show(IBkant);
+#  with showPath pointed at test.pdf. Before IBkant joined incant/stashList the same lines gave "REFUSED show IBkant -- not in the stash".
+#  H7 (measured 2026-12-01, a scratch dir whose incant/stash lacks the IBkant line): IS-1 reads 0 0 and IS-2 holds the refusal.
+_isF=$(ip ibStashT)
+rm -f /tmp/incantTest.pdf
+perl -e 'alarm 60; exec @ARGV' "$B" "$_isF" > "$T/is.o" 2> "$T/is.e"; _isx=$?
+_ofeq "ibStashT exit / sentinel" "$_isx $(grep -c '^IBSTASHT SENTINEL' "$T/is.e")" "0 1"
+_ofeq "ibStashT IS-1 found in the stash (deferred), drawn to test.pdf" "$(grep -c '^=== show IBkant deferred' "$T/is.o") $(grep -c '^=== show IBkant to /tmp/incantTest.pdf ===' "$T/is.o")" "1 1"
+_ofeq "ibStashT IS-2 stderr holds this fixture's sentinel and nothing else: no refusal, no warning" "$(grep -c . "$T/is.e") $(grep -c '^IBSTASHT SENTINEL' "$T/is.e")" "1 1"
+_ofeq "ibStashT IS-3 the first page is Welcome: title, the three contents entries, the page's head and body, all of each drawn" "$(awk '$2=="drawSpans"{printf "%s%s %s/%s", sep, $3, $15, $17; sep=" "}' "$T/is.o")" "ibTitle 6/6 toWelcome 7/7 toFields 6/6 toForms 5/5 ibWelcomeHead 9/9 ibWelcomeBody 438/438"
 echo "-- a passage carries its own paragraphs and runs: IBkant gap 1 (passageT)."
 #  ⚑ passageT -- IBkant gap 1 (Tony, 2026-11-13): an insert's text is read as text, by typeset's own grammar. Its blank lines split paragraphs and its
 #  marks open and close runs. BORN RED, read on the tree before the build: PG-1 "drawn 27 of 27" (one paragraph), PG-2 "drawn 33 of 33" (the marks

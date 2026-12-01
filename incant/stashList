@@ -9,4 +9,5 @@ define
         descriptions;
         tabForm;
         colorList;
+        IBkant;
     ;

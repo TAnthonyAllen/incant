@@ -1,0 +1,14 @@
+Start();
+include(utilities);
+showPath.path = "/tmp/incantTest.pdf";
+viewer = 0;
+show(IBkant);
+cerr "IBSTASHT SENTINEL":;
+stop();
+
+ibStashT -- IBkant shown through the stash (Tony's ruling, 2026-12-01 10:45, on SEQ 817's report). Tony's scratch shape is
+Start(); show(IBkant); -- this is that, with utilities loaded first so showPath can point at test.pdf and never at his
+output.pdf. Before IBkant was on incant/stashList the same lines gave one refusal, "REFUSED show IBkant -- not in the stash".
+IS-1  the stash finds IBkant (a deferred line) and it draws to test.pdf.
+IS-2  stderr holds this fixture's sentinel and nothing else: no refusal, no warning.
+IS-3  the first page is Welcome: the title, the three contents entries, the page's head and body.
