@@ -31,6 +31,86 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (kant topic): what is an array -- an in-depth recon of the implications, read-only
+From Clay, 2026-11-30, Tony's direction the same day (docs/whatIsAnArray.md; the bar visit of 2026-11-30).
+SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+Tony: "I think arrays are going to be useful and we need to make sure of that, which is where the design comes
+in." Read-only and measure-only: no build, no cure, no syntax. Into docs/arrayRecon.md. Pieces may be taken as gap
+fillers, each committing its own section; say which you would take first.
+DIRECTION, not ruled: an array OWNS its members (they live in numbered slots, on no chain; the field knows the
+order, the members do not). Borrowing another list's members is the subset (docs/whatIsARange.md). Counts from 1.
+A. TODAY, measured:
+   1. GroupStak and GroupList.stakked: who makes one, who reads it, when it is marked stale and refilled, how it
+      grows. Which registries are ever stacked (Operators, kept unsorted on purpose, among them?).
+   2. field[i] through GroupItem.get(index) on a stacked field: what it returns for 0, 1, the last, one past the
+      last. Does the stak's range test read backwards? A fixit if it is real; no cure.
+   3. Search by name on a stacked registry whose list is not sorted: can a name that is there be missed? A fixit
+      if it is real; no cure.
+   4. field[i] on a plain list today: do attributes take a number? Count every incantation and fixture that leans
+      on the answer, either way.
+B. AN OWNED ARRAY, by what it touches. For each: what it does today on a chain, what it would have to do on
+   slots, how many callers, small / medium / large.
+   5. addMember, addGroup, push (sorted and unsorted insertion; what binary search needs kept), and remove (a
+      member removes itself by telling its parent).
+   6. The next and prior family: a census of every caller that asks a member for its neighbour (C++ and kant),
+      sorted into: can ask the collection instead; cannot without a change of shape.
+   7. The walkers: iterate, for, for members, for attributes, print, the forms walk (drawKids and kin), labelTree.
+      What a cursor of (source, position) changes in each.
+   8. copyOf and copyDeep, listeners, the search list and registries, the collector (a buffer of GroupItem
+      pointers), the jitter (what it can know at build), flags a member carries (noPrint, isHidden).
+   9. A field with BOTH a chain and slots: which is the master, and what keeps them agreeing. Is "both" needed
+      at all once an owned array exists, or is a registry then an owned, sorted array?
+C. THE PROMISE AND THE ERRANT CASES:
+   10. field[i] and the i-th turn of iterate name the same member on a list, an owned array and a sorted one.
+       Where does today's code already break it? The test napkin: [A, B, C], remove B; field[2] and the second
+       turn both give C, and B has lost its parent.
+   11. An insert or a remove in front of a walk in progress: what a chain does today; what refusing by name on
+       slots would cost. The same field in two slots: possible, and wanted or refused?
+   12. How a field comes to be an array, and how it stops being one: list the ways, no lean, no syntax.
+D. IS IT USEFUL, measured:
+   13. The big data set (delimitedData): the cost of field[i] on a chain today against slots, at 1,000 / 10,000 /
+       100,000 members; memory a member, chain against slot.
+   14. What it gives the others: a range over an array as two whole numbers and the source; the subset reading
+       from an array; the matrix stays its own packed kind (docs/borrowedIdeasRecon.md) -- say whether anything
+       here is shared with it.
+CLOSE WITH: the size by piece; what must be RULED before a first build (a list for Tony, each one sentence); the
+smallest first stroke that would show an owned array working; and whether you would build it at all.
+REPORT: one plain line first; your PAUSE / CONTINUE line.
+
+DISPATCH (forms / documentation): ibFields, Paige's first lesson -- "Define a field and find it". Read-only sizing.
+From Clay, 2026-12-01, Tony's ask in chat, on a draft by Chati. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler, after the
+   warm-up; it leans on GO 0's report on IBkant (2026-12-01). Tony: no build yet; it gets fit in when it gets fit in.
+WHY: Paige is the new-user stand-in. She gets ONE incantation to run. It opens IBkant at Fields with Practice as the
+registry her definitions go to. You have built click and response in ways Tony and Chati have not had explained;
+your explanation of this form becomes a later lesson (how a kant form answers its user), for them and for Paige.
+WHAT WE WANT THE FORM TO DO (how is yours):
+   1. Show the registry her definition goes to (Practice), and say in a line how kant looks a name up.
+   2. A definition box holding this example:
+            define
+                greeting = "Hello, Paige";
+                ;
+      She changes only the text inside the quotes and chooses Run definition.
+   3. Run it and show what happened: on success, that greeting was defined in Practice; on a refusal, the refusal
+      beside her input, and she corrects it and tries again.
+   4. Look a field up by name: she enters greeting and sees the name, the registry and the text from the live field
+      kant made. Second try: she renames the example farewell, gives it new text, and finds that one too.
+THIS ORDER IS READ-ONLY: no build, no branch. Into docs/ibFieldsLessonRecon.md.
+   A. What ibFields is today, and what of 1-4 it already does.
+   B. For each of 1-4: built / small / needs something ruled-not-built. Above all TYPED INPUT (the definition box, the
+      name to look up): does anything in place take it, or is this the user-edits build (Topics/forms)? If it is,
+      say the smallest lesson that works with clicks only (e.g. she picks among prepared texts) and what it loses.
+   C. Check Chati's kant, measured, before it is taught: is the example define good as laid out; is there a "current
+      registry" that is looked in first, then the search list in order, or what is true instead; what a refused
+      definition leaves behind; can a refusal be caught and drawn in a form.
+   D. The one incantation Paige runs: its lines, and what must be on her machine for it to run at all.
+   E. The walk-through we will want from the build, as an outline now: one run of the definition and one lookup,
+      from what she clicks to what appears; where the input goes, how the definition runs in Practice, how the
+      response gets back into the form; the definitions and actions by name.
+CLOSE WITH: the size; what Tony must rule before a build (each one sentence); your proposed first stroke.
+REPORT: one plain line first; your PAUSE / CONTINUE line.
+
 DISPATCH (kant topic): one truth rule for `if field;` and `if !field;` -- a read-only census
 From Clay, 2026-11-30. Tony's proposal (his Offline Status of 2026-11-30), NOT RULED, not built. SEQ assigned by Clod.
 HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler.
