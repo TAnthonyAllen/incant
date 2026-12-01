@@ -1,0 +1,48 @@
+Start();
+registry(DefineNoName);
+define
+    dnGood=(define
+    greeting = "Hello, Paige";
+    ;
+#);
+    dnNoName=(define
+    = "Hello";
+    ;
+#);
+    dnRun code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    ;
+registry(DnPractice);
+search DefineNoName;
+cerr "ANCHOR defineNoNameAbandons -- a define with its name left off, run from an action; then a good one":;
+fixDefineNoNameAbandonsHere = 0;
+dnRun(dnGood);
+cerr "CONTROL the good definition ran: greeting reads" greeting:;
+dnRun(dnNoName);
+cerr "AFTER the definition with no name: this file is still being read (the fault: this line never prints)":;
+dnRun(dnGood);
+cerr "SENTINEL defineNoNameAbandons reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-01 15:59, Tony's ruling 3 on SEQ 819: file it now, not chased today)
+
+defineNoNameAbandons -- a define whose entry has no name (  = "Hello";  ) abandons the program that ran it. Run from an
+action over a pushed field, as Paige's lesson would run her definition box, the CALLING FILE stops being read at the
+line after the call: "ABANDONED <file> -- the parse STOPPED with input left over ...", exit 0. In a form that ends the
+lesson's own incantation. Tony, 2026-12-01: a real defect, cured before any box Paige can type in exists.
+Measured 2026-12-01 (SEQ 819, docs/ibFieldsLessonRecon.md C3), old grammar, today's binary. The other seven mistakes
+tried there come back to the caller (and print nothing); this is the only one that does not.
+Not measured: the same text at a file's top level; on kantGrammar; why the pushed field's floor (heldFieldEndT) does
+not hold here, where it holds for a rule that reads a pushed field to its end.
+
+NEXT: OPEN
+  What would say more: where the parse is when it gives up -- inside the pushed field (then the floor should have
+  held and the action's popInputField returned to the file) or already back in the file (then something popped the
+  field early, as fixit heldFieldEndLosesFile once did).
+  Taken: AFTER prints, the nameless define is refused by name, and SENTINEL is reached.
+  Not taken (today): ABANDONED is printed and neither AFTER nor SENTINEL appears.

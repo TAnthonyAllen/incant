@@ -13,6 +13,19 @@ A lesson with clicks only can be built from pieces that exist, in about two stro
 One thing must be ruled before either version: **a wrong definition is mostly not refused today**, so
 "the refusal beside her input" has nothing to show (item C3).
 
+## RULED (Tony, 2026-12-01 15:59, on this sizing; recorded from Clay's GO 1 of that minute)
+
+1. No clicks-only lesson. The ibFields lesson waits for editing; the effort goes to editing.
+2. All eight mistakes in C3 are to refuse by name. Not built: a read-only census of what refusing each would move
+   comes first (parked in `IncantForms/WorkingOn/parked`, after full monty step 4).
+3. The name left off a define abandons the program: a real defect. Filed as fixit `defineNoNameAbandons` (Clod's
+   lane); it is cured before any box Paige can type in exists.
+4. A refusal's text goes to the wARNINGs registry as well as stderr (registries item 5, ruled, not built), so a form
+   can show it; built with the editing work.
+5. Practice is made by the lesson's own incantation and is the current registry only while her definition runs.
+
+So the proposed first stroke at the foot of this file is not taken. The editing recon is `docs/formEditRecon.md`.
+
 ## A. What ibFields is today
 
 `IncantForms/Windows/IBkant`, one of three page forms: a heading ("Fields") and one body field that pours the

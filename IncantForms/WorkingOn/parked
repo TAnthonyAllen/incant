@@ -31,6 +31,44 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (kant topic): full monty step 4, a FIRST CUT on the bodies already marked -- the kant jitter at the reader's door
+From Clay, 2026-12-01 15:56. RULED BY TONY the same minute ("yes"): step 4 is tried once group 7b is bought, on the
+   marked bodies only, ahead of 7c and groups 8-11, which resume after it. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders, after 7b's buy.
+WHY: the jitter road has stood still since seal 498 while the groups were marked. Step 4 has never run on tester's
+   real code; better to find what it hides at 24 bodies than at 40, and to learn from real use which native pieces
+   (calls, for, print, strings, ...) are worth building first.
+THE CUT: the kant jitter (krResolve, kwCompile) runs every body that is marked newRoad, at the reader's door, as
+   Topics/kant's plan step 4 says. NOT the old C++ jitter: `jitter;` is not what turns this on (fixit
+   jitterCrashTester stays parked). No new native coverage in this stroke: what is not native falls back to testOP.
+Branch, its own; try and buy. If a design question comes first (how the door is switched on; per process or per
+   body), measure, then STOP and lay it out for Tony before building.
+ROWS AND MEASURES:
+   1. show(firstLight): tester's PDF byte for byte against the old road, with every marked body compiled.
+   2. Per marked body: compiled or refused (and why, by name); its statements native / testOP, counted.
+   3. The fallbacks, totalled by kind across the run (call, for, iterate, print, a string op, a subscript, ...),
+      largest first: this is the list Tony rules native coverage from.
+   4. The whole fleet as banked; formsPop as banked; the jit ladder as banked.
+   5. The speed of show(firstLight), interpreted against compiled, best of 5, said plainly (it may be no faster).
+   6. An H7: the door switched off, every row above that should fail does.
+STOP on the first thing that breaks a row that is not this stroke's own, and report it.
+REPORT: one plain line first; the table of 2 and the list of 3; on its branch for Tony's buy; PAUSE / CONTINUE.
+
+DISPATCH (kant topic): a define that is wrong is refused by name -- a read-only census of the eight mistakes
+From Clay, 2026-12-01 15:59. RULED BY TONY ("yes on leans"): all eight mistakes Clod tried at SEQ 819 are to refuse by
+   name (R-2); this census comes first. SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. A morning item, after full monty step 4.
+THE EIGHT (docs/ibFieldsLessonRecon.md, C): a closing quote deleted; a quote inside the text; emptied text; no = sign;
+   a missing ;; a misspelled define; the name left off (its abandon is a fixit of its own, cured first); and the
+   eighth as Clod listed it. Read-only: no cure, no branch. Into docs/defineMistakesRecon.md.
+1. For each: what kant reads today, on which grammar and where (top level, an action body, a form, a pushed input
+   as the lesson runs it), and the rule in incant/grammar (and kantGrammar) where the mistake slips through.
+2. For each: what refusing it would move -- every incantation and fixture that leans on today's reading, counted,
+   with the fleet rows by name. Say which are legitimate spellings that a refusal would break.
+3. The size of each cure, and an order (the smallest, most common mistake first).
+CLOSE WITH: what Tony must rule first (each one sentence); the first stroke you would build.
+REPORT: one plain line first; your PAUSE / CONTINUE line.
+
 DISPATCH (forms / windows): editing in a form -- Apple's text view under kant. A read-only recon.
 From Clay, 2026-12-01 11:46, Tony's direction in chat. SEQ assigned by Clod.
 HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. It follows the ibFields sizing, which may answer part.
