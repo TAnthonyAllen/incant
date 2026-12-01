@@ -2,62 +2,11 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+windows = 1;
 show(IBkant);
 stop();
 
-Defines from tester
-windows = 1;
-show(colorList);
-register(dESCRIPTIONs);
-define
-    waPick="waPick: a click here opens the Pick popup under it.";
-    waSure="waSure: a click here opens a modal popup.";
-    waTally="waTally: counts the clicks it gets.";
-    waHeld="waHeld: this field holds another form.";
-    wbOne="wbOne: the first field of window B.";
-    ;
-register(FORMs);
-search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs;
-define
-    waN = 0;
-    waCount code={
-        waN += 1;
-        waT = string $"Clicks counted: " waN$;
-        waF := waHost["waTally"];
-        *waF = waT.texT;
-        cout "=== watch: waTally counted" waN "===":;
-        };
-    waPickIt code={ popupPick(argument); };
-    waOk code={ popupOk(argument); };
-    waNo code={ popupCancel(argument); };
-    waPop window x=0 y=0 width=200 height=130 down fill:=pageFill font:=bodyFont title="Pick"
-        wpApple="apple" text height=30 onClick:=waPickIt;
-        wpPear="pear" text height=30 onClick:=waPickIt;
-        wpOk="OK" text height=30 align=center border onClick:=waOk;
-        wpNo="Cancel" text height=30 align=center border onClick:=waNo;
-    waModal window modal=1 x=0 y=0 width=220 height=80 down fill:=pageFill font:=bodyFont title="Modal"
-        wmMsg="Window A ignores clicks now." text height=40;
-        wmNo="Close" text height=30 align=center border onClick:=waNo;
-    waInner window x=0 y=0 width=300 height=80 down fill:=wall font:=bodyFont
-        wiText="text inside the held form" text height=30;
-        wiRoom height=40;
-    waHost window x=520 y=60 width=340 height=470 margin=10 down fill:=pageFill font:=bodyFont title="Watch A"
-        waPick="Pick: click me" text height=36 border popup:=waPop;
-        waSure="Modal: click me" text height=36 border popup:=waModal;
-        waTally="Clicks counted: 0" text height=36 border onClick:=waCount;
-        waEmpty height=50 border
-            waRoom height=30;
-        waHeld form:=waInner height=90;
-        waHelp describe="Select a field: its description shows here." text height=90 border;
-    wbHost window x=880 y=60 width=300 height=220 margin=10 down fill:=pageFill font:=bodyFont title="Watch B"
-        wbOne="B one" text height=36 border;
-        wbTwo="B two" text height=36 border;
-        wbHelp describe="Window B's own help box." text height=90 border;
-    ;
-search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
-show(waHost);
-show(wbHost);
-
+Note: windows = 1; is the default setting. To output to pdf instead enter a windows = 0; line before the show(field); And the field passed to show should be a form registered in the stash list.
 Clods cautions
 Run as it stands, scratch is read on the old grammar, and only some of the utilities bodies it calls run on kantGrammar.
 
