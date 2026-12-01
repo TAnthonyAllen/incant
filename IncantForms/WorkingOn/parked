@@ -104,30 +104,9 @@ REPORT: one plain line first; your PAUSE / CONTINUE line.
 
 DISPATCH (forms / documentation): ibFields, Paige's first lesson -- "Define a field and find it". Read-only sizing.
 From Clay, 2026-12-01, Tony's ask in chat, on a draft by Chati. SEQ assigned by Clod.
-HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go. A gap filler, after the
-   warm-up; it leans on GO 0's report on IBkant (2026-12-01). Tony: no build yet; it gets fit in when it gets fit in.
-WHY: Paige is the new-user stand-in. She gets ONE incantation to run. It opens IBkant at Fields with Practice as the
-registry her definitions go to. You have built click and response in ways Tony and Chati have not had explained;
-your explanation of this form becomes a later lesson (how a kant form answers its user), for them and for Paige.
-WHAT WE WANT THE FORM TO DO (how is yours):
-   1. Show the registry her definition goes to (Practice), and say in a line how kant looks a name up.
-   2. A definition box holding this example:
-            define
-                greeting = "Hello, Paige";
-                ;
-      She changes only the text inside the quotes and chooses Run definition.
-   3. Run it and show what happened: on success, that greeting was defined in Practice; on a refusal, the refusal
-      beside her input, and she corrects it and tries again.
-   4. Look a field up by name: she enters greeting and sees the name, the registry and the text from the live field
-      kant made. Second try: she renames the example farewell, gives it new text, and finds that one too.
-THIS ORDER IS READ-ONLY: no build, no branch. Into docs/ibFieldsLessonRecon.md.
-   A. What ibFields is today, and what of 1-4 it already does.
-   B. For each of 1-4: built / small / needs something ruled-not-built. Above all TYPED INPUT (the definition box, the
-      name to look up): does anything in place take it, or is this the user-edits build (Topics/forms)? If it is,
-      say the smallest lesson that works with clicks only (e.g. she picks among prepared texts) and what it loses.
-   C. Check Chati's kant, measured, before it is taught: is the example define good as laid out; is there a "current
-      registry" that is looked in first, then the search list in order, or what is true instead; what a refused
-      definition leaves behind; can a refusal be caught and drawn in a form.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+CUT DOWN TO ITEM D (Clod, 2026-12-01): items A, B, C and E and the CLOSE WITH were taken at SEQ 819, read-only,
+   into docs/ibFieldsLessonRecon.md. Item D is as Clay and Tony wrote it; Tony: no hurry.
    D. The one incantation Paige runs: its lines, and what must be on her machine for it to run at all.
       TONY, 2026-12-01 11:16-11:21: Paige will run forms on her mother's iMac (it looks brand new, so probably Apple
       silicon; chip and macOS not yet confirmed). She uses the repo for incantations only: no Xcode, no build. THE
@@ -139,10 +118,6 @@ THIS ORDER IS READ-ONLY: no build, no branch. Into docs/ibFieldsLessonRecon.md.
       anything from MacPorts) and whether each can travel in the folder; what macOS does to an unsigned downloaded
       binary and the fewest steps past it; which fonts the forms ask for that a new Mac may lack; what a window and
       the PDF viewer need. Then: the folder's contents as a list, and the setup steps as Paige would read them.
-   E. The walk-through we will want from the build, as an outline now: one run of the definition and one lookup,
-      from what she clicks to what appears; where the input goes, how the definition runs in Practice, how the
-      response gets back into the form; the definitions and actions by name.
-CLOSE WITH: the size; what Tony must rule before a build (each one sentence); your proposed first stroke.
 REPORT: one plain line first; your PAUSE / CONTINUE line.
 
 DISPATCH (kant topic): one truth rule for `if field;` and `if !field;` -- a read-only census
