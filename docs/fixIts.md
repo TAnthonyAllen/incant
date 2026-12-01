@@ -4266,6 +4266,11 @@ that read null), except #36 is off by one and this is off by an unknown amount.
 dropped so nothing implies it does.
 **Owner:** unassigned. Captured 2026-09-15 while editing `parser`; **not chased** — the refusal
 itself is pre-existing and unchanged, and that edit's stdout was byte-identical across it.
+**Seen again 2026-12-01 (SEQ 817, read-only, not chased), and one cause measured:** a leading block comment
+counts as ONE line whatever its length. The same seven-line file refusing at its line 5 reads `[line 5]`;
+with an eight-line `/* */` comment put above it the refusal is at file line 13 and reads `[line 6]`.
+`IncantForms/Windows/IBkant` (eight-line header) reads `[line 9]` for its line 16: Tony opened it at 9
+and found `registry(fILEs);`. Whether a comment lower in a file does the same was not run.
 
 ### F-62 — ✅ **CLOSED 2026-09-14** — redirect span narrowed so no refusing call sits inside it
 **Closed by:** stroke 9. `setParse(argument)` now runs BEFORE `printTO(codeBuffer)` opens the
