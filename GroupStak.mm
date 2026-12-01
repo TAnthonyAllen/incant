@@ -43,9 +43,9 @@ void GroupStak::clearStak()
 	*end = 0;
 }
 
-/***************************************************************************
+/*****************************************************************************
 	Search stak for name using a binary search
-***************************************************************************/
+*****************************************************************************/
 GroupItem *GroupStak::getFromStak(char *name)
 {
 	if ( stakSource->groupBody->flags.altered )
@@ -101,10 +101,10 @@ GroupItem *grup = *start;
 	return 0;
 }
 
-/***************************************************************************
+/*****************************************************************************
 	return the entry on the stak at the index position passed in (index starts
     at 0) with no complaint if index is out of range.
-***************************************************************************/
+*****************************************************************************/
 GroupItem *GroupStak::getFromStak(int indx)
 {
 	if ( stakSource->groupBody->flags.altered )
@@ -199,10 +199,10 @@ void GroupStak::push(GroupItem *grup)
 	length++;
 }
 
-/******************************************************************************
+/*****************************************************************************
 	Build or rebuild the GroupStak from the stackSource. Members and attributes
     get added to the stack.
-******************************************************************************/
+*****************************************************************************/
 void GroupStak::resetStak()
 {
 GroupItem 	*part = 0;

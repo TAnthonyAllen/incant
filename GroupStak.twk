@@ -31,7 +31,7 @@ GroupStak(GroupItem g)
 	end		= start;
     if groupList    resetStak();
 }
-
+                                                                            
 /*****************************************************************************
 	Clear the stack. Does not clear the guardSet (if any entry is removed
     the guardSet might end up overly guarded).
@@ -44,9 +44,9 @@ void clearStak()
 	*end	= 0;
 }
 
-/***************************************************************************
+/*****************************************************************************
 	Search stak for name using a binary search
-***************************************************************************/
+*****************************************************************************/
 GroupItem getFromStak(String name)
 {
     if altered   resetStak();
@@ -82,10 +82,10 @@ GroupItem   grup = *start;
     return null;
 }
 
-/***************************************************************************
+/*****************************************************************************
 	return the entry on the stak at the index position passed in (index starts
     at 0) with no complaint if index is out of range.
-***************************************************************************/
+*****************************************************************************/
 GroupItem getFromStak(int indx)
 {
     if altered    resetStak();
@@ -163,10 +163,10 @@ use stakSource
 	return top;
 }
 
-/******************************************************************************
+/*****************************************************************************
 	Build or rebuild the GroupStak from the stackSource. Members and attributes
     get added to the stack.
-******************************************************************************/
+*****************************************************************************/
 void resetStak()
 {
 GroupItem   part;
