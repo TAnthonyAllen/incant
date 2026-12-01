@@ -12,6 +12,25 @@ no edit code to copy. Today's window can take a text view as a child of its one 
 The work is the seam: when an edit starts and ends, and where the text goes. A first stroke that edits one plain
 field and puts the text back is one session, mostly in `guiHost.mm`, which tok never reads.
 
+## RULED (Tony, 2026-12-01 16:14, "yes on your leanings", on this recon; recorded from Clay's note in parked). Not built
+
+1. The mark is `editable`, read in clickField.
+2. A box of several lines: a click outside it or on a button ends the edit; Return adds a line. A one-line box:
+   Return ends it.
+3. Escape cancels; a closing window cancels.
+4. The text is written into the definition by name and kept for the run only.
+5. Insert-bearing (typeset, poured) and read-only fields refuse to edit for now, by name.
+6. An emptied box writes an empty value; the field still exists.
+7. Refusal text goes in a registry of its own, not wARNINGs (switches and refusal text are two jobs). This
+   supersedes ruling 4 of 15:59 where it named wARNINGs.
+
+DIRECTION (Tony, 16:14, standing for the editing build): the text view is never handed a whole long text to scroll
+itself. kant pours only the slice that fits the field's frame; scrolling is kant moving the slice, and the cursor
+commands ride on this. To settle when long text is taken on: an edit to a slice maps back into the source at the
+slice's place; text that grows or shrinks re-pours the slice after the edit; kant's fit and the text view's own line
+breaking must agree. The first stroke (one plain field, short text) is not touched by this. So 3e's "the text view
+can scroll inside the frame" below is not the direction.
+
 ## 1. The old GUI (`GUI/`, 2020-2021; not in today's binary)
 
 - **A text view was the display, not an editor.** `tEXT` (`GUI/Map.rtn:1135`) made one text view for every text

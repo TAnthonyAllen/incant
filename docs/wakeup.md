@@ -5,16 +5,16 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
-**568, 2026-12-01, topic: kant, SEQ 817-818 (assigned by Clod), bought, SHUTDOWN.** kant only; no C++ moved (GroupStak.twk's comments changed, the rebuilt binary byte-identical). kantGrammar binds itself: a warm-up at its foot builds every coded action's body, so a newRoad body builds whatever its file searches; fixit newRoadBodyNeedsUtilities is retired by mapping (incant/pop/warmupT). chanT's row asserts equal and more than 0. IBkant is on the stash list: `Start(); show(IBkant);` draws (Tony's refusals that morning came from running the form file itself as the program; nothing was broken). The array recon's dispatch is parked; Paige's first lesson (ibFields) is parked with Tony's note on her machine.
-**Before it: 567, 2026-11-30, SEQ 816, SHUTDOWN.** Nothing built: the warm-up was measured in a scratch clone and stopped on chanT's pinned count; Tony ruled the row (equal and more than 0).
+**569, 2026-12-01, topic: windows (forms, documentation), SEQ 819-820 (assigned by Clod), SHUTDOWN.** Read-only; nothing built, the binary is seal 568's. The ibFields lesson is sized (docs/ibFieldsLessonRecon.md) and the editing recon written (docs/formEditRecon.md); Tony ruled both the same afternoon, and each file holds its rulings under RULED: no clicks-only lesson, it waits for editing; editing is Apple's text view on a field marked editable, the text written back by name; refusal text gets a registry of its own; the eight define mistakes are to refuse by name (census parked). Fixit defineNoNameAbandons filed (Clod's lane).
+**Before it: 568, 2026-12-01, topic: kant, SEQ 817-818, bought, SHUTDOWN.** kantGrammar binds itself (a warm-up at its foot; incant/pop/warmupT); chanT's row asserts equal and more than 0; IBkant is on the stash list (`Start(); show(IBkant);` draws).
 **OPEN (Tony):** Topics/forms' budget (7 over); tester is Clod's working file and scratch is Tony's, neither written by the other (Tony, 2026-11-30); tester still holds the watched run (the reopen test is in git, 29771b59); carried from 482, whether an indented `define` should work.
 **FOR CLAY TO DECIDE (Tony, 2026-11-24, after seal 544):** should kant warn, by itself, when a body mints a new name one keystroke from a known one? Kant does not refuse a misspelled name: `$$currrentField` beside `currentField` became a fresh empty local, ran clean, and read as `:=` having failed. `genLadder/nameLint.py <incantation>` finds these today (a letter doubled, dropped, added, changed, or two swapped) but must be run by hand. The automatic version is one check where an action body mints an undeclared local, printing one warning line, so it runs in Xcode too. Tony expects to want it unless it is expensive. NOT MEASURED: how many existing incantations would trip it (fleet rows that compare captured output could move), and what it costs per mint. NOT BUILT; a read-only count comes first if Clay says go.
-**RULED, NOT BUILT:** typesetting grows its form (docs/typesetGrowsFormRecon.md 5a; first step the measure alone); user edits (Topics/forms). Registries items 3-5; describe virtual; `debug` in a body; upToSetDelimiter item 2; ruleUsedBeforeDefined's refusal; the float (Topics/typesetting 8); the panels (Topics/windows 2); the alpha reorder with its headers.
+**RULED, NOT BUILT:** editing in a form (docs/formEditRecon.md, seven rulings and the slice direction); the eight define mistakes refuse by name; typesetting grows its form (docs/typesetGrowsFormRecon.md 5a; first step the measure alone); user edits (Topics/forms). Registries items 3-5; describe virtual; `debug` in a body; upToSetDelimiter item 2; ruleUsedBeforeDefined's refusal; the float (Topics/typesetting 8); the panels (Topics/windows 2); the alpha reorder with its headers.
 **DOCKETED:** the array recon (Tony, 2026-11-30, at the bar; read-only, what arrays imply; Topics/kant plan; docs/whatIsAnArray.md; notes in IncantForms/WorkingOn/parked, Docketed notes). The highlight attribute (Tony, 2026-11-30; Topics/typesetting plan 10; notes in IncantForms/WorkingOn/parked, Docketed notes). The typesetting show form (Tony, 2026-11-28; changed 2026-11-29: no plain twin, a typeset variation that draws its commands in a command colour; Topics/typesetting plan 9; for Clay to write up, see IncantForms/WorkingOn/parked, Docketed notes). F-169, assigning a string expression to a field wipes its attributes (a read-only census at a later session). F-168, an attribute holding 0 tests false (likewise). F-167 stays docketed. Features 39, `keep`, is a recon item.
 **DEFERRED:** the three XML-era Controls files, with the bigify / db / inspector ruling. M2 (splitting files) is not yet decided.
-**NEXT:** Tony's call. On the kant plan: group 7b (show, showSearch, showStage and setup's three helpers), now that its blocker is cured; whether tester includes utilities before its show is Tony's, with 7b. 7c waits on the holder-call cure. Parked, not started: the array recon, ibFields (IncantForms/WorkingOn/parked).
+**NEXT:** Tony's call. Editing: Clay's dispatch that opens the build (first stroke: one plain field; the rulings are in docs/formEditRecon.md). On the kant plan: group 7b, then full monty step 4 on the marked bodies (parked, ruled 2026-12-01); 7c waits on the holder-call cure. Parked, not started (IncantForms/WorkingOn/parked): the define census, the array recon, ibFields item D.
 
-## The numbers (trunk at seal 568)
+## The numbers (trunk at seal 569)
 | instrument | reads |
 |---|---|
 | `genLadder/pop.sh` | exit 1, 4309 green, FAIL rows identical by name to the bank (63, with BN-4; `docs/sealCaptures/pop.fails.txt`); output.pdf unchanged by a run |
@@ -24,7 +24,7 @@ and any number that moved. One seal sequence and one SEQ sequence across topics,
 | `genLadder/decodePop.sh` | = its capture but for the binary line (`docs/sealCaptures/decodePop.txt`) |
 | `genLadder/ddPop.sh` | 5 green / 1 red (trim gate violations 32) |
 | `incant/frontier` | = its capture (`docs/sealCaptures/frontier.txt`) |
-| `genLadder/dirCheck.sh` (shutdown seals only) | run at 568 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; tree retokked bare, byte-identical |
+| `genLadder/dirCheck.sh` (shutdown seals only) | run at 569 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; tree retokked bare, byte-identical |
 | extern canary | 490 (`grep -c '^extern' GroupRules.h`) |
 | exec bits | clean |
 
@@ -34,7 +34,7 @@ kant-warmup, for-members, for-attributes, print-dot, looks-by-name, kant-environ
 
 ## Fixit lanes (generated by `genLadder/fixitNag.sh`, not typed)
 Tony's fixit incantations waiting: 0
-Clod's fixit incantations waiting: 33 (oldest: defineCapture, since 2026-10-02)
+Clod's fixit incantations waiting: 34 (oldest: defineCapture, since 2026-10-02)
 
 ## Topic files (lines / budget, printed by `genLadder/topicBudget.sh`; the budget was ruled 2026-11-11, SEQ 621 R1)
 | file | lines / budget | what |

@@ -31,6 +31,26 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
+   docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
+   1. The mark is `editable`, read in clickField.
+   2. A box of several lines: a click outside it or on a button ends the edit; Return adds a line. A one-line box:
+      Return ends it.
+   3. Escape cancels; a closing window cancels.
+   4. The text is written into the definition by name and kept for the run only.
+   5. Insert-bearing (typeset, poured) and read-only fields refuse to edit for now, by name.
+   6. An emptied box writes an empty value; the field still exists.
+   7. Refusal text goes in a registry of its own, not wARNINGs (switches and refusal text are two jobs: one slot,
+      one meaning). Supersedes ruling 4 of 15:59 where it named wARNINGs.
+   DIRECTION (Tony, 16:14, standing for the editing build): the text view is NEVER handed a whole long text to
+      scroll itself. kant pours only the slice that fits the field's frame, as Tony did in the old work; scrolling
+      is kant moving the slice (his "move start to cursor" / "move end to cursor" ride on this). Fitting text to a
+      frame is work we owe anyway, because windows are to work outside Apple too. IMPLICATIONS to settle when long
+      text is taken on: an edit to a slice maps back into the source at the slice's place; text that grows or
+      shrinks in the view re-pours the slice after the edit; kant's fit and the text view's own line breaking must
+      agree, or the view shows a line more or less than kant poured. The first stroke (one plain field) is short
+      text only and is not touched by this.
+
 DISPATCH (kant topic): full monty step 4, a FIRST CUT on the bodies already marked -- the kant jitter at the reader's door
 From Clay, 2026-12-01 15:56. RULED BY TONY the same minute ("yes"): step 4 is tried once group 7b is bought, on the
    marked bodies only, ahead of 7c and groups 8-11, which resume after it. SEQ assigned by Clod.
