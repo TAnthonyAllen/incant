@@ -69,30 +69,6 @@ THE EIGHT (docs/ibFieldsLessonRecon.md, C): a closing quote deleted; a quote ins
 CLOSE WITH: what Tony must rule first (each one sentence); the first stroke you would build.
 REPORT: one plain line first; your PAUSE / CONTINUE line.
 
-DISPATCH (forms / windows): editing in a form -- Apple's text view under kant. A read-only recon.
-From Clay, 2026-12-01 11:46, Tony's direction in chat. SEQ assigned by Clod.
-HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. It follows the ibFields sizing, which may answer part.
-TONY'S DIRECTION (2026-12-01, not yet built): editing borrows Apple's text view, as the old GUI did ("old GUI used
-   Apple textedit too. I am fine with that altho there may be issues to be worked out between kant and TextView").
-   Considered and set aside: copying an outside editor's code; writing our own editor in kant over the drawing floor.
-Read-only: no build, no branch. Into docs/formEditRecon.md.
-1. THE OLD GUI: how it put a text view on a field -- when one appeared, what ended the edit, where the text went,
-   what fired after. What of that code is still in the tree, and what could be copied as it stands.
-2. TODAY'S WINDOWS LAYER: which key and mouse events reach kant now, and where a text view would hang (the window,
-   the field's frame, a resize or redraw while it is open).
-3. THE SEAM, kant and the text view, each as a question with today's answer or "not built":
-   a. what starts an edit (a click on an editable field; what marks a field editable);
-   b. what ends one (return, tab, a click elsewhere, the window closing) and whether an edit can be cancelled;
-   c. where the text goes: the field's value, its listeners notified, an action fired (which, and when);
-   d. the look: the text view draws with Apple's font and colour while open; how close it can get to the field's
-      own font, colour, inset and wrap, and what differs when the edit ends and kant redraws;
-   e. long text (a source larger than the field), the typeset runs ({style: text}) -- edit the source, or refuse;
-   f. a refusal during the edit (Paige's bad define): how it gets back into the form beside her input.
-4. Tony's "move start to cursor" / "move end to cursor" (2026-11-09) as custom text-view commands: possible, size.
-CLOSE WITH: the size of a first stroke that edits one plain field and puts the text back; what Tony must rule first
-   (each one sentence); and the order you would build in.
-REPORT: one plain line first; your PAUSE / CONTINUE line.
-
 DISPATCH (kant topic): what is an array -- an in-depth recon of the implications, read-only
 From Clay, 2026-11-30, Tony's direction the same day (docs/whatIsAnArray.md; the bar visit of 2026-11-30).
 SEQ assigned by Clod.
