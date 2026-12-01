@@ -1,0 +1,73 @@
+Start();
+lastRefOf("WU-before");
+include(utilities);
+lastRefOf("WU-after");
+registry(WarmupT);
+define
+    wuCoded=0;
+    wuBuilt=0;
+    wuOne code={
+        wuH := argument =< "builtinActoR";
+        if wuH.isGrouP == 1;
+            wuC := *wuH =< "CodE";
+            if wuC.isGrouP == 1;
+                wuCoded = wuCoded + 1;
+                wuB := *wuH =< "BlocK";
+                if wuB.isGrouP == 1;
+                    wuBuilt = wuBuilt + 1;
+        };
+    wuPlain code={
+        wuP := argument =< "BlocK";
+        cerr "WU-3 plain" ,taG "built" wuP.isGrouP:;
+        };
+    wuCount code={
+        for wuR in KantGrammar;
+            wuOne(*wuR);
+        cerr "WU-3 coded" wuCoded "built" wuBuilt:;
+        wuU := registries["Utilities"];
+        wuMi := *wuU["makeInstruct"];
+        wuMp := *wuU["makePrint"];
+        wuPlain(*wuMi);
+        wuPlain(*wuMp);
+        };
+    wuA newRoad code={
+        b = 3;
+        cerr "WU-1 A two words" b:;
+        };
+    wuB newRoad code={
+        b = 3;
+        cerr "WU-1 Bword" b:;
+        };
+    wuC newRoad code={
+        wuVal = 3;
+        cerr "WU-1 C two words" wuVal:;
+        };
+    wuD newRoad code={
+        wuVal = 3;
+        print "WU-1 D two words" wuVal:;
+        };
+    wuE newRoad code={
+        wuVal = 3;
+        wuVal += 1;
+        cerr "WU-1 E plus-equals" wuVal:;
+        };
+    wuBadFor newRoad code={
+        cerr "WU-2 the body with a refused for RAN":;
+        for bogus wuX in wuY;
+            cerr "WU-2 inside":;
+        };
+    wuGood newRoad code={
+        cerr "WU-2 the next good body ran":;
+        };
+    ;
+wuCount();
+search WarmupT;
+wuA();
+wuB();
+wuC();
+wuD();
+wuE();
+wuBadFor();
+wuGood();
+cerr "WARMUPT SENTINEL":;
+stop();
