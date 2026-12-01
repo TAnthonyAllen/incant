@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2286608 bytes  Nov 29 08:14
+  bin   2286608 bytes  Dec  1 10:41
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -220,6 +220,10 @@
   ok    ibkantT IB-5 THE WORDS COME FROM THE TEXT FILE: each body draws all of its ONE passage (length counted from the file, marks out), in the passage's own two paragraphs; nothing left as written = [drawn 438 of 438 paragraphs 2 of 2 / drawn 460 of 460 paragraphs 2 of 2 / drawn 416 of 416 paragraphs 2 of 2 / 0]
   ok    ibkantT IB-6 (gap 1) THE PASSAGE'S OWN RUNS: welcome 1, fields 2, forms 1; and the counts above are numbers, not a missing passage = [runs 1 / runs 2 / runs 1 / 438 460 416]
 
+  ok    ibStashT exit / sentinel = [0 1]
+  ok    ibStashT IS-1 found in the stash (deferred), drawn to test.pdf = [1 1]
+  ok    ibStashT IS-2 stderr holds this fixture's sentinel and nothing else: no refusal, no warning = [1 1]
+  ok    ibStashT IS-3 the first page is Welcome: title, the three contents entries, the page's head and body, all of each drawn = [ibTitle 6/6 toWelcome 7/7 toFields 6/6 toForms 5/5 ibWelcomeHead 9/9 ibWelcomeBody 438/438]
 -- a passage carries its own paragraphs and runs: IBkant gap 1 (passageT).
   ok    passageT exit / sentinel / nothing clipped = [0 1 0]
   ok    passageT PG-1 a passage's blank line splits paragraphs: 15 and 11 characters, two paragraphs = [drawn 26 of 26 paragraphs 2 of 2 runs 0]
@@ -727,4 +731,4 @@
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
   ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 640 green, see above
+FORMS POP FAILED -- 644 green, see above
