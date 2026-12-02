@@ -749,6 +749,17 @@ lastREF := *kgKeep;
 registry(KantGrammar);
 /*  loadedFiles  kantGrammar joins the loaded files (incant/setup), read by its own first line -- marked here with no action call, as utilities and styles are  */
 loadedFiles +% new("kantGrammar");
+/*  setupMarks  full monty step 3, group 7b (2026-12-02): show and its five helpers live in incant/setup, which is read before Start and cannot
+    carry the mark itself (a marked body is refused wherever kantGrammar is not loaded: every Start-only file that shows). So the six are marked
+    here, once kantGrammar is loaded, with no action call (a call at a foot primes lastREF). A body already built stays on the road it was built
+    on: in `Start(); show(form);` show, showCheckFiles and showLoadFiles are built before this file loads and stay old road for that process.
+    Scaffolding: these lines leave in the marks' sweep.  */
+pROPERTIEs["show"] +% new("newRoad");
+pROPERTIEs["showSearch"] +% new("newRoad");
+pROPERTIEs["showStage"] +% new("newRoad");
+pROPERTIEs["showAddRegs"] +% new("newRoad");
+pROPERTIEs["showCheckFiles"] +% new("newRoad");
+pROPERTIEs["showLoadFiles"] +% new("newRoad");
 bail();
 
 /***************************************************************************
