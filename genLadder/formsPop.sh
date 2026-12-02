@@ -2025,8 +2025,9 @@ echo "-- full monty step 3, group 7b: show and its five helpers on the new road 
 #  `if *showSearchKeep[arN];` (searchOnceT reads it: each registry once). No bare accessor; no call through a holder (showNow and showFinish
 #  have those: group 7c, not marked).
 #  THE TWINS ARE NOT COPIES (the 7a way): each takes the mark off the real body before the first show and prints that it is gone.
-#  H7 (the showSearch mark line taken out of kantGrammar's foot, committed file, measured 2026-12-02): the rows that fail by name are listed in
-#  the commit; the PDF rows hold.
+#  H7 (the showSearch mark line taken out of kantGrammar's foot, committed file, measured 2026-12-02): 16 of this section's rows fail by name
+#  (montyNewT's never-ran row, five single twins, tester's shape, the twice and refuse rows, the five armed fixtures, 7a's captures, the marks row);
+#  montyShowSearchOldT, montyOld7bT, the refuse twin and the PDF rows hold.
 _m7c () { _m7o=""; for _m7b in show showCheckFiles showLoadFiles showStage showSearch showAddRegs; do _m7o="$_m7o $(grep -c "^NEWROADCALL $_m7b\$" "$1" | tr -d ' ')"; done; echo "${_m7o# }"; }
 _m7left () { grep '^MONTY [A-Za-z]* mark left' "$1" | awk '{printf "%s", $NF}'; }
 _mgRun montyNewT

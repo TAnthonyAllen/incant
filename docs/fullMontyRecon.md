@@ -352,3 +352,31 @@ twelve rows in pop.sh ("kantGrammar binds itself"). The fixit citizen is in inca
   (JRS-F and PX-49 ok, setFlagTopT's two red); formsPop 644 with F-149; jit ladder passed; printPop, decodePop, ddPop,
   frontier as banked; fixits 33 (34 less this one).
 
+## Group 7b, built (2026-12-02, SEQ 829, assigned by Clod; branch monty-group7b, for Tony's buy)
+
+Clay's GO 1, approved by Tony 16:30 with option (a): tester stays `Start(); show(firstLight);`.
+
+- **The marks.** Six top-level lines at incant/kantGrammar's foot, `pROPERTIEs["show"] +% new("newRoad");` and five more
+  (showSearch, showStage, showAddRegs, showCheckFiles, showLoadFiles). No action call, so nothing primes lastREF. The
+  helpers take a foot mark the same way as the three measured at SEQ 814. incant/setup writes no mark.
+- **The loops: one spelling for both roads.** The three helpers run on the old road wherever kantGrammar is not loaded
+  yet (a Start-only show builds showCheckFiles and showLoadFiles before anything is loaded), and on the new road once
+  marked. Neither filtered spelling is read by both: the old one is refused on the new road, and
+  `for attributes grup in argument;` does not parse on the old one (measured: "showCheckFiles parse failed", the files
+  check silently skipped). Respelled to a plain loop with a guard, `xA := *grup.isAttributE; if *xA == 0; continue;`.
+  Measured on a list of two attributes and two members: the guard walks the two attributes on both roads; a plain loop
+  with no guard walks all four.
+- **Calls in show(firstLight), utilities included first:** show 1, showCheckFiles 1, showLoadFiles 1, showStage 1,
+  showSearch 1, showAddRegs 2. In tester's shape: show 0, showCheckFiles 0, showLoadFiles 0 (built before the load, old
+  road for that process), showStage 1, showSearch 1, showAddRegs 2. A show done twice: 2 2 1 1 2 3.
+- **Before marking** (isGrouP after a show): showSearchKeep, showSearchUse, showFilesUse, showFormNow, showSaved are
+  holders; loadedFiles, queuedFiles, fILEs, registries, sTASh, FORMs, environment are not. One subscript on a declared
+  holder, showAddRegs' `if *showSearchKeep[arN];`, which reads the same on both roads (searchOnceT, and the twin).
+- **Rows:** genLadder/formsPop.sh, "group 7b", 23 rows. Seven twins the 7a way (the mark taken off the real body), the
+  PDF the same bytes each time; montyStartOnlyT, montyShowTwiceT, montyShowRefuseT and its twin (the three refusals,
+  the same lines on both roads); searchOnceT, cheatShow, ibStashT, stashT, envT armed; showT, viewerT, windowLoopT,
+  showPathsT counted. H7 (the showSearch mark line out): 16 rows red by name, the PDF rows hold.
+- **Read on the branch:** formsPop 714 green (691 + 23), F-149 as banked; pop.sh 4309 green, the 63 FAIL rows the bank by
+  name; jit ladder passed; printPop 0; decodePop = its capture but for the binary line; frontier = its capture; ddPop
+  5 / 1; canary 491. No C++ touched, no retok.
+- **Twenty-four of the 39 are marked.** Not in this stroke: showFinish and showNow (7c).
