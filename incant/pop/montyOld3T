@@ -223,6 +223,9 @@ define
                 // spaceAfter white space after the span, or after the closing marks that follow it directly
                 tySp = 0;
                 if tyGaps > 0;      tySp = 1;
+                // lineBreakAfter exactly one line end in that white space: the line ends at this span (editing stroke 2, 2026-12-02; until then one line end was a space). Two or more end the paragraph, as before
+                tyBrk = 0;
+                if tyLines == 1;    tyBrk = 1;
                 tyK = tyOpen - tyFloor;
                 tyLook = 1;
                 if tySp == 1;       tyLook = 0;
@@ -245,6 +248,7 @@ define
                         if tyOutGaps > 0;
                             tySp = 1;
                             tyLook = 0;
+                            if tyOutLines == 1;     tyBrk = 1;
                     if tyK == 0;            tyLook = 0;
                     if tyEnd == 1;          tyLook = 0;
                     if tyLook == 1;
@@ -259,6 +263,12 @@ define
                             if tyNg.datA != 0;
                                 tySp = 1;
                                 tyLook = 0;
+                            // breakAfterAClose the white space after a closing mark belongs to the span before it; so does its one line end
+                            tyNgL = 0;
+                            while tyNg.datA != 0;
+                                if *tyNg.taG == "tsLine";   tyNgL = tyNgL + 1;
+                                tyNg := *tyNg.nexT;
+                            if tyNgL == 1;      tyBrk = 1;
                             tyNxt := *tyNxt.nexT;
                 // styleSpace the gap's width comes from the innermost open style that names space (Tony, 2026-11-12)
                 tyHasSp = 0;
@@ -287,6 +297,8 @@ define
                     tsSpan.space = tyGapOn;
                     if tyGapOn == 1;
                         if tyHasSp == 1;    tsSpan.space := **tySpEs["space"];
+                    if tyGapOn == 1;
+                        if tyBrk == 1;      tsSpan.space = 2;
                     // ownSpan copyDeep, never copyOf: copyOf shares the four slots, and every span then reads the last one's
                     tyNew := copyDeep(tsSpan);
                     *tyPara +% *tyNew;

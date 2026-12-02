@@ -352,8 +352,9 @@ GroupItem 	*hold = 0;
     THE FLOOR RESOLVES NOTHING AND PARSES NOTHING. The span list is
     paragraphs, each a list of spans; a span is its text plus the font,
     colour and italic kant resolved for it (a slot at 0 means the field's)
-    and space: 0 for none, 1 for a gap after it, or a holder to a width in
-    points (a style's space). The source is read only to refuse.
+    and space: 0 for none, 1 for a gap after it, 2 for a line break after
+    it, or a holder to a width in points (a style's space). The source is
+    read only to refuse.
 
     WRAP at word boundaries, wrapped lines not indented; a line that does not
     fit the frame's height is not drawn, so the last line drawn ends on a
@@ -511,6 +512,12 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	if (spaceSlot && span->nextInParent) {
 	GroupItem *wide = heldBy(spaceSlot);
 	int gap = wide ? 1 : (isCOUNT(spaceSlot->groupBody->flags.data) && spaceSlot->getCount() != 0);
+	//  lineBreakAfter space = 2: one line end followed the span in the text, and the line ends there (editing stroke 2, 2026-12-02). The break is a line-end character in the paragraph's own string, which the typesetter breaks at
+	if (gap && !wide && spaceSlot->getCount() == 2) {
+	NSAttributedString *breakPart = [[NSAttributedString alloc] initWithString:@"\n" attributes:attrs];
+	[pa.as appendAttributedString:breakPart];
+	[breakPart release];
+	gap = 0; }
 	if (gap) {
 	if (wide && (isCOUNT(wide->groupBody->flags.data) || isNUMBER(wide->groupBody->flags.data))) {
 	CTFontRef gapFont = (CTFontRef)attrs[(id)kCTFontAttributeName];
@@ -546,6 +553,8 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	CFIndex len = [pa.str length];
 	CFIndex n = CTTypesetterSuggestLineBreak(pa.ts, from, width);
 	if (n < 1) n = 1;
+	//  endsAtABreak a line that ends at a line-end character is whole: it is not stretched to the next space
+	if ([pa.str characterAtIndex:from + n - 1] == '\n') return n;
 	BOOL spaced = NO;
 	for (CFIndex i = from; i < from + n; i++) if ([pa.str characterAtIndex:i] == ' ') { spaced = YES; break; }
 	if (!spaced && from + n < len && [pa.str characterAtIndex:from + n - 1] != '-') {
@@ -612,7 +621,8 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	CGFloat offset = 0;
 	CFIndex rest = start + n;
 	while (rest < len && [pa.str characterAtIndex:rest] == ' ') rest++;
-	if (alignKind == 3 && rest < len) {
+	//  brokenLineNotStretched a line ended by a line break is left as a paragraph's last line is: not justified
+	if (alignKind == 3 && rest < len && [pa.str characterAtIndex:start + n - 1] != '\n') {
 	CTLineRef justified = CTLineCreateJustifiedLine(line, 1.0, width);
 	if (justified) { CFRelease(line); line = justified; } }
 	else if (alignKind == 1 || alignKind == 2) {
@@ -634,7 +644,9 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	else {
 	CFIndex k = start - 1;
 	while (k >= 0 && [pa.str characterAtIndex:k] == ' ') k--;
-	next = ([pa.str characterAtIndex:k + 1] == ' ') ? "space" : "word"; } }
+	next = ([pa.str characterAtIndex:k + 1] == ' ') ? "space" : "word";
+	//  afterABreak the text stopped at a line break: what follows is a line not begun
+	if ([pa.str characterAtIndex:start - 1] == '\n') next = "line"; } }
 	}
 	CGContextRestoreGState(ctx);
 	int paraCount = nParas;

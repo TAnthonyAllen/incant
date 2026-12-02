@@ -122,7 +122,9 @@ TY-6  A RUN ENDS AT ITS PARAGRAPH'S END: "p {emphasis: q r" with no closing mark
 TY-7  runs nest: 9 characters, 2 runs.
 TY-8  an insertion, {name} with no colon, naming no field of the form: it is left as written, 15 characters, no run, and (T3, TY-8b) it warns by name.
 TY-9  three paragraphs in a field too short for them: what fits is drawn, the rest is reported by name.
-TY-10 a single line end inside a paragraph is a space: one paragraph, 25 characters.
+TY-10 a single line end inside a paragraph is a LINE BREAK in that paragraph (editing stroke 2, 2026-12-02; until then it was a
+space): one paragraph, 25 characters. The box is 30 high and holds one line, so the first line is drawn (11 of 25, the break counted) and the floor
+says what follows is a line.
 
 T1 (2026-11-12): the text is taken apart by kant's typeset (incant/utilities) and the floor, drawSpans, reads only the span list.
 Every row above reads as it did on the C++ slice but TY-5's warning, which kant now words. Rows added with T1:
