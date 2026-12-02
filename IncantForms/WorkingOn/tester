@@ -38,8 +38,9 @@ finished as the work in flight. Tony reads it and does not write in it; his own 
 IncantForms/WorkingOn/scratch, which Clod reads and does not write in. Both are tracked and commit with routine work.
 Above stop() is live and below it is dead: nothing below this line is parsed.
 
-EDITING, STROKE 3 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit3; SEQ 825, 2026-12-02)
-Run tester from Xcode on branch windows-edit3 (the scheme's argument tester). One window opens, "Editing, stroke 3":
+EDITING, STROKE 3 AND THE INDENT -- WHAT TO DO AND WHAT TO SEE (stroke 3 is on trunk, seal 572; the indent is on branch
+windows-indent, SEQ 827, 2026-12-02)
+Run tester from Xcode on branch windows-indent (the scheme's argument tester). One window opens, "Editing, stroke 3":
 a white box holding a three-line definition, a green Run button, and a white box under it that says "Not run yet."
  1. A GOOD DEFINITION.  Click the green button. The lower box says: ran clean.
  2. LEAVE THE NAME OFF.  Click the definition, and delete the word greeting so the middle line starts with the = sign.
@@ -50,6 +51,9 @@ a white box holding a three-line definition, a green Run button, and a white box
  3. FIX IT AND RUN AGAIN.  Click the definition, type a name back in front of the = sign, click the green button.
     The lower box says: ran clean.
  4. Close the window. The program ends.
+ 5. THE INDENT (SEQ 827, branch windows-indent).  The definition's second and third lines are DRAWN INDENTED now, box
+    open or shut. Click into the definition and out again (Escape, or the green button): the lines do not move.
+    Before, kant dropped a line's leading spaces, so the indent showed only while the box was open.
 WHAT THE LOWER BOX SHOWS is the newest refusal's own line, as the console prints it, and nothing more: one refusal,
 not a list. A mistake kant does not refuse (a missing quote, a missing ;) still says "ran clean": the other seven
 define mistakes are not this stroke's.

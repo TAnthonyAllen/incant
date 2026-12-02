@@ -353,8 +353,9 @@ GroupItem 	*hold = 0;
     paragraphs, each a list of spans; a span is its text plus the font,
     colour and italic kant resolved for it (a slot at 0 means the field's)
     and space: 0 for none, 1 for a gap after it, 2 for a line break after
-    it, or a holder to a width in points (a style's space). The source is
-    read only to refuse.
+    it, or a holder to a width in points (a style's space); and indent, the
+    spaces the text puts before the span when it starts a line. The source
+    is read only to refuse.
 
     WRAP at word boundaries, wrapped lines not indented; a line that does not
     fit the frame's height is not drawn, so the last line drawn ends on a
@@ -504,6 +505,17 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	[attrs removeObjectForKey:(id)kCTForegroundColorFromContextAttributeName];
 	attrs[(id)kCTForegroundColorAttributeName] = (id)cgc;
 	CGColorRelease(cgc); } }
+	//  lineIndent indent = n: the span starts a line that the text indents by n spaces. They are drawn as no-break spaces in the span's own style: a line's leading plain spaces are skipped (noIndent), these are not, and they are a space wide
+	GroupItem *indentSlot = span->get("indent");
+	int indent = (indentSlot && isCOUNT(indentSlot->groupBody->flags.data)) ? (int)indentSlot->getCount() : 0;
+	if (indent > 0) {
+	if (indent > 120) indent = 120;
+	unichar pad[120];
+	for (int k = 0; k < indent; k++) pad[k] = 0x00A0;
+	NSString *padStr = [NSString stringWithCharacters:pad length:indent];
+	NSAttributedString *padPart = [[NSAttributedString alloc] initWithString:padStr attributes:attrs];
+	[pa.as appendAttributedString:padPart];
+	[padPart release]; }
 	NSAttributedString *part = [[NSAttributedString alloc] initWithString:pieceStr attributes:attrs];
 	[pa.as appendAttributedString:part];
 	[part release];

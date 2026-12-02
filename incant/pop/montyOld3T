@@ -9,6 +9,7 @@ define
         tsRunCount = 0;
         tyOpen = 0;
         tyHave = 0;
+        tyPend = 0;
         tyInside = 0;
         tyFloor = 0;
         tyUnit := *tyTree.firsT;
@@ -18,11 +19,19 @@ define
             tyKind := *tyLeaf.taG;
             tyGaps = 0;
             tyLines = 0;
+            // lineIndent the spaces after the last line end of the white space before this piece are the indent of the line it starts (2026-12-02, Tony: a definition's indent showed only while its box was open). tyUse is this piece's; tyPend, counted below from the white space after it, is the next one's. A tsLine holds its line end and then one tsSp a space
+            tyUse = tyPend;
+            tyPend = 0;
             tyG := *tyPiece.nexT;
             while tyG.datA != 0;
                 tyGaps = tyGaps + 1;
                 if *tyG.taG == "tsLine";    tyLines = tyLines + 1;
+                if *tyG.taG == "tsLine";    tyPend = *tyG.listLengtH;
                 tyG := *tyG.nexT;
+            if tyLines > 0;     tyPend = tyPend - 1;
+            // markKeepsIt a mark (an opening {style: or a closing brace) with no line end after it hands the indent on to the piece that follows
+            if tyLines == 0;
+                if *tyKind == "open";       tyPend = tyUse;
             tyIsSpan = 1;
             tyMode = 0;
             // insertFound mode 1: no field of that name, the three pieces print as written; 2: the field's words; 3: a field with no text of its own, nothing
@@ -196,6 +205,7 @@ define
                 tsSpan.color = 0;
                 tsSpan.italic = 0;
                 tsSpan.space = 0;
+                tsSpan.indent = 0;
                 tySpace = 0;
                 // liveRuns the run open at each depth is the LAST entry written with that depth; the styles apply outermost first, so an inner run starts from its outer one
                 tyD = 1;
@@ -295,6 +305,8 @@ define
                     if tyLast == 1;     tyGapOn = tySp;
                     tsSpan = *tyTxt;
                     tsSpan.space = tyGapOn;
+                    tsSpan.indent = tyUse;
+                    tyUse = 0;
                     if tyGapOn == 1;
                         if tyHasSp == 1;    tsSpan.space := **tySpEs["space"];
                     if tyGapOn == 1;
