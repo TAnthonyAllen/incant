@@ -4,7 +4,7 @@ show(firstLight);
 register(FORMs);
 search FORMs cOLOr fONTs sTYLEs;
 define
-    lkHost window x=40 y=60 width=300 height=520 down fill:=white font:=normalFont color:=blue
+    lkHost window x=40 y=60 width=300 height=600 down fill:=white font:=normalFont color:=blue
         lkOne="Paige types here" height=30 editable border;
         lkMany="Three lines fit in this box and the words wrap at its edge as kant wraps them." height=90 editable fill:=lightGreen;
         lkMid="centred" height=40 editable align=center valign=center border;
@@ -14,6 +14,7 @@ define
         lkLow="at the foot" height=50 editable valign=bottom leftBorder=2;
         lkBreak="one" height=70 editable border;
         lkOther="other" height=30;
+        lkCode="define\n    greeting = 7;\n        deeper;\n    ;" height=90 editable border;
     ;
 show(lkHost);
 search FORMs;
@@ -28,6 +29,7 @@ define
     lkOn7 form:=lkHost px=100 py=340;
     lkOn8 form:=lkHost px=100 py=400;
     lkOnOther form:=lkHost px=100 py=450;
+    lkOn9 form:=lkHost px=100 py=500;
     lkEsc form:=lkHost key="escape";
     lkRet form:=lkHost key="return";
     lkTwo form:=lkHost text="two";
@@ -56,6 +58,7 @@ cout "LK-PAGE L-6":;    lkInkO.y = 237; lkInkO.height = 74;     lkInkS.y = 237; 
 cout "LK-PAGE L-7":;    lkInkO.y = 317; lkInkO.height = 44;     lkInkS.y = 317; lkInkS.height = 44;     lkLook(lkOn7);
 cout "LK-PAGE L-8":;    windowClick(lkOn8);     windowEditKey(lkRet);   windowType(lkTwo);  windowClick(lkOnOther);
                         lkInkO.y = 367; lkInkO.height = 64;     lkInkS.y = 367; lkInkS.height = 64;     lkLook(lkOn8);
+cout "LK-PAGE L-9":;    lkInkO.y = 467; lkInkO.height = 84;     lkInkS.y = 467; lkInkS.height = 84;     lkLook(lkOn9);
 cout "LK-PAGE END":;
 cerr "WINDOWLOOK SENTINEL":;
 stop();
@@ -68,5 +71,7 @@ L-1  a one-line box with a border.                L-2  a several-line box with a
 L-3  align=center valign=center, with a border.   L-4  a larger, bold font in another colour.
 L-5  align=right, a bottom border of 3.           L-6  align=justify, three lines.
 L-7  valign=bottom, a left border of 2.           L-8  a typed line break: Return and "two" are typed and written first.
+L-9  INDENTED LINES, a definition as Paige writes one: four lines, the second and fourth indented by 4 spaces, the third by 8.
+     kant draws a line's leading spaces (2026-12-02, SEQ 827); until then the indent showed only while the box was open.
 The negative control is run by the rows: the same file with WINDOW_EDIT_NOMATCH set (the editor as stroke 1 left it: its own
 line height, no raise, over the border, no valign), where every page differs.
