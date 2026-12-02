@@ -56,6 +56,7 @@ define
     edEsc form:=edHost key="escape";
     edAll form:=edHost key="selectAll";
     edDel form:=edHost key="delete";
+    edSpace form:=edHost key="space";
     edBadKey form:=edHost key="tab";
     edBig width=300 height=330;
     edToBig form:=edHost frame:=edBig;
@@ -87,7 +88,7 @@ cout "ED-PAGE E-3":;    cerr "ED-PAGE E-3":;    windowClick(edOnOne);   windowTy
 cout "ED-PAGE E-4":;    cerr "ED-PAGE E-4":;    windowClick(edOnOne);   windowType(edTyY);      windowResize(edToBig);  edSay("E-4");
 cout "ED-PAGE E-5":;    cerr "ED-PAGE E-5":;    windowClick(edOnLate);  windowType(edTyX);      windowEditKey(edRet);   edSay("E-5");
 cout "ED-PAGE E-6":;    cerr "ED-PAGE E-6":;    windowClick(edOnOne);   windowEditKey(edAll);   windowEditKey(edDel);   windowEditKey(edRet);   edSay("E-6");
-cout "ED-PAGE E-7":;    cerr "ED-PAGE E-7":;    windowClick(edOnOne);   windowType(edTyBack);   windowEditKey(edRet);   edSay("E-7");
+cout "ED-PAGE E-7":;    cerr "ED-PAGE E-7":;    windowClick(edOnOne);   windowEditKey(edSpace); windowType(edTyBack);   windowEditKey(edSpace); windowEditKey(edRet);   edSay("E-7");
 cout "ED-PAGE E-8":;    cerr "ED-PAGE E-8":;    windowClick(edOnIns);   windowClick(edOnCell);  edNoWindow();           edSay("E-8");
 cout "ED-PAGE E-9":;    cerr "ED-PAGE E-9":;    windowClick(edOnPlain); windowType(edTyX);      windowEditKey(edRet);   edSay("E-9");
 cout "ED-PAGE E-10":;   cerr "ED-PAGE E-10":;   windowClick(edOnOne);   windowEditKey(edBadKey);    windowEditKey(edEsc);   show(edHost);   edSay("E-10");
@@ -117,7 +118,8 @@ E-4   A RESIZE MID-EDIT ends it and writes.
 E-5   A LISTENER of the written field runs once for the one write.
 E-6   EMPTIED: select all, delete, Return: the field holds a text of no characters, is still there with its attributes, and
       onEdit fired handed it.
-E-7   the emptied box is still clicked and edited: it opens holding nothing, and takes text again.
+E-7   the emptied box is still clicked and edited: it opens holding nothing, and takes text again -- space, back, space:
+      the spaces typed at each end are written too.
 E-8   THE THREE REFUSALS, by name, nothing opened: a text holding an insert; a poured cell; no window to edit in (windows = 0,
       clickField handed a field of a copy laid out by setFrame).
 E-9   NOT EDITABLE: a click on edPlain opens nothing and fires its action as before; windowType and windowEditKey then refuse

@@ -849,7 +849,7 @@ extern "C" GroupItem *windowClose(GroupItem *request)
     windowType(request): form:= and text=; the text goes through the open
     editor's own insertText:, at its selection. windowEditKey(request):
     form:= and key= return, escape, selectAll or delete, through the
-    editor's own doCommandBySelector:. Each refuses by name a form whose
+    editor's own doCommandBySelector: (and space, typed as text). Each refuses by name a form whose
     window has no editor open. Both take `later`, as windowClick does.
 ***************************************************************************/
 extern "C" GroupItem *windowEdit(GroupItem *request)
@@ -918,8 +918,15 @@ extern "C" GroupItem *windowEditKey(GroupItem *request)
     else if ( key && !strcmp(key, "escape") )       command = @selector(cancelOperation:);
     else if ( key && !strcmp(key, "selectAll") )    command = @selector(selectAll:);
     else if ( key && !strcmp(key, "delete") )       command = @selector(deleteBackward:);
+    //  spaceIsAKey a define drops a text's leading space, so windowType cannot type one; the space bar is its own key here
+    else if ( key && !strcmp(key, "space") ) {
+        @autoreleasepool {
+            [editor insertText:@" " replacementRange:[editor selectedRange]];
+            printf("=== windowEditKey %s %s: space, now [%s] ===\n", gEdit.form, gEdit.field, [[editor string] UTF8String]);
+            fflush(stdout); }
+        return request; }
     if ( !command ) {
-        fprintf(stderr, "windowEditKey: REFUSING %s -- needs key= return, escape, selectAll or delete\n", request->groupBody->tag);
+        fprintf(stderr, "windowEditKey: REFUSING %s -- needs key= return, escape, selectAll, delete or space\n", request->groupBody->tag);
         return 0; }
     @autoreleasepool {
         printf("=== windowEditKey %s %s: %s ===\n", gEdit.form, gEdit.field, key);

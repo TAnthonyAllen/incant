@@ -1,61 +1,40 @@
 /*****************************************************************************
 	This is the tester incantation. It is Clod's working file (Tony, 2026-11-30): what Clod is trying out sits here,
     and Tony reads it to see what is in the works. Tony's own working file is IncantForms/WorkingOn/scratch.
-    Today: the watched run of 2026-11-25 (SEQ 777, popups stroke 6) -- colorList, Watch A and Watch B in real windows.
-    Below stop(): short notes only. What was parked there until 2026-11-30 is in git history (29771b59 has it whole).
+    Today: editing, stroke 1 (SEQ 821, 2026-12-02) -- one window, three boxes to type in. What to do and what to see
+    is the numbered list below stop().
 *****************************************************************************/
 Start();
 windows = 1;
-show(colorList);
-register(dESCRIPTIONs);
-define
-    waPick="waPick: a click here opens the Pick popup under it.";
-    waSure="waSure: a click here opens a modal popup.";
-    waTally="waTally: counts the clicks it gets.";
-    waHeld="waHeld: this field holds another form.";
-    wbOne="wbOne: the first field of window B.";
-    ;
+include(styles);
+include(utilities);
 register(FORMs);
-search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs;
+search FORMs cOLOr fONTs sTYLEs;
 define
-    waN = 0;
-    waCount code={
-        waN += 1;
-        waT = string $"Clicks counted: " waN$;
-        waF := waHost["waTally"];
-        *waF = waT.texT;
-        cout "=== watch: waTally counted" waN "===":;
+    teClicks = 0;
+    teSay code={
+        teT = string $"onEdit heard: " argument$;
+        teF := teHost["teSaid"];
+        *teF = teT.texT;
+        cout "=== tester: onEdit handed" argument.taG "===":;
         };
-    waPickIt code={ popupPick(argument); };
-    waOk code={ popupOk(argument); };
-    waNo code={ popupCancel(argument); };
-    waPop window x=0 y=0 width=200 height=130 down fill:=pageFill font:=bodyFont title="Pick"
-        wpApple="apple" text height=30 onClick:=waPickIt;
-        wpPear="pear" text height=30 onClick:=waPickIt;
-        wpOk="OK" text height=30 align=center border onClick:=waOk;
-        wpNo="Cancel" text height=30 align=center border onClick:=waNo;
-    waModal window modal=1 x=0 y=0 width=220 height=80 down fill:=pageFill font:=bodyFont title="Modal"
-        wmMsg="Window A ignores clicks now." text height=40;
-        wmNo="Close" text height=30 align=center border onClick:=waNo;
-    waInner window x=0 y=0 width=300 height=80 down fill:=wall font:=bodyFont
-        wiText="text inside the held form" text height=30;
-        wiRoom height=40;
-    waHost window x=520 y=60 width=340 height=470 margin=10 down fill:=pageFill font:=bodyFont title="Watch A"
-        waPick="Pick: click me" text height=36 border popup:=waPop;
-        waSure="Modal: click me" text height=36 border popup:=waModal;
-        waTally="Clicks counted: 0" text height=36 border onClick:=waCount;
-        waEmpty height=50 border
-            waRoom height=30;
-        waHeld form:=waInner height=90;
-        waHelp describe="Select a field: its description shows here." text height=90 border;
-    wbHost window x=880 y=60 width=300 height=220 margin=10 down fill:=pageFill font:=bodyFont title="Watch B"
-        wbOne="B one" text height=36 border;
-        wbTwo="B two" text height=36 border;
-        wbHelp describe="Window B's own help box." text height=90 border;
+    teCount code={
+        teClicks += 1;
+        teC = string $"A button (clicked " teClicks ")"$;
+        teB := teHost["teButton"];
+        *teB = teC.texT;
+        };
+    teHost window x=300 y=120 width=420 height=400 margin=10 gap=8 down fill:=pageFill font:=bodyFont title="Editing, stroke 1"
+        teHead="Click a box and type." text height=30;
+        teName="Paige" text height=30 border editable onEdit:=teSay;
+        teNote="Three lines fit in this box. Return adds a line here." text height=80 border fill:=white editable onEdit:=teSay;
+        teButton="A button (clicked 0)" text height=30 border align=center onClick:=teCount;
+        teSaid="What onEdit hears shows here." text height=50 border;
+        teIns="An {emphasis: insert} is here: this box refuses." text height=30 border editable;
+        tePlain="Not editable: a click only selects." text height=30 border;
     ;
 search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
-show(waHost);
-show(wbHost);
+show(teHost);
 stop();
 
 WHAT TESTER IS (since 2026-11-30, Tony)
@@ -64,17 +43,32 @@ finished as the work in flight. Tony reads it and does not write in it; his own 
 IncantForms/WorkingOn/scratch, which Clod reads and does not write in. Both are tracked and commit with routine work.
 Above stop() is live and below it is dead: nothing below this line is parsed.
 
-THE WATCHED RUN ABOVE (2026-11-25, SEQ 777, popups stroke 6). Three windows open: Colors at the left, Watch A in the
-middle, Watch B at the right. What to click and what to see is in docs/popupsRecon.md, section 7. The forms are defined
-with Utilities OFF the search list and shown with it ON: with Utilities searched at the define, popup:=waPop was bound to
-utilities' own popup action (one name, one field) and every popup:= opened the last form written.
-windows = 1 opens a form written window in a real window; without it, the PDF. Under INCANT_NOVIEW=1 nothing opens.
+EDITING, STROKE 1 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit; SEQ 821, 2026-12-02)
+Run tester from Xcode on branch windows-edit (the scheme's argument tester). One window opens, "Editing, stroke 1".
+The look is NOT this stroke's: the text may shift a point or two when a box opens and closes, and a box's border may
+be covered while it is open. Say what you see; nothing is matched yet.
+ 1. OPEN.  Click "Paige". The box is outlined (selected) and a cursor blinks at the end of the word.
+           The console says: window edit opened: teHost teName, one line.
+ 2. TYPE.  Type a few letters. They appear in the box, in the form's own font and colour.
+ 3. RETURN in the one-line box.  The edit ends. The box shows the new text, drawn by kant again, and the box
+           under the button reads "onEdit heard: " and what you typed.
+ 4. A SEVERAL-LINE BOX.  Click the white box of three lines. Type, press Return: a new line starts and the edit
+           stays open. Type on the second line.
+ 5. CLICK OUT.  Click "A button". The edit ends and writes, the onEdit box shows the text, and the button counts
+           the same click (clicked 1). A click on any other field, or on the page, ends it the same way.
+           kant draws the written text as ONE paragraph: the line break you typed shows as a space, not a new
+           line. It is in the text; kant's text floor does not break lines at it. Noted, not this stroke's.
+ 6. ESCAPE.  Click "Paige" again, type something, press Escape. The box goes back to what it held; the onEdit box
+           does not change.
+ 7. CLOSE MID-EDIT.  Click "Paige", type something, close the window with its red button. The program ends; the
+           console says: window edit cancelled: teHost teName by close, nothing written.
+ALSO WORTH A LOOK, in any order before step 7:
+ 8. Empty the one-line box (select all, delete, Return). The box is empty and still there; click it and type again.
+ 9. Drag the window's corner while a box is open: the edit ends and writes when the drag ends.
+10. Click the box that holds an insert: nothing opens, and the console says windowEdit: REFUSING teHost teIns.
+11. Click "Not editable": it is selected, nothing opens.
+NOT BUILT, so do not expect it: Tab moving between boxes (it types a tab); a click outside the window ending the
+edit; the look; long text; the refusal shown in the form.
 
-THE FULL MONTY'S SHAPE (Topics/kant, the plan), for when the watched run leaves:
-    Start();
-    show(firstLight);
-    stop();
-
-IN GIT HISTORY, not here (git show 29771b59:IncantForms/WorkingOn/tester): the reopen test (SEQ 755: a small Reopen
-window whose click shows tabForm again, since a show returns at once and nothing can wait for a close); how show does
-its work; Clod's four probes of SEQ 726 (rowProbe, cheatProbe, d3_control, d3_cheat).
+IN GIT HISTORY, not here: the watched run of 2026-11-25 (popups stroke 6; git show 69df1fbc:IncantForms/WorkingOn/tester);
+the reopen test, how show does its work and the four probes of SEQ 726 (git show 29771b59:IncantForms/WorkingOn/tester).
