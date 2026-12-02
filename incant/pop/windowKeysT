@@ -1,0 +1,53 @@
+Start();
+windows = 2;
+show(firstLight);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    ekHost window x=40 y=60 width=300 height=100 down fill:=white font:=normalFont color:=blue
+        ekOne="first" height=30 editable;
+        ekTwo="second" height=30 editable;
+    ;
+show(ekHost);
+search FORMs;
+register(WindowKeysT);
+define
+    ekOnOne form:=ekHost px=100 py=15;
+    ekOnTwo form:=ekHost px=100 py=45;
+    ekA form:=ekHost key="a";
+    ekC form:=ekHost key="c";
+    ekX form:=ekHost key="x";
+    ekV form:=ekHost key="v";
+    ekZ form:=ekHost key="z";
+    ekZZ form:=ekHost key="z" shift;
+    ekQ form:=ekHost key="q";
+    ekRet form:=ekHost key="return";
+    ekSay code={
+        esA := ekHost["ekOne"];
+        esB := ekHost["ekTwo"];
+        esOne = string $*esA$;
+        esTwo = string $*esB$;
+        cout "EK-TEXT" argument "one [" esOne "] two [" esTwo "]":;
+        };
+    ;
+search WindowKeysT Utilities;
+cout "EK-PAGE K-0":;    windowCmdKey(ekA);      ekSay("K-0");
+cout "EK-PAGE K-1":;    windowClick(ekOnOne);   windowCmdKey(ekQ);  windowCmdKey(ekA);  windowCmdKey(ekC);  windowCmdKey(ekV);  windowCmdKey(ekV);  ekSay("K-1");
+cout "EK-PAGE K-2":;    windowCmdKey(ekZ);      windowCmdKey(ekZZ); ekSay("K-2");
+cout "EK-PAGE K-3":;    windowCmdKey(ekA);      windowCmdKey(ekX);  windowEditKey(ekRet);   ekSay("K-3");
+cout "EK-PAGE K-4":;    windowClick(ekOnTwo);   windowCmdKey(ekV);  windowEditKey(ekRet);   ekSay("K-4");
+cout "EK-PAGE END":;
+cerr "WINDOWKEYS SENTINEL":;
+stop();
+
+windowKeysT -- editing stroke 2, part B (SEQ 823, 2026-12-02; fixit editKeysDead, retired by mapping to these rows). The edit
+keys in an open box. A Cmd key is sent by windowCmdKey, the fleet's door: a key-down with Command held, offered to the window
+as AppKit offers a key equivalent, then to the application's menu; its line says who took it. No window is shown, and the
+unshown window copies and pastes through a pasteboard of its own name, never the user's clipboard.
+K-0  no box open: Cmd-A is taken by nothing, and nothing else is said.
+K-1  ekOne open: a Cmd key that is no edit key (q) is taken by nothing; Cmd-A selects all, Cmd-C copies, Cmd-V pastes over the
+     selection (first), Cmd-V again pastes after it (firstfirst).
+K-2  Cmd-Z undoes the last paste (first); Shift-Cmd-Z does it again (firstfirst).
+K-3  Cmd-A, Cmd-X cuts everything; Return writes the emptied box.
+K-4  ekTwo open: Cmd-V pastes what was cut, after its text; Return writes it into the definition.
+The negative control is run by the row itself: the same file with WINDOW_EDIT_NOKEYS set, where every key is taken by nothing.
