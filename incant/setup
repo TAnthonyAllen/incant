@@ -93,6 +93,7 @@ define
     windowEdit immediateAction=windowEdit;
     windowType immediateAction=windowType;
     windowEditKey immediateAction=windowEditKey;
+    windowCmdKey immediateAction=windowCmdKey;
     windowTake immediateAction=windowTake;
     windowHold immediateAction=windowHold;
     windowOffscreen immediateAction=windowOffscreen;

@@ -738,13 +738,71 @@ static void windowClickAt(Layout *view, NSPoint inView)
         free(gEditAsked.field); }
 }
 
+/***************************************************************************
+    THE EDIT KEYS (editing stroke 2, part B; fixit editKeysDead). A Cmd key
+    is a key equivalent: AppKit offers it to the key window's views
+    (performKeyEquivalent:) and then to the application's menu. incant has
+    no menu, and a text view does not take Cmd-A itself, so in an open box
+    the edit keys did nothing (Tony, 2026-12-02). The key now comes to the
+    window's Layout -- the road a keyboard action in a form will take -- and
+    with a box open in that window the Layout does it on the editor:
+    Cmd-A select all, Cmd-C copy, Cmd-X cut, Cmd-V paste, Cmd-Z undo,
+    Shift-Cmd-Z redo. Copy, cut and paste are plain text. With NO box open a
+    key does nothing here and says nothing (not this stroke's).
+    A window that is not shown (the fleet) uses a pasteboard of its own
+    name, never the user's clipboard.
+    EXPERIMENT SWITCHES, inert when unset, measurement only:
+      WINDOW_EDIT_NOKEYS  the Layout does not take the key (the state before
+                          this stroke; the fleet row's negative control).
+***************************************************************************/
+static bool editCommandKey(Layout *view, NSEvent *event)
+{
+    if ( !gEdit.text || gEdit.host != view || getenv("WINDOW_EDIT_NOKEYS") ) return false;
+    NSEventModifierFlags flags = [event modifierFlags] & NSEventModifierFlagDeviceIndependentFlagsMask;
+    if ( !(flags & NSEventModifierFlagCommand) || (flags & (NSEventModifierFlagControl | NSEventModifierFlagOption)) ) return false;
+    NSString *typed = [[event charactersIgnoringModifiers] lowercaseString];
+    if ( [typed length] != 1 ) return false;
+    unichar key = [typed characterAtIndex:0];
+    bool shift = (flags & NSEventModifierFlagShift) != 0;
+    NSTextView *editor = gEdit.text;
+    WindowRecord *w = windowOf(view);
+    NSPasteboard *board = (w && w->shown) ? [NSPasteboard generalPasteboard] : [NSPasteboard pasteboardWithName:@"incantFleetPasteboard"];
+    NSRange picked = [editor selectedRange];
+    const char *did = 0;
+    if ( key == 'a' && !shift ) { [editor selectAll:nil]; did = "select all"; }
+    else if ( (key == 'c' || key == 'x') && !shift ) {
+        if ( picked.length ) {
+            [board clearContents];
+            [board setString:[[editor string] substringWithRange:picked] forType:NSPasteboardTypeString];
+            if ( key == 'x' ) [editor insertText:@"" replacementRange:picked]; }
+        did = key == 'c' ? "copy" : "cut"; }
+    else if ( key == 'v' && !shift ) {
+        NSString *pasted = [board stringForType:NSPasteboardTypeString];
+        if ( pasted ) [editor insertText:pasted replacementRange:picked];
+        did = "paste"; }
+    else if ( key == 'z' ) {
+        NSUndoManager *undo = [editor undoManager];
+        if ( shift ) { if ( [undo canRedo] ) [undo redo]; did = "redo"; }
+        else         { if ( [undo canUndo] ) [undo undo]; did = "undo"; } }
+    if ( !did ) return false;
+    printf("=== window edit key: %s %s %s, now [%s] ===\n", gEdit.form, gEdit.field, did, [[editor string] UTF8String]);
+    fflush(stdout);
+    return true;
+}
+
 @interface Layout (Events)
 - (void)mouseUp:(NSEvent *)event;
+- (BOOL)performKeyEquivalent:(NSEvent *)event;
 @end
 @implementation Layout (Events)
 - (void)mouseUp:(NSEvent *)event
 {
     windowClickAt(self, [self convertPoint:[event locationInWindow] fromView:nil]);
+}
+- (BOOL)performKeyEquivalent:(NSEvent *)event
+{
+    if ( editCommandKey(self, event) ) return YES;
+    return [super performKeyEquivalent:event];
 }
 @end
 
@@ -936,6 +994,41 @@ extern "C" GroupItem *windowEditKey(GroupItem *request)
 }
 
 /***************************************************************************
+    windowCmdKey(request): form:= a form a window shows, key= one letter,
+    and shift when Shift is held. The fleet's Cmd key: a key-down event with
+    Command held is offered as AppKit offers a key equivalent -- to the
+    window (its views' performKeyEquivalent:), then to the application's
+    menu -- and the line says who took it. An unshown window is never the
+    key window, so the application's own sendEvent: would not reach it;
+    this is that routing, done by hand, and it is the only part not AppKit's.
+***************************************************************************/
+extern "C" GroupItem *windowCmdKey(GroupItem *request)
+{
+    if ( keptForLater(request, 5) ) return request;
+    WindowRecord *w = windowNamed(request, "windowCmdKey");
+    if ( !w ) return 0;
+    GroupItem *keyF = request->get((char *)"key");
+    char *key = keyF ? keyF->getText() : 0;
+    if ( !key || strlen(key) != 1 ) {
+        fprintf(stderr, "windowCmdKey: REFUSING %s -- needs key= one letter\n", request->groupBody->tag);
+        return 0; }
+    @autoreleasepool {
+        bool shift = request->get((char *)"shift") != 0;
+        NSString *typed = [NSString stringWithUTF8String:key];
+        NSEvent *down = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint
+                                    modifierFlags:(NSEventModifierFlagCommand | (shift ? NSEventModifierFlagShift : 0)) timestamp:0
+                                     windowNumber:[[w->view window] windowNumber] context:nil
+                                       characters:typed charactersIgnoringModifiers:typed isARepeat:NO keyCode:0];
+        const char *form = w->view->base ? w->view->base->groupBody->tag : "nothing";
+        const char *took = "nothing took it";
+        if ( [[w->view window] performKeyEquivalent:down] )                         took = "the window took it";
+        else if ( [NSApp mainMenu] && [[NSApp mainMenu] performKeyEquivalent:down] )  took = "the menu took it";
+        printf("=== windowCmdKey %s cmd-%s%s: %s ===\n", form, shift ? "shift-" : "", key, took);
+        fflush(stdout); }
+    return request;
+}
+
+/***************************************************************************
     windowRedraw(request): form:= a form a window shows (or the copy it
     holds). The window lays its form out again at the frame it has now and
     draws it, IN PLACE: it is not moved, not raised and not made key, where a
@@ -1083,6 +1176,7 @@ static void laterDrain()
         else if ( gLater[i].first == 1 )    windowResize(request);
         else if ( gLater[i].first == 3 )    windowType(request);
         else if ( gLater[i].first == 4 )    windowEditKey(request);
+        else if ( gLater[i].first == 5 )    windowCmdKey(request);
         else                                windowClose(request); }
     gLater.clear();
     gDraining = false;
