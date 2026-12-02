@@ -1,0 +1,72 @@
+Start();
+windows = 2;
+show(firstLight);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    lkHost window x=40 y=60 width=300 height=520 down fill:=white font:=normalFont color:=blue
+        lkOne="Paige types here" height=30 editable border;
+        lkMany="Three lines fit in this box and the words wrap at its edge as kant wraps them." height=90 editable fill:=lightGreen;
+        lkMid="centred" height=40 editable align=center valign=center border;
+        lkBig="Title" height=44 editable font:=titleFont color:=green;
+        lkRight="to the right" height=30 editable align=right bottomBorder=3;
+        lkJust="Justified text is stretched to both edges on every line but the last one of its paragraph." height=80 editable align=justify;
+        lkLow="at the foot" height=50 editable valign=bottom leftBorder=2;
+        lkBreak="one" height=70 editable border;
+        lkOther="other" height=30;
+    ;
+show(lkHost);
+search FORMs;
+register(WindowLookT);
+define
+    lkOn1 form:=lkHost px=100 py=15;
+    lkOn2 form:=lkHost px=100 py=60;
+    lkOn3 form:=lkHost px=100 py=140;
+    lkOn4 form:=lkHost px=100 py=180;
+    lkOn5 form:=lkHost px=100 py=215;
+    lkOn6 form:=lkHost px=100 py=270;
+    lkOn7 form:=lkHost px=100 py=340;
+    lkOn8 form:=lkHost px=100 py=400;
+    lkOnOther form:=lkHost px=100 py=450;
+    lkEsc form:=lkHost key="escape";
+    lkRet form:=lkHost key="return";
+    lkTwo form:=lkHost text="two";
+    lkOpen form:=lkHost;
+    lkShut form:=lkHost;
+    lkCmp first:=lkOpen second:=lkShut;
+    lkInkO form:=lkOpen x=3 y=0 width=294 height=10;
+    lkInkS form:=lkShut x=3 y=0 width=294 height=10;
+    lkLook code={
+        windowClick(argument);
+        readWindow(lkOpen);
+        windowEditKey(lkEsc);
+        readWindow(lkShut);
+        displayDiff(lkCmp);
+        displayInk(lkInkO);
+        displayInk(lkInkS);
+        };
+    ;
+search WindowLookT Utilities;
+cout "LK-PAGE L-1":;    lkInkO.y = 3;   lkInkO.height = 24;     lkInkS.y = 3;   lkInkS.height = 24;     lkLook(lkOn1);
+cout "LK-PAGE L-2":;    lkInkO.y = 33;  lkInkO.height = 84;     lkInkS.y = 33;  lkInkS.height = 84;     lkLook(lkOn2);
+cout "LK-PAGE L-3":;    lkInkO.y = 123; lkInkO.height = 34;     lkInkS.y = 123; lkInkS.height = 34;     lkLook(lkOn3);
+cout "LK-PAGE L-4":;    lkInkO.y = 163; lkInkO.height = 38;     lkInkS.y = 163; lkInkS.height = 38;     lkLook(lkOn4);
+cout "LK-PAGE L-5":;    lkInkO.y = 207; lkInkO.height = 22;     lkInkS.y = 207; lkInkS.height = 22;     lkLook(lkOn5);
+cout "LK-PAGE L-6":;    lkInkO.y = 237; lkInkO.height = 74;     lkInkS.y = 237; lkInkS.height = 74;     lkLook(lkOn6);
+cout "LK-PAGE L-7":;    lkInkO.y = 317; lkInkO.height = 44;     lkInkS.y = 317; lkInkS.height = 44;     lkLook(lkOn7);
+cout "LK-PAGE L-8":;    windowClick(lkOn8);     windowEditKey(lkRet);   windowType(lkTwo);  windowClick(lkOnOther);
+                        lkInkO.y = 367; lkInkO.height = 64;     lkInkS.y = 367; lkInkS.height = 64;     lkLook(lkOn8);
+cout "LK-PAGE END":;
+cerr "WINDOWLOOK SENTINEL":;
+stop();
+
+windowLookT -- editing stroke 2, part A (SEQ 823, 2026-12-02): THE LOOK. An open box shows its text where kant's text floor
+draws it. Each page clicks an editable field (it is selected, outlined, and its editor opens), reads the window with the box
+OPEN, presses Escape, reads it again with the box SHUT -- the same field in the same state, drawn by kant -- and compares the
+two bitmaps pixel for pixel (displayDiff); displayInk then says where the ink is inside the field in each. No window is shown.
+L-1  a one-line box with a border.                L-2  a several-line box with a fill: the words wrap where kant wraps them.
+L-3  align=center valign=center, with a border.   L-4  a larger, bold font in another colour.
+L-5  align=right, a bottom border of 3.           L-6  align=justify, three lines.
+L-7  valign=bottom, a left border of 2.           L-8  a typed line break: Return and "two" are typed and written first.
+The negative control is run by the rows: the same file with WINDOW_EDIT_NOMATCH set (the editor as stroke 1 left it: its own
+line height, no raise, over the border, no valign), where every page differs.

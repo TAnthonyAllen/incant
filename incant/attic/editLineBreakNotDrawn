@@ -49,3 +49,7 @@ NEXT: OPEN
   single line break in a field's text should draw (a new line in the same paragraph, or a new paragraph).
   Taken: the last drawSpans lbMany line reads lines 2.
   Not taken (today): it reads lines 1 drawn 7 of 7.
+
+RETIRED 2026-12-02 (editing stroke 2, part C, SEQ 823), BY MAPPING: cured -- kant's typeset marks a span followed by exactly
+one line end (space = 2) and the text floor ends the line there, on the PDF and in a window alike. Its assertion lives in
+formsPop: windowEditT E-2b (a several-line edit, written, drawn as two lines) and typesetT TY-10 (the PDF).

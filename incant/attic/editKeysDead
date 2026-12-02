@@ -51,3 +51,11 @@ NEXT: OPEN
   application), so the fault reads offscreen; then each road sized against it.
   Taken: Cmd-A in an open box selects its text; Cmd-C, V, X and Z do what they say.
   Not taken (today): Cmd-A does nothing (seen in a real window only).
+
+RETIRED 2026-12-02 (editing stroke 2, part B, SEQ 823), BY MAPPING: cured by road (a) -- the Cmd key comes to the window's
+Layout (performKeyEquivalent:), which does it on the open editor. MEASURED before choosing, through the new fleet door
+windowCmdKey: (a) about 55 lines in guiHost.mm, and every key reads offscreen; (b) a five-item Edit menu, 13 lines in a
+scratch patch: the menu takes the key, but offscreen its action reaches no editor (the text unchanged, nothing selected),
+since a menu's action goes to the key window and an unshown window is never key -- so the fleet could not certify it; it
+also took Cmd-A with no box open. Its assertions live in formsPop: windowKeysT K-0 to K-4 and THE CONTROL (the fault
+itself: with the Layout not taking the key, every key is taken by nothing).

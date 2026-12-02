@@ -84,6 +84,7 @@ define
     openPDF immediateAction=openPDF;
     openWindow immediateAction=openWindow;
     displayDiff immediateAction=displayDiff;
+    displayInk immediateAction=displayInk;
     readWindow immediateAction=readWindow;
     isWindowForm immediateAction=isWindowForm;
     windowClick immediateAction=windowClick;
@@ -93,6 +94,7 @@ define
     windowEdit immediateAction=windowEdit;
     windowType immediateAction=windowType;
     windowEditKey immediateAction=windowEditKey;
+    windowCmdKey immediateAction=windowCmdKey;
     windowTake immediateAction=windowTake;
     windowHold immediateAction=windowHold;
     windowOffscreen immediateAction=windowOffscreen;

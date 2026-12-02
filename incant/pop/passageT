@@ -32,7 +32,7 @@ define
         pgMarked="m {emphasis: n} o" text height=30;
         pgField="{pgMarked}" text height=30;
         pgGap="a {PassageTextT.two} b" text height=60;
-        pgLit="{PassageTextT.lit}" text height=60;
+        pgLit="{PassageTextT.lit}" text height=90;
         pgAfter="{PassageTextT.two}\n\nthird" text height=110;
     ;
 register(PassageT);
