@@ -27,7 +27,7 @@ define
     teHost window x=300 y=120 width=420 height=450 margin=10 gap=8 down fill:=pageFill font:=bodyFont title="Editing, stroke 2"
         teHead="Click a box and type." text height=30;
         teName="Paige" text height=30 border editable onEdit:=teSay;
-        teNote="Three lines fit in this box. Return adds a line here." text height=80 border fill:=white editable onEdit:=teSay;
+        teNote="Three lines fit in this box. Return adds a line here." text height=80 border fill:=lightGreen editable onEdit:=teSay;
         teMid="Centred, in the middle" text height=40 border align=center valign=center editable;
         teButton="A button (clicked 0)" text height=30 border align=center onClick:=teCount;
         teSaid="What onEdit hears shows here." text height=50 border;
@@ -49,7 +49,8 @@ Run tester from Xcode on branch windows-edit2 (the scheme's argument tester). On
 THE LOOK
  1. Click "Paige" and watch the word as the box opens: it should NOT MOVE. The border and the blue selection outline
     stay in sight around the open box. Press Escape and watch again: no shift as it closes.
- 2. The same on the white box of several lines: the words stay where they were, and wrap at the same places.
+ 2. The same on the GREEN box (the only one with a colour; it holds several lines): the words stay where they
+    were, and wrap at the same places.
  3. The same on "Centred, in the middle": the open box keeps the text centred, across and top to bottom.
     WHAT THE FLEET CANNOT SEE and you can: the cursor, and whether the letters look a shade heavier or lighter while
     the box is open (a real display smooths them its own way).
@@ -59,10 +60,10 @@ THE EDIT KEYS, in an open box
  6. Copy something in another program and Cmd-V here: it arrives as plain text.
  7. With NO box open, press Cmd-A: nothing happens and nothing is said (not this stroke's).
 THE LINE BREAK
- 8. Click the white box, put the cursor in the middle of its text, press Return, click "A button". The text is now
+ 8. Click the GREEN box, put the cursor in the middle of its text, press Return, click "A button". The text is now
     drawn by kant on two lines, broken where you pressed Return. Click the box again: the open box shows the same
-    two lines in the same place.
- 9. Press Return twice in a row and click out: a blank line stands between the two parts (a new paragraph).
+    two lines in the same place. (In "Paige" and in "Centred" Return ENDS the edit: they are one-line boxes.)
+ 9. In the green box, press Return twice in a row and click out: a blank line stands between the two parts (a new paragraph).
 ALSO, CHANGED FOR EVERY FORM: one line end in any field's text is now a line break (it was a space). firstLight's help
     box shows it: click its heading and the description's list lines each start on a line of their own.
 STILL NOT BUILT: Tab moving between boxes (it types a tab); a click outside the window ending the edit; long text; the

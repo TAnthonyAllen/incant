@@ -31,6 +31,11 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+RULED (Tony, 2026-12-02 10:10, "yes", on SEQ 823): a SINGLE line end in a field's text is a LINE BREAK, everywhere
+   (written text and edited text alike); two or more end the paragraph as before. Reverses typesetting T1 (a single
+   line end was a space). Clay's dispatch implied it without naming the reversal; Clod named it. Clod: record it
+   with the seal (Topics/typesetting, the recon), and say the descriptions file's help box now breaks at each line.
+
 DISPATCH (windows / kant): EDITING, STROKE 3 -- the no-name abandon cured, then refusal text a form can read
 From Clay, 2026-12-02 09:40. Tony's rulings of 2026-12-01 (15:59 ruling 3; 16:14 ruling 7) and docs/formEditRecon.md 3f.
    SEQ assigned by Clod. Its own branch, try and buy; the buy is Tony's.
