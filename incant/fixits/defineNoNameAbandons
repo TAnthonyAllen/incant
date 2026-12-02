@@ -19,6 +19,7 @@ registry(DnPractice);
 search DefineNoName;
 cerr "ANCHOR defineNoNameAbandons -- a define with its name left off, run from an action; then a good one":;
 fixDefineNoNameAbandonsHere = 0;
+cout "defineNoNameAbandons: the repro runs; read stderr":;
 dnRun(dnGood);
 cerr "CONTROL the good definition ran: greeting reads" greeting:;
 dnRun(dnNoName);
