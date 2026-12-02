@@ -1,0 +1,49 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := pROPERTIEs["show"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY show mark left" msLeft:;
+        msF := pROPERTIEs["showSearch"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showSearch mark left" msLeft:;
+        msF := pROPERTIEs["showStage"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showStage mark left" msLeft:;
+        msF := pROPERTIEs["showAddRegs"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showAddRegs mark left" msLeft:;
+        msF := pROPERTIEs["showCheckFiles"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showCheckFiles mark left" msLeft:;
+        msF := pROPERTIEs["showLoadFiles"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showLoadFiles mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyOld7bT -- full monty step 3, group 7b (2026-12-02): show and its five helpers (incant/setup) are marked newRoad at
+incant/kantGrammar's foot. An old-road twin of montyNewT, the 7a way: no copy. It takes the mark off the real
+body (show showSearch showStage showAddRegs showCheckFiles showLoadFiles) before the first show, so the same text is read on the old road, and prints that the mark is gone (0).
+The harness (genLadder/formsPop.sh, group 7b) arms INCANT_NEWROAD_CALLS and reads the calls through the new-road
+reader (0 for a body named here, the montyNewT count for the others) and the PDF, which must be the same bytes.

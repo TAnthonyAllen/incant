@@ -1,0 +1,10 @@
+Start();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyStartOnlyT -- full monty step 3, group 7b (2026-12-02): tester's shape, as a user writes it (Tony's ruling, option a).
+Nothing is loaded when show is first called, so show is the bootstrap: show, showCheckFiles and showLoadFiles are built
+on the old road before incant/kantGrammar loads, and a built body is not rebuilt. What runs after the load is on the new
+road: showStage, showSearch, showAddRegs, showForm. The harness (genLadder/formsPop.sh, group 7b) reads those counts and
+the PDF, which must be montyNewT's bytes and the old road's.

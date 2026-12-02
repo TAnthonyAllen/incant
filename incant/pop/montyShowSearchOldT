@@ -1,0 +1,24 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := pROPERTIEs["showSearch"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showSearch mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyShowSearchOldT -- full monty step 3, group 7b (2026-12-02): show and its five helpers (incant/setup) are marked newRoad at
+incant/kantGrammar's foot. An old-road twin of montyNewT, the 7a way: no copy. It takes the mark off the real
+body (showSearch) before the first show, so the same text is read on the old road, and prints that the mark is gone (0).
+The harness (genLadder/formsPop.sh, group 7b) arms INCANT_NEWROAD_CALLS and reads the calls through the new-road
+reader (0 for a body named here, the montyNewT count for the others) and the PDF, which must be the same bytes.

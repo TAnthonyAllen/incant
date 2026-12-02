@@ -1,0 +1,61 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := pROPERTIEs["show"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY show mark left" msLeft:;
+        msF := pROPERTIEs["showSearch"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showSearch mark left" msLeft:;
+        msF := pROPERTIEs["showStage"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showStage mark left" msLeft:;
+        msF := pROPERTIEs["showAddRegs"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showAddRegs mark left" msLeft:;
+        msF := pROPERTIEs["showCheckFiles"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showCheckFiles mark left" msLeft:;
+        msF := pROPERTIEs["showLoadFiles"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showLoadFiles mark left" msLeft:;
+        };
+    ;
+msUnmark();
+registry(MontyRefuse);
+define
+    mrBadFile "styles" "zzNoSuchFile";
+    mrNoReg "FORMs" "zzNoSuchRegistry";
+    mrTwice "styles" "utilities" "styles";
+    rqBadFile form="firstLight" fileNames:=mrBadFile;
+    rqNoReg form="firstLight" searchNames:=mrNoReg;
+    rqTwice form="firstLight" fileNames:=mrTwice;
+    rqPlain form="firstLight";
+    ;
+search MontyOld MontyRefuse list;
+cout "MR PAGE nostash":;    show(zzNoSuchForm);
+cout "MR PAGE badfile":;    show(rqBadFile);
+cout "MR PAGE noreg":;      show(rqNoReg);
+cout "MR PAGE twice":;      show(rqTwice);
+cout "MR PAGE plain":;      show(rqPlain);
+cout "MR PAGE end":;
+print "MONTY SENTINEL":;
+stop();
+
+montyShowRefuseOldT -- the old-road twin of montyShowRefuseT (group 7b, 2026-12-02): the same statements with the six
+marks taken off the real bodies first (the 7a way, no copy).
