@@ -48,7 +48,13 @@ steps of tester's list worked.
 
 ## BUILT: stroke 2 (SEQ 823, 2026-12-02; bought and merged, seal 571)
 
-The look, the edit keys, the line break. Tony ran tester's list; step 8 (a typed line break drawn) works as written.
+The look, the edit keys, the line break. Tony's watched run, 2026-12-02 10:19-10:23: all nine steps of tester's list
+good (step 8 passed on a second try; the first miss was the wrong box).
+
+**RULED (Tony, 2026-12-02 10:10, "yes", on SEQ 823):** a SINGLE line end in a field's text is a LINE BREAK, everywhere,
+written text and edited text alike; two or more end the paragraph as before. This reverses typesetting T1, where a
+single line end was a space. Seen at once in one place: the descriptions file's help box (firstLight) now breaks at
+each of its text's line ends.
 
 - **The line break.** One line end in a field's text is a line break, in every form (it was a space); two or more end
   the paragraph. kant's typeset marks the span (`space = 2`), the text floor ends the line there.
