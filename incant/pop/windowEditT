@@ -1,0 +1,129 @@
+Start();
+windows = 2;
+show(firstLight);
+registry(EdThree);
+define
+    edA="alpha";
+    edB="beta";
+    ;
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs EdThree;
+define
+    edRuns=0;
+    edFired=0;
+    edClicks=0;
+    edHeard code={
+        edFired = edFired + 1;
+        cout "ED-ONEDIT handed" argument.taG "holding [" argument "]":;
+        };
+    edClicked code={ edClicks = edClicks + 1; };
+    edLate="late" height=30 editable;
+    edEar=0 listenTo:=edLate code={ edRuns = edRuns + 1; };
+    edHost window x=40 y=60 width=300 height=330 down fill:=white font:=normalFont color:=blue
+        edOne="first" height=30 editable onEdit:=edHeard;
+        edMany="a b" height=90 editable fill:=lightGreen;
+        edPlain="plain" height=30 onClick:=edClicked;
+        edIns="k {emphasis: red} z" height=30 editable;
+        edRows down="*" pour:=EdThree
+            edRow across height=24
+                edCell="{each}" width=100 editable;
+    edJoin code={ edHost +/ edLate; };
+    edLay form;
+    edNoWindow code={
+        edLay.form := edHost;
+        enLaid := setFrame(edLay);
+        enF := *enLaid["edOne"];
+        windows = 0;
+        clickField(*enF);
+        windows = 2;
+        };
+    ;
+edJoin();
+show(edHost);
+search FORMs;
+register(WindowEditT);
+define
+    edOnOne form:=edHost px=100 py=15;
+    edOnMany form:=edHost px=100 py=60;
+    edOnPlain form:=edHost px=100 py=135;
+    edOnIns form:=edHost px=100 py=165;
+    edOnCell form:=edHost px=50 py=192;
+    edOnLate form:=edHost px=100 py=315;
+    edTyX form:=edHost text="X";
+    edTyY form:=edHost text="Y";
+    edTyBack form:=edHost text="back";
+    edRet form:=edHost key="return";
+    edEsc form:=edHost key="escape";
+    edAll form:=edHost key="selectAll";
+    edDel form:=edHost key="delete";
+    edSpace form:=edHost key="space";
+    edBadKey form:=edHost key="tab";
+    edBig width=300 height=330;
+    edToBig form:=edHost frame:=edBig;
+    edShut form:=edHost;
+    edWas form:=edHost;
+    edNow form:=edHost;
+    edSame first:=edWas second:=edNow;
+    edSay code={
+        esA := edHost["edOne"];
+        esB := edHost["edMany"];
+        esC := edHost["edLate"];
+        esOne = string $*esA$;
+        esMany = string $*esB$;
+        esLate = string $*esC$;
+        esH = *esA["height"];
+        esL = *esA.listLengtH;
+        esD = *esA.datA;
+        cout "ED-TEXT" argument "one [" esOne "] many [" esMany "] late [" esLate "] one height" esH "attrs" esL "datA" esD "heard" edRuns "onEdit" edFired "clicks" edClicks:;
+        readWindow(edNow);
+        displayDiff(edSame);
+        };
+    ;
+search WindowEditT Utilities;
+readWindow(edWas);
+cout "ED-PAGE E-0":;    cerr "ED-PAGE E-0":;    edSay("E-0");
+cout "ED-PAGE E-1":;    cerr "ED-PAGE E-1":;    windowClick(edOnOne);   windowType(edTyX);      windowEditKey(edRet);   edSay("E-1");
+cout "ED-PAGE E-2":;    cerr "ED-PAGE E-2":;    windowClick(edOnMany);  windowType(edTyX);      windowEditKey(edRet);   windowType(edTyY);  windowClick(edOnPlain);     edSay("E-2");
+cout "ED-PAGE E-3":;    cerr "ED-PAGE E-3":;    windowClick(edOnOne);   windowType(edTyY);      windowEditKey(edEsc);   edSay("E-3");
+cout "ED-PAGE E-4":;    cerr "ED-PAGE E-4":;    windowClick(edOnOne);   windowType(edTyY);      windowResize(edToBig);  edSay("E-4");
+cout "ED-PAGE E-5":;    cerr "ED-PAGE E-5":;    windowClick(edOnLate);  windowType(edTyX);      windowEditKey(edRet);   edSay("E-5");
+cout "ED-PAGE E-6":;    cerr "ED-PAGE E-6":;    windowClick(edOnOne);   windowEditKey(edAll);   windowEditKey(edDel);   windowEditKey(edRet);   edSay("E-6");
+cout "ED-PAGE E-7":;    cerr "ED-PAGE E-7":;    windowClick(edOnOne);   windowEditKey(edSpace); windowType(edTyBack);   windowEditKey(edSpace); windowEditKey(edRet);   edSay("E-7");
+cout "ED-PAGE E-8":;    cerr "ED-PAGE E-8":;    windowClick(edOnIns);   windowClick(edOnCell);  edNoWindow();           edSay("E-8");
+cout "ED-PAGE E-9":;    cerr "ED-PAGE E-9":;    windowClick(edOnPlain); windowType(edTyX);      windowEditKey(edRet);   edSay("E-9");
+cout "ED-PAGE E-10":;   cerr "ED-PAGE E-10":;   windowClick(edOnOne);   windowEditKey(edBadKey);    windowEditKey(edEsc);   show(edHost);   edSay("E-10");
+cout "ED-PAGE E-11":;   cerr "ED-PAGE E-11":;   windowClick(edOnOne);   windowType(edTyY);      windowClose(edShut);    edSay("E-11");
+cout "ED-PAGE END":;    cerr "ED-PAGE END":;
+cerr "WINDOWEDIT SENTINEL":;
+stop();
+
+windowEditT -- editing stroke 1 (SEQ 821, 2026-12-02; Tony's seven rulings of 2026-12-01, docs/formEditRecon.md). Tester's shape,
+a delta of windowOkT. No window is shown; GCSTRESS=1000. A field marked editable, clicked, gets Apple's text view over it
+(guiHost.mm, EDITING); typing is windowType, through the editor's own insertText:; keys are windowEditKey, through its own
+doCommandBySelector:. What is typed goes back into edHost's DEFINITION by name (utilities' editDone).
+edHost: edOne, a one-line box (30 high, Palatino 14: one line fits) with onEdit:=edHeard; edMany, a several-line box (90 high)
+with a fill; edPlain, not editable, with a click action; edIns, editable, its text holding an insert; a poured row whose
+cell is editable; and edLate, defined at the top level so a listener can name it (a define cannot name a form's member), then
+added to edHost as a member (edJoin). Clicks are real mouse-ups at points counted from the view's top left.
+Read at each page: the three texts in the DEFINITION; edOne's height, how many attributes it has, and datA; how often the
+listener of edLate ran; how often onEdit fired; how often edPlain's click action fired; and the window against the bitmap read
+before anything (displayDiff: differing 0 is equal pixel for pixel).
+E-0   nothing yet.
+E-1   ONE LINE: click edOne, type X, Return ends it and writes: firstX in the definition, onEdit fired once handed the field
+      in the definition, the height and the attribute count as they were, the page differs.
+E-2   SEVERAL LINES: click edMany, type X, Return adds a line (the edit stays open), type Y, a click on edPlain ends it and
+      writes; that click then fires edPlain's own action as it always did.
+E-3   ESCAPE: click edOne, type Y, Escape: nothing written.
+E-4   A RESIZE MID-EDIT ends it and writes.
+E-5   A LISTENER of the written field runs once for the one write.
+E-6   EMPTIED: select all, delete, Return: the field holds a text of no characters, is still there with its attributes, and
+      onEdit fired handed it.
+E-7   the emptied box is still clicked and edited: it opens holding nothing, and takes text again -- space, back, space:
+      the spaces typed at each end are written too.
+E-8   THE THREE REFUSALS, by name, nothing opened: a text holding an insert; a poured cell; no window to edit in (windows = 0,
+      clickField handed a field of a copy laid out by setFrame).
+E-9   NOT EDITABLE: a click on edPlain opens nothing and fires its action as before; windowType and windowEditKey then refuse
+      by name, no edit being open.
+E-10  a key the fleet door does not know is refused by name and the edit stays open; Escape ends it; A LATER SHOW of the form
+      draws the edited text (the page still differs from the first).
+E-11  A CLOSE MID-EDIT cancels: nothing written.
