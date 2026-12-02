@@ -3407,6 +3407,85 @@ define
         if cfEd == 1;       editOpen(*cfHit);
         };
     /***************************************************************************
+        runDefinition -- editing stroke 3 (2026-12-02; Tony's ruling 7 of
+        2026-12-01, docs/formEditRecon.md 3f): a form runs text as kant and
+        shows what was refused. ONE argument, a request: on:= a field of the
+        form's laid-out copy (what a click action is handed), source= the name
+        of the field whose text is run, show= the name of the field that says
+        how it went. Both are fields of the form, found by name in its
+        DEFINITION (FORMs), as popupOk finds one.
+        It reads rEFUSALs' count, runs the source's text as ONE statement
+        (pushed as input, as a definition box holds one define), and reads the
+        count again. Unmoved: show's text becomes "ran clean". Moved: show's
+        text becomes rEFUSALs' newest, the newest refusal's own line. Then the
+        form's window is laid out again in place. ranClean is 1 or 0.
+        The push and the pop are in an action of their own (runPushed): a
+        refusal ends the action that met it, and this one has to go on.
+        Refused by name, nothing run: a request lacking one of the three; a
+        form not in FORMs; a source or a show the form has no field for; a
+        source with no text.
+    ***************************************************************************/
+    ranClean = 0;
+    runPushed code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    runDefinition code={
+        ranClean = 0;
+        rnR := argument;
+        rnOk = 1;
+        if *rnR["on"];          rnOk = rnOk + 1;
+        if *rnR["source"];      rnOk = rnOk + 1;
+        if *rnR["show"];        rnOk = rnOk + 1;
+        if rnOk != 4;
+            cerr "runDefinition: REFUSING" argument.taG "-- its request needs on:=theClickedField, source=aFieldName and show=aFieldName; nothing run":;
+            return;
+        rnOn := *rnR["on"];
+        popupOf(**rnOn);
+        rnForm = string $popName$;
+        rnSrcN = string $*rnR["source"]$;
+        rnShowN = string $*rnR["show"]$;
+        pfmName = string $rnForm$;
+        popForm();
+        if pfmHit == 0;
+            cerr "runDefinition: REFUSING" argument.taG "-- FORMs has no form named" rnForm "; nothing run":;
+            return;
+        rnOwner := *pfmFound;
+        tsHit = 0;
+        tsWant := rnSrcN;
+        tsFind(*rnOwner);
+        if tsHit == 0;
+            cerr "runDefinition: REFUSING" argument.taG "-- the form" rnForm "has no field named" rnSrcN "to run; nothing run":;
+            return;
+        rnSrc := *tsFound;
+        tsHit = 0;
+        tsWant := rnShowN;
+        tsFind(*rnOwner);
+        if tsHit == 0;
+            cerr "runDefinition: REFUSING" argument.taG "-- the form" rnForm "has no field named" rnShowN "to show the result in; nothing run":;
+            return;
+        rnShow := *tsFound;
+        rnHas = *rnSrc.datA;
+        if rnHas == 0;
+            cerr "runDefinition: REFUSING" argument.taG "-- the field" rnSrcN "has no text to run; nothing run":;
+            return;
+        rnReg := registries["rEFUSALs"];
+        rnBefore = 0;
+        rnBefore = *rnReg["count"];
+        runPushed(*rnSrc);
+        rnAfter = 0;
+        rnAfter = *rnReg["count"];
+        rnSays = "ran clean";
+        if rnAfter == rnBefore;     ranClean = 1;
+        if rnAfter != rnBefore;     rnSays = string $*rnReg["newest"]$;
+        // textOnly the text alone, so the show field keeps its attributes (F-169)
+        *rnShow = rnSays.texT;
+        cout "=== runDefinition" rnForm rnSrcN ": refusals" rnBefore "to" rnAfter ", shows [" rnSays "] ===":;
+        popOwn.form := *rnOwner;
+        windowRedraw(popOwn);
+        };
+    /***************************************************************************
         EDITING -- editing stroke 1 (2026-12-02; Tony's rulings of 2026-12-01,
         docs/formEditRecon.md). A field marked editable, clicked in a window,
         gets Apple's text view over it (guiHost.mm, EDITING); what is typed

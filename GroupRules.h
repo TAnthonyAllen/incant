@@ -521,6 +521,7 @@ extern "C" GroupItem *pushInputField(GroupItem *source);
 extern "C" GroupItem *quoted(GroupItem *input);
 extern "C" GroupItem *rEGISTER(GroupItem *item);
 extern "C" GroupItem *recordLabel(RuleStuff *s);
+extern "C" void refusalNote(char *lead, char *name, char *tail);
 extern "C" GroupItem *refuse(GroupItem *subject, char *why);
 extern "C" int refuseArgRebind(GroupItem *op, GroupItem *target);
 extern "C" int refuseCaptureCond(GroupItem *cond, char *kind);

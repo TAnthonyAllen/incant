@@ -292,6 +292,7 @@ GroupItem 	*label = ruler->gParseActive->label;
 			atInput++; }
 			if ( codeBrace ) {
 			::fprintf(stderr,"REFUSED { -- a block brace in an action body; use indentation\n");
+			::refusalNote((char*)"REFUSED { -- a block brace in an action body; use indentation",0,0);
 			ruler->refused = 1; }
 			
 			if ( *atInput )
@@ -2880,6 +2881,7 @@ GroupItem 			*intoField = 0;
 int 				baseStak = 0;
 int 				branchSave = 0;
 int 				floorPushed = 0;
+int 				openDefine = 0;
 int 				priorDefining = 0;
 int 				priorFloor = 0;
 int 				priorIndent = 0;
@@ -2966,6 +2968,8 @@ char 				*driveBase = 0;
 	// driveOwnsIndent a drive's message is its own input: its indentation and an unterminated define end with it -- restore the caller's lastIndent and defining (F-125; each alone leaked)
 	if ( field && field->groupBody->flags.data )
 		{
+		if ( ruler->defining != priorDefining )
+			openDefine = 1;
 		ruler->defining = priorDefining;
 		ruler->lastIndent = priorIndent;
 		}
@@ -2977,6 +2981,9 @@ char 				*driveBase = 0;
 	if ( floorPushed )
 		ruler->gParseActive = driveFloor.prev;
 	ruler->branchKind = branchSave;
+	// openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
+	if ( openDefine )
+		return ::refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
 	return result;
 }
 
@@ -3026,6 +3033,7 @@ int 		refused = 0;
 	if ( ::strcmp(a->groupBody->tag,b->groupBody->tag) == 0 ) {
 	::fprintf(stderr,"REFUSED %s -- generateParse: two terms are both %s, and a call by name reaches only the first; label one (again=%s)\n",
 	rule->groupBody->tag,a->groupBody->tag,a->groupBody->tag);
+	::refusalNote((char*)"REFUSED ",rule->groupBody->tag,(char*)" -- generateParse: two terms have one name, and a call by name reaches only the first; label one");
 	refused = 1;
 	break;
 	}
@@ -9602,6 +9610,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 		if ( (isCOUNT(ruler->repeatLimit->groupBody->flags.data) || isNUMBER(ruler->repeatLimit->groupBody->flags.data)) && ruler->repeatLimit->getCount() > 0 )
 			return;
 		::fprintf(stderr,"REFUSED repeatLimit write: %s is not a usable limit\n",ruler->repeatLimit->getText());
+		refusalNote("REFUSED repeatLimit write: ",ruler->repeatLimit->getText()," is not a usable limit");
 		::fprintf(stderr,"    keeping repeatLimit %s\n",::toStringFromInt(priorLimit));
 		::fprintf(stderr,"    limits already stamped are unchanged\n");
 		ruler->repeatLimit->setCount(priorLimit);
@@ -9610,6 +9619,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	if ( (isCOUNT(ruler->maxLimit->groupBody->flags.data) || isNUMBER(ruler->maxLimit->groupBody->flags.data)) && ruler->maxLimit->getCount() > 0 )
 		return;
 	::fprintf(stderr,"REFUSED maxLimit write: %s is not a usable limit\n",ruler->maxLimit->getText());
+	refusalNote("REFUSED maxLimit write: ",ruler->maxLimit->getText()," is not a usable limit");
 	::fprintf(stderr,"    keeping maxLimit %s\n",::toStringFromInt(priorLimit));
 	::fprintf(stderr,"    limits already stamped are unchanged\n");
 	ruler->maxLimit->setCount(priorLimit);
@@ -10246,6 +10256,10 @@ GroupItem 	*result = 0;
 extern "C" GroupItem *opCerr(GroupItem *target, Buffer *buffer)
 {
 char 	*printText = buffer->string();
+	// kantsDoor a kant line that begins REFUSED or ABANDONED is a refusal by its own word: the refusals registry notes it here, the one place every kant cerr passes, so no kant line needs a call of its own
+	
+	if ( printText && (!::strncmp(printText,"REFUSED",7) || !::strncmp(printText,"ABANDONED",9)) ) ::refusalNote(printText,0,0);
+	
 	if ( printText )
 		::fprintf(stderr,"%s",printText);
 	else	::fprintf(stderr,"cerr: recieved no print text\n");
@@ -11973,6 +11987,7 @@ GroupItem 	*fresh = 0;
 		if ( !bodyOp )
 			{
 			::fprintf(stderr,"REFUSED loopOwnsBody -- no bodySeq in Operators\n");
+			::refusalNote("REFUSED loopOwnsBody -- no bodySeq in Operators",0,0);
 			return;
 			}
 		fresh = new GroupItem(bodyOp);
@@ -13135,6 +13150,27 @@ ParseActivation 	*rec = ruler->gParseActive;
 	return 0;
 }
 
+// refusalNote THE REFUSALS REGISTRY's one writer (Tony's ruling 7 of 2026-12-01; editing stroke 3): rEFUSALs holds the NEWEST refusal's text (its first line) in newest and how many there have been this run in count, and nothing else -- not a log. Every door calls this: refuse, the lines that say REFUSED without it, ABANDONED, and kant's own cerr lines (opCerr). No listener hears it: a refusal fires mid-parse. Before setup has made the registry it does nothing
+extern "C" void refusalNote(char *lead, char *name, char *tail)
+{
+	
+	if ( !lead || ::getenv("REFUSALS_NOT_NOTED") ) return;
+	GroupItem *reg = GroupControl::groupController->getRegistry((char*)"rEFUSALs");
+	GroupItem *newest = reg ? reg->get((char*)"newest") : 0;
+	GroupItem *count = reg ? reg->get((char*)"count") : 0;
+	if ( !newest || !count ) return;
+	char line[1024];
+	::snprintf(line,sizeof(line),"%s%s%s",lead,name ? name : "",tail ? tail : "");
+	size_t n = ::strcspn(line,"\n");
+	while ( n > 0 && line[n - 1] == ' ' ) n--;
+	line[n] = 0;
+	newest->setText(::copyString(line));
+	count->setCount(count->getCount() + 1);
+	//  saidForTheFleet REFUSALS_SAID, inert when unset: each write is said on stdout, so a row can read a write kant cannot read back -- ABANDONED's, after which no kant runs
+	if ( ::getenv("REFUSALS_SAID") ) { ::printf("=== refusals: count %d newest [%s] ===\n",(int)count->getCount(),line); ::fflush(stdout); }
+	
+}
+
 // refuse THE ONE FUNNEL: print the line, arm the unwind, hand back null -- a refusal ends the activation that raised it
 extern "C" GroupItem *refuse(GroupItem *subject, char *why)
 {
@@ -13148,6 +13184,13 @@ int 		silent = 0;
 	 silent = ruler->jitting && gJitEmitWalk; 
 	if ( !silent )
 		::fprintf(stderr,"REFUSED %s -- %s [line %s]\n",name,why,::toStringFromInt(ruler->sourceLINE));
+	// notedAsSaid the registry's newest is the line as printed; a refusal not announced (the jit's emit walk) is not noted either
+	
+	if ( !silent ) {
+	char said[1024];
+	::snprintf(said,sizeof(said),"REFUSED %s -- %s [line %d]",name,why ? why : "",(int)ruler->sourceLINE);
+	::refusalNote(said,0,0); }
+	
 	ruler->refused = 1;
 	return 0;
 }
@@ -13336,6 +13379,12 @@ GroupItem 	*result = 0;
 	else
 	if ( ruler->branchKind == 3 )
 		::fprintf(stderr,"REFUSED return -- at the top level there is no loop or block to end\n");
+	if ( ruler->branchKind == 1 )
+		::refusalNote("REFUSED break -- at the top level there is no loop or block to end",0,0);
+	if ( ruler->branchKind == 2 )
+		::refusalNote("REFUSED continue -- at the top level there is no loop or block to end",0,0);
+	if ( ruler->branchKind == 3 )
+		::refusalNote("REFUSED return -- at the top level there is no loop or block to end",0,0);
 	ruler->branchKind = 0;
 	return result;
 }
@@ -13446,6 +13495,7 @@ extern "C" int reportMaxLimit(GroupItem *field)
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
 RuleStuff 	*ruleStuff = field->getRStuff();
 	::fprintf(stderr,"REFUSED match limit: rule %s term %s\n",ruleStuff->ruleName,field->groupBody->tag);
+	::refusalNote("REFUSED match limit: rule ",ruleStuff->ruleName," -- hit maxLimit with input still matching");
 	::fprintf(stderr,"    hit maxLimit %s with input still matching\n",::toStringFromInt(ruleStuff->max));
 	::fprintf(stderr,"    at %s\n",::getDebugText(ruler->atRuleMark,40));
 	return 0;
@@ -13456,6 +13506,7 @@ extern "C" void reportNoBody(GroupItem *field)
 {
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	::fprintf(stderr,"REFUSED parseRule: %s has a parse method but no compiled body\n",field->groupBody->tag);
+	::refusalNote("REFUSED parseRule: ",field->groupBody->tag," has a parse method but no compiled body");
 	::fprintf(stderr,"    at %s\n",::getDebugText(ruler->atRuleMark,40));
 }
 
@@ -13464,6 +13515,7 @@ extern "C" int reportRepeatLimit(GroupItem *rule, int kounted, int limit)
 {
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	::fprintf(stderr,"REFUSED repetition limit: rule %s\n",rule->groupBody->tag);
+	::refusalNote("REFUSED repetition limit: rule ",rule->groupBody->tag,0);
 	::fprintf(stderr,"    repeated %s times, hit repeatLimit %s\n",::toStringFromInt(kounted),::toStringFromInt(limit));
 	::fprintf(stderr,"    at %s\n",::getDebugText(ruler->atRuleMark,40));
 	return 0;
@@ -13509,6 +13561,7 @@ char 		*whichFile = "(no file)";
 	if ( *ruler->atRuleMark )
 		{
 		::fprintf(stderr,"ABANDONED %s -- the parse STOPPED with input left over. A statement failed to match, which ends Start's StatemenT+ repetition, so everything from here on was NEVER PARSED. The exit status is still 0. It resumes at:\n",whichFile);
+		::refusalNote("ABANDONED ",whichFile," -- the parse STOPPED with input left over; everything from there on was never parsed");
 		::fprintf(stderr,"    %s\n",::getDebugText(ruler->atRuleMark,60));
 		return;
 		}
@@ -13522,6 +13575,7 @@ char 		*whichFile = "(no file)";
 	wordingCorrected  AND COMMAND DISPATCH -- so stop() is never entered and MORE gets
 	wordingCorrected  parsed, not less. The message now claims only what is true of both.  */
 	::fprintf(stderr,"ABANDONED %s -- the run ended with a refusal outstanding. Nothing after the REFUSED line above is reliable: action and command dispatch is silenced, so statements can be skipped AND a stop() can be missed, leaving the region below it parsed as source. The exit status is still 0\n",whichFile);
+	::refusalNote("ABANDONED ",whichFile," -- the run ended with a refusal outstanding");
 }
 
 // resetField the reset command (reset immediateAction=resetField): for now it knows buffers, and resets the mark
@@ -14687,6 +14741,7 @@ GroupItem 	*argument = field->get(3);
 	if ( op->groupBody->registry != GroupControl::groupController->groupRules->opFields )
 		{
 		::fprintf(stderr,"REFUSED %s -- not an instruct\n",field->groupBody->tag);
+		::refusalNote("REFUSED ",field->groupBody->tag," -- not an instruct");
 		return 0;
 		}
 	// ownMethod an instruct is known by its METHOD being testOP, not by its tag: run it; any other operand goes as it is (SEQ 428)
@@ -15349,6 +15404,7 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	measureKindArm(char*,GroupItem*)
 	measurePlusEQWrite(GroupItem*)
 	measurePlusEQWrite(GroupItem*)
+	refusalNote(char*,char*,char*)
 	interpretXPaccumWrap(GroupItem*,int)
 	floor(double)
 */

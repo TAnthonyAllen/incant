@@ -272,6 +272,12 @@ define
     `repeatClass`; everything without it is a flag. See THE MODIFIER CLASS at
     the foot of this file.
 *******************************************************************************/
+/*  rEFUSALs  the refusals registry (Tony's ruling 7 of 2026-12-01; editing stroke 3): newest holds the newest refusal's text, count how many there have been this run. One writer, C++ refusalNote (GroupActions.rtn), called at every refusal door. Not a log, and nothing listens to it. A form reads count before and after it runs something, and newest when count moved (utilities' runDefinition)  */
+registry(rEFUSALs);
+define
+    newest="none";
+    count=0;
+    ;
 registry(Modifiers);
 define
     '+' repeatClass;

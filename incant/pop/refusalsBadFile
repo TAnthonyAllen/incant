@@ -1,0 +1,4 @@
+define
+    = "Hello";
+    ;
+cerr "NEVER READ: the line after the nameless define in the included file":;

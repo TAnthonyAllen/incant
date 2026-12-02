@@ -47,3 +47,12 @@ NEXT: OPEN
   field early, as fixit heldFieldEndLosesFile once did).
   Taken: AFTER prints, the nameless define is refused by name, and SENTINEL is reached.
   Not taken (today): ABANDONED is printed and neither AFTER nor SENTINEL appears.
+
+RETIRED 2026-12-02 (editing stroke 3, part A, SEQ 825), BY MAPPING: cured. CAUSE, measured: the define rule turns defining on
+at its first word and off at its last; an entry with no name fails the rule between the two, so defining stayed ON in the
+caller, and the caller's next line did not parse (toggling it back by hand let the file go on). CURE: a pushed field is its
+own input for this too -- popInputField puts the caller's defining and indent back (as a drive already did, F-125) -- and a
+define left open is refused by name, by the pop and by the drive alike. Its assertions live in formsPop: refusalsT A-1 to
+A-4 and the control (the cure out: ABANDONED again). NOT CURED, and said in the stroke's report: the same text written
+straight into a file, or in a file that is included, still ends the reading of that file (ABANDONED), as any statement of a
+file that fails to match does.
