@@ -271,9 +271,183 @@ static WindowRecord *windowOf(Layout *view)
     return 0;
 }
 
+/***************************************************************************
+    EDITING (editing stroke 1, 2026-12-02; Tony's rulings of 2026-12-01 in
+    docs/formEditRecon.md). A field marked editable, clicked, gets Apple's
+    text view over it: a child of the window's Layout at the field's frame,
+    with the field's font, colour and fill. ONE editor at a time. The editor
+    knows its field BY NAME (form name, field name) and holds no pointer to
+    a field: every layout makes a new copy, and a text view is malloc memory
+    the collector never scans.
+    OPEN  kant's clickField asks (windowEdit); asked from inside a click, the
+          open waits until the click's own layout is done, then finds the
+          field by name on the NEW copy.
+    END   writes: Return in a one-line box; a click anywhere in the window
+          outside the box; a resize or a redraw of the window. The text is
+          handed to Utilities' editDone as form= field= text=, by name.
+    CANCEL writes nothing: Escape; the window closing.
+    ONE LINE OR SEVERAL is read off the frame: fewer than two lines of the
+    field's font fit inside kant's inset of 4, a one-line box; else several,
+    where Return adds a line.
+    FOR THE FLEET: windowType(request) form:= text= sends text through the
+    editor's own insertText:; windowEditKey(request) form:= key= return,
+    escape, selectAll or delete through its own doCommandBySelector:.
+***************************************************************************/
+@interface EditWatcher : NSObject <NSTextViewDelegate>
+@end
+
+struct EditState { NSTextView *text; Layout *host; char *form; char *field; bool oneLine; };
+static EditState gEdit;
+static struct { char *form; char *field; bool set; } gEditAsked;
+static bool gClicking;
+static EditWatcher *gEditWatcher;
+
+//  editFinish the one way an edit ends. The editor is gone before kant is called, so a redraw from kant's write finds none open
+static void editFinish(bool write, const char *why)
+{
+    if ( !gEdit.text ) return;
+    EditState was = gEdit;
+    gEdit.text = nil; gEdit.host = nil; gEdit.form = 0; gEdit.field = 0;
+    const char *typed = [[was.text string] UTF8String];
+    size_t n = typed ? strlen(typed) : 0;
+    char *text = (char *)GC_MALLOC_ATOMIC(n + 1);
+    if ( n ) memcpy(text, typed, n);
+    text[n] = 0;
+    [was.text setDelegate:nil];
+    if ( [[was.host window] firstResponder] == was.text ) [[was.host window] makeFirstResponder:was.host];
+    [was.text removeFromSuperview];
+    [was.text autorelease];
+    [was.host setNeedsDisplay:YES];
+    if ( !write ) printf("=== window edit cancelled: %s %s by %s, nothing written ===\n", was.form, was.field, why);
+    else          printf("=== window edit ended: %s %s by %s, text [%s] ===\n", was.form, was.field, why, text);
+    fflush(stdout);
+    WindowRecord *w = windowOf(was.host);
+    GroupItem *done = write ? utilityAction("editDone") : 0;
+    if ( done ) {
+        GroupItem *edited = new GroupItem((char *)"edited");
+        const char *names[3] = { "form", "field", "text" };
+        char *values[3] = { was.form, was.field, text };
+        for (int i = 0; i < 3; i++) {
+            GroupItem *part = new GroupItem((char *)names[i]);
+            size_t len = strlen(values[i]);
+            char *own = (char *)GC_MALLOC_ATOMIC(len + 1);
+            memcpy(own, values[i], len + 1);
+            //  emptiedIsAText an emptied box hands a text of no characters: the field then holds a string that is there and empty, which every reader measured takes (windowEditT E-6, E-7)
+            part->setText(own);
+            edited->addAttribute(part); }
+        runUnder(w ? w->held[2] : 0, edited, done); }
+    free(was.form);
+    free(was.field);
+}
+
+@implementation EditWatcher
+- (BOOL)textView:(NSTextView *)textView doCommandBySelector:(SEL)command
+{
+    if ( textView != gEdit.text ) return NO;
+    if ( command == @selector(cancelOperation:) ) { editFinish(false, "escape"); return YES; }
+    if ( command == @selector(insertNewline:) && gEdit.oneLine ) { editFinish(true, "return"); return YES; }
+    return NO;
+}
+@end
+
+//  fieldNamed the first field of that name on a laid-out copy, the top itself or a member at any depth; the members are gathered before the descent, since a walk's own state is shared
+static GroupItem *fieldNamed(GroupItem *base, const char *name)
+{
+    if ( !base ) return 0;
+    if ( !strcmp(base->groupBody->tag, name) ) return base;
+    std::vector<GroupItem *> kids;
+    for ( GroupItem *item = base->nextMember(0); item; item = base->nextMember(item) ) kids.push_back(item);
+    for ( GroupItem *kid : kids ) if ( !strcmp(kid->groupBody->tag, name) ) return kid;
+    for ( GroupItem *kid : kids ) {
+        GroupItem *found = kid->groupBody->flags.hasMembers ? fieldNamed(kid, name) : 0;
+        if ( found ) return found; }
+    return 0;
+}
+
+//  nearest the field's own attribute of that name, else the enclosing field's, up to the copy's top (as kant's drawText resolves font and color), followed through holders to what it holds
+static GroupItem *nearest(GroupItem *field, GroupItem *top, const char *name)
+{
+    GroupItem *slot = 0;
+    for ( GroupItem *at = field; at && !slot; at = at->parent ) {
+        slot = at->get((char *)name);
+        if ( at->groupBody == top->groupBody ) break; }
+    int hops = 0;
+    while ( slot && isGROUP(slot->groupBody->flags.data) && hops++ < 4 ) slot = slot->getGroup();
+    return slot;
+}
+
+static NSColor *colourOf(GroupItem *node)
+{
+    char *value = node ? node->getText() : 0;
+    if ( !value || !*value ) return nil;
+    return (*value == '#') ? setColor(node) : getColor(value);
+}
+
+//  editOpenNow the editor on the field of that name in the copy the window holds now. Refuses by name, nothing opened: no field of that name on the copy
+static bool editOpenNow(Layout *view, const char *form, const char *name)
+{
+    if ( gEdit.text ) editFinish(true, "another edit");
+    GroupItem *top = view->base;
+    GroupItem *field = fieldNamed(top, name);
+    if ( !field ) {
+        fprintf(stderr, "windowEdit: REFUSING %s %s -- the window's laid-out copy has no field of that name; nothing opened\n", form, name);
+        return false; }
+    NSRect f = getFrame(field), t = getFrame(top);
+    NSRect r = NSMakeRect(f.origin.x - t.origin.x, [view bounds].size.height - (f.origin.y - t.origin.y) - f.size.height, f.size.width, f.size.height);
+    GroupItem *fontNode = nearest(field, top, "font");
+    NSFont *font = fontNode ? getFont(fontNode) : nil;
+    if ( !font ) font = [NSFont fontWithName:@"Helvetica" size:12];
+    NSColor *colour = colourOf(nearest(field, top, "color"));
+    if ( !colour ) colour = [NSColor blackColor];
+    //  fillBehind the field's own fill, else the nearest enclosing one, else white: the view under the editor still shows the field's text as it was, so the editor is never clear
+    GroupItem *fillSlot = 0;
+    for ( GroupItem *at = field; at && !fillSlot; at = at->parent ) {
+        fillSlot = at->get((char *)"fill");
+        if ( at->groupBody == top->groupBody ) break; }
+    NSColor *fill = nil;
+    if ( fillSlot ) {
+        char *value = fillSlot->getText();
+        if ( isGROUP(fillSlot->groupBody->flags.data) )     fill = setColor(fillSlot->getGroup());
+        else if ( value && *value == '#' )                  fill = setColor(fillSlot);
+        else if ( value && *value )                         fill = getColor(value); }
+    if ( !fill ) fill = [NSColor whiteColor];
+    //  linesOffTheFrame as the text floor counts them: ascent + descent + leading a line, inside an inset of 4
+    CTFontRef ct = (CTFontRef)font;
+    double lineH = CTFontGetAscent(ct) + CTFontGetDescent(ct) + CTFontGetLeading(ct);
+    int fit = lineH > 0 ? (int)((f.size.height - 8) / lineH) : 1;
+    unsigned int kind = field->groupBody->flags.data;
+    char *text = (isSTRING(kind) || isTOKEN(kind)) ? field->getText() : 0;
+    NSString *shown = (text && *text) ? [NSString stringWithUTF8String:text] : nil;
+    NSTextView *editor = [[NSTextView alloc] initWithFrame:r];
+    [editor setRichText:NO];
+    [editor setFont:font];
+    [editor setTextColor:colour];
+    [editor setBackgroundColor:fill];
+    [editor setDrawsBackground:YES];
+    [editor setTextContainerInset:NSMakeSize(4, 4)];
+    [[editor textContainer] setLineFragmentPadding:0];
+    [editor setAllowsUndo:YES];
+    [editor setString:shown ? shown : @""];
+    [editor setSelectedRange:NSMakeRange([[editor string] length], 0)];
+    if ( !gEditWatcher ) gEditWatcher = [[EditWatcher alloc] init];
+    [editor setDelegate:gEditWatcher];
+    [view addSubview:editor];
+    [[view window] makeFirstResponder:editor];
+    gEdit.text = editor;
+    gEdit.host = view;
+    gEdit.form = strdup(form);
+    gEdit.field = strdup(name);
+    gEdit.oneLine = fit < 2;
+    printf("=== window edit opened: %s %s, %s (%d fit), text [%s] ===\n", form, name, gEdit.oneLine ? "one line" : "several lines", fit, shown ? text : "");
+    fflush(stdout);
+    return true;
+}
+
 //  windowRelay lay the window's form out again at the window's frame now, and hold and draw the new copy; a window handed a bare copy has no request and keeps what it holds
 static void windowRelay(Layout *view)
 {
+    //  redrawEndsTheEdit a layout makes a new copy, so an open edit in this window ends first, and writes (Clay's lean, 2026-12-02)
+    if ( gEdit.text && gEdit.host == view ) editFinish(true, "redraw");
     WindowRecord *w = windowOf(view);
     if ( !w || !w->held[1] ) return;
     NSRect now = formFrame(view);
@@ -293,12 +467,15 @@ void windowResized(Layout *view)
     NSRect now = formFrame(view);
     printf("=== window resized: %s now %gx%g at (%g,%g) ===\n", view->base ? view->base->groupBody->tag : "nothing", now.size.width, now.size.height, now.origin.x, now.origin.y);
     fflush(stdout);
+    if ( gEdit.text && gEdit.host == view ) editFinish(true, "resize");
     windowRelay(view);
 }
 
 //  windowClosed a close goes to kant's windowShut: keepFrame (G3: the frame is kept for the form's next opening), then the form's selection goes (Tony, 2026-11-23); the window is forgotten and its form no longer held
 static void windowClosed(Layout *view)
 {
+    //  closeCancels a window closing mid-edit cancels the edit: nothing is written (ruling 3)
+    if ( gEdit.text && gEdit.host == view ) editFinish(false, "close");
     WindowRecord *w = windowOf(view);
     if ( !w ) return;
     //  popupsCloseWithIt a form's popups close with it, as Cancel: nothing is written (ruling 5). Their views are gathered first, since each close changes gWindows
@@ -528,6 +705,11 @@ static void windowClickAt(Layout *view, NSPoint inView)
         fflush(stdout);
         if ( o.shown ) [[o.view window] makeKeyAndOrderFront:nil];
         return; }
+    //  clickEndsTheEdit a click that reaches the form is outside the editor (a click inside goes to the text view): the edit ends and writes, then the click goes on, on the copy laid out by the write
+    if ( gEdit.text && gEdit.host == view ) {
+        editFinish(true, "click");
+        top = view->base;
+        if ( !top ) return; }
     NSRect  framed = getFrame(top);
     double  down = [view bounds].size.height - inView.y;
     NSPoint p = NSMakePoint(inView.x + framed.origin.x, down + framed.origin.y);
@@ -542,9 +724,18 @@ static void windowClickAt(Layout *view, NSPoint inView)
         fprintf(stderr, "windowClick: REFUSING %s -- no clickField in Utilities\n", top->groupBody->tag);
         return; }
     WindowRecord *clicked = windowOf(view);
+    gClicking = true;
+    gEditAsked.set = false;
     runUnder(clicked ? clicked->held[2] : 0, hit, clicker);
+    gClicking = false;
     //  clickRedraws a window that knows its request lays out again after the click (clickShow's kin), so what the click changed, and the selection, show
     windowRelay(view);
+    //  openAfterTheLayout an editor asked for during the click opens now, on the copy the click's layout made
+    if ( gEditAsked.set ) {
+        gEditAsked.set = false;
+        if ( windowOf(view) ) editOpenNow(view, gEditAsked.form, gEditAsked.field);
+        free(gEditAsked.form);
+        free(gEditAsked.field); }
 }
 
 @interface Layout (Events)
@@ -648,6 +839,92 @@ extern "C" GroupItem *windowClose(GroupItem *request)
     WindowRecord *w = windowNamed(request, "windowClose");
     if ( !w ) return 0;
     @autoreleasepool { [[w->view window] close]; }
+    return request;
+}
+
+/***************************************************************************
+    windowEdit(request): form:= a form a window shows and field= the name of
+    a field in it. Opens the editor on that field (EDITING, above). Called
+    by Utilities' editOpen from a click, it waits for the click's layout.
+    windowType(request): form:= and text=; the text goes through the open
+    editor's own insertText:, at its selection. windowEditKey(request):
+    form:= and key= return, escape, selectAll or delete, through the
+    editor's own doCommandBySelector:. Each refuses by name a form whose
+    window has no editor open. Both take `later`, as windowClick does.
+***************************************************************************/
+extern "C" GroupItem *windowEdit(GroupItem *request)
+{
+    WindowRecord *w = windowNamed(request, "windowEdit");
+    if ( !w ) return 0;
+    GroupItem *formF = request->get((char *)"form"), *nameF = request->get((char *)"field");
+    char *name = nameF ? nameF->getText() : 0;
+    if ( !name || !*name ) {
+        fprintf(stderr, "windowEdit: REFUSING %s -- needs field= the name of the field to edit\n", request->groupBody->tag);
+        return 0; }
+    const char *form = formF->getGroup()->groupBody->tag;
+    //  insertsRefuse a text holding an insert ({...}: a typeset run, a poured name) shows something other than what it holds; it is not edited yet (ruling 5). on:= is the clicked field, read here and not kept
+    GroupItem *onF = request->get((char *)"on");
+    GroupItem *on = (onF && isGROUP(onF->groupBody->flags.data)) ? onF->getGroup() : 0;
+    unsigned int onKind = on ? on->groupBody->flags.data : 0;
+    char *onText = (on && (isSTRING(onKind) || isTOKEN(onKind))) ? on->getText() : 0;
+    if ( onText && strchr(onText, '{') ) {
+        fprintf(stderr, "windowEdit: REFUSING %s %s -- its text holds an insert ({...}); insert-bearing text is not edited yet; nothing opened\n", form, name);
+        return 0; }
+    if ( gClicking ) {
+        gEditAsked.form = strdup(form);
+        gEditAsked.field = strdup(name);
+        gEditAsked.set = true;
+        return request; }
+    @autoreleasepool { if ( !editOpenNow(w->view, form, name) ) return 0; }
+    return request;
+}
+
+static NSTextView *editorNamed(GroupItem *request, const char *who)
+{
+    WindowRecord *w = windowNamed(request, who);
+    if ( !w ) return nil;
+    if ( !gEdit.text || gEdit.host != w->view ) {
+        fprintf(stderr, "%s: REFUSING %s -- no edit is open in that form's window\n", who, request->groupBody->tag);
+        return nil; }
+    return gEdit.text;
+}
+
+extern "C" GroupItem *windowType(GroupItem *request)
+{
+    if ( keptForLater(request, 3) ) return request;
+    NSTextView *editor = editorNamed(request, "windowType");
+    if ( !editor ) return 0;
+    GroupItem *textF = request->get((char *)"text");
+    char *text = textF ? textF->getText() : 0;
+    if ( !text ) {
+        fprintf(stderr, "windowType: REFUSING %s -- needs text= what to type\n", request->groupBody->tag);
+        return 0; }
+    @autoreleasepool {
+        [editor insertText:[NSString stringWithUTF8String:text] replacementRange:[editor selectedRange]];
+        printf("=== windowType %s %s: now [%s] ===\n", gEdit.form, gEdit.field, [[editor string] UTF8String]);
+        fflush(stdout); }
+    return request;
+}
+
+extern "C" GroupItem *windowEditKey(GroupItem *request)
+{
+    if ( keptForLater(request, 4) ) return request;
+    NSTextView *editor = editorNamed(request, "windowEditKey");
+    if ( !editor ) return 0;
+    GroupItem *keyF = request->get((char *)"key");
+    char *key = keyF ? keyF->getText() : 0;
+    SEL command = 0;
+    if ( key && !strcmp(key, "return") )            command = @selector(insertNewline:);
+    else if ( key && !strcmp(key, "escape") )       command = @selector(cancelOperation:);
+    else if ( key && !strcmp(key, "selectAll") )    command = @selector(selectAll:);
+    else if ( key && !strcmp(key, "delete") )       command = @selector(deleteBackward:);
+    if ( !command ) {
+        fprintf(stderr, "windowEditKey: REFUSING %s -- needs key= return, escape, selectAll or delete\n", request->groupBody->tag);
+        return 0; }
+    @autoreleasepool {
+        printf("=== windowEditKey %s %s: %s ===\n", gEdit.form, gEdit.field, key);
+        fflush(stdout);
+        [editor doCommandBySelector:command]; }
     return request;
 }
 
@@ -797,6 +1074,8 @@ static void laterDrain()
         GroupItem *request = gLater[i].second;
         if ( gLater[i].first == 0 )         windowClick(request);
         else if ( gLater[i].first == 1 )    windowResize(request);
+        else if ( gLater[i].first == 3 )    windowType(request);
+        else if ( gLater[i].first == 4 )    windowEditKey(request);
         else                                windowClose(request); }
     gLater.clear();
     gDraining = false;

@@ -2435,6 +2435,10 @@ define
             if selCan == 0;
                 if argument["selectFill"];  selWhy = "selectFill";
                 if argument["selectFill"];  selCan = 1;
+            // editableIsAJob a field marked editable is selectable even when its box has been emptied: it is not only room (editing stroke 1)
+            if selCan == 0;
+                if argument["editable"];    selWhy = "editable";
+                if argument["editable"];    selCan = 1;
         // hasAJob a poured cell that carries a write-back address is selectable even when it shows nothing: it is not only room (Tony, 2026-11-24). A read-only cell and a cell with no address and nothing to show still climb
         if sbL > 0;
             if selCan == 0;
@@ -2457,6 +2461,7 @@ define
             saAn := *grup.taG;
             if *saAn == "this";     saActs = 0;
             if *saAn == "heldIn";   saActs = 0;
+            if *saAn == "onEdit";   saActs = 0;
             if saActs == 1;
                 selCan = 1;
                 selWhy = "action";
@@ -3242,6 +3247,8 @@ define
             if *ckAn == "this";     ckActs = 0;
             // notItsHost a held form's top holds its host field under heldIn; that is the way up, not an action of this field
             if *ckAn == "heldIn";   ckActs = 0;
+            // notItsEditAction onEdit:= fires when an edit of the field ends and writes (editDone), never at a click
+            if *ckAn == "onEdit";   ckActs = 0;
             if ckActs == 1;
                 ckTo := **grup.taG;
                 cout "=== click" ckFn ckNm "fired" ckAn ckTo "===":;
@@ -3343,6 +3350,7 @@ define
             if *cfAt["laidForm"];   skHasF = 1;
         skLf := *cfAt["laidForm"];
         if skHasF == 1;     skForm = string $*skLf$;
+        edForm = string $skForm$;
         // selectsTheFirstSelectable a field that is only room is not selected: the selection climbs to the first enclosing field that is selectable, through a held form's top into its host; none, nothing is selected and the selection stays as it was (Tony, 2026-11-23)
         clAt := argument;
         clEnd = 0;
@@ -3379,6 +3387,99 @@ define
             if clEnd == 1;      cfHops = 64;
             cfHops += 1;
         if ckFired == 0;    cout "=== click" ckFn cfHitName "fired nothing, on the way up through" cfDepth "fields ===":;
+        // editableOpens a field carrying editable, once selected and fired as any field is, asks its window to open the editor on it (editing stroke 1; ruling 1). A field without it is untouched by this
+        cfEd = 0;
+        cfEl = *cfHit.listLengtH;
+        if cfEl > 0;
+            if *cfHit["editable"];      cfEd = 1;
+        if cfEd == 1;       editOpen(*cfHit);
+        };
+    /***************************************************************************
+        EDITING -- editing stroke 1 (2026-12-02; Tony's rulings of 2026-12-01,
+        docs/formEditRecon.md). A field marked editable, clicked in a window,
+        gets Apple's text view over it (guiHost.mm, EDITING); what is typed
+        goes back into the form's DEFINITION by name, as popupOk writes, and
+        is kept for the run only.
+        editOpen    ONE argument, the clicked field on a laid-out copy;
+                    clickField calls it, with edForm the name of the form the
+                    window shows. It asks the window (windowEdit) by NAME.
+                    Refused by name, nothing opened: windows = 0 (no window
+                    to edit in); a poured cell, read-only or not; a form not
+                    in FORMs, or with no field of that name in its
+                    definition (the text could not be written back); and, by
+                    the window, a text holding an insert ({...}) and a form
+                    no window shows.
+        editDone    the window calls it when an edit ends and writes: ONE
+                    argument, form= field= text= as names and text. It
+                    writes the TEXT ALONE into the field in the definition
+                    (F-169), which tells the field's listeners; fires
+                    onEdit:= once, handed the field in the definition, if
+                    the field names one; then has the form's window laid
+                    out again in place. An emptied box writes a text of no
+                    characters: the field is still there, with its
+                    attributes (ruling 6). onEdit:= never fires at a click.
+                    Refused by name, nothing written: no such form in FORMs,
+                    no such field in it.
+    ***************************************************************************/
+    edForm = "none";
+    edAsk form field on;
+    editOpen code={
+        eoName = string $argument.taG$;
+        if windows == 0;
+            cerr "editOpen: REFUSING" eoName "-- no window to edit in (windows = 0: every form goes to its PDF); nothing opened":;
+            return;
+        pourAddress(argument);
+        if pourAtKind != "none";
+            cerr "editOpen: REFUSING" eoName "-- a poured cell (" pourAtAnswer "); poured and read-only cells are not edited yet; nothing opened":;
+            return;
+        pfmName = string $edForm$;
+        popForm();
+        if pfmHit == 0;
+            cerr "editOpen: REFUSING" eoName "-- FORMs has no form named" edForm "; its text could not be written back by name; nothing opened":;
+            return;
+        eoOwner := *pfmFound;
+        tsHit = 0;
+        tsWant := eoName;
+        tsFind(*eoOwner);
+        if tsHit == 0;
+            cerr "editOpen: REFUSING" eoName "-- the form" edForm "has no field of that name in its definition; its text could not be written back by name; nothing opened":;
+            return;
+        edAsk.form := *eoOwner;
+        edAsk.field = string $eoName$;
+        edAsk.on := argument;
+        windowEdit(edAsk);
+        };
+    editDone code={
+        edR := argument;
+        edF = string $*edR["form"]$;
+        edN = string $*edR["field"]$;
+        pfmName = string $edF$;
+        popForm();
+        if pfmHit == 0;
+            cerr "editDone: REFUSING the write to" edF edN "-- FORMs has no form named" edF "; nothing written":;
+            return;
+        edOwner := *pfmFound;
+        tsHit = 0;
+        tsWant := edN;
+        tsFind(*edOwner);
+        if tsHit == 0;
+            cerr "editDone: REFUSING the write to" edF edN "-- the form has no field of that name; nothing written":;
+            return;
+        edTo := *tsFound;
+        edV = string $*edR["text"]$;
+        // textOnly the text alone is written, so the field keeps its attributes (F-169)
+        *edTo = edV.texT;
+        cout "=== editDone wrote" edV "to" edF edN "===":;
+        edHas = 0;
+        edL = *edTo.listLengtH;
+        if edL > 0;
+            if *edTo["onEdit"];     edHas = 1;
+        if edHas == 1;
+            edAct := *edTo["onEdit"];
+            cout "=== editDone" edF edN "fired onEdit ===":;
+            **edAct(*edTo);
+        popOwn.form := *edOwner;
+        windowRedraw(popOwn);
         };
     // clickUp one step up from clAt: its parent; at a held form's top (no member, heldIn) the field that holds it; at the window's top, clEnd = 1 and clAt stays
     clAt;

@@ -90,6 +90,9 @@ define
     windowClose immediateAction=windowClose;
     windowResize immediateAction=windowResize;
     windowRedraw immediateAction=windowRedraw;
+    windowEdit immediateAction=windowEdit;
+    windowType immediateAction=windowType;
+    windowEditKey immediateAction=windowEditKey;
     windowTake immediateAction=windowTake;
     windowHold immediateAction=windowHold;
     windowOffscreen immediateAction=windowOffscreen;
