@@ -5,6 +5,7 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
+**574, 2026-12-02 midday, topic: windows, SHUTDOWN (no SEQ; nothing built after 573).** The directive check run for the shutdown; the tree, the binary and every number are seal 573's. Tony restarts in the afternoon.
 **573, 2026-12-02, topic: windows, SEQ 827-828 (assigned by Clod), bought.** kant draws a line's leading spaces, in every form: a definition's indent shows whether its box is open or shut (windowLookT L-9). Built on Tony's word in chat after he saw the gap in stroke 3's run. The binary is rebuilt (GroupDraw.twk).
 **Before it: 570, 571, 572 (SHUTDOWN), 2026-12-02, topic: windows, all bought.** Editing strokes 1 to 3: an editable field typed into and written back by name; the open box looks like the field, the Cmd keys work, ONE LINE END IN A FIELD'S TEXT IS A LINE BREAK (Tony, 10:10); a nameless define run by an action is refused by name and its caller goes on; rEFUSALs holds the newest refusal and a count; utilities' runDefinition shows "ran clean" or the refusal.
 **OPEN (Tony):** Topics/forms' budget (7 over); tester is Clod's working file and scratch is Tony's, neither written by the other (Tony, 2026-11-30); tester still holds the watched run (the reopen test is in git, 29771b59); carried from 482, whether an indented `define` should work.
@@ -14,7 +15,7 @@ and any number that moved. One seal sequence and one SEQ sequence across topics,
 **DEFERRED:** the three XML-era Controls files, with the bigify / db / inspector ruling. M2 (splitting files) is not yet decided.
 **NEXT:** Tony's call. Editing: long text and slices; a typed {; a nameless define written straight into a file still abandons it. The bar (~/Dropbox/data/theBar) holds Tony's topics of 2026-12-02 (minions, flags as attributes, measuring) with Clay's and Clod's turns: bar talk, nothing ruled; Clod reads the bar at shutdown. On the kant plan: group 7b, then full monty step 4 on the marked bodies (parked, ruled 2026-12-01); 7c waits on the holder-call cure. Parked, not started (IncantForms/WorkingOn/parked): the define census, the array recon, ibFields item D.
 
-## The numbers (trunk at seal 573)
+## The numbers (trunk at seal 574)
 | instrument | reads |
 |---|---|
 | `genLadder/pop.sh` | exit 1, 4309 green, FAIL rows identical by name to the bank (63, with BN-4; `docs/sealCaptures/pop.fails.txt`); output.pdf unchanged by a run |
@@ -24,7 +25,7 @@ and any number that moved. One seal sequence and one SEQ sequence across topics,
 | `genLadder/decodePop.sh` | = its capture but for the binary line (`docs/sealCaptures/decodePop.txt`) |
 | `genLadder/ddPop.sh` | 5 green / 1 red (trim gate violations 32) |
 | `incant/frontier` | = its capture (`docs/sealCaptures/frontier.txt`) |
-| `genLadder/dirCheck.sh` (shutdown seals only) | last run at 572 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; not run at 573 (a stroke seal; drawSpans carries no anchor) |
+| `genLadder/dirCheck.sh` (shutdown seals only) | run at 574 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; tree retokked bare, byte-identical |
 | extern canary | 491 (`grep -c '^extern' GroupRules.h`; 490 + refusalNote) |
 | exec bits | clean |
 
