@@ -76,8 +76,9 @@ The no-name abandon cured, and refusal text a form can read. Tony's watched run:
 - **The registry.** `rEFUSALs`: `newest` and `count`; not a log; no listener; one writer (`refusalNote`) at every
   door. 3f's "wARNINGs.newest" is this registry's `newest`. The lines that say REFUSING are left out.
 - **A form reads it.** utilities' `runDefinition`: the shape Paige's Run definition button uses.
-- **Found by Tony in the run, not built:** kant's text floor drops a line's leading spaces after a line break, so a
-  definition's indent shows only while its box is open. Asked: keep the indent, as a stroke of its own.
+- **Found by Tony in the run, built the same day (SEQ 827, seal 573, bought):** kant's text floor dropped a line's
+  leading spaces after a line break, so a definition's indent showed only while its box was open. typeset now counts
+  them and the floor draws them, in every form (`windowLookT` L-9).
 
 ## 1. The old GUI (`GUI/`, 2020-2021; not in today's binary)
 

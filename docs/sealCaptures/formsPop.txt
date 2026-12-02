@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2328064 bytes  Dec  2 10:56
+  bin   2328128 bytes  Dec  2 11:32
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -382,7 +382,7 @@
 -- describe on select (windowDescribeT).
   ok    windowDescribeT exit / sentinel / nothing refused = [0 1 0]
   ok    windowDescribeT WD-0 nothing selected: each help box shows its own text = [no describe line / 61 of 61 ; no describe line / 8 of 8]
-  ok    windowDescribeT WD-1 firstLight's heading selected: the help box holds describeHead's description and draws what fits (258 of 2008 since 2026-12-02, editing stroke 2: the description's single line ends now break lines, so fewer characters fit the box; it read 311) = [describeHelp shows the description of describeHead / 258 of 2008]
+  ok    windowDescribeT WD-1 firstLight's heading selected: the help box holds describeHead's description and draws what fits (262 of 2016 since 2026-12-02: the description's single line ends break lines, editing stroke 2, and its two indented list lines are drawn indented, 4 spaces each, SEQ 827; it read 311 of 2008, then 258 of 2008) = [describeHelp shows the description of describeHead / 262 of 2016]
   ok    windowDescribeT WD-2 a picture selected: saber's description; WD-3 the help box itself selected: nothing changes, still saber's = [describeHelp shows the description of saber / 111 of 111 ; describeHelp shows the description of saber / 111 of 111]
   ok    windowDescribeT WD-4 a second form: A's description in its own help box; WD-5 the box itself: still A's = [wdBox shows the description of wdA / 49 of 49 ; wdBox shows the description of wdA / 49 of 49]
   ok    windowDescribeT WD-6 ERRANT a field with no description: the help box is back to its own text (so the definition was never written) = [no describe line / 8 of 8]
@@ -519,7 +519,7 @@
   ok    windowKeysT K-4 a second box: Cmd-V pastes what was cut from the first, and Return writes it into the definition = [opened: ekHost ekTwo, one line (1 fit), text [second];ekTwo paste, now [secondfirstfirst];cmd-v: the window took it;ended: ekHost ekTwo by return, text [secondfirstfirst];one [  ] two [ secondfirstfirst ]]
   ok    windowKeysT THE CONTROL, the Layout not taking the key (the state before the stroke): keys the window took / keys nothing took / edit key lines = [0 / 11 / 0]
 -- Editing, stroke 2: the look -- an open box shows its text where kant draws it (windowLookT).
-  ok    windowLookT exit / sentinel / REFUS lines on either stream / editors opened (nine: eight pages and L-8's own edit) = [0 1 0 9]
+  ok    windowLookT exit / sentinel / REFUS lines on either stream / editors opened (ten: nine pages and L-8's own edit) = [0 1 0 10]
   ok    windowLookT L-1 A ONE-LINE BOX with a border, open against shut = [within 4 / ink 426, x 4..104 y 5..19 in both]
   ok    windowLookT L-2 A SEVERAL-LINE BOX with a fill: the words wrap where kant wraps them = [within 4 / ink 1593, x 4..284 y 35..64 in both]
   ok    windowLookT L-3 align=center valign=center, a border = [within 4 / ink 189, x 127..172 y 134..143 in both]
@@ -528,7 +528,8 @@
   ok    windowLookT L-6 align=justify, three lines = [within 4 / ink 2082, x 4..295 y 239..268 in both]
   ok    windowLookT L-7 valign=bottom, a left border of 2 = [within 4 / ink 245, x 4..65 y 346..356 in both]
   ok    windowLookT L-8 a typed line break, written, then open against shut: two lines in both = [within 4 / ink 183, x 4..26 y 373..394 in both]
-  ok    windowLookT THE CONTROL, the match taken out: pages of the eight that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut = [8 / 0]
+  ok    windowLookT L-9 INDENTED LINES, a definition: open against shut = [within 4 / ink 682, x 4..93 y 469..527 in both]
+  ok    windowLookT THE CONTROL, the match taken out: pages of the nine that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut = [9 / 0]
 -- Editing, stroke 3: a nameless define comes back to its caller, and the newest refusal is kept where a form can read it (refusalsT).
   ok    refusalsT exit / sentinel / REFUSED lines on stderr (A-2, A-3, A-4, B-2, B-3, C-2) / REFUSING lines (C-4's) / ABANDONED lines = [0 1 6 1 0]
   ok    refusalsT A-1 a good definition run from an action: defined, the registry untouched (two entries, count 0, newest none) = [RF-SAY before count 0 entries 2 newest [ none ];RF-SAY good count 0 entries 2 newest [ none ];RF-READ greeting [ Hello, Paige ]]
@@ -781,4 +782,4 @@
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
   ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 690 green, see above
+FORMS POP FAILED -- 691 green, see above
