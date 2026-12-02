@@ -1,0 +1,10 @@
+Start();
+include(utilities);
+show(firstLight);
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyShowTwiceT -- full monty step 3, group 7b (2026-12-02): a show done twice, utilities included first. The second show
+finds the form defined and its files loaded and goes through showNow (not marked: group 7c), which firstLight shown once
+never reaches. The harness (genLadder/formsPop.sh, group 7b) reads the calls through the new-road reader and the PDF.

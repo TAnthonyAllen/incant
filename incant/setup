@@ -439,7 +439,9 @@ define
     swMissing = 0;
     // namesAreFiles each name in a files list must be a fILEs entry; one not loaded yet is counted in swMissing
     showCheckFiles code={
-        for grup in argument; attributes
+        for grup in argument;
+            cfA := *grup.isAttributE;
+            if *cfA == 0;         continue;
             cfN = string $*grup$;
             cfOk = 0;
             if fILEs[cfN];          cfOk = 1;
@@ -452,7 +454,9 @@ define
     // eachOnce a file is included only if not loaded, and marked as it is queued, so a name written twice loads once
     showLoadFiles code={
         clear(queuedFiles);
-        for grup in argument; attributes
+        for grup in argument;
+            lfA := *grup.isAttributE;
+            if *lfA == 0;         continue;
             lfN = string $*grup$;
             lfGo = 1;
             if loadedFiles[lfN];    lfGo = 0;
@@ -549,7 +553,9 @@ define
     // starNotInFor the walk takes its list as argument: for grup in *x reads the star as text (measured SEQ 724)
     // namesAreRegistries a name that is not a registry when the form is drawn is refused by name and nothing is drawn; checked here, since show's own files create the registries
     showAddRegs code={
-        for grup in argument; attributes
+        for grup in argument;
+            arA := *grup.isAttributE;
+            if *arA == 0;         continue;
             arN = string $*grup$;
             arOk = 0;
             if registries[arN];     arOk = 1;

@@ -1,0 +1,28 @@
+Start();
+include(utilities);
+registry(MontyRefuse);
+define
+    mrBadFile "styles" "zzNoSuchFile";
+    mrNoReg "FORMs" "zzNoSuchRegistry";
+    mrTwice "styles" "utilities" "styles";
+    rqBadFile form="firstLight" fileNames:=mrBadFile;
+    rqNoReg form="firstLight" searchNames:=mrNoReg;
+    rqTwice form="firstLight" fileNames:=mrTwice;
+    rqPlain form="firstLight";
+    ;
+search MontyRefuse list;
+cout "MR PAGE nostash":;    show(zzNoSuchForm);
+cout "MR PAGE badfile":;    show(rqBadFile);
+cout "MR PAGE noreg":;      show(rqNoReg);
+cout "MR PAGE twice":;      show(rqTwice);
+cout "MR PAGE plain":;      show(rqPlain);
+cout "MR PAGE end":;
+print "MONTY SENTINEL":;
+stop();
+
+montyShowRefuseT -- full monty step 3, group 7b (2026-12-02): the paths of show and its helpers that firstLight shown once
+never reaches, with utilities included first so all six run on the new road: a form that is not in the stash (show's
+refusal), a files list naming a file that is not in fILEs (showCheckFiles' refusal), a search list naming something
+that is not a registry (showAddRegs' refusal), a files list naming one file twice, and a plain request. Its twin
+montyShowRefuseOldT takes the six marks off first. The harness (genLadder/formsPop.sh, group 7b) reads that the two
+print the same lines, the witness aside, and that each refusal is there.
