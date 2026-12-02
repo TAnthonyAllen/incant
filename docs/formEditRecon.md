@@ -46,6 +46,19 @@ steps of tester's list worked.
 - **Filed (Clod's lane):** `editKeysDead` (Cmd-A does nothing in an open box) and `editLineBreakNotDrawn` (a typed
   line break is written; the text floor draws one paragraph).
 
+## BUILT: stroke 2 (SEQ 823, 2026-12-02; bought and merged, seal 571)
+
+The look, the edit keys, the line break. Tony ran tester's list; step 8 (a typed line break drawn) works as written.
+
+- **The line break.** One line end in a field's text is a line break, in every form (it was a space); two or more end
+  the paragraph. kant's typeset marks the span (`space = 2`), the text floor ends the line there.
+- **The edit keys.** A Cmd key comes to the window's Layout, which does it on the open box (Cmd-A, C, X, V, Z,
+  Shift-Cmd-Z; plain text). With no box open a key does nothing. This is the road a keyboard action in a form will
+  take. Measured against a small Edit menu, whose action reaches no editor in an unshown window.
+- **The look.** The open box is kept inside the field's border and shows its text where the floor draws it; the
+  rows read a field open against shut, pixel for pixel (`incant/pop/windowLookT`). 3d's "inset and line height will
+  differ by a point or two" is closed: measured 3 points low before, 0 pixels after.
+
 ## 1. The old GUI (`GUI/`, 2020-2021; not in today's binary)
 
 - **A text view was the display, not an editor.** `tEXT` (`GUI/Map.rtn:1135`) made one text view for every text

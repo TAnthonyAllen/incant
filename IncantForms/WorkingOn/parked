@@ -31,42 +31,6 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-RULED (Tony, 2026-12-02 10:10, "yes", on SEQ 823): a SINGLE line end in a field's text is a LINE BREAK, everywhere
-   (written text and edited text alike); two or more end the paragraph as before. Reverses typesetting T1 (a single
-   line end was a space). Clay's dispatch implied it without naming the reversal; Clod named it. Clod: record it
-   with the seal (Topics/typesetting, the recon), and say the descriptions file's help box now breaks at each line.
-
-DISPATCH (windows / kant): EDITING, STROKE 3 -- the no-name abandon cured, then refusal text a form can read
-From Clay, 2026-12-02 09:40. Tony's rulings of 2026-12-01 (15:59 ruling 3; 16:14 ruling 7) and docs/formEditRecon.md 3f.
-   SEQ assigned by Clod. Its own branch, try and buy; the buy is Tony's.
-HOLD -- PARKED. DO NOT START until Clay moves it to Go orders, after stroke 2's buy.
-ONE LINE: a definition with its name left off no longer ends the program that ran it, and the newest refusal's text is
-   kept where a form can show it.
-A. FIXIT defineNoNameAbandons FIRST (Tony, 2026-12-01: cured before any box Paige can type in -- the boxes now exist,
-   so it is due). The call that ran the bad definition comes back to its caller, refused by name, and the next line
-   runs. Which grammar and where it must work: incant/grammar, from an action over a pushed field (the repro's shape)
-   and at top level; say whether kantGrammar has the same hole. The repro's AFTER line prints; the fleet as banked.
-B. THE REFUSALS REGISTRY (ruling 7: its own, not wARNINGs; one slot, one meaning). Its name is yours to propose (say
-   why). It holds two things only: the newest refusal's text, and a count of refusals this run. NOT a log of every
-   refusal (RULED, Tony 2026-12-02 09:36, on Clay's lean: a log grows without end in a long run).
-   Written at every door: C++ refuse (one line covers its ~130 callers), kant's separate refusal lines in setup and
-   kantGrammar (a small helper they all call, if that is cleaner), and ABANDONED. Census the doors first and count
-   them; any door you leave out, name it and why.
-   No listener on it (a refusal fires mid-parse: no place to start a redraw).
-C. A FORM READS IT: an action that runs a pushed definition, reads the count before and after, and if it moved writes
-   the newest text, by name, into a field the form names -- the shape Paige's Run definition button will use. Tester's
-   specimen: an editable box, a Run button, a line under it showing the refusal or "ran clean".
-ROWS: A's repro as a row (the AFTER line prints; the good definition after it runs); each kind of door writes the
-   newest and moves the count (one row each: C++, kant, ABANDONED); a clean run moves nothing; C's form shows the
-   refusal and then "ran clean" after a good one. H7s: the write at the C++ door taken out; A's cure taken out.
-STOP on: A's cure is in checkSkip (Tony: HPDL, stay away until ready) -- lay it out and stop; a door that cannot write
-   without a change of shape; any row not this stroke's going red.
-FOR TONY'S EYES: the specimen and its steps below stop(): type a good definition, Run, "ran clean"; leave the name off,
-   Run, the refusal shows and the window stays up; fix it, Run again.
-NOT IN THIS STROKE: the other seven define mistakes (their census is parked, a morning item after full monty step 4);
-   the ibFields lesson itself; showing more than the newest refusal.
-REPORT: one plain line first; on its branch for Tony's buy; your PAUSE / CONTINUE line.
-
 RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
    docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
    1. The mark is `editable`, read in clickField.

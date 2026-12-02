@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2290320 bytes  Dec  2 09:03
+  bin   2327904 bytes  Dec  2 10:11
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -233,7 +233,7 @@
   ok    passageT PG-5 a passage's closing brace never closes the holder's run: it is text, 11 characters = [drawn 11 of 11 paragraphs 1 of 1 runs 1]
   ok    passageT PG-6 an insert inside a passage is left as written (17, not the 16 of alpha beta) and warned by name, once = [drawn 17 of 17 / 1 1]
   ok    passageT PG-7 a form field's text is read the same way ({name}): m n o with one run; the control, a plain passage, is unchanged at 14 = [drawn 5 of 5 paragraphs 1 of 1 runs 1 / drawn 14 of 14]
-  ok    passageT PG-8 text around a passage joins its first and last paragraphs (17 and 13); a (...#) literal's real blank line splits (13 and 9) = [drawn 30 of 30 paragraphs 2 of 2 runs 0 / drawn 22 of 22 paragraphs 2 of 2 runs 0]
+  ok    passageT PG-8 text around a passage joins its first and last paragraphs (17 and 13); a (...#) literal's real blank line splits (13 and 9; its single line end breaks a line, so pgLit is 90 high since 2026-12-02 to hold its four lines) = [drawn 30 of 30 paragraphs 2 of 2 runs 0 / drawn 22 of 22 paragraphs 2 of 2 runs 0]
   ok    passageT PG-9 the insert's own blank line still ends the paragraph after it: three paragraphs = [drawn 31 of 31 paragraphs 3 of 3 runs 0]
 -- the first image: forms step 8.
   ok    imageT exit / sentinel = [0 1]
@@ -382,7 +382,7 @@
 -- describe on select (windowDescribeT).
   ok    windowDescribeT exit / sentinel / nothing refused = [0 1 0]
   ok    windowDescribeT WD-0 nothing selected: each help box shows its own text = [no describe line / 61 of 61 ; no describe line / 8 of 8]
-  ok    windowDescribeT WD-1 firstLight's heading selected: the help box holds describeHead's description and draws what fits = [describeHelp shows the description of describeHead / 311 of 2008]
+  ok    windowDescribeT WD-1 firstLight's heading selected: the help box holds describeHead's description and draws what fits (258 of 2008 since 2026-12-02, editing stroke 2: the description's single line ends now break lines, so fewer characters fit the box; it read 311) = [describeHelp shows the description of describeHead / 258 of 2008]
   ok    windowDescribeT WD-2 a picture selected: saber's description; WD-3 the help box itself selected: nothing changes, still saber's = [describeHelp shows the description of saber / 111 of 111 ; describeHelp shows the description of saber / 111 of 111]
   ok    windowDescribeT WD-4 a second form: A's description in its own help box; WD-5 the box itself: still A's = [wdBox shows the description of wdA / 49 of 49 ; wdBox shows the description of wdA / 49 of 49]
   ok    windowDescribeT WD-6 ERRANT a field with no description: the help box is back to its own text (so the definition was never written) = [no describe line / 8 of 8]
@@ -396,7 +396,7 @@
   ok    typesetT TY-4 {{ is a literal brace: five characters, no run = [lines 1 drawn 5 of 5 next end]
   ok    typesetT TY-5 an unknown style warns by name and prints plain = [lines 1 drawn 5 of 5 next end paragraphs 1 of 1 runs 1 / 1]
   ok    typesetT TY-6 a run with no closing mark ends at its paragraph's end: two paragraphs, one run, no warning for it = [lines 2 drawn 8 of 8 next end paragraphs 2 of 2 runs 1 / 0]
-  ok    typesetT TY-7 runs nest; TY-8 an insertion naming no field is left as written; TY-10 a single line end is a space = [lines 1 drawn 9 of 9 next end paragraphs 1 of 1 runs 2 / lines 1 drawn 15 of 15 next end / lines 1 drawn 25 of 25 next end]
+  ok    typesetT TY-7 runs nest; TY-8 an insertion naming no field is left as written; TY-10 a single line end is a LINE BREAK (re-pinned 2026-12-02, editing stroke 2, Clay's order with Tony's go: until then it was a space and this read 25 of 25 on one line): the box holds one line, the first is drawn and a line follows = [lines 1 drawn 9 of 9 next end paragraphs 1 of 1 runs 2 / lines 1 drawn 15 of 15 next end / lines 1 drawn 11 of 25 next line]
   ok    typesetT TY-9 three paragraphs in a field with room for one line: one drawn, the stop is at a paragraph, and the field is named = [lines 1 drawn 3 of 11 next paragraph paragraphs 1 of 3 runs 0 / 1]
   ok    typesetT TY-11 a run of spaces is one gap (T1): a, four spaces, b draws three characters = [lines 1 drawn 3 of 3 next end]
   ok    typesetT TY-12 a mark takes no room: xyz; the space by a closing mark is one gap after the span before it = [lines 1 drawn 3 of 3 next end paragraphs 1 of 1 runs 1 / lines 1 drawn 7 of 7 next end paragraphs 1 of 1 runs 2]
@@ -500,6 +500,7 @@
   ok    windowEditT E-0 nothing yet: the three texts in the definition, the page equal to itself = [one [ first ] many [ a b ] late [ late ] one height 30 attrs 3 datA 13 heard 0 onEdit 0 clicks 0;page same]
   ok    windowEditT E-1 ONE LINE, RETURN ENDS IT AND WRITES: firstX is in the DEFINITION, by name; onEdit fired once, handed the field holding the new text; the height and the attribute count as they were; the page differs = [window edit opened: edHost edOne, one line (1 fit), text [first];windowType edHost edOne: now [firstX];window edit ended: edHost edOne by return, text [firstX];editDone wrote firstX to edHost edOne;editDone edHost edOne fired onEdit;ED-ONEDIT handed edOne holding [ firstX ];one [ firstX ] many [ a b ] late [ late ] one height 30 attrs 3 datA 13 heard 0 onEdit 1 clicks 0;page differs]
   ok    windowEditT E-2 SEVERAL LINES: Return adds a line and the edit stays open; a click on another field ends it and writes; that click then fires the field's own action as before = [window edit opened: edHost edMany, several lines (5 fit), text [a b];windowType edHost edMany: now [a bX];windowType edHost edMany: now [a bX;Y];window edit ended: edHost edMany by click, text [a bX;Y];editDone wrote a bX;Y to edHost edMany;click edHost edPlain fired onClick edClicked;one [ firstX ] many [ a bX;Y ] late [ late ] one height 30 attrs 3 datA 13 heard 0 onEdit 1 clicks 1;page differs]
+  ok    windowEditT E-2b THE TYPED LINE BREAK IS DRAWN: after the several-line edit is written, the floor draws edMany as two lines (a bX / Y), all six characters = [lines 2 drawn 6 of 6]
   ok    windowEditT E-3 ESCAPE: what was typed is dropped, nothing written, onEdit not fired = [window edit opened: edHost edOne, one line (1 fit), text [firstX];windowType edHost edOne: now [firstXY];window edit cancelled: edHost edOne by escape, nothing written;one [ firstX ] many [ a bX;Y ] late [ late ] one height 30 attrs 3 datA 13 heard 0 onEdit 1 clicks 1;page differs]
   ok    windowEditT E-4 A RESIZE MID-EDIT ends the edit and writes = [window edit opened: edHost edOne, one line (1 fit), text [firstX];windowType edHost edOne: now [firstXY];window resized: edHost now 300x330 at (40,60);window edit ended: edHost edOne by resize, text [firstXY];editDone wrote firstXY to edHost edOne;editDone edHost edOne fired onEdit;ED-ONEDIT handed edOne holding [ firstXY ];one [ firstXY ] many [ a bX;Y ] late [ late ] one height 30 attrs 3 datA 13 heard 0 onEdit 2 clicks 1;page differs]
   ok    windowEditT E-5 A LISTENER of the written field hears the one write once (heard 0 -> 1); a field naming no onEdit fires none = [window edit opened: edHost edLate, one line (1 fit), text [late];windowType edHost edLate: now [lateX];window edit ended: edHost edLate by return, text [lateX];editDone wrote lateX to edHost edLate;one [ firstXY ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 2 clicks 1;page differs]
@@ -509,6 +510,25 @@
   ok    windowEditT E-9 NOT EDITABLE: a click on a field without editable opens nothing and fires its action as before; typing and a key then refuse by name, no edit being open = [opened 0 / 1 1 / click edHost edPlain fired onClick edClicked;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2;page differs]
   ok    windowEditT E-10 an unknown key is refused by name and the edit stays open until Escape; A LATER SHOW draws the edited text: the floor draws edOne's 4 characters (back, its end spaces not counted), where the first page drew 5 (first) = [1 / window edit opened: edHost edOne, one line (1 fit), text [ back ];window edit cancelled: edHost edOne by escape, nothing written;windowOffscreen: edHost is already open in a window; no second window / first page 5 of 5, after the show 4 of 4]
   ok    windowEditT E-11 A CLOSE MID-EDIT cancels: what was typed is dropped, nothing written, the window gone (readWindow refuses by name) = [window edit opened: edHost edOne, one line (1 fit), text [ back ];windowType edHost edOne: now [ back Y];window edit cancelled: edHost edOne by close, nothing written;window closed: edHost;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2 / gone 1]
+-- Editing, stroke 2: the edit keys in an open box (windowKeysT).
+  ok    windowKeysT exit / sentinel / REFUS lines on either stream / the user's clipboard after the run = [0 1 0 untouched]
+  ok    windowKeysT K-0 no box open: Cmd-A is taken by nothing, and nothing else is said = [cmd-a: nothing took it;one [ first ] two [ second ]]
+  ok    windowKeysT K-1 A BOX OPEN: a Cmd key that is no edit key is taken by nothing; Cmd-A selects all, Cmd-C copies, Cmd-V pastes over the selection, Cmd-V again after it = [opened: ekHost ekOne, one line (1 fit), text [first];cmd-q: nothing took it;ekOne select all, now [first];cmd-a: the window took it;ekOne copy, now [first];cmd-c: the window took it;ekOne paste, now [first];cmd-v: the window took it;ekOne paste, now [firstfirst];cmd-v: the window took it;one [ first ] two [ second ]]
+  ok    windowKeysT K-2 Cmd-Z undoes the last paste; Shift-Cmd-Z does it again = [ekOne undo, now [first];cmd-z: the window took it;ekOne redo, now [firstfirst];cmd-shift-z: the window took it;one [ first ] two [ second ]]
+  ok    windowKeysT K-3 Cmd-A then Cmd-X cuts everything; Return writes the emptied box = [ekOne select all, now [firstfirst];cmd-a: the window took it;ekOne cut, now [];cmd-x: the window took it;ended: ekHost ekOne by return, text [];one [  ] two [ second ]]
+  ok    windowKeysT K-4 a second box: Cmd-V pastes what was cut from the first, and Return writes it into the definition = [opened: ekHost ekTwo, one line (1 fit), text [second];ekTwo paste, now [secondfirstfirst];cmd-v: the window took it;ended: ekHost ekTwo by return, text [secondfirstfirst];one [  ] two [ secondfirstfirst ]]
+  ok    windowKeysT THE CONTROL, the Layout not taking the key (the state before the stroke): keys the window took / keys nothing took / edit key lines = [0 / 11 / 0]
+-- Editing, stroke 2: the look -- an open box shows its text where kant draws it (windowLookT).
+  ok    windowLookT exit / sentinel / REFUS lines on either stream / editors opened (nine: eight pages and L-8's own edit) = [0 1 0 9]
+  ok    windowLookT L-1 A ONE-LINE BOX with a border, open against shut = [within 4 / ink 426, x 4..104 y 5..19 in both]
+  ok    windowLookT L-2 A SEVERAL-LINE BOX with a fill: the words wrap where kant wraps them = [within 4 / ink 1593, x 4..284 y 35..64 in both]
+  ok    windowLookT L-3 align=center valign=center, a border = [within 4 / ink 189, x 127..172 y 134..143 in both]
+  ok    windowLookT L-4 a larger bold font in another colour = [within 4 / ink 422, x 4..53 y 166..184 in both]
+  ok    windowLookT L-5 align=right, a bottom border of 3 = [within 4 / ink 291, x 227..295 y 209..223 in both]
+  ok    windowLookT L-6 align=justify, three lines = [within 4 / ink 2082, x 4..295 y 239..268 in both]
+  ok    windowLookT L-7 valign=bottom, a left border of 2 = [within 4 / ink 245, x 4..65 y 346..356 in both]
+  ok    windowLookT L-8 a typed line break, written, then open against shut: two lines in both = [within 4 / ink 183, x 4..26 y 373..394 in both]
+  ok    windowLookT THE CONTROL, the match taken out: pages of the eight that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut = [8 / 0]
 -- the popup belongs to its form: it closes with it, has no resize, and modal stops the form's clicks (windowOwnerT).
   ok    windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other = [0 1 14]
   ok    windowOwnerT W-0 only the form is open = [owA [ first ] hits 0 targets 0 / holds Host]
@@ -745,4 +765,4 @@
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
   ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 657 green, see above
+FORMS POP FAILED -- 675 green, see above
