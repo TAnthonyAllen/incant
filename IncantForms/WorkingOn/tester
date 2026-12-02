@@ -1,8 +1,8 @@
 /*****************************************************************************
 	This is the tester incantation. It is Clod's working file (Tony, 2026-11-30): what Clod is trying out sits here,
     and Tony reads it to see what is in the works. Tony's own working file is IncantForms/WorkingOn/scratch.
-    Today: editing, stroke 1 (SEQ 821, 2026-12-02) -- one window, three boxes to type in. What to do and what to see
-    is the numbered list below stop().
+    Today: editing, stroke 2 (SEQ 823, 2026-12-02) -- the look, the edit keys, the line break. One window, four boxes
+    to type in. What to do and what to see is the numbered list below stop().
 *****************************************************************************/
 Start();
 windows = 1;
@@ -24,10 +24,11 @@ define
         teB := teHost["teButton"];
         *teB = teC.texT;
         };
-    teHost window x=300 y=120 width=420 height=400 margin=10 gap=8 down fill:=pageFill font:=bodyFont title="Editing, stroke 1"
+    teHost window x=300 y=120 width=420 height=450 margin=10 gap=8 down fill:=pageFill font:=bodyFont title="Editing, stroke 2"
         teHead="Click a box and type." text height=30;
         teName="Paige" text height=30 border editable onEdit:=teSay;
         teNote="Three lines fit in this box. Return adds a line here." text height=80 border fill:=white editable onEdit:=teSay;
+        teMid="Centred, in the middle" text height=40 border align=center valign=center editable;
         teButton="A button (clicked 0)" text height=30 border align=center onClick:=teCount;
         teSaid="What onEdit hears shows here." text height=50 border;
         teIns="An {emphasis: insert} is here: this box refuses." text height=30 border editable;
@@ -43,32 +44,29 @@ finished as the work in flight. Tony reads it and does not write in it; his own 
 IncantForms/WorkingOn/scratch, which Clod reads and does not write in. Both are tracked and commit with routine work.
 Above stop() is live and below it is dead: nothing below this line is parsed.
 
-EDITING, STROKE 1 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit; SEQ 821, 2026-12-02)
-Run tester from Xcode on branch windows-edit (the scheme's argument tester). One window opens, "Editing, stroke 1".
-The look is NOT this stroke's: the text may shift a point or two when a box opens and closes, and a box's border may
-be covered while it is open. Say what you see; nothing is matched yet.
- 1. OPEN.  Click "Paige". The box is outlined (selected) and a cursor blinks at the end of the word.
-           The console says: window edit opened: teHost teName, one line.
- 2. TYPE.  Type a few letters. They appear in the box, in the form's own font and colour.
- 3. RETURN in the one-line box.  The edit ends. The box shows the new text, drawn by kant again, and the box
-           under the button reads "onEdit heard: " and what you typed.
- 4. A SEVERAL-LINE BOX.  Click the white box of three lines. Type, press Return: a new line starts and the edit
-           stays open. Type on the second line.
- 5. CLICK OUT.  Click "A button". The edit ends and writes, the onEdit box shows the text, and the button counts
-           the same click (clicked 1). A click on any other field, or on the page, ends it the same way.
-           kant draws the written text as ONE paragraph: the line break you typed shows as a space, not a new
-           line. It is in the text; kant's text floor does not break lines at it. Noted, not this stroke's.
- 6. ESCAPE.  Click "Paige" again, type something, press Escape. The box goes back to what it held; the onEdit box
-           does not change.
- 7. CLOSE MID-EDIT.  Click "Paige", type something, close the window with its red button. The program ends; the
-           console says: window edit cancelled: teHost teName by close, nothing written.
-ALSO WORTH A LOOK, in any order before step 7:
- 8. Empty the one-line box (select all, delete, Return). The box is empty and still there; click it and type again.
- 9. Drag the window's corner while a box is open: the edit ends and writes when the drag ends.
-10. Click the box that holds an insert: nothing opens, and the console says windowEdit: REFUSING teHost teIns.
-11. Click "Not editable": it is selected, nothing opens.
-NOT BUILT, so do not expect it: Tab moving between boxes (it types a tab); a click outside the window ending the
-edit; the look; long text; the refusal shown in the form.
+EDITING, STROKE 2 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit2; SEQ 823, 2026-12-02)
+Run tester from Xcode on branch windows-edit2 (the scheme's argument tester). One window opens, "Editing, stroke 2".
+THE LOOK
+ 1. Click "Paige" and watch the word as the box opens: it should NOT MOVE. The border and the blue selection outline
+    stay in sight around the open box. Press Escape and watch again: no shift as it closes.
+ 2. The same on the white box of several lines: the words stay where they were, and wrap at the same places.
+ 3. The same on "Centred, in the middle": the open box keeps the text centred, across and top to bottom.
+    WHAT THE FLEET CANNOT SEE and you can: the cursor, and whether the letters look a shade heavier or lighter while
+    the box is open (a real display smooths them its own way).
+THE EDIT KEYS, in an open box
+ 4. Cmd-A selects everything. Cmd-C, then click at the end and Cmd-V: the text is there twice.
+ 5. Cmd-Z takes the paste back; Shift-Cmd-Z puts it back. Cmd-X cuts what is selected.
+ 6. Copy something in another program and Cmd-V here: it arrives as plain text.
+ 7. With NO box open, press Cmd-A: nothing happens and nothing is said (not this stroke's).
+THE LINE BREAK
+ 8. Click the white box, put the cursor in the middle of its text, press Return, click "A button". The text is now
+    drawn by kant on two lines, broken where you pressed Return. Click the box again: the open box shows the same
+    two lines in the same place.
+ 9. Press Return twice in a row and click out: a blank line stands between the two parts (a new paragraph).
+ALSO, CHANGED FOR EVERY FORM: one line end in any field's text is now a line break (it was a space). firstLight's help
+    box shows it: click its heading and the description's list lines each start on a line of their own.
+STILL NOT BUILT: Tab moving between boxes (it types a tab); a click outside the window ending the edit; long text; the
+refusal shown in the form; a typed { (the box then refuses its next edit).
 
-IN GIT HISTORY, not here: the watched run of 2026-11-25 (popups stroke 6; git show 69df1fbc:IncantForms/WorkingOn/tester);
+IN GIT HISTORY, not here: stroke 1's list (git show a3f723bb:IncantForms/WorkingOn/tester); the watched run of 2026-11-25 (popups stroke 6; git show 69df1fbc:IncantForms/WorkingOn/tester);
 the reopen test, how show does its work and the four probes of SEQ 726 (git show 29771b59:IncantForms/WorkingOn/tester).

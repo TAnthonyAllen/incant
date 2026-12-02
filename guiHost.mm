@@ -293,6 +293,19 @@ static WindowRecord *windowOf(Layout *view)
     editor's own insertText:; windowEditKey(request) form:= key= return,
     escape, selectAll or delete through its own doCommandBySelector:.
 ***************************************************************************/
+//  EditText the text view, with the place its text starts set by us: kant's inset, less the border the view is kept inside, plus the drop a valign of center or bottom gives the block of lines (THE LOOK, below)
+@interface EditText : NSTextView
+{
+@public
+    NSPoint origin;
+    double  lineH, ascent, descent, room, top;
+    int     valign;
+}
+@end
+@implementation EditText
+- (NSPoint)textContainerOrigin { return origin; }
+@end
+
 @interface EditWatcher : NSObject <NSTextViewDelegate>
 @end
 
@@ -340,7 +353,53 @@ static void editFinish(bool write, const char *why)
     free(was.field);
 }
 
+/***************************************************************************
+    THE LOOK (editing stroke 2, part A). The open box shows its text where
+    kant's text floor (drawSpans) draws it, so nothing shifts when a box
+    opens and closes:
+      the place   the floor starts 4 points inside the field's frame, left
+                  and top. The view is kept inside the field's border (so
+                  the border, and a selection's outline, stay in sight), and
+                  its text starts at 4 less that border.
+      the line    the floor's line is ascent + descent + leading of the
+                  field's font. The view's lines are fixed at that height;
+                  a fixed line sets its glyphs at the line's foot, the
+                  leading above them, so they are raised by the leading
+                  (measured: without it Palatino 14 sat 3 points low).
+      the width   the floor wraps at the frame's width less 8; so does the
+                  view's text container.
+      align       left, center, right, justify: the paragraph's alignment.
+      valign      center and bottom: the floor counts the lines, then moves
+                  the block down in the room left. editPlace does the same
+                  from the view's own line count, again after every change.
+***************************************************************************/
+static void editPlace(EditText *editor)
+{
+    NSLayoutManager *layout = [editor layoutManager];
+    [layout ensureLayoutForTextContainer:[editor textContainer]];
+    NSUInteger glyphs = [layout numberOfGlyphs], at = 0;
+    int lines = 0;
+    while ( at < glyphs ) {
+        NSRange range;
+        [layout lineFragmentRectForGlyphAtIndex:at effectiveRange:&range];
+        at = NSMaxRange(range);
+        lines++; }
+    if ( !NSIsEmptyRect([layout extraLineFragmentRect]) ) lines++;
+    if ( lines < 1 ) lines = 1;
+    double spare = editor->room - ((lines - 1) * editor->lineH + editor->ascent + editor->descent);
+    double drop = (editor->valign && spare > 0) ? (editor->valign == 1 ? spare / 2 : spare) : 0;
+    //  wholePoints the view places its text on whole points, so the drop is rounded to the nearest (measured: unrounded, a bottom box sat a pixel high)
+    drop = round(drop);
+    if ( editor->origin.y == editor->top + drop ) return;
+    editor->origin.y = editor->top + drop;
+    [editor setNeedsDisplay:YES];
+}
+
 @implementation EditWatcher
+- (void)textDidChange:(NSNotification *)note
+{
+    if ( [note object] == gEdit.text ) editPlace((EditText *)gEdit.text);
+}
 - (BOOL)textView:(NSTextView *)textView doCommandBySelector:(SEL)command
 {
     if ( textView != gEdit.text ) return NO;
@@ -399,6 +458,12 @@ static bool editOpenNow(Layout *view, const char *form, const char *name)
     if ( !font ) font = [NSFont fontWithName:@"Helvetica" size:12];
     NSColor *colour = colourOf(nearest(field, top, "color"));
     if ( !colour ) colour = [NSColor blackColor];
+    //  deviceColours kant paints a colour's components straight into the context; the editor's colours are made the same way, or AppKit matches them to the display and the fill reads a shade off (measured: lightGreen r175 g211 b120 read r188 g217 b139)
+    auto device = [](NSColor *named) -> NSColor * {
+        NSColor *rgb = [named colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]];
+        CGFloat r = 0, g = 0, b = 0, a = 1;
+        if ( rgb ) [rgb getRed:&r green:&g blue:&b alpha:&a];
+        return [NSColor colorWithDeviceRed:r green:g blue:b alpha:a]; };
     //  fillBehind the field's own fill, else the nearest enclosing one, else white: the view under the editor still shows the field's text as it was, so the editor is never clear
     GroupItem *fillSlot = 0;
     for ( GroupItem *at = field; at && !fillSlot; at = at->parent ) {
@@ -413,24 +478,65 @@ static bool editOpenNow(Layout *view, const char *form, const char *name)
     if ( !fill ) fill = [NSColor whiteColor];
     //  linesOffTheFrame as the text floor counts them: ascent + descent + leading a line, inside an inset of 4
     CTFontRef ct = (CTFontRef)font;
-    double lineH = CTFontGetAscent(ct) + CTFontGetDescent(ct) + CTFontGetLeading(ct);
+    double asc = CTFontGetAscent(ct), desc = CTFontGetDescent(ct), lead = CTFontGetLeading(ct), lineH = asc + desc + lead;
     int fit = lineH > 0 ? (int)((f.size.height - 8) / lineH) : 1;
     unsigned int kind = field->groupBody->flags.data;
     char *text = (isSTRING(kind) || isTOKEN(kind)) ? field->getText() : 0;
     NSString *shown = (text && *text) ? [NSString stringWithUTF8String:text] : nil;
-    NSTextView *editor = [[NSTextView alloc] initWithFrame:r];
+    //  insideTheBorder the widths of the field's sides, read as displayBorder reads them: a plain border is all four; naming a side draws only the sides named; a bare name is 1
+    auto widthOf = [&](const char *side) -> double {
+        GroupItem *part = field->get((char *)side);
+        if ( !part ) return 0;
+        unsigned int d = part->groupBody->flags.data;
+        double w = isCOUNT(d) ? part->getCount() : isNUMBER(d) ? part->getNumber() : !d ? 1 : 0;
+        return w > 0 ? w : 0; };
+    double bT = widthOf("topBorder"), bB = widthOf("bottomBorder"), bL = widthOf("leftBorder"), bR = widthOf("rightBorder");
+    if ( !bT && !bB && !bL && !bR ) bT = bB = bL = bR = widthOf("border");
+    bool matched = !getenv("WINDOW_EDIT_NOMATCH");
+    if ( !matched ) bT = bB = bL = bR = 0;
+    NSRect inside = NSMakeRect(r.origin.x + bL, r.origin.y + bB, r.size.width - bL - bR, r.size.height - bT - bB);
+    //  alignOf, valignOf the nearest, as drawText resolves them; anything the floor would refuse is left and top here too
+    GroupItem *alignNode = nearest(field, top, "align"), *valignNode = nearest(field, top, "valign");
+    char *alignWord = alignNode ? alignNode->getText() : 0, *valignWord = valignNode ? valignNode->getText() : 0;
+    NSTextAlignment aligned = NSTextAlignmentLeft;
+    if ( alignWord && !strcmp(alignWord, "center") )        aligned = NSTextAlignmentCenter;
+    else if ( alignWord && !strcmp(alignWord, "right") )    aligned = NSTextAlignmentRight;
+    else if ( alignWord && !strcmp(alignWord, "justify") )  aligned = NSTextAlignmentJustified;
+    EditText *editor = [[EditText alloc] initWithFrame:inside];
+    editor->lineH = lineH; editor->ascent = asc; editor->descent = desc;
+    editor->room = f.size.height - 8;
+    editor->valign = (valignWord && !strcmp(valignWord, "center")) ? 1 : (valignWord && !strcmp(valignWord, "bottom")) ? 2 : 0;
+    editor->top = 4 - bT;
+    editor->origin = NSMakePoint(4 - bL, 4 - bT);
     [editor setRichText:NO];
-    [editor setFont:font];
-    [editor setTextColor:colour];
-    [editor setBackgroundColor:fill];
+    [editor setBackgroundColor:device(fill)];
     [editor setDrawsBackground:YES];
-    [editor setTextContainerInset:NSMakeSize(4, 4)];
+    [editor setTextContainerInset:NSZeroSize];
     [[editor textContainer] setLineFragmentPadding:0];
+    [[editor textContainer] setWidthTracksTextView:NO];
+    [[editor textContainer] setContainerSize:NSMakeSize(f.size.width - 8, 1.0e6)];
     [editor setAllowsUndo:YES];
+    NSMutableParagraphStyle *para = [[[NSMutableParagraphStyle alloc] init] autorelease];
+    [para setAlignment:aligned];
+    NSMutableDictionary *look = [NSMutableDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, device(colour), NSForegroundColorAttributeName, nil];
+    if ( matched ) {
+        [para setMinimumLineHeight:lineH];
+        [para setMaximumLineHeight:lineH];
+        [look setObject:[NSNumber numberWithDouble:lead] forKey:NSBaselineOffsetAttributeName]; }
+    else {
+        editor->top = 4; editor->origin = NSMakePoint(4, 4); editor->valign = 0; }
+    [look setObject:para forKey:NSParagraphStyleAttributeName];
+    [editor setFont:font];
+    [editor setTextColor:device(colour)];
+    [editor setDefaultParagraphStyle:para];
+    [editor setTypingAttributes:look];
     [editor setString:shown ? shown : @""];
+    [[editor textStorage] setAttributes:look range:NSMakeRange(0, [[editor textStorage] length])];
+    [editor setTypingAttributes:look];
     [editor setSelectedRange:NSMakeRange([[editor string] length], 0)];
     if ( !gEditWatcher ) gEditWatcher = [[EditWatcher alloc] init];
     [editor setDelegate:gEditWatcher];
+    editPlace(editor);
     [view addSubview:editor];
     [[view window] makeFirstResponder:editor];
     gEdit.text = editor;
@@ -754,6 +860,9 @@ static void windowClickAt(Layout *view, NSPoint inView)
     EXPERIMENT SWITCHES, inert when unset, measurement only:
       WINDOW_EDIT_NOKEYS  the Layout does not take the key (the state before
                           this stroke; the fleet row's negative control).
+      WINDOW_EDIT_NOMATCH the open box is not matched to kant's drawing (THE
+                          LOOK: no line height, no raise, over the border,
+                          no valign) -- the look rows' negative control.
 ***************************************************************************/
 static bool editCommandKey(Layout *view, NSEvent *event)
 {
@@ -1086,6 +1195,51 @@ extern "C" GroupItem *displayDiff(GroupItem *request)
             if ( d > most ) most = d; }
     printf("=== displayDiff %s size %zux%zu pixels %zu; unlike the first's corner %ld; differing %ld, by more than 16: %ld, at most %d ===\n",
            request->groupBody->tag, w, h, w * h, inked, differ, far, most);
+    fflush(stdout);
+    return request;
+}
+
+/***************************************************************************
+    displayInk(request): form:= a field that holds a bitmap (readWindow's
+    request, readPDF's), and x y width height, a rectangle counted from the
+    bitmap's top left. Says where the ink is in that rectangle: the box
+    (left, right, top, bottom) of the pixels unlike the rectangle's own top
+    left pixel by more than 64 in some channel, and how many there are.
+    Editing stroke 2 reads a field drawn by kant and the same field with its
+    editor open with it: text in the same place has the same box.
+***************************************************************************/
+extern "C" GroupItem *displayInk(GroupItem *request)
+{
+    if ( !request ) return 0;
+    GroupItem *formF = request->get((char *)"form");
+    GroupItem *held = (formF && isGROUP(formF->groupBody->flags.data)) ? formF->getGroup() : 0;
+    GroupItem *top = held ? displayOf(held) : 0;
+    CGContextRef c = top ? (CGContextRef)top->getPointer() : 0;
+    GroupItem *part[4] = { request->get((char *)"x"), request->get((char *)"y"), request->get((char *)"width"), request->get((char *)"height") };
+    if ( !c || !part[0] || !part[1] || !part[2] || !part[3] ) {
+        fprintf(stderr, "displayInk: REFUSING %s -- needs form:= a field that holds a bitmap, and x y width height\n", request->groupBody->tag);
+        return 0; }
+    long x0 = (long)part[0]->getNumber(), y0 = (long)part[1]->getNumber(), wide = (long)part[2]->getNumber(), high = (long)part[3]->getNumber();
+    long w = CGBitmapContextGetWidth(c), h = CGBitmapContextGetHeight(c);
+    if ( x0 < 0 || y0 < 0 || wide < 1 || high < 1 || x0 + wide > w || y0 + high > h ) {
+        fprintf(stderr, "displayInk: REFUSING %s -- the rectangle is not inside the bitmap (%ldx%ld)\n", request->groupBody->tag, w, h);
+        return 0; }
+    unsigned char *data = (unsigned char *)CGBitmapContextGetData(c);
+    size_t row = CGBitmapContextGetBytesPerRow(c);
+    unsigned char *base = data + y0 * row + x0 * 4;
+    long left = -1, right = -1, upper = -1, lower = -1, inked = 0;
+    for (long y = y0; y < y0 + high; y++)
+        for (long x = x0; x < x0 + wide; x++) {
+            unsigned char *p = data + y * row + x * 4;
+            int d = 0;
+            for (int k = 0; k < 3; k++) { int e = abs((int)p[k] - (int)base[k]); if ( e > d ) d = e; }
+            if ( d <= 64 ) continue;
+            inked++;
+            if ( left < 0 || x < left ) left = x;
+            if ( x > right ) right = x;
+            if ( upper < 0 ) upper = y;
+            lower = y; }
+    printf("=== displayInk %s in %ld,%ld %ldx%ld: ink %ld, x %ld..%ld y %ld..%ld ===\n", request->groupBody->tag, x0, y0, wide, high, inked, left, right, upper, lower);
     fflush(stdout);
     return request;
 }

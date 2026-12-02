@@ -1354,6 +1354,31 @@ _ofeq "windowKeysT K-2 Cmd-Z undoes the last paste; Shift-Cmd-Z does it again" "
 _ofeq "windowKeysT K-3 Cmd-A then Cmd-X cuts everything; Return writes the emptied box" "$(_ekl K-3)" "ekOne select all, now [firstfirst];cmd-a: the window took it;ekOne cut, now [];cmd-x: the window took it;ended: ekHost ekOne by return, text [];one [  ] two [ second ]"
 _ofeq "windowKeysT K-4 a second box: Cmd-V pastes what was cut from the first, and Return writes it into the definition" "$(_ekl K-4)" "opened: ekHost ekTwo, one line (1 fit), text [second];ekTwo paste, now [secondfirstfirst];cmd-v: the window took it;ended: ekHost ekTwo by return, text [secondfirstfirst];one [  ] two [ secondfirstfirst ]"
 _ofeq "windowKeysT THE CONTROL, the Layout not taking the key (the state before the stroke): keys the window took / keys nothing took / edit key lines" "$(grep -c 'the window took it' "$T/ekn.o") / $(grep -c 'nothing took it' "$T/ekn.o") / $(grep -c '^=== window edit key' "$T/ekn.o")" "0 / 11 / 0"
+echo "-- Editing, stroke 2: the look -- an open box shows its text where kant draws it (windowLookT)."
+#  ⚑ windowLookT -- editing stroke 2, part A (SEQ 823, 2026-12-02). Each page reads the window with an editable field's box OPEN and again with it SHUT
+#  (the same field, selected, drawn by kant) and compares the two bitmaps pixel for pixel; displayInk says where the ink is inside the field in each.
+#  THE TOLERANCE, named: at most 4 pixels of the 156000 may differ at all, and the ink's box (left, right, top, bottom) and count must be the same.
+#  WHY 4 AND NOT 0: measured, seven of the eight pages differ by 0 pixels; justified text differs by 2 (kant's floor stretches a line with Core Text's
+#  justifier, the text view with its own, and one glyph lands a fraction of a point apart). Anything that moves the text a whole point moves over a
+#  thousand pixels (THE CONTROL below), so 4 cannot hide a shift. NOT COVERED: a shown window -- the cursor, and how a real display smooths the glyphs.
+#  THE CONTROL IS RUN HERE (H7, the match taken out): the same file with WINDOW_EDIT_NOMATCH, the editor as stroke 1 left it.
+_lkF=$(ip windowLookT)
+GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_lkF" > "$T/lk.o" 2> "$T/lk.e"; _lkx=$?
+WINDOW_EDIT_NOMATCH=1 perl -e 'alarm 120; exec @ARGV' "$B" "$_lkF" > "$T/lkn.o" 2> "$T/lkn.e"
+_lkb() { awk -v p="LK-PAGE $1 " '$0 == p {f=1; next} /^LK-PAGE /{f=0} f' "$2"; }
+_lkd() { _lkb "$1" "$2" | grep '^=== displayDiff lkCmp' | tail -1 | sed 's/.*differing \([0-9]*\),.*/\1/'; }
+_lki() { _lkb "$1" "$2" | grep "^=== displayInk $3 " | tail -1 | sed 's/.*: ink //; s/ *=== *$//'; }
+_lkl() { _d=$(_lkd "$1" "$T/lk.o"); printf '%s / %s' "$( [ -n "$_d" ] && [ "$_d" -le 4 ] && echo "within 4" || echo "differs by ${_d:-nothing read}")" "$( [ -n "$(_lki "$1" "$T/lk.o" lkInkO)" ] && [ "$(_lki "$1" "$T/lk.o" lkInkO)" = "$(_lki "$1" "$T/lk.o" lkInkS)" ] && echo "ink $(_lki "$1" "$T/lk.o" lkInkO) in both" || echo "ink open [$(_lki "$1" "$T/lk.o" lkInkO)] shut [$(_lki "$1" "$T/lk.o" lkInkS)]")"; }
+_ofeq "windowLookT exit / sentinel / REFUS lines on either stream / editors opened (nine: eight pages and L-8's own edit)" "$_lkx $(grep -c '^WINDOWLOOK SENTINEL' "$T/lk.e") $(cat "$T/lk.o" "$T/lk.e" | grep -c 'REFUS') $(grep -c '^=== window edit opened' "$T/lk.o")" "0 1 0 9"
+_ofeq "windowLookT L-1 A ONE-LINE BOX with a border, open against shut" "$(_lkl L-1)" "within 4 / ink 426, x 4..104 y 5..19 in both"
+_ofeq "windowLookT L-2 A SEVERAL-LINE BOX with a fill: the words wrap where kant wraps them" "$(_lkl L-2)" "within 4 / ink 1593, x 4..284 y 35..64 in both"
+_ofeq "windowLookT L-3 align=center valign=center, a border" "$(_lkl L-3)" "within 4 / ink 189, x 127..172 y 134..143 in both"
+_ofeq "windowLookT L-4 a larger bold font in another colour" "$(_lkl L-4)" "within 4 / ink 422, x 4..53 y 166..184 in both"
+_ofeq "windowLookT L-5 align=right, a bottom border of 3" "$(_lkl L-5)" "within 4 / ink 291, x 227..295 y 209..223 in both"
+_ofeq "windowLookT L-6 align=justify, three lines" "$(_lkl L-6)" "within 4 / ink 2082, x 4..295 y 239..268 in both"
+_ofeq "windowLookT L-7 valign=bottom, a left border of 2" "$(_lkl L-7)" "within 4 / ink 245, x 4..65 y 346..356 in both"
+_ofeq "windowLookT L-8 a typed line break, written, then open against shut: two lines in both" "$(_lkl L-8)" "within 4 / ink 183, x 4..26 y 373..394 in both"
+_ofeq "windowLookT THE CONTROL, the match taken out: pages of the eight that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut" "$(_n=0; for _k in 1 2 3 4 5 6 7 8; do _d=$(_lkd "L-$_k" "$T/lkn.o"); [ -n "$_d" ] && [ "$_d" -gt 1000 ] && _n=$((_n+1)); done; echo $_n) / $(_n=0; for _k in 1 2 3 4 5 6 7 8; do [ "$(_lki "L-$_k" "$T/lkn.o" lkInkO | sed 's/.* y //')" = "$(_lki "L-$_k" "$T/lkn.o" lkInkS | sed 's/.* y //')" ] && _n=$((_n+1)); done; echo $_n)" "8 / 0"
 
 echo "-- the popup belongs to its form: it closes with it, has no resize, and modal stops the form's clicks (windowOwnerT)."
 #  ⚑ windowOwnerT -- popups stroke 4 (SEQ 770, 2026-11-24; Tony's rulings 3, 5, 7; docs/popupsRecon.md). utilities' popup hands the window owner:= the form it
