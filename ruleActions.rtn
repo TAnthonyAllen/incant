@@ -218,6 +218,7 @@ GroupItem   lefty   = rule[1],
                 atInput++; }
             if ( codeBrace ) {
                 ::fprintf(stderr,"REFUSED { -- a block brace in an action body; use indentation\n");
+                ::refusalNote((char*)"REFUSED { -- a block brace in an action body; use indentation",0,0);
                 ruler->refused = 1; }
             %-
             if *atInput  endBox = atInput; }
@@ -2170,6 +2171,7 @@ String      whichFile = "(no file)";
         unconsumedInput  half these cases never raise one.   docs/refusalScope.md  */
     if *ruler.atRuleMark {
         cerr "ABANDONED " whichFile " -- the parse STOPPED with input left over. A statement failed to match, which ends Start's StatemenT+ repetition, so everything from here on was NEVER PARSED. The exit status is still 0. It resumes at:":;
+        refusalNote("ABANDONED ",whichFile," -- the parse STOPPED with input left over; everything from there on was never parsed");
         cerr "    " getDebugText(ruler.atRuleMark,60):;
         return; }
     if !ruler.refused   return;
@@ -2181,6 +2183,7 @@ String      whichFile = "(no file)";
         wordingCorrected  AND COMMAND DISPATCH -- so stop() is never entered and MORE gets
         wordingCorrected  parsed, not less. The message now claims only what is true of both.  */
     cerr "ABANDONED " whichFile " -- the run ended with a refusal outstanding. Nothing after the REFUSED line above is reliable: action and command dispatch is silenced, so statements can be skipped AND a stop() can be missed, leaving the region below it parsed as source. The exit status is still 0":;
+    refusalNote("ABANDONED ",whichFile," -- the run ended with a refusal outstanding");
 }
 
 

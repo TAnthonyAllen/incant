@@ -1,40 +1,34 @@
 /*****************************************************************************
 	This is the tester incantation. It is Clod's working file (Tony, 2026-11-30): what Clod is trying out sits here,
     and Tony reads it to see what is in the works. Tony's own working file is IncantForms/WorkingOn/scratch.
-    Today: editing, stroke 2 (SEQ 823, 2026-12-02) -- the look, the edit keys, the line break. One window, four boxes
-    to type in. What to do and what to see is the numbered list below stop().
+    Today: editing, stroke 3 (SEQ 825, 2026-12-02) -- a box holding a definition, a Run button, and a line that shows
+    the refusal or "ran clean". What to do and what to see is the numbered list below stop().
 *****************************************************************************/
 Start();
 windows = 1;
 include(styles);
 include(utilities);
+registry(Practice);
 register(FORMs);
 search FORMs cOLOr fONTs sTYLEs;
 define
-    teClicks = 0;
-    teSay code={
-        teT = string $"onEdit heard: " argument$;
-        teF := teHost["teSaid"];
-        *teF = teT.texT;
-        cout "=== tester: onEdit handed" argument.taG "===":;
+    teAsk on source show;
+    teRun code={
+        teAsk.on := argument;
+        teAsk.source = "teBox";
+        teAsk.show = "teLine";
+        runDefinition(teAsk);
         };
-    teCount code={
-        teClicks += 1;
-        teC = string $"A button (clicked " teClicks ")"$;
-        teB := teHost["teButton"];
-        *teB = teC.texT;
-        };
-    teHost window x=300 y=120 width=420 height=450 margin=10 gap=8 down fill:=pageFill font:=bodyFont title="Editing, stroke 2"
-        teHead="Click a box and type." text height=30;
-        teName="Paige" text height=30 border editable onEdit:=teSay;
-        teNote="Three lines fit in this box. Return adds a line here." text height=80 border fill:=lightGreen editable onEdit:=teSay;
-        teMid="Centred, in the middle" text height=40 border align=center valign=center editable;
-        teButton="A button (clicked 0)" text height=30 border align=center onClick:=teCount;
-        teSaid="What onEdit hears shows here." text height=50 border;
-        teIns="An {emphasis: insert} is here: this box refuses." text height=30 border editable;
-        tePlain="Not editable: a click only selects." text height=30 border;
+    teHost window x=300 y=120 width=520 height=330 margin=10 gap=8 down fill:=wall font:=bodyFont title="Editing, stroke 3"
+        teHead="A definition. Click it to change it, then click Run." text height=30;
+        teBox="define
+    greeting = \"Hello, Paige\";
+    ;" text height=90 border fill:=white editable;
+        teGo="Run definition" text height=34 border fill:=lightGreen align=center valign=center onClick:=teRun;
+        teLine="Not run yet." text height=110 border fill:=white;
     ;
-search FORMs cOLOr fONTs sTYLEs dESCRIPTIONs Utilities;
+register(Practice);
+search FORMs cOLOr fONTs sTYLEs Utilities;
 show(teHost);
 stop();
 
@@ -44,30 +38,22 @@ finished as the work in flight. Tony reads it and does not write in it; his own 
 IncantForms/WorkingOn/scratch, which Clod reads and does not write in. Both are tracked and commit with routine work.
 Above stop() is live and below it is dead: nothing below this line is parsed.
 
-EDITING, STROKE 2 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit2; SEQ 823, 2026-12-02)
-Run tester from Xcode on branch windows-edit2 (the scheme's argument tester). One window opens, "Editing, stroke 2".
-THE LOOK
- 1. Click "Paige" and watch the word as the box opens: it should NOT MOVE. The border and the blue selection outline
-    stay in sight around the open box. Press Escape and watch again: no shift as it closes.
- 2. The same on the GREEN box (the only one with a colour; it holds several lines): the words stay where they
-    were, and wrap at the same places.
- 3. The same on "Centred, in the middle": the open box keeps the text centred, across and top to bottom.
-    WHAT THE FLEET CANNOT SEE and you can: the cursor, and whether the letters look a shade heavier or lighter while
-    the box is open (a real display smooths them its own way).
-THE EDIT KEYS, in an open box
- 4. Cmd-A selects everything. Cmd-C, then click at the end and Cmd-V: the text is there twice.
- 5. Cmd-Z takes the paste back; Shift-Cmd-Z puts it back. Cmd-X cuts what is selected.
- 6. Copy something in another program and Cmd-V here: it arrives as plain text.
- 7. With NO box open, press Cmd-A: nothing happens and nothing is said (not this stroke's).
-THE LINE BREAK
- 8. Click the GREEN box, put the cursor in the middle of its text, press Return, click "A button". The text is now
-    drawn by kant on two lines, broken where you pressed Return. Click the box again: the open box shows the same
-    two lines in the same place. (In "Paige" and in "Centred" Return ENDS the edit: they are one-line boxes.)
- 9. In the green box, press Return twice in a row and click out: a blank line stands between the two parts (a new paragraph).
-ALSO, CHANGED FOR EVERY FORM: one line end in any field's text is now a line break (it was a space). firstLight's help
-    box shows it: click its heading and the description's list lines each start on a line of their own.
-STILL NOT BUILT: Tab moving between boxes (it types a tab); a click outside the window ending the edit; long text; the
-refusal shown in the form; a typed { (the box then refuses its next edit).
+EDITING, STROKE 3 -- WHAT TO DO AND WHAT TO SEE (branch windows-edit3; SEQ 825, 2026-12-02)
+Run tester from Xcode on branch windows-edit3 (the scheme's argument tester). One window opens, "Editing, stroke 3":
+a white box holding a three-line definition, a green Run button, and a white box under it that says "Not run yet."
+ 1. A GOOD DEFINITION.  Click the green button. The lower box says: ran clean.
+ 2. LEAVE THE NAME OFF.  Click the definition, and delete the word greeting so the middle line starts with the = sign.
+    Click the green button (the click ends the edit and runs it). The lower box shows the refusal:
+        REFUSED teBox -- a define in it did not end -- one of its entries is not a definition (is its name left off?) ...
+    THE WINDOW STAYS UP and still answers clicks. (Before this stroke the program that ran the definition was
+    abandoned at that point.) The same line is in the console.
+ 3. FIX IT AND RUN AGAIN.  Click the definition, type a name back in front of the = sign, click the green button.
+    The lower box says: ran clean.
+ 4. Close the window. The program ends.
+WHAT THE LOWER BOX SHOWS is the newest refusal's own line, as the console prints it, and nothing more: one refusal,
+not a list. A mistake kant does not refuse (a missing quote, a missing ;) still says "ran clean": the other seven
+define mistakes are not this stroke's.
+NOT BUILT: the refusal worded for a beginner; more than the newest refusal; the ibFields lesson itself.
 
-IN GIT HISTORY, not here: stroke 1's list (git show a3f723bb:IncantForms/WorkingOn/tester); the watched run of 2026-11-25 (popups stroke 6; git show 69df1fbc:IncantForms/WorkingOn/tester);
-the reopen test, how show does its work and the four probes of SEQ 726 (git show 29771b59:IncantForms/WorkingOn/tester).
+IN GIT HISTORY, not here: stroke 2's list (git show d05e1ad8:IncantForms/WorkingOn/tester); stroke 1's (a3f723bb); the
+watched run of 2026-11-25 (69df1fbc); the reopen test and the four probes of SEQ 726 (29771b59).

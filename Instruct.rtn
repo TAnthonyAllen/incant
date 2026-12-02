@@ -265,6 +265,10 @@ GroupItem result;
 extern GroupItem opCerr(GroupItem target,Buffer buffer)
 {
 String      printText   = string();
+    // kantsDoor a kant line that begins REFUSED or ABANDONED is a refusal by its own word: the refusals registry notes it here, the one place every kant cerr passes, so no kant line needs a call of its own
+    -%
+    if ( printText && (!::strncmp(printText,"REFUSED",7) || !::strncmp(printText,"ABANDONED",9)) ) ::refusalNote(printText,0,0);
+    %-
     if printText    cerr printText;
     else            cerr "cerr: recieved no print text":;
     reset();
@@ -1668,6 +1672,7 @@ GroupItem   op,
         bodyOp = opFields.getFromList("bodySeq");
         if !bodyOp {
             cerr "REFUSED loopOwnsBody -- no bodySeq in Operators":;
+            refusalNote("REFUSED loopOwnsBody -- no bodySeq in Operators",null,null);
             return; }
         fresh = new GroupItem(bodyOp);
         fresh.parent = stmt;
@@ -1700,6 +1705,9 @@ GroupItem   result;
     if ruler.branchKind == 1    cerr "REFUSED break -- at the top level there is no loop or block to end":;
     or ruler.branchKind == 2    cerr "REFUSED continue -- at the top level there is no loop or block to end":;
     or ruler.branchKind == 3    cerr "REFUSED return -- at the top level there is no loop or block to end":;
+    if ruler.branchKind == 1    refusalNote("REFUSED break -- at the top level there is no loop or block to end",null,null);
+    if ruler.branchKind == 2    refusalNote("REFUSED continue -- at the top level there is no loop or block to end",null,null);
+    if ruler.branchKind == 3    refusalNote("REFUSED return -- at the top level there is no loop or block to end",null,null);
     ruler.branchKind = 0;
     return result;
 }

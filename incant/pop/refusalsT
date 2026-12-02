@@ -1,0 +1,90 @@
+Start();
+windows = 2;
+show(firstLight);
+registry(RfPractice);
+registry(RefusalsT);
+define
+    rfGood=(define
+    greeting = "Hello, Paige";
+    ;
+#);
+    rfNoName=(define
+    = "Hello";
+    ;
+#);
+    rfRun code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    rfDrive code={ StatemenT(argument); };
+    rfOuter code={
+        rfRun(argument);
+        cout "RF-OUTER back from the call that ran" argument.taG:;
+        };
+    rfKant code={ cerr "REFUSED rfKant -- a kant line of its own":; };
+    rfStar code={ rfX = *argument; };
+    rfQuiet code={ rfQ = 1 + 1; };
+    rfSay code={
+        rsReg := registries["rEFUSALs"];
+        rsC = *rsReg["count"];
+        rsN = string $*rsReg["newest"]$;
+        rsL = *rsReg.listLengtH;
+        cout "RF-SAY" argument "count" rsC "entries" rsL "newest [" rsN "]":;
+        };
+    ;
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    rfAsk on source show;
+    rfClick code={
+        rfAsk.on := argument;
+        rfAsk.source = "rfBox";
+        rfAsk.show = "rfLine";
+        runDefinition(rfAsk);
+        };
+    rfBad code={
+        rfAsk.on := argument;
+        rfAsk.source = "rfNoSuchBox";
+        rfAsk.show = "rfLine";
+        runDefinition(rfAsk);
+        };
+    rfHost window x=40 y=60 width=420 height=200 down fill:=white font:=normalFont color:=blue
+        rfBox="define greeting = 7; ;" height=60 editable border;
+        rfGo="Run" height=30 border onClick:=rfClick;
+        rfLine="not run yet" height=40 border;
+        rfWrong="Run a box that is not there" height=30 onClick:=rfBad;
+    ;
+show(rfHost);
+search FORMs;
+register(RefusalsT);
+define
+    rfOnBox form:=rfHost px=100 py=30;
+    rfOnGo form:=rfHost px=100 py=75;
+    rfOnWrong form:=rfHost px=100 py=145;
+    rfAll form:=rfHost key="selectAll";
+    rfTyBad form:=rfHost text='define = "Hello"; ;';
+    rfTyGood form:=rfHost text='define farewell = "Bye"; ;';
+    rfLineSay code={
+        rlF := rfHost["rfLine"];
+        rlT = string $*rlF$;
+        rlH = *rlF["height"];
+        cout "RF-LINE" argument "[" rlT "] height" rlH "ranClean" ranClean:;
+        };
+    ;
+search RefusalsT Utilities;
+register(RfPractice);
+cout "RF-PAGE A-1":;    cerr "RF-PAGE A-1":;    rfSay("before");    rfRun(rfGood);      rfSay("good");      cout "RF-READ greeting [" greeting "]":;
+cout "RF-PAGE A-2":;    cerr "RF-PAGE A-2":;    rfRun(rfNoName);    cout "RF-AFTER the line after the nameless define is read":;    rfSay("noname");
+cout "RF-PAGE A-3":;    cerr "RF-PAGE A-3":;    rfOuter(rfNoName);  rfRun(rfGood);      rfSay("again");     cout "RF-READ greeting [" greeting "]":;
+cout "RF-PAGE A-4":;    cerr "RF-PAGE A-4":;    rfDrive(rfNoName);  cout "RF-AFTER the line after the driven nameless define is read":;     rfSay("driven");
+cout "RF-PAGE B-1":;    cerr "RF-PAGE B-1":;    rfQuiet();          rfSay("clean");
+cout "RF-PAGE B-2":;    cerr "RF-PAGE B-2":;    rfStar(5);          rfSay("cxx");
+cout "RF-PAGE B-3":;    cerr "RF-PAGE B-3":;    rfKant();           rfSay("kant");
+cout "RF-PAGE C-1":;    cerr "RF-PAGE C-1":;    windowClick(rfOnGo);    rfLineSay("C-1");
+cout "RF-PAGE C-2":;    cerr "RF-PAGE C-2":;    windowClick(rfOnBox);   windowEditKey(rfAll);   windowType(rfTyBad);    windowClick(rfOnGo);    rfLineSay("C-2");
+cout "RF-PAGE C-3":;    cerr "RF-PAGE C-3":;    windowClick(rfOnBox);   windowEditKey(rfAll);   windowType(rfTyGood);   windowClick(rfOnGo);    rfLineSay("C-3");   cout "RF-READ farewell [" farewell "]":;
+cout "RF-PAGE C-4":;    cerr "RF-PAGE C-4":;    windowClick(rfOnWrong); rfLineSay("C-4");
+cout "RF-PAGE END":;    cerr "RF-PAGE END":;
+cerr "REFUSALS SENTINEL":;
+stop();

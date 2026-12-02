@@ -515,9 +515,21 @@ extern GroupItem popInputField(GroupItem input)
     -%
     {
     GroupRules *r = GroupControl::groupController->groupRules;
+    GroupItem *pushed = r->sourceFILE;
     r->popInput();
     GroupItem *keep = r->sourceFILE ? r->sourceFILE->get("atFLOOR") : 0;
     if ( keep ) r->inputFloor = keep->getCount();
+    //  ownDefine a pushed field is its own input, as a drive's message is (driveOwnsIndent): a define left open in it ends with it. The define rule turns defining on at its first word and off at its last; an entry that is no definition (its name left off) fails the rule between the two, and defining stayed on in the caller -- whose next statement then did not parse, and the file that ran the field was ABANDONED (fixit defineNoNameAbandons). The caller's defining and indent are put back, and the open define is refused by name
+    GroupItem *wasDef = r->sourceFILE ? r->sourceFILE->get("atDEFINING") : 0;
+    GroupItem *wasInd = r->sourceFILE ? r->sourceFILE->get("atINDENT") : 0;
+    if ( wasDef && wasInd && !::getenv("DEFINE_LEAK_STAYS") )
+        {
+        int leaked = r->defining != (int)wasDef->getCount();
+        r->defining = (int)wasDef->getCount();
+        r->lastIndent = (int)wasInd->getCount();
+        if ( leaked )
+            ::refuse(pushed,(char*)"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
+        }
     }
     %-
     return  input;
@@ -625,6 +637,13 @@ extern GroupItem pushInputField(GroupItem source)
         GroupItem *keep = wasIn->get("atFLOOR");
         if ( !keep ) keep = wasIn->addString("atFLOOR");
         keep->setCount(r->inputFloor);
+        //  ownDefine the caller's defining and indent are kept beside its floor; popInputField puts them back
+        GroupItem *keepDef = wasIn->get("atDEFINING");
+        if ( !keepDef ) keepDef = wasIn->addString("atDEFINING");
+        keepDef->setCount(r->defining);
+        GroupItem *keepInd = wasIn->get("atINDENT");
+        if ( !keepInd ) keepInd = wasIn->addString("atINDENT");
+        keepInd->setCount(r->lastIndent);
         }
     if ( r->inputSTAK ) r->inputFloor = r->inputSTAK->length;
     }

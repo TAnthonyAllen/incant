@@ -1,0 +1,15 @@
+Start();
+registry(fILEs);
+define
+    rfBadFile File='incant/pop/refusalsBadFile';
+    ;
+cout "RA before the include":;
+include(rfBadFile);
+cout "RA NEVER PRINTED: the includer is abandoned with the file it included":;
+stop();
+
+refusalsAbandonT -- editing stroke 3 (SEQ 825, 2026-12-02): the ABANDONED door of the refusals registry. This file includes
+incant/pop/refusalsBadFile, whose first statement is a define with its name left off. A statement of a FILE that fails to match
+ends the reading of that file and of the file that included it (ABANDONED, as before this stroke: not cured here, and not this
+stroke's -- the cure is for text an action runs). No kant runs after it, so the write is read with REFUSALS_SAID set, where
+refusalNote says each write on stdout.

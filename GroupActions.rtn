@@ -220,6 +220,7 @@ GroupItem   intoField;
 int         baseStak = 0,
             branchSave = 0,
             floorPushed = 0,
+            openDefine = 0,
             priorDefining,
             priorFloor = 0,
             priorIndent;
@@ -292,6 +293,7 @@ use ruler
     if field && field.data  inputFloor = priorFloor;
     // driveOwnsIndent a drive's message is its own input: its indentation and an unterminated define end with it -- restore the caller's lastIndent and defining (F-125; each alone leaked)
     if field && field.data {
+        if ruler.defining != priorDefining  openDefine = 1;
         ruler.defining      = priorDefining;
         ruler.lastIndent    = priorIndent; }
     while field && field.data && inputSTAK && inputSTAK.length > baseStak
@@ -300,6 +302,8 @@ use ruler
     // driveFloor pop the floor before the single return
     if floorPushed  ruler.gParseActive = driveFloor.prev;
     ruler.branchKind    = branchSave;
+    // openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
+    if openDefine   return refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
     return result;
 }
 
@@ -475,12 +479,14 @@ GroupRules  ruler = groupRules;
     if target.groupBody == repeatLimit.groupBody {
         if (repeatLimit.isCOUNT || repeatLimit.isNUMBER) && repeatLimit.count > 0   return;
         cerr "REFUSED repeatLimit write: " repeatLimit.text " is not a usable limit":;
+        refusalNote("REFUSED repeatLimit write: ",repeatLimit.text," is not a usable limit");
         cerr "    keeping repeatLimit " toStringFromInt(priorLimit):;
         cerr "    limits already stamped are unchanged":;
         repeatLimit.count = priorLimit;
         return; }
     if (maxLimit.isCOUNT || maxLimit.isNUMBER) && maxLimit.count > 0    return;
     cerr "REFUSED maxLimit write: " maxLimit.text " is not a usable limit":;
+    refusalNote("REFUSED maxLimit write: ",maxLimit.text," is not a usable limit");
     cerr "    keeping maxLimit " toStringFromInt(priorLimit):;
     cerr "    limits already stamped are unchanged":;
     maxLimit.count  = priorLimit;
@@ -897,6 +903,28 @@ use field
 }
 
 
+// refusalNote THE REFUSALS REGISTRY's one writer (Tony's ruling 7 of 2026-12-01; editing stroke 3): rEFUSALs holds the NEWEST refusal's text (its first line) in newest and how many there have been this run in count, and nothing else -- not a log. Every door calls this: refuse, the lines that say REFUSED without it, ABANDONED, and kant's own cerr lines (opCerr). No listener hears it: a refusal fires mid-parse. Before setup has made the registry it does nothing
+extern void refusalNote(String lead,String name,String tail)
+{
+    -%
+    if ( !lead || ::getenv("REFUSALS_NOT_NOTED") ) return;
+    GroupItem *reg = GroupControl::groupController->getRegistry((char*)"rEFUSALs");
+    GroupItem *newest = reg ? reg->get((char*)"newest") : 0;
+    GroupItem *count = reg ? reg->get((char*)"count") : 0;
+    if ( !newest || !count ) return;
+    char line[1024];
+    ::snprintf(line,sizeof(line),"%s%s%s",lead,name ? name : "",tail ? tail : "");
+    size_t n = ::strcspn(line,"\n");
+    while ( n > 0 && line[n - 1] == ' ' ) n--;
+    line[n] = 0;
+    newest->setText(::copyString(line));
+    count->setCount(count->getCount() + 1);
+    //  saidForTheFleet REFUSALS_SAID, inert when unset: each write is said on stdout, so a row can read a write kant cannot read back -- ABANDONED's, after which no kant runs
+    if ( ::getenv("REFUSALS_SAID") ) { ::printf("=== refusals: count %d newest [%s] ===\n",(int)count->getCount(),line); ::fflush(stdout); }
+    %-
+}
+
+
 // refuse THE ONE FUNNEL: print the line, arm the unwind, hand back null -- a refusal ends the activation that raised it
 extern GroupItem refuse(GroupItem subject,String why)
 {
@@ -908,6 +936,13 @@ int         silent = 0;
     // emitSilent only in the jit EMIT WALK is a refusal not announced: the statement runs on the interpreted road at RUN time, which announces it there (SEQ 370 R1, scoped by SEQ 372 R0)
     -% silent = ruler->jitting && gJitEmitWalk; %-
     if !silent  cerr "REFUSED " name " -- " why " [line " toStringFromInt(sourceLINE) "]":;
+    // notedAsSaid the registry's newest is the line as printed; a refusal not announced (the jit's emit walk) is not noted either
+    -%
+    if ( !silent ) {
+        char said[1024];
+        ::snprintf(said,sizeof(said),"REFUSED %s -- %s [line %d]",name,why ? why : "",(int)ruler->sourceLINE);
+        ::refusalNote(said,0,0); }
+    %-
     ruler.refused = 1;
     return null;
 }
@@ -1123,6 +1158,7 @@ extern int reportMaxLimit(GroupItem field)
 GroupRules  ruler = groupRules;
 RuleStuff   ruleStuff = field.rStuff;
     cerr "REFUSED match limit: rule " ruleStuff.ruleName " term " field.tag:;
+    refusalNote("REFUSED match limit: rule ",ruleStuff.ruleName," -- hit maxLimit with input still matching");
     cerr "    hit maxLimit " toStringFromInt(max) " with input still matching":;
     cerr "    at " getDebugText(atRuleMark, 40):;
     return 0;
@@ -1134,6 +1170,7 @@ extern void reportNoBody(GroupItem field)
 {
 GroupRules  ruler = groupRules;
     cerr "REFUSED parseRule: " field.tag,"has a parse method but no compiled body":;
+    refusalNote("REFUSED parseRule: ",field.tag," has a parse method but no compiled body");
     cerr "    at " getDebugText(atRuleMark, 40):;
 }
 
@@ -1143,6 +1180,7 @@ extern int reportRepeatLimit(GroupItem rule,int kounted,int limit)
 {
 GroupRules  ruler = groupRules;
     cerr "REFUSED repetition limit: rule " rule.tag:;
+    refusalNote("REFUSED repetition limit: rule ",rule.tag,null);
     cerr "    repeated " toStringFromInt(kounted) " times, hit repeatLimit " toStringFromInt(limit):;
     cerr "    at " getDebugText(atRuleMark, 40):;
     return 0;
@@ -1763,6 +1801,7 @@ GroupItem   result,
     // notAnOperator an op that is not an Operators entry refuses by name (R-2): method and operator share one slot, so "has a method" cannot tell an op from a label carrying an action (SEQ 476 R5)
     if op.registry != opFields {
         cerr "REFUSED " field.tag " -- not an instruct":;
+        refusalNote("REFUSED ",field.tag," -- not an instruct");
         return null; }
     // ownMethod an instruct is known by its METHOD being testOP, not by its tag: run it; any other operand goes as it is (SEQ 428)
     -% if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); %-

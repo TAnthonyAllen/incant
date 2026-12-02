@@ -114,6 +114,7 @@ int         refused = 0;
             if ( ::strcmp(a->groupBody->tag,b->groupBody->tag) == 0 ) {
                 ::fprintf(stderr,"REFUSED %s -- generateParse: two terms are both %s, and a call by name reaches only the first; label one (again=%s)\n",
                     rule->groupBody->tag,a->groupBody->tag,a->groupBody->tag);
+                ::refusalNote((char*)"REFUSED ",rule->groupBody->tag,(char*)" -- generateParse: two terms have one name, and a call by name reaches only the first; label one");
                 refused = 1;
                 break;
                 }
