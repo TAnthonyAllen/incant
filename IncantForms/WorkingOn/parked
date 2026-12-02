@@ -31,6 +31,29 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (windows topic): EDITING, STROKE 2 -- the look, the edit keys, the line break
+From Clay, 2026-12-02 09:20, after stroke 1's buy (SEQ 821). SEQ assigned by Clod. Its own branch (windows-edit2), try
+   and buy; the buy is Tony's after a watched run.
+APPROVED (Tony, 2026-12-02 09:19, "yes"). Clay moves it to Go orders once SEQ 821's seal report is in.
+ONE LINE: an open box looks like the field it covers, the edit keys work, and a typed line break is drawn as one.
+A. THE LOOK (docs/formEditRecon.md 3d). The open box shows the text where kant drew it: same left and top inset, same
+   line height, same font and colour, the field's border not covered. Measure first, then match: readWindow on a
+   field drawn by kant against the same field with its box open, same text, as a pixel diff. If readWindow does
+   not see the child view, say so and fall back to Tony's eye. Justified text and align: map onto Apple's paragraph
+   style; if not small, STOP and lay it out. Rows: the diff for a one-line and a several-line box within a tolerance
+   you name and justify; H7 the inset match taken out.
+B. FIXIT editKeysDead: the road you chose when you filed it (key events, Tony's road, unless it cost clearly more). Cmd-A,
+   C, V, X, Z work in an open box. Rows through a fleet door, as windowEditKey does. If you took key events: what a
+   key does with NO box open is NOT this stroke's -- a key then does nothing, and says nothing.
+C. FIXIT editLineBreakNotDrawn: kant's text floor breaks a line at a line break in the text, on the PDF and in the
+   window alike. This is the floor's, so it touches every form: the fleet as banked is the guard, and any PDF row that
+   moves is named with its reason. Row: a several-line edit, written, drawn as several lines.
+STOP on: A's tolerance cannot be met without changing kant's own drawing; C moves a PDF row you cannot explain.
+FOR TONY'S EYES: tester's specimen with the steps below stop(): open and close a box and watch for a shift, the edit
+   keys, a typed line break drawn.
+NOT IN THIS STROKE: the refusal registry (stroke 3); long text and slices; a typed {.
+REPORT: one plain line first; on its branch for Tony's buy; your PAUSE / CONTINUE line.
+
 RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
    docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
    1. The mark is `editable`, read in clickField.

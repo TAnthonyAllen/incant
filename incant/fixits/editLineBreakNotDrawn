@@ -1,0 +1,51 @@
+Start();
+windows = 2;
+show(firstLight);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    lbHost window x=40 y=60 width=300 height=200 down fill:=white font:=normalFont color:=blue
+        lbMany="one" height=90 editable;
+        lbOther="other" height=30;
+    ;
+show(lbHost);
+search FORMs;
+register(EditLineBreak);
+define
+    lbOnMany form:=lbHost px=100 py=40;
+    lbOnOther form:=lbHost px=100 py=105;
+    lbTwo form:=lbHost text="two";
+    lbRet form:=lbHost key="return";
+    lbRead form:=lbHost;
+    ;
+search EditLineBreak Utilities;
+cerr "ANCHOR editLineBreakNotDrawn -- a line break typed in a several-line box is written; the text floor then draws one paragraph":;
+fixEditLineBreakNotDrawnHere = 0;
+windowClick(lbOnMany);
+windowEditKey(lbRet);
+windowType(lbTwo);
+windowClick(lbOnOther);
+cout "READ the last drawSpans lbMany line below: it should say lines 2 (one / two); the fault is lines 1":;
+readWindow(lbRead);
+cerr "SENTINEL editLineBreakNotDrawn reached the foot":;
+stop();
+
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-02 09:17, item 3: file it; wanted before the ibFields lesson)
+CLASS: wrong
+
+editLineBreakNotDrawn -- editing stroke 1 (SEQ 821) lets Return add a line in a several-line box, and the edit writes the
+text with its line break into the definition. kant's text floor then draws the text as ONE paragraph: the break shows
+as a space, on one line. Here the box holds "one", Return and "two" are typed, a click outside writes "one<break>two",
+and the draw says  drawSpans lbMany ... lines 1 drawn 7 of 7.  Tony saw the same in a real window (tester, step 5).
+Where, read not measured: kant's typeset (incant/utilities) cuts a text into paragraphs and spans before drawSpans
+(GroupDraw.twk) breaks lines; a single line break is not a paragraph cut there. What a paragraph cut is today (a blank
+line?) is not measured.
+Paige's definition box holds three lines; it reads as one line after her first edit until this is cured.
+
+NEXT: OPEN
+  What would say more: one measurement of what typeset takes as a paragraph break, and Tony's or Clay's word on what a
+  single line break in a field's text should draw (a new line in the same paragraph, or a new paragraph).
+  Taken: the last drawSpans lbMany line reads lines 2.
+  Not taken (today): it reads lines 1 drawn 7 of 7.

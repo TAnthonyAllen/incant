@@ -1,0 +1,53 @@
+Start();
+windows = 2;
+show(firstLight);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    ekHost window x=40 y=60 width=300 height=100 down fill:=white font:=normalFont color:=blue
+        ekOne="first" height=30 editable;
+    ;
+show(ekHost);
+search FORMs;
+register(EditKeysDead);
+define
+    ekOnOne form:=ekHost px=100 py=15;
+    ekAll form:=ekHost key="selectAll";
+    ekDel form:=ekHost key="delete";
+    ekRet form:=ekHost key="return";
+    ;
+search EditKeysDead Utilities;
+cerr "ANCHOR editKeysDead -- Cmd-A does nothing in an open box in a real window; the same command sent straight to the editor works":;
+fixEditKeysDeadHere = 0;
+windowClick(ekOnOne);
+windowEditKey(ekAll);
+windowEditKey(ekDel);
+windowEditKey(ekRet);
+cout "CONTROL select all, sent to the editor by the fleet door, selected the text: delete then emptied the box (text [] above)":;
+cout "THE FAULT IS NOT REACHED HERE: a real Cmd-A is a key equivalent, and nothing offscreen sends one yet":;
+cerr "SENTINEL editKeysDead reached the foot":;
+stop();
+
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-02 09:17, item 2: file it; measure the two roads before choosing)
+CLASS: wrong
+
+editKeysDead -- in a real window, with an editable box open (editing stroke 1, SEQ 821), Cmd-A does nothing (Tony,
+2026-12-02 09:14, tester's step 8); dragging the mouse does select. Cmd-C, Cmd-V, Cmd-X and Cmd-Z were not tried and are
+probably the same. Paige will want paste.
+WHAT THIS FILE CAN SHOW TODAY: only the control. selectAll: sent straight to the text view (windowEditKey, the fleet's
+door) works, so the editor itself is sound; what is missing is the road from the key to the command. The fault needs
+a real key equivalent, and the fleet has no door that sends one: building that door is part of the cure's first step.
+Clay's guess, NOT MEASURED: AppKit turns Cmd keys into commands through the application's Edit menu, and incant has
+no menu at all (guiHost.mm makes a window and no main menu).
+TWO ROADS, to be measured before one is chosen (Clay, with Tony's lean):
+  (a) key events reach kant, as the old GUI did (GUI/Layout.twk keyUp firing a field's keyAction): Tony's road, and it
+      reaches further -- keyboard actions in forms. If it costs about the same as (b), this one.
+  (b) a small Edit menu (Select All, Cut, Copy, Paste, Undo) so AppKit routes the keys itself.
+
+NEXT: OPEN
+  What would say more: a fleet door that sends a key equivalent to a window (Cmd-A as an NSEvent through the
+  application), so the fault reads offscreen; then each road sized against it.
+  Taken: Cmd-A in an open box selects its text; Cmd-C, V, X and Z do what they say.
+  Not taken (today): Cmd-A does nothing (seen in a real window only).

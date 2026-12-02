@@ -31,6 +31,21 @@ slice's place; text that grows or shrinks re-pours the slice after the edit; kan
 breaking must agree. The first stroke (one plain field, short text) is not touched by this. So 3e's "the text view
 can scroll inside the frame" below is not the direction.
 
+## BUILT: stroke 1 (SEQ 821, 2026-12-02; bought and merged, seal 570)
+
+One plain field, typed into and written back by name: `guiHost.mm` (EDITING), utilities' `editOpen` and `editDone`,
+fixture `incant/pop/windowEditT` (13 rows in formsPop). Seen by Tony in a real window, 2026-12-02 09:14: all eleven
+steps of tester's list worked.
+
+- **Five choices made in the build stand** (Clay agreed, Tony did not object, 2026-12-02): a click outside ends a
+  one-line box too, and writes; opening a second editor ends the first, and writes; only the field that was hit is
+  checked for `editable`; the insert test is "the text holds a `{`", made in the window code; every poured cell is
+  refused, writable or not.
+- **For the long-text / typeset-source stroke, not a fixit:** a typed `{` makes the box refuse its next edit, since
+  its text then holds an insert, and kant draws it as one. A definition box will hold `code={ ... }`.
+- **Filed (Clod's lane):** `editKeysDead` (Cmd-A does nothing in an open box) and `editLineBreakNotDrawn` (a typed
+  line break is written; the text floor draws one paragraph).
+
 ## 1. The old GUI (`GUI/`, 2020-2021; not in today's binary)
 
 - **A text view was the display, not an editor.** `tEXT` (`GUI/Map.rtn:1135`) made one text view for every text
