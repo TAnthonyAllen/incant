@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2327904 bytes  Dec  2 10:11
+  bin   2328064 bytes  Dec  2 10:56
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -529,6 +529,22 @@
   ok    windowLookT L-7 valign=bottom, a left border of 2 = [within 4 / ink 245, x 4..65 y 346..356 in both]
   ok    windowLookT L-8 a typed line break, written, then open against shut: two lines in both = [within 4 / ink 183, x 4..26 y 373..394 in both]
   ok    windowLookT THE CONTROL, the match taken out: pages of the eight that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut = [8 / 0]
+-- Editing, stroke 3: a nameless define comes back to its caller, and the newest refusal is kept where a form can read it (refusalsT).
+  ok    refusalsT exit / sentinel / REFUSED lines on stderr (A-2, A-3, A-4, B-2, B-3, C-2) / REFUSING lines (C-4's) / ABANDONED lines = [0 1 6 1 0]
+  ok    refusalsT A-1 a good definition run from an action: defined, the registry untouched (two entries, count 0, newest none) = [RF-SAY before count 0 entries 2 newest [ none ];RF-SAY good count 0 entries 2 newest [ none ];RF-READ greeting [ Hello, Paige ]]
+  ok    refusalsT A-2 THE NAMELESS DEFINE COMES BACK TO ITS CALLER: refused by name, and THE NEXT LINE OF THE FILE IS READ (the fixit's AFTER line) = [1 / RF-AFTER the line after the nameless define is read;RF-SAY noname count 1 newest [ REFUSED rfNoName -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ]]
+  ok    refusalsT A-3 the same through two actions: the outer one goes on after the call; a good definition run after it is defined = [RF-OUTER back from the call that ran rfNoName;RF-SAY again count 2 newest [ REFUSED rfNoName -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ];RF-READ greeting [ Hello, Paige ]]
+  ok    refusalsT A-4 the same text driven by a rule call (StatemenT(text)): refused by name there too, where the drive said nothing before = [1 / RF-AFTER the line after the driven nameless define is read;RF-SAY driven count 3 newest [ REFUSED rfNoName -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ]]
+  ok    refusalsT B-1 A CLEAN RUN MOVES NOTHING: an action that refuses nothing leaves count and newest as they were = [RF-SAY clean count 3 newest [ REFUSED rfNoName -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ]]
+  ok    refusalsT B-2 THE C++ DOOR (refuse): count 3 -> 4 and newest is the line as printed = [RF-SAY cxx count 4 newest [ REFUSED argument -- `*argument` -- argument is a binding and bare argument reads it; a star needs it bound to a holder ]]
+  ok    refusalsT B-3 THE KANT DOOR (a kant cerr line beginning REFUSED): count 4 -> 5 and newest is that line = [RF-SAY kant count 5 newest [ REFUSED rfKant -- a kant line of its own ]]
+  ok    refusalsAbandonT B-4 THE ABANDONED DOOR: a file whose statement fails to match is abandoned as before, and the registry is written (said by REFUSALS_SAID; no kant runs after it) = [0 / refusals: count 1 newest [ABANDONED incant/pop/refusalsAbandonT -- the parse STOPPED with input left over; everything from there on was never parsed]]
+  ok    refusalsT C-1 A FORM RUNS ITS BOX: the Run button's action runs the box's text; nothing refused, the line reads ran clean, its height kept = [runDefinition rfHost rfBox : refusals 5 to 5 , shows [ ran clean ];RF-LINE C-1 [ ran clean ] height 40 ranClean 1]
+  ok    refusalsT C-2 THE NAME LEFT OFF, typed into the box: the click on Run ends the edit and writes it, the run is refused, THE LINE SHOWS THE REFUSAL, and the window is still there = [window edit ended: rfHost rfBox by click, text [define = "Hello"; ;];runDefinition rfHost rfBox : refusals 5 to 6 , shows [ REFUSED rfBox -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ];RF-LINE C-2 [ REFUSED rfBox -- a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined ] height 40 ranClean 0 / window up]
+  ok    refusalsT C-3 FIXED AND RUN AGAIN: a good definition typed in; the line reads ran clean and the field it defined is there = [window edit ended: rfHost rfBox by click, text [define farewell = "Bye"; ;];runDefinition rfHost rfBox : refusals 6 to 6 , shows [ ran clean ];RF-LINE C-3 [ ran clean ] height 40 ranClean 1;RF-READ farewell [ Bye ]]
+  ok    refusalsT C-4 ERRANT: a request naming a box the form does not have is refused by name, nothing run, the line untouched = [1 / RF-LINE C-4 [ ran clean ] height 40 ranClean 0]
+  ok    refusalsT CONTROL, A's cure out (DEFINE_LEAK_STAYS): the file is ABANDONED at the LINE after the nameless define (the rest of its own line still runs) / pages reached after A-2 / sentinel = [1 / 0 / 0]
+  ok    refusalsT CONTROL, the writer out (REFUSALS_NOT_NOTED): the refusals are still printed (six) / the highest count any page read / pages whose line showed a refusal = [6 / 0 / 0]
 -- the popup belongs to its form: it closes with it, has no resize, and modal stops the form's clicks (windowOwnerT).
   ok    windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other = [0 1 14]
   ok    windowOwnerT W-0 only the form is open = [owA [ first ] hits 0 targets 0 / holds Host]
@@ -765,4 +781,4 @@
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
   ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 675 green, see above
+FORMS POP FAILED -- 690 green, see above

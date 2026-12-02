@@ -65,6 +65,20 @@ each of its text's line ends.
   rows read a field open against shut, pixel for pixel (`incant/pop/windowLookT`). 3d's "inset and line height will
   differ by a point or two" is closed: measured 3 points low before, 0 pixels after.
 
+## BUILT: stroke 3 (SEQ 825, 2026-12-02; bought and merged, seal 572)
+
+The no-name abandon cured, and refusal text a form can read. Tony's watched run: the four steps of tester's list work.
+
+- **The abandon.** Cause: the define rule's `defining` switch stayed on in the caller when an entry had no name. Text
+  an action runs (pushed, or driven by a rule call) now comes back to its caller with the open define refused by
+  name. Not cured: the same text written straight into a file or an included file; and push / `StatemenT` / pop
+  written at a file's top level, which does not work at all today.
+- **The registry.** `rEFUSALs`: `newest` and `count`; not a log; no listener; one writer (`refusalNote`) at every
+  door. 3f's "wARNINGs.newest" is this registry's `newest`. The lines that say REFUSING are left out.
+- **A form reads it.** utilities' `runDefinition`: the shape Paige's Run definition button uses.
+- **Found by Tony in the run, not built:** kant's text floor drops a line's leading spaces after a line break, so a
+  definition's indent shows only while its box is open. Asked: keep the indent, as a stroke of its own.
+
 ## 1. The old GUI (`GUI/`, 2020-2021; not in today's binary)
 
 - **A text view was the display, not an editor.** `tEXT` (`GUI/Map.rtn:1135`) made one text view for every text
