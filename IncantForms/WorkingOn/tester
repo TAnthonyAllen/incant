@@ -5,6 +5,7 @@
     the refusal or "ran clean". What to do and what to see is the numbered list below stop().
 *****************************************************************************/
 Start();
+kantJit = 1;    // full monty step 4 (2026-12-03): the kant jitter compiles each marked body when it is first read; take this line out to switch it off
 windows = 1;
 include(styles);
 include(utilities);
