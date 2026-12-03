@@ -51,6 +51,29 @@ RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", o
       agree, or the view shows a line more or less than kant poured. The first stroke (one plain field) is short
       text only and is not touched by this.
 
+DISPATCH (kant topic): native coverage, step 1 -- the mixed if, a read-only design
+From Clay, 2026-12-03 10:16, Tony's yes (drafted alongside the holder-call cure). SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+WHY: step 4 (seal 576) put 24 bodies through the kant jitter; 54 of 314 top-level statements go native. The if is the
+   largest fallback (97 at the top, 264 below), held back by the all-or-nothing cut of step 4 (seal 495): one call,
+   := or subscript anywhere in an if sends the whole if to testOP. Topics/kant: "mixed bodies are a later step with
+   its own design". This is that design. Read-only: no build. Into docs/mixedIfRecon.md.
+1. THE SHAPE TODAY: from genLadder/montyStep4.sh, the ifs in the 24 bodies sorted by what holds each back (a call, a
+   :=, a subscript, a compare that is not marked, a non-native arm), counted; how many would go native if only the
+   condition had to be native and each arm could mix native and testOP statements.
+2. THE MIX: a native condition and branch, each arm a sequence where every statement is native or a testOP call, as
+   kwCompile already does at the top level (go-on check, slot write-back before a testOP statement, reload after;
+   seal 497-498). What changes in kwCompile to do this one level down, and at any depth. What a stop or a return
+   inside an arm needs.
+3. A CONDITION THAT IS NOT NATIVE (a call, a :=): evaluate it on testOP and branch natively on its truth (F-160's
+   rules: a call's truth; assigning nothing yields nothing). Say what that costs and whether the reload kind check
+   covers it.
+4. THE SAME FOR while (9 inside): one sentence on whether the design carries over, or why not.
+5. THE PAYOFF, estimated from 1: native statements after, against 54 of 314; and a guess at the speed, said plainly.
+CLOSE WITH: what Tony must rule (each one sentence); the smallest first stroke; C++ lines expected (design goal:
+   minimize C++).
+REPORT: one plain line first; PAUSE / CONTINUE.
+
 DISPATCH (kant topic): a define that is wrong is refused by name -- a read-only census of the eight mistakes
 From Clay, 2026-12-01 15:59. RULED BY TONY ("yes on leans"): all eight mistakes Clod tried at SEQ 819 are to refuse by
    name (R-2); this census comes first. SEQ assigned by Clod.
