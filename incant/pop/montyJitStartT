@@ -1,0 +1,10 @@
+Start();
+kantJit = 1;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyJitStartT -- full monty step 4 (2026-12-03): the kant jitter at the reader's door in tester's shape. Nothing is
+loaded when show is first called, so show, showCheckFiles and showLoadFiles are built on the old road before
+kantGrammar loads (group 7b, option a) and are never handed to the jitter: twenty-one bodies are compiled, not
+twenty-four. The harness reads compileIR's own lines for the names, and the PDF.

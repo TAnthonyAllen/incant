@@ -1,0 +1,10 @@
+Start();
+include(utilities);
+kantJit = 1;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+jitDoorNoJitterT -- full monty step 4 (2026-12-03): kantJit switched on AFTER utilities loaded, so incant/kantJitter
+was never included. The door refuses by name at each marked body's first read; it compiles nothing. The harness pins
+what the run then does.
