@@ -68,6 +68,8 @@ define
         mjBody(*mjH4);
         mjH5 := pROPERTIEs["showLoadFiles"];
         mjBody(*mjH5);
+        mjH6 := pROPERTIEs["showFinish"];
+        mjBody(*mjH6);
         };
     ;
 mjBody(fillDownAcross);
@@ -95,12 +97,12 @@ stop();
 montyJitT -- full monty step 4 (2026-12-03, SEQ 830-831): the kant jitter at the reader's door, utilities included first.
 kantJit = 1 (pROPERTIEs, 0 as shipped) is set before utilities loads, so utilities includes incant/kantJitter and
 processCode's jitDoor hands each body marked newRoad to krResolve and kwCompile when the body is first read. All
-twenty-four marked bodies are reached by show(firstLight) in this shape. After the show the fixture prints, per body:
+twenty-six marked bodies but showNow are reached by show(firstLight) in this shape (showNow needs a second show: montyJitTwiceT). After the show the fixture prints, per body:
 whether it carries the KanT mark, how many of its statements the compiled function has run (kw_<name>_ran, asked
 through callIR), and every statement of its chain at every depth with its operator and whether it is native (KnaT).
 THE NOTES ARE ON here (jitNotes(), before the show): the door's compiles print compileIR's line per body, which is how the
 harness reads the names; with the notes off a run with kantJit on leaves stderr empty (montyJitStartT).
-The harness (genLadder/formsPop.sh, step 4) pins: 24 compiled, each ran more than 0 statements, the PDF the bytes
+The harness (genLadder/formsPop.sh, step 4) pins: 25 compiled, each ran more than 0 statements, the PDF the bytes
 montyNewT's is, and no other line on stderr. The statement lines are the table genLadder/montyStep4.sh prints; they are
 not pinned (they move whenever a marked body is edited). The walk never hands on a call's callee (krCallee).
 The H7 is this file with its kantJit line taken out: nothing is compiled and the rows fail by name.

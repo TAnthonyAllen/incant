@@ -1,0 +1,86 @@
+Start();
+kantJit = 1;
+include(utilities);
+search KantJitter;
+jitNotes();
+show(firstLight);
+show(firstLight);
+search Utilities KantJitter;
+registry(MontyJit);
+define
+    mjDepth=0;
+    mjName;
+    mjWalk code={
+        mjwT := argument.taG;
+        mjwI := argument.instructTypE;
+        mjwL := argument.listLengtH;
+        mjwList = 0;
+        if *mjwT == "blockStmts";   mjwList = 1;
+        if *mjwT == "opArms";       mjwList = 1;
+        mjwGo = mjwList;
+        if *mjwI == 1;      mjwGo = 1;
+        if mjwGo == 0;      return 0;
+        if *mjwL == 0;      return 0;
+        mjwSkip = krCallee(argument);
+        mjwPos = 0;
+        if mjwList == 1;    ++mjDepth;
+        iterate mjwC on argument;
+        while ++mjwC;
+            ++mjwPos;
+            if mjwPos != mjwSkip;
+                mjwCi := *mjwC.instructTypE;
+                mjwSay = 0;
+                if mjwList == 1;    mjwSay = 1;
+                if *mjwCi != 1;     mjwSay = 0;
+                if mjwSay == 1;
+                    mjwN = 0;
+                    if *mjwC["KnaT"];   mjwN = 1;
+                    mjwO := *mjwC[1];
+                    mjwOn := *mjwO.taG;
+                    cerr "MJ STMT" mjName "depth" mjDepth "native" mjwN "op" mjwOn:;
+                mjWalk(*mjwC);
+        if mjwList == 1;    --mjDepth;
+        return 0;
+        };
+    mjBody code={
+        mjName = argument.taG;
+        mjK = 0;
+        if argument["KanT"];    mjK = 1;
+        mjRan = 0;
+        if mjK == 1;
+            kjReq.name = string $"kw_" argument.taG "_ran"$;
+            mjRan = callIR(kjReq);
+        cerr "MJ BODY" mjName "compiled" mjK "ran" mjRan:;
+        mjDepth = 0;
+        mjB := argument.BlocK;
+        mjS := *mjB[2];
+        mjWalk(*mjS);
+        };
+    mjSix code={
+        mjH6 := pROPERTIEs["showFinish"];
+        mjBody(*mjH6);
+        mjH7 := pROPERTIEs["showNow"];
+        mjBody(*mjH7);
+        mjH0 := pROPERTIEs["show"];
+        mjBody(*mjH0);
+        mjH1 := pROPERTIEs["showSearch"];
+        mjBody(*mjH1);
+        mjH2 := pROPERTIEs["showStage"];
+        mjBody(*mjH2);
+        mjH3 := pROPERTIEs["showAddRegs"];
+        mjBody(*mjH3);
+        mjH4 := pROPERTIEs["showCheckFiles"];
+        mjBody(*mjH4);
+        mjH5 := pROPERTIEs["showLoadFiles"];
+        mjBody(*mjH5);
+        };
+    ;
+mjSix();
+print "MONTY SENTINEL":;
+stop();
+
+montyJitTwiceT -- full monty step 3, group 7c (SEQ 833, 2026-12-03): montyJitT with the show done twice. showNow is built only when a
+form already loaded is shown, so the second show is what hands it to the kant jitter at the reader's door; with it all twenty-six marked
+bodies compile. After the shows the fixture prints the MJ lines for the eight show bodies only (showFinish and showNow first); the harness
+(genLadder/formsPop.sh, group 7c) pins: 26 compileIR lines by name, showNow and showFinish compiled and each ran more than 0 statements, the
+PDF the bytes montyNewT's is. genLadder/montyStep4.sh takes showNow's line of its table from here.

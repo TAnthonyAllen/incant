@@ -1,0 +1,37 @@
+Start();
+include(utilities);
+registry(sTASh);
+define
+    m7Empty File='incant/pop/montyEmptyForm';
+    ;
+registry(Monty7c);
+define
+    m7NoReg "FORMs" "zzNoSuchRegistry";
+    rqNoReg form="firstLight" searchNames:=m7NoReg;
+    msUnmark code={
+        msM := new("newRoad");
+        msF := pROPERTIEs["showFinish"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showFinish mark left" msLeft:;
+        msF := pROPERTIEs["showNow"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showNow mark left" msLeft:;
+        };
+    ;
+search Monty7c list;
+msUnmark();
+cout "M7 PAGE empty":;      show(m7Empty);
+cout "M7 PAGE first":;      show(firstLight);
+cout "M7 PAGE again":;      show(firstLight);
+cout "M7 PAGE noreg":;      show(rqNoReg);
+cout "M7 PAGE after":;      show(firstLight);
+cout "M7 PAGE end":;
+print "MONTY SENTINEL":;
+stop();
+
+montyShow7cOldT -- montyShow7cT with the marks taken off showFinish and showNow before the first show (the 7a way: the real bodies, no
+copy), so both are read on the old road; its stdout and stderr are montyShow7cT's, the mark lines and the witness aside.

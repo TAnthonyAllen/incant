@@ -1,0 +1,25 @@
+Start();
+include(utilities);
+registry(sTASh);
+define
+    m7Empty File='incant/pop/montyEmptyForm';
+    ;
+registry(Monty7c);
+define
+    m7NoReg "FORMs" "zzNoSuchRegistry";
+    rqNoReg form="firstLight" searchNames:=m7NoReg;
+    ;
+search Monty7c list;
+cout "M7 PAGE empty":;      show(m7Empty);
+cout "M7 PAGE first":;      show(firstLight);
+cout "M7 PAGE again":;      show(firstLight);
+cout "M7 PAGE noreg":;      show(rqNoReg);
+cout "M7 PAGE after":;      show(firstLight);
+cout "M7 PAGE end":;
+print "MONTY SENTINEL":;
+stop();
+
+montyShow7cT -- full monty step 3, group 7c (SEQ 833, 2026-12-03). The paths of showFinish and showNow that show(firstLight) alone never
+reaches, read on the new road: a stash entry whose file loads and defines no form (showFinish refuses by name), a first show (showFinish
+draws), a second (showNow draws), a request whose search list names no registry once the form is loaded (showNow refuses, hands back 0 and
+puts the search list back), and a show after that refusal (showNow draws again). montyShow7cOldT is the same file with both marks taken off first.
