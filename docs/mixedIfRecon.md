@@ -173,6 +173,8 @@ What the mixed if buys is not speed now. It is that 595 of the 811 leaf statemen
 nothing later (a direct call, a native `:=`, a native subscript) can reach them until control flow can mix. And the 27
 all-native ifs that today run interpreted because of where they sit would run natively.
 
+**Measured since (SEQ 835, "Where the time goes", below):** the 9 ms is not there. Over 199 repeat shows the door on and off read the same. What follows was written before that:
+
 **Not measured:** where the 9 ms goes. If it is the reload after each testOP statement, a cheaper reload (mark the
 slots stale with one store, and read a slot again only when a native statement next needs it) would matter more to the
 clock than the mixed if, and the mixed if would make it matter more.
@@ -209,3 +211,121 @@ reload (the written flag); firstLight's PDF the same bytes; `montyStep4.sh`'s ta
 **C++ lines expected: 0** for the first stroke (`truthOf` by name, to be checked first). About 6 later, for while.
 **kant lines expected:** 120 to 160 in `incant/kantJitter`, most of it the emitter turned into an action that calls
 itself and the X copy.
+
+## Where the time goes
+
+SEQ 835 (assigned by Clod), 2026-12-03, Clay's GO 1 of 15:45 on SEQ 834's ruling 6 ("measure first"). Read-only: no
+build, nothing in the tree changed but this section. The binary is the one seal 578 measured.
+
+**One plain line:** a show's time is the picture, not kant. On a repeat show kant running is about 7 ms of 53; the
+compiled bodies neither save nor cost anything measurable; the only large kant number is the 665 ms the jitter costs
+once, and most of that is the kind pass, which is kant running kant.
+
+### How it was measured
+
+- **Stamps.** `cerr` lines in a scratch incantation, each timed from launch by a small perl wrapper that reads the
+  pipe. Best of 5. No measuring hook exists in `measure.twk` for time, and none was added.
+- **The sampler.** `/usr/bin/sample Groups <seconds> 1 -wait`, started before the run. It attaches a little late
+  (it misses launch and most of `include(utilities)`) and takes a sample about every 1.3 to 1.6 ms, so a sampled
+  number is a share of the sampled window turned into ms by the stamps; read those to about 10%.
+- **The split of A by name** cannot be read from samples: `krResolve` and `kwCompile` are kant, and in C++ every kant
+  action looks the same. So the door was left OFF, the form shown once, and `krResolve` and then `kwCompile` called by
+  hand on each of the 26 bodies with a stamp after each. That is the same work as the door does, in a different
+  order. 25 of the 26 compiled; showNow had no built chain in that run (show(firstLight) does not call it).
+- The scratch files are not in the tree (the dispatch said no tree change). They are gone at the next reboot.
+
+### A. The door on
+
+First show, door off 264 ms, door on 917 ms: **653 ms more, and 20 ms more in `include(utilities)`** (which loads
+the jitter when `kantJit` is 1). 673 ms in all today (670 at SEQ 831).
+
+| what | ms | share |
+|---|---|---|
+| loading `incant/kantJitter`: its file and its foot's binding | 20 | 3% |
+| `krResolve`, the kind pass | 393 | 58% |
+| `kwCompile` writing the IR text (with `krPlan`) | about 25 | 4% |
+| `compileIR`, LLVM | about 175 | 26% |
+| not placed | about 60 | 9% |
+
+The 393 and the 200 for `kwCompile` whole are stamped. The split of the 200 into text and LLVM is from samples
+(LLVM is 17% of the sampled door-on run). The 60 not placed is the difference between the door and the hand run;
+the collector is the likely home (about 85 ms of the door-on run against under 10 with the door off, spread over
+every row above). Not chased.
+
+Per body, the nine largest (ms, best of 5):
+
+| body | kind pass | compile |
+|---|---|---|
+| typeset | 154 | 7 |
+| frameMembers | 60 | 26 |
+| show | 26 | 38 |
+| showForm | 23 | 25 |
+| drawText | 20 | 17 |
+| resolveLook | 20 | 1 |
+| setFrame | 19 | 25 |
+| fillDownAcross | 15 | 10 |
+| mergeStyles | 9 | 6 |
+| the other 17 | 48 | 45 |
+
+typeset alone is 154 of the kind pass's 393. Why was not measured (the pass walks the chain twice and then loops
+while it is unsure of a local; typeset is the longest body).
+
+### B. The door off
+
+One run of `show(firstLight)`, 388 ms from launch to exit:
+
+| the five biggest | ms |
+|---|---|
+| 1. the picture, first use: Apple loading its image code, asking the display, opening the file (inside `displayImage`) | about 117 |
+| 2. the picture itself: decoding the JPEG and writing it into the PDF | about 60 |
+| 3. `include(utilities)`: reading and defining the file | 58 |
+| 4. startup: launch, `incant/setup`, the grammar, up to the first statement | 53 |
+| 5. building bodies at their first call (parsing each action's code into its chain) | about 51 |
+
+Then: kant running, about 22; the collector, about 7; text and PDF through Apple (`drawSpans`, `setFont`,
+`closePDF`), about 7; the shell call (below), about 5.
+
+Rows 3 and 4 are stamped. The others are shares of the first show's 264 ms from 856 samples over 5 runs.
+
+**Within running**, read on a repeat show, where nothing is built (9,145 samples over 199 shows, 53 ms each):
+
+| | ms per show | share |
+|---|---|---|
+| the picture (decoded again and hashed into the PDF, every show) | 40.2 | 71% |
+| `system()`: a shell started to ask whether `INCANT_NOVIEW` is set (`incant/utilities` 3225, 3249) | 7.0 | 12% |
+| kant running: everything in the interpreter | 6.8 | 12% |
+| text and PDF through Apple | 2.0 | 4% |
+| the collector | 0.6 | 1% |
+| building a body | 0.3 | 1% |
+
+The dispatch asked for calls, subscripts and testOP's own overhead within running. All of kant is 6.8 ms, so each is
+small: `testOP` itself 1.1 ms; reading a list member by position 0.9; walking a list 0.5; comparing names and looking
+up by name 0.7; binding and following `argument` 0.4; saving locals at a call 0.1. Nothing in the interpreter is
+above 1.2 ms a show. Action dispatch has no line of its own: its time is spread through these.
+
+### C. The second show, door on and off
+
+199 repeat shows in one run, five runs each: **door off 53.2 to 54.5 ms a show, door on 53.1 to 54.2.** No
+difference. The 68 and 85 at SEQ 831 (and the 46 and 55 I read this morning) were one show each; the gap does not
+survive repeating. In the samples kant running is 6.8 ms off and 6.6 ms on, which is inside the noise.
+
+So the compiled bodies save nothing and cost nothing that can be measured, once compiled. 55 native statements of
+811 is too few to see, and the testOP sites pay their go-on check and reload out of what the native ones save.
+
+### D. What the numbers point to
+
+- **The mixed if: not for speed.** All of kant running is 12% of a repeat show; the mixed if could touch a small part
+  of that. Build it only as groundwork, if native calls are wanted later.
+- **Native calls or subscripts: not now.** The same ceiling: 6.8 ms.
+- **A faster compile: the one kant number that is large, and only if the door is to stay on.** 673 ms once per run,
+  58% of it the kind pass. Caching the compiled text, or a cheaper pass (typeset first), would be the stroke. With
+  the door off as shipped it costs nothing.
+- **None of these for now, while groups 8-11 are marked: my lean.** The jitter is correct and buys no time on the
+  one form measured; the marking is what moves the plan.
+
+Two things the numbers point to that the dispatch did not ask about, both outside kant and Tony's to weigh:
+the picture is decoded again at every show (40 of 53 ms), and a shell is started at every show to read one
+environment variable (7 ms, as much as all of kant).
+
+**Limits.** One form, firstLight, which holds a picture; a form without one would show kant as a larger share of a
+smaller total. A Debug build. No measure of a form with heavy typesetting, where typeset's own running would count.
