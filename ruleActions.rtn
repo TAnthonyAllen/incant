@@ -2196,7 +2196,8 @@ extern GroupItem resolveName(String arg, GroupItem owner)
     int inCode = ruler->floorNameOwner() != 0;
     if ( inCode && owner )   result = owner->getAttribute(arg);
     if ( !result )                          result = GroupControl::groupController->locate(arg);
-    if ( result && result->parent == owner )    return result;
+    //  ownerNamesItself a body built with the action ITSELF as its owner (compileIn handed the registry's entry, kantJitter's foot) and naming that action binds the action; it was added to itself and the build ended exit 139. A first-call build never meets it: its owner is the caller's face (full monty step 4)
+    if ( result && (result->parent == owner || result == owner) )    return result;
     //  virtualInCode a virtual field is a definition shared by the fields that use it as an attribute; a name in an action body is never bound to it and mints its own local, as it does when nothing of that name is found
     if ( result && result->groupBody->flags.isVirtual ) {
         if ( inCode )               result = 0;

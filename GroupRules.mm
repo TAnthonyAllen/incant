@@ -12923,6 +12923,21 @@ char 		*failText = 0;
 		result->groupBody->flags.noPrint = 1;
 		holder->addProperty(result);
 		field->groupBody->flags.actionType = 1;
+		// jitDoor the kant jitter at the reader's door (full monty step 4; Tony, 2026-12-03): a body just read on kantGrammar is handed to KantJitter's krResolve, then kwCompile, when pROPERTIEs' kantJit is on. C++ because a body is built here, at its first call, and no kant runs at this moment. The print divert and lastREF are kept and put back; a compile that refuses says so by name and the body runs its chain. On, with kantJitter not loaded, refuses by name
+		
+		if ( nrMark && !ruler->jitting ) {
+		GroupItem *jdProps = GroupControl::groupController->getRegistry((char*)"pROPERTIEs");
+		GroupItem *jdOn = jdProps ? jdProps->get((char*)"kantJit") : 0;
+		if ( jdOn && jdOn->getCount() ) {
+		GroupItem *jdReg = GroupControl::groupController->getRegistry((char*)"KantJitter");
+		GroupItem *jdResolve = jdReg ? jdReg->get((char*)"krResolve") : 0, *jdCompile = jdReg ? jdReg->get((char*)"kwCompile") : 0;
+		if ( !jdResolve || !jdCompile ) ::refuse(field,(char*)"is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled");
+		else {
+		auto jdBuffer = ruler->toBUFFER; GroupItem *jdRef = ruler->lastREF->groupBody->gGroup; int jdData = ruler->lastREF->groupBody->flags.data, jdRefused = ruler->refused;
+		::runAction(field,jdResolve);
+		::runAction(field,jdCompile);
+		ruler->toBUFFER = jdBuffer; ruler->lastREF->groupBody->gGroup = jdRef; ruler->lastREF->groupBody->flags.data = jdData; ruler->refused = jdRefused; } } }
+		
 		}
 	else {
 		// handedPoint the drive hands back its floor's failure point as an offset into the code it drove (SEQ 292)
@@ -13596,7 +13611,8 @@ extern "C" GroupItem *resolveName(char *arg, GroupItem *owner)
 	int inCode = ruler->floorNameOwner() != 0;
 	if ( inCode && owner )   result = owner->getAttribute(arg);
 	if ( !result )                          result = GroupControl::groupController->locate(arg);
-	if ( result && result->parent == owner )    return result;
+	//  ownerNamesItself a body built with the action ITSELF as its owner (compileIn handed the registry's entry, kantJitter's foot) and naming that action binds the action; it was added to itself and the build ended exit 139. A first-call build never meets it: its owner is the caller's face (full monty step 4)
+	if ( result && (result->parent == owner || result == owner) )    return result;
 	//  virtualInCode a virtual field is a definition shared by the fields that use it as an attribute; a name in an action body is never bound to it and mints its own local, as it does when nothing of that name is found
 	if ( result && result->groupBody->flags.isVirtual ) {
 	if ( inCode )               result = 0;
