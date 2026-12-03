@@ -9452,6 +9452,31 @@ _ofeq "emptyCallT c: f(x), argument is x, on the old road, from a new-road actio
 _ofeq "emptyCallT d: a C++ command called as m() receives itself, old road and new" "$(_ecr 'd OLD' 'd NEW' | cat -t)/$(_ecr 'd NEW' 'h OLD' | cat -t)" "dumpField|^I^I(no list) |/dumpField|^I^I(no list) |"
 _ofeq "emptyCallT h: f's own name reads f's attribute, called as f() and as f(x): old road, new-road caller, new-road callee" "$(_ecr 'h OLD' 'h NEW')/$(_ecr 'h NEW' 'h NEW callee new')/$(_ecr 'h NEW callee new' 'g')" "red |red |/red |red |/red |red |"
 _ofeq "emptyCallT g: f() in an action compiled through the door, callee compiled too = its interpreted twin, row b included (compiled / twin / compiles)" "$(_ecr 'g' 'END')/$(_kjv "$T/ect.o" 'EC g' 'EC END' | sed 's/^EC g |//; s/EC END |$//')/c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ec.e")" "0 |argument |1 |fbN |g went on |/0 |argument |1 |fbN |g went on |/c2"
+
+echo "-- holdCallT / holdCallJitT: a call through a holder, both roads side by side (GO 1 of 2026-12-03, SEQ 832)."
+#  RULED (Tony, 2026-11-30): on the new road *h(x) calls what h holds NOW; a bare h(x) refuses by name, as the old road does; no spelling
+#  crashes. THE CURE: incant/kantGrammar -- INVOKEr's callee is the name written (it was unWrap(ANYtoken), which followed every holder when
+#  the body was first built, so the first held action was kept for good), and EXPRESSIOn binds a star to the name before a call
+#  (starBindsCallee), as before a subscript. C++ (Instruct.rtn opCallTest, 2 lines, Tony's yes of 2026-12-03 10:35): a callee that is
+#  nothing refuses (it was exit 139), and one that cannot be called refuses in the old road's words (it printed "has no method" and went on).
+#  THE FIXIT newRoadCallThroughHolder IS RETIRED BY MAPPING (incant/attic): its OLD and NEW lines are R3 old / R3 new here, on both sides of
+#  the move. H7 (2026-12-03, kantGrammar's two edits out, committed binary): see the commit message.
+_hcRun () { INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip $1)" > "$T/$1.o" 2> "$T/$1.e"; _hcx=$?; sed 's/ \[line [0-9]*\]$//; s/ *$//' "$T/$1.e" > "$T/$1.n"; }
+_hcOf () { awk -v want="$2" -v road="$3" '/^R[0-9A-Z]+ (old|new)$/ { on = ($1 == want && $2 == road); next } /^MOVED$|SENTINEL/ { on = 0; next } on { sub(/^ */,""); printf "%s|", $0 }' "$T/$1.n"; }
+_hcRun holdCallT
+_ofeq "holdCallT exit / sentinel / bodies that did not build / 'has no method' lines" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallT.n") $(grep -c 'parse failed' "$T/holdCallT.n") $(grep -c 'has no method' "$T/holdCallT.n")" "0 1 0 0"
+_hcNo="a call to a name with nothing to call -- not a rule, an action or a method (defined nowhere, or bound to a fresh local when its body was built)"
+_ofeq "holdCallT rows 1, 2: *hH(7) runs what hH holds now, hA and after the move hB, in the same marked body" "$(_hcOf holdCallT R1 new)" "ran hA 7|ran hB 7|"
+_ofeq "holdCallT row 3: bare hH(7) is refused by name on the new road, before and after the move" "$(_hcOf holdCallT R3 new)" "REFUSED hH -- $_hcNo|REFUSED hH -- $_hcNo|"
+_ofeq "holdCallT row 4: *hE(7), a holder that holds nothing, is refused (the short form; it was exit 139)" "$(_hcOf holdCallT R4 new)" "REFUSED call -- a call with no target -- its target yields nothing to call|"
+_ofeq "holdCallT row 4, the old road quotes the call" "$(_hcOf holdCallT R4 old)" 'REFUSED `*hE(Token)` -- a call with no target -- its target yields nothing to call|'
+_ofeq "holdCallT row 5: a local holder on a plain field is refused by that field's name" "$(_hcOf holdCallT R5 new)" "REFUSED hPlain -- $_hcNo|"
+_ofeq "holdCallT row 6: a local holder moved inside one body / *argument(7) / argument(7)" "$(_hcOf holdCallT R6L new) / $(_hcOf holdCallT R6A new) / $(_hcOf holdCallT R6B new)" 'ran hA 7|ran hB 8| / REFUSED argument -- `*argument` -- argument is a binding and bare argument reads it; a star needs it bound to a holder| / ran hA 7|'
+_ofeq "holdCallT row 7: showFinish's own line, *sfShow(*sfF) in an if arm, runs both times (the 7c door) / *hH() with nothing handed" "$(_hcOf holdCallT R7 new) / $(_hcOf holdCallT R9 new)" "ran hShow hPlain|ran hShow hPlain| / ran hB argument|"
+for _hc in R1 R3 R5 R6L R6B R7 R9; do [ "$(_hcOf holdCallT $_hc old)" = "$(_hcOf holdCallT $_hc new)" ] || echo -n "$_hc "; done > "$T/hc.dis"
+_ofeq "holdCallT the two roads say the same lines in R1 R3 R5 R6L R6B R7 R9 (cases that differ; R4 and R6A are pinned each above: the old road also quotes the call)" "$(cat "$T/hc.dis")" ""
+_hcRun holdCallJitT
+_ofeq "holdCallJitT kantJit on: exit / sentinel / stderr = holdCallT's, line numbers apart" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallJitT.n") $(cmp -s "$T/holdCallT.n" "$T/holdCallJitT.n" && echo same || echo differs)" "0 1 same"
 _ofeq "emptyCallT the whole file compiled = its twin (stdout a OLD to END)" "$(_kjv "$T/ec.o" 'EC a OLD' 'EC END' | cksum)" "$(_kjv "$T/ect.o" 'EC a OLD' 'EC END' | cksum)"
 _ofeq "emptyCallT f: an empty subscript refuses by name on the new road, in an action and in a top-level text; the old road fails the action's build by name (refusals of ea / processCode oF)" "$(grep -c '^REFUSED ea -- an empty subscript' "$T/ec.e") $(grep -c '^ERROR processCode: oF parse failed' "$T/ec.e")" "2 1"
 _ofeq "emptyCallT i (measured, not ruled): inside fi, @.taG then this.taG, called fi() fi(ex) box.fi() box.fi(ex): old road / new road" "$(_ecr 'i OLD' 'i NEW')/$(_ecr 'i NEW' 'i END')" "fi |this |ex |this |fi |this |ex |this |/fi |this |ex |this |fi |this |ex |this |"

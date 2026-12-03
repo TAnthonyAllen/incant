@@ -1,0 +1,57 @@
+Start();
+include(utilities);
+register(StarFirst);
+define
+    sfA code={
+        cerr "    ran sfA":;
+        };
+    sfH;
+    sfV=0;
+    sfSet code={
+        sfH := sfA;
+        };
+    sfStar newRoad code={
+        cerr "sfStar:":;
+        *sfH();
+        };
+    sfWarm newRoad code={
+        sfV = 1;
+        };
+    sfStar2 newRoad code={
+        cerr "sfStar2:":;
+        *sfH();
+        };
+    ;
+search StarFirst Utilities list;
+sfSet();
+cerr "PIN 1 first marked body built in the run, a statement opens with a star (wanted: sfStar: then ran sfA)":;
+sfStar();
+cerr "PIN 2 the same body called again (it builds now)":;
+sfStar();
+sfWarm();
+cerr "PIN 3 a twin first built after a marked body holding an assignment (the control: runs)":;
+sfStar2();
+cerr "SF SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Tony's ruling of 2026-12-03 10:35 on SEQ 832: file it in Clod's lane, not chased; severity LOUD -- it refuses by name)
+
+newRoadStarBeforeAnyAssign -- a marked (newRoad) body with a statement that opens with a star, *h(); or *h = 3;, does
+not build when it is the first thing built on kantGrammar in the run: "REFUSED sfStar -- is marked newRoad, and its body
+does not build on kantGrammar", "ERROR processCode: sfStar parse failed". Called again, the same body builds and runs.
+Measured 2026-12-03, kant, bare build (SEQ 832), eight probes:
+    builds the first time      once any marked body holding an assignment (hV = 1;) has been built, in this body or
+                               in another; cerr -hV; and hV = -hV; and hV = *h.taG; build first time too
+    does not                   *h(7); alone; cerr "x":; then *h(7); a marked body with only a cerr built before it
+So it is not about the statement being first in its body (SEQ 832's first wording, corrected). Something the star's
+arm in EXPRESSIOn reads is not there until an operator statement has been built once; a first failed build leaves it
+there. Which name, not read. The same on trunk before the holder-call cure. incant/kantGrammar's foot warm-up
+(seal 568) builds every rule's action once, and this still happens after it.
+No marked body in incant/utilities or incant/setup opens a statement with a star before an assignment was built.
+
+NEXT: OPEN -- print refusalSaid and the STATEMENt's failing rule at the first build (kantGrammar's own cerr lines), or
+  bisect the body down to the star and read which local of EXPRESSIOn's prefix arm is unset; then either the foot
+  warm-up runs one starred statement, or the arm stops reading it.
+  Taken: PIN 1 is followed by "sfStar:" and "ran sfA". Not taken (today): PIN 1 is followed by the REFUSED lines.
