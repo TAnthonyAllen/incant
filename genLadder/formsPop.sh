@@ -2077,7 +2077,10 @@ echo "-- full monty step 3, group 7c: showFinish and showNow on the new road (mo
 #  WHAT firstLight NEVER REACHES, read by montyShow7cT and its twin: showFinish's refusal (a stash entry whose file defines no form),
 #  showNow's refusal (a search list naming no registry once the form is loaded: 0 handed back, the search list put back), a show after it.
 #  showFinish's own search-list refusal is montyShowRefuseT's noreg page; showNow's handed-back value is showPathsT's SP returned lines.
-#  H7 (the showFinish mark line taken out of kantGrammar's foot, committed file, measured 2026-12-03): see the report in the commit.
+#  H7 (the showFinish mark line taken out of kantGrammar's foot, committed file, measured 2026-12-03): 14 rows fail by name (montyNewT's
+#  never-ran row, the twice and tester's-shape rows, montyShowNowOldT, montyShow7cT's counts, the armed captures, the marks row, and seven jit
+#  rows of step 4 and montyJitTwiceT); montyShowFinishOldT, montyOld7cT, montyShow7cOldT, the refusal row and the PDF rows hold, as they should:
+#  with the mark off, showFinish is the old road's body and draws the same page.
 _m7d () { echo "$(grep -c '^NEWROADCALL showFinish$' "$1" | tr -d ' ') $(grep -c '^NEWROADCALL showNow$' "$1" | tr -d ' ')"; }
 _mgRun montyNewT
 if [ "$(grep -c '^NEWROADCALL showFinish$' "$T/mg.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyNewT (group 7c) showFinish NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
