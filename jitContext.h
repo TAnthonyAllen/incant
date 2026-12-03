@@ -233,6 +233,8 @@ inline std::string gJitLastIR;
 // compileIR's cache, by function name -- the function and its shape, 0 = i32 (ptr), 1 = ptr (ptr) -- and its compile count (the kant jitter's one door, SEQ 664, 666)
 inline std::map<std::string,std::pair<void*,int>> gIRDoor;
 inline int gIRDoorCompiles = 0;
+//  doorQuiet set by processCode's jitDoor around its two calls while KantJitter's notes are off: compileIR then prints no COMPILED / REUSED line, so a run with kantJit on leaves stderr empty (Tony, 2026-12-03). A compile called by hand prints as before
+inline int gIRDoorQuiet = 0;
 
 // THE PRINT BUFFER IN FLIGHT (2026-08-04). jitEmitPrint brackets a print
 // statement: one emitted call to jitPrintBegin acquires the buffer, one emitted

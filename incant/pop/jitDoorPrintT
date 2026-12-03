@@ -17,8 +17,14 @@ define
         jpText = string $jpBuf$;
         cerr "JP BUFFER HOLDS [" jpText "]":;
         };
+    jpSay code={
+        jpK = 0;
+        if argument["KanT"];    jpK = 1;
+        cerr "JP compiled" jpK:;
+        };
     ;
 jpGo();
+jpSay(jpIn);
 print "JP SENTINEL":;
 stop();
 

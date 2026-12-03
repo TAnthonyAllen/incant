@@ -4434,7 +4434,7 @@ extern GroupItem compileIR(GroupItem field)
     GroupItem *reqText = field->get((char*)"text"), *reqName = field->get((char*)"name");
     std::string name = reqName ? reqName->getText() : (field->groupBody->tag ? field->groupBody->tag : "");
     if (gIRDoor.count(name)) {
-        fprintf(stderr,"=== compileIR: %s REUSED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
+        if (!gIRDoorQuiet) fprintf(stderr,"=== compileIR: %s REUSED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
         return ruler->trueResult; }
     char *text = reqText ? reqText->getText() : field->getText();
     llvm::orc::LLJIT *jit = (llvm::orc::LLJIT*)jitEngine();
@@ -4496,7 +4496,7 @@ extern GroupItem compileIR(GroupItem field)
         if (!ds) { llvm::consumeError(ds.takeError()); continue; }
         gIRDoor[d.first] = { ds->toPtr<void*>(), d.second }; }
     gIRDoorCompiles++;
-    fprintf(stderr,"=== compileIR: %s COMPILED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
+    if (!gIRDoorQuiet) fprintf(stderr,"=== compileIR: %s COMPILED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
     return ruler->trueResult;
     %-
 }

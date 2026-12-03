@@ -2076,6 +2076,10 @@ echo "-- full monty step 4: the kant jitter at the reader's door (montyJitT, mon
 #  (iii) the switch on with kantJitter not loaded refuses by name (jitDoorNoJitterT).
 #  ONE MORE LINE OF C++ (resolveName, ownerNamesItself): compileIn could not build a body that calls itself (krEmit: "Tried to add krEmit
 #  to itself", exit 139), which the foot's warm-up needs.
+#  THE NOTES (the buy, Tony 2026-12-03 09:48): the door's compiles print compileIR's "=== compileIR: kw_<name> COMPILED ===" line only while
+#  KantJitter's notes are on (jitNotes()); off, as shipped, a run with kantJit on leaves stderr empty (seal 531's ruling for tester, kept).
+#  montyJitT turns the notes on and is the "line per body" side; montyJitStartT leaves them off and is the "stderr empty" side. A compile
+#  called by hand (kwCompile, compileIR in a fixture) prints as it always did: the fleet's rows that read those lines did not move.
 #  NOT PINNED: the statement table (native / testOP per body) and the fallbacks by kind -- genLadder/montyStep4.sh prints them from montyJitT.
 #  H7s, each on the committed files, measured 2026-12-03: see the report in the commit message.
 _mgRun montyJitT; cp "$T/mg.e" "$T/mj.e"
@@ -2084,19 +2088,21 @@ _ofeq "montyJitT ROW 1: firstLight's PDF with all twenty-four marked bodies comp
 _mjWant="drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showForm showLoadFiles showSearch showStage tsBoxWarn typeset"
 _mjNames () { grep -o '^=== compileIR: kw_[A-Za-z]* COMPILED' "$1" | sed 's/^=== compileIR: kw_//; s/ COMPILED//' | sort | xargs; }
 if [ "$(grep -c '^=== compileIR: kw_' "$T/mj.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitT NOTHING WAS COMPILED (0 compileIR lines): this run measured the door switched off"; fail=1
-else _ofeq "montyJitT the door compiled exactly the twenty-four marked bodies, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
+else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exactly the twenty-four marked bodies, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
 _ofeq "montyJitT each of the twenty-four carries the KanT mark after the show / bodies whose compiled function ran no statement" "$(grep -c '^MJ BODY [A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') / $(grep '^MJ BODY ' "$T/mj.e" | awk '$7 + 0 < 1' | wc -l | tr -d ' ')" "24 / 0"
 _ofeq "montyJitT the six show bodies are among them (the callee cure: the kind pass walked show's calls and ran none)" "$(grep -c '^MJ BODY show[A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') $(grep -c 'does not contain a list\|nothing to call' "$T/mj.e" | tr -d ' ')" "7 0"
 _ofeq "montyJitT no compiled body went through the chain walk (new-road reader calls witnessed)" "$(grep -c '^NEWROADCALL ' "$T/mj.e" | tr -d ' ')" "0"
 _mgRun montyJitStartT; cp "$T/mg.e" "$T/mjs.e"
-_ofeq "montyJitStartT (tester's shape) exit / sentinel / stderr lines that are no compileIR line and no witness line" "$_mgx $_mgSent $(grep -vc '^=== compileIR: kw_[A-Za-z]* COMPILED\|^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0 1 0"
+cp "$T/mg.o" "$T/mjs.o"
+_ofeq "montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on" "$_mgx $_mgSent $(grep -vc '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0 1 0"
 _ofeq "montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-_ofeq "montyJitStartT twenty-one compiled: the twenty-four less the bootstrap three (show, showCheckFiles, showLoadFiles: old road in this shape)" "$(_mjNames "$T/mjs.e")" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
+_ofeq "montyJitStartT twenty-one carry the KanT mark after the show: the twenty-four less the bootstrap three" "$(grep '^MJS [A-Za-z]* compiled 1' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
+_ofeq "montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape)" "$(grep '^MJS [A-Za-z]* compiled 0' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "show showCheckFiles showLoadFiles"
 _ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines)" "$(grep -c '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0"
 _mgRun jitDoorNoJitterT
 _ofeq "jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written" "$_mgx $(grep -c '^MONTY SENTINEL' "$T/mg.o" | tr -d ' ') / $(grep -c '^REFUSED show -- is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled' "$T/mg.e" | tr -d ' ') / $(grep -c 'compileIR' "$T/mg.e" | tr -d ' ') / $_mgPdf" "0 1 / 1 / 0 / none"
 INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip jitDoorPrintT)" > "$T/jp.o" 2> "$T/jp.e"; _jpx=$?
-_ofeq "jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there / the buffer holds all three lines / none reached stdout" "$_jpx $(grep -c '^JP SENTINEL' "$T/jp.o" | tr -d ' ') / $(grep -c '^=== compileIR: kw_jpIn COMPILED' "$T/jp.e" | tr -d ' ') / $(sed -n '/^JP BUFFER HOLDS/,/\]/p' "$T/jp.e" | tr -s ' \n' ' ' | sed 's/ *$//') / $(grep -c '^JP before\|^JP inside\|^JP after' "$T/jp.o" | tr -d ' ')" "0 1 / 1 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0"
+_ofeq "jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout" "$_jpx $(grep -c '^JP SENTINEL' "$T/jp.o" | tr -d ' ') / $(grep -c '^JP compiled 1' "$T/jp.e" | tr -d ' ') $(grep -c 'compileIR' "$T/jp.e" | tr -d ' ') / $(sed -n '/^JP BUFFER HOLDS/,/\]/p' "$T/jp.e" | tr -s ' \n' ' ' | sed 's/ *$//') / $(grep -c '^JP before\|^JP inside\|^JP after' "$T/jp.o" | tr -d ' ')" "0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0"
 INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip jitWarmT)" > "$T/jw.o" 2> "$T/jw.e"; _jwx=$?
 _ofeq "jitWarmT exit / sentinel / stderr lines" "$_jwx $(grep -c '^JITWARMT SENTINEL' "$T/jw.e" | tr -d ' ') $(grep -c . "$T/jw.e" | tr -d ' ')" "0 1 5"
 _ofeq "jitWarmT JW-1 lastREF is as the foot found it: before the include / after / after a second include" "$(grep '^LASTREF JW-' "$T/jw.e" | awk '{print $3}' | xargs)" "(null) (null) (null)"

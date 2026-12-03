@@ -2393,7 +2393,7 @@ extern "C" GroupItem *compileIR(GroupItem *field)
 	GroupItem *reqText = field->get((char*)"text"), *reqName = field->get((char*)"name");
 	std::string name = reqName ? reqName->getText() : (field->groupBody->tag ? field->groupBody->tag : "");
 	if (gIRDoor.count(name)) {
-	fprintf(stderr,"=== compileIR: %s REUSED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
+	if (!gIRDoorQuiet) fprintf(stderr,"=== compileIR: %s REUSED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
 	return ruler->trueResult; }
 	char *text = reqText ? reqText->getText() : field->getText();
 	llvm::orc::LLJIT *jit = (llvm::orc::LLJIT*)jitEngine();
@@ -2455,7 +2455,7 @@ extern "C" GroupItem *compileIR(GroupItem *field)
 	if (!ds) { llvm::consumeError(ds.takeError()); continue; }
 	gIRDoor[d.first] = { ds->toPtr<void*>(), d.second }; }
 	gIRDoorCompiles++;
-	fprintf(stderr,"=== compileIR: %s COMPILED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
+	if (!gIRDoorQuiet) fprintf(stderr,"=== compileIR: %s COMPILED, compile count = %d ===\n", name.c_str(), gIRDoorCompiles);
 	return ruler->trueResult;
 	
 }
@@ -12923,7 +12923,7 @@ char 		*failText = 0;
 		result->groupBody->flags.noPrint = 1;
 		holder->addProperty(result);
 		field->groupBody->flags.actionType = 1;
-		// jitDoor the kant jitter at the reader's door (full monty step 4; Tony, 2026-12-03): a body just read on kantGrammar is handed to KantJitter's krResolve, then kwCompile, when pROPERTIEs' kantJit is on. C++ because a body is built here, at its first call, and no kant runs at this moment. The print divert and lastREF are kept and put back; a compile that refuses says so by name and the body runs its chain. On, with kantJitter not loaded, refuses by name
+		// jitDoor the kant jitter at the reader's door (full monty step 4; Tony, 2026-12-03): a body just read on kantGrammar is handed to KantJitter's krResolve, then kwCompile, when pROPERTIEs' kantJit is on. C++ because a body is built here, at its first call, and no kant runs at this moment. The print divert and lastREF are kept and put back; compileIR's COMPILED line prints only while KantJitter's notes are on (jitNotes()); a compile that refuses says so by name and the body runs its chain. On, with kantJitter not loaded, refuses by name
 		
 		if ( nrMark && !ruler->jitting ) {
 		GroupItem *jdProps = GroupControl::groupController->getRegistry((char*)"pROPERTIEs");
@@ -12934,8 +12934,10 @@ char 		*failText = 0;
 		if ( !jdResolve || !jdCompile ) ::refuse(field,(char*)"is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled");
 		else {
 		auto jdBuffer = ruler->toBUFFER; GroupItem *jdRef = ruler->lastREF->groupBody->gGroup; int jdData = ruler->lastREF->groupBody->flags.data, jdRefused = ruler->refused;
+		GroupItem *jdNotes = jdReg->get((char*)"krNotes"); int jdQuiet = gIRDoorQuiet; gIRDoorQuiet = !(jdNotes && jdNotes->getCount());
 		::runAction(field,jdResolve);
 		::runAction(field,jdCompile);
+		gIRDoorQuiet = jdQuiet;
 		ruler->toBUFFER = jdBuffer; ruler->lastREF->groupBody->gGroup = jdRef; ruler->lastREF->groupBody->flags.data = jdData; ruler->refused = jdRefused; } } }
 		
 		}

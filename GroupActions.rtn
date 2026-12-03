@@ -891,7 +891,7 @@ use field
         result.noPrint  = true;
         holder.addProperty(result);
         field.isAction = true;
-        // jitDoor the kant jitter at the reader's door (full monty step 4; Tony, 2026-12-03): a body just read on kantGrammar is handed to KantJitter's krResolve, then kwCompile, when pROPERTIEs' kantJit is on. C++ because a body is built here, at its first call, and no kant runs at this moment. The print divert and lastREF are kept and put back; a compile that refuses says so by name and the body runs its chain. On, with kantJitter not loaded, refuses by name
+        // jitDoor the kant jitter at the reader's door (full monty step 4; Tony, 2026-12-03): a body just read on kantGrammar is handed to KantJitter's krResolve, then kwCompile, when pROPERTIEs' kantJit is on. C++ because a body is built here, at its first call, and no kant runs at this moment. The print divert and lastREF are kept and put back; compileIR's COMPILED line prints only while KantJitter's notes are on (jitNotes()); a compile that refuses says so by name and the body runs its chain. On, with kantJitter not loaded, refuses by name
         -%
         if ( nrMark && !ruler->jitting ) {
             GroupItem *jdProps = GroupControl::groupController->getRegistry((char*)"pROPERTIEs");
@@ -902,8 +902,10 @@ use field
                 if ( !jdResolve || !jdCompile ) ::refuse(field,(char*)"is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled");
                 else {
                     auto jdBuffer = ruler->toBUFFER; GroupItem *jdRef = ruler->lastREF->groupBody->gGroup; int jdData = ruler->lastREF->groupBody->flags.data, jdRefused = ruler->refused;
+                    GroupItem *jdNotes = jdReg->get((char*)"krNotes"); int jdQuiet = gIRDoorQuiet; gIRDoorQuiet = !(jdNotes && jdNotes->getCount());
                     ::runAction(field,jdResolve);
                     ::runAction(field,jdCompile);
+                    gIRDoorQuiet = jdQuiet;
                     ruler->toBUFFER = jdBuffer; ruler->lastREF->groupBody->gGroup = jdRef; ruler->lastREF->groupBody->flags.data = jdData; ruler->refused = jdRefused; } } }
         %- }
     else {
