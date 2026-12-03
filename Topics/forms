@@ -198,6 +198,8 @@ SIZE (Tony, 2026-11-22, standing): forms tend to be drawn small. When something 
     8   The descriptions form as a layout test.                        STARTED (440-441): respelled, draws; the click waits for step 10.
     9   Rounded fields.                                                DONE for the fill and a plain border (451). A side on a rounded field is still open (Waiting on Tony 5); a rounded image is not built.
     10  Windows: its own topic, Topics/windows (2026-11-19).
+    11  DOCKETED, not ruled, not built (Tony, 2026-12-03): THE PICTURE IS DECODED AGAIN AT EVERY SHOW -- 40 of a repeat show's 53 ms on firstLight (displayImage: the JPEG is decoded and hashed into the PDF each time). Measured, SEQ 835, docs/mixedIfRecon.md "Where the time goes". Open: keep the decoded picture between shows, and where.
+    12  DOCKETED, not ruled, not built (Tony, 2026-12-03): A SHELL IS STARTED AT EVERY SHOW TO READ ONE ENVIRONMENT VARIABLE -- 7 ms, as much as all of kant running (showForm's system() asking whether INCANT_NOVIEW is set, incant/utilities 3225 and 3249). Same measurement. Open: read it once, or read it without a shell.
     USER EDITS (Clay, 2026-11-23, ruled by Tony; NOT SCHEDULED). Colours are tuned by try and buy: lighten / darken by a percent (dispatch parked in
         IncantForms/WorkingOn/parked), stepped in a popup from the sampler, open forms redrawing live. SCOPE is asked at the change, everywhere or only this form; only this
         form = the form gets its own entry under the same name, hiding the global there. Lookup: field > form > look > everywhere. In a local definition

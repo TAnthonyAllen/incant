@@ -384,6 +384,19 @@ Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-fill
 /*******************************************************************************
     Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
 *******************************************************************************/
+DOCKETED, 2026-12-03 16:05 (no SEQ of their own, no branch: nothing built). TWO FORMS ITEMS FROM THE TIME MEASUREMENT.
+TONY'S WORDS (2026-12-03, at the shutdown seal): "docket the picture decode and the shell read as forms items."
+WHAT CLOD KNOWS (measured, SEQ 835, docs/mixedIfRecon.md "Where the time goes"; firstLight, 199 repeat shows, 53 ms each):
+   1. THE PICTURE DECODE: 40.2 ms of each show is displayImage. The JPEG is decoded again and hashed into the PDF at
+      every show (CGContextDrawImage -> the PDF's add_image -> CGImageGetHash -> a full decode). The first show pays
+      about 117 ms more, once, for Apple loading its image code.
+   2. THE SHELL READ: 7.0 ms of each show is system(): showForm starts a shell to ask whether INCANT_NOVIEW is set
+      (incant/utilities 3225 and 3249). All of kant running is 6.8 ms.
+WHAT IS OPEN: for 1, whether to keep the decoded picture between shows and where (the field, a cache by file name),
+   and whether a real window redraw pays the same (not measured: the measurement drew to a PDF). For 2, read it once
+   per run, or read the environment without a shell (that would be C++ or an existing command; not looked for).
+FILED: Topics/forms plan 11 and 12; the shared page's DOCKETED line. They become work only when Tony agrees a dispatch.
+
 DOCKETED, 2026-11-30 evening (no SEQ, no branch: nothing built, nothing measured). THE ARRAY RECON.
 TONY'S WORDS (2026-11-30, at the bar, as Clay posted them): "Basically, I think arrays are going to be useful and we
    need to make sure of that, which is where the design comes in. An in depth recon of implications would be the first

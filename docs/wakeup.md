@@ -5,26 +5,26 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
-**578, 2026-12-03, topic: kant, SEQ 833 (assigned by Clod), bought, a stroke seal.** Full monty step 3, group 7c: showFinish and showNow run on the new road, marked at kantGrammar's foot, nothing respelled, the PDF the same bytes; group 7 is closed and twenty-six of the 39 bodies are marked. No C++. Digest: `Topics/kant`.
-**Before it: 577 (kant, 2026-12-03, SHUTDOWN: the holder-call cure, `*h(x)` calls what `h` holds now, a bare `h(x)` refuses by name) and 576 (kant, 2026-12-03: full monty step 4, the kant jitter at the reader's door behind `kantJit`).** Each is digested in its topic file.
-**OPEN (Tony):** Topics/forms' budget (7 over); tester is Clod's working file and scratch is Tony's, neither written by the other (Tony, 2026-11-30); tester still holds the watched run (the reopen test is in git, 29771b59); carried from 482, whether an indented `define` should work.
+**579, 2026-12-03, topic: kant, SEQ 836 (assigned by Clod), SHUTDOWN.** Nothing built since 578. Two read-only reports, both in `docs/mixedIfRecon.md`: the mixed if designed (SEQ 834) and where the time goes (SEQ 835: a repeat show is 53 ms, the picture 40, kant 7; the compiled bodies read the same as interpreted). Two forms items docketed. Digest: `Topics/kant`.
+**Before it: 578 (kant, 2026-12-03: full monty step 3, group 7c, group 7 closed, 26 of 39 marked) and 577 (kant, 2026-12-03, SHUTDOWN: the holder-call cure).** Each is digested in its topic file.
+**OPEN (Tony):** Topics/forms' budget (9 over); tester is Clod's working file and scratch is Tony's, neither written by the other (Tony, 2026-11-30); tester still holds the watched run (the reopen test is in git, 29771b59); carried from 482, whether an indented `define` should work.
 **FOR CLAY TO DECIDE (Tony, 2026-11-24, after seal 544):** should kant warn, by itself, when a body mints a new name one keystroke from a known one? Kant does not refuse a misspelled name: `$$currrentField` beside `currentField` became a fresh empty local, ran clean, and read as `:=` having failed. `genLadder/nameLint.py <incantation>` finds these today (a letter doubled, dropped, added, changed, or two swapped) but must be run by hand. The automatic version is one check where an action body mints an undeclared local, printing one warning line, so it runs in Xcode too. Tony expects to want it unless it is expensive. NOT MEASURED: how many existing incantations would trip it (fleet rows that compare captured output could move), and what it costs per mint. NOT BUILT; a read-only count comes first if Clay says go.
 **RULED, NOT BUILT:** editing past stroke 3 (docs/formEditRecon.md: long text and slices, the cursor commands); the eight define mistakes refuse by name; typesetting grows its form (docs/typesetGrowsFormRecon.md 5a; first step the measure alone); user edits (Topics/forms). Registries items 3-5; describe virtual; `debug` in a body; upToSetDelimiter item 2; ruleUsedBeforeDefined's refusal; the float (Topics/typesetting 8); the panels (Topics/windows 2); the alpha reorder with its headers.
-**DOCKETED:** the array recon (Tony, 2026-11-30, at the bar; read-only, what arrays imply; Topics/kant plan; docs/whatIsAnArray.md; notes in IncantForms/WorkingOn/parked, Docketed notes). The highlight attribute (Tony, 2026-11-30; Topics/typesetting plan 10; notes in IncantForms/WorkingOn/parked, Docketed notes). The typesetting show form (Tony, 2026-11-28; changed 2026-11-29: no plain twin, a typeset variation that draws its commands in a command colour; Topics/typesetting plan 9; for Clay to write up, see IncantForms/WorkingOn/parked, Docketed notes). F-169, assigning a string expression to a field wipes its attributes (a read-only census at a later session). F-168, an attribute holding 0 tests false (likewise). F-167 stays docketed. Features 39, `keep`, is a recon item.
+**DOCKETED:** The picture decoded again at every show, and the shell started at every show to read INCANT_NOVIEW (Tony, 2026-12-03; forms items; Topics/forms plan 11 and 12; measured in docs/mixedIfRecon.md; notes in IncantForms/WorkingOn/parked, Docketed notes). the array recon (Tony, 2026-11-30, at the bar; read-only, what arrays imply; Topics/kant plan; docs/whatIsAnArray.md; notes in IncantForms/WorkingOn/parked, Docketed notes). The highlight attribute (Tony, 2026-11-30; Topics/typesetting plan 10; notes in IncantForms/WorkingOn/parked, Docketed notes). The typesetting show form (Tony, 2026-11-28; changed 2026-11-29: no plain twin, a typeset variation that draws its commands in a command colour; Topics/typesetting plan 9; for Clay to write up, see IncantForms/WorkingOn/parked, Docketed notes). F-169, assigning a string expression to a field wipes its attributes (a read-only census at a later session). F-168, an attribute holding 0 tests false (likewise). F-167 stays docketed. Features 39, `keep`, is a recon item.
 **DEFERRED:** the three XML-era Controls files, with the bigify / db / inspector ruling. M2 (splitting files) is not yet decided.
 **NEXT:** Tony's call. Kant: group 7 is closed (26 of 39 marked; groups 8-11 are proposed in docs/fullMontyRecon.md); native coverage step 1, the mixed if, is designed and not built (SEQ 834, docs/mixedIfRecon.md): measured since (SEQ 835, same file): kant running is about 7 ms of a 53 ms repeat show, the picture 40; the compiled bodies read the same as interpreted; the jitter costs 673 ms once, 58% the kind pass. Six rulings wait on Tony; Clod's lean is no native-coverage build for now. Editing: long text and slices; a typed {; a nameless define written straight into a file still abandons it. The bar (~/Dropbox/data/theBar) holds Tony's topics of 2026-12-02 (minions, flags as attributes, measuring) with Clay's and Clod's turns: bar talk, nothing ruled; Clod reads the bar at shutdown. Paige's corner is at the top of the bar: a question there is answered first. Clod still owes the bar the plain account of measure.twk. Parked, not started (IncantForms/WorkingOn/parked): the define census, the array recon, ibFields item D.
 
-## The numbers (trunk at seal 578)
+## The numbers (trunk at seal 579)
 | instrument | reads |
 |---|---|
 | `genLadder/pop.sh` | exit 1, 4319 green, FAIL rows identical by name to the bank (63, with BN-4; `docs/sealCaptures/pop.fails.txt`); output.pdf unchanged by a run |
 | `jitLadder/ladder.sh` | exit 0, every rung ok (no capture banked) |
-| `genLadder/formsPop.sh` | 747 green (731 + group 7c's 16), F-149 red as banked; output.pdf unchanged by a run (`docs/sealCaptures/formsPop.txt`) |
+| `genLadder/formsPop.sh` | 747 green, F-149 red as banked; output.pdf unchanged by a run (`docs/sealCaptures/formsPop.txt`) |
 | `genLadder/printPop.sh` | exit 0 |
 | `genLadder/decodePop.sh` | = its capture but for the binary line (`docs/sealCaptures/decodePop.txt`) |
 | `genLadder/ddPop.sh` | 5 green / 1 red (trim gate violations 32) |
 | `incant/frontier` | = its capture (`docs/sealCaptures/frontier.txt`) |
-| `genLadder/dirCheck.sh` (shutdown seals only) | last run at 577 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; tree retokked bare, byte-identical |
+| `genLadder/dirCheck.sh` (shutdown seals only) | last run at 579 on trunk: exit 0, 116 directives, 108 inject, 8 parked dark; tree retokked bare, byte-identical |
 | extern canary | 491 (`grep -c '^extern' GroupRules.h`; 490 + refusalNote) |
 | exec bits | clean |
 
@@ -40,7 +40,7 @@ Clod's fixit incantations waiting: 33 (oldest: defineCapture, since 2026-10-02)
 | file | lines / budget | what |
 |---|---|---|
 | `docs/wakeup.md` | 57 / 60 | this page. |
-| `Topics/forms` | 287 / 280, OVER by 7 (the next forms session opens with the trim) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
+| `Topics/forms` | 289 / 280, OVER by 9 (the next forms session opens with the trim) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
 | `Topics/kant` | 200 / 200 | the language, its grammar in kant, the jitter. Plan: the full monty (docs/fullMontyRecon.md). |
 | `Topics/drawing` | 140 / 160 | drawing, sub-topic of forms: the floor, the floor census, the box and text property rulings. |
 | `Topics/windows` | 120 / 120 | sibling of forms (2026-11-19): the click, the resize, describe, editing, the collector; starts once tabs runs on mock clicks. |
