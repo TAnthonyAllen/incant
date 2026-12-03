@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2328128 bytes  Dec  2 11:32
+  bin   2328208 bytes  Dec  3 09:50
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -805,5 +805,23 @@
   ok    group 7a's three armed captures, group 7b's bodies in them (new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs): showT / viewerT / windowLoopT / and showPathsT = [5 5 0 0 5 5 / 3 3 0 0 3 3 / 3 3 0 0 3 3 / 3 3 0 0 3 3]
   ok    the three helpers hold no filtered loop in either spelling and each holds the guard both roads read (showCheckFiles / showLoadFiles / showAddRegs: filtered loops, guard lines) = [0 1 / 0 1 / 0 1]
   ok    kantGrammar's foot marks exactly the six, by name / incant/setup writes no mark itself (newRoad on a definition there) = [6 show showAddRegs showCheckFiles showLoadFiles showSearch showStage / 0]
+-- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
+  ok    montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line = [0 1 0]
+  ok    montyJitT ROW 1: firstLight's PDF with all twenty-four marked bodies compiled = montyNewT's (the door off), byte for byte = [same]
+  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the twenty-four marked bodies, by name = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showForm showLoadFiles showSearch showStage tsBoxWarn typeset]
+  ok    montyJitT each of the twenty-four carries the KanT mark after the show / bodies whose compiled function ran no statement = [24 / 0]
+  ok    montyJitT the six show bodies are among them (the callee cure: the kind pass walked show's calls and ran none) = [7 0]
+  ok    montyJitT no compiled body went through the chain walk (new-road reader calls witnessed) = [0]
+  ok    montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on = [0 1 0]
+  ok    montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte = [same]
+  ok    montyJitStartT twenty-one carry the KanT mark after the show: the twenty-four less the bootstrap three = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showAddRegs showForm showSearch showStage tsBoxWarn typeset]
+  ok    montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape) = [show showCheckFiles showLoadFiles]
+  ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines) = [0]
+  ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [0 1 / 1 / 0 / none]
+  ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
+  ok    jitWarmT exit / sentinel / stderr lines = [0 1 5]
+  ok    jitWarmT JW-1 lastREF is as the foot found it: before the include / after / after a second include = [(null) (null) (null)]
+  ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
+  ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 714 green, see above
+FORMS POP FAILED -- 731 green, see above
