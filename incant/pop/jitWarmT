@@ -1,0 +1,34 @@
+Start();
+include(utilities);
+registry(JitWarm);
+define
+    jwA=5;
+    jwCoded=0;
+    jwBuilt=0;
+    jwOne code={
+        jwC := argument =< "CodE";
+        if jwC.isGrouP == 1;
+            jwCoded = jwCoded + 1;
+            jwB := argument =< "BlocK";
+            if jwB.isGrouP == 1;    jwBuilt = jwBuilt + 1;
+        };
+    jwCount code={
+        for jwR in KantJitter;
+            jwOne(*jwR);
+        cerr "JW-2 coded" jwCoded "built" jwBuilt:;
+        };
+    ;
+lastRefOf("JW-before");
+include(kantJitter);
+lastRefOf("JW-after");
+include(kantJitter);
+lastRefOf("JW-again");
+register(JitWarm);
+jwCount();
+cerr "JITWARMT SENTINEL":;
+stop();
+
+jitWarmT -- full monty step 4 (2026-12-03): incant/kantJitter binds its own bodies once, at its foot, as kantGrammar's
+warm-up does, because the door calls krResolve and kwCompile from inside show, with show's search list. JW-1: lastREF
+reads the same before and after the include (the foot keeps it and puts it back). JW-2: every action of KantJitter
+that carries code is built once the file is loaded. A second include loads nothing (the file guards itself).

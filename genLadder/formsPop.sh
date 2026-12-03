@@ -2066,6 +2066,49 @@ _ofeq "the three helpers hold no filtered loop in either spelling and each holds
 #  the marks-count row for incant/setup's bodies. Re-pinned by sentence: group 7b marks six bodies that live in incant/setup, and their marks are
 #  set at incant/kantGrammar's foot, not written on the definitions; utilities' eighteen (the row above) are unchanged, so twenty-four are marked.
 _ofeq "kantGrammar's foot marks exactly the six, by name / incant/setup writes no mark itself (newRoad on a definition there)" "$(grep -c '^pROPERTIEs\["[A-Za-z]*"\] +% new("newRoad");$' incant/kantGrammar | tr -d ' ') $(grep '^pROPERTIEs\["[A-Za-z]*"\] +% new("newRoad");$' incant/kantGrammar | sed 's/^pROPERTIEs\["//; s/".*//' | sort | tr '\n' ' ')/ $(grep -c '^    [A-Za-z]* newRoad code={' incant/setup | tr -d ' ')" "6 show showAddRegs showCheckFiles showLoadFiles showSearch showStage / 0"
+echo "-- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT)."
+#  GO 1 (Clay, 2026-12-01; ruled by Tony 2026-12-03 09:13 on SEQ 830's stop; SEQ 831, assigned by Clod). THE DOOR is processCode's jitDoor
+#  (GroupActions.rtn): a body marked newRoad, just read on kantGrammar, is handed to KantJitter's krResolve and kwCompile when pROPERTIEs'
+#  kantJit is 1. THE SWITCH is per process, 0 as shipped: every row above this section runs with it off, and a compile would show there as a
+#  stderr line that is not the witness. utilities includes incant/kantJitter when the switch is on as it loads.
+#  FIRST, kant only: (i) the callee cure, krCallee -- the kind pass's walks never hand on a call's callee (measured SEQ 830: searchRestore ran,
+#  the search list was wrecked; on show the walk ran an include, exit 2); (ii) kantJitter binds its own bodies at its foot (jitWarmT);
+#  (iii) the switch on with kantJitter not loaded refuses by name (jitDoorNoJitterT).
+#  ONE MORE LINE OF C++ (resolveName, ownerNamesItself): compileIn could not build a body that calls itself (krEmit: "Tried to add krEmit
+#  to itself", exit 139), which the foot's warm-up needs.
+#  THE NOTES (the buy, Tony 2026-12-03 09:48): the door's compiles print compileIR's "=== compileIR: kw_<name> COMPILED ===" line only while
+#  KantJitter's notes are on (jitNotes()); off, as shipped, a run with kantJit on leaves stderr empty (seal 531's ruling for tester, kept).
+#  montyJitT turns the notes on and is the "line per body" side; montyJitStartT leaves them off and is the "stderr empty" side. A compile
+#  called by hand (kwCompile, compileIR in a fixture) prints as it always did: the fleet's rows that read those lines did not move.
+#  NOT PINNED: the statement table (native / testOP per body) and the fallbacks by kind -- genLadder/montyStep4.sh prints them from montyJitT.
+#  H7s, each on the committed files, measured 2026-12-03: see the report in the commit message.
+_mgRun montyJitT; cp "$T/mg.e" "$T/mj.e"
+_ofeq "montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line" "$_mgx $_mgSent $(grep -vc '^MJ \|^=== compileIR: kw_[A-Za-z]* COMPILED\|^NEWROADCALL ' "$T/mj.e" | tr -d ' ')" "0 1 0"
+_ofeq "montyJitT ROW 1: firstLight's PDF with all twenty-four marked bodies compiled = montyNewT's (the door off), byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+_mjWant="drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showForm showLoadFiles showSearch showStage tsBoxWarn typeset"
+_mjNames () { grep -o '^=== compileIR: kw_[A-Za-z]* COMPILED' "$1" | sed 's/^=== compileIR: kw_//; s/ COMPILED//' | sort | xargs; }
+if [ "$(grep -c '^=== compileIR: kw_' "$T/mj.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitT NOTHING WAS COMPILED (0 compileIR lines): this run measured the door switched off"; fail=1
+else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exactly the twenty-four marked bodies, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
+_ofeq "montyJitT each of the twenty-four carries the KanT mark after the show / bodies whose compiled function ran no statement" "$(grep -c '^MJ BODY [A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') / $(grep '^MJ BODY ' "$T/mj.e" | awk '$7 + 0 < 1' | wc -l | tr -d ' ')" "24 / 0"
+_ofeq "montyJitT the six show bodies are among them (the callee cure: the kind pass walked show's calls and ran none)" "$(grep -c '^MJ BODY show[A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') $(grep -c 'does not contain a list\|nothing to call' "$T/mj.e" | tr -d ' ')" "7 0"
+_ofeq "montyJitT no compiled body went through the chain walk (new-road reader calls witnessed)" "$(grep -c '^NEWROADCALL ' "$T/mj.e" | tr -d ' ')" "0"
+_mgRun montyJitStartT; cp "$T/mg.e" "$T/mjs.e"
+cp "$T/mg.o" "$T/mjs.o"
+_ofeq "montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on" "$_mgx $_mgSent $(grep -vc '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0 1 0"
+_ofeq "montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+_ofeq "montyJitStartT twenty-one carry the KanT mark after the show: the twenty-four less the bootstrap three" "$(grep '^MJS [A-Za-z]* compiled 1' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
+_ofeq "montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape)" "$(grep '^MJS [A-Za-z]* compiled 0' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "show showCheckFiles showLoadFiles"
+_ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines)" "$(grep -c '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0"
+_mgRun jitDoorNoJitterT
+_ofeq "jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written" "$_mgx $(grep -c '^MONTY SENTINEL' "$T/mg.o" | tr -d ' ') / $(grep -c '^REFUSED show -- is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled' "$T/mg.e" | tr -d ' ') / $(grep -c 'compileIR' "$T/mg.e" | tr -d ' ') / $_mgPdf" "0 1 / 1 / 0 / none"
+INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip jitDoorPrintT)" > "$T/jp.o" 2> "$T/jp.e"; _jpx=$?
+_ofeq "jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout" "$_jpx $(grep -c '^JP SENTINEL' "$T/jp.o" | tr -d ' ') / $(grep -c '^JP compiled 1' "$T/jp.e" | tr -d ' ') $(grep -c 'compileIR' "$T/jp.e" | tr -d ' ') / $(sed -n '/^JP BUFFER HOLDS/,/\]/p' "$T/jp.e" | tr -s ' \n' ' ' | sed 's/ *$//') / $(grep -c '^JP before\|^JP inside\|^JP after' "$T/jp.o" | tr -d ' ')" "0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0"
+INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip jitWarmT)" > "$T/jw.o" 2> "$T/jw.e"; _jwx=$?
+_ofeq "jitWarmT exit / sentinel / stderr lines" "$_jwx $(grep -c '^JITWARMT SENTINEL' "$T/jw.e" | tr -d ' ') $(grep -c . "$T/jw.e" | tr -d ' ')" "0 1 5"
+_ofeq "jitWarmT JW-1 lastREF is as the foot found it: before the include / after / after a second include" "$(grep '^LASTREF JW-' "$T/jw.e" | awk '{print $3}' | xargs)" "(null) (null) (null)"
+_jwCoded=$(sed -n '/^define$/,/^bail();$/p' incant/kantJitter | grep -c '^    [A-Za-z0-9]* code={')
+_ofeq "jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, $_jwCoded / built)" "$(grep '^JW-2 ' "$T/jw.e" | xargs)" "JW-2 coded $_jwCoded built $_jwCoded"
+_ofeq "the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it" "$(grep -c '^    kantJit=0;' incant/setup | tr -d ' ') / $(grep -c '^if kantJit == 1;    include(kantJitter);$' incant/utilities | tr -d ' ') $(grep -c '^include(kantJitter);' incant/utilities | tr -d ' ')" "1 / 1 0"
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

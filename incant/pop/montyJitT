@@ -1,0 +1,106 @@
+Start();
+kantJit = 1;
+include(utilities);
+search KantJitter;
+jitNotes();
+show(firstLight);
+search Utilities KantJitter;
+registry(MontyJit);
+define
+    mjDepth=0;
+    mjName;
+    mjWalk code={
+        mjwT := argument.taG;
+        mjwI := argument.instructTypE;
+        mjwL := argument.listLengtH;
+        mjwList = 0;
+        if *mjwT == "blockStmts";   mjwList = 1;
+        if *mjwT == "opArms";       mjwList = 1;
+        mjwGo = mjwList;
+        if *mjwI == 1;      mjwGo = 1;
+        if mjwGo == 0;      return 0;
+        if *mjwL == 0;      return 0;
+        mjwSkip = krCallee(argument);
+        mjwPos = 0;
+        if mjwList == 1;    ++mjDepth;
+        iterate mjwC on argument;
+        while ++mjwC;
+            ++mjwPos;
+            if mjwPos != mjwSkip;
+                mjwCi := *mjwC.instructTypE;
+                mjwSay = 0;
+                if mjwList == 1;    mjwSay = 1;
+                if *mjwCi != 1;     mjwSay = 0;
+                if mjwSay == 1;
+                    mjwN = 0;
+                    if *mjwC["KnaT"];   mjwN = 1;
+                    mjwO := *mjwC[1];
+                    mjwOn := *mjwO.taG;
+                    cerr "MJ STMT" mjName "depth" mjDepth "native" mjwN "op" mjwOn:;
+                mjWalk(*mjwC);
+        if mjwList == 1;    --mjDepth;
+        return 0;
+        };
+    mjBody code={
+        mjName = argument.taG;
+        mjK = 0;
+        if argument["KanT"];    mjK = 1;
+        mjRan = 0;
+        if mjK == 1;
+            kjReq.name = string $"kw_" argument.taG "_ran"$;
+            mjRan = callIR(kjReq);
+        cerr "MJ BODY" mjName "compiled" mjK "ran" mjRan:;
+        mjDepth = 0;
+        mjB := argument.BlocK;
+        mjS := *mjB[2];
+        mjWalk(*mjS);
+        };
+    mjSix code={
+        mjH0 := pROPERTIEs["show"];
+        mjBody(*mjH0);
+        mjH1 := pROPERTIEs["showSearch"];
+        mjBody(*mjH1);
+        mjH2 := pROPERTIEs["showStage"];
+        mjBody(*mjH2);
+        mjH3 := pROPERTIEs["showAddRegs"];
+        mjBody(*mjH3);
+        mjH4 := pROPERTIEs["showCheckFiles"];
+        mjBody(*mjH4);
+        mjH5 := pROPERTIEs["showLoadFiles"];
+        mjBody(*mjH5);
+        };
+    ;
+mjBody(fillDownAcross);
+mjBody(frameMembers);
+mjBody(placeForm);
+mjBody(frameWhole);
+mjBody(setFrame);
+mjBody(setLook);
+mjBody(resolveLook);
+mjBody(mergeStyles);
+mjBody(tsBoxWarn);
+mjBody(typeset);
+mjBody(drawWalk);
+mjBody(drawText);
+mjBody(drawImage);
+mjBody(drawFill);
+mjBody(drawBorder);
+mjBody(drawKids);
+mjBody(redrawForm);
+mjBody(showForm);
+mjSix();
+print "MONTY SENTINEL":;
+stop();
+
+montyJitT -- full monty step 4 (2026-12-03, SEQ 830-831): the kant jitter at the reader's door, utilities included first.
+kantJit = 1 (pROPERTIEs, 0 as shipped) is set before utilities loads, so utilities includes incant/kantJitter and
+processCode's jitDoor hands each body marked newRoad to krResolve and kwCompile when the body is first read. All
+twenty-four marked bodies are reached by show(firstLight) in this shape. After the show the fixture prints, per body:
+whether it carries the KanT mark, how many of its statements the compiled function has run (kw_<name>_ran, asked
+through callIR), and every statement of its chain at every depth with its operator and whether it is native (KnaT).
+THE NOTES ARE ON here (jitNotes(), before the show): the door's compiles print compileIR's line per body, which is how the
+harness reads the names; with the notes off a run with kantJit on leaves stderr empty (montyJitStartT).
+The harness (genLadder/formsPop.sh, step 4) pins: 24 compiled, each ran more than 0 statements, the PDF the bytes
+montyNewT's is, and no other line on stderr. The statement lines are the table genLadder/montyStep4.sh prints; they are
+not pinned (they move whenever a marked body is edited). The walk never hands on a call's callee (krCallee).
+The H7 is this file with its kantJit line taken out: nothing is compiled and the rows fail by name.

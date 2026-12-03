@@ -59,3 +59,11 @@ owner), and try the same with a local of a utilities action. That says whether t
 jitter's names or a change to how an action's locals are found from outside it.
   Taken: all five PIN lines name what they want. Not taken (today): the two "after" lines for kiT and kiIn name
   taG and instructTypE.
+
+ONE MORE OF THE FAMILY, found 2026-12-03 (SEQ 830, full monty step 4), filed here by Tony's ruling of that day, not chased:
+an action whose own body spells x.KanT gets a local named KanT (a body's names are minted into the action). processAction's
+door reads the action's KanT attribute to see whether it is compiled, finds that local, and refuses the action by name:
+"is marked KanT, and no ptr (ptr) function is compiled under the name the mark carries". It starts at the first compile
+of the run (before that the door is not consulted). Met by a probe that read argument.KanT; argument["KanT"] does not
+mint the local. kantJitter's own bodies do not spell it with a dot. The same would hold for KinDs, SurE, KnaT, KinD and
+WideN wherever a reader takes the attribute by get: not measured.

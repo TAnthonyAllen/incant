@@ -3660,5 +3660,8 @@ register(Utilities);
 /*  needsKantGrammar  utilities carries newRoad-marked bodies (full monty step 3), and a marked body is read on kantGrammar wherever utilities draws, under show or not; kantGrammar guards itself, so a file that includes it again loads nothing  */
 include(kantGrammar);
 register(Utilities);
+/*  needsKantJitter  full monty step 4 (Tony, 2026-12-03): with pROPERTIEs' kantJit on, a marked body is compiled by the kant jitter when it is first read (processCode's jitDoor), so the jitter comes with utilities; off, nothing is loaded. kantJitter guards itself  */
+if kantJit == 1;    include(kantJitter);
+register(Utilities);
 /*  loadedFiles  utilities joins the loaded files the bootstrap show (incant/setup) reads (SEQ 687; one list, SEQ 724) -- marked here with no action call: one writer, and a call at a foot primes lastREF (SEQ 726)  */
 loadedFiles +% new("utilities");

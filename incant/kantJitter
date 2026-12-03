@@ -1,3 +1,4 @@
+if loadedFiles["kantJitter"];    bail();
 registry(KantJitter);
 define
     kjBuf buffer;
@@ -697,6 +698,8 @@ define
         };
     krNoteWrite code={
         nwOp := argument[1];
+        nwCt := *nwOp.taG;
+        if *nwCt == "call";     return 0;
         nwTg := argument[2];
         nwLoc := *nwTg.isLocaL;
         if *nwLoc != 1;     return 0;
@@ -740,6 +743,15 @@ define
         if *kiT == "printItems";    return 1;
         return 0;
         };
+    krCallee code={
+        kcIn := argument.instructTypE;
+        if *kcIn != 1;      return 0;
+        kcOp := argument[1];
+        kcT  := *kcOp.taG;
+        if *kcT == "call";      return 2;
+        if *kcT == "runRule";   return 2;
+        return 0;
+        };
     krScan code={
         ksGo = krInside(argument);
         if ksGo == 0;       return 0;
@@ -749,15 +761,19 @@ define
         if *ksIn == 1;
             if *ksLen == 3;     krNoteWrite(argument);
         if *ksLen > 0;
+            ksSkip = krCallee(argument);
+            ksPos = 0;
             iterate ksC on argument;
             while ++ksC;
-                krScan(*ksC);
+                ++ksPos;
+                if ksPos != ksSkip;     krScan(*ksC);
         --krDepth;
         return 0;
         };
     krMarkOne code={
         kmOp := argument[1];
         kmT  := *kmOp.taG;
+        if *kmT == "call";  return 0;
         kmL  := argument[2];
         kmR  := argument[3];
         kmA = krKindOf(*kmL);
@@ -807,9 +823,12 @@ define
         if *kbIn == 1;
             if *kbLen == 3;     krMarkOne(argument);
         if *kbLen > 0;
+            kbSkip = krCallee(argument);
+            kbPos = 0;
             iterate kbC on argument;
             while ++kbC;
-                krMark(*kbC);
+                ++kbPos;
+                if kbPos != kbSkip;     krMark(*kbC);
         return 0;
         };
     krChanged=0;
@@ -846,9 +865,12 @@ define
         if *kuIn == 1;
             if *kuLen == 3;     krDoubt(argument);
         if *kuLen > 0;
+            kuSkip = krCallee(argument);
+            kuPos = 0;
             iterate kuC on argument;
             while ++kuC;
-                krUnsure(*kuC);
+                ++kuPos;
+                if kuPos != kuSkip;     krUnsure(*kuC);
         return 0;
         };
     krResolve code={
@@ -931,9 +953,12 @@ define
         if *kvIn == 1;
             if *kvLen > 2;      krShowOne(argument);
         if *kvLen > 0;
+            kvSkip = krCallee(argument);
+            kvPos = 0;
             iterate kvC on argument;
             while ++kvC;
-                krShowWalk(*kvC);
+                ++kvPos;
+                if kvPos != kvSkip;     krShowWalk(*kvC);
         return 0;
         };
     krShow code={
@@ -943,7 +968,30 @@ define
         krShowWalk(*kshS);
         cerr "KR" krAct "marked" argument.KinDs:;
         };
+    kjKeep;
+    kjBReq owner source result;
+    kjBindOne code={
+        kjbC := argument =< "CodE";
+        if kjbC.isGrouP == 1;
+            kjbB := argument =< "BlocK";
+            if kjbB.isGrouP == 0;
+                kjBReq.owner  := argument;
+                kjBReq.source := *kjbC;
+                argument :. isActioN;
+                if compileIn(kjBReq);
+                    kjbBlk = kjBReq.result;
+                    *kjbBlk :. noPrinT;
+                    argument +< *kjbBlk;
+        };
+    kjBindAll code={
+        for kjbR in KantJitter;
+            kjBindOne(*kjbR);
+        };
     ;
+kjKeep := *lastREF;
+kjBindAll();
+lastREF := *kjKeep;
+loadedFiles +% new("kantJitter");
 bail();
 
 kantJitter -- the kant jitter's own incantation (SEQ 670, Tony's ruling R0 of 2026-11-16). A fixture includes it and

@@ -1,0 +1,54 @@
+Start();
+kantJit = 1;
+show(firstLight);
+search Utilities;
+registry(MontyJitStart);
+define
+    msOne code={
+        msK = 0;
+        if argument["KanT"];    msK = 1;
+        print "MJS" argument.taG "compiled" msK:;
+        };
+    msSix code={
+        msH0 := pROPERTIEs["show"];
+        msOne(*msH0);
+        msH1 := pROPERTIEs["showSearch"];
+        msOne(*msH1);
+        msH2 := pROPERTIEs["showStage"];
+        msOne(*msH2);
+        msH3 := pROPERTIEs["showAddRegs"];
+        msOne(*msH3);
+        msH4 := pROPERTIEs["showCheckFiles"];
+        msOne(*msH4);
+        msH5 := pROPERTIEs["showLoadFiles"];
+        msOne(*msH5);
+        };
+    ;
+msOne(fillDownAcross);
+msOne(frameMembers);
+msOne(placeForm);
+msOne(frameWhole);
+msOne(setFrame);
+msOne(setLook);
+msOne(resolveLook);
+msOne(mergeStyles);
+msOne(tsBoxWarn);
+msOne(typeset);
+msOne(drawWalk);
+msOne(drawText);
+msOne(drawImage);
+msOne(drawFill);
+msOne(drawBorder);
+msOne(drawKids);
+msOne(redrawForm);
+msOne(showForm);
+msSix();
+print "MONTY SENTINEL":;
+stop();
+
+montyJitStartT -- full monty step 4 (2026-12-03): the kant jitter at the reader's door in tester's shape. Nothing is
+loaded when show is first called, so show, showCheckFiles and showLoadFiles are built on the old road before
+kantGrammar loads (group 7b, option a) and are never handed to the jitter: twenty-one bodies are compiled, not
+twenty-four. THE NOTES ARE OFF (as shipped), so stderr is empty: tester's stderr stays empty with kantJit = 1 (Tony's
+ruling of seal 531, kept at the buy). After the show the fixture prints, on stdout, whether each marked body carries
+the KanT mark; the harness reads those lines and the PDF.

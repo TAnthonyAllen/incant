@@ -1,0 +1,34 @@
+Start();
+kantJit = 1;
+include(utilities);
+registry(JitDoorPrint);
+define
+    jpBuf buffer;
+    jpIn newRoad code={
+        jpV = 3;
+        print "JP inside" jpV:;
+        };
+    jpGo code={
+        printTO(jpBuf);
+        print "JP before":;
+        jpIn();
+        print "JP after":;
+        printTO(0);
+        jpText = string $jpBuf$;
+        cerr "JP BUFFER HOLDS [" jpText "]":;
+        };
+    jpSay code={
+        jpK = 0;
+        if argument["KanT"];    jpK = 1;
+        cerr "JP compiled" jpK:;
+        };
+    ;
+jpGo();
+jpSay(jpIn);
+print "JP SENTINEL":;
+stop();
+
+jitDoorPrintT -- full monty step 4 (2026-12-03): a marked body first built while print is redirected. jpGo sends print
+to a buffer and then calls jpIn for the first time: its body is read, and the door compiles it there. kwCompile sends
+print to its own buffer and back to the screen; the door keeps the redirect and puts it back, so "JP inside" and
+"JP after" land in jpGo's buffer with "JP before". Nothing of the three reaches stdout.
