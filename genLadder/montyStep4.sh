@@ -21,6 +21,14 @@ grep '^MJ BODY ' "$T/e" | while read -r _ _ name _ k _ ran; do
     nat=$(grep -c "^MJ STMT $name depth 1 native 1 " "$T/e"); tst=$(grep -c "^MJ STMT $name depth 1 native 0 " "$T/e")
     printf '    %-16s %s  ran %5d   %3d / %3d\n' "$name" "$([ "$k" = 1 ] && echo compiled || echo REFUSED)" "$ran" "$nat" "$tst"
 done
+#  showNow (group 7c) is built only by a show of a form already loaded, so its line comes from montyJitTwiceT, a show done twice
+perl -e 'alarm 120; exec @ARGV' "$B" incant/pop/montyJitTwiceT > "$T/o2" 2> "$T/e2"; x2=$?
+[ "$x2" = 0 ] && grep -q '^MONTY SENTINEL' "$T/o2" || { echo "montyStep4: montyJitTwiceT did not run to its end (exit $x2)"; exit 1; }
+grep '^MJ BODY showNow ' "$T/e2" | while read -r _ _ name _ k _ ran; do
+    nat=$(grep -c "^MJ STMT $name depth 1 native 1 " "$T/e2"); tst=$(grep -c "^MJ STMT $name depth 1 native 0 " "$T/e2")
+    printf '    %-16s %s  ran %5d   %3d / %3d   (in the second of two shows)\n' "$name" "$([ "$k" = 1 ] && echo compiled || echo REFUSED)" "$ran" "$nat" "$tst"
+done
+grep '^MJ STMT showNow ' "$T/e2" >> "$T/e"
 echo "    TOTAL top-level: $(grep -c ' depth 1 native 1 ' "$T/e") native of $(grep -c ' depth 1 ' "$T/e")"
 echo; echo "KINDS  top-level statements on testOP, by operator"
 grep ' depth 1 native 0 ' "$T/e" | awk '{k[$NF]++} END {for (o in k) printf "    %4d  %s\n", k[o], o}' | sort -rn

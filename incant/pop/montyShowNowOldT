@@ -1,0 +1,19 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := pROPERTIEs["showNow"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showNow mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();

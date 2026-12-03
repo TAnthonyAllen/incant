@@ -766,6 +766,8 @@ pROPERTIEs["showStage"] +% new("newRoad");
 pROPERTIEs["showAddRegs"] +% new("newRoad");
 pROPERTIEs["showCheckFiles"] +% new("newRoad");
 pROPERTIEs["showLoadFiles"] +% new("newRoad");
+pROPERTIEs["showFinish"] +% new("newRoad");
+pROPERTIEs["showNow"] +% new("newRoad");
 bail();
 
 /***************************************************************************

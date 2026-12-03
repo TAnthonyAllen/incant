@@ -22,6 +22,8 @@ define
         msOne(*msH4);
         msH5 := pROPERTIEs["showLoadFiles"];
         msOne(*msH5);
+        msH6 := pROPERTIEs["showFinish"];
+        msOne(*msH6);
         };
     ;
 msOne(fillDownAcross);
