@@ -18,7 +18,6 @@ define
         cerr "JP BUFFER HOLDS [" jpText "]":;
         };
     ;
-lastRefOf("JP-before");
 jpGo();
 print "JP SENTINEL":;
 stop();
