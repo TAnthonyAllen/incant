@@ -10229,6 +10229,8 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 extern "C" GroupItem *opCallTest(GroupItem *argument, GroupItem *target)
 {
 GroupItem 	*result = 0;
+	// noTarget a call whose callee yields nothing, as *h(x) through a holder that holds nothing, refuses; opCallTest has no call to quote, so the short form names it "call" (Tony, 2026-12-03, SEQ 832 b)
+	 if ( !target ) return ::refuse(new GroupItem((char*)"call"),(char*)"a call with no target -- its target yields nothing to call"); 
 	// ruleCall a rule called from the new road runs on its argument's text and hands back its label, or nothing when it fails -- as opCall does on the old road; a rule is asked first, as there (Tony, F-162, SEQ 691)
 	if ( ::callIsRule(target) )
 		{
@@ -10241,6 +10243,7 @@ GroupItem 	*result = 0;
 		return ::runRule(argument,target);
 		
 		}
+	// undefinedCall the old road's words (GroupActions.rtn, runOPaccum): a bare h(x) through a holder, or a held field that is no action, refuses by name (Tony, 2026-12-03, SEQ 832 a)
 	if ( target->groupBody->flags.actionType )
 		result = ::runAction(argument,target);
 	else
@@ -10248,7 +10251,7 @@ GroupItem 	*result = 0;
 		if ( argument )
 			result = target->groupBody->gMethod(argument);
 		else	result = target->groupBody->gMethod(target);
-	else	::fprintf(stderr,"opCallTest: %shas no method\n",target->groupBody->tag);
+	else	return ::refuse(target,"a call to a name with nothing to call -- not a rule, an action or a method (defined nowhere, or bound to a fresh local when its body was built)");
 	return result;
 }
 

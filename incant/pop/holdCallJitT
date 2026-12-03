@@ -1,0 +1,170 @@
+Start();
+kantJit = 1;
+include(utilities);
+register(HoldCall);
+define
+    hA code={
+        cerr "    ran hA" argument:;
+        };
+    hB code={
+        cerr "    ran hB" argument:;
+        };
+    hShow code={
+        cerr "    ran hShow" argument.taG:;
+        };
+    hPlain=5;
+    hH;
+    hE;
+    hSetA code={
+        hH := hA;
+        };
+    hSetB code={
+        hH := hB;
+        };
+    hV=0;
+    hWarm newRoad code={
+        hV = 1;
+        };
+    r1O code={
+        cerr "R1 old":;
+        *hH(7);
+        };
+    r1N newRoad code={
+        cerr "R1 new":;
+        *hH(7);
+        };
+    r3O code={
+        cerr "R3 old":;
+        hH(7);
+        };
+    r3N newRoad code={
+        cerr "R3 new":;
+        hH(7);
+        };
+    r4O code={
+        cerr "R4 old":;
+        *hE(7);
+        };
+    r4N newRoad code={
+        cerr "R4 new":;
+        *hE(7);
+        };
+    r5O code={
+        cerr "R5 old":;
+        hL := hPlain;
+        *hL(7);
+        };
+    r5N newRoad code={
+        cerr "R5 new":;
+        hL := hPlain;
+        *hL(7);
+        };
+    r6lO code={
+        cerr "R6L old":;
+        hL := hA;
+        *hL(7);
+        hL := hB;
+        *hL(8);
+        };
+    r6lN newRoad code={
+        cerr "R6L new":;
+        hL := hA;
+        *hL(7);
+        hL := hB;
+        *hL(8);
+        };
+    r6aO code={
+        cerr "R6A old":;
+        *argument(7);
+        };
+    r6aN newRoad code={
+        cerr "R6A new":;
+        *argument(7);
+        };
+    r6bO code={
+        cerr "R6B old":;
+        argument(7);
+        };
+    r6bN newRoad code={
+        cerr "R6B new":;
+        argument(7);
+        };
+    r7O code={
+        cerr "R7 old":;
+        sfHas = 1;
+        sfF := HoldCall["hPlain"];
+        sfShow := HoldCall["hShow"];
+        if sfHas == 1;      *sfShow(*sfF);
+        if sfHas == 0;      cerr "    no form":;
+        return 0;
+        };
+    r7N newRoad code={
+        cerr "R7 new":;
+        sfHas = 1;
+        sfF := HoldCall["hPlain"];
+        sfShow := HoldCall["hShow"];
+        if sfHas == 1;      *sfShow(*sfF);
+        if sfHas == 0;      cerr "    no form":;
+        return 0;
+        };
+    r9O code={
+        cerr "R9 old":;
+        *hH();
+        };
+    r9N newRoad code={
+        cerr "R9 new":;
+        *hH();
+        };
+    ;
+search HoldCall Utilities list;
+hWarm();
+hSetA();
+r1O();
+r3O();
+r1N();
+r3N();
+hSetB();
+cerr "MOVED":;
+r1O();
+r3O();
+r1N();
+r3N();
+r4O();
+r4N();
+r5O();
+r5N();
+r6lO();
+r6lN();
+r6aO(hA);
+r6aN(hA);
+r6bO(hA);
+r6bN(hA);
+r7O();
+r7O();
+r9O();
+r7N();
+r7N();
+r9N();
+cerr "HOLDCALLT SENTINEL":;
+stop();
+
+holdCallT -- a call through a holder, both roads side by side (GO 1 of 2026-12-03, SEQ 832; Tony's ruling of 2026-11-30):
+*h(x) calls what h holds NOW; a bare h(x) refuses by name; no spelling crashes. Each case is one body written twice,
+an old-road action (rNO) and a marked one (rNN); the harness compares the two actions' lines with the road word and
+the [line N] taken out. A marked body with a statement that opens with a star does not build
+until a marked body holding an assignment has been built in the run (fixit newRoadStarBeforeAnyAssign, measured
+2026-12-03, not chased), so hWarm, one assignment, is built first.
+    R1    *hH(7), hH declared, hH := hA before the body is first built: runs hA. After MOVED (hH := hB) the same
+          body runs hB (rows 1 and 2; before the cure the new road kept hA for good).
+    R3    bare hH(7): refused by name, the same words, before and after the move (row 3; this is the retired fixit
+          newRoadCallThroughHolder's repro, by mapping: its OLD and NEW lines are r3O and r3N, called on both sides
+          of the move).
+    R4    *hE(7), hE holds nothing: refused. The old road quotes the call; the new road says "call" (the short form,
+          Tony 2026-12-03). The harness pins each road's own line. Before the cure the new road was exit 139.
+    R5    a local holder on a plain field: refused by that field's name.
+    R6L   a local holder moved inside one body: hA then hB.     R6A  *argument(7): refused, argument is a binding.
+    R6B   argument(7): runs what was passed.
+    R7    showFinish's own shape, a := of a registry entry and the starred call inside an if arm, called twice.
+    R9    *hH() with empty parentheses: runs what is held, handed nothing.
+holdCallJitT is this file with kantJit = 1: the marked bodies are compiled at the door and a call is testOP in a
+compiled body, so every line is to read the same.
