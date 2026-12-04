@@ -1,0 +1,29 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := Utilities["setLookByName"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY setLookByName mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyLookByNameOldT -- full monty step 3, group 9 (2026-12-04, SEQ 841): setLookByName, lookFirst and tsLookFind are marked newRoad in incant/utilities.
+
+setLookByName alone on the old road (setLook, which calls it, and lookFirst, which it calls, stay on the new).
+The twin the 7a way, beside montyNewT (which shows firstLight as it is): it takes the mark off utilities' own body before
+the first show, so the SAME text is read on the old road and there is no copy to drift. That is why lookFirst's member loop
+is spelled as a plain loop with a guard (lfM := *grup.isMembeR; if *lfM == 0; continue;): both roads read it, and neither
+filtered spelling is read by both. It prints whether each mark is still there (0).
+The harness (genLadder/formsPop.sh, group 9) arms INCANT_NEWROAD_CALLS and reads: the calls through the new-road reader
+(setLookByName 2, lookFirst 1, tsLookFind 1 in montyNewT; 0 here for what is unmarked), and the PDF with its dates and
+trailer ID blanked, which must be the same bytes.
