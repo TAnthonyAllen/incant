@@ -1274,8 +1274,10 @@ define
         if lkBaseHas == 1;      lkBase := *slBase;
         };
     // firstIsDefault a looks list's first member is its default (R2); its own action, since a local bound inside an if arm holds nothing after it (SEQ 687)
-    lookFirst code={
-        for grup in argument; members
+    lookFirst newRoad code={
+        for grup in argument;
+            lfM := *grup.isMembeR;
+            if *lfM == 0;       continue;
             if lnFirst == 0;    lkLook := *grup;
             lnFirst = 1;
         };
@@ -1291,7 +1293,7 @@ define
         a name its list lacks gives its own default, the first member, and a
         trace line says so; with no list at all it uses defaultLook silently.
     ***************************************************************************/
-    setLookByName code={
+    setLookByName newRoad code={
         lnReq := argument;
         lnForm := *lnReq["form"];
         lnFName := **lnForm.taG;
@@ -1664,7 +1666,7 @@ define
     tsLkHit = 0;
     tsLkAt;
     // lookOf the look a field was laid out under: the laidLook of the nearest field at or above the one handed in (setFrame put it on each laid-out copy's top, a held form's too); the climb stops at the top, which holds the drawing context. None found: a form drawn without setFrame
-    tsLookFind code={
+    tsLookFind newRoad code={
         tsLkHit = 0;
         tlAt := argument;
         tlHops = 0;
