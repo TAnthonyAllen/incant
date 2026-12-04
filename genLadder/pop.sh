@@ -869,6 +869,18 @@ else echo "  FAIL  doT MISSING"; fail=1
 fi
 
 #  ============================================================================
+#  ⚑ slotWordT -- SEQ 843 (2026-12-04): a bare jitEmitter on a define line says so and installs nothing; before, it installed the
+#  last emitter named in the run and said nothing. H7: trunk's build reads SW-1 0.
+_swF=$(ip slotWordT)
+if [ -f "$_swF" ]; then
+"$B" "$_swF" > "$T/sw.o" 2> "$T/sw.e"; _ofeq "slotWordT runs (exit)" "$?" "0"
+_ofeq "slotWordT sentinel" "$(grep -c '^SW SENTINEL' "$T/sw.e")" "1"
+_ofeq "slotWordT SW-1 a bare jitEmitter is said, once; a valued one says nothing (lines)" "$(grep -c '^jitEmitter: expected an emitter name' "$T/sw.e")" "1"
+_ofeq "slotWordT SW-2 neither definition keeps the command word as an attribute (dumpField)" "$(grep -v '^stop: \|^Search list: \|^ *$' "$T/sw.o" | tr -d '\t' | tr '\n' '|')" "swQ|compareTier|swOp|compareTier|"
+else echo "  FAIL  slotWordT MISSING"; fail=1
+fi
+
+#  ============================================================================
 #  ⚑ forT -- SEQ 482 (Tony, 2026-10-30): FOr on the new road, PRE-REGISTERED ON TRUNK, born red. Per row the old road and the new
 #  road, one process each under an alarm, read by value; the new road also by exit status and sentinel. FR-2 / FR-8 also count the
 #  old road's `does not contain a list` line and any REFUSED, since nothing prints either way.
@@ -889,25 +901,27 @@ while IFS='|' read -r _id _fo _fn _fa; do
 done < "$T/fr.list"
 _ofeq "forT rows ran (10 of 10)" "$(ls "$T"/fr.FR-*.ne 2>/dev/null | wc -l | tr -d ' ')" "10"
 _ofeq "forT FR-1 old road (control): walk three members in order" "$(_frv "$T/fr.FR-1.o")" "1 |2 |3 |"
-_ofeq "forT FR-2 old road (control): an empty source prints nothing, says so, nothing refuses (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-2.o")] $(grep -c 'does not contain a list' "$T/fr.FR-2.oe") $(grep -c '^REFUSED' "$T/fr.FR-2.oe")" "[] 1 0"
+#  RE-PINNED 2026-12-04 (Tony: a for over nothing says nothing): FR-2 / FR-8, both roads, the no-list line 1 -> 0. The label's
+#  "says so" became "says nothing". Each is read WITH its sentinel row: the file runs on (aCTionFOR hands back falseResult; null ended the run).
+_ofeq "forT FR-2 old road (control): an empty source prints nothing, says nothing, nothing refuses (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-2.o")] $(grep -c 'does not contain a list' "$T/fr.FR-2.oe") $(grep -c '^REFUSED' "$T/fr.FR-2.oe")" "[] 0 0"
 _ofeq "forT FR-3 old road (control): break at the second member" "$(_frv "$T/fr.FR-3.o")" "1 |2 |"
 _ofeq "forT FR-4 old road (control): continue past the second member" "$(_frv "$T/fr.FR-4.o")" "1 |3 |"
 _ofeq "forT FR-5 old road (control): reverse, last first" "$(_frv "$T/fr.FR-5.o")" "3 |2 |1 |"
 _ofeq "forT FR-6 old road (control): a FOr nested in a WHILe, the inner break ends only the inner loop" "$(_frv "$T/fr.FR-6.o")" "1 |2 |9 |1 |2 |9 |"
 _ofeq "forT FR-7 old road (control): after the loop the cursor holds the last member" "$(_frv "$T/fr.FR-7.o")" "1 |2 |3 |7 |3 |"
-_ofeq "forT FR-8 old road (control): a source with no list prints nothing, says so, nothing refuses (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-8.o")] $(grep -c 'does not contain a list' "$T/fr.FR-8.oe") $(grep -c '^REFUSED' "$T/fr.FR-8.oe")" "[] 1 0"
+_ofeq "forT FR-8 old road (control): a source with no list prints nothing, says nothing, nothing refuses (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-8.o")] $(grep -c 'does not contain a list' "$T/fr.FR-8.oe") $(grep -c '^REFUSED' "$T/fr.FR-8.oe")" "[] 0 0"
 _ofeq "forT FR-0 new road: the FOr built alone, not run, prints nothing and the file runs on (stdout / exit / sentinel)" "[$(_frv "$T/fr.FR-0.n")] $(cat "$T/fr.FR-0.nx") $(grep -c '^FR SENTINEL' "$T/fr.FR-0.ne")" "[] 0 1"
 for _id in FR-1 FR-2 FR-3 FR-4 FR-5 FR-6 FR-7 FR-8; do
     _ofeq "forT $_id new road runs to its end (exit / sentinel)" "$(cat "$T/fr.$_id.nx") $(grep -c '^FR SENTINEL' "$T/fr.$_id.ne")" "0 1"
 done
 fdRow "forT FR-1 new road: walk three members in order" "$(_frv "$T/fr.FR-1.n")" "" "1 |2 |3 |"
-fdRow "forT FR-2 new road: an empty source -- as the old road (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-2.n")] $(grep -c 'does not contain a list' "$T/fr.FR-2.ne") $(grep -c '^REFUSED' "$T/fr.FR-2.ne")" "[] 0 1" "[] 1 0"
+fdRow "forT FR-2 new road: an empty source -- as the old road (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-2.n")] $(grep -c 'does not contain a list' "$T/fr.FR-2.ne") $(grep -c '^REFUSED' "$T/fr.FR-2.ne")" "[] 0 1" "[] 0 0"
 fdRow "forT FR-3 new road: break at the second member" "$(_frv "$T/fr.FR-3.n")" "" "1 |2 |"
 fdRow "forT FR-4 new road: continue past the second member" "$(_frv "$T/fr.FR-4.n")" "" "1 |3 |"
 fdRow "forT FR-5 new road: reverse, last first" "$(_frv "$T/fr.FR-5.n")" "" "3 |2 |1 |"
 fdRow "forT FR-6 new road: a FOr nested in a WHILe, the inner break ends only the inner loop" "$(_frv "$T/fr.FR-6.n")" "9 |9 |" "1 |2 |9 |1 |2 |9 |"
 fdRow "forT FR-7 new road: after the loop the cursor holds the last member" "$(_frv "$T/fr.FR-7.n")" "7 |" "1 |2 |3 |7 |3 |"
-fdRow "forT FR-8 new road: a source with no list -- as the old road (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-8.n")] $(grep -c 'does not contain a list' "$T/fr.FR-8.ne") $(grep -c '^REFUSED' "$T/fr.FR-8.ne")" "[] 0 1" "[] 1 0"
+fdRow "forT FR-8 new road: a source with no list -- as the old road (stdout / no-list line / refused)" "[$(_frv "$T/fr.FR-8.n")] $(grep -c 'does not contain a list' "$T/fr.FR-8.ne") $(grep -c '^REFUSED' "$T/fr.FR-8.ne")" "[] 0 1" "[] 0 0"
 #  FR-R (SEQ 482 R1): attributes / members refuses by name on the new road, the next statement runs; the old road walks all three
 #  RE-PINNED 2026-11-20 (stroke 3, again in 3b): the same trailing word refuses, its line now naming the new road's spellings
 _ofeq "forT FR-R old road (control): attributes walks all three (+% attached them as attributes)" "$(_frv "$T/fr.FR-R.o")" "1 |2 |3 |"
@@ -7168,8 +7182,10 @@ JT   MEMBER f len= 0 value= g '
 jtcase "jsonTest JT-5 empty array, as it stands" '{"a":[]}' 'JT ROOT len= 1 
 JT   MEMBER a len= 0 value= JSONvalue '
 _jtng=$(grep -c 'nextGroup: ERROR JSONlist does not contain a list' "$T/jsn")
-if [ "$_jtng" = 1 ]; then echo "  ok    jsonTest JT-5b the empty-array nextGroup line, as it stands = 1"; green=$((green+1))
-else echo "  FAIL  jsonTest JT-5b nextGroup lines = $_jtng, want 1 (F-99; moved -- say why)"; fail=1; fi
+#  RE-PINNED 2026-12-04 (Tony: a for over nothing says nothing): 1 -> 0. The line was the for in JSONarray walking the listless node;
+#  JT-5's value row above is unmoved and is the row that says the case still ran.
+if [ "$_jtng" = 0 ]; then echo "  ok    jsonTest JT-5b the empty-array nextGroup line is no longer said = 0"; green=$((green+1))
+else echo "  FAIL  jsonTest JT-5b nextGroup lines = $_jtng, want 0 (moved -- say why)"; fail=1; fi
 #  JT-2 ONE NODE PER MEMBER: every addrOf in the run names a DIFFERENT body. Pre-fix, every
 #  top-level member read body #2. The count is pinned beside it so a run that printed no
 #  addrOf at all cannot pass (anti-vacuity).

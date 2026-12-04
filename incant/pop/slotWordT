@@ -1,0 +1,25 @@
+Start();
+registry(SlotWord);
+define
+    swQ compareTier jitEmitter;
+    swOp operateMethod=opGE jitEmitter=jitEmitGE compareTier;
+    ;
+include(utilities);
+search SlotWord Utilities list;
+dumpField(swQ);
+dumpField(swOp);
+cerr "SW SENTINEL":;
+stop();
+
+slotWordT -- jitEmitter is a COMMAND WORD: on a define line it is run, not kept (ruleActions.rtn, aCTionDefinE's
+"Process Attributes": an attribute that is noPrint and immediateACTION is run with fLAG set and never added). So
+    swQ compareTier jitEmitter;
+defines swQ with compareTier only. Before 2026-12-04 it also said nothing, and did harm: every use of the word is the
+ONE command node, which still held the name from its last valued use, so the bare word installed that emitter on swQ
+(measured in the debugger: jitEmitNE, the last operator setup defines). Now the command drops its name after each use
+and a bare jitEmitter says "jitEmitter: expected an emitter name in jitEmitter text" and installs nothing.
+swOp is the control: jitEmitter=jitEmitGE with a value says nothing. Neither keeps a jitEmitter attribute (nor an
+operateMethod one), which is why a query cannot ask for it (fixit slotWordNotAnAttribute).
+ROWS (pop.sh): SW-1 the line is said exactly once in the run (setup's valued ones say nothing); SW-2 swQ and swOp as
+dumpField prints them; the sentinel.
+H7 (2026-12-04): on trunk's build SW-1 reads 0.

@@ -1298,6 +1298,8 @@ GroupItem   cursor = arms[1],
         if ( loopOn->groupBody->groupList ) listed = loopOn; }
     if ( !loopOn->groupBody->groupList && listed ) loopOn = listed;
     cursor->clear();
+    //  quietOnNoList a source with no list is not walked and nothing is said, as aCTionFOR (Tony, 2026-12-04)
+    if ( !loopOn->groupBody->groupList ) return 0;
     GroupItem *member = 0, *bodyResult = 0;
     while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
         if ( only && member->options.affiliation != only ) continue;
