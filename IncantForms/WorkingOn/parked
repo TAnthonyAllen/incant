@@ -31,39 +31,6 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-DISPATCH (kant topic): TAKES / LEAVES attributes on operators and words -- a read-only recon. Into
-   docs/takesLeavesRecon.md. From Clay, 2026-12-04; docketed by Tony 2026-12-03 16:15 (first of three, alternating
-   with groups 8-11; group 8 is bought). SEQ assigned by Clod.
-HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
-WHY: the bar, round 3 (Elvis's dup: takes=1 leaves=2). One description written on the field would do three jobs:
-   the grammar checks with it, a reader (Paige, describe) sees it, a query can match on it (isQuery is next on the
-   docket and wants leaves= as a plain attribute). Your docket note of this morning holds what is known.
-READ-ONLY: no build, no branch, nothing in the tree changes but the doc. A throwaway counting script is fine.
-1. WHAT IS THERE TODAY: for the operators in incant/setup, a table: how many operands each takes and what it leaves,
-   as the code reads it now, and WHERE that is known today (a tier attribute, C++, nowhere). Mark each cell: could
-   be said as a plain attribute, or depends on the operands (+ leaves the kind it was given).
-2. THE WORDS: the accessors (taG, isMembeR and kin) and actions. How many accessors there are, what kind each
-   leaves, and where a takes= / leaves= line would be written for each (setup, the define line).
-3. THE SPELLING: propose it. A count, a kind, or both (takes=2 says how many; "leaves a count" says what kind) --
-   one attribute or two each way. Say whether takes or leaves already means something anywhere in the tree (the
-   whole tree, incantations included). How "leaves the kind it took" would be said is the capture that constrains
-   in small: name the problem, do not solve it.
-4. WHO WOULD READ IT, each measured or read, said which:
-   (a) krResolve: COUNT, do not guess -- of the 118 ifs whose compare it does not mark (SEQ 834), how many it would
-       mark if accessors carried a leaves kind; and if calls did. For the record only: native coverage is set aside.
-   (b) the build-time check ("* takes two, it was given one"): what `sq = x *;` does today on each road, and where
-       in kantGrammar the check would sit.
-   (c) describe and lookup: whether a takes= / leaves= on a field prints today with no new code.
-   (d) isQuery: confirm a term asking leaves=<kind> needs only the attribute to be there.
-5. dup ITSELF, one paragraph: could EXPRESSIOn read a word after its operand today. Not proposed for building.
-6. A CLAIM IS NOT A CHECK: what happens when the attribute is wrong (says count, leaves text). Options only.
-GRAMMAR REACH: for each reader in 4, say which grammar it touches (incant/grammar, kantGrammar, or both) and where
-   it must work (top level, action body, form).
-CLOSE WITH: what Tony must rule (each one sentence); the smallest first try-and-buy and what it pays (Clay's two
-   candidates: leaves= kind on the accessors read by krResolve; takes= count on the operators with the refusal by
-   name -- say which is smaller); C++ lines expected (design goal: none).
-REPORT: one plain line first; PAUSE / CONTINUE.
-
 RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
    docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
    1. The mark is `editable`, read in clickField.
