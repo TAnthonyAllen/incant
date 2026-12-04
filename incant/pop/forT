@@ -42,8 +42,9 @@ field, old-road statements after the call), then `FR NEXT` and a sentinel.
 MEASURED ON THE OLD ROAD (2026-10-30), and taken as intended:
 - The cursor must be DECLARED. Undeclared, the old road prints the tag `lp` per member and `*lp` prints nothing. lp is declared.
 - FR-7: after the loop the cursor holds the LAST member (`print *lp` reads 3).
-- FR-2 / FR-8: an empty source and a source with no list behave alike -- nothing prints, stderr reads
-  `nextGroup: ERROR <source> does not contain a list`, the next statement runs. Nothing refuses.
+- FR-2 / FR-8: an empty source and a source with no list behave alike -- nothing prints, nothing is said, the next
+  statement runs. Nothing refuses. (Until 2026-12-04 stderr read `nextGroup: ERROR <source> does not contain a list`;
+  Tony: a for over nothing says nothing. Both roads.)
 TODAY: FOr has no action, so testOP refuses its label; FR-6's WHILe skips the inner FOr and prints 9 9; FR-7 prints 7.
 
 FR-R (SEQ 482 R1): attributes / members (LOOPRESTRICt) is not built on the new road: FOr refuses it by name. The row uses

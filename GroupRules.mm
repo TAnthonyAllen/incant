@@ -460,6 +460,7 @@ GroupItem 	*item = 0;
 	if ( NewGroup->groupBody->flags.isLiteral )
 		{
 		NewGroup->groupBody->tag = NewGroup->getText();
+		NewGroup->groupBody->flags.isLiteral = 0;
 		NewGroup->setText((char*)0);
 		}
 	if ( NewGroup )
@@ -706,8 +707,10 @@ int 		restrict = 0;
 		if ( LoopOn->groupBody->groupList )
 			result = LoopOn;
 		}
-	if ( !LoopOn->groupBody->groupList && result )
-		LoopOn = result;
+	if ( !LoopOn->groupBody->groupList )
+		if ( result )
+			LoopOn = result;
+		else	return ruler->falseResult;
 	LoopRestrict = ruler->lastREF->getGroup();
 	while ( grup = reversE ? LoopOn->prior(grup) : LoopOn->next(grup) )
 		{
@@ -3275,6 +3278,8 @@ GroupItem 	*body = arms->get(3);
 	if ( loopOn->groupBody->groupList ) listed = loopOn; }
 	if ( !loopOn->groupBody->groupList && listed ) loopOn = listed;
 	cursor->clear();
+	//  quietOnNoList a source with no list is not walked and nothing is said, as aCTionFOR (Tony, 2026-12-04)
+	if ( !loopOn->groupBody->groupList ) return 0;
 	GroupItem *member = 0, *bodyResult = 0;
 	while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
 	if ( only && member->options.affiliation != only ) continue;
@@ -6791,12 +6796,14 @@ GroupItem 	*result = 0;
 }
 
 /*  IT SETS NO FLAG, deliberately -- presence of the slot is the only signal, and that
-    is what lets runOP's fork be a null test.   jitEmitters.jitEmitter  */
+    is what lets runOP's fork be a null test.   jitEmitters.jitEmitter
+    bareWordNamesNothing: every use on a define line is this ONE command node, so the name is dropped after each
+    use; left in place, a bare jitEmitter installed the last emitter named (measured 2026-12-04: jitEmitNE).  */
 extern "C" GroupItem *jitEmitter(GroupItem *input)
 {
 char 	*name = input->getText();
 	if ( input->groupBody->flags.fLAG )
-		if ( name )
+		if ( input->groupBody->flags.data && name )
 			{
 			GroupItem 	*grup = input->parent;
 			void 		*sym = ::dlsym(RTLD_SELF,name);
@@ -6814,7 +6821,8 @@ char 	*name = input->getText();
 			}
 		else	::fprintf(stderr,"jitEmitter: expected an emitter name in jitEmitter text\n");
 	else	::fprintf(stderr,"jitEmitter: should be invoked as an attribute when its parent is defined\n");
-	return input->getGroup();
+	input->setText((char*)0);
+	return 0;
 }
 
 extern "C" void *jitEngine()

@@ -1,0 +1,41 @@
+Start();
+include(utilities);
+registry(SlotAttr);
+define
+    saQ compareTier jitEmitter;
+    saOp operateMethod=opGE jitEmitter=jitEmitGE compareTier irWIDE="sitofp i32";
+    ;
+search SlotAttr Utilities list;
+cerr "PIN 1 a query term named jitEmitter (wanted: saQ lists compareTier and jitEmitter)":;
+dumpField(saQ);
+cerr "PIN 2 a definition given jitEmitter= and operateMethod= (wanted, if ruled: both listed beside compareTier and irWIDE)":;
+dumpField(saOp);
+cerr "SA SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: SHARED
+OWNER: Clod     (Clay's GO 1 of 2026-12-04, approved by Tony 16:59, item 5: "file a fixit and say what it needs"; SEQ 843)
+
+slotWordNotAnAttribute -- jitEmitter, operateMethod, ruleMethod and parseAction are COMMANDS (GroupMain.twk bootCommands:
+noPrint, immediateACTION). On a define line aCTionDefinE's "Process Attributes" loop RUNS such a word with fLAG set and
+never adds it to the field (ruleActions.rtn, `if noPrint && immediateACTION`). Old road and new alike: it is the define.
+Two things follow, measured 2026-12-04 (kant, bare build):
+    1. `qTest compareTier jitEmitter;` defines qTest with compareTier alone, so Tony's query had one term and answered
+       all eight compareTier operators.
+    2. No operator carries a jitEmitter or operateMethod attribute either: the slot is a C++ pointer on the body. So
+       even with the word kept on the query, an attribute query for it finds nothing.
+CURED the same day, in the command only: a bare jitEmitter no longer installs the last emitter named (it did:
+jitEmitNE) and now says "jitEmitter: expected an emitter name in jitEmitter text". Row: slotWordT SW-1.
+READ, NOT MEASURED: ruleMethod (operateMethod and ruleMethod share it) has the same shape -- one command node, the
+name never dropped -- so a bare operateMethod should bind the last method named. Not cured, not in the order.
+
+NEXT: OPEN -- it needs a ruling before a build. Three ways, none picked:
+  (a) the define keeps a valued slot word as a plain attribute too (jitEmitter=jitEmitGE listed on the operator), and
+      a bare one as a plain attribute without running it. Every operator's printed definition grows two attributes:
+      fleet rows that print definitions move and are re-pinned.
+  (b) a read accessor for the slot (hasJitEmitteR, as hasNewParsE), and the query asks by accessor, not by attribute.
+      Nothing printed moves; the query needs a term kind that is an accessor.
+  (c) leave it: say in the query notes that command words cannot be query terms.
+  Taken (a): PIN 1 lists compareTier and jitEmitter; PIN 2 lists four. Not taken (today): PIN 1 and PIN 2 list
+  compareTier (and irWIDE) only, and PIN 1 is preceded by the "expected an emitter name" line.
