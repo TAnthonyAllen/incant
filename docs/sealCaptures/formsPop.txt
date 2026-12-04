@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2328240 bytes  Dec  3 11:44
+  bin   2328240 bytes  Dec  3 16:13
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -780,7 +780,7 @@
   ok    viewerT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    windowLoopT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
-  ok    utilities marks exactly the eighteen: newRoad bodies named = [18 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
+  ok    utilities marks exactly the twenty-one: newRoad bodies named = [21 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook showForm tsBoxWarn typeset ]
 -- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT and seven old-road twins; tester's shape; a show done twice; the refusals; six fixtures armed).
   ok    montyNewT (group 7b) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 1 0 / 1 1 1 1 1 2]
   ok    montyNewT (group 7b) the PDF is the one group 1's rows read = [same]
@@ -819,20 +819,35 @@
   ok    the armed captures, group 7c's bodies in them (new-road calls: showFinish showNow): showT / viewerT / windowLoopT / showPathsT / ibStashT / searchOnceT / cheatShow / stashT / envT / montyShowRefuseT = [0 5 / 0 3 / 0 3 / 0 3 / 1 0 / 1 0 / 1 0 / 1 0 / 2 2 / 1 2]
   ok    showFinish and showNow hold no for loop, and each holds its one call through a holder, spelled with the star (loops / star calls: showFinish, showNow) / incant/showFinish is the one line that calls showFinish, show's one line the one that calls showNow = [0 1 / 0 1 / 1 1]
   ok    kantGrammar's foot marks exactly the eight, by name / incant/setup writes no mark itself (newRoad on a definition there) = [8 show showAddRegs showCheckFiles showFinish showLoadFiles showNow showSearch showStage / 0]
+-- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches).
+  ok    montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read = [0 1 0 / 16 16 2 / same]
+  ok    montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's = [16 16 2 / same]
+  ok    montyPourPlanOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 0 16 2 / same]
+  ok    montyPourContrastOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 16 0 2 / same]
+  ok    montyFitHeightOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 16 16 0 / same]
+  ok    montyOld8T all three on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame and resolveLook, which call them, still on the new = [0 1 0 / 000 / 0 0 0 / 2 16]
+  ok    montyOld8T THE MILESTONE CHECK: firstLight's PDF with group 8's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked) = [same]
+  ok    the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (montyPourPlanOldT, montyPourContrastOldT, montyFitHeightOldT, montyOld8T) / none carries a copy of a body = [before before before before / 0]
+  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    pourDeriveT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    colorListT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    pourWriteT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    the fixtures reach what firstLight does not (anti-vacuity, each more than 0): firstLight names none of the three / pourT a pour, color:=contrast / pourDeriveT height=fit, the cap said by name / colorListT height=fit / pourWriteT a pour = [0 / pour contrast / fit cap / fit / pour]
+  ok    pourPlan holds one for loop, the plain one with the member guard both roads read; fitHeight and pourContrast hold none; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three) = [1 0 0 / 2 / 0]
 -- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
   ok    montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line = [0 1 0]
-  ok    montyJitT ROW 1: firstLight's PDF with the twenty-five marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
-  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the twenty-five marked bodies one show reaches, by name = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showFinish showForm showLoadFiles showSearch showStage tsBoxWarn typeset]
-  ok    montyJitT each of the twenty-five carries the KanT mark after the show / bodies whose compiled function ran no statement = [25 / 0]
+  ok    montyJitT ROW 1: firstLight's PDF with the twenty-eight marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
+  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the twenty-eight marked bodies one show reaches, by name = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showFinish showForm showLoadFiles showSearch showStage tsBoxWarn typeset]
+  ok    montyJitT each of the twenty-eight carries the KanT mark after the show / bodies whose compiled function ran no statement = [28 / 0]
   ok    montyJitT the eight show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none) = [8 0]
   ok    montyJitT no compiled body went through the chain walk (new-road reader calls witnessed) = [0]
   ok    montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on = [0 1 0]
   ok    montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte = [same]
-  ok    montyJitStartT twenty-two carry the KanT mark after the show: the twenty-five less the bootstrap three = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook showAddRegs showFinish showForm showSearch showStage tsBoxWarn typeset]
+  ok    montyJitStartT twenty-five carry the KanT mark after the show: the twenty-eight less the bootstrap three = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook showAddRegs showFinish showForm showSearch showStage tsBoxWarn typeset]
   ok    montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape) = [show showCheckFiles showLoadFiles]
   ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines) = [0]
   ok    montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte = [0 1 0 / same]
-  ok    montyJitTwiceT all twenty-six marked bodies compile, by name: montyJitT's twenty-five and showNow / none refused by the door = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross frameMembers frameWhole mergeStyles placeForm redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showSearch showStage tsBoxWarn typeset]
+  ok    montyJitTwiceT all twenty-nine marked bodies compile, by name: montyJitT's twenty-eight and showNow / none refused by the door = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showSearch showStage tsBoxWarn typeset]
   ok    montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / no compiled body went through the chain walk (witness lines) / compiles refused = [showFinish 1 ran showNow 1 ran / 0 / 0]
   ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [0 1 / 1 / 0 / none]
   ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
@@ -841,4 +856,4 @@
   ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
   ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 747 green, see above
+FORMS POP FAILED -- 761 green, see above

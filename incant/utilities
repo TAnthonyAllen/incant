@@ -528,7 +528,7 @@ define
     pdCount = 0;
     pdSample = "Sample text 123";
     fitCap = 792;
-    pourPlan code={
+    pourPlan newRoad code={
         ppIs = 0;
         if argument.listLengtH;
             if argument["pour"];    ppIs = 1;
@@ -536,7 +536,9 @@ define
         // ownMembers read off argument: a bare hasMemberS reads what was referenced last
         ppWalk = argument.hasMemberS;
         if ppWalk == 1;
-            for grup in argument; members
+            for grup in argument;
+                ppM := *grup.isMembeR;
+                if *ppM == 0;       continue;
                 pourPlan(*grup);
         };
     pourPlanOne code={
@@ -775,7 +777,7 @@ define
     fhSum = 0;
     fhOpen = 0;
     fhN = 0;
-    fitHeight code={
+    fitHeight newRoad code={
         fhIs = 0;
         if argument["height"];
             fhT = string $argument["height"]$;
@@ -842,7 +844,7 @@ define
         so it takes the text colour in effect. A fill still holding each waits
         for its copy to be marked (pourResolve calls this again).
     ***************************************************************************/
-    pourContrast code={
+    pourContrast newRoad code={
         pcHas = 0;
         if argument.listLengtH;
             if argument["color"];   pcHas = 1;
