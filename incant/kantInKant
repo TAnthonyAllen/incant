@@ -1,0 +1,360 @@
+if loadedFiles["kantInKant"];    bail();
+registry(KantInKant);
+define
+    kkLackN = 0;
+    kkSay = 0;
+    kkLacks code={
+        kkLackN += 1;
+        if kkSay == 1;      cerr "KANT LACKS" argument:;
+        };
+    kkPick;
+    kantClearWalked code={
+        kkLacks("clearWalked: parseWalked cannot be read");
+        return;
+        kkLacks("clearWalked: parseWalked cannot be written");
+        kcwT := argument.hasTraitS;
+        kcwM := argument.hasMemberS;
+        kcwGo = *kcwT + *kcwM;
+        if kcwGo == 0;      return;
+        for grup in argument;
+            kantClearWalked(*grup);
+        };
+    kantSetTargetFlag code={
+        kkLacks("setTargetFlag: rStuff cannot be asked for");
+        ktfDone = 0;
+        ktfMem := argument.isMembeR;
+        if *ktfMem != 0;
+            ktfSelf := argument;
+            ktfUp := *ktfSelf.parenT;
+            ktfBin = 0;
+            if ktfUp.datA != 0;     ktfBin = 1;
+            ktfB := *ktfUp.binTypE;
+            if *ktfB != 0;          ktfBin = 1;
+            if ktfBin == 0;         ktfDone = 1;
+        ktfAtt := argument.isAttributE;
+        ktfEmb = 0;
+        if *ktfMem == 0;
+            if *ktfAtt == 0;        ktfEmb = 1;
+        kkLacks("setTargetFlag: isEmbedded cannot be read (taken as neither member nor attribute)");
+        if ktfEmb == 1;
+            ktfD := argument.datA;
+            if *ktfD != 0;
+                if *ktfD < 4;       ktfDone = 1;
+            kkLacks("setTargetFlag: rStuff.max cannot be read (max == 1)");
+        kkLacks("setTargetFlag: measureTargetAgree is a C++ callout");
+        kkLacks("setTargetFlag: rStuff.isTarget cannot be written");
+        return ktfDone;
+        };
+    kantRepeatsInLoop code={
+        kkLacks("repeatsInLoop: rStuff.max cannot be read (max > 1 on a non-leaf)");
+        if kkPick == "parseRule";   return 1;
+        return 0;
+        };
+    kantSetParse code={
+        kantClearWalked(argument);
+        return kantSetParseWalk(argument);
+        };
+    kantSetParseWalk code={
+        kkLacks("setParseWalk: rStuff cannot be asked for (isRulE stands in; the wound refusal is not told apart)");
+        kswR := argument.isRulE;
+        if *kswR == 0;      return;
+        kantSetTargetFlag(argument);
+        kswNew := argument.hasNewParsE;
+        if *kswNew != 0;    return;
+        kkLacks("setParseWalk: parseWalked cannot be read (re-entry is not stopped: a cyclic rule never ends)");
+        kkLacks("setParseWalk: parseWalked cannot be written");
+        kswT := argument.hasTraitS;
+        kswM := argument.hasMemberS;
+        kswBody = *kswT + *kswM;
+        kswBin := argument.isBiN;
+        kswD := argument.datA;
+        kswMeth := argument.isMethoD;
+        kkLacks("setParseWalk: upTo, upToOver and ruleOf cannot be read (the parseUpTo arm)");
+        kkLacks("setParseWalk: isREGISTRY cannot be read apart from isBIN (binTypE answers any container)");
+        kkLacks("setParseWalk: isCondition cannot be read (the parseCondition arm)");
+        kkLacks("setParseWalk: parseACTION cannot be read (the first parseAction arm)");
+        if *kswBin != 0;        kkPick = "parseContainer";
+        or kswBody != 0;        kkPick = "parseRule";
+        or *kswD == 2;          kkPick = "parseCharacter";
+        or *kswD == 3;          kkPick = "parseSet";
+        or *kswD == 6;          kkPick = kantGroupPick(argument);
+        or *kswD != 0;          kkPick = "parseString";
+        or *kswMeth != 0;       kkPick = "parseAction";
+        else                    kkPick = "parseString";
+        kswPick = kkPick;
+        if kkSay == 2;          cerr "KSP" argument.taG kswPick:;
+        kkLacks("setParseWalk: parseMethod cannot be written (the pick stays in kswPick)");
+        kkLacks("setParseWalk: measureParseClass is a C++ callout");
+        if kswBody != 0;
+            for grup in argument;
+                kswNp := *grup.noPrinT;
+                if *kswNp != 0;     continue;
+                kantSetParseWalk(*grup);
+        kkPick = kswPick;
+        kswLoop = kantRepeatsInLoop(argument);
+        if kswLoop == 1;        argument.methoD = "parseLoop";
+        if kswLoop == 0;
+            if kswPick != "none";   argument.methoD = kswPick;
+        kswHas := argument.isMethoD;
+        if *kswHas != 0;        argument :. hasNewParsE;
+        return;
+        };
+    kantGroupPick code={
+        kgpSelf := argument;
+        kgpG := **kgpSelf;
+        kgpOut = "none";
+        if kgpG.datA != 0;
+            kgpD := *kgpG.datA;
+            if *kgpD == 3;      kgpOut = "parseSet";
+        return kgpOut;
+        };
+
+    queryAt;
+    queryNow;
+    queryOK = 0;
+    queryCount = 0;
+    queryAttribute code={
+        qaTerm := argument;
+        qaOut := new(*qaTerm.taG);
+        qaMin = 1;
+        qaMinH := *qaTerm["min"];
+        if qaMinH.datA != 0;    qaMin = *qaMinH;
+        qaMax = 1;
+        qaMaxH := *qaTerm["max"];
+        if qaMaxH.datA != 0;    qaMax = *qaMaxH;
+        qaN = 0;
+        qaWant := argument.datA;
+        qaTt := argument.taG;
+        qaTv := argument.texT;
+        for grup in queryAt;
+            if qaN >= qaMax;        break;
+            qaIsA := *grup.isAttributE;
+            if *qaIsA == 0;         continue;
+            qaAt := *grup.taG;
+            if *qaAt != *qaTt;      continue;
+            qaSame = 1;
+            if *qaWant != 0;
+                qaAv := *grup.texT;
+                if *qaAv != *qaTv;  qaSame = 0;
+            if qaSame == 0;         continue;
+            qaHit := new("hit");
+            *qaHit := *grup;
+            *qaOut +/ *qaHit;
+            qaN += 1;
+        queryOK = 0;
+        if qaN >= qaMin;        queryOK = 1;
+        return *qaOut;
+        };
+    queryNested code={
+        qnTerm := argument;
+        qnKeepQ := *queryNow;
+        qnKeepA := *queryAt;
+        qnReq := new("request");
+        qnQ := new("query");
+        *qnQ := argument;
+        *qnReq +% *qnQ;
+        qnS := new("source");
+        *qnS := *queryAt;
+        *qnReq +% *qnS;
+        qnOut := runQuery(*qnReq);
+        qnTg := *qnTerm.taG;
+        *qnOut <: *qnTg;
+        queryNow := *qnKeepQ;
+        queryAt := *qnKeepA;
+        qnMin = 1;
+        qnMinH := *qnTerm["min"];
+        if qnMinH.datA != 0;    qnMin = *qnMinH;
+        queryOK = 0;
+        if queryCount >= qnMin;     queryOK = 1;
+        return *qnOut;
+        };
+    queryCandidate code={
+        qcKeep := *queryAt;
+        queryAt := argument;
+        qcOut := new("found");
+        qcC := new("candidate");
+        *qcC := argument;
+        *qcOut +% *qcC;
+        qcBad = 0;
+        for grup in queryNow;
+            if qcBad == 1;          break;
+            qcM := *grup.isMembeR;
+            if *qcM == 0;           continue;
+            qcNest := *grup.hasMemberS;
+            if *qcNest == 0;        qcL := queryAttribute(*grup);
+            if *qcNest != 0;        qcL := queryNested(*grup);
+            if queryOK == 0;        qcBad = 1;
+            if queryOK == 1;        *qcOut +% *qcL;
+        queryAt := *qcKeep;
+        queryOK = 1;
+        if qcBad == 1;          queryOK = 0;
+        return *qcOut;
+        };
+    runQuery code={
+        rqReq := argument;
+        rqQh := *rqReq["query"];
+        rqSh := *rqReq["source"];
+        queryNow := **rqQh;
+        rqQ := **rqQh;
+        rqMin = 1;
+        rqMinH := *rqQ["min"];
+        if rqMinH.datA != 0;    rqMin = *rqMinH;
+        rqMax = 1;
+        rqMaxH := *rqQ["max"];
+        if rqMaxH.datA != 0;    rqMax = *rqMaxH;
+        rqOut := new("result");
+        rqN = 0;
+        rqSrc := **rqSh;
+        for grup in rqSrc;
+            if rqN >= rqMax;        break;
+            rqM := *grup.isMembeR;
+            if *rqM == 0;           continue;
+            rqF := queryCandidate(*grup);
+            if queryOK == 1;        *rqOut +/ *rqF;
+            if queryOK == 1;        rqN += 1;
+        queryCount = rqN;
+        rqFire = 0;
+        if rqN >= rqMin;
+            if rqN > 0;
+                rqActH := *rqQ["fire"];
+                if rqActH.datA != 0;    rqFire = 1;
+        if rqFire == 1;
+            **rqActH(*rqOut);
+        return *rqOut;
+        };
+
+    kantCompile code={
+        kcPend := argument["pendingParseR"];
+        kcHas = 0;
+        if argument["pendingParseR"];   kcHas = 1;
+        kcCoded := argument.isCodeD;
+        if kcHas == 0;
+            if *kcCoded == 0;       return;
+        if kcHas == 1;          kcHold := *kcPend;
+        if kcHas == 0;          kcHold := kantParseHolder(argument);
+        kcCode := *kcHold =< "CodE";
+        kcOk = 0;
+        if kcCode.datA != 0;        kcOk = 1;
+        kkLacks("compile: refuse cannot be called from kant (a refusal by name that arms the run)");
+        if kcOk == 0;           cerr "REFUSED" argument.taG "-- compile: isCoded is set but there is no CodE attribute; the flag and the artifact disagree":;
+        if kcOk == 0;           return;
+        for grup in argument;
+            kcNp := *grup.noPrinT;
+            if *kcNp != 0;          continue;
+            kcR := *grup.isRulE;
+            if *kcR != 0;           *kcCode +% *grup;
+        kcThis := new("this");
+        kkLacks("compile: isLocal cannot be written (this and tempField)");
+        *kcThis :. noPrinT;
+        *kcThis := argument;
+        kkLacks("compile: isAttribute cannot be written (the :% below attaches as an attribute)");
+        *kcCode :% *kcThis;
+        kcTemp := new("tempField");
+        *kcTemp :. noPrinT;
+        *kcCode :% *kcTemp;
+        kkLacks("compile: compiling cannot be written (the ruler's flag that lets ANYtoken take key fields)");
+        kkLacks("compile: processCode cannot be called from kant");
+        kcBuilt = 0;
+        if kcBuilt == 0;
+            cout *kcCode.texT:;
+            kkLacks("compile: a property cannot be removed (pending.remove on a failed carrier)");
+            cerr "REFUSED" argument.taG "-- compile: processCode would not parse the generated body; its message above names the position":;
+            return;
+        cout "compile succeeded for" argument.taG:;
+        if kcHas == 1;
+            kkLacks("compile: a property cannot be removed (pending.remove, and the old builtinParseR)");
+            *kcPend <: "builtinParseR";
+            argument +< *kcPend;
+        kcT := argument.hasTraitS;
+        kcM := argument.hasMemberS;
+        kcGo = *kcT + *kcM;
+        if kcGo != 0;
+            for grup in argument;
+                kcNp2 := *grup.noPrinT;
+                if *kcNp2 != 0;     continue;
+                kantCompile(*grup);
+        return argument;
+        };
+    kantParseHolder code={
+        kphC := argument =< "builtinParseR";
+        kphOk = 0;
+        if kphC.datA != 0;
+            kphCode := *kphC =< "CodE";
+            if kphCode.datA != 0;   kphOk = 1;
+        if kphOk == 1;          return *kphC;
+        return argument;
+        };
+    ;
+loadedFiles +% new("kantInKant");
+bail();
+
+Comments
+kantInKant -- setParse, compile and the isQuery matcher written in kant, TO LOOK OVER (Tony's proposal of 2026-12-04,
+Clay's GO 2). Definitions only. NOTHING CALLS THESE: the file is in no fILEs registry, KantInKant is on no search list,
+and neither road is wired to it. To try one, a driver registers the file, includes it and searches KantInKant.
+
+What Is In Here
+    kantSetParse        setParse (Generate.rtn 447): clear the walk mark, then walk.
+    kantSetParseWalk    setParseWalk (Generate.rtn 455), statement for statement. The pick is a method NAME in kkPick;
+                        `argument.methoD = name` binds it, which is the C++'s `field.method = ...`.
+    kantClearWalked     clearWalked (Generate.rtn 3). Kant cannot read the mark, so it returns at once, as the C++ does
+                        on a field that is not marked; the statements after the return are the C++'s, for the reading.
+    kantSetTargetFlag   setTargetFlag (Generate.rtn 506). It works out the answer as far as kant can and hands it back;
+                        it cannot write isTarget.
+    kantRepeatsInLoop   repeatsInLoop (Generate.rtn 432), without the max > 1 half.
+    kantGroupPick       the isGROUP case of the data switch: parseSet when the field holds a set, else no method.
+    queryAttribute      one term against the candidate in hand (queryAt). Twin of parseString.
+    queryCandidate      every term of the query in hand (queryNow) against one candidate. Twin of parseRule.
+    queryNested         a term that has terms of its own: it is run as a query over the candidate's members.
+    runQuery            the only cursor that steps. Takes a request: query:= and source:=.
+    kantCompile         compile (Commands.rtn 35). NOT RUN: it cannot call processCode. Its body is read without a refusal.
+    kantParseHolder     GroupItem's parseHolder (GroupItem.twk 1435).
+    kkLacks             the marker. Each `kkLacks("...")` line stands where the C++ does something kant cannot say.
+                        It counts in kkLackN; with kkSay = 1 it prints each one as it is met.
+                        kkSay = 2 prints one line a node from the walk instead: KSP <tag> <the method picked>.
+
+What Kant Lacks, smallest first (each kkLacks line names one)
+    A READ ACCESSOR EACH:   rStuff present; parseWalked; upTo and upToOver; ruleOf; isCondition (isConditioN is in
+                            GroupFields with no number); parseACTION; isREGISTRY apart from isBIN; isEmbedded;
+                            rStuff.max (and min).
+    A WRITE CASE EACH (setGroupField):  parseWalked; isTarget; isLocal; isAttribute.
+    A WRITE OF A SECOND METHOD SLOT:    parseMethod (methoD writes the field's method only).
+    A COMMAND EACH:         refuse (a refusal by name that arms the run; cerr "REFUSED" only prints); remove (take a
+                            field off its parent's property list); processCode; the ruler's compiling flag, on and off.
+    C++ CALLOUTS, not owed: measureParseClass, measureTargetAgree. Witnesses, with nothing to say in kant.
+    C++ ESCAPES in compile: the pending carrier's retag is `<:` in kant, so that one is NOT lacking; the refusal text
+                            built with snprintf is an ordinary print list in kant.
+
+The Query Matcher -- where Clay's pseudo-code was changed
+    One argument. A kant action takes one argument, so queryCandidate(query, candidate) and runQuery(query, source)
+        could not be written. The candidate in hand is queryAt and the query in hand is queryNow, two declared holders
+        in this registry (the way a text leaf asks inputAt); queryCandidate takes the candidate, a leaf takes the term,
+        runQuery takes a request with query:= and source:=. queryCandidate and queryNested put both holders back.
+    No return of 0 for a reject. A leaf always hands back its label; the verdict is queryOK (1 or 0), read by the
+        caller on the next line. A returned 0 could not be told from a label by a captured test.
+    The label does not HOLD the attribute; it has one member a capture, each a holder named hit. With max above 1 a
+        label needs more than one, and one shape for every max is simpler than two. A candidate's label (found) has an
+        attribute candidate holding the very field, then one attribute a term, tagged as the term.
+    Presence, not truth. `if term["min"]` reads min=0 as absent (a count answers by its value), so min, max and fire
+        are read into a local and tested by datA.
+    No mintLabel, no queryExit, no guard, no skip: a label is new(tag); there is nothing for an exit to do.
+    Terms are the query's MEMBERS; its attributes (min, max, fire) are its own. A term's value is checked by text.
+    Modifiers are min= and max= attributes, on a term and on the query, because kant cannot read a rule's ? + *.
+        plain 1,1; ? is min=0; + is max=99; * is min=0 max=99. On the query max says how many candidates are kept
+        (plain stops at the first) and min how many are needed before the action fires.
+    The action is fire:= on the query, called once after the walk with the result (one member a candidate found).
+        A nested term's query does not fire unless it carries its own.
+    PROPOSED for the two open points: the candidate lives in queryAt as above; a leaf looks at ATTRIBUTES ONLY, and
+        members are reached by a nested term, which is the one place + and * mean something.
+
+Current State -- WIP
+    Measured 2026-12-04 by scratch drivers (not in the tree): the file loads at exit 0; every body is read with no
+        refusal unmarked (incant/grammar) and, on a scratch copy, marked newRoad (kantGrammar), with the same output.
+    kantSetParse on a throwaway rule of eight nodes, beside the C++ setParse on its twin: the bound method is the
+        same on all eight (parseLoop on the four rule bodies, parseString on the four literals; none before a walk).
+        The parseMethod slot stays empty on the kant twin: that is the lack named above.
+    NOT SAFE on a rule that reaches itself: with no parseWalked the walk does not end. Not tried on a library rule.
+    The three query actions on a throwaway source: plain, max=99, a valued term, an optional term (min=0), no match,
+        and a nested term over members all answered as expected and fired once.
+    Not measured: kantCompile past its first exit; kantSetTargetFlag's answer against the C++'s; a set, a character,
+        a bin or an upTo rule through the walk.
