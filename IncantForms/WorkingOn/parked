@@ -31,6 +31,50 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+THE QUERY DESIGN AS IT STANDS (Clay, 2026-12-04 17:50, from the afternoon's talk with Tony). NOT A DISPATCH and
+   not a go: the record the isQuery recon dispatch is to be written from at the next morning session. Sources:
+   incant/kantInKant (Clod's three actions), IncantForms/WorkingOn/scratch (Tony's shorter cut), SEQ 842 and 843.
+SETTLED BY TONY THIS AFTERNOON (his words or his yes; nothing built on them yet):
+   a. A QUERY IS DEFINED LIKE A RULE. An isQuery command on the define line, akin to isRule:
+         qTest isQuery compareTier irWIDE?;
+      Its terms take ? + * exactly as a rule's do ("queries will bump into cases like rule where an attribute
+      can occur more than once"). Modifiers have only ever been used in rules, and now in queries; a form's
+      across=* and down=2 are attribute values, not modifiers, and are not part of this.
+   b. A query takes the rule's path: it needs the GENERATED PARSE BODY and A MATCHER SET IN setParse. It does not
+      need guard sets ("runQuery ... dont worry about no stinking guardSets").
+   c. THE RESULT is a simple list of the source fields that match (Tony's scratch cut; Clod agrees).
+   d. A NESTED QUERY LOOKS LIKE A QUERY. With (a) a term that is itself a query is what a rule term that is itself
+      a rule already is; scratch's queryNested (broken as it stands) is rewritten to that.
+   e. A for over nothing is quiet and hands back falseResult; a field defined by a quoted tag is not isLiteral
+      (both bought, SEQ 843).
+CLAY'S LEANS, NOT YET ANSWERED BY TONY:
+   f. The lasting mark of a query is an ATTRIBUTE the command leaves, not a new flag (kant reads an attribute
+      today; flags to attributes is docketed). Tony raised command-without-flag himself; isRule IS read as a flag
+      (isRuleTerm, the fire in GroupActions, about twenty places in ruleActions), so a query needs some mark.
+   g. Optional terms stay (they come free with ?); the leaf must honour min, which scratch's cut does not.
+   h. A plain query returns every match; stopping early is said at the call, not on the pattern.
+   i. A term with a value needs an attribute with an equal value (scratch passes a valueless one).
+   j. queryCandidate returns its verdict; the unused qcOut and qcC go.
+   k. The request keeps only what is about the run: query:= and source:=. The query's action is its own
+      code={ }, as a rule's is, in place of fire:=.
+OPEN, FOR THE RECON:
+   1. What the rule path brings along that a query does not want, guard sets first, and what isQuery sets.
+   2. HOW setParse INSTALLS A MATCHER WRITTEN IN KANT (methoD binds a C++ symbol by name; the second method slot,
+      parseMethod, is the one kant cannot write). This is the heart of it.
+      TONY, 17:50: "the option that leaps to mind is parseAction() and we just need a way to tell setParse to
+      fill in its argument." So: setParse installs the C++ parseAction it already hands out (one of the nine), and
+      that fires the kant matcher; no kant action has to be bound as a method. To settle: how a query term names
+      its matcher, and how parseAction is handed the term (and the candidate in hand).
+   3. The min / max read accessor for a term (the one new piece of C++ foreseen; first on the lacks list).
+   4. SLOT WORDS (jitEmitter, operateMethod, ruleMethod): commands that fill a C++ slot, never attributes, so a
+      query cannot ask for them (fixit slotWordNotAnAttribute). Clay's lean: a term may be an accessor, so the
+      matcher asks the field. Tony: "we probably need a way to handle such faux attributes".
+   5. PROPERTIES: whether a query sees a candidate's property list, and how a for reaches it (a `properties`
+      filter beside members and attributes). Tony: it waits until the design is closer to nailed down.
+   6. With a flat result, where a nested term's own matches go (Clay: nowhere; run the inner query on the hit).
+ALSO FROM SEQ 843, not query design: operateMethod and ruleMethod read as having jitEmitter's stale-name hole
+   (not measured); trigDO dies about 1 run in 300 on a bus error in checkSkip (HPDL ground; wants a fixit).
+
 DISPATCH (kant topic): `sq = x *;` REFUSES BY NAME -- the first takes / leaves try-and-buy. From Clay, 2026-12-04.
    SEQ assigned by Clod.
 HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
