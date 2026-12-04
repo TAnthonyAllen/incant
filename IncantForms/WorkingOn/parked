@@ -31,6 +31,26 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DISPATCH (kant topic): `sq = x *;` REFUSES BY NAME -- the first takes / leaves try-and-buy. From Clay, 2026-12-04.
+   SEQ assigned by Clod.
+HOLD -- PARKED. DO NOT START until Clay moves it to Go orders. Its being here is not a go.
+RULED BY TONY, 2026-12-04 09:59 ("yes on your leans"), on docs/takesLeavesRecon.md's seven. Copy into the recon as
+   RULED at your next commit, whichever order comes first:
+   1. takes is a count; leaves is a kind word. (dup's "leaves 2" is a second meaning: its own attribute if wanted.)
+   2. Kinds are said as words: count, number, text, field, truth.
+   3. An operator's takes stays derived from unary for now: one source, no setup change.
+   4. An entry whose result depends on its operands carries no leaves for now; no `same` yet.
+   5. What stands behind a leaves the jitter reads: deferred, native coverage being set aside.
+   6. `sq = x *;` refuses by name, on the NEW ROAD ONLY; the old road is pinned as it reads today.
+   7. The first try-and-buy is this refusal.
+THE STROKE: branch, try and buy. One refusal in EXPRESSIOn's action in kantGrammar where a two-operand operator has
+   nothing on its right, by name ("* takes two, it was given one", your wording). kantGrammar only; it reaches
+   marked bodies. No C++, no setup change. STOP if it needs either.
+ROWS: the four statements of the recon's 4(b) on the new road refuse by name; the same four on the old road pinned
+   as they read today; an H7; the whole checklist as banked. Say what the 29 marked bodies do (none should refuse).
+ALSO SAY, not cure: the recon's FOUND, NOT CHASED (at a file's top level sq = x *; leaves sq with no value).
+REPORT: one plain line first; on its branch for Tony's buy; PAUSE / CONTINUE.
+
 RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
    docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
    1. The mark is `editable`, read in clickField.
