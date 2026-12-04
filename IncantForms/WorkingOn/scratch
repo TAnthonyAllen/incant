@@ -2,7 +2,103 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
-show(IBkant);
+include(utilities);
+include(unitTests);
+search UnitTests Utilities;
+registry(KantInKant);
+define
+    queryAt;
+    queryNow;
+    queryOK = 0;
+    queryCount = 0;
+    qTest compareTier jitEmitter;
+    testQuery query:=qTest source:=Operators;
+    queryAttribute code={
+        :argument min max;
+        if min.datA == 0;   min = 1;
+        if max.datA == 0;   max = 1;
+        qaN = 0;
+        qaWant  = datA;
+        qaTt    = taG;
+        // the following if is needed because getText() will return tag if there is no data
+        if qaWant;  qaTv = texT;
+        for grup in queryAt;
+            if qaN >= max;          break;
+            if isAttributE == 0;    continue;
+            if taG != qaTt;         continue;
+            if qaWant != 0 && datA != 0;
+                if texT != qaTv;    continue;
+            qaN += 1;
+        return qaN;
+        };
+    queryNested code={
+        qnKeepQ := *queryNow;
+        qnKeepA := *queryAt;
+        qnReq := new("request");
+        qnQ := new("query");
+        *qnQ := argument;
+        *qnReq +% *qnQ;
+        qnS := new("source");
+        *qnS := *queryAt;
+        *qnReq +% *qnS;
+        qnOut := runQuery(*qnReq);
+        qnTg := taG;
+        *qnOut <: *qnTg;
+        queryNow := *qnKeepQ;
+        queryAt := *qnKeepA;
+        qnMin = 1;
+        qnMinH := *qnTerm["min"];
+        if qnMinH.datA != 0;    qnMin = *qnMinH;
+        queryOK = 0;
+        if queryCount >= qnMin;     queryOK = 1;
+        return *qnOut;
+        };
+    queryCandidate code={
+        queryAt := argument;
+        qcOut   := new("found");
+        qcC     := new("candidate");
+        *qcC    := argument;
+        *qcOut  +% argument;
+        qcBad = 0;
+        $$queryNow;
+        for grup in queryNow;
+            if qcBad == 1;      break;
+            if isMembeR != 0;   continue;   // Here isMembeR is lastREF.isMembeR is *grup.isMembeR
+            // instead of gating below on hasMemberS we should gate on isQuery (worth a design discussion).
+            // I have left queryNested alone pending outcome of that discussion
+            if hasMemberS != 0; qcL := queryNested(*grup);
+            else                queryOK = queryAttribute(*grup);
+            if queryOK == 0;    qcBad = 1;
+        if qcBad == 1;  queryOK = 0;
+        else            queryOK = 1;
+        };
+    runQuery code={
+        :argument query source;
+        :query min max;
+        if min.datA == 0;   min = 1;
+        if max.datA == 0;   max = 1;
+        queryNow    = query;
+        rqOut := new("result");
+        rqN = 0;
+        for grup in source;
+            if isMembeR == 0;   continue;
+            queryCandidate(*grup);
+            if queryOK == 1;
+                *rqOut +/ *grup;
+                rqN += 1;
+        queryCount = rqN;
+        rqFire = 0;
+        if rqN >= min;
+            if rqN > 0;
+                rqActH := *query["fire"];
+                if rqActH.datA != 0;    rqFire = 1;
+        if rqFire == 1;
+            **rqActH(*rqOut);
+        dumpField(*rqOut);
+        return *rqOut;
+        };
+    ;
+runQuery(testQuery);
 stop();
 
 Note: windows = 1; is the default setting. To output to pdf instead enter a windows = 0; line before the show(field); And the field passed to show must be a form registered in the stash list.

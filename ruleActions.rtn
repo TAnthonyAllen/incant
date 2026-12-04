@@ -305,6 +305,7 @@ use NewGroup
         inside it, which is why labelling literal terms does not reach it.  */
     if isLiteral {
         tag    = text;
+        isLiteral = false;
         text   = 0; }
     if NewGroup {
         /***********************************************************************
@@ -568,7 +569,9 @@ int         restrict;
     while LoopOn.isGROUP {
         LoopOn = LoopOn.group;
         if LoopOn.groupList     result = LoopOn; }
-    if !LoopOn.groupList && result  LoopOn = result;
+    if !LoopOn.groupList
+        if result   LoopOn = result;
+        else        return falseResult;
     LoopRestrict = lastREF.group;
     while grup = reversE ? LoopOn.prior(grup) : LoopOn.next(grup) {
         result = 0;
