@@ -212,7 +212,22 @@ for building.
 
 One case no option removes: the accessor read through a holder that holds nothing leaves nothing (section 2).
 
-## What Tony must rule
+## RULED (Tony, 2026-12-04 09:59, "yes on your leans"; copied in 2026-12-05, SEQ 844)
+
+1. `takes` is a count; `leaves` is a kind word. (dup's "leaves 2" is a second meaning: its own attribute if wanted.)
+2. Kinds are said as words: count, number, text, field, truth.
+3. An operator's `takes` stays derived from `unary` for now: one source, no setup change.
+4. An entry whose result depends on its operands carries no `leaves` for now; no `same` yet.
+5. What stands behind a `leaves` the jitter reads: deferred, native coverage being set aside.
+6. `sq = x *;` refuses by name, on the NEW ROAD ONLY; the old road is pinned as it reads today.
+7. The first try-and-buy is this refusal.
+
+**Built on ruling 6 and 7 (SEQ 844, branch `takes-refusal`, for Tony's buy):** the `takesTwo` block in `EXPRESSIOn`'s
+action in `incant/kantGrammar`; rows `incant/pop/takesTwoT`. Of section 4(b)'s four statements, `sq = x *;` and
+`sq = x +;` now refuse as "REFUSED * -- * takes two, it was given one"; `sq = * x;` does not, because it is a star read
+of x and lawful; `sq = x * 3 4;` refused already and still does. The same test catches `if x ==;` and `sq =;`.
+
+## What Tony was asked to rule (answered above)
 
 1. Whether `takes` is a count and `leaves` a kind word (the proposal), or `leaves` is a count as in Elvis's `dup`.
 2. Whether the kinds are said as words (`count`, `number`, `text`, `field`, `truth`) or as the engine's numbers.

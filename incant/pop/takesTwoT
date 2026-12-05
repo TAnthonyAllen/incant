@@ -1,0 +1,84 @@
+Start();
+include(utilities);
+register(TakesTwoT);
+define
+    ttO1 code={ x = 7; sq = x *; cerr "TT-1 sq" sq:; };
+    ttO2 code={ x = 7; sq = x +; cerr "TT-2 sq" sq:; };
+    ttO3 code={ x = 7; sq = * x; cerr "TT-3 sq" sq:; };
+    ttO4 code={ x = 7; sq = x * 3 4; cerr "TT-4 sq" sq:; };
+    ttO5 code={ x = 7; sq = x * 3; cerr "TT-5 sq" sq:; };
+    ttO6 code={ x = 7; x++; sq = x; cerr "TT-6 sq" sq:; };
+    ttO7 code={ x = 7; sq = 1; if x ==; sq = 2; cerr "TT-7 sq" sq:; };
+    ttO8 code={ x = 7; sq = 1; sq =; cerr "TT-8 sq" sq:; };
+    ttN1 newRoad code={ x = 7; sq = x *; cerr "TT-1 sq" sq:; };
+    ttN2 newRoad code={ x = 7; sq = x +; cerr "TT-2 sq" sq:; };
+    ttN3 newRoad code={ x = 7; sq = * x; cerr "TT-3 sq" sq:; };
+    ttN4 newRoad code={ x = 7; sq = x * 3 4; cerr "TT-4 sq" sq:; };
+    ttN5 newRoad code={ x = 7; sq = x * 3; cerr "TT-5 sq" sq:; };
+    ttN6 newRoad code={ x = 7; x++; sq = x; cerr "TT-6 sq" sq:; };
+    ttN7 newRoad code={ x = 7; sq = 1; if x ==; sq = 2; cerr "TT-7 sq" sq:; };
+    ttN8 newRoad code={ x = 7; sq = 1; sq =; cerr "TT-8 sq" sq:; };
+    ;
+search TakesTwoT Utilities list;
+cerr "TT OLD":;
+cerr "TT-1 runs":;
+ttO1();
+cerr "TT-2 runs":;
+ttO2();
+cerr "TT-3 runs":;
+ttO3();
+cerr "TT-4 runs":;
+ttO4();
+cerr "TT-5 runs":;
+ttO5();
+cerr "TT-6 runs":;
+ttO6();
+cerr "TT-7 runs":;
+ttO7();
+cerr "TT-8 runs":;
+ttO8();
+cerr "TT NEW":;
+cerr "TT-1 runs":;
+ttN1();
+cerr "TT-2 runs":;
+ttN2();
+cerr "TT-3 runs":;
+ttN3();
+cerr "TT-4 runs":;
+ttN4();
+cerr "TT-5 runs":;
+ttN5();
+cerr "TT-6 runs":;
+ttN6();
+cerr "TT-7 runs":;
+ttN7();
+cerr "TT-8 runs":;
+ttN8();
+cerr "TAKESTWO SENTINEL":;
+stop();
+
+takesTwoT -- SEQ 844 (assigned by Clod), 2026-12-05. Tony's takes / leaves ruling 6 (2026-12-04 09:59): `sq = x *;` refuses
+by name on the NEW ROAD ONLY; the old road is pinned as it reads today. Clay's GO 1 of 2026-12-05, item 5.
+
+Each statement sits in its own action, once unmarked (ttO*, the old road, incant/grammar) and once marked newRoad (ttN*,
+kantGrammar). x is 7 first. pop.sh reads the block after "TT OLD" and the block after "TT NEW".
+
+The refusal is in EXPRESSIOn's action in incant/kantGrammar (takesTwo): an operator still waiting when the expression ends,
+and not a unary, is refused as "REFUSED <op> -- <op> takes two, it was given one". A refused statement makes its marked body
+not build, so the action says so and nothing of it runs (no fallback to the old grammar).
+
+    row   statement          old road, pinned as it reads              new road
+    TT-1  sq = x *;          sq 7, nothing said                        REFUSED * -- * takes two, it was given one
+    TT-2  sq = x +;          sq 7, nothing said                        REFUSED + -- + takes two, it was given one
+    TT-3  sq = * x;          sq has no value, nothing said             the same: it is a star read of x, which holds nothing
+    TT-4  sq = x * 3 4;      REFUSED, cannot apply to these operands   REFUSED, adjacent operands (as before this stroke)
+    TT-5  sq = x * 3;        21  (control)                             21
+    TT-6  x++; sq = x;       8   (control: ++ written after)           8
+    TT-7  if x ==; sq = 2;   REFUSED, an operand that is nothing       REFUSED == -- == takes two, it was given one  (was: sq 2, silently)
+    TT-8  sq =;              sq has no value, nothing said             REFUSED = -- = takes two, it was given one   (was: sq 1, silently)
+
+TT-3 is one of the recon's four and does NOT refuse: `* x` is a star in front of a name, a lawful read. TT-7 and TT-8 are not
+among the four; the same test catches them, so they are pinned here.
+
+H7 (the takesTwo block taken out of kantGrammar): the new road's TT-1 and TT-2 read sq 7 and TT-7 / TT-8 read 2 and 1; the
+four refusal rows and the count row go red.

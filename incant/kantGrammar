@@ -691,6 +691,15 @@ define
                     clear(arg);
                     clear(op);
             cur := *cur.nexT;
+        // takesTwo an operator still waiting when the expression ends has nothing on its right: a two-operand operator is refused by name and the statement does nothing; without this it was dropped and sq = x *; read 7 (Tony, 2026-12-04, takes / leaves ruling 6; docs/takesLeavesRecon.md 4b). A unary left waiting is not this refusal's
+        if op.datA != 0;
+            ttUn := *op.isUnarY;
+            if *ttUn == 0;
+                ttOp := *op.taG;
+                cerr "REFUSED" ttOp "--" ttOp "takes two, it was given one":;
+                refusalSaid = 1;
+                clear(*actionLabel);
+                return *actionLabel;
         // the end closes the slots tightest first
         if cmpP.datA != 0;
             *cmpP +% *target;
