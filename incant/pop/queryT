@@ -45,6 +45,14 @@ define
     qNoMark compareTier irWIDE;
     qNoTerms isQuery;
     qNoList = 3;
+    qSrcA att other=1
+        m1 kind="blue";
+    qKidBox
+        kind="blue";
+    qtGive code={
+        qtK := qKidBox["kind"];
+        qSrcA.att +% *qtK;
+        };
     qtReq query:=qTest source:=Operators;
     qtNoQuery source:=Operators;
     qtNoSource query:=qTest;
@@ -124,6 +132,9 @@ cerr "QT-3h a hand loop comparing the text ->" qtHandAdd():;
 qtReq.source := QuerySrc;
 cerr "QT-4 kind=blue over QuerySrc (c2 has the tag and no value; c3 another value; c4 as a member; c5 twice, the second passes) ->" qtRun(qKind):;
 cerr "QT-5 kind with no value: the child is there ->" qtRun(qAny):;
+qtGive();
+qtReq.source := qSrcA;
+cerr "QT-7 only a source's MEMBERS are candidates: att, an attribute of the source that holds kind=blue, is not tried; m1 is ->" qtRun(qKind):;
 qtReq.source := firstLight;
 cerr "QT-6 ok over firstLight's members (bar holds ok as a member) ->" qtRun(qOk):;
 qtReq.source := Operators;

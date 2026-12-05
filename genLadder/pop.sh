@@ -9086,7 +9086,7 @@ kindRow "takesTwoT new road: the five refused bodies say they do not build, by n
 #  query, kept on the query as the property queryBody<children>), queryLeaf (one term against the candidate in queryAt: any child with the
 #  term's tag, attribute or member; a valued term needs a child with an equal value), querySigns (the refusals). All four marked newRoad.
 #  Each match row stands against a hand loop where one can be written. The signs refuse by name; ? + * and jitEmitter= leave nothing kant
-#  can read and are PINNED AS READ (a ruling for Tony). H7 (the leaf's value check out, committed first): QT-2, QT-3, QT-4, QT-R2 and QT-R4 go red.
+#  can read and are PINNED AS READ (a ruling for Tony). H7 (the leaf's value check out, committed first): QT-2, QT-3, QT-4, QT-R2 and QT-R4 go red; the member guard out of runQuery: QT-7 reads 2:att:m1:.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qt" 2> "$T/qt.e"; _qtx=$?
 kindRow "queryT runs" "$_qtx" "0"
 sentinel "queryT sentinel" "$T/qt.e" "QUERYT SENTINEL"
@@ -9099,6 +9099,7 @@ kindRow "queryT QT-2 a valued term no operator has finds none" "$(_qt 2)" "0:|"
 kindRow "queryT QT-3 a valued term some have (irCOUNT=add i32) finds exactly those / the hand loop comparing the text" "$(_qt 3)$(_qt 3h)" "1:+:|1:+:|"
 kindRow "queryT QT-4 kind=blue: c2 (the tag, no value) and c3 (another value) fail; c4 (the tag only as a member) and c5 (the tag twice, the second passes) are found" "$(_qt 4)" "3:c1:c4:c5:|"
 kindRow "queryT QT-5 a term with no value asks only that the child is there (c6 has no kind)" "$(_qt 5)" "5:c1:c2:c3:c4:c5:|"
+kindRow "queryT QT-7 only a source's MEMBERS are candidates: an attribute of the source that holds kind=blue is not tried, the member is (the guard out: 2:att:m1:)" "$(_qt 7)" "1:m1:|"
 kindRow "queryT QT-6 over firstLight's members, ok is found in bar, which holds it as a member" "$(_qt 6)" "1:bar:|"
 kindRow "queryT QT-B1 a query run twice keeps its body: the same field, and there" "$(_qt B1)" "11|"
 kindRow "queryT QT-R a query REDEFINED after it was built (irWIDE=zzz added): 8 before, none after, a second body beside the first, none again" "$(_qt R1)$(_qt R2)$(_qt R3)$(_qt R4)" "8:~=:IN:>=:>:==:<=:<:!=:|0:|1 1 0|0:|"

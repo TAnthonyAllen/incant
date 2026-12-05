@@ -105,6 +105,8 @@ define
             queryBuild(*rqQ);
             rqB := *rqQ =< queryKey;
         for grup in rqS;
+            rqM := *grup.isMembeR;
+            if *rqM == 0;           continue;
             queryAt := *grup;
             if *rqB();  *rqOut +/ *grup;
         return *rqOut;
@@ -133,7 +135,7 @@ Usage
 
 How It Works
     runQuery    checks the request, has querySigns look the query over, builds its body if it has none for this many
-                children, then for each member of the source puts it in queryAt and calls the body.
+                children, then for each MEMBER of the source (its attributes are not candidates) puts it in queryAt and calls the body.
     queryBuild  writes { return queryLeaf(*queryNow[1]) && queryLeaf(*queryNow[2]) ...; }, one call a child of the
                 query, compiles it (compileIn, on incant/grammar) and keeps it on the query as the property
                 queryBody<children>. The text depends only on how many children the query has, and the leaf reads
