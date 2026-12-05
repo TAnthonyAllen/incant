@@ -77,7 +77,7 @@ not build, so the action says so and nothing of it runs (no fallback to the old 
     TT-7  if x ==; sq = 2;   REFUSED, an operand that is nothing       REFUSED == -- == takes two, it was given one  (was: sq 2, silently)
     TT-8  sq =;              sq has no value, nothing said             REFUSED = -- = takes two, it was given one   (was: sq 1, silently)
 
-TT-3 is one of the recon's four and does NOT refuse: `* x` is a star in front of a name, a lawful read. TT-7 and TT-8 are not
+TT-3 is one of the recon's four and does NOT refuse: `* x` is a star in front of a name, a lawful read. RULED (Tony, 2026-12-05, at the buy): * x stays a lawful read. TT-7 and TT-8 are not
 among the four; the same test catches them, so they are pinned here.
 
 H7 (the takesTwo block taken out of kantGrammar): the new road's TT-1 and TT-2 read sq 7 and TT-7 / TT-8 read 2 and 1; the

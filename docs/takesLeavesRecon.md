@@ -222,7 +222,7 @@ One case no option removes: the accessor read through a holder that holds nothin
 6. `sq = x *;` refuses by name, on the NEW ROAD ONLY; the old road is pinned as it reads today.
 7. The first try-and-buy is this refusal.
 
-**Built on ruling 6 and 7 (SEQ 844, branch `takes-refusal`, for Tony's buy):** the `takesTwo` block in `EXPRESSIOn`'s
+**Built on ruling 6 and 7 (SEQ 844, branch `takes-refusal`; BOUGHT by Tony 2026-12-05, who ruled at the buy that `* x` stays a lawful read):** the `takesTwo` block in `EXPRESSIOn`'s
 action in `incant/kantGrammar`; rows `incant/pop/takesTwoT`. Of section 4(b)'s four statements, `sq = x *;` and
 `sq = x +;` now refuse as "REFUSED * -- * takes two, it was given one"; `sq = * x;` does not, because it is a star read
 of x and lawful; `sq = x * 3 4;` refused already and still does. The same test catches `if x ==;` and `sq =;`.
