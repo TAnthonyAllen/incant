@@ -1,0 +1,38 @@
+Start();
+include(unitTests);
+include(utilities);
+include(queryFile);
+search UnitTests Utilities;
+registry(QueryFirst);
+define
+    qTest isQuery compareTier irWIDE;
+    firstReq query:=qTest source:=Operators;
+    firstFound;
+    firstShow code={
+        for hit in argument;
+            printDefinition(*hit);
+        };
+    ;
+firstFound = runQuery(firstReq);
+print "qTest's generated body:":;
+print string $queryBuf$:;
+print "the operators that carry both compareTier and irWIDE:":;
+firstShow(firstFound);
+stop();
+
+queryFirst -- the first query, to walk in Xcode (SEQ 848, 2026-12-05). The code is incant/query; its notes are below its bail().
+
+The qTest line is the query: isQuery is the mark, compareTier and irWIDE are its two terms, both required.
+firstReq is the request: which query, over which source. runQuery hands back a field, result, holding one member a match.
+
+What to watch, in order (break in each action in incant/query):
+    runQuery    reads the request, asks querySigns to look the query over, builds the body once, then walks Operators:
+                each operator goes into queryAt and the body is called.
+    queryBuild  writes the body you see printed, one queryLeaf call a child of qTest (the first child is the isQuery mark,
+                which the leaf answers true for), and compiles it.
+    queryLeaf   one term against the operator in queryAt: is there a child with the term's tag, and when the term has a
+                value, does that child have an equal one.
+
+Six operators are printed: >= > == <= < != (the six compares that widen a count to a number).
+To try a value: change the qTest line to   qTest isQuery compareTier irWIDE="zzz";   and nothing is printed.
+To see a sign:   qTest isQuery;   refuses, "a query with no terms would match everything".

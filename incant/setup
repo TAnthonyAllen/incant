@@ -405,6 +405,7 @@ define
     showFinishFile File='incant/showFinish';
     kantGrammar File='incant/kantGrammar';
     kantJitter File='incant/kantJitter';
+    queryFile File='incant/query';
     ;
 include(stash);
 include(grammar);

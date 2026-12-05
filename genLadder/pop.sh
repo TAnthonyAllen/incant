@@ -9081,6 +9081,42 @@ kindRow "takesTwoT new road TT-8 sq =; refused by name: = takes two, it was give
 kindRow "takesTwoT 'takes two' is said four times in the run, no more" "$(grep -c 'takes two, it was given one' "$T/tt.e" | tr -d ' ')" "4"
 kindRow "takesTwoT new road, what ran: * x reads as on the old road (a star read, not refused), x * 3 4 refused as before, the controls read 21 and 8, and nothing of a refused body ran" "$(echo "$_ttNew" | tr '|' '\n' | grep -v 'takes two\|is marked newRoad' | grep . | tr '\n' '|')" "TT-3 sq sq|REFUSED * -- a list of adjacent operands is not built on the new road yet|TT-5 sq 21|TT-6 sq 8|"
 kindRow "takesTwoT new road: the five refused bodies say they do not build, by name (ttN1 ttN2 ttN4 ttN7 ttN8)" "$(grep -o 'REFUSED ttN[0-9] -- is marked newRoad, and its body does not build' "$T/tt.e" | awk '{print $2}' | tr '\n' ' ')" "ttN1 ttN2 ttN4 ttN7 ttN8 "
+#  ---- queryT: isQUERY, THE FIRST BUILD -- flat queries, kant only (Clay's GO 1 of 2026-12-05 15:44; Tony's rulings 1 to 8 of that day; SEQ 848).
+#  incant/query: runQuery (a request with query:= and source:=), queryBuild (writes and compiles the body, one queryLeaf call a child of the
+#  query, kept on the query as the property queryBody<children>), queryLeaf (one term against the candidate in queryAt: any child with the
+#  term's tag, attribute or member; a valued term needs a child with an equal value), querySigns (the refusals). All four marked newRoad.
+#  Each match row stands against a hand loop where one can be written. The signs refuse by name; ? + * and jitEmitter= leave nothing kant
+#  can read and are PINNED AS READ (a ruling for Tony). H7 (the leaf's value check out, committed first): QT-2, QT-3, QT-4, QT-R2 and QT-R4 go red.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qt" 2> "$T/qt.e"; _qtx=$?
+kindRow "queryT runs" "$_qtx" "0"
+sentinel "queryT sentinel" "$T/qt.e" "QUERYT SENTINEL"
+_qt () { sed 's/^ *//; s/ *$//' "$T/qt.e" | grep "^QT-$1 " | sed 's/.*-> *//' | tr '\n' '|'; }
+_qtSix="6:>=:>:==:<=:<:!=:|"
+kindRow "queryT QT-1 qTest (compareTier irWIDE) over Operators finds the six, by name" "$(_qt 1)" "$_qtSix"
+kindRow "queryT QT-1h a hand loop asking both attributes finds the same six" "$(_qt 1h)" "$(_qt 1)"
+kindRow "queryT QT-1b the generated body: one queryLeaf call a child of the query, joined by &&" "$(_qt 1b)" "{ return queryLeaf(*queryNow[1])&& queryLeaf(*queryNow[2])&& queryLeaf(*queryNow[3]); }|"
+kindRow "queryT QT-2 a valued term no operator has finds none" "$(_qt 2)" "0:|"
+kindRow "queryT QT-3 a valued term some have (irCOUNT=add i32) finds exactly those / the hand loop comparing the text" "$(_qt 3)$(_qt 3h)" "1:+:|1:+:|"
+kindRow "queryT QT-4 kind=blue: c2 (the tag, no value) and c3 (another value) fail; c4 (the tag only as a member) and c5 (the tag twice, the second passes) are found" "$(_qt 4)" "3:c1:c4:c5:|"
+kindRow "queryT QT-5 a term with no value asks only that the child is there (c6 has no kind)" "$(_qt 5)" "5:c1:c2:c3:c4:c5:|"
+kindRow "queryT QT-6 over firstLight's members, ok is found in bar, which holds it as a member" "$(_qt 6)" "1:bar:|"
+kindRow "queryT QT-B1 a query run twice keeps its body: the same field, and there" "$(_qt B1)" "11|"
+kindRow "queryT QT-R a query REDEFINED after it was built (irWIDE=zzz added): 8 before, none after, a second body beside the first, none again" "$(_qt R1)$(_qt R2)$(_qt R3)$(_qt R4)" "8:~=:IN:>=:>:==:<=:<:!=:|0:|1 1 0|0:|"
+_qtRef () { sed 's/^ *//; s/ *$//' "$T/qt.e" | grep -cxF "REFUSED $1" | tr -d ' '; }
+kindRow "queryT sign a, refused by name: a term written as a member / a term with a term of its own; each hands back nothing" "$(_qtRef 'qMember -- term inner is written as a member; nested terms are not built yet') $(_qtRef 'qNested -- term irWIDE has terms of its own; nested terms are not built yet') $(_qt Sa1)$(_qt Sa2)" "1 1 0:|0:|"
+kindRow "queryT sign b, refused by name: operateMethod, ruleMethod, parseAction on a query's define line" "$(_qtRef 'qOp -- it carries the slot word operateMethod -- slot words in a query are not built yet') $(_qtRef 'qRule -- it carries the slot word ruleMethod -- slot words in a query are not built yet') $(_qtRef 'qParse -- it carries the slot word parseAction -- slot words in a query are not built yet') $(_qt Sb1)$(_qt Sb2)$(_qt Sb3)" "1 1 1 0:|0:|0:|"
+kindRow "queryT sign b, PINNED AS READ, NOT RULED RIGHT: jitEmitter=name is run and not kept, kant cannot see it, the query matches on its other term (8)" "$(_qt Sb4)" "8:~=:IN:>=:>:==:<=:<:!=:|"
+kindRow "queryT sign c, refused by name: a query that carries code; the code never ran" "$(_qtRef "qCode -- a query's action (its code) is not built yet") $(_qt Sc) $(grep -c 'QT FIRED' "$T/qt.e" | tr -d ' ')" "1 0:| 0"
+kindRow "queryT sign d, PINNED AS READ, NOT RULED RIGHT: ? + * on a term leave nothing kant can read; the term is required and nothing says so" "$(_qt Sd1)$(_qt Sd2)$(_qt Sd3)" "$_qtSix$_qtSix$_qtSix"
+kindRow "queryT errant, refused by name: no isQuery mark / no terms / a request with no query / with no source; each hands back nothing" "$(_qtRef 'qNoMark -- it is not a query: it carries no isQuery mark') $(_qtRef 'qNoTerms -- a query with no terms would match everything') $(_qtRef 'runQuery -- the request qtNoQuery holds no query (query:=)') $(_qtRef 'runQuery -- the request qtNoSource holds no source (source:=)') $(_qt E1)$(_qt E2)$(_qt E3)$(_qt E4)" "1 1 1 1 0:|0:|0:|0:|"
+kindRow "queryT errant: a source with no list hands back an empty result and says nothing" "$(_qt E5) $(sed -n '/^QT-E4/,/^QT TOP/p' "$T/qt.e" | grep -vc '^QT\|^ *$' | tr -d ' ')" "0:| 0"
+kindRow "queryT the run says REFUSED ten times, no more (the ten rows above)" "$(grep -c '^ *REFUSED' "$T/qt.e" | tr -d ' ')" "10"
+kindRow "queryT QT-T1 runQuery called at a file's top level finds the six / QT-T2 Operators keeps its 79 and >= its parent" "$(_qt T1)$(_qt T2)" "${_qtSix}79 Operators|"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qtw" 2> "$T/qtw.e"; _qtwx=$?
+_qtW () { sed 's/^ *//; s/ *$//' "$T/qtw.e" | awk -v a="$1" -v b="$2" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "^NEWROADCALL $3\$" | tr -d ' '; }
+kindRow "queryT armed run exits 0, and all four actions are read on kantGrammar (each called at least once on the new road)" "$_qtwx $(for a in runQuery querySigns queryBuild queryLeaf; do grep -q "NEWROADCALL $a\$" "$T/qtw.e" && printf '%s ' "$a"; done)" "0 runQuery querySigns queryBuild queryLeaf "
+kindRow "queryT A QUERY RUN TWICE BUILDS ITS BODY ONCE: in the second run of qTest, runQuery calls / queryBuild calls" "$(_qtW 'QT BLOCK B' 'QT BLOCK R' runQuery) $(_qtW 'QT BLOCK B' 'QT BLOCK R' queryBuild)" "1 0"
+kindRow "queryT the redefined query: three runs, two builds (first use, and once after the redefinition)" "$(_qtW 'QT BLOCK R' 'QT SIGNS' runQuery) $(_qtW 'QT BLOCK R' 'QT SIGNS' queryBuild)" "3 2"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
