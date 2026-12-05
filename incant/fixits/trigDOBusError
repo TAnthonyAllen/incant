@@ -1,0 +1,34 @@
+Start();
+cerr "trigDOBusError -- incant/pop/trigDO dies about 1 run in 300, before any kant runs. This file cannot show it: one run nearly always passes.":;
+cerr "PIN run it 400 times from the repo root and count the runs that do not exit 0 (wanted: 0; read 2026-12-04: 1 in 400, and 2 in 200):":;
+cerr "    n=0; for i in $(seq 400); do ~/bin/incant incant/pop/trigDO >/dev/null 2>&1 || n=$((n+1)); done; echo $n":;
+fixTrigDOBusErrorHere = 0;
+cerr "TB SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: SHARED
+GROUND: checkSkip (HPDL)
+OWNER: Clod     (Tony, 2026-12-05 08:19, "yes": file a fixit, Clod's lane, marked checkSkip ground; Clay's GO 1 item 4; SEQ 844)
+
+trigDOBusError -- found at SEQ 843 (2026-12-04) while splitting Tony's two engine changes, and belonging to neither: an
+unchanged rebuild of trunk died the same way. Measured then (kant fixture, C++ fault): 1 run in 400 on trunk, and Tony's
+pair 2 in 200. The run that dies prints nothing at all and exits 138 (a bus error). The fleet row "trigDO runs" therefore
+fails about one fleet run in 300 for a reason of its own.
+
+READ, NOT MEASURED AGAIN: a crash report of that shape is a bus error in checkSkip's strncmp at a page boundary, reached
+from main before any kant statement runs. That is: checkSkip compares a fixed number of bytes at the input mark, and when
+the mark sits near the end of the buffer's last page the compare reads past it. Whether trigDO's file length is what puts
+the mark there (so other files of the right length would die too) is not measured.
+
+checkSkip is HPDL ground: the skipper is Tony's, so the cure is not Clod's to pick without a word.
+
+NEXT: BEST GUESS -- not a recommendation.
+  (a) bound the compare by what is left in the buffer (grade: likely, from the crash report's frame alone; promoted by a
+      debug build that stops in checkSkip on the dying run and shows mark, length and the buffer's end; killed if the
+      mark is well inside the buffer there).
+  (b) the input buffer is not terminated or padded where it is read in (grade: possible; promoted if the dying run's
+      buffer ends exactly on a page boundary with no terminator; the cure would then sit in the reader, not the skipper).
+  What would settle it: run the loop above under lldb with a breakpoint on the bus error, or under a guard-page
+  allocator (MallocGuardEdges / libgmalloc), which should make every run die instead of one in 300.
+  Taken: the loop above prints 0, and stays 0 under the guard-page allocator. Not taken: it prints 1 or 2 in 400.

@@ -1484,7 +1484,8 @@ else echo "  FAIL  prefixNestT MISSING"; fail=1; fi
 #  ⚑ ruleExprT -- F-151, SEQ 575 (Tony, 2026-11-09): EXPRESSIOn compiled through the rule door; the closing `target = <slot>`
 #  lines lose the holder's group compiled. Per row one process interpreted and one with jitterRule(EXPRESSIOn);: exit and sentinel,
 #  the interpreted value pinned, the compiled value (fdRow: today "QR pre"), the compiled-only refusal lines (fdRow), stderr compared
-#  with witnesses and that refusal aside, the door and the walk line (native 7 handed 2: the native count stays above 0).
+#  with witnesses and that refusal aside, the door and the walk line (native 8 handed 2: the native count stays above 0).
+#  RE-PINNED 2026-12-05 (SEQ 844), native 7 -> 8: the count is of EXPRESSIOn's own body, which gained the takesTwo refusal (one more native statement); every value and stderr row here is unmoved.
 _reF=$(ip ruleExprT)
 _rer () { grep -v '^stop: \|^Search list: \|^ *$' "$1" | tr '\n' '|'; }
 _ree () { grep -v '^=== jitter rule\|^RE SENTINEL\|^REFUSED instruct -- Operator +% -- an operand that is nothing\|^ *$' "$1" | tr '\n' '|'; }
@@ -1506,7 +1507,7 @@ while IFS='^' read -r _id _f _st _iv _rf; do
     fdRow "ruleExprT $_id compiled-only refusal lines (+% on nothing)" "$(grep -c '^REFUSED instruct -- Operator +% -- an operand that is nothing' "$T/re.$_id.c.e")" "$_rf" "0"
     _ofeq "ruleExprT $_id compiled = interpreted, stderr" "$(_ree "$T/re.$_id.c.e")" "$(_ree "$T/re.$_id.i.e")"
     _ofeq "ruleExprT $_id through the door: built 1 fired $_f" "$(grep -c "^=== jitter rule: EXPRESSIOn built 1 fired $_f ===" "$T/re.$_id.c.e")" "1"
-    _ofeq "ruleExprT $_id walk line: native 7 handed 2" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 7 handed 2 ===' "$T/re.$_id.c.e")" "1"
+    _ofeq "ruleExprT $_id walk line: native 8 handed 2" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 8 handed 2 ===' "$T/re.$_id.c.e")" "1"
 done < "$T/re.list"
 _ofeq "ruleExprT rows ran (8 of 8)" "$_ren" "8"
 else echo "  FAIL  ruleExprT MISSING"; fail=1; fi
@@ -9060,6 +9061,26 @@ kindRow "starHeldIfT new road reads what the old road reads, row for row" "$_shN
 kindRow "starHeldIfT new road by value, the declared holder (SH-1) and the declared two hops (SH-4): lines that read 1 0 1 0 7 0" "$(echo "$_shNew" | tr '|' '\n' | grep -c "^SH-[14] declared.* $_shStar\$" | tr -d ' ')" "2"
 kindRow "starHeldIfT MOVED: the declared holder pointed at another field reads that field's 9, old road / new road (a body does not keep what the holder held when it was built)" "$(_shBlk "SH MOVED OLD" "SH MOVED NEW" | grep -c 'read-star-plain 9 ' | tr -d ' ') $(_shBlk "SH MOVED NEW" "STARHELD SENTINEL" | grep -c 'read-star-plain 9 ' | tr -d ' ')" "1 1"
 kindRow "starHeldIfT nothing refused on either road" "$(grep -c '^REFUSED' "$T/sh.e" | tr -d ' ')" "0"
+#  ---- takesTwoT: AN OPERATOR WITH NOTHING ON ITS RIGHT REFUSES BY NAME, NEW ROAD ONLY (Tony's takes / leaves ruling 6, 2026-12-04; Clay's GO 1 of 2026-12-05; SEQ 844).
+#  sq = x *; and sq = x +; read 7 silently on both roads: the operator was dropped. On the new road (incant/kantGrammar EXPRESSIOn, takesTwo) each now
+#  refuses as "REFUSED <op> -- <op> takes two, it was given one" and its marked body does not build. The old road is pinned as it reads. TT-3 (sq = * x;)
+#  is a star read and does not refuse; TT-4 refused before and still does; TT-5 and TT-6 are controls; TT-7 (if x ==;) and TT-8 (sq =;) are caught by the
+#  same test. H7 (the takesTwo block out, committed first): the four refusal rows, the count row and the new-road value row go red.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip takesTwoT)" > "$T/tt" 2> "$T/tt.e"; _ttx=$?
+kindRow "takesTwoT runs" "$_ttx" "0"
+sentinel "takesTwoT sentinel" "$T/tt.e" "TAKESTWO SENTINEL"
+_ttBlk () { awk -v a="$1" -v b="$2" '$0 ~ "^"a" *$" {p=1; next} $0 ~ "^"b" *$" {p=0} p && /^(TT-[0-9] sq|REFUSED)/' "$T/tt.e" | sed 's/ *$//; s/ \[line [0-9]*\]$//' | tr '\n' '|'; }
+_ttOld=$(_ttBlk "TT OLD" "TT NEW"); _ttNew=$(_ttBlk "TT NEW" "TAKESTWO SENTINEL")
+kindRow "takesTwoT old road, pinned as it reads: x * and x + read 7 with nothing said, * x leaves no value, x * 3 4 and if x ==; refuse in the old road's words, sq =; leaves no value" "$_ttOld" "TT-1 sq 7|TT-2 sq 7|TT-3 sq sq|REFUSED x -- Operator * -- cannot apply to these operands|TT-5 sq 21|TT-6 sq 8|REFUSED x -- Operator == -- an operand that is nothing|TT-8 sq sq|"
+kindRow "takesTwoT old road says 'takes two' nowhere" "$(sed -n '/^TT OLD/,/^TT NEW/p' "$T/tt.e" | grep -c 'takes two' | tr -d ' ')" "0"
+_ttRef () { sed -n '/^TT NEW/,$p' "$T/tt.e" | sed 's/ *$//' | grep -cxF "REFUSED $1 -- $1 takes two, it was given one" | tr -d ' '; }
+kindRow "takesTwoT new road TT-1 sq = x *; refused by name: * takes two, it was given one" "$(_ttRef '*')" "1"
+kindRow "takesTwoT new road TT-2 sq = x +; refused by name: + takes two, it was given one" "$(_ttRef '+')" "1"
+kindRow "takesTwoT new road TT-7 if x ==; refused by name: == takes two, it was given one" "$(_ttRef '==')" "1"
+kindRow "takesTwoT new road TT-8 sq =; refused by name: = takes two, it was given one" "$(_ttRef '=')" "1"
+kindRow "takesTwoT 'takes two' is said four times in the run, no more" "$(grep -c 'takes two, it was given one' "$T/tt.e" | tr -d ' ')" "4"
+kindRow "takesTwoT new road, what ran: * x reads as on the old road (a star read, not refused), x * 3 4 refused as before, the controls read 21 and 8, and nothing of a refused body ran" "$(echo "$_ttNew" | tr '|' '\n' | grep -v 'takes two\|is marked newRoad' | grep . | tr '\n' '|')" "TT-3 sq sq|REFUSED * -- a list of adjacent operands is not built on the new road yet|TT-5 sq 21|TT-6 sq 8|"
+kindRow "takesTwoT new road: the five refused bodies say they do not build, by name (ttN1 ttN2 ttN4 ttN7 ttN8)" "$(grep -o 'REFUSED ttN[0-9] -- is marked newRoad, and its body does not build' "$T/tt.e" | awk '{print $2}' | tr '\n' ' ')" "ttN1 ttN2 ttN4 ttN7 ttN8 "
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
@@ -11057,9 +11078,14 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  row saw it: the refusal is on stderr and BN-3 / BN-4 read stdout). A capture or an action not in the bank fails this row by name.
 #  THE BANK, by fixture: baseN.err is baselineTestsNew's stderr (setFrame, twice: testSetFrame calls it twice; the fault is fixit
 #  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it);
-#  wu.e is warmupT's (wuBadFor, once, refused on purpose: WU-2 reads it; SEQ 818).
+#  wu.e is warmupT's (wuBadFor, once, refused on purpose: WU-2 reads it; SEQ 818); tt.e is takesTwoT's (five, refused on purpose: its own rows read them; SEQ 844).
 _nrBank='baseN.err setFrame 2
 nm.e nmBad 2
+tt.e ttN1 1
+tt.e ttN2 1
+tt.e ttN4 1
+tt.e ttN7 1
+tt.e ttN8 1
 wu.e wuBadFor 1'
 _nrGot="$(for _nf in "$T"/*; do [ -f "$_nf" ] || continue; grep -o 'REFUSED [A-Za-z0-9]* -- is marked newRoad, and its body does not build' "$_nf" 2>/dev/null | awk -v f="${_nf##*/}" '{c[$2]++} END {for (a in c) print f, a, c[a]}'; done | sort)"
 _nrNew="$(printf '%s\n' "$_nrGot" | grep -v '^$' | while IFS= read -r _nl; do printf '%s\n' "$_nrBank" | grep -qxF "$_nl" || echo "$_nl"; done)"

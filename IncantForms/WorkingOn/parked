@@ -28,17 +28,6 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
    refuse by name? Clay's lean: refuse by name (the explicit spelling, argument.taG, is the better one). Fixit
    newRoadBareTagInFor stays open and now covers both cases. Line 133 was respelled meanwhile (Tony, 2026-11-29).
 
-HANDOFF, Clay to Clay, 2026-12-05 08:25 (Tony restarts Clay once Clod is going). IN FLIGHT: GO 1 in incant++ --
-   housekeeping (the bar's new entry, a tax form in kant; the takes / leaves rulings copied in as RULED; a
-   trigDO fixit) and THE REFUSAL (`sq = x *;` refuses by name, new road only) on a branch for Tony's buy.
-   NEXT, YOURS TO WRITE while Clod works: THE isQUERY RECON dispatch (read-only), ahead of group 10 by Tony's yes
-   of 08:19. Write it from THE QUERY DESIGN AS IT STANDS below: a to k and open 4 are RULED; open 7 (attributes
-   that have members, and members posing as attributes as in forms) is the live design issue Tony raised this
-   morning -- talk it through with him first, with forms examples. The heart of the recon is open 2: setParse
-   installing parseAction with its argument filled in (Tony's idea). After the recon: group 10 (the picks).
-   Weekend: the gym order goes after the AFTERNOON shutdown.
-   Delete this note once read.
-
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
@@ -92,8 +81,56 @@ OPEN, FOR THE RECON:
       first thought, not a lean yet: a term names a child BY TAG wherever it sits (attribute or member), and a
       term that is itself a query is matched against that child's own children; "any member matching qButton"
       is the other reading and needs its own spelling. For the recon to lay out with forms examples.
+      RULED BY TONY 2026-12-05 08:36: "Best for query to handle attributes in whatever flavor they come in."
+      So a term finds its child BY TAG, attribute or member alike; a query does not say which of the two it means.
+      Still for the recon: a term that is itself a query matched against that child's own children (case i), and
+      whether "any member matching qButton" is wanted at all and how it would be said.
+      RULED BY TONY 2026-12-05 08:42 ("I go with your lean"): when a tag is there more than once (an attribute and
+      a member, or two members), a term is satisfied by ANY child with that tag: each is tried until one passes
+      the term's value check or its inner query. Not first-found-wins.
 ALSO FROM SEQ 843, not query design: operateMethod and ruleMethod read as having jitEmitter's stale-name hole
    (not measured); trigDO dies about 1 run in 300 on a bus error in checkSkip (HPDL ground; wants a fixit).
+
+DISPATCH (kant topic): isQuery, first cut -- a read-only recon
+From Clay, 2026-12-05 08:40. Next after GO 1's report, ahead of group 10 (Tony, 08:19). SEQ assigned by Clod.
+APPROVED BY TONY 2026-12-05 08:41 ("isQuery recon good to go"). MOVED TO GO ORDERS 2026-12-05 09:00 (GO 1 in
+   incant++); the copy there is the order, and this text is deleted at the next trim.
+Read-only: no build, no branch, no cure. Into docs/isQueryRecon.md. Which grammar and where: say for each item
+   whether it lies on incant/grammar, kantGrammar or both, and whether at top level, in an action body, in a form.
+RULED, the frame (THE QUERY DESIGN AS IT STANDS, above: a to k, open 4, and open 7 as ruled 08:36): a query is
+   defined like a rule (qTest isQuery compareTier irWIDE?;), takes the rule's path (a generated parse body, a
+   matcher set in setParse, no guard sets), and hands back a flat list of the source fields that match. A term
+   finds its child by tag, attribute or member alike. A term may be an accessor (slot words). The mark isQuery
+   leaves is an attribute, not a flag.
+1. THE RULE PATH, WALKED FOR A QUERY: from the define line to a matcher being called, each step a rule takes
+   today (aCTionDefinE, the bootstrap included; generateParse; setParse; ensureGuard), and for each: a query wants
+   it as is, wants it changed, or does not want it. Guard sets first. Say exactly what isQuery would set and leave.
+2. THE HEART: how setParse installs a matcher written in kant. Tony's idea: setParse installs the C++ parseAction
+   it already hands out, with its argument filled in, and that fires the kant matcher. Measure: what parseAction
+   is handed today and by whom; how a query term would name its matcher; how the term and the candidate in hand
+   reach the kant action; what it hands back and how the generated body reads that as matched or not. Say whether
+   it needs any C++, and the one line on why kant cannot do it if so.
+3. min / max: the read accessor for a term's modifier (? + *), foreseen as the one new piece of C++. Is there a
+   way to read them today? The leaf must honour min (ruling g).
+4. BY TAG, ATTRIBUTE OR MEMBER ALIKE (ruled 08:36), with forms examples from firstLight and tabForm: how a kant
+   matcher finds a child by tag in both places today (the spellings, both roads); what it finds when the tag is
+   there twice (an attribute and a member, or two members); the cost on a field with many members.
+   RULED 08:42: a term is satisfied by ANY child with that tag, each tried until one passes its value check or
+   inner query. Say how a kant matcher walks every child with a given tag today, and what that needs.
+5. A TERM THAT IS ITSELF A QUERY: matched against the child's own children, as a rule term that is a rule is.
+   Show it on a form field holding fields. With a flat result, where the inner matches go (Clay: nowhere; run the
+   inner query on the hit). Say whether "any member matching qButton" has a natural spelling or is a second thing.
+6. SLOT WORDS (ruled: the matcher asks the field): which accessors answer for jitEmitter, operateMethod and
+   ruleMethod today, and which are missing.
+7. incant/kantInKant's matcher and scratch's runQuery against rulings g, i, j, k: what each already does, what
+   each must change. Read only; change neither.
+8. What kant lacked while you looked (add to kantInKant's What Kant Lacks list in the report, not the file).
+HOUSEKEEPING, in this order's commit: file the gap filler of 2026-12-05 08:39 (Docketed notes, below: saving what
+   the jitter makes) as its note asks, and put Tony's standing line on gap fillers beside the docket rule in CLAUDE.md.
+NOT IN THIS RECON: properties (open 5); shared variables; stopping early.
+CLOSE WITH: what Tony must rule before a first build (each one sentence); the smallest first stroke that shows
+   qTest matching on a real source; C++ lines expected; kant lines expected.
+REPORT: one plain line first; your PAUSE / CONTINUE line.
 
 RULINGS FOR THE EDITING BUILD (Tony, 2026-12-01 16:14, "yes on your leanings", on Clod's SEQ 820 recon,
    docs/formEditRecon.md). NOT BUILT; for the dispatch that opens the editing build. Clod: copy into the recon as RULED.
@@ -448,6 +485,26 @@ Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-fill
 /*******************************************************************************
     Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
 *******************************************************************************/
+DOCKETED, 2026-12-05 08:39 (no SEQ, no branch: nothing built, nothing measured). A GAP FILLER: SAVING WHAT THE JITTER MAKES.
+TONY'S WORDS (2026-12-05 08:31): "Clods speed estimates on jitting: does it take into account saving the LLVM IR code
+   jitting generates and the firing up a jitted action from that IR? Or does it assume we go thru the whole jitting
+   process every time we fire up incant on an incantation?" And 08:39, the standing part: "the fitting in stuff
+   should be treated as docket gap filler and fit in when we can, decision as to when to be made whenever we are
+   figuring out what to do next."
+WHAT IS KNOWN (measured, SEQ 835, docs/mixedIfRecon.md): nothing is saved between runs; the door costs 673 ms once
+   per run (kind pass 393, LLVM about 175, writing the text about 25, loading the jitter 20, not placed about 60).
+   Once compiled the bodies save nothing measurable on firstLight, and kantJit ships off.
+CLAY'S READING, NOT MEASURED: saving the IR text skips the kind pass and the writing (about 420 ms) and still pays
+   LLVM at each launch; saving the machine code is a further step through the C++ door. The text names its helpers
+   and holds no addresses, which is what lets it be kept.
+OPEN: what makes a saved text stale (the body's source, the operator lines in incant/setup, the jitter itself);
+   whether a compiled body needs the kind pass's marks at run time; where a saved text lives. It earns its place
+   when the door stays on, that is when the old C++ JIT retires. A read-only recon first.
+TO FILE (Clod, at your next commit; Clay does not write the topic files while you are on a branch): one DOCKETED
+   line in Topics/kant's plan and its name on the shared page's DOCKETED line.
+STANDING (Tony, 08:39): an idea that is to be fitted in is a docket gap filler; when it is taken is decided
+   whenever what to do next is being decided, never ahead of work in flight.
+
 DOCKETED, 2026-12-04 morning (no SEQ of their own, no branch: nothing built, nothing measured). THREE KANT ITEMS.
 TONY'S WORDS (2026-12-03 16:15, on Clay's list of the three and their order): "sounds good". For the third
    (2026-12-02, at the bar): start with a flag used but not used much.
