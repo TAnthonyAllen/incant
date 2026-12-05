@@ -1,0 +1,59 @@
+Start();
+include(utilities);
+search reset stack Grokking;
+search GroupFields Utilities list;
+register(CloseFileLastCrash);
+define
+    cfDone = 0;
+    cfBuf buffer;
+    cfBufB buffer;
+    cfLast code={
+        printTO(cfBuf);
+        print "closeFileLastCrash line":;
+        printTO(0);
+        cfBuf modedOP "/dev/null";
+        closeFile(cfBuf);
+    };
+    cfThen code={
+        printTO(cfBufB);
+        print "closeFileLastCrash line":;
+        printTO(0);
+        cfBufB modedOP "/dev/null";
+        closeFile(cfBufB);
+        cfDone = 1;
+    };
+    ;
+cerr "closeFileLastCrash -- closeFile as an action's LAST statement ends the run (exit 139); with any statement after it, it runs.":;
+cerr "PIN the control first, closeFile with a statement after it (wanted: CONTROL ran):":;
+cfThen();
+cerr "    CONTROL ran, cfDone " cfDone:;
+cerr "PIN closeFile last (wanted: LAST ran; read 2026-12-05: the run dies here, exit 139, and the sentinel never prints):":;
+fixCloseFileLastCrashHere = 0;
+cfLast();
+cerr "    LAST ran":;
+cerr "CF SENTINEL":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-05 afternoon, item 3: "A FIXIT, your lane ... File it; no cure."; SEQ 847)
+
+closeFileLastCrash -- found at SEQ 846 (2026-12-05, docs/jitSaveRecon.md section 7) while writing a body's IR text to a
+file from kant. Measured (kant, old road; the fault is in C++): an action whose LAST statement is closeFile(buf) ends the
+run at exit 139 when the action returns; the file is written whole first. The same action with any statement after the
+closeFile runs and returns. The control above is that second shape, on its own buffer, and it runs first.
+
+READ, NOT MEASURED: closeFile is the one registered command whose extern returns int (GroupActions.rtn:90;
+`extern "C" int closeFile(GroupItem *bufField)`). CLAUDE.md bear-trap 33: a command's return is taken as a GroupItem
+pointer, so an int is read as a pointer by whatever uses the statement's value, and an action's last statement is its
+value. At a file's top level the value is not used (incant/pop/printFamily calls it there and runs).
+
+This file writes to /dev/null, so it leaves nothing behind.
+
+NEXT: BEST GUESS -- not a recommendation.
+  (a) closeFile returns GroupItem (trueResult when the close worked, null or a refusal when it did not) and prints
+      nothing new (grade: likely, from bear-trap 33 and the census there that no other command returned int; promoted
+      if a debug run stops with the bad pointer equal to closeFile's int; killed if the fault is inside
+      getBuffer()->closeFile() itself, which the passing control argues against).
+  What would settle it: lldb on this file, bt at the fault.
+  Taken: both PIN lines print their "ran" line and CF SENTINEL prints, exit 0. Not taken: exit 139 after the second PIN.
