@@ -32,3 +32,7 @@ NEXT: BEST GUESS -- not a recommendation.
   What would settle it: run the loop above under lldb with a breakpoint on the bus error, or under a guard-page
   allocator (MallocGuardEdges / libgmalloc), which should make every run die instead of one in 300.
   Taken: the loop above prints 0, and stays 0 under the guard-page allocator. Not taken: it prints 1 or 2 in 400.
+
+ADDED 2026-12-05 (seal 585): seen twice in one afternoon. The seal's first fleet run lost trigDO at exit 138 (three rows
+red beyond the bank: runs, sentinel, stop() never fired); forty runs of trigDO alone straight after lost 1; the fleet
+rerun was clean. Two in about 42 runs is a small sample, but it is not 1 in 300. Not chased.
