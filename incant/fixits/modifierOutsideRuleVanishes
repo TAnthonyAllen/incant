@@ -1,0 +1,42 @@
+Start();
+include(unitTests);
+include(utilities);
+search UnitTests Utilities;
+registry(ModifierOutsideRule);
+define
+    moPlain compareTier irWIDE;
+    moOpt compareTier irWIDE?;
+    moPlus compareTier+ irWIDE;
+    moStar compareTier irWIDE*;
+    ;
+cerr "modifierOutsideRuleVanishes -- a ? + or * on a term outside a rule is taken by the define and leaves nothing, silently.":;
+cerr "PIN the four definitions print the same (wanted: the modifier kept where it can be read, or a refusal by name):":;
+fixModifierOutsideRuleVanishesHere = 0;
+cerr "MO SENTINEL":;
+printDefinition(moPlain);
+printDefinition(moOpt);
+printDefinition(moPlus);
+printDefinition(moStar);
+stop();
+
+LANE:  kant
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-05, at the buy of isquery-first: "a fixit ... no cure"; cured when modifiers are built; SEQ 848)
+
+modifierOutsideRuleVanishes -- measured 2026-12-05 (kant, define time, incant/grammar; SEQ 845 section 3 and SEQ 848):
+in an ordinary registry `moOpt compareTier irWIDE?;` defines moOpt with the two plain attributes compareTier and irWIDE.
+The ? is taken without a word; printDefinition, listLengtH, the subscript and every accessor read the same as for
+moPlain. The same for + and *. On a rule's term the define keeps the modifier in the term's rule stuff (min and max),
+which no accessor reads either (docs/isQueryRecon.md section 3).
+
+WHY IT MATTERS NOW: a query's terms are plain attributes (isQuery, first build, incant/query), so `qTest isQuery
+compareTier irWIDE?;` reads as a query whose irWIDE is REQUIRED and nothing says so. Pinned as read: incant/pop/queryT
+QT-Sd1, QT-Sd2, QT-Sd3 (each finds the six of the plain query).
+
+The four definitions print on stdout after the sentinel (a print before a stop is lost otherwise).
+
+NEXT: RULED -- nothing here is applicable yet.
+  The shape: modifiers on a query's terms are their own stroke, with their read accessor (Tony, 2026-12-05 15:20,
+  the recon's ruling 2). The gate: whether parse generation gets a second generator for queries (Tony, 15:25; his
+  lean is two, kept simple). Until that build lands a modifier outside a rule stays silent, by ruling not cured here.
+  Taken: the three modified definitions print their modifier, or each refuses by name. Not taken: four lines alike.

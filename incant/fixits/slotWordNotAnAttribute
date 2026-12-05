@@ -39,3 +39,13 @@ NEXT: OPEN -- it needs a ruling before a build. Three ways, none picked:
   (c) leave it: say in the query notes that command words cannot be query terms.
   Taken (a): PIN 1 lists compareTier and jitEmitter; PIN 2 lists four. Not taken (today): PIN 1 and PIN 2 list
   compareTier (and irWIDE) only, and PIN 1 is preceded by the "expected an emitter name" line.
+
+ADDED 2026-12-05 (SEQ 848, isQuery first build; Tony at the buy: add it here, no cure). ON A QUERY'S DEFINE LINE (kant, measured):
+    3. `qEmit isQuery compareTier jitEmitter=jitEmitNE;` -- the word is run and not kept, and nothing kant can read is
+       left (isOperatoR 0, isMethoD 0, hasNewParsE 0), so the query matches on compareTier alone (8 operators) and
+       NOTHING SAYS SO. Pinned as read: incant/pop/queryT QT-Sb4. operateMethod=, ruleMethod= and parseAction= can be
+       seen (isOperatoR; isMethoD; isMethoD with hasNewParsE) and querySigns refuses each by name (QT-Sb1 to QT-Sb3).
+    4. `qRule isQuery compareTier ruleMethod=opEQ;` and the same with parseAction= MAKE THE QUERY A METHOD: naming it
+       at a file's top level (qtRun(qRule); or cerr qRule.isMethoD) calls opEQ and the run dies, exit 139, nothing
+       said. Held in a request (query:=qRule, in a define) it is not called, and runQuery refuses it by name.
+

@@ -55,3 +55,11 @@ WAS: OPEN
   The measurement that would say: whether describe's action, or show, reads Utilities' describe value anywhere
   (if not, the forms exposure is cosmetic); then where a define binds an attribute to an existing field.
   Taken: dwField orig, describe untouched. Not taken (today): the PIN line.
+
+ADDED 2026-12-05 (SEQ 848, isQuery first build; Tony at the buy: add it here, no cure; THE REQUEST'S NAMES STAY AS RULED).
+A REQUEST'S query:= OR source:= IS THIS SHAPE (kant, define time, measured): `r1 query:=qOp source:=Operators;` with a
+field named query on the search list makes r1's query attribute THAT field. While incant/query's entry in fILEs was
+named query, three requests defined one after another all held the last query named (qParse); with the entry renamed
+queryFile each held its own. So a user's own field named query or source, on the search list when a request is
+defined, is shared by every request and the last define wins, silently. incant/query's notes say so (Mind).
+
