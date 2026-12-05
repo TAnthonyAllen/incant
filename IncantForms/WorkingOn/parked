@@ -34,9 +34,14 @@ HANDOFF, Clay to Clay, 2026-12-05 09:16 (Tony is at a family breakfast from 09:3
    08:36; any child with the tag may satisfy a term, 08:42) and the recon's ruling 1 (route B, no C++, 09:15).
    WAITING ON TONY, to take one at a time when he is back: the recon's rulings 2 to 8. Then the first-stroke
    dispatch (route B, no modifiers, about 70 lines of kant), then group 10.
-   IN FLIGHT: GO 1 in incant++, the save / restore recon (docs/jitSaveRecon.md), read-only, then Clod's SHUTDOWN
-   seal. Read his report in Clod response first. Tony is curious how route B is implemented: show him the
-   generated body ({ return qm(*qmQ[1]) && qm(*qmQ[2]); }) in plain words.
+   DONE AND SEALED (584, SHUTDOWN, 09:58): the save / restore recon, SEQ 846, docs/jitSaveRecon.md. Read by Clay.
+   It works (32 of 32 restored from saved text, launch cost 786 -> 233 ms) but a stale text answers wrong
+   silently, and kant cannot yet ask whether a file is there. Clod and Clay: do not build now; it stays docketed.
+   Its eight rulings wait only if Tony takes it up. FOR THE NEXT ORDER'S HOUSEKEEPING: a fixit for closeFile as
+   an action's last statement (a crash); the Topics/kant trim Clod proposed (4 digest lines; the plan's bought
+   groups folded for the other 3 -- contents are Clay's and Clod's call, Tony 2026-11-21).
+   Tony is curious how route B is implemented: show him the generated body
+   ({ return qm(*qmQ[1]) && qm(*qmQ[2]); }) in plain words, from Clod's probe.
    Weekend: the gym order goes after the AFTERNOON shutdown. Delete this note once read.
 
 /*******************************************************************************
@@ -56,6 +61,9 @@ SETTLED BY TONY THIS AFTERNOON (his words or his yes; nothing built on them yet)
       CHANGED BY TONY 2026-12-05 09:15, on SEQ 845 (docs/isQueryRecon.md, ruling 1 of its eight): ROUTE B. The
       generated body names the kant matcher itself; no matcher set in setParse through parseAction, no C++.
       "I agree with you on the no C++ way and am curious to see how it is implemented." Rulings 2 to 8 wait.
+   THE RECON'S RULINGS 2 TO 8 (docs/isQueryRecon.md, its foot), as Tony rules them, 2026-12-05 afternoon:
+      2. RULED 15:20 ("I agree with your lean"): the first build comes WITHOUT ? + *; every term is required.
+         Modifiers are the stroke after it, with their accessor (about 20 lines of C++).
    c. THE RESULT is a simple list of the source fields that match (Tony's scratch cut; Clod agrees).
    d. A NESTED QUERY LOOKS LIKE A QUERY. With (a) a term that is itself a query is what a rule term that is itself
       a rule already is; scratch's queryNested (broken as it stands) is rewritten to that.
@@ -518,6 +526,17 @@ TO FILE (Clod, at your next commit; Clay does not write the topic files while yo
    line in Topics/kant's plan and its name on the shared page's DOCKETED line.
 STANDING (Tony, 08:39): an idea that is to be fitted in is a docket gap filler; when it is taken is decided
    whenever what to do next is being decided, never ahead of work in flight.
+ITS RECON IS DONE (SEQ 846, seal 584, docs/jitSaveRecon.md): the text restores, 32 of 32; launch cost 786 -> 233 ms;
+   a stale text answers wrong without a word, so the staleness check is the real work; eight rulings at its foot.
+   Clod and Clay: not built now. It stays docketed.
+ADDED TO THE DOCKET (Tony, 2026-12-05 10:01), the second half, SAVING THE MACHINE CODE: "I am curious about the
+   saving machine code option (45 lines of C++ is no biggie considering we have lots of C++ to trim). Not a right
+   now thing but add it to the jitter docket."
+   WHAT IS KNOWN (SEQ 846, read not built): about 40 to 45 lines of C++ through the door; it would take out the
+   about 200 ms LLVM still spends on a saved text. Not measured: what is left of the launch cost then.
+   OPEN: LLVM's object cache or an object file a body; the same staleness key as the text, plus the binary and
+   the LLVM version; whether it is built with the text stroke or after it.
+   TO FILE (Clod, at your next commit): name it on the same DOCKETED line in Topics/kant's plan and on the shared page.
 
 DOCKETED, 2026-12-04 morning (no SEQ of their own, no branch: nothing built, nothing measured). THREE KANT ITEMS.
 TONY'S WORDS (2026-12-03 16:15, on Clay's list of the three and their order): "sounds good". For the third
