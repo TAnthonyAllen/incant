@@ -28,6 +28,17 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
    refuse by name? Clay's lean: refuse by name (the explicit spelling, argument.taG, is the better one). Fixit
    newRoadBareTagInFor stays open and now covers both cases. Line 133 was respelled meanwhile (Tony, 2026-11-29).
 
+HANDOFF, Clay to Clay, 2026-12-05 09:16 (Tony is at a family breakfast from 09:30; this may be read after a restart).
+   SEALED: 583, takes-refusal bought (`sq = * x;` stays a lawful read). DONE: the isQuery recon, SEQ 845,
+   docs/isQueryRecon.md. RULED since the record below was written: open 7 (by tag, attribute or member alike,
+   08:36; any child with the tag may satisfy a term, 08:42) and the recon's ruling 1 (route B, no C++, 09:15).
+   WAITING ON TONY, to take one at a time when he is back: the recon's rulings 2 to 8. Then the first-stroke
+   dispatch (route B, no modifiers, about 70 lines of kant), then group 10.
+   IN FLIGHT: GO 1 in incant++, the save / restore recon (docs/jitSaveRecon.md), read-only, then Clod's SHUTDOWN
+   seal. Read his report in Clod response first. Tony is curious how route B is implemented: show him the
+   generated body ({ return qm(*qmQ[1]) && qm(*qmQ[2]); }) in plain words.
+   Weekend: the gym order goes after the AFTERNOON shutdown. Delete this note once read.
+
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
@@ -42,6 +53,9 @@ SETTLED BY TONY THIS AFTERNOON (his words or his yes; nothing built on them yet)
       across=* and down=2 are attribute values, not modifiers, and are not part of this.
    b. A query takes the rule's path: it needs the GENERATED PARSE BODY and A MATCHER SET IN setParse. It does not
       need guard sets ("runQuery ... dont worry about no stinking guardSets").
+      CHANGED BY TONY 2026-12-05 09:15, on SEQ 845 (docs/isQueryRecon.md, ruling 1 of its eight): ROUTE B. The
+      generated body names the kant matcher itself; no matcher set in setParse through parseAction, no C++.
+      "I agree with you on the no C++ way and am curious to see how it is implemented." Rulings 2 to 8 wait.
    c. THE RESULT is a simple list of the source fields that match (Tony's scratch cut; Clod agrees).
    d. A NESTED QUERY LOOKS LIKE A QUERY. With (a) a term that is itself a query is what a rule term that is itself
       a rule already is; scratch's queryNested (broken as it stands) is rewritten to that.
