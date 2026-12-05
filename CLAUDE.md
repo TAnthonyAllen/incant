@@ -3553,6 +3553,8 @@ Naming one is not acting on it: a parked dispatch is still a draft until Tony fo
 (d) It becomes work only when Tony agrees a dispatch for it (Clay then moves it to Go orders).
 **A docketed item never interrupts the work in flight.** First use: the typesetting show form (`Topics/typesetting`, plan 9).
 
+⚠⚠ **AN IDEA THAT IS TO BE FITTED IN IS A DOCKET GAP FILLER. Tony, standing, 2026-12-05 08:39.** It is docketed as above and marked a gap filler; when it is taken is decided whenever what to do next is being decided, never ahead of work in flight. First use: saving what the jitter makes (`Topics/kant`, plan).
+
 ⚠⚠ **A FORWARDED DISPATCH RULES EXACTLY WHAT ITS `RULINGS` BLOCK SAYS. Tony, standing, 2026-09-28.**
 Every dispatch opens with a `RULINGS` block, **one ruling per line**. **Nothing in the body counts as
 ruled unless it is listed there**, and `RULINGS: none` means the dispatch rules nothing. Tony edits a
