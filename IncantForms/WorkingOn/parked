@@ -93,8 +93,8 @@ ALSO FROM SEQ 843, not query design: operateMethod and ruleMethod read as having
 
 DISPATCH (kant topic): isQuery, first cut -- a read-only recon
 From Clay, 2026-12-05 08:40. Next after GO 1's report, ahead of group 10 (Tony, 08:19). SEQ assigned by Clod.
-APPROVED BY TONY 2026-12-05 08:41 ("isQuery recon good to go"). Clay moves it to Go orders at GO 1's report.
-HOLD -- PARKED until then. DO NOT START from here. Its being here is not a go.
+APPROVED BY TONY 2026-12-05 08:41 ("isQuery recon good to go"). MOVED TO GO ORDERS 2026-12-05 09:00 (GO 1 in
+   incant++); the copy there is the order, and this text is deleted at the next trim.
 Read-only: no build, no branch, no cure. Into docs/isQueryRecon.md. Which grammar and where: say for each item
    whether it lies on incant/grammar, kantGrammar or both, and whether at top level, in an action body, in a form.
 RULED, the frame (THE QUERY DESIGN AS IT STANDS, above: a to k, open 4, and open 7 as ruled 08:36): a query is
