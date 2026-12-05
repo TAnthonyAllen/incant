@@ -1,0 +1,157 @@
+if loadedFiles["queryFile"];   bail();
+registry(Utilities);
+define
+    queryAt;
+    queryNow;
+    queryN = 0;
+    queryKey;
+    queryReq owner source result;
+    queryBuf buffer;
+    querySigns newRoad code={
+        qsQ = argument.taG;
+        qsN = 0;
+        qsTerms = 0;
+        qsMark = 0;
+        qsBad = 0;
+        if argument =< "CodE";
+            cerr "REFUSED" qsQ "-- a query's action (its code) is not built yet":;
+            qsBad = 1;
+        qsSlot = "none";
+        if argument.isMethoD == 1;      qsSlot = "ruleMethod";
+        if argument.hasNewParsE == 1;   qsSlot = "parseAction";
+        if argument.isOperatoR == 1;    qsSlot = "operateMethod";
+        if qsSlot != "none";
+            cerr "REFUSED" qsQ "-- it carries the slot word" qsSlot "-- slot words in a query are not built yet":;
+            qsBad = 1;
+        for grup in argument;
+            qsN += 1;
+            qsT := *grup.taG;
+            if *qsT == "isQuery";
+                qsMark = 1;
+                continue;
+            qsTerms += 1;
+            qsM := *grup.isMembeR;
+            if *qsM != 0;
+                cerr "REFUSED" qsQ "-- term" qsT "is written as a member; nested terms are not built yet":;
+                qsBad = 1;
+                continue;
+            qsK := *grup.listLengtH;
+            if *qsK != 0;
+                cerr "REFUSED" qsQ "-- term" qsT "has terms of its own; nested terms are not built yet":;
+                qsBad = 1;
+        if qsMark == 0;
+            cerr "REFUSED" qsQ "-- it is not a query: it carries no isQuery mark":;
+            return 0;
+        if qsTerms == 0;
+            cerr "REFUSED" qsQ "-- a query with no terms would match everything":;
+            return 0;
+        if qsBad == 1;  return 0;
+        return qsN;
+        };
+    queryBuild newRoad code={
+        reset(queryBuf);
+        printTO(queryBuf);
+        print $"{ return queryLeaf(*queryNow[1])"$;
+        qbI = 1;
+        while qbI < queryN;
+            qbI += 1;
+            print $" && queryLeaf(*queryNow[" qbI "])"$;
+        print $"; }"$;
+        printTO(0);
+        qbSrc = string $queryBuf$;
+        qbC := new(queryKey);
+        queryReq.owner  := *qbC;
+        queryReq.source := qbSrc;
+        if compileIn(queryReq);
+            qbBlk = queryReq.result;
+            *qbBlk :. noPrinT;
+            *qbC :. isActioN;
+            *qbC +< *qbBlk;
+            argument +< *qbC;
+        };
+    queryLeaf newRoad code={
+        qlA := argument;
+        qlTag := *qlA.taG;
+        if *qlTag == "isQuery";     return 1;
+        qlWant := *qlA.datA;
+        for grup in queryAt;
+            qlT := *grup.taG;
+            if *qlT != *qlTag;      continue;
+            if *qlWant == 0;        return 1;
+            qlHas := *grup.datA;
+            if *qlHas == 0;         continue;
+            if *grup == *qlA;       return 1;
+        return 0;
+        };
+    runQuery newRoad code={
+        rqR := argument;
+        rqQh := *rqR["query"];
+        rqSh := *rqR["source"];
+        rqOut := new("result");
+        if rqQh.isGrouP == 0;
+            cerr "REFUSED runQuery -- the request" argument.taG "holds no query (query:=)":;
+            return *rqOut;
+        if rqSh.isGrouP == 0;
+            cerr "REFUSED runQuery -- the request" argument.taG "holds no source (source:=)":;
+            return *rqOut;
+        rqQ := **rqQh;
+        rqS := **rqSh;
+        queryN = querySigns(*rqQ);
+        if queryN == 0;     return *rqOut;
+        queryNow := *rqQ;
+        queryKey = string $"queryBody" queryN$;
+        rqB := *rqQ =< queryKey;
+        if rqB.isGrouP == 0;
+            queryBuild(*rqQ);
+            rqB := *rqQ =< queryKey;
+        for grup in rqS;
+            rqM := *grup.isMembeR;
+            if *rqM == 0;           continue;
+            queryAt := *grup;
+            if *rqB();  *rqOut +/ *grup;
+        return *rqOut;
+        };
+    ;
+loadedFiles +% new("queryFile");
+bail();
+
+query -- isQuery, the first build (SEQ 848, 2026-12-05; Tony's rulings of that day, IncantForms/WorkingOn/parked, THE QUERY
+DESIGN). Flat queries only, kant only. Fixture incant/pop/queryT; to walk it, IncantForms/WorkingOn/queryFirst.
+
+What Is A Query
+    A field in an ordinary registry that carries the attribute isQuery. Its other attributes are its TERMS, every one
+    required:   qTest isQuery compareTier irWIDE;
+    A term with no value asks that the candidate has a child of that tag. A term with a value asks for a child of that
+    tag that HAS a value, and an equal one. Any child will do, attribute or member, each tried until one passes.
+
+Usage
+    include(queryFile); after utilities, with Utilities on the search list (the four actions live in Utilities).
+    myReq query:=qTest source:=Operators;         a request holds the query and the source
+    r := runQuery(myReq);                         in a body; at a file's top level write r = runQuery(myReq); r declared
+    for e in r;                                   walks the matches
+    The result is a new field, result, with one member a match. A member is a second face of the source field (its own
+    field, the source field's body), so its tag, value and children ARE the source's, and the source keeps its field and
+    its parent. Nothing matched, or a refusal: result has no members and a for over it is quiet.
+
+How It Works
+    runQuery    checks the request, has querySigns look the query over, builds its body if it has none for this many
+                children, then for each MEMBER of the source (its attributes are not candidates) puts it in queryAt and calls the body.
+    queryBuild  writes { return queryLeaf(*queryNow[1]) && queryLeaf(*queryNow[2]) ...; }, one call a child of the
+                query, compiles it (compileIn, on incant/grammar) and keeps it on the query as the property
+                queryBody<children>. The text depends only on how many children the query has, and the leaf reads
+                the term when it runs, so a query redefined (a define of the same name ADDS attributes) gets a new
+                body for its new count and no kept body can answer for the wrong terms.
+    queryLeaf   one term (its argument) against the candidate in queryAt. The isQuery mark answers true.
+    querySigns  the refusals, each by name, every run: no mark; no terms; a term written as a member; a term with
+                children of its own; operateMethod, ruleMethod or parseAction on the define line; code={ }.
+    All four are marked newRoad: their bodies are read on incant/kantGrammar.
+
+Not Built, And What Says So
+    nested terms, slot words, a query's action: querySigns refuses each by name.
+    ? + * on a term: the define takes the modifier and leaves nothing kant can read, so the term is simply required
+        and NOTHING SAYS SO. Pinned as read (queryT QT-Sd); for a ruling.
+    jitEmitter=name on the define line: run and not kept, nothing kant can read; pinned as read (QT-Sb4).
+
+Mind
+    A request's attributes are query and source. A define line's attribute whose name is already a field on the search
+    list is that field: two requests then share it. That is why this file is queryFile in fILEs and not query.

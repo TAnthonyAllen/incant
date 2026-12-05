@@ -1,0 +1,175 @@
+Start();
+include(unitTests);
+include(utilities);
+registry(fILEs);
+define
+    firstLightFile File='IncantForms/Windows/firstLight';
+    ;
+include(styles);
+search cOLOr fONTs sTYLEs;
+include(firstLightFile);
+include(queryFile);
+search UnitTests Utilities FORMs;
+registry(QuerySrc);
+define
+    c1 kind="blue";
+    c2 kind;
+    c3 kind="red";
+    c4 other=1
+        kind="blue";
+    c5 kind="red"
+        kind="blue";
+    c6 other=2;
+    ;
+registry(QueryT);
+define
+    qTest isQuery compareTier irWIDE;
+    qNone isQuery compareTier irWIDE="zzz";
+    qAdd isQuery irCOUNT="add i32";
+    qKind isQuery kind="blue";
+    qAny isQuery kind;
+    qOk isQuery ok;
+    qRe isQuery compareTier;
+    qMember isQuery compareTier
+        inner;
+    qNested isQuery compareTier irWIDE;
+    qDeep;
+    qOp isQuery compareTier operateMethod=opEQ;
+    qRule isQuery compareTier ruleMethod=opEQ;
+    qParse isQuery compareTier parseAction=opEQ;
+    qEmit isQuery compareTier jitEmitter=jitEmitNE;
+    qCode isQuery compareTier code={ cerr "QT FIRED -- a query's code ran":; };
+    qOpt isQuery compareTier irWIDE?;
+    qPlus isQuery compareTier+ irWIDE;
+    qStar isQuery compareTier irWIDE*;
+    qNoMark compareTier irWIDE;
+    qNoTerms isQuery;
+    qNoList = 3;
+    qSrcA att other=1
+        m1 kind="blue";
+    qKidBox
+        kind="blue";
+    qtGive code={
+        qtK := qKidBox["kind"];
+        qSrcA.att +% *qtK;
+        };
+    qtReq query:=qTest source:=Operators;
+    qtNoQuery source:=Operators;
+    qtNoSource query:=qTest;
+    qtTop;
+    qtShow code={
+        qtN = 0;
+        qtNames = ":";
+        for qtE in argument;
+            qtN += 1;
+            qtT := *qtE.taG;
+            qtNames = string $qtNames qtT ":"$;
+        return string $qtN qtNames$;
+        };
+    qtRun code={
+        qtReq.query := argument;
+        qtR := runQuery(qtReq);
+        return qtShow(*qtR);
+        };
+    qtHandTest code={
+        qtN = 0;
+        qtNames = ":";
+        for qtO in Operators;
+            qtA := *qtO["compareTier"];
+            qtB := *qtO["irWIDE"];
+            if *qtA;
+                if *qtB;
+                    qtN += 1;
+                    qtT := *qtO.taG;
+                    qtNames = string $qtNames qtT ":"$;
+        return string $qtN qtNames$;
+        };
+    qtHandAdd code={
+        qtN = 0;
+        qtNames = ":";
+        for qtO in Operators;
+            qtA := *qtO["irCOUNT"];
+            if *qtA;
+                qtV := *qtA.texT;
+                if *qtV == "add i32";
+                    qtN += 1;
+                    qtT := *qtO.taG;
+                    qtNames = string $qtNames qtT ":"$;
+        return string $qtN qtNames$;
+        };
+    qtBody code={
+        qtH := argument =< "queryBody";
+        return *qtH;
+        };
+    qtSame code={
+        qtB1 := qTest =< "queryBody3";
+        qtRun(qTest);
+        qtB2 := qTest =< "queryBody3";
+        qtS = 0;
+        if qtB1 == qtB2;    qtS = 1;
+        return string $qtS qtB2.isGrouP$;
+        };
+    qtRedefine code={
+        cerr "QT-R2 after the redefinition (irWIDE=zzz added) ->" qtRun(qRe):;
+        qtB1 := qRe =< "queryBody2";
+        qtB2 := qRe =< "queryBody4";
+        qtS = 0;
+        if qtB1 == qtB2;    qtS = 1;
+        cerr "QT-R3 qRe holds a body for two children and one for four (1 1), and they are one field (0) ->" qtB1.isGrouP qtB2.isGrouP qtS:;
+        cerr "QT-R4 run again after it ->" qtRun(qRe):;
+        };
+    ;
+define
+    qtRuleReq query:=qRule source:=Operators;
+    qtParseReq query:=qParse source:=Operators;
+    ;
+cerr "QT-1 qTest over Operators ->" qtRun(qTest):;
+cerr "QT-1h a hand loop asking both attributes ->" qtHandTest():;
+cerr "QT-1b qTest's generated body ->" string $queryBuf$:;
+cerr "QT-2 a valued term no operator has ->" qtRun(qNone):;
+cerr "QT-3 a valued term some have, irCOUNT=add i32 ->" qtRun(qAdd):;
+cerr "QT-3h a hand loop comparing the text ->" qtHandAdd():;
+qtReq.source := QuerySrc;
+cerr "QT-4 kind=blue over QuerySrc (c2 has the tag and no value; c3 another value; c4 as a member; c5 twice, the second passes) ->" qtRun(qKind):;
+cerr "QT-5 kind with no value: the child is there ->" qtRun(qAny):;
+qtGive();
+qtReq.source := qSrcA;
+cerr "QT-7 only a source's MEMBERS are candidates: att, an attribute of the source that holds kind=blue, is not tried; m1 is ->" qtRun(qKind):;
+qtReq.source := firstLight;
+cerr "QT-6 ok over firstLight's members (bar holds ok as a member) ->" qtRun(qOk):;
+qtReq.source := Operators;
+cerr "QT BLOCK B":;
+cerr "QT-B1 qTest run again keeps the body it built: the same field before and after (1), and it is there (1) ->" qtSame():;
+cerr "QT BLOCK R":;
+cerr "QT-R1 qRe before the redefinition ->" qtRun(qRe):;
+define
+    qRe isQuery irWIDE="zzz";
+    ;
+qtRedefine();
+cerr "QT SIGNS":;
+cerr "QT-Sa1 a term written as a member ->" qtRun(qMember):;
+qNested.irWIDE +% qDeep;
+cerr "QT-Sa2 a term with a term of its own ->" qtRun(qNested):;
+cerr "QT-Sb1 operateMethod= ->" qtRun(qOp):;
+cerr "QT-Sb2 ruleMethod= ->" qtShow(runQuery(qtRuleReq)):;
+cerr "QT-Sb3 parseAction= ->" qtShow(runQuery(qtParseReq)):;
+cerr "QT-Sb4 jitEmitter=, PINNED AS READ: the word is run and not kept, kant cannot see it, the query matches on its other term ->" qtRun(qEmit):;
+cerr "QT-Sc code= ->" qtRun(qCode):;
+cerr "QT-Sd1 irWIDE?, PINNED AS READ: the ? is taken and leaves nothing, the term is required ->" qtRun(qOpt):;
+cerr "QT-Sd2 compareTier+, PINNED AS READ ->" qtRun(qPlus):;
+cerr "QT-Sd3 irWIDE*, PINNED AS READ ->" qtRun(qStar):;
+cerr "QT ERRANT":;
+cerr "QT-E1 no isQuery mark ->" qtRun(qNoMark):;
+cerr "QT-E2 no terms ->" qtRun(qNoTerms):;
+cerr "QT-E3 a request with no query ->" qtShow(runQuery(qtNoQuery)):;
+cerr "QT-E4 a request with no source ->" qtShow(runQuery(qtNoSource)):;
+qtReq.source := qNoList;
+cerr "QT-E5 a source with no list: empty and quiet ->" qtRun(qTest):;
+qtReq.source := Operators;
+cerr "QT TOP":;
+qtReq.query := qTest;
+qtTop = runQuery(qtReq);
+cerr "QT-T1 runQuery called at the file's top level ->" qtShow(qtTop):;
+cerr "QT-T2 Operators is whole afterwards: its length, and >= still its own ->" Operators.listLengtH Operators[">="].parenT.taG:;
+cerr "QUERYT SENTINEL":;
+stop();
