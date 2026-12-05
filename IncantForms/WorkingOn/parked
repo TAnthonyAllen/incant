@@ -64,6 +64,33 @@ SETTLED BY TONY THIS AFTERNOON (his words or his yes; nothing built on them yet)
    THE RECON'S RULINGS 2 TO 8 (docs/isQueryRecon.md, its foot), as Tony rules them, 2026-12-05 afternoon:
       2. RULED 15:20 ("I agree with your lean"): the first build comes WITHOUT ? + *; every term is required.
          Modifiers are the stroke after it, with their accessor (about 20 lines of C++).
+      3. RULED 15:25 ("I agree with your lean"): for the first build isQuery is a PLAIN ATTRIBUTE MARK on a field
+         in an ordinary registry; it does not make the field a rule. Rule-or-not is not decided now.
+         TONY, 15:25: "adding modifiers to query attributes can wait until we decide whether or not parse
+         generation has two branches: one for rules; another for queries (my lean: two parse generate methods
+         kept simple better than trying to do two things in one, altho we can consider that too if it does not
+         look too complexifying." So the modifiers stroke waits on that decision; his lean is two generators.
+      4. RULED 15:27 ("I go with your lean (I have been burned many times by including cool stuff too soon)"):
+         ONE MATCHER, queryLeaf, for every query. The mark does not name a matcher.
+      5. TONY, 15:29: "In parse generation OR is used for members. Right now isQuery is all about attributes. An
+         attribute may have members but we have not figured out yet quite how to handle that case. Bridge to
+         cross when we get there (and the river is rising fast)." So: a query's terms are its ATTRIBUTES, joined
+         by &&. What a term written as a member means, and a term attribute that has members, are NOT DECIDED.
+         RULED 15:31 ("yes"): THE FIRST BUILD IS FLAT QUERIES ONLY. A query whose term has members of its own,
+         or a term written as a member, REFUSES BY NAME when the query is built ("nested terms are not built
+         yet"); it never guesses. A candidate's child is still found by tag, attribute or member alike (08:36).
+      6. WAITS with 5 (a term naming a marked query is the same undecided ground). Clod's nested probe stays on file.
+      7. RULED 15:33 ("yes, we fix the issue for now with a sign that says: bridge under construction, dont go
+         there"): SLOT WORDS STAY OUT of the first build (no C++). A query that asks for one is told so by name.
+         The accessor for the emitter slot and the read by held name are their own small stroke, later.
+      8. RULED 15:38: THE QUERY'S ACTION IS LEFT FOR LATER; a query carrying code={ } is told so by name in the
+         first build. Its MEANING IS NOT RULED. TONY, 15:38: "I do not think it a big deal except it would
+         provide a way to say: yes all the proscribed matches succeeded but we are going to return failure
+         anyway for whatever reason the action provides. That would be an immediate action run at matching end;
+         a defered action would get copied into the label that the query returns and we have not nailed down
+         the shape of that label." So two kinds are in view: an IMMEDIATE action, run when a candidate's terms
+         have all matched, that may still fail it; and a DEFERRED action carried in the result label, whose
+         shape is open. (Clay's proposal of 15:33, once after the whole walk with the flat list, is NOT ruled.)
    c. THE RESULT is a simple list of the source fields that match (Tony's scratch cut; Clod agrees).
    d. A NESTED QUERY LOOKS LIKE A QUERY. With (a) a term that is itself a query is what a rule term that is itself
       a rule already is; scratch's queryNested (broken as it stands) is rewritten to that.
@@ -112,6 +139,55 @@ OPEN, FOR THE RECON:
       the term's value check or its inner query. Not first-found-wins.
 ALSO FROM SEQ 843, not query design: operateMethod and ruleMethod read as having jitEmitter's stale-name hole
    (not measured); trigDO dies about 1 run in 300 on a bus error in checkSkip (HPDL ground; wants a fixit).
+
+DISPATCH (kant topic): isQuery, THE FIRST BUILD -- flat queries, kant only. Try and buy.
+From Clay, 2026-12-05 15:40, on SEQ 845 (docs/isQueryRecon.md) and Tony's rulings of today (THE QUERY DESIGN,
+   above: b as changed, and the recon's 2 to 8). SEQ assigned by Clod.
+MOVED TO GO ORDERS 2026-12-05 15:44 (GO 1 in incant++), with Tony's line of 15:42 added ("less code is better
+   code"); it starts on his "go". The copy there is the order; this text is deleted at the next trim.
+On its own branch. KANT ONLY: 0 lines of C++, no setup change to the engine's own entries. STOP and report if it
+   needs C++ or a change to incant/grammar or kantGrammar. Where it must work: the three actions are called from
+   a file's top level and from an action body; say which grammar reads their bodies, and mark them newRoad if
+   they build there (say if they do not, and why).
+WHAT IS BUILT (route B, the recon's smallest first stroke):
+   qTest isQuery compareTier irWIDE;      in an ordinary registry. isQuery is a plain attribute mark; the field
+                                           is not a rule. Its TERMS are its other attributes, every one required.
+   queryBuild   writes the query's body, one queryLeaf call a term joined by &&, compiles it (compileIn) and
+                keeps it on the query. One matcher for every query.
+   queryLeaf    one term against one candidate: ANY child of the candidate with the term's tag, attribute or
+                member alike, each tried until one passes. A term with no value tests that the child is there. A
+                term with a value needs a child that HAS a value, and an equal one (ruling i).
+   runQuery     a request holding query:= and source:=; every member of the source tried; hands back a flat
+                list of the source fields that matched, all of them (rulings c, h). Say what the list's entries
+                are, since a field cannot leave its parent, and that a for over the result walks the fields.
+   A file of their own or incant/utilities: your call, say which and why (Clay's lean: a file of their own).
+THE SIGNS (Tony: "bridge under construction, dont go there"). Each is a refusal BY NAME when the query is built,
+   naming the query and the term; none guesses, none is silent:
+   a. a term that has members of its own, or a term written as a member (nested terms are not built yet);
+   b. a slot word as a term (jitEmitter says so since seal 582; say what operateMethod and ruleMethod do on a
+      query's define line, and make each say so if kant can);
+   c. a query that carries code={ } (a query's action is not built yet; its meaning is not ruled);
+   d. a ? + or * on a term. The recon read that outside a rule a ? is taken and leaves nothing. If kant cannot
+      see it to refuse it, DO NOT cure it in C++: pin what it reads, say so plainly, and it is a ruling for Tony.
+THE ERRANT CASES, each with a row: runQuery handed a field with no isQuery mark refuses by name; a query with no
+   terms refuses by name (it would match everything); a request missing query or source refuses by name; a
+   source with no list hands back an empty result and says nothing (a for over it is quiet, seal 582); a query
+   run twice builds its body once; a query REDEFINED after it was built -- say what happens, and make it right
+   or make it refuse; a wrong match from a stale body is not accepted.
+ROWS, each against a hand loop where one can be written: qTest over Operators finds the six, by name; a valued
+   term no operator has finds none; a valued term that some have finds exactly those; a child with the tag and
+   no value fails a valued term; a candidate that has the tag only as a MEMBER is found (a form field from
+   firstLight); a candidate with the tag twice where only the second passes is found; each sign; each errant
+   case; an H7 with the value check out; the whole checklist as banked.
+FOR TONY TO WALK: leave a small incantation he can run in Xcode (IncantForms/WorkingOn/queryFirst, not scratch,
+   which is his): the qTest line, the run, the six printed; and print the generated body for qTest so he can
+   see it. He is curious how it is implemented: in the report, the generated body and the three actions in
+   plain words, each a few lines.
+NOT IN THIS STROKE: modifiers and rule-or-not (they wait on whether parse generation gets a second generator;
+   Tony's lean is two, kept simple); nesting; slot words; the query's action; properties; stopping early; shared
+   variables. Do not change incant/kantInKant or scratch.
+REPORT: one plain line first; C++ lines (0) and kant lines added; the anchors line; on its branch for Tony's buy;
+   PAUSE / CONTINUE.
 
 DISPATCH (kant topic): isQuery, first cut -- a read-only recon
 From Clay, 2026-12-05 08:40. Next after GO 1's report, ahead of group 10 (Tony, 08:19). SEQ assigned by Clod.
