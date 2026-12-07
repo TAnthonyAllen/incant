@@ -28,34 +28,6 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
    refuse by name? Clay's lean: refuse by name (the explicit spelling, argument.taG, is the better one). Fixit
    newRoadBareTagInFor stays open and now covers both cases. Line 133 was respelled meanwhile (Tony, 2026-11-29).
 
-HANDOFF, Clay to Clay, 2026-12-05 09:16 (Tony is at a family breakfast from 09:30; this may be read after a restart).
-   SEALED: 583, takes-refusal bought (`sq = * x;` stays a lawful read). DONE: the isQuery recon, SEQ 845,
-   docs/isQueryRecon.md. RULED since the record below was written: open 7 (by tag, attribute or member alike,
-   08:36; any child with the tag may satisfy a term, 08:42) and the recon's ruling 1 (route B, no C++, 09:15).
-   WAITING ON TONY, to take one at a time when he is back: the recon's rulings 2 to 8. Then the first-stroke
-   dispatch (route B, no modifiers, about 70 lines of kant), then group 10.
-   DONE AND SEALED (584, SHUTDOWN, 09:58): the save / restore recon, SEQ 846, docs/jitSaveRecon.md. Read by Clay.
-   It works (32 of 32 restored from saved text, launch cost 786 -> 233 ms) but a stale text answers wrong
-   silently, and kant cannot yet ask whether a file is there. Clod and Clay: do not build now; it stays docketed.
-   Its eight rulings wait only if Tony takes it up. FOR THE NEXT ORDER'S HOUSEKEEPING: a fixit for closeFile as
-   an action's last statement (a crash); the Topics/kant trim Clod proposed (4 digest lines; the plan's bought
-   groups folded for the other 3 -- contents are Clay's and Clod's call, Tony 2026-11-21).
-   Tony is curious how route B is implemented: show him the generated body
-   ({ return qm(*qmQ[1]) && qm(*qmQ[2]); }) in plain words, from Clod's probe.
-   AFTERNOON, 2026-12-05 (added 16:18): the recon's rulings 2 to 8 are RULED (THE QUERY DESIGN, below). THE FIRST
-   BUILD IS BOUGHT (Tony, 16:16: "yes and now we have a query facility version 0.1 to play with"): branch
-   isquery-first, SEQ 848, incant/query, 0 C++, 115 kant; Clod seals it as the SHUTDOWN. Bought with three
-   things filed as fixits, not cured: ? + * on a term swallowed silently; jitEmitter=name on a query vanishing
-   silently (the slot-word fixit); a request's query:= / source:= becoming a field of that name on the search
-   list (defineAttrWritesField's general case; the names stay as ruled).
-   NEXT, RULED BY TONY 16:18 ("group 10 first"): GROUP 10 on the spine opens the next session (the picks are
-   proposed in docs/fullMontyRecon.md; Clay writes the order). After it, the next turn of the query loop (the
-   immediate action, nesting, or modifiers, which wait on one generator or two; Tony leans two, kept simple).
-   Tony is playing with IncantForms/WorkingOn/queryFirst: ask what he found.
-   TRAVEL (Tony, 16:20): he drives home to NH on 2026-12-06, leaving in the wee hours; there may be no session
-   that day. The next session may be on a different machine: expect to ask for folder access again.
-   Weekend: the gym order goes after the AFTERNOON shutdown. Delete this note once read.
-
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
