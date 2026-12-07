@@ -11,7 +11,7 @@ define
     queryNow;
     queryOK = 0;
     queryCount = 0;
-    qTest compareTier jitEmitter;
+    qTest compareTier irWIDE;
     testQuery query:=qTest source:=Operators;
     queryAttribute code={
         :argument min max;
