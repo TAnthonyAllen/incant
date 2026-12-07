@@ -1458,8 +1458,10 @@ define
     cpTab;
     cpTabName;
     cpHits = 0;
-    cpBars code={
-        for grup in argument; members
+    cpBars newRoad code={
+        for grup in argument;
+            cbM := *grup.isMembeR;
+            if *cbM == 0;           continue;
             cbIs = 0;
             // listFirst a subscript on a field with no list says "does not contain a list"
             cbL = *grup.listLengtH;
@@ -1507,8 +1509,10 @@ define
         cbCard := *cpTab["card"];
         cpWant = string $**cbCard.taG$;
         };
-    cpCards code={
-        for grup in argument; members
+    cpCards newRoad code={
+        for grup in argument;
+            ccM := *grup.isMembeR;
+            if *ccM == 0;           continue;
             ccIs = 0;
             ccL = *grup.listLengtH;
             if ccL > 0;
@@ -1550,7 +1554,7 @@ define
         The selected tab is filled with what its selectFill holds (tabs
         stroke 3); every other tab keeps its own fill.
     ***************************************************************************/
-    cardsPick code={
+    cardsPick newRoad code={
         cpWant = string $"none"$;
         cpHits = 0;
         cpBars(argument);
@@ -2260,7 +2264,7 @@ define
         the definition's field (the mock click) or a field of an earlier copy
         (a click from a point), and neither is in this copy.
     ***************************************************************************/
-    selectionPick code={
+    selectionPick newRoad code={
         spHit = 0;
         spN = selections.listLengtH;
         spHas = 0;
@@ -2308,7 +2312,7 @@ define
         The definition is never written: every layout starts from the box's
         own text.
     ***************************************************************************/
-    describePick code={
+    describePick newRoad code={
         if spHit == 0;      return;
         dpHit = 0;
         dpFind(argument);
@@ -2611,7 +2615,7 @@ define
         if *pesAt["pourSource"];    peEachIn = string $*pesAt["pourSource"]$;
         };
     // popupEachOn a popup's laid-out copy is told the poured member it was opened on: its top carries each, as a poured row does, so the popup form's own text may say {each.taG}, {each} and {aRegistry.each} (popups stroke 5). ONE argument, the copy's top, at every layout (setFrame); found by NAME in the row's source, so a member deleted meanwhile leaves the popup with no each
-    popupEachOn code={
+    popupEachOn newRoad code={
         peoN = popupTargets.listLengtH;
         if peoN == 0;       return;
         peoHas = 0;
