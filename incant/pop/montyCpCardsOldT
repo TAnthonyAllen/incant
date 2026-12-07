@@ -1,0 +1,32 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := Utilities["cpCards"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY cpCards mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyCpCardsOldT -- full monty step 3, group 10 (2026-12-07, SEQ 849): cardsPick, cpBars, cpCards, selectionPick, describePick and popupEachOn are marked newRoad in incant/utilities.
+
+cpCards alone on the old road, its own calls of itself included (cardsPick, which calls it, stays on the new).
+The twin the 7a way, beside montyNewT (which shows firstLight as it is): it takes the mark off utilities' own body before
+the first show, so the SAME text is read on the old road and there is no copy to drift. That is why the member loops of
+cpBars and cpCards are spelled as a plain loop with a guard (cbM := *grup.isMembeR; if *cbM == 0; continue; and ccM the
+same): both roads read it, and neither filtered spelling is read by both. It prints whether each mark is still there (0).
+The harness (genLadder/formsPop.sh, group 10) arms INCANT_NEWROAD_CALLS and reads: the calls through the new-road reader
+(cardsPick 2, cpBars 7, cpCards 7, selectionPick 2, describePick 2, popupEachOn 2 in montyNewT; 0 here for what is
+unmarked), and the PDF with its dates and trailer ID blanked, which must be the same bytes.
+firstLight has no tab bar, no selection and no popup, so here the six run their short paths only (the two walks find
+nothing; the other three leave early). The long paths are read through cardsT, tabClickT, windowSelectT, windowDescribeT
+and popupAttrT (the harness, the same block).

@@ -380,3 +380,48 @@ Clay's GO 1, approved by Tony 16:30 with option (a): tester stays `Start(); show
   name; jit ladder passed; printPop 0; decodePop = its capture but for the binary line; frontier = its capture; ddPop
   5 / 1; canary 491. No C++ touched, no retok.
 - **Twenty-four of the 39 are marked.** Not in this stroke: showFinish and showNow (7c).
+
+## Group 10, built (2026-12-07, SEQ 849, assigned by Clod; branch monty-group10, for Tony's buy)
+
+Clay's GO 1 of 2026-12-07; Tony's ruling of 2026-12-05 16:18, "group 10 first".
+
+- **The marks.** cardsPick, cpBars, cpCards, selectionPick, describePick and popupEachOn each carry a bare `newRoad` on
+  their own definition in incant/utilities (thirty there now). kantGrammar's foot is unchanged (eight). No grammar file
+  changed, no C++, no retok.
+- **Before marking, per body** (read from the text; then run):
+  - cardsPick: no accessor, no holder, no subscript; two calls by name (cpBars, cpCards); one cerr of five items.
+  - cpBars: a filtered loop (respelled); `*grup.listLengtH` and `*grup.hasMemberS` (named, starred); `*grup["tabs"]`;
+    calls cpBar and itself by name.
+  - cpCards: the same shape (`*grup["cards"]`; calls cpOne and itself).
+  - selectionPick: `selections.listLengtH` and `argument.taG` (named); `selections[slTop]` on a declared list that is no
+    holder; `*spField[...]` on a := local; `*lkLook[...]` and `*lkBase[...]` on declared holders, starred; calls spFind
+    and spPaint by name.
+  - describePick: `describedNames.listLengtH`, `*dpBox.taG` (named); `describedNames[slTop]`, `registries[...]`,
+    `*dpWords[dpName]`, `*dpBox["describe"]`; `-%` and `+%` on describedNames; `*dpNew = string $spName$;` and
+    `*dpTo = *dpEnt;` (starred held writes); calls dpFind by name; one cout.
+  - popupEachOn: `popupTargets.listLengtH` (named); `popupTargets[slTop]`, `*peoE["each"]`, `registries[peoR]`;
+    `*peoA := *pefAt;` and `argument :% *peoA;`; calls pourEntryFind by name.
+  No bare accessor, no call through a holder, in any of the six. Nothing needed a cure.
+- **The respells, two, verbatim.** cpBars: `for grup in argument; members` became `for grup in argument;` followed by
+  `cbM := *grup.isMembeR;` and `if *cbM == 0;           continue;`. cpCards: `for grup in argument; members` became
+  `for grup in argument;` followed by `ccM := *grup.isMembeR;` and `if *ccM == 0;           continue;`.
+- **Calls in show(firstLight):** cardsPick 2, cpBars 7, cpCards 7, selectionPick 2, describePick 2, popupEachOn 2; the
+  same in tester's shape (montyStartOnlyT).
+- **How a row reaches a body.** None of the six is called by a click: setFrame calls them at every layout, and a click
+  only changes what the next layout finds. A show with nothing clicked (firstLight, cardsT), a mock click (tabClickT's
+  clickShow, windowSelectT's click) and a click from a point (windowClick in windowSelectT, windowDescribeT,
+  popupAttrT) all reach the same call, and each reads the same with the mark as before it.
+- **Rows:** genLadder/formsPop.sh, "group 10", 18 rows: montyNewT and montyStartOnlyT counted; six single twins and
+  montyOld10T the 7a way, the PDF the same bytes each time; cardsT, tabClickT, windowSelectT, windowDescribeT and
+  popupAttrT armed (the paths firstLight never reaches: a selected tab and the three tab refusals, a selection outlined
+  and described, a popup told its each). Measured beside them: all 135 fixtures formsPop names under incant/pop write
+  the same stdout, stderr and exit before the marks and after (montyJitT and montyJitTwiceT gain the six compileIR
+  lines); 112 reach all six.
+- **kantJit:** all six compile (thirty-seven in one show, thirty-four in tester's shape, thirty-eight in two shows), the
+  PDF the same bytes. Native: cardsPick 0 of 5 top-level statements, cpBars 0 of 1, cpCards 0 of 1, selectionPick 4 of
+  22, describePick 3 of 23, popupEachOn 2 of 20 (9 of 72); 78 native of 509 top-level in all (was 69 of 437).
+- **H7** (selectionPick's mark off, committed file): 18 rows red by name; montySelectionPickOldT, montyOld10T and the
+  PDF rows hold.
+- **The count.** Thirty-eight bodies are marked: thirty in utilities, eight at the foot. One of the eight is showNow,
+  which is not among the 39 (it is the 40th, reached only when a form is shown twice). So 37 of the 39 are marked, 38 of
+  the 40 with showNow; group 11's two (drawOver, showPathRoot) make 39 of 39, 40 of 40.

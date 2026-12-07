@@ -31,6 +31,116 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
+   gap filler: a read-only look first, then a try and buy. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT:
+   the DOCKETED line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
+   HOW IT CAME UP: Tony respelled kantClearWalked and kantSetTargetFlag in incant/kantInKant with bare accessors
+   (kcwGo = hasTraitS + hasMemberS;). On the new road a bare accessor reads 1 (fixit newRoadBareTagInFor, cause not
+   chased). And on either road a call sets lastREF to the callee's argument and does not put it back
+   (GroupActions.rtn runAction), so a bare accessor after kkLacks("...") reads from the string.
+   THE RULINGS, Tony's words:
+   11:31  "the bare accessor, say hasTraitS, refers to lastREF.hasTraitS. That should work on old road and new road
+          if lastREF is set the same on both roads." (This answers pending 3 above: the new road reads as the old
+          does. Clay's lean, refuse by name, is not taken.)
+   11:34  "lastREF may be a step into a common kant issue where it uses global fields and those fields can be
+          changed in an action ... Maybe make lastREF a local field not a global set in GroupRules."
+   11:39  "lastREF is set as argument on entry to an action and it is a local field. If there is no argument,
+          lastREF is the action. It gets set in loops (for do while and iterate) and by the @ operator. Nothing
+          gets left behind and GroupRules lastREF retires."
+   WHAT THE ENGINE DOES TODAY (read by Clay, not run): one field, made in GroupControl as a pROPERTIEs entry, held
+   in GroupRules. Set by a call (runAction: the argument, else the action), by the loops (Instruct.rtn and
+   ruleActions.rtn; a loop's end puts back what it found, or clears), and by @ (opLastREF). The jitter's door saves
+   and restores it by hand, with toBUFFER and refused. Kant names it in setup, utilities, kantGrammar (kgKeep) and
+   kantJitter (kjKeep). About thirty engine lines in five files.
+   WHAT THE READ-ONLY LOOK IS TO ANSWER (Clay's list of what the ruling does not say; nothing here is ruled):
+   1. At a file's top level, outside any action, what is lastREF? (A call at a file's foot primes it today: setup's
+      note on fixit setFlagTopLevel.)
+   2. In a rule's action, fired on a label: the same rule as an action's, or something of its own?
+   3. After a loop ends: back to what it was before the loop, as today?
+   4. Kant that names lastREF itself (kgKeep := *lastREF; and the like): still lawful as the local's name? The two
+      save-and-restore pairs at the feet, and the door's, should have nothing left to do.
+   5. What the new road's bare accessor reads today and why it is 1; what the jitter's emitted code reads.
+   6. HOW MANY FLEET ROWS MOVE: on a scratch clone, have a call put lastREF back on return and run the fleet. Each
+      row that moves is kant that leaned on the leak; name them. That count is the cost of "nothing gets left
+      behind", and Tony is to see it before the build.
+   THE SPECIMEN for Tony to walk in Xcode: his own kantClearWalked, as he respelled it.
+   WHEN: decided when what is next is being decided (Tony's gap-filler rule). Clay's lean: after group 11, since it
+   touches both roads and the spine should be whole first.
+
+THE QUERY EXAMPLES LADDER (Clay, 2026-12-07 11:15, from the morning's talk with Tony). A NOTE: not a dispatch, not a
+   go, not docketed, nothing ruled. For picking the query loop's next turn when group 10 reports.
+   WHERE IT CAME FROM: Chati's IBkant challenge (theBar, 2026-12-07) and Clay's paper walk above it. Tony, 11:06 and
+   11:10: attack the IBkant ideas as a sequence of query examples; the primary problem is the query SOURCES (where a
+   query looks); IBkant needs more than form and field entries: incantations, topics (user oriented, maybe linked to
+   DesignDocs or the wiki), kant processes, short tutorials. Divide the examples into doable now and to be made
+   doable later. EACH EXAMPLE IS A TEST TO WORK THROUGH: try it, and write down what needs work as it turns up.
+   WHAT A QUERY CAN DO TODAY (seal 585): one source field; each MEMBER of it is a candidate; a term passes when the
+   candidate has a child (attribute or member) with the term's tag, and, when the term has a value, an equal value;
+   every term must pass. So a source is a field whose members are the candidates, and an IBkant entry kind and a
+   query source are the same thing: a registry.
+   NONE OF THE LINES BELOW HAS BEEN RUN except N1. The expected answers are what the files say, to check against.
+
+   DOABLE NOW (the source exists and the ask fits a flat query; each still has to be tried):
+   N1  Which operators carry compareTier and irWIDE?   source Operators.   qTest isQuery compareTier irWIDE;
+       DONE: six, the same six a hand loop finds (incant/pop/queryT; IncantForms/WorkingOn/queryFirst).
+   N2  Which Utilities actions are on the new road?    source Utilities.    q isQuery newRoad;
+       Expect 28 if the marks are attributes the leaf can see (24 at seal 581 + the four in incant/query); the eight
+       at kantGrammar's foot are top-level lines and may not show. A known answer, so a good first test.
+   N3  Which commands are immediate and not printed?   source cOMMANDs.     q isQuery immediateAction noPrint;
+       Tests a second registry, one kant users never look at. The count is to be read off incant/setup first.
+   N4  Which library file is incant/query?             source fILEs.        q isQuery File='incant/query';
+       Expect one, queryFile. The first value test over a registry other than Operators.
+   N5  Which passages does IBkant hold?                source IBkantText.   (three today: welcome, fields, forms)
+       Trivial as a query; its use is as the first query whose answer is SHOWN in IBkant and not printed.
+   N6  Which forms are in the stash?                   source sTASh.        The entry's shape is not read yet.
+   N7  A QUERY OVER A QUERY'S RESULT (Tony's embedded query, 11:18, the SOURCE reading). A result is a field whose
+       members are the matches, so it should serve as the next request's source with nothing built: run N2, then
+       ask of its result which carry a second attribute. Two statements today. To try.
+
+   TO BE MADE DOABLE LATER (each names what is missing; the order is a guess, cheapest first):
+   L1  BY THE CANDIDATE'S OWN NAME. "Is there anything called compileIn?" "Everything with compile in its name."
+       A term asks about a candidate's children, never its own tag. One name in one registry is a plain subscript
+       (cOMMANDs[compileIn]) and needs no query; a part name does. This is lookup and lookupAll, ruled 2026-11-11,
+       not built (Topics/documentation).
+   L2  MORE THAN ONE SOURCE IN ONE ASK. "What is compileIn?" wants cOMMANDs, Utilities, DesignDocs and the written
+       registries looked through together. A request takes one source today. Lookup's search list is this.
+   L3  NOT. "Which of tester's bodies are NOT on the new road yet?" (the answer the full monty wants: group 11's
+       two after group 10). No way to say a term must be absent. Whether that is the ? + * modifiers (silent today,
+       fixit modifierOutsideRuleVanishes; they wait on one generator or two) or a word of its own is open.
+   L4  SLOT WORDS. "Which rules share OPERATOr's action?" (17, by ruleMethod=). A query cannot carry ruleMethod,
+       jitEmitter or code as a term: on the query they mean something to the engine (fixit slotWordNotAnAttribute).
+   L5  NESTED, AS AN EMBEDDED QUERY (Tony, 11:18: "a query attribute that is itself a query; maybe it should be
+       allowed as a query extension or a source extension. Bottom line it returns a result or not and that becomes
+       the attribute match result"). The QUERY reading: a term that is itself a query is run with the candidate as
+       its source, and the term passes when anything comes back. "Which forms hold a field with a describe
+       attribute?" is then form, inner query (describe) over the form's own fields. A term with children refuses by
+       name today; a term carrying the isQuery mark would be the lawful form of one. Tony's bottom line answers THE
+       QUERY DESIGN's open 6 the way Clay leaned: the inner matches go nowhere, only yes or no comes out. NOT RULED.
+       WHAT HAS TO BE SETTLED FIRST (Clay): (a) runQuery keeps its place in shared fields (queryAt, queryNow,
+       queryBuf), so an inner run would write over the outer one: it must be made safe to run inside itself, the
+       same cure queries in parallel would need; (b) a query that names itself, or two that name each other, never
+       ends: refuse by name; (c) written inline in the term, or by the name of a query defined elsewhere, or both;
+       (d) the inner query runs once a candidate, so the cost multiplies. The SOURCE reading is N7.
+   L6  SHOWN, NOT PRINTED. A result on a form field in IBkant, each hit a line that can be clicked for the next
+       ask. Wants the query's action or a pour from a result (THE QUERY DESIGN; pour is its own parked design).
+   L7  SOURCES THAT DO NOT EXIST YET, WRITTEN. Topics, processes, tutorials: a registry each, entries written by a
+       person, ONE ENTRY SHAPE across them so one query serves all (purpose, usage, example, see also: the names
+       are not ruled). The cost is writing, not code; Chati can draft and Paige can test as the new user.
+   L8  SOURCES THAT DO NOT EXIST YET, HELD. Incantations: "which file defines runQuery?" fILEs has the files and
+       Utilities has the actions; nothing ties one to the other. FOR CLOD: does an action know the file that
+       defined it? If yes this is nearly free.
+   L9  WHERE USED. "Which actions call compileIn?" (four live calls: kantGrammar twice, kantJitter, query). Nothing
+       records which body calls which. Derived from the code, never typed. FOR CLOD: can a new-road body, a chain
+       of fields, be walked for its calls? This is Topics/fieldIndex by another door. The hard one, last.
+
+   TRY AND BUY, ALL OF IT (Tony, 11:20: "I think it is all try and buy sort of; answer does this work and is it
+   sufficient"). No shape is ruled ahead of a try, the embedded query's inline-or-named question included. Each try
+   reports two things in plain words: does it work, and is it sufficient for the ask it was tried on.
+   HOW TO USE IT: take the N lines in order as one small read-only turn (run each, say what came back against the
+   expected answer, file what face-plants). What they turn up, with L1 to L3, is the evidence for which turn of the
+   query loop comes next. Clay's lean, NOT RULED: N2 to N4 first, then L1 and L2 together as lookup's first build,
+   since they answer IBkant's first click and Tony ruled lookup long ago.
+
 THE QUERY DESIGN AS IT STANDS (Clay, 2026-12-04 17:50, from the afternoon's talk with Tony). NOT A DISPATCH and
    not a go: the record the isQuery recon dispatch is to be written from at the next morning session. Sources:
    incant/kantInKant (Clod's three actions), IncantForms/WorkingOn/scratch (Tony's shorter cut), SEQ 842 and 843.
