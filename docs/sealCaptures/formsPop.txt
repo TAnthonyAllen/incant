@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2328240 bytes  Dec  7 11:51
+  bin   2329040 bytes  Dec  7 17:38
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -147,6 +147,16 @@
   ok    viewerT VT-2 viewer = 1 but INCANT_NOVIEW set: viewer off, no open attempted = [viewer off;0]
   ok    viewerT VT-3 a form with its own path, not the output path: no viewer line at all = [0]
   ok    viewerT output.pdf untouched by the fleet: three shows, every one to test.pdf = [3 0]
+-- show speed: the kept picture and the environment read with no shell (pictureKeptT, envSetT, SEQ 851).
+  ok    pictureKeptT exit / sentinel / picture B differs from A = [0 1 differs]
+  ok    pictureKeptT PK-1 the first draw reads the file once for two fields (reads / refusals / the four points) = [1 0 red blue red blue]
+  ok    pictureKeptT PK-2 a second draw, the file untouched: nothing read, the same picture = [0 0 red blue red blue]
+  ok    pictureKeptT PK-3 THE FILE CHANGED between two draws: read again, once, and the new picture drawn = [1 0 blue red blue red]
+  ok    pictureKeptT PK-4 the file gone: both fields refused by name, nothing kept is drawn = [2 2 white white white white]
+  ok    pictureKeptT PK-5 the file back: read again, once = [1 0 red blue red blue]
+  ok    pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run = [0 2 2 2 2 715fe41f43d8f029a9dba58c7c0c043a]
+  ok    envSetT exit / sentinel / a set name, an empty one, one not set, and the shell's own three answers = [0 1 ES set 1 1 ES empty 0 0 ES unset 0 0]
+  ok    viewerUnsetT INCANT_NOVIEW NOT SET: exit / sentinel / VU-1 viewer = 0 still off / VU-2 opened / what the stand-in open was handed = [0 1 viewer off; opened /tmp/incantTest.pdf; -g /tmp/incantTest.pdf]
 -- the stash: show finds a form by name (stashT, showBootT; SEQ 688).
   ok    stashT exit / sentinel = [0 1]
   ok    stashT ST-1 THE 2b GUARD: after Start(), the bare names read nothing and the stash entries read their File = [ST-1 bare firstLight 0 bare descriptions 0 sTASh[firstLight] 1 sTASh[descriptions] 1]
@@ -890,4 +900,4 @@
   ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
   ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 793 green, see above
+FORMS POP FAILED -- 802 green, see above
