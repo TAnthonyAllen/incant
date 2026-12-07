@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2328240 bytes  Dec  5 09:33
+  bin   2328240 bytes  Dec  7 08:54
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -325,7 +325,7 @@
   ok    windowDrawT WD-1 the PDF's four points: heading wall, words white, space wall, ok green = [wall white wall green]
   ok    windowDrawT WD-2 THE WINDOW'S four points = the PDF's, by value; the view is the form's size = [wall white wall green / 2]
   ok    windowDrawT WD-3 THE WINDOW'S BITMAP = THE PLAIN BITMAP'S, every pixel: 0 of 300000 differ, and the page is not blank = [500x600 300000 inked differing 0]
-  ok    windowDrawT WD-3 the PDF differs from the window exactly as it differs from the plain bitmap (the PDF's own rasterising) = [size 500x600 pixels 300000; unlike the first's corner 264727; differing 61142, by more than 16: 824, at most 71]
+  ok    windowDrawT WD-3 the PDF differs from the window exactly as it differs from the plain bitmap (the PDF's own rasterising) = [size 500x600 pixels 300000; unlike the first's corner 264727; differing 62082, by more than 16: 848, at most 71]
   ok    windowDrawT WD-4 TITLE: a form naming title= titles its window; the second window is its form's size = [title [A titled form] size 120x80]
   ok    windowDrawT WD-4 two windows, each draws its own form: red at (60,40) in the titled one, firstLight's wall at (450,15) = [r239 g43 b45 a255 / wall]
   ok    windowDrawT WD-5 / WD-6 refused by name, once each: a form no window holds; a field with no frame = [1 1]
@@ -780,7 +780,7 @@
   ok    viewerT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    windowLoopT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
-  ok    utilities marks exactly the twenty-four: newRoad bodies named = [24 drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook setLookByName showForm tsBoxWarn tsLookFind typeset ]
+  ok    utilities marks exactly the thirty: newRoad bodies named = [30 cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showForm tsBoxWarn tsLookFind typeset ]
 -- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT and seven old-road twins; tester's shape; a show done twice; the refusals; six fixtures armed).
   ok    montyNewT (group 7b) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 1 0 / 1 1 1 1 1 2]
   ok    montyNewT (group 7b) the PDF is the one group 1's rows read = [same]
@@ -849,20 +849,39 @@
   ok    windowEditT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
   ok    the fixtures reach what firstLight does not (anti-vacuity): looksByNameT a look asked by name, a name refused, a held form's own default said / lookCopyT tsLookFind more often than its forms are laid out (the climb) / firstLight's own show asks no look = [asked 1 1 / more / 0]
   ok    lookFirst holds one for loop, the plain one with the member guard both roads read; setLookByName holds none; tsLookFind's loop is a while; no filtered spelling of either kind in the three (plain for loops: lookFirst setLookByName tsLookFind / the guard's two lines in lookFirst / filtered loops in the three) = [1 0 0 / 2 / 0]
+-- full monty step 3, group 10: the picks -- cardsPick, cpBars, cpCards, selectionPick, describePick, popupEachOn on the new road (montyNewT, montyStartOnlyT; seven old-road twins; five fixtures for the paths firstLight never reaches).
+  ok    montyNewT (group 10) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: cardsPick cpBars cpCards selectionPick describePick popupEachOn / the PDF is the one group 1's rows read = [0 1 0 / 2 7 7 2 2 2 / same]
+  ok    montyStartOnlyT (group 10) TESTER'S SHAPE: utilities loads after kantGrammar, so all six are new road here too / the PDF = montyNewT's = [2 7 7 2 2 2 / same]
+  ok    montyCardsPickOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 0 7 7 2 2 2 / same]
+  ok    montyCpBarsOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 2 0 7 2 2 2 / same]
+  ok    montyCpCardsOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 2 7 0 2 2 2 / same]
+  ok    montySelectionPickOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 2 7 7 0 2 2 / same]
+  ok    montyDescribePickOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 2 7 7 2 0 2 / same]
+  ok    montyPopupEachOnOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls cardsPick cpBars cpCards selectionPick describePick popupEachOn (its body 0, the other five as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 2 7 7 2 2 0 / same]
+  ok    montyOld10T all six on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame, which calls four of them, still on the new = [0 1 0 / 000000 / 0 0 0 0 0 0 / 2]
+  ok    montyOld10T THE MILESTONE CHECK: firstLight's PDF with group 10's six on the new road = with the six on the old road, byte for byte (dates and trailer ID blanked) = [same]
+  ok    the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (the six single twins, montyOld10T) / none carries a copy of a body = [before before before before before before before / 0]
+  ok    cardsT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    tabClickT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    windowSelectT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    windowDescribeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    popupAttrT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    the fixtures reach what firstLight does not (anti-vacuity): cardsT a tab bar, the three tab refusals said / tabClickT a mock click (clickShow) / windowSelectT a mock click and a click from a point in one run, the help box describing the selected field / windowDescribeT clicks from a point, described / popupAttrT a popup told its each, twice / firstLight names no tabs, cards or describe = [bar 3 / mock / mock point described / point described / 2 / 0]
+  ok    cpBars and cpCards hold one for loop each, the plain one with the member guard both roads read; the other four hold none; no filtered spelling of either kind in the six (plain for loops: cardsPick cpBars cpCards selectionPick describePick popupEachOn / the guard's two lines in cpBars, in cpCards / filtered loops in the six) = [0 1 1 0 0 0 / 2 2 / 0]
 -- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
   ok    montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line = [0 1 0]
-  ok    montyJitT ROW 1: firstLight's PDF with the thirty-one marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
-  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the thirty-one marked bodies one show reaches, by name = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showSearch showStage tsBoxWarn tsLookFind typeset]
-  ok    montyJitT each of the thirty-one carries the KanT mark after the show / bodies whose compiled function ran no statement = [31 / 0]
+  ok    montyJitT ROW 1: firstLight's PDF with the thirty-seven marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
+  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the thirty-seven marked bodies one show reaches, by name = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitT each of the thirty-seven carries the KanT mark after the show / bodies whose compiled function ran no statement = [37 / 0]
   ok    montyJitT the eight show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none) = [8 0]
   ok    montyJitT no compiled body went through the chain walk (new-road reader calls witnessed) = [0]
   ok    montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on = [0 1 0]
   ok    montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte = [same]
-  ok    montyJitStartT twenty-eight carry the KanT mark after the show: the thirty-one less the bootstrap three = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook setLookByName showAddRegs showFinish showForm showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitStartT thirty-four carry the KanT mark after the show: the thirty-seven less the bootstrap three = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showAddRegs showFinish showForm showSearch showStage tsBoxWarn tsLookFind typeset]
   ok    montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape) = [show showCheckFiles showLoadFiles]
   ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines) = [0]
   ok    montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte = [0 1 0 / same]
-  ok    montyJitTwiceT all thirty-two marked bodies compile, by name: montyJitT's thirty-one and showNow / none refused by the door = [drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm pourContrast pourPlan redrawForm resolveLook setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitTwiceT all thirty-eight marked bodies compile, by name: montyJitT's thirty-seven and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showSearch showStage tsBoxWarn tsLookFind typeset]
   ok    montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / no compiled body went through the chain walk (witness lines) / compiles refused = [showFinish 1 ran showNow 1 ran / 0 / 0]
   ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [0 1 / 1 / 0 / none]
   ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
@@ -871,4 +890,4 @@
   ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
   ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 775 green, see above
+FORMS POP FAILED -- 793 green, see above
