@@ -31,6 +31,42 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
+   gap filler: a read-only look first, then a try and buy. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT:
+   the DOCKETED line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
+   HOW IT CAME UP: Tony respelled kantClearWalked and kantSetTargetFlag in incant/kantInKant with bare accessors
+   (kcwGo = hasTraitS + hasMemberS;). On the new road a bare accessor reads 1 (fixit newRoadBareTagInFor, cause not
+   chased). And on either road a call sets lastREF to the callee's argument and does not put it back
+   (GroupActions.rtn runAction), so a bare accessor after kkLacks("...") reads from the string.
+   THE RULINGS, Tony's words:
+   11:31  "the bare accessor, say hasTraitS, refers to lastREF.hasTraitS. That should work on old road and new road
+          if lastREF is set the same on both roads." (This answers pending 3 above: the new road reads as the old
+          does. Clay's lean, refuse by name, is not taken.)
+   11:34  "lastREF may be a step into a common kant issue where it uses global fields and those fields can be
+          changed in an action ... Maybe make lastREF a local field not a global set in GroupRules."
+   11:39  "lastREF is set as argument on entry to an action and it is a local field. If there is no argument,
+          lastREF is the action. It gets set in loops (for do while and iterate) and by the @ operator. Nothing
+          gets left behind and GroupRules lastREF retires."
+   WHAT THE ENGINE DOES TODAY (read by Clay, not run): one field, made in GroupControl as a pROPERTIEs entry, held
+   in GroupRules. Set by a call (runAction: the argument, else the action), by the loops (Instruct.rtn and
+   ruleActions.rtn; a loop's end puts back what it found, or clears), and by @ (opLastREF). The jitter's door saves
+   and restores it by hand, with toBUFFER and refused. Kant names it in setup, utilities, kantGrammar (kgKeep) and
+   kantJitter (kjKeep). About thirty engine lines in five files.
+   WHAT THE READ-ONLY LOOK IS TO ANSWER (Clay's list of what the ruling does not say; nothing here is ruled):
+   1. At a file's top level, outside any action, what is lastREF? (A call at a file's foot primes it today: setup's
+      note on fixit setFlagTopLevel.)
+   2. In a rule's action, fired on a label: the same rule as an action's, or something of its own?
+   3. After a loop ends: back to what it was before the loop, as today?
+   4. Kant that names lastREF itself (kgKeep := *lastREF; and the like): still lawful as the local's name? The two
+      save-and-restore pairs at the feet, and the door's, should have nothing left to do.
+   5. What the new road's bare accessor reads today and why it is 1; what the jitter's emitted code reads.
+   6. HOW MANY FLEET ROWS MOVE: on a scratch clone, have a call put lastREF back on return and run the fleet. Each
+      row that moves is kant that leaned on the leak; name them. That count is the cost of "nothing gets left
+      behind", and Tony is to see it before the build.
+   THE SPECIMEN for Tony to walk in Xcode: his own kantClearWalked, as he respelled it.
+   WHEN: decided when what is next is being decided (Tony's gap-filler rule). Clay's lean: after group 11, since it
+   touches both roads and the spine should be whole first.
+
 THE QUERY EXAMPLES LADDER (Clay, 2026-12-07 11:15, from the morning's talk with Tony). A NOTE: not a dispatch, not a
    go, not docketed, nothing ruled. For picking the query loop's next turn when group 10 reports.
    WHERE IT CAME FROM: Chati's IBkant challenge (theBar, 2026-12-07) and Clay's paper walk above it. Tony, 11:06 and
