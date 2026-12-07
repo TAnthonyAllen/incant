@@ -229,6 +229,12 @@ char 		*value = 0;
     that cannot be read as an image, a fit that is not fill.
     A line per call on stdout says what was used -- the file, the image's
     pixel size, the fit, and the rectangle drawn -- so a row compares values.
+    THE KEPT PICTURE (SEQ 851, 2026-12-07): a file is decoded once a run and
+    kept by its path, so two fields naming one file share it. Each call asks
+    the disk for the file's number, size and change time; any of the three
+    differing, or the file gone, drops the kept one and reads the file again.
+    INCANT_PICTURE_SAID set says each read on stderr; INCANT_PICTURE_NOT_KEPT
+    set keeps nothing (the row's control).
 *****************************************************************************/
 extern "C" GroupItem *displayImage(GroupItem *request)
 {
@@ -255,7 +261,20 @@ extern "C" GroupItem *displayImage(GroupItem *request)
 	return 0; } }
 	unsigned int kind = source->groupBody->flags.data;
 	char *path = (isSTRING(kind) || isTOKEN(kind)) ? source->getText() : 0;
-	NSImage   *loaded = (path && *path) ? [[NSImage alloc] initWithContentsOfFile:[NSString stringWithUTF8String:path]] : nil;
+	//  keptPicture a picture is decoded once and kept by path; a file whose number, size or change time differs is read again
+	static NSMutableDictionary *keptImages = nil, *keptStamps = nil;
+	if (!keptImages) { keptImages = [[NSMutableDictionary alloc] init]; keptStamps = [[NSMutableDictionary alloc] init]; }
+	NSString  *key   = (path && *path) ? [NSString stringWithUTF8String:path] : nil;
+	NSDictionary *onDisk = key ? [[NSFileManager defaultManager] attributesOfItemAtPath:key error:NULL] : nil;
+	NSString  *stamp = onDisk
+	? [NSString stringWithFormat:@"%lu %llu %.7f", (unsigned long)[onDisk fileSystemFileNumber], (unsigned long long)[onDisk fileSize], [[onDisk fileModificationDate] timeIntervalSinceReferenceDate]] : nil;
+	NSImage   *loaded = nil;
+	if (stamp && [[keptStamps objectForKey:key] isEqualToString:stamp]) loaded = [[keptImages objectForKey:key] retain];
+	else {
+	if (key) { [keptImages removeObjectForKey:key]; [keptStamps removeObjectForKey:key]; }
+	loaded = key ? [[NSImage alloc] initWithContentsOfFile:key] : nil;
+	if (loaded && stamp && !::getenv("INCANT_PICTURE_NOT_KEPT")) { [keptImages setObject:loaded forKey:key]; [keptStamps setObject:stamp forKey:key]; }
+	if (::getenv("INCANT_PICTURE_SAID")) ::fprintf(stderr,"=== displayImage read %s from its file ===\n", path ? path : "(no path)"); }
 	CGImageRef image  = loaded ? [loaded CGImageForProposedRect:NULL context:nil hints:nil] : 0;
 	if (!image) {
 	::fprintf(stderr,"displayImage: REFUSING %s -- cannot read an image from %s\n", field->groupBody->tag, path ? path : "(no path)");

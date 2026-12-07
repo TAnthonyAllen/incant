@@ -119,6 +119,7 @@ define
     stack immediateAction=setInternalType noPrint;
     stop=stopParsingInput immediateAction;
     system immediateAction=runSystem;
+    envSet immediateAction=envIsSet;
     collect immediateAction=collectNow;
     poisonProbe immediateAction=gcPoisonProbe;
     offMainProbe immediateAction=gcOffMainProbe;
