@@ -29,6 +29,15 @@ CURED the same day, in the command only: a bare jitEmitter no longer installs th
 jitEmitNE) and now says "jitEmitter: expected an emitter name in jitEmitter text". Row: slotWordT SW-1.
 READ, NOT MEASURED: ruleMethod (operateMethod and ruleMethod share it) has the same shape -- one command node, the
 name never dropped -- so a bare operateMethod should bind the last method named. Not cured, not in the order.
+ADDED 2026-12-07 (SEQ 850, the query ladder's N3; kant, measured): two more words a query's define line takes.
+    immediateAction: `q isQuery immediateAction noPrint;` says three lines at the define (setCompiledMethod: ERROR no
+       method found q; failed for q; setRuleAction: could not set action for immediateAction) and keeps no attribute.
+    noPrint: a flag, set on the query and kept as no attribute, with no word. `q isQuery compareTier noPrint;` over
+       Operators answers the eight compareTier operators: the query reads as one term. With no other term left the
+       run refuses by name ("a query with no terms would match everything").
+    And nothing could be asked anyway: a command carries no attribute for either word (cOMMANDs' entries have no
+    children; kant reads them as isMethoD and noPrinT), so the ask "which commands are immediate and not printed"
+    (31 by a hand loop over the two accessors) has no spelling as a query.
 
 NEXT: OPEN -- it needs a ruling before a build. Three ways, none picked:
   (a) the define keeps a valued slot word as a plain attribute too (jitEmitter=jitEmitGE listed on the operator), and

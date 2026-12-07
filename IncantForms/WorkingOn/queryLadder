@@ -1,0 +1,90 @@
+Start();
+include(unitTests);
+include(utilities);
+include(queryFile);
+registry(fILEs);
+define
+    ibkantTextFile File='IncantForms/IBkant/text';
+    ;
+include(ibkantTextFile);
+search UnitTests Utilities;
+registry(QueryLadder);
+define
+    n2Query isQuery newRoad;
+    n2Utilities query:=n2Query source:=Utilities;
+    n2Foot query:=n2Query source:=pROPERTIEs;
+    n2Found;
+    n3Query isQuery immediateAction noPrint;
+    n3Req query:=n3Query source:=cOMMANDs;
+    n3Found;
+    n4Query isQuery File='incant/query';
+    n4Req query:=n4Query source:=fILEs;
+    n4Found;
+    n5Query isQuery;
+    n5Req query:=n5Query source:=IBkantText;
+    n5Found;
+    n6Query isQuery File;
+    n6Req query:=n6Query source:=sTASh;
+    n6Found;
+    n7First isQuery compareTier;
+    n7FirstReq query:=n7First source:=Operators;
+    n7FirstFound;
+    n7Second isQuery irWIDE;
+    n7SecondReq query:=n7Second source:=n7FirstFound;
+    n7Found;
+    ladderN = 0;
+    ladderShow code={
+        ladderN = 0;
+        for hit in argument;
+            ladderN += 1;
+            ladderT := *hit.taG;
+            print "    hit" ladderT:;
+        print "    found" ladderN:;
+        };
+    ;
+print "N2  which actions are on the new road? Over pROPERTIEs (over Utilities the run never ends: see below stop):":;
+n2Found = runQuery(n2Foot);
+ladderShow(n2Found);
+print "N3  which commands are immediate and not printed?":;
+n3Found = runQuery(n3Req);
+ladderShow(n3Found);
+print "N4  which library file is incant/query?":;
+n4Found = runQuery(n4Req);
+ladderShow(n4Found);
+print "N5  which passages does IBkant hold?":;
+n5Found = runQuery(n5Req);
+ladderShow(n5Found);
+print "N6  which forms are in the stash?":;
+n6Found = runQuery(n6Req);
+ladderShow(n6Found);
+print "N7  a query over a query's result: the compareTier operators, then of those the ones with irWIDE:":;
+n7FirstFound = runQuery(n7FirstReq);
+ladderShow(n7FirstFound);
+n7Found = runQuery(n7SecondReq);
+ladderShow(n7Found);
+print "LADDER SENTINEL":;
+stop();
+
+queryLadder -- the query ladder's first turn, N2 to N7, to walk in Xcode (SEQ 850, 2026-12-07). Nothing was built for it:
+incant/query is as bought at seal 585. The ladder itself is in IncantForms/WorkingOn/parked (THE QUERY EXAMPLES LADDER).
+Each N is a query line, a request line (which query, over which source) and a run; ladderShow prints each hit's name.
+
+N2  n2Query isQuery newRoad;   Two requests. Over pROPERTIEs it finds NINE: the eight bodies marked at kantGrammar's
+    foot (show and its helpers live in pROPERTIEs) and currentMETHOD, which is wrong: currentMETHOD is a holder, and
+    while a query runs it holds one of the query's own actions, which are marked. Over Utilities, the ask as Clay wrote
+    it, THE RUN NEVER ENDS, so its line is not above stop(). To see it hang, put these two lines above the N3 print:
+        n2Found = runQuery(n2Utilities);
+        ladderShow(n2Found);
+    It stops at the candidate queryAt, the query's own working field, which lives in Utilities. The answer by a hand
+    loop is 34 (thirty in incant/utilities, four in incant/query). Fixit: incant/fixits/queryHolderCandidate.
+N3  n3Query isQuery immediateAction noPrint;   Clay's line, as written. The define says three lines (no method found
+    n3Query ...): immediateAction on any definition tries to make it a command. noPrint is a flag and leaves no
+    attribute. So the query has no terms and refuses by name. No spelling works: a command has no attributes at all,
+    only the two flags. A hand loop over isMethoD and noPrinT finds 31.
+N4  n4Query isQuery File='incant/query';   Works: one hit, queryFile.
+N5  n5Query isQuery;   There is no term to write: a passage is a name and its text, with no attributes, and a query
+    with no terms refuses by name. IBkantText holds three (welcome, fields, forms). The source is only there once
+    IBkant's text file is loaded, which is what the fILEs lines at the top are for.
+N6  n6Query isQuery File;   Works: the five stash entries. An entry is a name and File='its path', nothing else.
+N7  Works with nothing built: the first result is the second request's source. Eight, then the six that queryFirst
+    finds with both terms in one query.

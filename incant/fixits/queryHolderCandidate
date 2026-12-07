@@ -1,0 +1,64 @@
+Start();
+include(unitTests);
+include(utilities);
+include(queryFile);
+search UnitTests Utilities;
+registry(QueryHolderCandidate);
+define
+    qhMarked isQuery newRoad;
+    qhFoot query:=qhMarked source:=pROPERTIEs;
+    qhNothing isQuery zzNoSuchTerm;
+    qhUtil query:=qhNothing source:=Utilities;
+    qhFound;
+    qhN = 0;
+    qhShow code={
+        qhN = 0;
+        for hit in argument;
+            qhN += 1;
+            qhT := *hit.taG;
+            cerr "   hit" qhT:;
+        cerr "   found" qhN:;
+        };
+    ;
+cerr "queryHolderCandidate -- a candidate that is a holder is matched on what it holds: one wrong hit, and a run that never ends.":;
+cerr "PIN 1 newRoad over pROPERTIEs finds 9: the eight marked at kantGrammar's foot and currentMETHOD (wanted: the eight):":;
+qhFound = runQuery(qhFoot);
+qhShow(qhFound);
+fixQueryHolderCandidateHere = 0;
+cerr "QH SENTINEL":;
+cerr "PIN 2 any query over Utilities never ends (wanted: an answer, here 0 hits). The next line does not come back:":;
+qhFound = runQuery(qhUtil);
+qhShow(qhFound);
+cerr "QH PIN 2 CAME BACK":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-07 11:45, the query ladder's first turn: "if it is silent or wrong, a fixit"; no cure; SEQ 850)
+
+queryHolderCandidate -- measured 2026-12-07 (kant; incant/query as bought at seal 585, nothing changed; SEQ 850).
+
+PIN 1, WRONG BY ONE, SILENT. `q isQuery newRoad;` over pROPERTIEs (where show and its seven helpers live, marked at
+incant/kantGrammar's foot) finds nine: the eight, and currentMETHOD. currentMETHOD is a holder; while a query runs it
+holds the running action, which is one of incant/query's own, and those are marked newRoad. The leaf walks the
+children of what the candidate holds, not the candidate's own. A hand loop that asks each entry `*k["newRoad"]` finds
+eight. Cause read from the text and the answer, not chased further.
+
+PIN 2, NEVER ENDS. With Utilities as the source no query comes back, whatever its term (measured with newRoad, with
+tempField, and with a term nothing carries). incant/query's own working fields are defined in Utilities, so they are
+candidates. A probe copy of the file that prints each candidate stops after printing queryAt, the 211th: runQuery then
+does `queryAt := *grup;` with grup on queryAt itself, and queryLeaf's `for grup in queryAt;` does not end. A sample of
+the hung run sits in forWalk's read-through loop (GroupRules.mm 3276-3278, the while that follows getGroup) under
+queryLeaf's for. Exit 142 under an alarm; nothing is printed.
+
+WHY IT MATTERS: "which Utilities actions are on the new road" is the query ladder's N2, the first ask with a known
+answer (34: thirty in incant/utilities, four in incant/query), and it cannot be asked. Any registry that holds a holder
+can give a wrong extra hit.
+
+NEXT: BEST GUESS -- not a recommendation; each wants a ruling before a build.
+  (a) runQuery keeps its place in locals, or in a registry of its own, so its working fields are never candidates.
+      Promoted if N2 then answers 34. It is also what a query run inside a query needs (the ladder's L5, item a).
+  (b) a candidate that is a holder: skipped, or matched on its own children, or refused by name. Tony's to rule; it
+      decides PIN 1. Killed as a guess if currentMETHOD turns out to be found for another reason.
+  (c) a for over a holder that holds itself ends or refuses by name (the engine, forWalk): the wider cure, C++.
+  Taken: PIN 1 prints eight hits and "QH PIN 2 CAME BACK" is printed. Not taken: nine hits, and the run hangs.
