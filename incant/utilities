@@ -2747,8 +2747,8 @@ define
         poHide = 0;
         if windows == 2;    poHide = 1;
         if poHide == 0;
-            poEnv = string $"[ -n \"$INCANT_NOVIEW\" ]"$;
-            if system(poEnv);   poHide = 1;
+            poEnv = "INCANT_NOVIEW";
+            if envSet(poEnv);   poHide = 1;
         if poHide == 0;     openWindow(popWin);
         if poHide == 1;     windowOffscreen(popWin);
         };
@@ -3229,8 +3229,8 @@ define
             if windows == 2;        shHide = 1;
         if shWin == 1;
             if shHide == 0;
-                shEnvW = string $"[ -n \"$INCANT_NOVIEW\" ]"$;
-                if system(shEnvW);  shWin = 0;
+                shEnvW = "INCANT_NOVIEW";
+                if envSet(shEnvW);  shWin = 0;
         if shWin == 1;
             if shHide == 0;
                 cout "=== show" shName "in a window ===":;
@@ -3253,8 +3253,8 @@ define
         if shView == 1;
             if viewer != 0;     shOn = 1;
             if shOn == 1;
-                shEnv = string $"[ -n \"$INCANT_NOVIEW\" ]"$;
-                if system(shEnv);   shOn = 0;
+                shEnv = "INCANT_NOVIEW";
+                if envSet(shEnv);   shOn = 0;
             if shOn == 0;       cout "=== show viewer off ===":;
         if shOn == 1;
             shCmd = string $"open -g '" shP "'"$;

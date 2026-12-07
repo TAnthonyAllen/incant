@@ -1,0 +1,32 @@
+Start();
+register(EnvSetT);
+define
+    esSet = "ES_SET";
+    esEmpty = "ES_EMPTY";
+    esUnset = "ES_UNSET";
+    esShSet = (test -n "$ES_SET"#);
+    esShEmpty = (test -n "$ES_EMPTY"#);
+    esShUnset = (test -n "$ES_UNSET"#);
+    esA = 0;
+    esB = 0;
+    ;
+search EnvSetT;
+esA = 0; esB = 0;
+if envSet(esSet);       esA = 1;
+if system(esShSet);     esB = 1;
+print "ES set" esA esB:;
+esA = 0; esB = 0;
+if envSet(esEmpty);     esA = 1;
+if system(esShEmpty);   esB = 1;
+print "ES empty" esA esB:;
+esA = 0; esB = 0;
+if envSet(esUnset);     esA = 1;
+if system(esShUnset);   esB = 1;
+print "ES unset" esA esB:;
+cerr "ENVSET SENTINEL":;
+stop();
+
+envSetT -- envSet (SEQ 851, 2026-12-07; Topics/forms plan 12). envSet(name) is true when the environment variable the
+argument's text names is set and not empty: what the shell's test -n answered, with no shell started. Each line prints
+envSet's answer and then the shell's own, asked the old way, so the two are compared in one run. The harness sets ES_SET,
+sets ES_EMPTY to nothing and takes ES_UNSET out. Expected: set 1 1, empty 0 0, unset 0 0.

@@ -1,0 +1,71 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs;
+register(PictureKeptT);
+define
+    pkX = 0;
+    pkY = 0;
+    pkAt code={
+        px = pkX;
+        py = pkY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        pixelAt(argument);
+        };
+    pkFour code={
+        pkY = 60;
+        pkX = 30;  pkAt(argument);
+        pkX = 90;  pkAt(argument);
+        pkX = 140; pkAt(argument);
+        pkX = 200; pkAt(argument);
+        };
+    pkToA = "cp /tmp/incantPicA.png /tmp/incantPicture.png";
+    pkToB = "cp /tmp/incantPicB.png /tmp/incantPicture.png";
+    pkGone = "rm /tmp/incantPicture.png";
+    ;
+search PictureKeptT FORMs UnitTests Utilities cOLOr fONTs list;
+define
+    pkTop x=0 y=0 width=230 height=120 fill:=white
+        pkOne="The picture" image="/tmp/incantPicture.png" x=10 y=10 width=100 height=100;
+        pkTwo="The same file" image="/tmp/incantPicture.png" x=120 y=10 width=100 height=100;
+    ;
+makeDisplay(pkTop);
+print "PK-1":; cerr "PK-1 the first draw: the file is picture A; two fields name it":;
+drawWalk(pkTop);
+pkFour(pkTop);
+print "PK-2":; cerr "PK-2 a second draw, the file untouched":;
+drawWalk(pkTop);
+pkFour(pkTop);
+print "PK-3":; cerr "PK-3 the file is now picture B (A flipped left to right)":;
+system(pkToB);
+drawWalk(pkTop);
+pkFour(pkTop);
+print "PK-4":; cerr "PK-4 the file is gone":;
+system(pkGone);
+drawWalk(pkTop);
+pkFour(pkTop);
+print "PK-5":; cerr "PK-5 the file is back, picture A":;
+system(pkToA);
+drawWalk(pkTop);
+pkFour(pkTop);
+print "PK END":; cerr "PK END":;
+cerr "PICTUREKEPT SENTINEL":;
+stop();
+
+pictureKeptT -- the kept picture (SEQ 851, 2026-12-07; Topics/forms plan 11). Rows in genLadder/formsPop.sh, which builds
+the pictures at run time (no picture goes into the repo): /tmp/incantPicA.png is IncantForms/Images/bands.png (green red
+blue green bands), /tmp/incantPicB.png is the same flipped left to right (green blue red green), and
+/tmp/incantPicture.png, the file both fields name, starts as A. The fixture changes that file itself, between draws.
+Each field is 100 x 100, so only the middle of the picture shows: red then blue for A, blue then red for B.
+The harness runs it with INCANT_PICTURE_SAID set, so every read of the file says so on stderr.
+    PK-1  the first draw reads the file ONCE: pkTwo shares what pkOne read. red blue red blue.
+    PK-2  a second draw reads nothing. The same four colours.
+    PK-3  the file changed: read again, once, and the NEW picture is drawn. blue red blue red.
+    PK-4  the file gone: both fields refused by name, as a missing file always was; the top's white shows.
+    PK-5  the file back: read again, once. red blue red blue.
+The control: INCANT_PICTURE_NOT_KEPT set keeps nothing, so every draw reads the file twice and the colours are the same.
+WHAT DECIDES A KEPT PICTURE IS STALE: the file's number on the disk, its size and its change time, asked at every draw.
+NOT CAUGHT: a file rewritten with the same number, the same size and its old change time put back by hand.

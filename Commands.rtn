@@ -717,6 +717,24 @@ int     status;
 }
 
 /*******************************************************************************
+    envIsSet -- backs the incant `envSet` command (SEQ 851, 2026-12-07).
+    trueResult when the environment variable the argument's text names is set
+    and not empty, falseResult otherwise: what the shell's [ -n "$NAME" ]
+    answers, with no shell started.
+*******************************************************************************/
+extern GroupItem envIsSet(GroupItem name)
+{
+int     found = 0;
+    -%
+    const char *var   = name ? name->getText() : 0;
+    const char *value = (var && *var) ? ::getenv(var) : 0;
+    if ( value && *value ) found = 1;
+    %-
+    if found    return trueResult;
+    return falseResult;
+}
+
+/*******************************************************************************
     A cOMMANDs method associated with commands like hash and buffer that set
     the appropriate value for the grup passed in.
 *******************************************************************************/

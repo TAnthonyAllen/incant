@@ -3072,6 +3072,25 @@ ParseActivation 	*top = ruler->gParseActive;
 	return ruler->stuffOf(top);
 }
 
+/*******************************************************************************
+    envIsSet -- backs the incant `envSet` command (SEQ 851, 2026-12-07).
+    trueResult when the environment variable the argument's text names is set
+    and not empty, falseResult otherwise: what the shell's [ -n "$NAME" ]
+    answers, with no shell started.
+*******************************************************************************/
+extern "C" GroupItem *envIsSet(GroupItem *name)
+{
+int 	found = 0;
+	
+	const char *var   = name ? name->getText() : 0;
+	const char *value = (var && *var) ? ::getenv(var) : 0;
+	if ( value && *value ) found = 1;
+	
+	if ( found )
+		return GroupControl::groupController->groupRules->trueResult;
+	return GroupControl::groupController->groupRules->falseResult;
+}
+
 // handBack STROKE 1.1a -- a term hands its per-call values back and leaves none on rStuff: sukcess, hereAt and a handed-up label are cleared at the ONE exit; a recycled label (fLAG, emptied by the repeat attach and in no tree) stays for reuse. Inline stores, no lookup, no slot (SEQ 283 R2). For parseRule the call bracket restores all three right after
 // handedIn STROKE 1.2c -- the verdict, start mark and label come in as ARGUMENTS: a new-road leaf keeps them in locals and writes none on rStuff; parseRule hands in its stuff's (SEQ 301)
 // exitFromParse the common exit every parse method returns through: sync, fire the label method, attach; a min-zero miss owes a success

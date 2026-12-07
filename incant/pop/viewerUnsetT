@@ -1,0 +1,30 @@
+Start();
+include(unitTests);
+include(utilities);
+registry(fILEs);
+define
+    firstLightFile File='IncantForms/Windows/firstLight';
+    ;
+include(styles);
+search cOLOr fONTs sTYLEs;
+include(firstLightFile);
+search FORMs UnitTests Utilities cOLOr fONTs sTYLEs;
+windows = 0;
+showPath.path = "/tmp/incantTest.pdf";
+print "VU-1 viewer = 0":;
+viewer = 0;
+show(firstLight);
+print "VU-2 viewer = 1":;
+viewer = 1;
+show(firstLight);
+print "VU END":;
+cerr "VIEWERUNSET SENTINEL":;
+stop();
+
+viewerUnsetT -- INCANT_NOVIEW NOT SET (SEQ 851, 2026-12-07; Topics/forms plan 12). The harness takes INCANT_NOVIEW out of the
+environment and puts a stand-in `open` first on the PATH: it writes its arguments to a file and opens nothing. windows is 0
+here, because with INCANT_NOVIEW not set a window form opens a real window and waits (that is the other thing the variable
+turns off; it is not driven by the fleet). It never writes IncantForms/PDF/output.pdf: showPath is test.pdf.
+    VU-1  viewer = 0: viewer off, open not called.
+    VU-2  viewer = 1 and nothing set: show says opened, and open was handed -g and the path.
+Run by hand without the stand-in, VU-2 opens /tmp/incantTest.pdf in the system's viewer.

@@ -499,6 +499,40 @@ _ofeq "viewerT VT-2 viewer = 1 but INCANT_NOVIEW set: viewer off, no open attemp
 _ofeq "viewerT VT-3 a form with its own path, not the output path: no viewer line at all" "$(_vtb VT-3)" "0"
 _ofeq "viewerT output.pdf untouched by the fleet: three shows, every one to test.pdf" "$(grep -c '^=== show .* to /tmp/incantTest.pdf ===' "$T/vt.o") $(grep -c 'output.pdf' "$T/vt.o")" "3 0"
 
+echo "-- show speed: the kept picture and the environment read with no shell (pictureKeptT, envSetT, SEQ 851)."
+#  ⚑ pictureKeptT -- Topics/forms plan 11: displayImage keeps a decoded picture by path and reads the file again when its number,
+#  size or change time differs. The pictures are built HERE, at run time (no picture goes into the repo): A is bands.png, B is A
+#  flipped left to right; the fixture copies B over the file, removes it and puts A back, between draws. INCANT_PICTURE_SAID makes
+#  each read of the file say so on stderr. The control run, INCANT_PICTURE_NOT_KEPT, keeps nothing: two reads a draw, same colours.
+#  H7 (SEQ 851, committed file, fixture alone, undone from git with an md5 check): with the stamp compare taken out (the kept
+#  picture always used) PK-3 reads 0 and draws red blue red blue, the OLD picture.
+cp IncantForms/Images/bands.png /tmp/incantPicA.png; sips -f horizontal /tmp/incantPicA.png --out /tmp/incantPicB.png > /dev/null 2>&1
+cp /tmp/incantPicA.png /tmp/incantPicture.png
+_pkCol () { sed 's/.*= r\([0-9]*\) g\([0-9]*\) b\([0-9]*\) a.*/\1,\2,\3/' | awk -F, '{ if ($1 > 200 && $2 > 200 && $3 > 200) print "white"; else if ($1 > 200 && $2 < 80) print "red"; else if ($3 > 200 && $1 < 80) print "blue"; else if ($2 > 120 && $1 < 80 && $3 < 80) print "green"; else print "other" }' | xargs; }
+_pkb () { echo "$(awk -v want="$2" '/^PK/{b=$1} b==want && /from its file ===/' "$T/$1.e" | grep -c .) $(awk -v want="$2" '/^PK/{b=$1} b==want && /cannot read an image from/' "$T/$1.e" | grep -c .) $(awk -v want="$2" '/^PK/{b=$1} b==want && /^=== pixelAt /' "$T/$1.o" | _pkCol)"; }
+INCANT_PICTURE_SAID=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip pictureKeptT)" > "$T/pk.o" 2> "$T/pk.e"; _pkx=$?
+_ofeq "pictureKeptT exit / sentinel / picture B differs from A" "$_pkx $(grep -c '^PICTUREKEPT SENTINEL' "$T/pk.e") $(cmp -s /tmp/incantPicA.png /tmp/incantPicB.png && echo same || echo differs)" "0 1 differs"
+_ofeq "pictureKeptT PK-1 the first draw reads the file once for two fields (reads / refusals / the four points)" "$(_pkb pk PK-1)" "1 0 red blue red blue"
+_ofeq "pictureKeptT PK-2 a second draw, the file untouched: nothing read, the same picture" "$(_pkb pk PK-2)" "0 0 red blue red blue"
+_ofeq "pictureKeptT PK-3 THE FILE CHANGED between two draws: read again, once, and the new picture drawn" "$(_pkb pk PK-3)" "1 0 blue red blue red"
+_ofeq "pictureKeptT PK-4 the file gone: both fields refused by name, nothing kept is drawn" "$(_pkb pk PK-4)" "2 2 white white white white"
+_ofeq "pictureKeptT PK-5 the file back: read again, once" "$(_pkb pk PK-5)" "1 0 red blue red blue"
+cp /tmp/incantPicA.png /tmp/incantPicture.png
+INCANT_PICTURE_NOT_KEPT=1 INCANT_PICTURE_SAID=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip pictureKeptT)" > "$T/pkn.o" 2> "$T/pkn.e"; _pknx=$?
+_ofeq "pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run" "$_pknx $(_pkb pkn PK-1 | cut -c1) $(_pkb pkn PK-2 | cut -c1) $(_pkb pkn PK-3 | cut -c1) $(_pkb pkn PK-5 | cut -c1) $(grep '^=== pixelAt ' "$T/pkn.o" | _pkCol | md5 -q)" "0 2 2 2 2 $(grep '^=== pixelAt ' "$T/pk.o" | _pkCol | md5 -q)"
+rm -f /tmp/incantPicA.png /tmp/incantPicB.png /tmp/incantPicture.png
+#  ⚑ envSetT -- Topics/forms plan 12: envSet(name) answers what the shell's [ -n "$NAME" ] did, with no shell. showForm and popup ask
+#  it for INCANT_NOVIEW. SET: viewerT VT-2 above (viewer off). NOT SET: viewerUnsetT, run with INCANT_NOVIEW taken out of the
+#  environment and a stand-in `open` first on the PATH, which writes its arguments to a file and opens nothing: VU-2 then says opened.
+#  (windows is 0 in it: with nothing set a window form opens a real window and waits, which the fleet never drives.)
+_esF=$(ip envSetT)
+env -u ES_UNSET ES_SET=yes ES_EMPTY= perl -e 'alarm 30; exec @ARGV' "$B" "$_esF" > "$T/es.o" 2> "$T/es.e"; _esx=$?
+_ofeq "envSetT exit / sentinel / a set name, an empty one, one not set, and the shell's own three answers" "$_esx $(grep -c '^ENVSET SENTINEL' "$T/es.e") $(grep '^ES ' "$T/es.o" | xargs)" "0 1 ES set 1 1 ES empty 0 0 ES unset 0 0"
+mkdir -p "$T/fakebin"; printf '#!/bin/sh\necho "$@" >> "%s"\n' "$T/fakeopen.log" > "$T/fakebin/open"; chmod +x "$T/fakebin/open"
+env -u INCANT_NOVIEW PATH="$T/fakebin:$PATH" perl -e 'alarm 60; exec @ARGV' "$B" "$(ip viewerUnsetT)" > "$T/vu.o" 2> "$T/vu.e"; _vux=$?
+_vub () { awk -v want="$1" '/^VU-/{b=$1} /^VU END/{b=""} b==want && /=== show (viewer off|opened)/{ sub(/^=== show /,""); sub(/ ===.*/,""); printf "%s;", $0 }' "$T/vu.o"; }
+_ofeq "viewerUnsetT INCANT_NOVIEW NOT SET: exit / sentinel / VU-1 viewer = 0 still off / VU-2 opened / what the stand-in open was handed" "$_vux $(grep -c '^VIEWERUNSET SENTINEL' "$T/vu.e") $(_vub VU-1) $(_vub VU-2) $(cat "$T/fakeopen.log" 2>/dev/null | xargs)" "0 1 viewer off; opened /tmp/incantTest.pdf; -g /tmp/incantTest.pdf"
+
 echo "-- the stash: show finds a form by name (stashT, showBootT; SEQ 688)."
 #  ⚑ stashT -- the stash dispatch (Tony, 2026-11-17): sTASh, a registry of its own loaded at Start() from incant/stash, which
 #  genLadder/stash.sh generates from the hand-kept list incant/stashList. Reached only by qualified name. ST-1 is the 2b guard.

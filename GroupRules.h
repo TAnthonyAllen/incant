@@ -193,6 +193,7 @@ extern "C" GroupItem *dumpContents(GroupItem *stuff);
 extern "C" GroupItem *dupTermRefusal(GroupItem *rule);
 extern "C" GroupItem *enclosingInstance(GroupItem *field);
 extern "C" RuleStuff *enclosingStuff(GroupItem *askField, RuleStuff *askStuff);
+extern "C" GroupItem *envIsSet(GroupItem *name);
 extern "C" GroupItem *exitFromParse(GroupItem *field, int exitOK, char *exitAt, GroupItem *exitLab);
 extern "C" GroupItem *fAIL(GroupItem *input);
 extern "C" int firstCharCode(GroupItem *field);
