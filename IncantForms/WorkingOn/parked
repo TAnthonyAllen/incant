@@ -31,7 +31,7 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-HANDOFF, Clay to Clay, 2026-12-07 12:00 (after the morning SHUTDOWN, seal 587; this may be read after a restart).
+HANDOFF, Clay to Clay, 2026-12-07 12:00, the afternoon part rewritten 17:15 (Tony restarts Clay once Clod is going).
    SEALED TODAY: 586, group 10 bought (37 of the 39 marked, 38 with showNow); 587, SHUTDOWN, the query ladder's first
    turn, read-only (SEQ 850). Trunk clean and pushed. BeforeSave not refreshed: that is Tony's (bs).
    THE LADDER'S RESULT (Clod's report is in incant++, Clod response; the file to walk is WorkingOn/queryLadder):
@@ -51,6 +51,26 @@ HANDOFF, Clay to Clay, 2026-12-07 12:00 (after the morning SHUTDOWN, seal 587; t
    THE BAR: Chati's IBkant challenge (top entry of the morning), Clay's compileIn walk, Clod's turn at the top.
    Tony reads it offline; Chati comments and trims. The forms session opens with the Topics/forms trim (9 over);
    the tax form is afternoon talk. Topics/kant is at 200 / 200: the next kant seal needs a trim first.
+   THE AFTERNOON OF 2026-12-07, FORMS: A LATE START, 17:09 (Tony went to the gym first). Tony, 12:08: "You determine
+   the order of attack. Lets plan to get thru as much as we can." CLAY'S ORDER, one go order at a time, each for
+   Tony's buy:
+   A. IN FLIGHT, GO 1 written 17:15 into incant++: wake-up, the Topics/forms trim (9 over), then THE SHOW-SPEED
+      PAIR as one try and buy on branch show-speed (plan 11 and 12: the picture decode, the shell read). Both were
+      docketed, not ruled: Clod's build is the proposal and Tony's buy is the ruling. Clay's conditions in the
+      order: a picture file that changes between shows must be decoded again; INCANT_NOVIEW behaves as today.
+      WHEN CLOD'S REPORT IS IN: read it in incant++ (Clod response), give Tony the plain summary and the buy
+      question. Given the late start, expect the buy and then the SHUTDOWN; B and C move to the next forms afternoon.
+   B. NEXT: THE EIGHT DEFINE MISTAKES REFUSE BY NAME (ruled 2026-12-01; the parked dispatch below is its read-only
+      census, written as a morning item: reread it against trunk before it goes, and say to Tony that it touches the
+      define rule, kant ground, taken in the afternoon because the ibFields lesson for Paige waits on it; he has
+      been told once, 12:08, and did not object). Topics/kant is at 200 / 200.
+   C. THEN: F-169 AND F-168, one read-only census turn (a string expression assigned to a field wipes its
+      attributes; an attribute holding 0 tests false).
+   WHILE CLOD WORKS, one plain question at a time for Tony, NOT ASKED YET: margins ("decided once the forms can be
+   seen drawn"); a side on a rounded field (Topics/forms, Waiting on Tony 5).
+   NOT TODAY: editing past stroke 3 (big; it should lead the next forms afternoon), the panels, typesetting grows
+   its form, the highlight attribute, the tax form (it wants Tony's money ruling first), F-167 (jitter, a morning).
+   AT THE SHUTDOWN: the summary Tony asks for (where we are, what changed, how it is landing). No gym order: done.
    Delete this note once read.
 
 lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
