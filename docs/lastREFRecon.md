@@ -1,0 +1,95 @@
+# lastREF becomes a local: the read-only look
+
+Read-only, 2026-12-09 (kant; SEQ 856, assigned by Clod; Clay's GO 3 of 2026-12-09 10:20; Tony's ruling of 2026-12-07 11:31 to 11:39, docketed; the note is in IncantForms/WorkingOn/parked, lastREF BECOMES A LOCAL).
+Nothing was built on trunk. Item 6 was measured on a scratch clone (the three repos at seal 589, a bare retok there equal to the committed files first), since deleted with the session.
+
+**One plain line:** nothing is broken by looking; if a call puts lastREF back on return, seven rows move (five in pop.sh, two in the jit ladder), all named below; and the new road's bare accessor does not read lastREF at all today, it reads the accessor's own number.
+
+## What the engine does today (read, and each line checked against the text)
+
+One field, `lastREF`, made in GroupControl.twk as a pROPERTIEs entry and held in GroupRules. Its writers, all of them (searched `*.rtn` and `*.twk` for lastREF; the search covers every engine source the build reads):
+
+| who | where | what it writes |
+|---|---|---|
+| a call | `runAction`, GroupActions.rtn | the argument; the action itself when there is none. Never put back |
+| the old road's loops | `aCTionFOR` and kin, ruleActions.rtn | each walked member; at the loop's end what it found before the loop, or cleared |
+| the iterate steps | `opPlusPlus`, `opMinusMinus`, Instruct.rtn | the member stepped to |
+| `@` | `opLastREF`, Instruct.rtn | its operand |
+| the kantJit door | GroupActions.rtn | saves and puts back by hand around its two calls |
+
+Its readers: `opDot` and `opSetFlag` with no left operand (the bare and leading-dot forms), `accBare` (the old road's bare accessor), `measure.twk`'s witness, `opDebug`.
+
+## The six questions
+
+**1. At a file's top level, outside any action, what is lastREF?**
+Measured: before any call a bare `taG` reads 0, lastREF holds nothing. After a call it holds whatever that call, or the last thing inside it, left: after `lOld(lArg)` whose last line was `@lArg`, the top level read lArg.
+With the put-back (item 6) the top level reads 0 before and after every call. So "nothing gets left behind" makes the top level always nothing, and fixit setFlagTopLevel (a `:.` at the top level works only after some call primed lastREF) stops being hidden by any call. **For a ruling:** at the top level a bare accessor reads nothing, or refuses by name.
+
+**2. In a rule's action, fired on a label.**
+Read, not run. No rule machinery writes lastREF: the population above is every writer. A rule's built-in action (the aCTion methods) and a rule's coded action that is bound directly (processAction, not runAction) run with lastREF as the last call or loop left it. A coded action reached through runAction gets the argument, as any action. So today it is "whatever was there", which is the leak itself. **For a ruling:** in a rule's action lastREF is the label it fired on (its input), or nothing.
+
+**3. After a loop ends.**
+Measured, old road, in an action called with lArg: at entry lArg; inside `for lk in lBox;` one, then two; after the loop lArg again. So the old road's loops already put back what they found. That stays. (On the new road a bare accessor cannot show it today: item 5. lastRefT's W row reads the walked member on both roads through its own witness.)
+
+**4. Kant that names lastREF itself.**
+Searched incant/setup, utilities, kantGrammar, kantJitter, kantInKant, grammar, query and the fixtures for lastREF. Live uses are exactly two pairs, both at a file's foot, outside any action: `kgKeep := *lastREF; kgBindAll(); lastREF := *kgKeep;` (incant/kantGrammar) and the same with kjKeep (incant/kantJitter). The rest are comments (setup, utilities). No action body names it.
+Once a call leaves nothing behind, both pairs and the door's two lastREF saves have nothing to do and go. At a file's top level the name would no longer be a field at all, so the pairs must go in the same stroke; left in place, `kgKeep := *lastREF;` would mint or refuse. Inside an action, naming lastREF stays lawful as the local's name if Tony wants `@` and a read of it to have a spelling; nothing today needs one.
+
+**5. What the new road's bare accessor reads today, and why it is 1.**
+It is not 1 for every accessor. Measured in a marked body called with a field that has three children and the text hello:
+
+| bare | old road | new road |
+|---|---|---|
+| taG | lArg | 1 |
+| texT | hello | 4 |
+| listLengtH | 3 | 5 |
+| datA | 13 | 6 |
+| isMembeR | 0 | 35 |
+| noPrinT | 0 | 29 |
+
+The new road reads the accessor's own number: its entry in GroupFields. The name resolves as an ordinary name, to the registry entry, and the entry's value is its place in the table. The old road's expression builder has an arm for a GroupFields name standing alone (`accBare`, ruleActions.rtn: the dot with no left operand, through lastREF); the builder incant/kantGrammar uses has no such arm. So it is not a wrong lastREF on the new road: lastREF is not asked. `x = listLengtH;` stores 5 the same way. The dotted form (`argument.taG`) is right on both roads.
+The jitter: with the kantJit door on, the same body printed the same numbers. incant/kantJitter names lastREF only in its foot's pair and has no bare accessor arm. Whether the body ran native in that run was not checked. The old jit's accessor arm (`jitEmitDot`) calls opDot, so it reads lastREF as the old road does.
+
+**6. How many fleet rows move when a call puts lastREF back on return.**
+The change, in the clone: `runAction` keeps what lastREF held at entry (the held field and its data flag) and writes it back at its one exit. Two lines. Canary 492 before and after. A switch in the same binary left the leak on as a control: with it, pop.sh read 4359 green, the same as the unchanged binary, so the rows below moved for the put-back and nothing else.
+
+| instrument | unchanged | with the put-back |
+|---|---|---|
+| pop.sh | 4359 green, 63 red | 4354 green, 68 red: the same 63 and five more |
+| jit ladder | passed | two rows red |
+| formsPop | 813, F-149 red | 813, F-149 red |
+| printPop | 0 | 0 |
+
+**Seven rows, by name:**
+
+| row | read | was | what it is |
+|---|---|---|---|
+| pop.sh lastRefT X after a call in the item | lrAlpha lrBeta | lrOther lrOther | PINS the leak: in a walk, after a call in the print item, lastREF was the call's argument; now it is the walked member again |
+| pop.sh lastRefT Y before a call in the item | lrAlpha lrBeta | lrOther lrOther | the same pin (the whole item is evaluated before the read) |
+| pop.sh lastRefT Z the next statement | lrAlpha lrBeta | lrOther lrOther | the same pin, one statement later |
+| pop.sh prefixOpT PX-49 `.` (a unary, pinned), the new road's print item | r1 | r0 | LEANED on the leak: a `.` with no left operand read what an earlier call left; now there is nothing and it refuses |
+| pop.sh prefixOpT PX-50 `:.` new road, print item | r1 | r0 | the same, for `:.` |
+| jit ladder JC, the jitted walk matches the oracle | the jitted half prints nothing | 8 lines | LEANED: the old jit's recursive walk (jitDfProbe) reads a bare accessor after its own call returns. Not chased further |
+| jit ladder JC never reached depth 3 | red | green | the same failure seen by the depth guard |
+
+The three lastRefT rows read, after the change, exactly what Tony's ruling says they should (the walked member). No forms row moved: utilities and the forms do not lean on the leak, by this measure. What it does not cover: a form only shown by hand, tester, and incant++.
+
+## 7. Is queryAt the same fault, and did GO 1's cure point at a general one?
+
+Yes, the same family, and it showed two faces. queryAt, queryNow, queryN, queryKey, queryReq and queryBuf were fields in a registry that an action wrote while it ran, so anything else that ran in between (a query inside a query, or the walk itself when the registry was the source) could change them behind the action's back, or meet them as data: that is lastREF's fault exactly, one shared field written by every call. The cure in GO 1 was to give each run its own record, made when the run starts and handed on as the argument, so the state belongs to the activation and to nothing else; no skip list, no save and put back. That is the general cure Tony's 11:34 line names ("it uses global fields and those fields can be changed in an action"), and lastREF as a local is the same move made in the engine. One more link: lastREF is itself a pROPERTIEs entry and a holder, as currentMETHOD is, so a query over pROPERTIEs met it as a candidate; GO 1's rule that a holder is no candidate passes over both. Once lastREF is a local it is no registry entry at all. The census this suggests, not run: the other fields kant actions write in Utilities and pROPERTIEs as working state (tempField is the engine's own example).
+
+## The try and buy I would propose, smallest first
+
+1. **A call puts lastREF back on return** (runAction, two lines, as measured). In the same stroke: the two foot pairs (kgKeep, kjKeep) and the door's lastREF saves go; lastRefT X, Y, Z are re-pinned by sentence to the walked member; PX-49 and PX-50 re-pinned to the refusal or respelled; JC looked into before the buy (the one row I cannot yet explain). This alone is "nothing gets left behind".
+2. **The new road's bare accessor reads lastREF**, as the old road's does (an arm in kantGrammar's builder; kant, no C++ expected). Cures fixit newRoadBareTagInFor; scopeValueNewT SV-9 and emptyCallT rows b and c, pinned as read today, are re-pinned to the old road's answers. kantClearWalked, as Tony respelled it, is the specimen: after this step it reads right on both roads.
+3. **The loops and `@` on the new road** checked against the old road's, one fixture, both roads, by value (lastRefT widened); cured where they differ.
+4. **lastREF becomes a true local**: a slot of the action, as argument is, set on entry; the GroupRules member and the pROPERTIEs entry retire (a groups.ext line, a tokall, the old jit's reads re-aimed). The largest step, and the only one that needs rulings 1 and 2 below settled first.
+
+Each step is its own buy. Steps 1 and 2 do not depend on each other; 1 is the engine, 2 is kant.
+
+**Tony must rule:**
+- (a) At a file's top level: a bare accessor reads nothing, or refuses by name (question 1).
+- (b) In a rule's action: lastREF is the label it fired on, or nothing (question 2).
+- (c) The seven rows: the three lastRefT pins move to the walked member (they then say what the ruling says); PX-49 and PX-50 become refusals; JC is looked into first.
+- (d) Whether naming lastREF inside an action stays lawful (question 4).
+- (e) The order: step 1 first, as proposed, or step 2 first since it is what his respelled kantClearWalked needs.
