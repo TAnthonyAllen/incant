@@ -9172,7 +9172,7 @@ kindRow "defineRefuseT DR-6 three entries, the middle one emptied: one refusal, 
 kindRow "defineRefuseT DR-7 in a file: inFile refused by name and not defined, inFileAfter defined, the file goes on" "$(_drB 7 '^REFUSED inFile -- its text is empty') $(_drB 7 '^REMOVED') $(_dr 7)" "1 0 holds 4|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|"
 kindRow "defineRefuseT DR-8 NOT refused: a text that is the word quoteBody / PINNED AS READ, NOT COVERED: an attribute's emptied text reads quoteBody" "$(_drB 8 '^REFUSED') $(_dr 8)" "0 holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|box.label reads quoteBody|"
 kindRow "defineRefuseT DR-9 a good define at the foot still works" "$(_dr 9)" "holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|"
-kindRow "defineRefuseT the run says REFUSED seven times, no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "7 0"
+kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7 one each, block 5 three), no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "8 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
