@@ -292,6 +292,11 @@ GroupItem   NewGroup    = input[1],
             MemberS:;
 GroupItem   grup,
             item;
+    // refusedEntry aCTionTraiT refused this entry's own value and left its mark on the label: nothing is defined and nothing is removed, so an entry already there keeps what it held; the refusal ends here, as at the refusalBoundary below, or the NEXT entry would be removed for it (SEQ 860)
+    if NewGroup && NewGroup.fLAG {
+        NewGroup.fLAG = false;
+        clearRefusal(NewGroup);
+        return input; }
 use NewGroup
     if isGROUP  NewGroup = group;
     /*  THIS IS THE OPERATOR-NAMING SITE. An operator is written in setup as a
@@ -1174,6 +1179,32 @@ extern int traitOwnsValue(GroupItem trait, GroupItem value)
     %-
 }
 
+// refuseDefineValue an entry's OWN value that is an emptied quote or begins with a quote that never closed is refused by name BEFORE it is written, so an entry already defined keeps what it held; 1 = refused (Tony, 2026-12-01: the define mistakes refuse by name; SEQ 860)
+extern int refuseDefineValue(GroupItem trait, GroupItem value)
+{
+    -%
+    GroupRules *ruler = GroupControl::groupController->groupRules;
+    ParseActivation *a = ruler->gParseActive;
+    if ( !trait || !value || !ruler->defining )     return 0;
+    if ( !a || !a->prev || a->prev->isFloor || !a->prev->instance )   return 0;
+    if ( ::compare(a->prev->instance->groupBody->tag,"NewGroup") != 0 )   return 0;
+    char *said = value->getText();
+    char *mark = ruler->atRuleMark;
+    if ( !said )    return 0;
+    if ( ::compare(said,"quoteBody") == 0 && mark && (mark[-1] == '"' || mark[-1] == 39) && mark[-2] == mark[-1] )
+        {
+        ::refuse(trait,(char*)"its text is empty: the two quotes hold nothing, and kant has no empty text -- put the text between the quotes; it was not defined");
+        return 1;
+        }
+    if ( *said == '"' || *said == 39 )
+        {
+        ::refuse(trait,(char*)"its text opens with a quote that is never closed -- add the closing quote; it was not defined");
+        return 1;
+        }
+    return 0;
+    %-
+}
+
 /*******************************************************************************
 	Immediate method for the TraiT rule that defines an attribute. It can be
         TraiTdata="="       DatA Modifier?;
@@ -1201,6 +1232,11 @@ GroupItem   upFlags,
     // setSuffix a * or ? after a set refuses by name with the term-first cure (Tony, 2026-11-19)
     if TraiTdata
         if refuseSetSuffix(trait,TraiTdata,Modifier)    return input;
+    // refusedEntry the entry's own value is refused before it is written; the mark on the label tells aCTionDefinE, which then defines nothing
+    if TraiTdata
+        if refuseDefineValue(trait,TraiTdata) {
+            input.fLAG = true;
+            return input; }
     if TraiTdata    upFlags = TraiTdata["Modifier"];
     // packetIsSpent the flags are READ here and the node is TAKEN OFF -- nothing downstream reads a
     // packetIsSpent Modifier on a trait, and leaving it makes four rules enter testAttributes on every match

@@ -1,0 +1,119 @@
+Start();
+registry(DefineRefuseT);
+define
+    drGood=(define
+    greeting = "Hello, Paige";
+    ;
+#);
+    drEmpty=(define
+    greeting = "";
+    ;
+#);
+    drEmptySingle=(define
+    greeting = '';
+    ;
+#);
+    drOpen=(define
+    greeting = "Hello, Paige;
+    ;
+#);
+    drMixed=(define
+    before = "one";
+    greeting = "";
+    after = "two";
+    ;
+#);
+    drNamed=(define
+    named = "quoteBody";
+    ;
+#);
+    drAttr=(define
+    box label="";
+    ;
+#);
+    drRow = "DR-0";
+    drPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    drDrive code={ StatemenT(argument); };
+    drSay code={
+        cerr drRow "holds" argument.listLengtH:;
+        for dsE in argument;
+            dsT := *dsE.taG;
+            dsX = "none";
+            dsX = *dsE.texT;
+            cerr drRow "FIELD" dsT "[" dsX "]":;
+        };
+    ;
+registry(DrPractice);
+search DefineRefuseT;
+cerr "DR BLOCK 1":;
+drPush(drEmpty);
+drRow = "DR-1";
+drSay(DrPractice);
+cerr "DR BLOCK 2":;
+drPush(drGood);
+drRow = "DR-2";
+drSay(DrPractice);
+cerr "DR BLOCK 3":;
+drPush(drEmpty);
+drRow = "DR-3";
+drSay(DrPractice);
+cerr "DR BLOCK 4":;
+drPush(drOpen);
+drRow = "DR-4";
+drSay(DrPractice);
+cerr "DR BLOCK 5":;
+drDrive(drEmpty);
+drDrive(drOpen);
+drDrive(drEmptySingle);
+drRow = "DR-5";
+drSay(DrPractice);
+cerr "DR BLOCK 6":;
+drPush(drMixed);
+drRow = "DR-6";
+drSay(DrPractice);
+cerr "DR BLOCK 7":;
+define
+    inFile = "";
+    inFileAfter = "ok";
+    ;
+drRow = "DR-7";
+drSay(DrPractice);
+cerr "DR BLOCK 8":;
+drPush(drNamed);
+drPush(drAttr);
+drRow = "DR-8";
+drSay(DrPractice);
+cerr "DR-8 box.label reads" box.label:;
+cerr "DR BLOCK 9":;
+drPush(drGood);
+drRow = "DR-9";
+drSay(DrPractice);
+cerr "DEFINEREFUSET SENTINEL":;
+stop();
+
+defineRefuseT -- the emptied text and the unclosed quote refuse by name (SEQ 860; Clay's GO 1 of 2026-12-09 16:10; Tony: "yes",
+16:05; the ruling of 2026-12-01 15:59: the define mistakes refuse by name). Census: docs/defineMistakesRecon.md, rows 3 and 1.
+
+An entry whose own value is written "" (or '') read quoteBody; one whose quote never closed read "Hello, and took the next word
+as a part. Both are now refused by name where the name and the value meet (aCTionTraiT, refuseDefineValue, ruleActions.rtn), before
+the value is written, and aCTionDefinE then defines nothing for that entry. The rest of the define is defined as written.
+
+Each block runs one or more defines and then lists the registry DrPractice, one line a field:
+    DR-1   the emptied text, pushed, into an empty registry: refused, nothing defined.
+    DR-2   a good define right after works.
+    DR-3   the emptied text again, the entry now defined: refused, and greeting keeps its old value.
+    DR-4   the unclosed quote, pushed: refused, greeting keeps its old value.
+    DR-5   both driven, and the emptied text in single quotes: three refusals, nothing moves.
+    DR-6   a define of three entries, the middle one emptied: before and after are defined, greeting keeps its value.
+           (The refusal ends at the refused entry. Left standing it took the NEXT entry with it: REMOVED after.)
+    DR-7   in a file, written straight into this one: inFile is refused and not defined, inFileAfter is, the file goes on.
+    DR-8   NOT REFUSED, on purpose: a text that is the word quoteBody is a text. NOT COVERED, pinned as read: an attribute's
+           emptied text (box label="") still reads quoteBody; only an entry's own value is tested.
+    DR-9   a good define at the foot still works.
+NOT HERE: the unclosed quote written in a file. There the quote closes at the next quote, lines later, and the rest of the
+file is not read (ABANDONED); this fixture would end with it. Not cured in this stroke: said in the report.
+H7: the call taken out of aCTionTraiT, rebuilt: no refusal; DR-1 defines greeting reading quoteBody; DR-4 reads "Hello,.

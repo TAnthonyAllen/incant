@@ -9149,6 +9149,30 @@ kindRow "assignTextT AT-6, AT-7 the same two writes in a body marked newRoad" "$
 kindRow "assignTextT THE TWO ROADS AGREE: AT-1 = AT-6 and AT-3 = AT-7 (and neither is empty)" "$(_at 1)$(_at 3) $([ -n "$(_at 1)" ] && echo read || echo EMPTY)" "$(_at 6)$(_at 7) read"
 kindRow "assignTextT AT-8 top level: a string expression onto a declared field that holds height / AT-9 onto one that holds nothing" "$(_at 8)$(_at 9)" "red parts 1 last height height 40|redy parts 0|"
 kindRow "assignTextT no part named PrintXP is left on any target, and nothing was refused" "$(grep -c 'PrintXP' "$T/at.e" | tr -d ' ') $(grep -c 'REFUSED' "$T/at.e" | tr -d ' ')" "0 0"
+#  ---- defineRefuseT: THE EMPTIED TEXT AND THE UNCLOSED QUOTE REFUSE BY NAME (Clay's GO 1 of 2026-12-09 16:10; Tony: "yes", 16:05; SEQ 860).
+#  Census docs/defineMistakesRecon.md, rows 3 and 1. An entry's OWN value written "" or '' read quoteBody; one whose quote never closed read
+#  "Hello, and took the next word as a part. Both are refused where the name and the value meet (refuseDefineValue, called by aCTionTraiT),
+#  before the value is written; aCTionDefinE then defines nothing for that entry, removes nothing, and ends the refusal there. Each block
+#  lists the registry afterwards. NOT COVERED, pinned as read: an attribute's emptied text; the unclosed quote written in a file (ABANDONED).
+#  H7 (the call out of aCTionTraiT, committed first, rebuilt): 0 refusals; DR-1 defines greeting reading quoteBody; DR-4 reads "Hello,.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineRefuseT)" > "$T/dr" 2> "$T/dr.e"; _drx=$?
+kindRow "defineRefuseT runs" "$_drx" "0"
+sentinel "defineRefuseT sentinel" "$T/dr.e" "DEFINEREFUSET SENTINEL"
+_dr () { sed 's/^ *//; s/ *$//' "$T/dr.e" | grep "^DR-$1 " | sed "s/^DR-$1 //; s/^FIELD //" | tr '\n' '|'; }
+_drB () { sed 's/^ *//; s/ *$//' "$T/dr.e" | awk -v a="DR BLOCK $1" -v b="DR BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$2" | tr -d ' '; }
+_drE='REFUSED greeting -- its text is empty: the two quotes hold nothing, and kant has no empty text -- put the text between the quotes; it was not defined'
+_drO='REFUSED greeting -- its text opens with a quote that is never closed -- add the closing quote; it was not defined'
+_drG="holds 1|greeting [ Hello, Paige ]|"
+kindRow "defineRefuseT DR-1 the emptied text, pushed, into an empty registry: refused by name once / nothing defined" "$(_drB 1 "^$_drE") $(_dr 1)" "1 holds 0|"
+kindRow "defineRefuseT DR-2 a good define right after works" "$(_dr 2)" "$_drG"
+kindRow "defineRefuseT DR-3 the emptied text over an entry already defined: refused once / greeting keeps its old value" "$(_drB 3 "^$_drE") $(_dr 3)" "1 $_drG"
+kindRow "defineRefuseT DR-4 the unclosed quote, pushed: refused by name once / greeting keeps its old value, no stray part" "$(_drB 4 "^$_drO") $(_dr 4)" "1 $_drG"
+kindRow "defineRefuseT DR-5 driven: the emptied text, the unclosed quote, the emptied text in single quotes: 2 and 1 refusals / nothing moves" "$(_drB 5 "^$_drE") $(_drB 5 "^$_drO") $(_dr 5)" "2 1 $_drG"
+kindRow "defineRefuseT DR-6 three entries, the middle one emptied: one refusal, nothing REMOVED / before and after defined, greeting kept" "$(_drB 6 "^$_drE") $(_drB 6 '^REMOVED') $(_dr 6)" "1 0 holds 3|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|"
+kindRow "defineRefuseT DR-7 in a file: inFile refused by name and not defined, inFileAfter defined, the file goes on" "$(_drB 7 '^REFUSED inFile -- its text is empty') $(_drB 7 '^REMOVED') $(_dr 7)" "1 0 holds 4|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|"
+kindRow "defineRefuseT DR-8 NOT refused: a text that is the word quoteBody / PINNED AS READ, NOT COVERED: an attribute's emptied text reads quoteBody" "$(_drB 8 '^REFUSED') $(_dr 8)" "0 holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|box.label reads quoteBody|"
+kindRow "defineRefuseT DR-9 a good define at the foot still works" "$(_dr 9)" "holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|"
+kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7 one each, block 5 three), no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "8 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
