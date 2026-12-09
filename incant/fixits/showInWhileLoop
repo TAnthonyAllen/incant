@@ -1,0 +1,49 @@
+Start();
+include(utilities);
+register(ShowInWhileLoop);
+define
+    zwK = 0;
+    zwLoop code={
+        zwK = 0;
+        while zwK < 4;
+            show(firstLight);
+            zwK = zwK + 1;
+            cerr "  pass done " zwK:;
+        cerr "AFTER THE LOOP":;
+        };
+    ;
+cerr "ANCHOR showInWhileLoop -- show(firstLight) four times from a while loop in an action, the first show of the run among them":;
+fixShowInWhileLoopHere = 0;
+zwLoop();
+cerr "SENTINEL showInWhileLoop reached the foot (not reached today: the file is abandoned first)":;
+stop();
+
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-09, item c: file it, no chase)
+
+showInWhileLoop -- show(firstLight) called from a while loop inside an action, when the loop holds the FIRST show of
+the run. Read today (2026-12-09, trunk dd55ecb1, INCANT_NOVIEW=1), exit 0:
+   stdout: "=== show firstLight deferred: what it needs loads after this statement, then it draws ===" FOUR times,
+           then ONE "=== show firstLight to IncantForms/PDF/output.pdf ===" with its drawing lines.
+   stderr: pass done 1 .. 4, AFTER THE LOOP, then "ABANDONED <this file> -- the parse STOPPED with input left over"
+           naming a line of a stash file (>>>okNote window ...). The SENTINEL line is never printed.
+So each pass defers (the form's files load only after the statement that called show, and that statement is the
+whole action call), one show is drawn after the action ends, and the rest of this file is never read.
+THE CONTROL, measured the same day, not in the live part: one show(firstLight); at the top level BEFORE the action,
+then the loop for 20 passes: 21 complete shows, each the same lines, AFTER THE LOOP printed, the foot reached.
+Three top-level shows then three in the loop: six complete shows.
+WHAT WAS SEEN ON 2026-12-07 AND IS NOT REPRODUCED HERE: timing show-speed, a loop of this kind laid out wrong after
+its first pass (text "does not fit", pictures drawn off the form) and the action ended about half way, exit 0. That
+loop was not kept, so its exact shape is not known; the two shapes above are the ones tried today (three runs).
+It may be this fault met with different statements around the show, or a second fault.
+NOTE FOR WHOEVER RUNS THIS: it writes IncantForms/PDF/output.pdf (firstLight's path). Keep a copy first.
+A NAME TO AVOID, seen writing this: a declared field named swN (show's own working name in incant/setup) is read by
+show in place of its own: "REFUSED show 10 -- not in the stash". Not filed; the family is fixit jitterNameShadows.
+
+NEXT: OPEN
+  What would say more: whether a deferred show inside an action is meant to work at all. If it is not, show should
+  refuse by name there ("show: the first show of a run cannot be inside an action") and leave the file readable.
+  To find the 12-07 shape: put timing calls (the clock read used for show-speed) around the show in the control loop.
+  Taken: four complete shows and the foot reached, or one refusal by name and the foot reached.
+  Not taken (today): four deferred lines, one show, the file abandoned.
