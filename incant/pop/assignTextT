@@ -1,0 +1,92 @@
+Start();
+include(utilities);
+register(AssignTextT);
+define
+    atV = "red";
+    atA = "first" height=40;
+    atB = "first" height=40;
+    atC = "first" height=40;
+    atD = "first" height=40;
+    atReq field="x" height=40;
+    atTop = "first" height=40;
+    atTopLocal;
+    atRow = "AT-0";
+    atShow code={
+        asN = 0;
+        asN = argument.listLengtH;
+        asK = "none";
+        for asE in argument;
+            asT := *asE.taG;
+            asK = *asT;
+        asH = 0;
+        if argument["height"];  asH = argument["height"];
+        cerr atRow argument.texT "parts" asN "last" asK "height" asH:;
+        };
+    atOld code={
+        aoF := atA;
+        *aoF = string $atV$;
+        atRow = "AT-1";
+        atShow(*aoF);
+        aoS = string $atV "x"$;
+        aoN = 0;
+        aoN = aoS.listLengtH;
+        cerr "AT-2" aoS "parts" aoN:;
+        aoG := atB;
+        *aoG = aoS;
+        atRow = "AT-3";
+        atShow(*aoG);
+        atReq.field = string $atV$;
+        aoQ := atReq["field"];
+        atRow = "AT-4 slot";
+        atShow(*aoQ);
+        atRow = "AT-4 host";
+        atShow(atReq);
+        aoW := new("atMade");
+        *aoW = string $atV$;
+        atRow = "AT-5";
+        atShow(*aoW);
+        };
+    atNew newRoad code={
+        anF := atC;
+        *anF = string $atV$;
+        atRow = "AT-6";
+        atShow(*anF);
+        anS = string $atV "x"$;
+        anG := atD;
+        *anG = anS;
+        atRow = "AT-7";
+        atShow(*anG);
+        };
+    ;
+search AssignTextT list;
+atOld();
+atNew();
+atTop = string $atV$;
+atRow = "AT-8";
+atShow(atTop);
+atTopLocal = string $atV "y"$;
+cerr "AT-9" atTopLocal "parts" atTopLocal.listLengtH:;
+cerr "ASSIGNTEXTT SENTINEL":;
+stop();
+
+assignTextT -- F-169, the cure at the root (SEQ 858; Clay's GO 1 of 2026-12-09 15:30; Tony's yes of 11:08, "yes on the three line cure").
+
+A string expression (string $...$) read on incant/grammar -- an unmarked body, a file's top level -- used to hand back
+the grammar's own parse node with the text put on it, so = copied the node's three parts (PrintXP) onto the target and
+the target's attributes were gone. aCTionStringXP (ruleActions.rtn) now hands back a fresh field holding the text, as
+the new road's opStringList always did. opAssign is not changed.
+
+Each row prints, whatever it reads: the text, the count of parts, the name of the last part, the height.
+    AT-1   an old-road target keeps its height and holds one part.
+    AT-2   a local that took a string expression holds no parts.
+    AT-3   a plain = from that local wipes nothing.
+    AT-4   a slot holds the text and no parts; the field it sits on keeps its own two.
+    AT-5   a field made by new() holds the text and no parts.
+    AT-6, AT-7   the same two writes in a body marked newRoad: the two roads agree (these read so before the cure too).
+    AT-8, AT-9   the top level.
+H7, the binary before the cure: AT-1, AT-3 and AT-8 read parts 3 last PrintXP height 0; AT-2 and AT-9 read parts 3;
+AT-4's slot and AT-5 read parts 3 last PrintXP. AT-6 and AT-7 read as now. The rows are in genLadder/pop.sh.
+
+Two things met while writing this, not this stroke's: indented lines under a define entry (zA="first" height=40, one a
+line, no ; between) all became parts of the first one, not members of the entry; and a string literal's leading and
+trailing spaces vanish, so the row is printed by cerr and not built by string.

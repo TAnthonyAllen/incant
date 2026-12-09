@@ -1395,6 +1395,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 extern "C" GroupItem *aCTionStringXP(GroupItem *input)
 {
 GroupItem 	*stuff = input->getLabelGroup("stuff");
+GroupItem 	*joined = 0;
 Buffer 		*buffer = (Buffer*)GroupControl::groupController->groupRules->bufferSTAK->pop();
 	// ⚠ MUST SIT AFTER THE WHOLE DECLARATION BLOCK -- inside one, this line wiped
 	// degradeByDefault GroupRules.h's extern block to zero
@@ -1408,7 +1409,9 @@ Buffer 		*buffer = (Buffer*)GroupControl::groupController->groupRules->bufferSTA
 	if ( !buffer )
 		buffer = new Buffer("print buffer");
 	appendPrintXP(stuff,buffer);
-	return ::opString(stuff,buffer);
+	// freshField the parse node is never handed out: = would copy its three parts onto the target (F-169)
+	joined = new GroupItem("string");
+	return ::opString(joined,buffer);
 }
 
 // aCTionTell the tell rule's action, the one door into a field's grammar: drive the target with the message and return a verdict; an unknown target is a verdict, never a refuse()

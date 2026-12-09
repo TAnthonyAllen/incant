@@ -1123,7 +1123,8 @@ use input
 *******************************************************************************/
 extern GroupItem aCTionStringXP(GroupItem input)
 {
-GroupItem   stuff:;
+GroupItem   stuff:,
+            joined;
 Buffer      buffer = bufferSTAK.pop();
     // ⚠ MUST SIT AFTER THE WHOLE DECLARATION BLOCK -- inside one, this line wiped
     // degradeByDefault GroupRules.h's extern block to zero
@@ -1133,7 +1134,9 @@ Buffer      buffer = bufferSTAK.pop();
         return null; }
     if !buffer      buffer = new("print buffer");
     appendPrintXP(stuff,buffer);
-    return opString(stuff,buffer);
+    // freshField the parse node is never handed out: = would copy its three parts onto the target (F-169)
+    joined = new("string");
+    return opString(joined,buffer);
 }
 
 /*  refuseLeadingDotNumber -- A NUMBER NEEDS A LEADING DIGIT (Tony, ruled 2026-09-24, F-117 option (a)). `.5` is
