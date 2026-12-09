@@ -446,6 +446,13 @@ GroupItem 	*CodE = 0;
 GroupItem 	*MemberS = input->getLabelGroup("MemberS");
 GroupItem 	*grup = 0;
 GroupItem 	*item = 0;
+	// refusedEntry aCTionTraiT refused this entry's own value and left its mark on the label: nothing is defined and nothing is removed, so an entry already there keeps what it held; the refusal ends here, as at the refusalBoundary below, or the NEXT entry would be removed for it (SEQ 860)
+	if ( NewGroup && NewGroup->groupBody->flags.fLAG )
+		{
+		NewGroup->groupBody->flags.fLAG = 0;
+		clearRefusal(NewGroup);
+		return input;
+		}
 	if ( isGROUP(NewGroup->groupBody->flags.data) )
 		NewGroup = NewGroup->getGroup();
 	/*  THIS IS THE OPERATOR-NAMING SITE. An operator is written in setup as a
@@ -1509,6 +1516,13 @@ GroupItem 	*trait = input->get(1);
 	if ( TraiTdata )
 		if ( ::refuseSetSuffix(trait,TraiTdata,Modifier) )
 			return input;
+	// refusedEntry the entry's own value is refused before it is written; the mark on the label tells aCTionDefinE, which then defines nothing
+	if ( TraiTdata )
+		if ( ::refuseDefineValue(trait,TraiTdata) )
+			{
+			input->groupBody->flags.fLAG = 1;
+			return input;
+			}
 	if ( TraiTdata )
 		upFlags = TraiTdata->get("Modifier");
 	// packetIsSpent the flags are READ here and the node is TAKEN OFF -- nothing downstream reads a
@@ -13286,6 +13300,32 @@ extern "C" int refuseCaptureCond(GroupItem *cond, char *kind)
 	
 }
 
+// refuseDefineValue an entry's OWN value that is an emptied quote or begins with a quote that never closed is refused by name BEFORE it is written, so an entry already defined keeps what it held; 1 = refused (Tony, 2026-12-01: the define mistakes refuse by name; SEQ 860)
+extern "C" int refuseDefineValue(GroupItem *trait, GroupItem *value)
+{
+	
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	ParseActivation *a = ruler->gParseActive;
+	if ( !trait || !value || !ruler->defining )     return 0;
+	if ( !a || !a->prev || a->prev->isFloor || !a->prev->instance )   return 0;
+	if ( ::compare(a->prev->instance->groupBody->tag,"NewGroup") != 0 )   return 0;
+	char *said = value->getText();
+	char *mark = ruler->atRuleMark;
+	if ( !said )    return 0;
+	if ( ::compare(said,"quoteBody") == 0 && mark && (mark[-1] == '"' || mark[-1] == 39) && mark[-2] == mark[-1] )
+	{
+	::refuse(trait,(char*)"its text is empty: the two quotes hold nothing, and kant has no empty text -- put the text between the quotes; it was not defined");
+	return 1;
+	}
+	if ( *said == '"' || *said == 39 )
+	{
+	::refuse(trait,(char*)"its text opens with a quote that is never closed -- add the closing quote; it was not defined");
+	return 1;
+	}
+	return 0;
+	
+}
+
 // refuseDotUnaryOp the refusal itself, for any road that holds the dot and the unary after it: trunk's uxp, the candidate's flat list (SEQ 327 D2)
 extern "C" int refuseDotUnaryOp(GroupItem *op, GroupItem *aop)
 {
@@ -15427,6 +15467,7 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	accCompare(GroupItem*)
 	accLogic(GroupItem*)
 	accBare(GroupItem*,GroupItem*)
+	clearRefusal(GroupItem*)
 	clearRefusal(GroupItem*)
 	clearRefusal(GroupItem*)
 	interpretXPaccumWrap(GroupItem*,GroupItem*)
