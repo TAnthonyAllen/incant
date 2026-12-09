@@ -31,44 +31,61 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-HANDOFF, Clay to Clay, 2026-12-07 17:50, at the evening shutdown (replaces the note of 12:00 / 17:15, read and done).
-   SEALED TODAY: 586 (group 10 bought), 587 (SHUTDOWN, the query ladder's first turn, read-only), 588 (SHUTDOWN,
-   forms: show-speed BOUGHT by Tony 17:37 and merged; SEQ 851; a repeat show of firstLight about 4 ms where it took
-   about 34; envSet(name) reads the environment with no shell; displayImage keeps the decoded picture by path and
-   drops it when the file's identity, size or change time differs). formsPop 802, canary 492. Three repos clean and
-   pushed. BeforeSave not refreshed and the merged branch show-speed not deleted: both Tony's.
-   NO MORNING SESSION 2026-12-08, probably (Tony, 17:14: a trip to the Tesla dealer). Group 11 (drawOver,
-   showPathRoot) still opens the next morning session, whenever it is, and finishes the spine. Topics/kant is at
-   200 / 200: the next kant seal needs a trim first.
-   RULED BY TONY 2026-12-09 (morning, in chat with Clay), from the census (SEQ 852, docs/attrCensusRecon.md):
-   1. F-169, RE-RULED 10:10 (it replaces his 09:43 yes to the 16 sites, nothing was built on that): cure at the
-      root. Tony: "I prefer the change opAssign approach to fixing it; assuming that will apply to both old and
-      new roads. opAssign should just change data." NOT BUILT. A read-only recon first (the census's cure 4):
-      where the write is made on each road, who reads the three parts, what moves in the 178 sites and about 40
-      fixtures. The 16-site respell is dropped unless the recon says the root is not small.
+HANDOFF, Clay to Clay, 2026-12-09 11:15, at the morning shutdown (replaces the note of 2026-12-07 17:50, read).
+   SEALED THIS MORNING: 589 (kant: group 11 bought, ALL 39 MARKED, 40 with showNow; full monty step 3 is done) and
+   590 (kant: query-repair bought; each query run carries its own record made with new(); a holder is no
+   candidate). Read-only on trunk: docs/assignTextRecon.md (SEQ 855), docs/lastREFRecon.md (SEQ 856).
+   RULED BY TONY THIS MORNING (in chat):
+   1. F-169, 11:08: "yes on the three line cure". The old road's aCTionStringXP hands back a fresh field, as the
+      new road's join already does; opAssign is NOT changed (his 10:10 "change opAssign" is answered by the recon:
+      the parts never came from opAssign). The 16-site respell is dropped. NOT BUILT: the dispatch is below,
+      HOLD until the forms afternoon.
    2. F-168, 09:49 and 09:50: italic=off is the way to write italic off ("I actually prefer italic=off");
-      italic=0 is not a spelling. height=0 and space=0 make no sense for a form; they stay as they read today
-      (no height or space given), no refusal built, since they need no special handling. NOTHING IS OWED at the
-      five sites; F-168 closes with no build (Clay's reading of his answer; Tony to confirm). The truth rule
-      itself stays with the parked truth-rule census.
-   FOUND BY CLOD, NOT CHASED, NOT FILED AS A FIXIT WHEN THIS WAS WRITTEN (check incant/fixits): show(firstLight)
-   called from a while loop inside an action lays out wrong after the first pass and the action ends about half
-   way, exit 0. Noted only in Topics/forms' digest line. Ask Clod to file it at his next commit.
-   NOT RULED BY TONY YET, from the morning: Clod's pick for the query loop's next turn (the repair first, runQuery's
-   working fields out of the candidates, fixit queryHolderCandidate; then L1 with L2, lookup's first build). Ask
-   when what is next is decided.
-   ON THE DOCKET: lastREF becomes a local (the note below; a read-only look first; Clay's lean, after group 11).
-   THE COMMON THREAD, said to Tony at the wake-up of 17:12: lastREF and queryAt are the same fault, a shared field
-   an action or a query changes behind its caller's back.
-   THE NEXT FORMS AFTERNOON, Clay's order: the eight define mistakes census (the parked dispatch below; reread it
-   against trunk before it goes; it touches the define rule, kant ground; the ibFields lesson for Paige waits on
-   it), then editing past stroke 3 (big). Short read-only fillers if one is wanted: replace keeps its place; the
-   old-road fixits sort. One plain question at a time for Tony while Clod works, NOT ASKED YET: margins ("decided
-   once the forms can be seen drawn"); a side on a rounded field (Topics/forms, Waiting on Tony 5).
-   NOT SOON: the panels, typesetting grows its form, the highlight attribute, the tax form (it wants Tony's money
-   ruling first), F-167 (jitter, a morning).
-   THE BAR: Chati's IBkant challenge, Clay's compileIn walk, Clod's turn at the top. Tony reads it offline.
+      italic=0 is not a spelling; height=0 and space=0 make no sense for a form and stay as they read today.
+      Closed with no build. He was asked twice to confirm the close and went on without objecting; treat as
+      closed. The truth rule stays with the parked truth-rule census.
+   WAITING ON TONY, for the NEXT MORNING SESSION, one at a time, plainly (docs/lastREFRecon.md): lastREF's five.
+      (a) at a file's top level: reads nothing, or refuses by name; (b) in a rule's action: the label it fired
+      on, or nothing; (c) the seven rows that move (lastRefT X Y Z pinned the leak; prefixOpT PX-49, PX-50 leaned
+      on it and now refuse; two old-jit JC rows go silent, Clod wants a look before a buy); (d) whether naming
+      lastREF in an action stays lawful; (e) step 1 (a call puts it back) or step 2 (the new road's bare
+      accessor reads it) first. Clay's leans, not yet said to Tony: (a) nothing, (b) the label, (e) step 1.
+   FIRST THING THIS AFTERNOON (Tony, 2026-12-09 11:11): "I look forward to seeing kantGrammar actions running on
+      their own grammar. We can talk about it when we convene this afternoon." A TALK, while Clod builds the
+      F-169 cure; nothing ordered. Read docs/fullMontyRecon.md, "The milestone, measured", before it.
+   ALSO OPEN, kant, to raise when what is next is decided:
+      - The milestone's SHORT 3 (seal 589): kantGrammar's own rule actions are still read on incant/grammar,
+        5,355 calls in one show. The next frontier of kant in kant; wants a talk with Tony, then a recon.
+      - The scaffolding sweep cannot come first: the marks are what put the 40 on the new road. The ruling it
+        turns on: with the marks gone, what says a body is read on kantGrammar (a global switch).
+      - The query loop's next turn after the repair: lookup's first build (L1 with L2).
+      - Clod's context note (SEQ 854): at top level x = runQuery(...) with no members leaves x's old members.
+        Not filed. Ask Tony whether to file it (it smells like "assigning nothing yields nothing", F-160 B1).
+      - Clay owes: the misspelled-name warning. Clay said go on the read-only count (how many incantations trip
+        it, the cost per mint) as a gap filler; no order written yet.
+      - output.pdf: Clod overwrote IncantForms/PDF/output.pdf on 2026-12-09 (it holds firstLight). Tony was
+        told; he did not say it mattered.
+   THE FORMS AFTERNOON, Clay's order: the F-169 cure below (small) opens it; then the eight define mistakes
+      census (the parked dispatch; reread it against trunk first); editing past stroke 3 is the big one after.
+      The shared page gives both "the eight define mistakes" and "editing past stroke 3" as leading: settle
+      with Tony. Topics/forms is at 280 / 280: a trim before its next seal.
+   NOT ASKED YET, one plain question at a time while Clod works: margins; a side on a rounded field.
    Delete this note once read.
+
+F-169, THE CURE AT THE ROOT, A TRY AND BUY (Clay, 2026-12-09 11:15). HOLD: for the forms afternoon; it becomes a
+   go when Clay copies it to Go orders on Tony's word. Tony's yes: 11:08, "yes on the three line cure".
+   Topic: forms (the engine is kant ground). SEQ assigned by Clod. Branch assign-text; it STOPS for Tony's buy.
+   THE CURE, as measured in docs/assignTextRecon.md (SEQ 855): aCTionStringXP (ruleActions.rtn) hands back a
+      fresh field holding the text, not the grammar's parse node. Three lines of tok, retok GroupRules.twk only,
+      no groups.ext line, canary unmoved. opAssign is not touched.
+   GRAMMAR: none changes. It must work wherever a string expression is read on incant/grammar: top level, action
+      body, form. The new road already behaves so; a row says the two roads now agree.
+   ROWS: one fixture, since no row sees the change today: an old-road target keeps its attributes and holds one
+      part; a local that took a string expression holds none, and a plain = from it wipes nothing; a slot; top
+      level. The census's 16 sites stay as written.
+   IF a fleet row moves that the recon's scratch run did not see move: STOP and report.
+   F-169 closes with its attempt log. Report as always: one plain line on top, the checklist against the bank,
+      the directive-anchor line (aCTionStringXP is touched: check it), your call.
 
 lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
    gap filler: a read-only look first, then a try and buy. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT:
