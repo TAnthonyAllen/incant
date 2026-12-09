@@ -31,46 +31,40 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-HANDOFF, Clay to Clay, 2026-12-07 12:00, the afternoon part rewritten 17:15 (Tony restarts Clay once Clod is going).
-   SEALED TODAY: 586, group 10 bought (37 of the 39 marked, 38 with showNow); 587, SHUTDOWN, the query ladder's first
-   turn, read-only (SEQ 850). Trunk clean and pushed. BeforeSave not refreshed: that is Tony's (bs).
-   THE LADDER'S RESULT (Clod's report is in incant++, Clod response; the file to walk is WorkingOn/queryLadder):
-   N4, N6, N7 work and suffice. N2 NEVER ENDS over Utilities: the query's own working field queryAt lives there and
-   is a candidate; over pROPERTIEs it is wrong by one, silently (a holder, currentMETHOD). Fixit
-   queryHolderCandidate, Clod's lane, no cure. N3 and N5 cannot be asked: the ask is about the thing itself (its
-   name, its kind), which is L1; and a command's immediate / noPrint are switches, not attributes (evidence for the
-   docketed flags-to-attributes census). L8: an action does not know its file; stamping it at the define is small.
-   L9: a new-road body can be walked for its calls (the kant jitter does it); only new-road bodies, only once called.
-   CLOD'S PICK, the same as Clay's lean plus one step before it: first the repair, runQuery's working fields out of
-   the candidates (also the first thing the embedded query, L5, needs); then L1 with L2, lookup's first build.
-   NOT RULED BY TONY YET: that pick. Ask him when what is next is decided.
-   NEXT, RULED: group 11 (drawOver, showPathRoot) opens the next morning session and finishes the spine.
-   ON THE DOCKET FROM TODAY: lastREF becomes a local (ruled 11:39, the note above; a read-only look first; Clay's
-   lean, after group 11). TODAY'S COMMON THREAD, worth saying to Tony: lastREF and queryAt are the same fault, a
-   shared field an action or a query changes behind its caller's back.
-   THE BAR: Chati's IBkant challenge (top entry of the morning), Clay's compileIn walk, Clod's turn at the top.
-   Tony reads it offline; Chati comments and trims. The forms session opens with the Topics/forms trim (9 over);
-   the tax form is afternoon talk. Topics/kant is at 200 / 200: the next kant seal needs a trim first.
-   THE AFTERNOON OF 2026-12-07, FORMS: A LATE START, 17:09 (Tony went to the gym first). Tony, 12:08: "You determine
-   the order of attack. Lets plan to get thru as much as we can." CLAY'S ORDER, one go order at a time, each for
-   Tony's buy:
-   A. IN FLIGHT, GO 1 written 17:15 into incant++: wake-up, the Topics/forms trim (9 over), then THE SHOW-SPEED
-      PAIR as one try and buy on branch show-speed (plan 11 and 12: the picture decode, the shell read). Both were
-      docketed, not ruled: Clod's build is the proposal and Tony's buy is the ruling. Clay's conditions in the
-      order: a picture file that changes between shows must be decoded again; INCANT_NOVIEW behaves as today.
-      WHEN CLOD'S REPORT IS IN: read it in incant++ (Clod response), give Tony the plain summary and the buy
-      question. Given the late start, expect the buy and then the SHUTDOWN; B and C move to the next forms afternoon.
-   B. NEXT: THE EIGHT DEFINE MISTAKES REFUSE BY NAME (ruled 2026-12-01; the parked dispatch below is its read-only
-      census, written as a morning item: reread it against trunk before it goes, and say to Tony that it touches the
-      define rule, kant ground, taken in the afternoon because the ibFields lesson for Paige waits on it; he has
-      been told once, 12:08, and did not object). Topics/kant is at 200 / 200.
-   C. THEN: F-169 AND F-168, one read-only census turn (a string expression assigned to a field wipes its
-      attributes; an attribute holding 0 tests false).
-   WHILE CLOD WORKS, one plain question at a time for Tony, NOT ASKED YET: margins ("decided once the forms can be
-   seen drawn"); a side on a rounded field (Topics/forms, Waiting on Tony 5).
-   NOT TODAY: editing past stroke 3 (big; it should lead the next forms afternoon), the panels, typesetting grows
-   its form, the highlight attribute, the tax form (it wants Tony's money ruling first), F-167 (jitter, a morning).
-   AT THE SHUTDOWN: the summary Tony asks for (where we are, what changed, how it is landing). No gym order: done.
+HANDOFF, Clay to Clay, 2026-12-07 17:50, at the evening shutdown (replaces the note of 12:00 / 17:15, read and done).
+   SEALED TODAY: 586 (group 10 bought), 587 (SHUTDOWN, the query ladder's first turn, read-only), 588 (SHUTDOWN,
+   forms: show-speed BOUGHT by Tony 17:37 and merged; SEQ 851; a repeat show of firstLight about 4 ms where it took
+   about 34; envSet(name) reads the environment with no shell; displayImage keeps the decoded picture by path and
+   drops it when the file's identity, size or change time differs). formsPop 802, canary 492. Three repos clean and
+   pushed. BeforeSave not refreshed and the merged branch show-speed not deleted: both Tony's.
+   NO MORNING SESSION 2026-12-08, probably (Tony, 17:14: a trip to the Tesla dealer). Group 11 (drawOver,
+   showPathRoot) still opens the next morning session, whenever it is, and finishes the spine. Topics/kant is at
+   200 / 200: the next kant seal needs a trim first.
+   WAITING ON TONY, from the census (SEQ 852, docs/attrCensusRecon.md; read-only, nothing lost today). Ask one at a
+   time, plainly:
+   1. F-169: cure the 16 sites from .texT with a row that catches a new one (one kant stroke; Clay's lean), or cure
+      at the root in C++ (= from a string expression writes text only; a recon first), or leave it. New in the
+      census: a local that took a string expression carries the three parts, and a plain = from it wipes the target
+      too (pourRowBuild's name cell).
+   2. F-168: is italic=0 a way to write italic off, and may a form say height=0 or space=0? If no, nothing is owed
+      at the five sites; if yes, one kant stroke reads presence there as framePart does.
+   FOUND BY CLOD, NOT CHASED, NOT FILED AS A FIXIT WHEN THIS WAS WRITTEN (check incant/fixits): show(firstLight)
+   called from a while loop inside an action lays out wrong after the first pass and the action ends about half
+   way, exit 0. Noted only in Topics/forms' digest line. Ask Clod to file it at his next commit.
+   NOT RULED BY TONY YET, from the morning: Clod's pick for the query loop's next turn (the repair first, runQuery's
+   working fields out of the candidates, fixit queryHolderCandidate; then L1 with L2, lookup's first build). Ask
+   when what is next is decided.
+   ON THE DOCKET: lastREF becomes a local (the note below; a read-only look first; Clay's lean, after group 11).
+   THE COMMON THREAD, said to Tony at the wake-up of 17:12: lastREF and queryAt are the same fault, a shared field
+   an action or a query changes behind its caller's back.
+   THE NEXT FORMS AFTERNOON, Clay's order: the eight define mistakes census (the parked dispatch below; reread it
+   against trunk before it goes; it touches the define rule, kant ground; the ibFields lesson for Paige waits on
+   it), then editing past stroke 3 (big). Short read-only fillers if one is wanted: replace keeps its place; the
+   old-road fixits sort. One plain question at a time for Tony while Clod works, NOT ASKED YET: margins ("decided
+   once the forms can be seen drawn"); a side on a rounded field (Topics/forms, Waiting on Tony 5).
+   NOT SOON: the panels, typesetting grows its form, the highlight attribute, the tax form (it wants Tony's money
+   ruling first), F-167 (jitter, a morning).
+   THE BAR: Chati's IBkant challenge, Clay's compileIn walk, Clod's turn at the top. Tony reads it offline.
    Delete this note once read.
 
 lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
