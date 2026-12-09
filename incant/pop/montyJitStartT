@@ -56,6 +56,8 @@ msOne(cpCards);
 msOne(selectionPick);
 msOne(describePick);
 msOne(popupEachOn);
+msOne(drawOver);
+msOne(showPathRoot);
 msSix();
 print "MONTY SENTINEL":;
 stop();

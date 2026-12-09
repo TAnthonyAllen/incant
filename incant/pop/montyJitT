@@ -102,6 +102,8 @@ mjBody(cpCards);
 mjBody(selectionPick);
 mjBody(describePick);
 mjBody(popupEachOn);
+mjBody(drawOver);
+mjBody(showPathRoot);
 mjSix();
 print "MONTY SENTINEL":;
 stop();

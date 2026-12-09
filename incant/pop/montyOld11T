@@ -1,0 +1,36 @@
+Start();
+include(utilities);
+registry(MontyOld);
+define
+    msUnmark code={
+        msM := new("newRoad");
+        msF := Utilities["drawOver"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY drawOver mark left" msLeft:;
+        msF := Utilities["showPathRoot"];
+        *msF -% *msM;
+        msLeft = 0;
+        if *msF["newRoad"];     msLeft = 1;
+        cout "MONTY showPathRoot mark left" msLeft:;
+        };
+    ;
+search MontyOld Utilities list;
+msUnmark();
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyOld11T -- full monty step 3, group 11, the last two (2026-12-09): drawOver and showPathRoot are marked newRoad in incant/utilities.
+
+Both on the old road: the milestone check for the group.
+The twin the 7a way, beside montyNewT (which shows firstLight as it is): it takes the mark off utilities' own body before
+the first show, so the SAME text is read on the old road and there is no copy to drift. Neither body holds a loop, a bare
+accessor or a call through a holder, so nothing in either was respelled. It prints whether each mark is still there (0).
+The harness (genLadder/formsPop.sh, group 11) arms INCANT_NEWROAD_CALLS and reads: the calls through the new-road reader
+(drawOver 7, showPathRoot 1 in montyNewT; 0 here for what is unmarked), and the PDF with its dates and trailer ID blanked,
+which must be the same bytes.
+firstLight selects nothing and runs with root ".", so here drawOver's test reads false seven times and showPathRoot leaves
+the path as written. The other arms are read through windowClimbT (a selected field holding a form: its outline drawn
+again, over the held form) and envT (root "elsewhere": the path gains the root) -- the harness, the same block.
