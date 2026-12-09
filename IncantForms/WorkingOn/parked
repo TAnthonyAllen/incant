@@ -41,9 +41,11 @@ HANDOFF, Clay to Clay, 2026-12-07 17:50, at the evening shutdown (replaces the n
    showPathRoot) still opens the next morning session, whenever it is, and finishes the spine. Topics/kant is at
    200 / 200: the next kant seal needs a trim first.
    RULED BY TONY 2026-12-09 (morning, in chat with Clay), from the census (SEQ 852, docs/attrCensusRecon.md):
-   1. F-169, 09:43: cure the 16 sites from .texT, with a row that catches a new one (one kant stroke). NOT BUILT.
-      It goes AFTER group 11's buy: one of the 16 is in showPathRoot (line 3186), which group 11 marks. The root
-      cure in C++ is not ruled out for later.
+   1. F-169, RE-RULED 10:10 (it replaces his 09:43 yes to the 16 sites, nothing was built on that): cure at the
+      root. Tony: "I prefer the change opAssign approach to fixing it; assuming that will apply to both old and
+      new roads. opAssign should just change data." NOT BUILT. A read-only recon first (the census's cure 4):
+      where the write is made on each road, who reads the three parts, what moves in the 178 sites and about 40
+      fixtures. The 16-site respell is dropped unless the recon says the root is not small.
    2. F-168, 09:49 and 09:50: italic=off is the way to write italic off ("I actually prefer italic=off");
       italic=0 is not a spelling. height=0 and space=0 make no sense for a form; they stay as they read today
       (no height or space given), no refusal built, since they need no special handling. NOTHING IS OWED at the
