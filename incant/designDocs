@@ -4903,6 +4903,10 @@ define
                     wins) and generated a read of an unassigned pointer.
                     Copying the walk
                     means copying its declaration order.#);
+            aCTionStringXP=(the string expression's action on the old road.#):
+                freshField=(THE PARSE NODE IS NEVER HANDED OUT (F-169; Tony, 2026-12-09). The text goes on a field made
+                    here. Handed out, the StringXP label carried its three PrintXP parts onto every = target and the
+                    target's attributes were gone. Argument: docs/assignTextRecon.md. Fleet: incant/pop/assignTextT.#);
             aCTionTokenXP=(⚠ HISTORY (2026-10-16): aCTionTokenXP was deleted in stroke 4 S4a (SEQ 361 R0) and
                 TokenXP left the grammar in S4b (SEQ 361); Token now takes ANYorNum and InvokeArg directly,
                 and pass 1 of interpretXPaccum pairs a prefix with its name by position. It was THE TokenXP

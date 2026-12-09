@@ -87,6 +87,32 @@ F-169, THE CURE AT THE ROOT: MOVED TO Go orders 2026-12-09 15:30 (GO 1). The tex
    F-169 closes with its attempt log. Report as always: one plain line on top, the checklist against the bank,
       the directive-anchor line (aCTionStringXP is touched: check it), your call.
 
+KANTGRAMMAR ON ITS OWN GRAMMAR, THE TWO PASSES (Clay, 2026-12-09 15:35, from the afternoon's talk with Tony).
+   DOCKETED, not built; kant, morning sessions. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT: the
+   DOCKETED line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
+   TONY, 11:11: "I look forward to seeing kantGrammar actions running on their own grammar." 15:28: "The two pass
+   approach is fine by me. Lets do this slowly ... step by step".
+   WHERE IT STANDS (seal 589, docs/fullMontyRecon.md, The milestone, measured, short 3): kantGrammar's twenty rule
+   actions and its helpers (makeInstruct, makePrint, kgBindAll, kgBindOne, kgBindAction) are read on
+   incant/grammar; 5,355 calls in one show, run while a body is built.
+   THE PICTURE Tony agreed to: PASS ONE, as today, kantGrammar loads with its actions read by the old grammar.
+   PASS TWO, that working kantGrammar reads its own action bodies again and the new chains are swapped in (at its
+   foot, where it binds its own actions already). THE PROOF: the pass-two reader reads itself once more and the
+   chains are the same. The old grammar stays as the starter; nothing that runs in a show is old-road code.
+   THE STEPS, slowly, each its own order and (where it builds) its own buy; nothing here is ruled but the picture:
+   0. READ-ONLY: build each of the 25 bodies on kantGrammar, nothing wired (the way group 7 was first read).
+      Which build, which statements do not, how many lines each. Small stroke or campaign?
+   1. What step 0 surfaces: a respell both roads read is Clod's; a cure in the language is a ruling, one at a time.
+   2. ONE body through pass two, the smallest leaf, with rows against its old-road self (same chains built for
+      the 39, the PDF the same bytes).
+   3. The rest, a few at a time, as the groups went.
+   4. The proof (pass two read by pass two: the same chains).
+   NOT DECIDED: how pass two is switched on (a mark as the 40 have, or always); what a body that fails in pass two
+   does (Clay's lean: refuse by name and keep the pass-one chain, said loudly, never silently); where it sits
+   beside lastREF's steps (Clay's lean: alternate, lastREF's rulings first at the next morning session).
+   RULED BY TONY 2026-12-09 15:31 ("yes that works for me"): step 0 is the next morning session's order, after
+   lastREF's five rulings. Clay writes it then.
+
 lastREF BECOMES A LOCAL (Clay, 2026-12-07 11:40, Tony's ruling of the same minute). RULED, NOT BUILT, DOCKETED as a
    gap filler: a read-only look first, then a try and buy. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT:
    the DOCKETED line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
