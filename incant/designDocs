@@ -4740,6 +4740,12 @@ define
                     Braced in incant/parseCode, which is unregistered in the
                     setup
                     fILEs registry and so is loaded by nothing.#);
+                refusedEntry=(AN ENTRY WHOSE OWN VALUE IS REFUSED IS NOT DEFINED AND NOT REMOVED (Tony, 2026-12-01; SEQ 860).
+                    aCTionTraiT refuses an emptied quote or a quote that never closed before the value is written
+                    (refuseDefineValue) and marks the label; aCTionDefinE returns on the mark and ends the refusal there.
+                    Do not let it fall to the refusalBoundary: that removes the entry, old value and all, and a refusal
+                    left standing removes the NEXT entry instead. Census: docs/defineMistakesRecon.md. Fleet:
+                    incant/pop/defineRefuseT.#);
             aCTionFailed=(the parse-failure reporter.#):
                 lastCodeToCrash=(LAST CODE ALLOWED TO CRASH IS THE CODE THAT REPORTS CRASHES.
                     Standing principle, Tony 2026-08-22, and it outlives this fix.
