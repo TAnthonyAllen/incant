@@ -40,7 +40,7 @@ Clod's fixit incantations waiting: 38 (oldest: defineCapture, since 2026-10-02)
 | file | lines / budget | what |
 |---|---|---|
 | `docs/wakeup.md` | 57 / 60 | this page. |
-| `Topics/forms` | 279 / 280 (trimmed 2026-12-07, SEQ 851) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
+| `Topics/forms` | 276 / 280 (trimmed 2026-12-09, SEQ 858) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
 | `Topics/kant` | 198 / 200 (trimmed 2026-12-09, SEQ 853) | the language, its grammar in kant, the jitter. Plan: the full monty (docs/fullMontyRecon.md). |
 | `Topics/drawing` | 140 / 160 | drawing, sub-topic of forms: the floor, the floor census, the box and text property rulings. |
 | `Topics/windows` | 120 / 120 | sibling of forms (2026-11-19): the click, the resize, describe, editing, the collector; starts once tabs runs on mock clicks. |
