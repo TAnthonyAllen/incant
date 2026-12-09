@@ -87,6 +87,34 @@ F-169, THE CURE AT THE ROOT: MOVED TO Go orders 2026-12-09 15:30 (GO 1). The tex
    F-169 closes with its attempt log. Report as always: one plain line on top, the checklist against the bank,
       the directive-anchor line (aCTionStringXP is touched: check it), your call.
 
+THE DEFINE MISTAKES, TONY'S FIVE RULINGS (docs/defineMistakesRecon.md, SEQ 859), taken in chat 2026-12-09 afternoon.
+   FOR CLOD AT YOUR NEXT COMMIT: these go to Topics/forms and the shared page.
+   1. ROW 9, the run-on: RULED 16:15, "define as designed zA ends up with five parts". No refusal. It goes in
+      docs/kantPatterns as a thing to know. HIS IDEA, the same minute, NOT RULED, DOCKETED (forms; a gap filler):
+      "maybe a warning when attributes are spread across multiple lines???" What Clay told him: it needs checkSkip
+      to say a line was crossed (HPDL), and entries that wrap their attributes over lines on purpose must be
+      counted first (read-only) or the warning cries wolf; his own lean is few warnings, switchable.
+   2. ROW 5, the = left off: RULED 16:16, "yes": a check in the lesson's runner (runDefinition, kant) is enough;
+      the define rule is left alone (124 legitimate lines are written that way).
+   3. ROW 7, define misspelled: RULED 16:17, stronger than Clay's lean: "A unknown name on the command line
+      should fail loud; and say what the the name is". Clay's reading, said to Tony: an unknown bare name used as
+      a statement at the top level (a file, a pushed or driven statement) refuses by name; NOT in an action body,
+      where an undeclared name is a local (ruling A, 2026-11-01). The lesson gets it free. NOT BUILT: a read-only
+      count first (top-level unknown bare names in the tree, the rows that move; a name used before its define
+      lower in the file; the bootstrap before setup has loaded), together with the count Clay owes for the
+      misspelled-name warning. Then a try and buy.
+   4. ROWS 4 AND 6, the ; left off, in a pushed text: RULED 16:19, "I go with your lean": refuse by name and
+      define nothing, as a file does (which abandons today; that is cure 3 of the census).
+   5. A define inside an action body: RULED 16:22, NOT "behind the indented define": "I would not allow define in
+      an action body; an action uses local fields and does not introduce new global fields as a side effect. It
+      can return a local field and maybe we should have a way or a pattern to be able to turn a returned field
+      into a defined field; but we dont have one now." So: a define in a body is refused by name (today it only
+      fails to parse). The indented define at a file's top level is a separate question and still waits behind
+      checkSkip. HIS IDEA, DOCKETED, not ruled (kant; a gap filler): a way or pattern to turn a field an action
+      returns into a defined field. NOTE the one route that exists: an action that pushes a text and runs
+      StatemenT() (the lesson's runDefinition, editDone) does define. RULED 16:23, "yes": that route stays
+      lawful (it is explicit, not a side effect of the body); it may be the pattern, as a small library action.
+
 KANTGRAMMAR ON ITS OWN GRAMMAR, THE TWO PASSES (Clay, 2026-12-09 15:35, from the afternoon's talk with Tony).
    DOCKETED, not built; kant, morning sessions. Not a dispatch and not a go. FOR CLOD AT YOUR NEXT COMMIT: the
    DOCKETED line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
