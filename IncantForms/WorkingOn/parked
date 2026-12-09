@@ -40,14 +40,15 @@ HANDOFF, Clay to Clay, 2026-12-07 17:50, at the evening shutdown (replaces the n
    NO MORNING SESSION 2026-12-08, probably (Tony, 17:14: a trip to the Tesla dealer). Group 11 (drawOver,
    showPathRoot) still opens the next morning session, whenever it is, and finishes the spine. Topics/kant is at
    200 / 200: the next kant seal needs a trim first.
-   WAITING ON TONY, from the census (SEQ 852, docs/attrCensusRecon.md; read-only, nothing lost today). Ask one at a
-   time, plainly:
-   1. F-169: cure the 16 sites from .texT with a row that catches a new one (one kant stroke; Clay's lean), or cure
-      at the root in C++ (= from a string expression writes text only; a recon first), or leave it. New in the
-      census: a local that took a string expression carries the three parts, and a plain = from it wipes the target
-      too (pourRowBuild's name cell).
-   2. F-168: is italic=0 a way to write italic off, and may a form say height=0 or space=0? If no, nothing is owed
-      at the five sites; if yes, one kant stroke reads presence there as framePart does.
+   RULED BY TONY 2026-12-09 (morning, in chat with Clay), from the census (SEQ 852, docs/attrCensusRecon.md):
+   1. F-169, 09:43: cure the 16 sites from .texT, with a row that catches a new one (one kant stroke). NOT BUILT.
+      It goes AFTER group 11's buy: one of the 16 is in showPathRoot (line 3186), which group 11 marks. The root
+      cure in C++ is not ruled out for later.
+   2. F-168, 09:49 and 09:50: italic=off is the way to write italic off ("I actually prefer italic=off");
+      italic=0 is not a spelling. height=0 and space=0 make no sense for a form; they stay as they read today
+      (no height or space given), no refusal built, since they need no special handling. NOTHING IS OWED at the
+      five sites; F-168 closes with no build (Clay's reading of his answer; Tony to confirm). The truth rule
+      itself stays with the parked truth-rule census.
    FOUND BY CLOD, NOT CHASED, NOT FILED AS A FIXIT WHEN THIS WAS WRITTEN (check incant/fixits): show(firstLight)
    called from a while loop inside an action lays out wrong after the first pass and the action ends about half
    way, exit 0. Noted only in Topics/forms' digest line. Ask Clod to file it at his next commit.
