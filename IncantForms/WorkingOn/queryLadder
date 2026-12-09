@@ -14,6 +14,7 @@ define
     n2Utilities query:=n2Query source:=Utilities;
     n2Foot query:=n2Query source:=pROPERTIEs;
     n2Found;
+    n2FootFound;
     n3Query isQuery immediateAction noPrint;
     n3Req query:=n3Query source:=cOMMANDs;
     n3Found;
@@ -42,9 +43,12 @@ define
         print "    found" ladderN:;
         };
     ;
-print "N2  which actions are on the new road? Over pROPERTIEs (over Utilities the run never ends: see below stop):":;
-n2Found = runQuery(n2Foot);
+print "N2  which actions are on the new road? Over Utilities, the ask as written:":;
+n2Found = runQuery(n2Utilities);
 ladderShow(n2Found);
+print "N2  and over pROPERTIEs, where show and its helpers live:":;
+n2FootFound = runQuery(n2Foot);
+ladderShow(n2FootFound);
 print "N3  which commands are immediate and not printed?":;
 n3Found = runQuery(n3Req);
 ladderShow(n3Found);
@@ -69,7 +73,12 @@ queryLadder -- the query ladder's first turn, N2 to N7, to walk in Xcode (SEQ 85
 incant/query is as bought at seal 585. The ladder itself is in IncantForms/WorkingOn/parked (THE QUERY EXAMPLES LADDER).
 Each N is a query line, a request line (which query, over which source) and a run; ladderShow prints each hit's name.
 
-N2  n2Query isQuery newRoad;   Two requests. Over pROPERTIEs it finds NINE: the eight bodies marked at kantGrammar's
+N2  ASKED AGAIN 2026-12-09 (SEQ 854, the query repair), AND IT ANSWERS. Over Utilities: 36, the thirty-two bodies
+    incant/utilities marks and incant/query's four (34 on 2026-12-07; groups 10 and 11 marked two more since). Over
+    pROPERTIEs: the eight. A hand count of the marked define lines agrees (pop.sh, queryT QT-H3). Each answer has its
+    own field here: at a file's top level, x = runQuery(...) with an empty answer leaves x's old members in place.
+    What follows is the first turn's reading, kept as written:
+    n2Query isQuery newRoad;   Two requests. Over pROPERTIEs it finds NINE: the eight bodies marked at kantGrammar's
     foot (show and its helpers live in pROPERTIEs) and currentMETHOD, which is wrong: currentMETHOD is a holder, and
     while a query runs it holds one of the query's own actions, which are marked. Over Utilities, the ask as Clay wrote
     it, THE RUN NEVER ENDS, so its line is not above stop(). To see it hang, put these two lines above the N3 print:

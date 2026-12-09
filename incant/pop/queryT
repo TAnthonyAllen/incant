@@ -57,6 +57,11 @@ define
     qtNoQuery source:=Operators;
     qtNoSource query:=qTest;
     qtTop;
+    qtBodyText code={
+        qtbB := qTest =< "queryBody3";
+        qtbT := *qtbB["queryText"];
+        return string $*qtbT$;
+        };
     qtShow code={
         qtN = 0;
         qtNames = ":";
@@ -121,11 +126,13 @@ define
     ;
 define
     qtRuleReq query:=qRule source:=Operators;
+    qNew isQuery newRoad;
+    qZz isQuery zzNoSuchTerm;
     qtParseReq query:=qParse source:=Operators;
     ;
 cerr "QT-1 qTest over Operators ->" qtRun(qTest):;
 cerr "QT-1h a hand loop asking both attributes ->" qtHandTest():;
-cerr "QT-1b qTest's generated body ->" string $queryBuf$:;
+cerr "QT-1b qTest's generated body ->" qtBodyText():;
 cerr "QT-2 a valued term no operator has ->" qtRun(qNone):;
 cerr "QT-3 a valued term some have, irCOUNT=add i32 ->" qtRun(qAdd):;
 cerr "QT-3h a hand loop comparing the text ->" qtHandAdd():;
@@ -171,5 +178,12 @@ qtReq.query := qTest;
 qtTop = runQuery(qtReq);
 cerr "QT-T1 runQuery called at the file's top level ->" qtShow(qtTop):;
 cerr "QT-T2 Operators is whole afterwards: its length, and >= still its own ->" Operators.listLengtH Operators[">="].parenT.taG:;
+cerr "QT HOLDER":;
+qtReq.source := pROPERTIEs;
+cerr "QT-H1 newRoad over pROPERTIEs: the eight marked at kantGrammar's foot; currentMETHOD, a holder, is no hit ->" qtRun(qNew):;
+qtReq.source := Utilities;
+cerr "QT-H2 a query over Utilities, the registry runQuery itself lives in, comes back: a term nothing carries ->" qtRun(qZz):;
+cerr "QT-H3 newRoad over Utilities: every marked action, runQuery and its three among them ->" qtRun(qNew):;
+qtReq.source := Operators;
 cerr "QUERYT SENTINEL":;
 stop();
