@@ -9130,6 +9130,25 @@ _qtW () { sed 's/^ *//; s/ *$//' "$T/qtw.e" | awk -v a="$1" -v b="$2" '$0==a {p=
 kindRow "queryT armed run exits 0, and all four actions are read on kantGrammar (each called at least once on the new road)" "$_qtwx $(for a in runQuery querySigns queryBuild queryLeaf; do grep -q "NEWROADCALL $a\$" "$T/qtw.e" && printf '%s ' "$a"; done)" "0 runQuery querySigns queryBuild queryLeaf "
 kindRow "queryT A QUERY RUN TWICE BUILDS ITS BODY ONCE: in the second run of qTest, runQuery calls / queryBuild calls" "$(_qtW 'QT BLOCK B' 'QT BLOCK R' runQuery) $(_qtW 'QT BLOCK B' 'QT BLOCK R' queryBuild)" "1 0"
 kindRow "queryT the redefined query: three runs, two builds (first use, and once after the redefinition)" "$(_qtW 'QT BLOCK R' 'QT SIGNS' runQuery) $(_qtW 'QT BLOCK R' 'QT SIGNS' queryBuild)" "3 2"
+#  ---- assignTextT: F-169, THE CURE AT THE ROOT (Clay's GO 1 of 2026-12-09 15:30; Tony, 11:08: "yes on the three line cure"; SEQ 858).
+#  A string expression read on incant/grammar (an unmarked body, a file's top level) handed back the grammar's own parse node, so = copied
+#  its three parts (PrintXP) onto the target and the target's attributes were gone. aCTionStringXP now hands back a fresh field holding the
+#  text, as the new road's opStringList does; opAssign is not changed. Each row prints text, the count of parts, the last part's name and
+#  the height it holds. H7 (the binary before the cure, kept and run on this fixture): AT-1, AT-3, AT-8 read "parts 3 last PrintXP height 0",
+#  AT-2 and AT-9 read "parts 3", the slot and the new() field read "parts 3 last PrintXP"; AT-6 and AT-7 read as they do now.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip assignTextT)" > "$T/at" 2> "$T/at.e"; _atx=$?
+kindRow "assignTextT runs" "$_atx" "0"
+sentinel "assignTextT sentinel" "$T/at.e" "ASSIGNTEXTT SENTINEL"
+_at () { sed 's/^ *//; s/ *$//' "$T/at.e" | grep "^AT-$1 " | sed "s/^AT-$1 //" | tr '\n' '|'; }
+kindRow "assignTextT AT-1 old road: a string expression onto a field that holds height: the text is written, the one part is its height, 40" "$(_at 1)" "red parts 1 last height height 40|"
+kindRow "assignTextT AT-2 old road: a local that took a string expression holds the text and no parts" "$(_at 2)" "redx parts 0|"
+kindRow "assignTextT AT-3 old road: a plain = from that local wipes nothing" "$(_at 3)" "redx parts 1 last height height 40|"
+kindRow "assignTextT AT-4 old road: a slot holds the text and no parts / the field it sits on keeps its two" "$(_at '4 slot')$(_at '4 host')" "red parts 0 last none height 0|atReq parts 2 last height height 40|"
+kindRow "assignTextT AT-5 old road: a field made by new() holds the text and no parts" "$(_at 5)" "red parts 0 last none height 0|"
+kindRow "assignTextT AT-6, AT-7 the same two writes in a body marked newRoad" "$(_at 6)$(_at 7)" "red parts 1 last height height 40|redx parts 1 last height height 40|"
+kindRow "assignTextT THE TWO ROADS AGREE: AT-1 = AT-6 and AT-3 = AT-7 (and neither is empty)" "$(_at 1)$(_at 3) $([ -n "$(_at 1)" ] && echo read || echo EMPTY)" "$(_at 6)$(_at 7) read"
+kindRow "assignTextT AT-8 top level: a string expression onto a declared field that holds height / AT-9 onto one that holds nothing" "$(_at 8)$(_at 9)" "red parts 1 last height height 40|redy parts 0|"
+kindRow "assignTextT no part named PrintXP is left on any target, and nothing was refused" "$(grep -c 'PrintXP' "$T/at.e" | tr -d ' ') $(grep -c 'REFUSED' "$T/at.e" | tr -d ' ')" "0 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
