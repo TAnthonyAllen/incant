@@ -9083,7 +9083,7 @@ kindRow "takesTwoT new road, what ran: * x reads as on the old road (a star read
 kindRow "takesTwoT new road: the five refused bodies say they do not build, by name (ttN1 ttN2 ttN4 ttN7 ttN8)" "$(grep -o 'REFUSED ttN[0-9] -- is marked newRoad, and its body does not build' "$T/tt.e" | awk '{print $2}' | tr '\n' ' ')" "ttN1 ttN2 ttN4 ttN7 ttN8 "
 #  ---- queryT: isQUERY, THE FIRST BUILD -- flat queries, kant only (Clay's GO 1 of 2026-12-05 15:44; Tony's rulings 1 to 8 of that day; SEQ 848).
 #  incant/query: runQuery (a request with query:= and source:=), queryBuild (writes and compiles the body, one queryLeaf call a child of the
-#  query, kept on the query as the property queryBody<children>), queryLeaf (one term against the candidate in queryAt: any child with the
+#  query, kept on the query as the property queryBody<children>), queryLeaf (one term against the candidate: any child with the
 #  term's tag, attribute or member; a valued term needs a child with an equal value), querySigns (the refusals). All four marked newRoad.
 #  Each match row stands against a hand loop where one can be written. The signs refuse by name; ? + * and jitEmitter= leave nothing kant
 #  can read and are PINNED AS READ (a ruling for Tony). H7 (the leaf's value check out, committed first): QT-2, QT-3, QT-4, QT-R2 and QT-R4 go red; the member guard out of runQuery: QT-7 reads 2:att:m1:.
@@ -9094,7 +9094,9 @@ _qt () { sed 's/^ *//; s/ *$//' "$T/qt.e" | grep "^QT-$1 " | sed 's/.*-> *//' | 
 _qtSix="6:>=:>:==:<=:<:!=:|"
 kindRow "queryT QT-1 qTest (compareTier irWIDE) over Operators finds the six, by name" "$(_qt 1)" "$_qtSix"
 kindRow "queryT QT-1h a hand loop asking both attributes finds the same six" "$(_qt 1h)" "$(_qt 1)"
-kindRow "queryT QT-1b the generated body: one queryLeaf call a child of the query, joined by &&" "$(_qt 1b)" "{ return queryLeaf(*queryNow[1])&& queryLeaf(*queryNow[2])&& queryLeaf(*queryNow[3]); }|"
+#  QT-1b re-pinned by sentence (SEQ 854, the query repair): the body no longer names a shared field. Each leaf call is handed the run's call record and takes
+#  the next term from its counter, so the text is the same call once a child; the text is read off the body (queryText), there being no shared buffer.
+kindRow "queryT QT-1b the generated body: one queryLeaf call a child of the query, joined by &&, each handed the call record" "$(_qt 1b)" "{ return queryLeaf(argument)&& queryLeaf(argument)&& queryLeaf(argument); }|"
 kindRow "queryT QT-2 a valued term no operator has finds none" "$(_qt 2)" "0:|"
 kindRow "queryT QT-3 a valued term some have (irCOUNT=add i32) finds exactly those / the hand loop comparing the text" "$(_qt 3)$(_qt 3h)" "1:+:|1:+:|"
 kindRow "queryT QT-4 kind=blue: c2 (the tag, no value) and c3 (another value) fail; c4 (the tag only as a member) and c5 (the tag twice, the second passes) are found" "$(_qt 4)" "3:c1:c4:c5:|"
@@ -9113,6 +9115,16 @@ kindRow "queryT errant, refused by name: no isQuery mark / no terms / a request 
 kindRow "queryT errant: a source with no list hands back an empty result and says nothing" "$(_qt E5) $(sed -n '/^QT-E4/,/^QT TOP/p' "$T/qt.e" | grep -vc '^QT\|^ *$' | tr -d ' ')" "0:| 0"
 kindRow "queryT the run says REFUSED ten times, no more (the ten rows above)" "$(grep -c '^ *REFUSED' "$T/qt.e" | tr -d ' ')" "10"
 kindRow "queryT QT-T1 runQuery called at a file's top level finds the six / QT-T2 Operators keeps its 79 and >= its parent" "$(_qt T1)$(_qt T2)" "${_qtSix}79 Operators|"
+#  THE QUERY REPAIR (Clay's GO 1 of 2026-12-09 10:20; SEQ 854, assigned by Clod; fixit queryHolderCandidate retired by mapping to these four rows).
+#  runQuery's working fields (queryAt, queryNow, queryN, queryKey, queryReq, queryBuf) are gone from Utilities: a run makes a call record with new()
+#  and hands it on as the argument, and queryBuild joins its text in a local. A candidate that is a holder is passed over.
+#  H7s, each on the committed file, measured: the holder guard out of runQuery -> QT-H1 reads 9 (currentMETHOD); incant/query as it was at seal 589 ->
+#  the run never ends at QT-H2 (alarm, exit 142) and every row from the sentinel on is red.
+kindRow "queryT QT-H1 PIN 1: newRoad over pROPERTIEs finds the eight marked at kantGrammar's foot, by name; currentMETHOD, a holder, is no hit" "$(_qt H1)" "8:show:showAddRegs:showCheckFiles:showFinish:showLoadFiles:showNow:showSearch:showStage:|"
+kindRow "queryT QT-H2 PIN 2: a query over Utilities comes back (a term nothing carries: 0 hits)" "$(_qt H2)" "0:|"
+_qtH3="$(_qt H3)"
+kindRow "queryT QT-H3 a query whose source is the registry its own actions live in: newRoad over Utilities finds as many as incant/utilities and incant/query mark (more than 0), runQuery, querySigns, queryBuild and queryLeaf among them" "${_qtH3%%:*} $(for a in runQuery querySigns queryBuild queryLeaf; do printf '%s' "$_qtH3" | grep -c ":$a:" | tr -d ' \n'; done) $([ "${_qtH3%%:*}" -gt 0 ] 2>/dev/null && echo some || echo NONE)" "$(( $(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities) + $(grep -c '^    [A-Za-z]* newRoad code={' incant/query) )) 1111 some"
+kindRow "incant/query defines its four actions and no other field: no working field of a query is a candidate (names defined at the file's define)" "$(sed -n '/^define$/,/^    ;$/p' incant/query | grep '^    [^ /;]' | awk '{print $1}' | sort | xargs)" "queryBuild queryLeaf querySigns runQuery"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qtw" 2> "$T/qtw.e"; _qtwx=$?
 _qtW () { sed 's/^ *//; s/ *$//' "$T/qtw.e" | awk -v a="$1" -v b="$2" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "^NEWROADCALL $3\$" | tr -d ' '; }
 kindRow "queryT armed run exits 0, and all four actions are read on kantGrammar (each called at least once on the new road)" "$_qtwx $(for a in runQuery querySigns queryBuild queryLeaf; do grep -q "NEWROADCALL $a\$" "$T/qtw.e" && printf '%s ' "$a"; done)" "0 runQuery querySigns queryBuild queryLeaf "

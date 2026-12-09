@@ -1,12 +1,6 @@
 if loadedFiles["queryFile"];   bail();
 registry(Utilities);
 define
-    queryAt;
-    queryNow;
-    queryN = 0;
-    queryKey;
-    queryReq owner source result;
-    queryBuf buffer;
     querySigns newRoad code={
         qsQ = argument.taG;
         qsN = 0;
@@ -49,32 +43,51 @@ define
         return qsN;
         };
     queryBuild newRoad code={
-        reset(queryBuf);
-        printTO(queryBuf);
-        print $"{ return queryLeaf(*queryNow[1])"$;
+        // ownsItsText the text is joined in a local and the request is made here, per call: nothing of a build is a field of Utilities
+        qbR := argument;
+        qbN = argument.n;
+        qbKey = string $argument.key$;
+        qbSrc = string $"{ return queryLeaf(argument)"$;
         qbI = 1;
-        while qbI < queryN;
+        while qbI < qbN;
             qbI += 1;
-            print $" && queryLeaf(*queryNow[" qbI "])"$;
-        print $"; }"$;
-        printTO(0);
-        qbSrc = string $queryBuf$;
-        qbC := new(queryKey);
-        queryReq.owner  := *qbC;
-        queryReq.source := qbSrc;
-        if compileIn(queryReq);
-            qbBlk = queryReq.result;
+            qbSrc = string $qbSrc " && queryLeaf(argument)"$;
+        qbSrc = string $qbSrc "; }"$;
+        qbC := new(qbKey);
+        qbReq := new("queryReq");
+        qbO := new("owner");
+        *qbReq +% *qbO;
+        qbS := new("source");
+        *qbReq +% *qbS;
+        qbT := new("result");
+        *qbReq +% *qbT;
+        *qbReq.owner  := *qbC;
+        *qbReq.source = qbSrc;
+        qbQ := *qbR["q"];
+        if compileIn(*qbReq);
+            qbBlk = *qbReq.result;
             *qbBlk :. noPrinT;
             *qbC :. isActioN;
             *qbC +< *qbBlk;
-            argument +< *qbC;
+            // keepsItsText the body carries the text it was built from (queryText), for a reader
+            qbTx := new("queryText");
+            *qbTx = qbSrc;
+            *qbC +% *qbTx;
+            **qbQ +< *qbC;
         };
     queryLeaf newRoad code={
-        qlA := argument;
+        // nextTerm each call takes the next term of the query: the call record counts them (i), and runQuery sets i to 0 before each candidate
+        qlR := argument;
+        qlI = argument.i;
+        qlI += 1;
+        argument.i = qlI;
+        qlQ := *qlR["q"];
+        qlAt := *qlR["at"];
+        qlA := **qlQ[qlI];
         qlTag := *qlA.taG;
         if *qlTag == "isQuery";     return 1;
         qlWant := *qlA.datA;
-        for grup in queryAt;
+        for grup in *qlAt;
             qlT := *grup.taG;
             if *qlT != *qlTag;      continue;
             if *qlWant == 0;        return 1;
@@ -96,19 +109,38 @@ define
             return *rqOut;
         rqQ := **rqQh;
         rqS := **rqSh;
-        queryN = querySigns(*rqQ);
-        if queryN == 0;     return *rqOut;
-        queryNow := *rqQ;
-        queryKey = string $"queryBody" queryN$;
-        rqB := *rqQ =< queryKey;
+        rqN = querySigns(*rqQ);
+        if rqN == 0;     return *rqOut;
+        // callRecord what a run needs is made here, per run, and handed on as the argument: the query (q), the candidate (at), the term counter (i), the query's children (n), its body's name (key). No working field lives in a registry, so none is ever a candidate
+        rqCall := new("queryCall");
+        rqCq := new("q");
+        *rqCall +% *rqCq;
+        rqCat := new("at");
+        *rqCall +% *rqCat;
+        rqCi := new("i");
+        *rqCall +% *rqCi;
+        rqCn := new("n");
+        *rqCall +% *rqCn;
+        rqCk := new("key");
+        *rqCall +% *rqCk;
+        *rqCall.q := *rqQ;
+        *rqCall.i = 0;
+        *rqCall.n = rqN;
+        rqKey = string $"queryBody" rqN$;
+        *rqCall.key = rqKey;
+        rqB := *rqQ =< rqKey;
         if rqB.isGrouP == 0;
-            queryBuild(*rqQ);
-            rqB := *rqQ =< queryKey;
+            queryBuild(*rqCall);
+            rqB := *rqQ =< rqKey;
         for grup in rqS;
             rqM := *grup.isMembeR;
             if *rqM == 0;           continue;
-            queryAt := *grup;
-            if *rqB();  *rqOut +/ *grup;
+            // holderIsNoCandidate a candidate that is a holder is not matched on what it holds: it has no children of its own, so it is passed over (currentMETHOD over pROPERTIEs was a ninth hit)
+            rqH := *grup.isGrouP;
+            if *rqH == 1;           continue;
+            *rqCall.at := *grup;
+            *rqCall.i = 0;
+            if *rqB(*rqCall);  *rqOut +/ *grup;
         return *rqOut;
         };
     ;
@@ -134,14 +166,24 @@ Usage
     its parent. Nothing matched, or a refusal: result has no members and a for over it is quiet.
 
 How It Works
-    runQuery    checks the request, has querySigns look the query over, builds its body if it has none for this many
-                children, then for each MEMBER of the source (its attributes are not candidates) puts it in queryAt and calls the body.
-    queryBuild  writes { return queryLeaf(*queryNow[1]) && queryLeaf(*queryNow[2]) ...; }, one call a child of the
-                query, compiles it (compileIn, on incant/grammar) and keeps it on the query as the property
-                queryBody<children>. The text depends only on how many children the query has, and the leaf reads
-                the term when it runs, so a query redefined (a define of the same name ADDS attributes) gets a new
-                body for its new count and no kept body can answer for the wrong terms.
-    queryLeaf   one term (its argument) against the candidate in queryAt. The isQuery mark answers true.
+    runQuery    checks the request, has querySigns look the query over, makes the run's CALL RECORD (below), builds the
+                query's body if it has none for this many children, then for each MEMBER of the source (its attributes
+                are not candidates; a member that is a holder is passed over) puts it in the record and calls the body
+                with the record.
+    queryBuild  writes { return queryLeaf(argument) && queryLeaf(argument) ...; }, one call a child of the query,
+                compiles it (compileIn, on incant/grammar) and keeps it on the query as the property
+                queryBody<children>, with its text on it as queryText. The text depends only on how many children the
+                query has, and the leaf reads the term when it runs, so a query redefined (a define of the same name
+                ADDS attributes) gets a new body for its new count and no kept body can answer for the wrong terms.
+    queryLeaf   the next term of the query against the candidate, both read from the record. The isQuery mark answers true.
+    The call record (queryCall) is made by runQuery with new(), one a run, and handed on as the argument:
+                q the query, at the candidate, i the term counter (set to 0 before each candidate; each leaf call adds
+                one and takes that child of the query), n the query's children, key its body's name.
+                THE FILE DEFINES ITS FOUR ACTIONS AND NOTHING ELSE (SEQ 854, 2026-12-09, the query repair). Until then
+                the candidate, the query in hand, the count, the key, the compile request and the text buffer were
+                fields of Utilities: they were candidates of any query over Utilities, and the run never ended at
+                queryAt (attic queryHolderCandidate). A run's working state in a per-run record is also what a query
+                run inside a query needs: the inner run cannot change the outer one's place.
     querySigns  the refusals, each by name, every run: no mark; no terms; a term written as a member; a term with
                 children of its own; operateMethod, ruleMethod or parseAction on the define line; code={ }.
     All four are marked newRoad: their bodies are read on incant/kantGrammar.
@@ -153,5 +195,9 @@ Not Built, And What Says So
     jitEmitter=name on the define line: run and not kept, nothing kant can read; pinned as read (QT-Sb4).
 
 Mind
+    A holder is no candidate: a member of the source made with := holds another field and has no children of its own,
+        so runQuery passes it over (currentMETHOD in pROPERTIEs was a ninth hit of newRoad, matched on the running action).
+    The && chain stops at the first leaf that fails; the counter is then short, which is why runQuery sets it before
+        each candidate and not the leaf at the end.
     A request's attributes are query and source. A define line's attribute whose name is already a field on the search
     list is that field: two requests then share it. That is why this file is queryFile in fILEs and not query.

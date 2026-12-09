@@ -8,6 +8,11 @@ define
     qTest isQuery compareTier irWIDE;
     firstReq query:=qTest source:=Operators;
     firstFound;
+    firstText code={
+        ftB := qTest =< "queryBody3";
+        ftT := *ftB["queryText"];
+        return string $*ftT$;
+        };
     firstShow code={
         for hit in argument;
             printDefinition(*hit);
@@ -15,7 +20,7 @@ define
     ;
 firstFound = runQuery(firstReq);
 print "qTest's generated body:":;
-print string $queryBuf$:;
+print firstText():;
 print "the operators that carry both compareTier and irWIDE:":;
 firstShow(firstFound);
 stop();
@@ -27,10 +32,10 @@ firstReq is the request: which query, over which source. runQuery hands back a f
 
 What to watch, in order (break in each action in incant/query):
     runQuery    reads the request, asks querySigns to look the query over, builds the body once, then walks Operators:
-                each operator goes into queryAt and the body is called.
+                each operator goes into the run's call record (at) and the body is called with the record.
     queryBuild  writes the body you see printed, one queryLeaf call a child of qTest (the first child is the isQuery mark,
                 which the leaf answers true for), and compiles it.
-    queryLeaf   one term against the operator in queryAt: is there a child with the term's tag, and when the term has a
+    queryLeaf   the next term against the operator in the record: is there a child with the term's tag, and when the term has a
                 value, does that child have an equal one.
 
 Six operators are printed: >= > == <= < != (the six compares that widen a count to a number).
