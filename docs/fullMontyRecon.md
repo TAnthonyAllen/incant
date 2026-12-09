@@ -425,3 +425,71 @@ Clay's GO 1 of 2026-12-07; Tony's ruling of 2026-12-05 16:18, "group 10 first".
 - **The count.** Thirty-eight bodies are marked: thirty in utilities, eight at the foot. One of the eight is showNow,
   which is not among the 39 (it is the 40th, reached only when a form is shown twice). So 37 of the 39 are marked, 38 of
   the 40 with showNow; group 11's two (drawOver, showPathRoot) make 39 of 39, 40 of 40.
+
+## Group 11, the last two: drawOver, showPathRoot (SEQ 853, 2026-12-09; branch monty-group11, for Tony's buy)
+
+- **The marks.** A bare `newRoad` on each definition in incant/utilities. Forty bodies are marked: thirty-two in
+  utilities, eight at incant/kantGrammar's foot. That is 39 of the 39, and showNow, the 40th.
+- **Read before marking, then measured.** drawOver is one line: `if argument["outlineOver"];     drawBorder(argument);`
+  (a subscript on argument with no star, a call by name). showPathRoot: `spRel = string $showPath["path"]$;`,
+  `spR := environment["root"];`, `spRoot = string $*spR$;`, `if spRoot != ".";   showPath.path = string $spRoot "/" spRel$;`.
+  No loop, no bare accessor, no call through a holder in either.
+- **The respells: none.** Both bodies built and ran on kantGrammar as written. Nothing needed a cure; no grammar change.
+- **Calls in show(firstLight):** drawOver 7, showPathRoot 1, the numbers this file gave on 2026-11-30; the same in
+  tester's shape (montyStartOnlyT). A show done twice: 14 and 2.
+- **The arms firstLight never takes.** firstLight selects nothing and runs with root ".", so drawOver's test is false
+  seven times and showPathRoot leaves the path as written. The other arms are read on the new road through
+  windowClimbT (a selected field holding a form: drawOver calls drawBorder, 234 border calls to 228 fills, and row C-3o
+  reads the outline over the held form by pixel, unmoved) and envT (root "elsewhere": the path reads
+  elsewhere/IncantForms/PDF/output.pdf, then the plain path with root "." again; pinned now, it was printed and not read).
+- **Rows:** genLadder/formsPop.sh, "group 11", 11 rows: montyNewT and montyStartOnlyT counted; two single twins and
+  montyOld11T the 7a way, the PDF the same bytes each time; windowClimbT and envT armed; the anti-vacuity row; no loop.
+  Re-pinned by sentence: utilities marks thirty-two; the jitter rows read thirty-nine, thirty-six (tester's shape) and
+  forty (two shows); the count of compiled bodies whose name begins with show is nine (showPathRoot is one).
+  Measured beside them: all 146 fixtures formsPop names under incant/pop write the same stdout, stderr and exit before
+  the marks and after (montyJitT and montyJitTwiceT gain the two compileIR lines); 77 reach both.
+- **kantJit:** both compile; drawOver 0 native of 1 top-level statement, showPathRoot 0 of 4; 78 native of 514 in all.
+- **H7** (drawOver's mark off, committed file): 11 rows red by name; montyDrawOverOldT, montyOld11T and the PDF rows hold.
+
+## The milestone, measured (SEQ 853, 2026-12-09, read-only)
+
+The question: with 39 of 39 marked (40 with showNow), is the PDF the old road's, byte for byte, with every body the
+show reaches on the new road?
+
+- **Every body of the 39 runs on the new road.** A debugger trace of one show (a breakpoint on the call witness's
+  entry, printing every action call and whether its body is a new-road chain; no build), utilities loaded first
+  (montyNewT): 39 bodies, 205 calls, all 39 new road, by name the 39 of this file. In tester's shape (Start(); show(firstLight);):
+  36 new road, 202 calls, and show, showCheckFiles, showLoadFiles on the old road, one call each: the bootstrap three
+  (Tony, option a). showNow, the 40th, is reached by a second show and is new road there (montyJitTwiceT).
+- **The PDF is the same bytes**, by the chain of group checks, each green in the same formsPop run today: twelve
+  milestone rows (groups 1 to 11, 7 in three), each showing firstLight with that group's bodies on the old road and
+  reading the bytes montyNewT writes (dates and trailer ID blanked).
+- **What falls short, named.** (1) The bootstrap three in tester's shape, known. (2) ONE RUN WITH ALL FORTY ON THE OLD
+  ROAD CANNOT BE MADE ANY MORE: with every mark taken off, drawKids, frameMembers and mergeStyles do not parse on
+  incant/grammar (they hold `for members x in y;` / `for attributes x in y;`, which only kantGrammar reads; their
+  group's twins carry the old spelling as a copy). So the old road's picture is established group by group, not in
+  one run. (3) Not form bodies, and never among the 39: the new road's own reader. One show makes 5,355 calls of
+  actions that are still read on incant/grammar -- kantGrammar's twenty rule actions (EXPRESSIOn 1847, makeInstruct 1030,
+  XPRESs 943, If 465, INVOKEr 309, BLOCk 276 and the rest) and its helpers makeInstruct, makePrint, kgBindAll,
+  kgBindOne, kgBindAction. They run while a body is being built, once per body per process. (4) tester itself no
+  longer shows firstLight (it holds the editing run); "tester's shape" here is montyStartOnlyT.
+
+## What the scaffolding sweep would take and leave (read-only, for Tony's ruling on its timing; nothing removed)
+
+Tony's list of 2026-11-20: the marks, bodyRefused, measureNewRoadCall with its callout, the monty rows.
+
+- **It would take:** the 40 marks (32 `newRoad` words in incant/utilities, 8 lines at incant/kantGrammar's foot) and
+  the reader of the mark (processCode's newRoadMark arm, GroupActions.rtn 860-882); bodyRefused (incant/kantGrammar,
+  the declaration and STARt's two lines; GroupActions.rtn reads it at 872); measureNewRoadCall (measure.twk, 8 lines)
+  and its callout (GroupActions.rtn 805-806; the extern canary 492 -> 491); the monty rows: thirteen blocks in
+  genLadder/formsPop.sh (groups 1 to 11) and 60 of the 63 monty fixtures under incant/pop.
+- **It would have to re-aim, not drop:** the step 4 rows (montyJitT, montyJitStartT, montyJitTwiceT and the door's
+  three), which count NEWROADCALL lines at 0 and name the compiled bodies; the foot rows of pop.sh and formsPop.sh that
+  bank the "is marked newRoad, and its body does not build" lines; the 19 places formsPop arms INCANT_NEWROAD_CALLS
+  (1 in pop.sh); eleven other fixtures that write a `newRoad code={` body of their own (compoundT, holdCallT, starSubT,
+  starHeldIfT, warmupT, kgOnceT, newRoadMarkT and the rest) and incant/query's four marked actions.
+- **It would leave:** the 'parse failed' lines (ruled); the guard loops and the other respells (both roads read them);
+  kantJit and the door; fixits newRoadAfterParserStart, newRoadBareTagInFor, newRoadStarBeforeAnyAssign.
+- **THE OPEN QUESTION THE SWEEP TURNS ON, a ruling:** with the marks gone, what says a body is read on kantGrammar?
+  The plan's LATER line names "a global switch once most bodies are marked". Until that switch exists the marks are
+  what puts the 40 on the new road, so the sweep cannot come before it; and three bodies no longer parse on the old road.
