@@ -1,0 +1,107 @@
+# A define that is wrong: the census of the eight mistakes, and a ninth
+
+Read-only, 2026-12-09 afternoon (forms; the define rule is kant ground; SEQ 859, assigned by Clod; Clay's GO 1 of 15:55; Tony's ruling of 2026-12-01 15:59, "yes on leans": all eight refuse by name, this census first).
+No cure, no branch, no retok. Measured on trunk at seal 591 (binary 2329040 bytes, built 2026-12-09 15:45), from scratch files that are not in the tree.
+
+**One plain line:** of the nine, one is refused by name today and only where the lesson runs it; four can be refused with nothing in the tree leaning on today's reading; two cannot be refused in the define rule at all without breaking legitimate spellings; one is a wider question than define; and no define, good or bad, works inside an action body.
+
+## The one rule
+
+There is one define rule and both grammars use it. `incant/kantGrammar` names it (`DEf def-="define" followedBy define^`) and does not redefine it. It is in the bootstrap part of `incant/grammar`, built in C++ (`GroupMain.twk`); the lines in the file are mirrors:
+
+```
+define      DEFINing-^ definitions=DefinE+ endDef-=DEFINing ';'-;
+DefinE      NewGroup Attributes? MemberS endDefine-=[;>];
+NewGroup    TraiT@;                 Attributes=TraiT+;
+TraiT       NamE Modifier* TraiTdata?;          TraiTdata   '='- DatA Modifier*;
+DatA        DelimText | GrouP (a name or a quoted text) | NumbeR | CodeBody | SetBrackets | NotA=[^ \t\r\n;]+
+```
+
+Three facts in those lines carry most of what follows. An entry's attributes run on, over line ends, to the `;`. The `=` and its value are optional. The last kind of value, NotA, takes any run of characters up to a space or a `;`.
+A fourth, measured: a quoted text may run over lines (`x = "line one` / `line two";` reads both lines).
+
+## 1. What kant reads today
+
+The nine were each run six ways. **push** is how the lesson runs her box (`pushInputField(text); StatemenT(); popInputField();` from an action; `runDefinition` in `incant/utilities` does this). **drive** is `StatemenT(text)`. **kant** is `FILe(text)` with kantGrammar loaded. **file** is the text written straight into a file's top level, with lines after it. **included** is the same in a file that another includes, which is how a form is read. **body** is the define written inside an action's `code={ }`.
+After each, a good define (`second = "ok";`) was run the same way and the registry was listed.
+
+**The body column is one line: a define inside an action body does not parse today, good or bad.** The good one reads `REFUSED CodE -- a define in it did not end` and `ERROR processCode: ... parse failed`; nothing is defined; the file goes on. That is the indented define, which this order leaves out. It is not repeated in the table.
+
+push, drive and kant read alike but for the extra lines noted. file and included read alike.
+
+| | the mistake | push / drive / kant (the text is the whole input) | file / included (lines follow it) |
+|---|---|---|---|
+| 1 | the closing quote deleted | nothing printed. `greeting` reads `"Hello,` and holds one part, `Paige` | `RunRulE: expected a method not greeting`, then ABANDONED: the rest of the file is not read, exit 0. The quote closed at the next quote in the file, lines later |
+| 2 | a quote inside the text | nothing printed. `greeting` reads `Hello, ` and holds two parts: `dear`, and a quoted part ` Paige` | the same; the file goes on |
+| 3 | the text emptied (`""`) | nothing printed. `greeting` reads `quoteBody` | the same |
+| 4 | the `;` after the value left off | nothing printed; defined as if it were there. On kant one stray line: `REFUSED = -- a list of adjacent operands is not built on the new road yet` | ABANDONED at the line after the define |
+| 5 | the `=` left off | nothing printed. `greeting` has no value and holds one quoted part, `Hello, Paige` | the same |
+| 6 | the closing `;` line left off | nothing printed; defined. On kant the same stray line as 4 | ABANDONED at the line after |
+| 7 | `define` misspelled | nothing printed; nothing defined. On kant two stray lines (the `=` one, and a star on nothing) | nothing printed; nothing defined; the file goes on |
+| 8 | the name left off | **REFUSED by name**: "a define in it did not end -- one of its entries is not a definition (is its name left off?)". Nothing defined; the caller goes on | ABANDONED at the line after |
+| 9 | members with no `;` between (`zA="first" height=40` / `zB="second" height=41` / `zC=... ;`, one a line, same indent, under `box`) | nothing printed. `box` holds ONE member, `zA`, which holds five parts: its height, `zB`, a height, `zC`, a height | the same |
+| | the same nine lines, a `;` ending each member | `box` holds three members, each with its height | the same |
+
+In every row that came back, the good define run afterwards worked.
+
+**Against C3 of 2026-12-01** (`docs/ibFieldsLessonRecon.md`): rows 1 to 7 read as they did. Row 8 changed: it abandoned the calling program then; since editing stroke 3 (seal 576) it is refused by name on push and drive. takes-refusal, the engine split and assign-text moved none of the rows. New here: the file and kant columns, the body line, the parts each wrong field holds, and row 9.
+
+**ABANDONED is loud but not by name.** It says a statement failed to match and shows the place; it does not say a define was open. In an included file it ends the whole run, includer and all, at exit 0.
+
+### Where each slips through
+
+| | the rule |
+|---|---|
+| 1 | no closing quote anywhere in the input, so the quoted text fails and DatA's last kind, NotA, takes `"Hello,` as the value. `Paige` is then the next attribute |
+| 2 | the quoted text ends at the second quote. `dear` is an attribute; `" Paige"` is a quoted attribute, which TraiT allows |
+| 3 | the quoted text matches with nothing in it. Kant has no empty string: a field with no data reads its own tag |
+| 4, 6 | the entry's end takes the one `;` there is; the define's own closing `;` is then missing. At the end of a pushed or driven text nothing complains; in a file the next line is read as a define entry and fails |
+| 5 | TraiTdata is optional, so the name stands alone and the quoted text is its first attribute |
+| 7 | `defne` is not the define word, so the statement rule reads it as a bare name and says nothing; in a file the next line is an ordinary assignment |
+| 8 | NewGroup needs a name; DefinE fails inside the define. The pop and the drive notice the define was left open and refuse (`Commands.rtn` popInputField, `GroupActions.rtn` the drive's foot) |
+| 9 | Attributes runs on to the `;`, over line ends. A deeper line is a member; a line at the same indent is more attributes |
+
+**Row 9, as asked: it is the rule as written, not a fault in it.** Attributes run on to the `;`. Whether it is also a mistake a refusal should name is Tony's to rule; what refusing would move is below.
+
+## 2. What refusing each would move
+
+**What was searched.** Every tracked file with no extension under `incant`, `IncantForms`, `Topics`, `genLadder` and `jitLadder`, less `incant/attic`, `incant/generate` (reference only) and the forms in `IncantForms/Windows` that do not draw today (old spellings; they do not parse): 684 files, 1017 defines, 8624 entry lines. A script reads each file to its first `bail();` or `stop();`, follows `define` to its closing `;`, and steps over action bodies, `(...#)` texts, block comments, `//` lines and quoted texts that run over lines. Then it matches each sign.
+**Would it have found one?** It finds 124 lines for sign 5 and 82 quoted texts that run over lines, so it reads defines. For sign 9 it flagged 16 lines, and all 16 are its own misreadings (a `//` after a `;`, eight texts in `incant/decoder` that run over lines); read by eye, none is a run-on. Not searched: the untracked scratch (incant++), and text that is built at run time and then run.
+
+| | the sign a refusal would test | lines in the tree that show it | so |
+|---|---|---|---|
+| 1 | a value that begins with a quote and was read by NotA (the quote never closed) | none can stand in a file that is read whole: an unclosed quote swallows to the next quote. None found | **free** |
+| 3 | a quoted value with nothing in it | 0 (`=""` or `=''` on a define line) | **free** |
+| 4, 6 | a pushed or driven text ends inside a define that is still waiting for its `;` | held define texts in the tree: `refusalsT` (two), tester's `teBox`; all three are closed properly | **free** |
+| 8 | (refused today on push and drive) in a file: ABANDONED while a define is open | no running file can hold one | **free**; it is a better message, with 4 and 6 |
+| 9 | an attribute that begins a new line at the same indent as its entry's first line | 0 by eye, of 16 flagged | **free as far as searched** |
+| 2 | a name hard against a closing quote, no space | 0 | free; but the sign is a test of spacing, which the rule does not see today |
+| 5 | a quoted text with no `=` before it | **124**: `incant/setup` 83 (operators are entries NAMED by a quoted text, `'+=' operateMethod=...`; lists such as forShow's), `incant/utilities` 6 (`"true"; "false";` and lists), fixtures 35 in 13 files (rules that spell a literal, `ScafA isRule "a"-`; lists of quoted members, `envTwice "styles" "utilities" "styles";`) | **not free: these are legitimate spellings.** `greeting "Hello, Paige";` is a correct one-member list. The define rule cannot tell her slip from a list |
+| 7 | a bare name, alone as a statement, that names nothing | not counted: a search of text cannot tell which names resolve | **a wider question than define**: C2 already noted that a name defined nowhere is not refused at the top level |
+
+**Fleet rows by name.** No row pins today's reading of 1, 2, 3, 4, 6 or 9: none of the 684 files writes any of them in a define. Rows that hold today's reading of 8: formsPop `refusalsT` A-1 to A-4 and its control; they keep reading as they do. Rows that a refusal of 5 would turn red: everything that loads `incant/setup`, which is the whole fleet, and by name `envT`, `envSetT`, `montyShowRefuseT`, `montyShowRefuseOldT`, `montyShow7cT`, `montyShow7cOldT`, `debugToggleT`, `cmdCallT`, `fireSeatT`, `driveDoorT`, `failNotT`, `modSeamT`, `compileInT`, `skipT`, `treeScratch`. Rows a refusal of 7 would move: not known; that count needs a witness in the engine, run over the fleet.
+The run-on of row 9 was met once, in a fixture draft this afternoon (assignTextT), and never committed.
+
+## 3. The size of each cure, and an order
+
+| order | the cure | size | touches |
+|---|---|---|---|
+| 1 | **3, the text emptied.** Refused by name where the entry is defined: "greeting -- its text is empty; kant has no empty text" | small | C++: `aCTionDefinE` (`ruleActions.rtn`), a few lines. No grammar. The bootstrap is not touched |
+| 2 | **1, the closing quote deleted.** A value that begins with a quote and holds no closing one is refused by name: "greeting -- its text has no closing quote" | small | C++: `aCTionDefinE`, on the value NotA handed it. No grammar |
+| 3 | **4, 6 and 8 together: a define that did not end.** A pushed or driven text that ends inside a define waiting for its `;` is refused by name (today only the nameless entry is); in a file, ABANDONED says a define was open and names the entry it stopped at | small to medium | C++: the two places that refuse today (`Commands.rtn` popInputField, `GroupActions.rtn` the drive's foot) and the ABANDONED message. The define rule's `endDef` may need to tell "ended" from "ran out": the bootstrap (`GroupMain.twk`) is read, perhaps touched |
+| 4 | **9, the run-on.** If ruled a mistake: an attribute that begins a line at its entry's own indent is refused by name, "zB -- it begins a line under zA, which has no ; yet" | medium | C++: where an attribute is taken, asking checkSkip whether a line was crossed and at what indent. checkSkip runs on every parse: the whole fleet is the test |
+| 5 | **2, the quote inside the text.** A name hard against a closing quote is refused | medium | the same ground as 9 (spacing), so built with or after it |
+| 6 | **5, the `=` left off.** Not in the define rule. In the lesson only: `runDefinition`, after the run, says so when the field it defined has no value and holds a quoted part | small | kant, `incant/utilities`. Needs a ruling: a refusal by the lesson, not by kant |
+| 7 | **7, define misspelled.** In the lesson only: `runDefinition` refuses a box whose text does not begin with define. In kant at large it is the unknown-name question | small in the lesson; not sized at large | kant for the lesson; the wide one waits on a count |
+
+Orders 1 and 2 are the smallest and are the two slips a first typist makes most: a quote dropped, a text cleared. Each is one stroke, a try and buy, since `aCTionDefinE` is the engine. Order 3 is the one that stops a file ending without a word.
+
+## What Tony must rule first
+
+1. Row 9: is a same-indent line with no `;` before it a mistake to refuse, or define as designed?
+2. Row 5: the `=` left off cannot be refused by the define rule (124 legitimate lines); is a check in the lesson's own runner enough?
+3. Row 7: is `define` misspelled cured in the lesson's runner only, or is the unknown bare name to be refused everywhere (a count comes first)?
+4. Rows 4 and 6 in a pushed text: refuse, although the entry was in fact defined?
+5. A define inside an action body does not work at all today: leave it behind the indented define, as this order does?
+
+**The first stroke I would build:** orders 1 and 2 together on one branch (the emptied text and the unclosed quote, both in `aCTionDefinE`, both free), with a fixture that runs each on push, on drive and in a file, and reads the refusal's line and that nothing was defined.

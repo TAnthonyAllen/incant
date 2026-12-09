@@ -210,6 +210,7 @@ SIZE (Tony, 2026-11-22, standing): forms tend to be drawn small. When something 
         showing old text, new text and place; an entry whose source moved is refused and stays. OPEN, decided by a try when built: edits apply at load
         (show only displays) or only when shown -- try both with windows 1 and 0.
 Forms order: firstLight, then descriptions, then form by form. Old spellings are respelled form by form, never as a sweep.
+THE DEFINE MISTAKES, the census (SEQ 859, read-only, 2026-12-09): docs/defineMistakesRecon.md. Of the eight and a ninth (members with no ; between run on as one field's parts): one is refused today, on push and drive only; the emptied text, the unclosed quote, a define that did not end and the run-on are free to refuse; the = left off is not (124 legitimate lines); define misspelled is the unknown-name question; a define in an action body does not parse at all. Five rulings asked; first stroke proposed: the emptied text and the unclosed quote, in aCTionDefinE.
 RULED 2026-12-09 (Tony, from the census): F-169 by the three-line cure (11:08; the old road's string expression hands back a fresh field), BUILT AND BOUGHT (SEQ 858, seal 591; Tony: 'bought: assign-text'): aCTionStringXP hands back a field made there, opAssign untouched; pop.sh assignTextT AT-1 to AT-9; recon docs/assignTextRecon.md (SEQ 855); F-168 closed, no build: italic=off is the spelling, italic=0 is not, height=0 and space=0 stay as they read.
 
 /*****************************************************************************
