@@ -2236,7 +2236,7 @@ define
                 // outlineOverHeld a selected field that holds a form is outlined again after the held form is drawn, so the outline is over it and not under its fill (Tony, 2026-11-23; spPaint marks the field outlineOver)
                 if *grup.hasMemberS;    drawOver(*grup);
         };
-    drawOver code={
+    drawOver newRoad code={
         if argument["outlineOver"];     drawBorder(argument);
         };
     windowReq path form look;
@@ -3179,7 +3179,7 @@ define
         return *rdLaid;
         };
     // rootedPath showPath's location derives from environment.root (incant/setup; SEQ 724 R4): its path is relative to root, and with root "." the relative path is the location
-    showPathRoot code={
+    showPathRoot newRoad code={
         spRel = string $showPath["path"]$;
         spR := environment["root"];
         spRoot = string $*spR$;
