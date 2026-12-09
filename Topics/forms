@@ -210,6 +210,7 @@ SIZE (Tony, 2026-11-22, standing): forms tend to be drawn small. When something 
         showing old text, new text and place; an entry whose source moved is refused and stays. OPEN, decided by a try when built: edits apply at load
         (show only displays) or only when shown -- try both with windows 1 and 0.
 Forms order: firstLight, then descriptions, then form by form. Old spellings are respelled form by form, never as a sweep.
+RULED 2026-12-09 (Tony, from the census): F-169 at the root, not built, recon docs/assignTextRecon.md (SEQ 855); F-168 closed, no build: italic=off is the spelling, italic=0 is not, height=0 and space=0 stay as they read.
 
 /*****************************************************************************
     Drawing (sub-topic) -- see Topics/drawing (its own file since seal 456): the floor, the floor census, the box and text property rulings
