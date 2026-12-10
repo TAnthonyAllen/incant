@@ -1,0 +1,46 @@
+Start();
+include(utilities);
+registry(ActionRedefine);
+define
+    arAct code={ cerr "arAct ran the OLD body":; };
+    arFresh code={ cerr "arFresh ran the OLD body":; };
+    ;
+search ActionRedefine Utilities list;
+cerr "ANCHOR actionRedefineKeepsBody -- arAct is called, then both actions are defined again with new code, then both are called":;
+fixActionRedefineKeepsBodyHere = 0;
+arAct();
+define
+    arAct code={ cerr "arAct ran the NEW body":; };
+    arFresh code={ cerr "arFresh ran the NEW body":; };
+    ;
+cerr "AFTER the good redefine, arAct (called before it):":;
+arAct();
+cerr "AFTER the good redefine, arFresh (never called before it):":;
+arFresh();
+cerr "PIN (today): arAct ran the OLD body twice, and arFresh, never called before, ran the OLD body too. Want: arAct OLD once then NEW; arFresh NEW.":;
+cerr "SENTINEL actionRedefineKeepsBody reached the foot":;
+stop();
+
+LANE:  define
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-10, at the buy of define-keep-old: "file a fixit in your lane"; found at SEQ 864)
+SEVERITY: silent. A define that is accepted, says nothing, and changes nothing that runs.
+
+actionRedefineKeepsBody -- a GOOD redefine of an action's code does not replace the body the action has already built.
+The define is not refused and prints nothing; the action goes on running its old body. Measured 2026-12-10 (kant, trunk,
+bare build; the same on trunk before define-keep-old, so it is not that stroke's): the run above. pop.sh pins it as read in
+defineKeepT DK-17.
+
+What is known: a clean redefine FILLS the entry, it does not start it again (it replaces the value and ADDS attributes,
+members and code to the old ones; counted at SEQ 864). MEASURED in the run above: arFresh, which was never called before
+its redefine and so had built no body, runs the OLD body too. So the body kept from an earlier call is not the cause: the
+first code is the one that is built, whenever it is built. NOT MEASURED: what the entry holds after the redefine (one
+CodE or two).
+WHO MEETS IT: the forms editing road and the lesson's runDefinition, the same people as defineRefusalRemovesOld: she edits
+an action's code, the define is accepted, and nothing she runs changes.
+
+NEXT: OPEN -- it needs a ruling before a build. What would say:
+  the ruling: does a good redefine of an action's code replace the body (the natural reading of an edit), or is code,
+      like attributes, only ever added, with replacing an action being some other act?
+  a measurement first: what the entry holds after the redefine (one CodE or two, and which one the build reads).
+  Taken: arAct runs OLD once, then NEW; arFresh runs NEW. Not taken (today): the PIN line.
