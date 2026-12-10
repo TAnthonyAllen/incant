@@ -869,19 +869,6 @@ ADDED TO THE DOCKET (Tony, 2026-12-05 10:01), the second half, SAVING THE MACHIN
    OPEN: LLVM's object cache or an object file a body; the same staleness key as the text, plus the binary and
    the LLVM version; whether it is built with the text stroke or after it.
    TO FILE (Clod, at your next commit): name it on the same DOCKETED line in Topics/kant's plan and on the shared page.
-ADDED (Tony, 2026-12-10 15:49 to 15:52), THE FAR END, KANT AS AN APP THAT COMES UP FAST: "Once we have the LLVM IR can
-   we output to an object model, some kant.o stuff that contains all the crucial kant bits from setup -> grammar ->
-   utilities -> and what not" ... "it all comes under the heading of when kant is an app how do it do what it do and
-   can we give the app a leg up so that it comes up fast (does not have to be blazing fast but I expect it will be
-   plenty fast)." Beside it, his vision (15:47): a tight kant kernel that fits in a small cache.
-   CLAY'S READING, NOT MEASURED: LLVM writes a real .o from the IR, so a compiled library links like any object. The
-   catch is DATA: setup's registries, the grammar's rules and utilities' fields are a web of fields, not functions.
-   Two classic answers: an IMAGE (Smalltalk: save the loaded heap, map it back at start; pointers fixed up) or a
-   BUILDER (the .o also carries code that rebuilds the fields at start). Either way jitted code may hold no field
-   addresses (link-time symbols), and testOP / compareValues become calls into the kernel. LLVM then is a build-time
-   tool only, which is what lets a run-time kernel be small.
-   FIRST, A MEASURE, READ-ONLY: where today's start goes, file by file (setup, grammar, utilities, kantGrammar,
-   kantJitter, the door), so the leg-up is aimed at what costs. Known: the jit door 786 -> 233 ms with a saved text.
 
 DOCKETED, 2026-12-04 morning (no SEQ of their own, no branch: nothing built, nothing measured). THREE KANT ITEMS.
 TONY'S WORDS (2026-12-03 16:15, on Clay's list of the three and their order): "sounds good". For the third
