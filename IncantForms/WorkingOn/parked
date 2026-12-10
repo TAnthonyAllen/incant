@@ -31,45 +31,42 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
-HANDOFF, Clay to Clay, 2026-12-09 11:15, at the morning shutdown (replaces the note of 2026-12-07 17:50, read).
-   SEALED THIS MORNING: 589 (kant: group 11 bought, ALL 39 MARKED, 40 with showNow; full monty step 3 is done) and
-   590 (kant: query-repair bought; each query run carries its own record made with new(); a holder is no
-   candidate). Read-only on trunk: docs/assignTextRecon.md (SEQ 855), docs/lastREFRecon.md (SEQ 856).
-   RULED BY TONY THIS MORNING (in chat):
-   1. F-169, 11:08: "yes on the three line cure". The old road's aCTionStringXP hands back a fresh field, as the
-      new road's join already does; opAssign is NOT changed (his 10:10 "change opAssign" is answered by the recon:
-      the parts never came from opAssign). The 16-site respell is dropped. NOT BUILT: the dispatch is below,
-      HOLD until the forms afternoon.
-   2. F-168, 09:49 and 09:50: italic=off is the way to write italic off ("I actually prefer italic=off");
-      italic=0 is not a spelling; height=0 and space=0 make no sense for a form and stay as they read today.
-      Closed with no build. He was asked twice to confirm the close and went on without objecting; treat as
-      closed. The truth rule stays with the parked truth-rule census.
-   WAITING ON TONY, for the NEXT MORNING SESSION, one at a time, plainly (docs/lastREFRecon.md): lastREF's five.
-      (a) at a file's top level: reads nothing, or refuses by name; (b) in a rule's action: the label it fired
-      on, or nothing; (c) the seven rows that move (lastRefT X Y Z pinned the leak; prefixOpT PX-49, PX-50 leaned
-      on it and now refuse; two old-jit JC rows go silent, Clod wants a look before a buy); (d) whether naming
-      lastREF in an action stays lawful; (e) step 1 (a call puts it back) or step 2 (the new road's bare
-      accessor reads it) first. Clay's leans, not yet said to Tony: (a) nothing, (b) the label, (e) step 1.
-   FIRST THING THIS AFTERNOON (Tony, 2026-12-09 11:11): "I look forward to seeing kantGrammar actions running on
-      their own grammar. We can talk about it when we convene this afternoon." A TALK, while Clod builds the
-      F-169 cure; nothing ordered. Read docs/fullMontyRecon.md, "The milestone, measured", before it.
-   ALSO OPEN, kant, to raise when what is next is decided:
-      - The milestone's SHORT 3 (seal 589): kantGrammar's own rule actions are still read on incant/grammar,
-        5,355 calls in one show. The next frontier of kant in kant; wants a talk with Tony, then a recon.
-      - The scaffolding sweep cannot come first: the marks are what put the 40 on the new road. The ruling it
-        turns on: with the marks gone, what says a body is read on kantGrammar (a global switch).
-      - The query loop's next turn after the repair: lookup's first build (L1 with L2).
-      - Clod's context note (SEQ 854): at top level x = runQuery(...) with no members leaves x's old members.
-        Not filed. Ask Tony whether to file it (it smells like "assigning nothing yields nothing", F-160 B1).
-      - Clay owes: the misspelled-name warning. Clay said go on the read-only count (how many incantations trip
-        it, the cost per mint) as a gap filler; no order written yet.
-      - output.pdf: Clod overwrote IncantForms/PDF/output.pdf on 2026-12-09 (it holds firstLight). Tony was
-        told; he did not say it mattered.
-   THE FORMS AFTERNOON, Clay's order: the F-169 cure below (small) opens it; then the eight define mistakes
-      census (the parked dispatch; reread it against trunk first); editing past stroke 3 is the big one after.
-      The shared page gives both "the eight define mistakes" and "editing past stroke 3" as leading: settle
-      with Tony. Topics/forms is at 280 / 280: a trim before its next seal.
-   NOT ASKED YET, one plain question at a time while Clod works: margins; a side on a rounded field.
+lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 morning, one at a time:
+   (a) 08:49: at a file's top level a bare accessor REFUSES BY NAME (no warning channel exists yet; if one is
+       built, this may move to it). Shape: REFUSED taG -- a bare accessor at a file's top level has no field
+       to read; write the field: x.taG
+HANDOFF, Clay to Clay, 2026-12-09 16:45, at the afternoon shutdown (replaces the note of 11:15, read and done).
+   SEALED TODAY, five strokes, no fleet row moved that was not meant to: 589 (group 11: ALL 39 MARKED, full monty
+   step 3 done), 590 (query-repair), 591 (assign-text: F-169 cured at the root, three lines, the old road's
+   string expression hands back a fresh field), 592 (SHUTDOWN: define-refuse-1, an emptied text and an unclosed
+   quote refuse by name in a define, pushed, driven and in a file for the first; pop.sh 4386, canary 493).
+   Read-only on trunk: docs/assignTextRecon.md, docs/lastREFRecon.md, docs/defineMistakesRecon.md.
+   THE NEXT MORNING SESSION (kant), in this order:
+   1. lastREF's five rulings, one at a time, plainly (docs/lastREFRecon.md; the list is on the shared page's
+      OPEN line). Clay's leans, not yet said to Tony: (a) top level reads nothing; (b) in a rule's action, the
+      label it fired on; (c) accept the three pins and the two that now refuse, and Clod looks into the two
+      old-jit JC rows before a buy; (d) naming lastREF stays lawful; (e) step 1 (a call puts it back) first.
+   2. THEN WRITE STEP 0 of kantGrammar on its own grammar as the morning's go order (Tony, 15:31: yes): the
+      read-only build of the 25 bodies on kantGrammar, nothing wired. The note is below, KANTGRAMMAR ON ITS
+      OWN GRAMMAR; Tony wants it slowly, step by step.
+   FOR CLOD AT HIS NEXT COMMIT (he sealed 592 saying the define mistakes "wait on Tony's five rulings": they
+      are GIVEN, in the note below, THE DEFINE MISTAKES, TONY'S FIVE RULINGS): carry them to Topics/forms and
+      the shared page; the DOCKETED lines for kantGrammar on its own grammar, the run-on warning, and the
+      returned-field-becomes-a-defined-field pattern; and FILE A FIXIT (Clay told Tony he would ask): for every
+      other refusal inside a define, the boundary removes the entry being defined, old value and all (SEQ 860).
+   THE DEFINE STROKES LEFT, Clay's order for later forms afternoons (said to Tony 16:23, not objected to):
+      a define that did not end (the missing ; pushed and in a file, the name left off; reads the bootstrap);
+      the lesson's runner checks the = left off (kant); a define in an action body refuses by name; an
+      attribute's emptied text (box label="" still reads quoteBody); the unknown bare name at top level (a
+      read-only count FIRST, with the count Clay owes for the misspelled-name warning: one order, two
+      numbers); the inner quote and the unclosed quote in a file wait on checkSkip. Then the ibFields lesson
+      for Paige; editing past stroke 3 is the big one after.
+   STILL OPEN, to raise when what is next is decided: the scaffolding sweep waits on a global switch (a design
+      ruling); lookup's first build (L1 with L2); Clod's note that x = runQuery(...) with no members leaves x's
+      old members (file it?); margins; a side on a rounded field.
+   TONY'S OWN: delete the merged branches define-refuse-1, assign-text, query-repair, monty-group11 (and the
+      older ones the shared page lists). Fable was at 75% at 15:31; it resets 2026-12-10 at noon. If tight in
+      the morning, Clay moves to Opus 5.5 first.
    Delete this note once read.
 
 F-169, THE CURE AT THE ROOT: MOVED TO Go orders 2026-12-09 15:30 (GO 1). The text below is what was sent, but for its first two lines.

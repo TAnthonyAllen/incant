@@ -104,4 +104,13 @@ Orders 1 and 2 are the smallest and are the two slips a first typist makes most:
 4. Rows 4 and 6 in a pushed text: refuse, although the entry was in fact defined?
 5. A define inside an action body does not work at all today: leave it behind the indented define, as this order does?
 
+**RULED (Tony, 2026-12-09, 16:15 to 16:23; his words are in `IncantForms/WorkingOn/parked`, THE DEFINE MISTAKES):**
+1. Define as designed ("zA ends up with five parts"). No refusal; `docs/kantPatterns.md` 17. His idea, docketed, not ruled: a warning when attributes are spread across lines.
+2. Yes: a check in the lesson's runner (`runDefinition`, kant); the define rule is left alone.
+3. Stronger than asked: "A unknown name on the command line should fail loud; and say what the the name is". An unknown bare name used as a statement at the top level refuses by name; not in an action body. A read-only count first.
+4. Refuse by name and define nothing, as a file does.
+5. Not behind the indented define: a define in an action body is refused by name. An action that pushes a text and runs `StatemenT()` stays lawful. His idea, docketed, not ruled: a pattern to turn a returned field into a defined field.
+
+None of the five is built. Filed after the first stroke (2026-12-10): fixit `defineRefusalRemovesOld`.
+
 **The first stroke I would build:** orders 1 and 2 together on one branch (the emptied text and the unclosed quote, both in `aCTionDefinE`, both free), with a fixture that runs each on push, on drive and in a file, and reads the refusal's line and that nothing was defined.

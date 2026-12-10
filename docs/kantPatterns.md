@@ -171,3 +171,16 @@ Example: `IncantForms/WorkingOn/cheat` (the template, copies of `setFrame` and `
 Rows: G3 (Topics/forms, 2026-11-21) was built this way -- `frameStoreT FS-1` to `FS-11`, `resizeT`, `resizeLightT`, first
 against the cheat and, after the buy, unchanged against `incant/utilities`. The control: with the cheat not searched,
 `cheatShow` reads `CHEAT hits 0` and `CHEAT FAILED` (measured SEQ 728).
+
+**17. In a define, an entry runs on to its `;`.** Leave the `;` off and the next lines are this entry's parts, not new entries.
+
+    define
+        box
+            zA="first" height=40
+            zB="second" height=41
+            zC="third" height=42;
+        ;
+
+`box` holds one member, `zA`, and `zA` holds five parts: its height, `zB`, a height, `zC`, a height. Nothing is printed. This
+is define as designed (Tony, 2026-12-09), and it is how an entry wraps its attributes over lines on purpose. If a field you
+defined cannot be found, look for a missing `;` on the line above it. Measured: `docs/defineMistakesRecon.md`, row 9.

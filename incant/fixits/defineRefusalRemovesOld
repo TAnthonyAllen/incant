@@ -1,0 +1,61 @@
+Start();
+include(utilities);
+registry(DefineRemovesOld);
+define
+    droKeep = "the old value";
+    droAct code={ print "droAct (the old body) ran":; };
+    droEmpty = "the old value";
+    ;
+search DefineRemovesOld Utilities list;
+cerr "ANCHOR defineRefusalRemovesOld -- three entries are defined; each is now defined again by a line that refuses":;
+fixDefineRefusalRemovesOldHere = 0;
+cerr "BEFORE droKeep [" droKeep "] entries" DefineRemovesOld.listLengtH:;
+droAct();
+define
+    droKeep = "a new value" argument;
+    droAct argument code={ print "droAct (the refused body) ran":; };
+    droEmpty = "";
+    ;
+cerr "AFTER entries" DefineRemovesOld.listLengtH:;
+cerr "AFTER droEmpty [" droEmpty "]   (the control: seal 592's refusal, the old value is kept)":;
+cerr "AFTER droKeep [" droKeep "]":;
+droAct();
+cerr "PIN (today): BEFORE entries 3; two REMOVED lines (droKeep, droAct); AFTER entries 1, droEmpty the old value, droKeep reads its own tag, droAct() refuses (a call to a name with nothing to call). Want: no REMOVED line, entries 3, droKeep the old value, droAct (the old body) ran twice":;
+cerr "SENTINEL defineRefusalRemovesOld reached the foot":;
+stop();
+
+LANE:  define
+BLAST: SHARED
+OWNER: Clod     (Clay's handoff of 2026-12-09 16:45, forwarded by Tony 2026-12-10: "file a fixit"; found at SEQ 860)
+SEVERITY: loud at the define (a REMOVED line), then a field that was defined and worked is gone for the rest of the run.
+
+defineRefusalRemovesOld -- when a define line names an entry ALREADY DEFINED and that line refuses, aCTionDefinE's
+refusal boundary removes the entry: the old definition goes with the refused one. Measured 2026-12-10 (kant, trunk at
+seal 592, bare build), the run above:
+    droKeep   a value entry, defined again with a retired `argument` attribute: REFUSED, then REMOVED. It then reads its
+              own tag (no such field any more).
+    droAct    an action, defined again the same way: REFUSED, REMOVED. The call after it refuses "a call to a name with
+              nothing to call"; the old body, which ran before, is gone.
+    droEmpty  THE CONTROL: defined again with "" -- seal 592's refusal (refuseDefineValue). It says "it was not
+              defined" and the old value is kept. Entries 3 -> 1: only this one survives.
+So the two refusals built at SEQ 860 keep an entry's old value and every other refusal inside a define does not.
+For a NEW name the removal is as ruled (Tony, 2026-09-17: the boundary names what it removes; argRetiredT pins it):
+nothing was there before. This fixit is the redefine case only.
+
+WHERE: ruleActions.rtn, aCTionDefinE's refusalBoundary (it calls reportDefineRemoved, then removes the field). The
+SEQ 860 refusals avoid it by a mark aCTionTraiT sets before the value is written; no other refusal sets it.
+WHO MEETS IT: a lesson or an edit that pushes a define over an entry that exists (the forms editing road, the
+lesson's runDefinition): one wrong line and the entry she had is gone, not merely unchanged.
+NOT MEASURED: which other refusals can fire inside a define besides the retired `argument` (the population; a census
+of refuse() sites reachable from aCTionDefinE and aCTionTraiT is the first step). Not measured on kantGrammar's FILe
+(one define rule serves both grammars, by the SEQ 859 census, so the same is expected, not shown).
+
+NEXT: OPEN -- it needs a ruling before a build. What would say:
+  the ruling: when a refused line names an entry already defined, does the old definition stay (as the two SEQ 860
+      refusals leave it), or is removing it right (a half-written entry is worse than none)?
+  if it stays: by the time the boundary runs, the line's value and attributes may already be written onto the old
+      entry (that is why SEQ 860 tests before the write), so "keep the old" needs the entry as it was -- a copy taken
+      before the line is applied, or the line built on a fresh field and swapped in only when nothing refused. That
+      is a design, not a one-line cure. Not a recommendation: a guess at the shape.
+  Taken: no REMOVED line for droKeep and droAct, entries 3, droKeep reads the old value, droAct (the old body) runs
+      twice. Not taken (today): the PIN line.
