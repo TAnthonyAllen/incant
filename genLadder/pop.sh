@@ -10162,8 +10162,9 @@ kindRow "lastRefT X after a call in the item"              "$(_lr X-afterCall)" 
 kindRow "lastRefT Y before a call in the item"             "$(_lr Y-beforeCall)"    "lrAlpha lrBeta "    # both roads
 kindRow "lastRefT Z the next statement"                    "$(_lr Z-nextStatement)" "lrAlpha lrBeta "    # both roads
 #  putBackT SEQ 863 (lastREF step 1; Tony's five rulings of 2026-12-10): a call leaves nothing behind, a rule's action holds its label, and a
-#  bare accessor at a file's top level refuses by name. H7 (commit 6c28eaee's tree with runAction's two put-back lines out, rebuilt):
-#  recorded in the seal -- T-afterCall, T-afterRun and N-afterCall name a field again.
+#  bare accessor at a file's top level refuses by name. H7 (runAction's write-back line out, rebuilt, 2026-12-10): T-before reads kgBindAll
+#  (kantGrammar's foot), T-afterCall pbOther, T-afterRun and T-afterFile pbSolo; the top-level taG refuses nothing; lastRefT X, Y, Z read
+#  lrOther. N-afterCall and the new road's refusal stay: there the top-level run itself holds nothing (refuseTopSignal), not the put-back.
 run2 putBackT "$T/pb.o" "$T/pb.e"; check "putBackT runs" 0 $?
 sentinel "putBackT sentinel" "$T/pb.e" "PUTBACKT SENTINEL"
 _pb () { awk -v k="$1" '$1=="LASTREF" && $2==k {printf "%s ", $3}' "$T/pb.e"; }
