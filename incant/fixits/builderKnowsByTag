@@ -1,0 +1,65 @@
+Start();
+include(utilities);
+registry(BuilderByTag);
+define
+    bkPart = "a part";
+    bkBox;
+    bkOther;
+    bkGood newRoad code={
+        bkOther +% bkPart;
+        cerr "bkGood ran: bkOther holds" bkOther.listLengtH:;
+        };
+    bkInstruct newRoad code={
+        instruct +% bkPart;
+        cerr "bkInstruct ran":;
+        };
+    bkRun newRoad code={
+        bkCopy := copyOf(ADJACENt);
+        cerr "bkRun ran":;
+        };
+    ;
+search BuilderByTag Utilities list;
+cerr "ANCHOR builderKnowsByTag -- three marked bodies; two name a field the new road's builder uses for itself":;
+fixBuilderKnowsByTagHere = 0;
+cerr "CONTROL a field of another name on the left of +%":;
+bkGood();
+cerr "PIN 1 a field named instruct on the left of +%":;
+bkInstruct();
+cerr "PIN 2 a field named ADJACENt as a call's argument":;
+bkRun();
+cerr "PIN (today): bkGood ran, holds 1; bkInstruct and bkRun are each REFUSED at the build and their bodies do not build. Want: all three run":;
+cerr "SENTINEL builderKnowsByTag reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: SHARED
+OWNER: Clod     (Tony's ruling of 2026-12-10 09:17, by way of Clay's GO 1 of 09:18: "file a fixit, Clod's lane"; found at SEQ 862)
+SEVERITY: loud -- a marked body naming either field is refused at its build and does not run.
+
+builderKnowsByTag -- the new road's builder (incant/kantGrammar, EXPRESSIOn) tells its own products from ordinary
+fields by their TAG: an operand whose tag reads "instruct" is a built instruct, a call argument whose tag reads
+"ADJACENt" is a run of operands. Its own two working fields carry those names, so the tag holds two things at once, a
+name and a kind (one slot, two meanings). Measured 2026-12-10 (kant, trunk at seal 592, bare build), the run above:
+    bkGood       bkOther +% bkPart;             builds and runs (the control)
+    bkInstruct   instruct +% bkPart;            REFUSED +% -- the left of +% is an instruct, not a field: its op is tTopT
+                                                (and six WARNING compare lines: the allow-list test read the field's
+                                                first child as if it were an instruct's op)
+    bkRun        bkCopy := copyOf(ADJACENt);    REFUSED call -- a list of adjacent operands is not built on the new road yet
+Here the two names resolve to kantGrammar's own working fields in Utilities; the test is the tag alone, so a user's own
+field of either name is read the same way (read in the code, EXPRESSIOn's instructTarget and callRefused; not run with a
+user-defined field of that name).
+
+WHERE: incant/kantGrammar, EXPRESSIOn: `if *target.taG == "instruct";` (instructTarget), `if *cur.taG == "instruct";`,
+`if *cArg.taG == "ADJACENt";` (callRefused), and the other tests of the two tags there.
+WHO MEETS IT: kantGrammar itself, read on its own grammar (docs/kantGrammarOwnRecon.md, causes B and C: makeInstruct,
+makePrint, INVOKEr and EXPRESSIOn do not build). RULED for those (Tony, 2026-12-10 09:17): the two working fields are
+renamed in kantGrammar's bodies and the tags kept. That gets kantGrammar past it and leaves this fault standing for
+anyone else's field of those names.
+
+NEXT: BEST GUESS -- not a recommendation until measured.
+  the candidate (Tony's ruling names it as the cure, later): the builder's products carry A MARK OF THEIR OWN (a flag
+      or an attribute set where the instruct or the run is minted), and every test of the tag becomes a test of the
+      mark. Grade: untried. What would promote it: a census of every reader of the two tags (kantGrammar, incant/
+      kantJitter, the engine's testOP and jit walks, fleet rows that print an instruct), then the three bodies above
+      building and running. What would kill it: a reader that only has the tag to go on (the C++ walks).
+  Taken: bkInstruct and bkRun build and run. Not taken (today): the PIN line.

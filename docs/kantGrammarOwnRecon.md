@@ -124,3 +124,5 @@ makePrint, EXPRESSIOn) are swapped while in use.
 
 **Not measured:** whether a body built this way makes the same chain as its old-road build (step 2); the kant jitter on
 these bodies; `kantJitter`'s own bodies (not in the order).
+
+**RULED (Tony, 2026-12-10; `IncantForms/WorkingOn/parked`, STEP 0's TWO RULINGS):** (1) 09:16, the 22 lines are respelled, one `+%` per operand; operators taking a list stay parked. His idea, docketed, not ruled: spread `f +% a b c` under the covers instead. (2) 09:17, the two working fields are renamed in kantGrammar's bodies, the tags kept; fixit `builderKnowsByTag` filed for the fault that stays. Step 1, the respells, comes after lastREF's step 1.
