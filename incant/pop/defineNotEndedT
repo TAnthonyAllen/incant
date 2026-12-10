@@ -131,7 +131,7 @@ already defined is KEPT as it was, a new name is REMOVED.
     NE-13        IN THE FILE, the name left off a later entry: the file goes on (the nameless line and the lines after
                  it are read as statements), so it is said where the define ran out, with the line the define begins on.
     NE-14        a good define in the file right after.
-    NE-15        driven, the name left off the FIRST entry. LAST ON PURPOSE: with kantGrammar loaded, a driven define
-                 whose first entry has no name leaves the run unable to define anything afterwards (seen at SEQ 865, the
-                 same with DEFINE_MARK_OFF, so older than this stroke; not chased).
+    NE-15        driven, the name left off the FIRST entry. LAST ON PURPOSE: after it, a good define through FILe fails
+                 and from then on nothing defines (seen at SEQ 865, the same with DEFINE_MARK_OFF, so older than this
+                 stroke; fixit drivenNamelessFirstStopsDefines).
 The files that are ABANDONED each need their own run: defineNotEndedF4, F6, F8 and defineNotEndedI (with ...Incl).

@@ -1,0 +1,55 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests list;
+registry(DnWays);
+define
+    dnFirst=(define
+    = "nameless";
+    dnNew = "fresh";
+    ;
+#);
+    dnGood=(define
+    dnOld = "a good value";
+    ;
+#);
+    dnDrive code={ StatemenT(argument); };
+    dnKant code={ it1 = FILe(argument); };
+    ;
+registry(DnPractice);
+search DnWays DnPractice;
+cerr "ANCHOR drivenNamelessFirstStopsDefines -- a define whose first entry has no name is driven; then a good define goes through FILe; then a good define is driven":;
+fixDrivenNamelessFirstHere = 0;
+dnDrive(dnFirst);
+dnKant(dnGood);
+cerr "AFTER the good define through FILe, DnPractice holds" DnPractice.listLengtH:;
+dnDrive(dnGood);
+cerr "AFTER the good define driven, DnPractice holds" DnPractice.listLengtH:;
+cerr "PIN (today): holds 0 and 0, with two stray REFUSED lines from FILe. Want: holds 1 and 1.":;
+cerr "SENTINEL drivenNamelessFirstStopsDefines reached the foot":;
+stop();
+
+LANE:  define
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-10 16:25, by way of Clay's GO 1: "file a fixit, your lane"; found at SEQ 865)
+SEVERITY: half loud. The nameless define is refused by name; the good define through FILe prints two stray refusals that do not name the cause; the good driven define after that says nothing and defines nothing.
+
+drivenNamelessFirstStopsDefines -- after a DRIVEN define whose FIRST entry has no name, a good define through kantGrammar's
+FILe fails, and from then on nothing defines, driven or not. Measured 2026-12-10 (kant, bare build), the run above. It is older than SEQ 865: the
+same with DEFINE_MARK_OFF set, which turns that stroke's mechanism off.
+What is known: the same text PUSHED does not do it (pop.sh defineNotEndedT NE-3, and the rows after it define). The name off
+a LATER entry, driven, does not do it (NE-7). pop.sh runs the driven nameless-first case last (NE-15) because of this.
+CORRECTED AT FILING: without the FILe step, a good driven define right after the nameless one DOES define (holds 1). So
+it is the FILe call after it that fails and leaves the run stuck, not the drive alone.
+NOT MEASURED: what is left set (defining and the
+indent are put back by the drive's foot; the block stack and a standing refusal were not looked at).
+
+NEXT: OPEN -- what would say: what the drive's foot leaves different from the pop's (popInputField restores from atDEFINING
+and atINDENT; the drive from its own locals), read at the foot; and what FILe's own define then meets.
+  Taken: holds 1 and 1. Not taken (today): holds 0 and 0.
