@@ -9182,7 +9182,10 @@ kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7
 #  ruleActions.rtn) and put back if the line refuses; the boundary says KEPT. A new name refused is still REMOVED (2026-09-17); a
 #  refused member is not added, and no longer removes a registry entry that shares its name. Fixit defineRefusalRemovesOld retired
 #  into these rows (its droKeep is DK-1, its droAct DK-2, its control droEmpty DK-8). Each block lists the registry afterwards.
-#  H7 (the take out of aCTionTraiT, the fix committed first, rebuilt): see the note after the rows.
+#  H7, MEASURED 2026-12-10 (the take, defineKeep(trait,1), out of aCTionTraiT; the fix committed first, 336463f6; rebuilt; the fixture alone
+#  under an alarm): exit 0, sentinel reached, KEPT 0 times, REMOVED 15 times; DK-1 holds 2 (dkVal gone), DK-2 holds 1 (dkAct gone, its call
+#  refuses), DK-9 holds 1, DK-15 removes the registry's dkOther, DK-19 dkRule parts 0. Restored from git, md5 the same, rebuilt: KEPT 19.
+#  NOT RED UNDER THIS H7, said so: DK-8 (those two refuse before any write and never needed the copy) and DK-16's NOT ADDED line.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineKeepT)" > "$T/dk" 2> "$T/dk.e"; _dkx=$?
 kindRow "defineKeepT runs" "$_dkx" "0"
 sentinel "defineKeepT sentinel" "$T/dk.e" "DEFINEKEEPT SENTINEL"
