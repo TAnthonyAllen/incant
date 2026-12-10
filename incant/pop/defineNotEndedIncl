@@ -1,0 +1,6 @@
+cerr "NI-1 the included file began":;
+
+define
+    nfOld = "a new value";
+    nfNew = "fresh";
+cerr "NI-2 the line after the define RAN -- it should not have":;

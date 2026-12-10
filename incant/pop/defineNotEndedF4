@@ -1,0 +1,16 @@
+Start();
+include(utilities);
+registry(NeFile);
+define
+    nfOld = "the old value";
+    ;
+search NeFile Utilities;
+cerr "NF-1 the line before the define RAN":;
+define
+    nfOld = "a new value"
+    ;
+cerr "NF-2 the line after it RAN -- it should not have":;
+stop();
+
+defineNotEndedF4 -- a define that did not end, in a file: the run is ABANDONED and the line says a define was open and where to look
+(the file, the line the define begins on, the entry it stopped at). pop.sh reads it. See defineNotEndedT.

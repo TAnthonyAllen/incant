@@ -668,7 +668,14 @@ int 		kept = 0;
 		clearRefusal(NewGroup);
 		return input;
 		}
-	defineKeep(NewGroup,3);
+	// notEnded a good line is not yet a define that ended: the copy is set aside, and a new name is listed, until the closing ; (defineMark)
+	kept = defineKeep(NewGroup,3);
+	if ( ruler->currentRegistry && NewGroup->parent == ruler->currentRegistry )
+		{
+		if ( kept )
+			defineMark(NewGroup,3,"old");
+		else	defineMark(NewGroup,3,0);
+		}
 	input->setGroup(NewGroup);
 	return input;
 }
@@ -2844,8 +2851,10 @@ char 		*name = item->getText();
     its two lists) and put back if the line refuses. A new name is never copied: it
     stays undefined when refused (Tony, 2026-09-17).
     what: 1 take (aCTionTraiT, the entry's own name only)   2 put back, 1 when field
-    is the copied node itself, 2 when it only shares its body   3 let go (the line was
-    good)   4 put back every copy still held (a define that did not end).
+    is the copied node itself, 2 when it only shares its body   3 the line was good:
+    the copy is set aside until the whole define ends (defineMark)   4 put back every
+    copy, this line's and the ones set aside (a define that did not end)   5 let go of
+    every copy (the define ended).
 *******************************************************************************/
 extern "C" int defineKeep(GroupItem *field, int what)
 {
@@ -2853,6 +2862,7 @@ extern "C" int defineKeep(GroupItem *field, int what)
 	struct Kept { GroupItem *node; GroupBody *body; GroupBody *was; GroupItem *labelOf; GroupItem *ruleOf; GroupItem *parent;
 	RuleStuff *stuff; RuleStuff *stuffWas; GroupOptions options; std::vector<GroupItem*> list; std::vector<GroupItem*> props; };
 	static std::vector<Kept> held;
+	static std::vector<Kept> aside;
 	GroupRules *ruler = GroupControl::groupController->groupRules;
 	auto members = [](GroupList *l, std::vector<GroupItem*> &into) {
 	for ( GroupItem *m = l ? l->firstInList : 0; m; m = m->nextInParent ) into.push_back(m); };
@@ -2876,9 +2886,15 @@ extern "C" int defineKeep(GroupItem *field, int what)
 	k.node->rStuff  = k.stuff;
 	if ( k.stuff && k.stuffWas ) *k.stuff = *k.stuffWas; };
 	if ( what == 4 ) {
-	int n = (int)held.size();
+	int n = (int)held.size() + (int)aside.size();
 	while ( !held.empty() ) { putBack(held.back()); held.pop_back(); }
+	while ( !aside.empty() ) {
+	Kept &k = aside.back();
+	putBack(k);
+	::reportDefineKept(k.node,k.parent && isREGISTRY(k.parent->groupBody->flags.binType) ? k.parent : 0);
+	aside.pop_back(); }
 	return n; }
+	if ( what == 5 ) { held.clear(); aside.clear(); return 0; }
 	if ( !field ) return 0;
 	if ( what == 1 ) {
 	ParseActivation *a = ruler->gParseActive;
@@ -2898,9 +2914,152 @@ extern "C" int defineKeep(GroupItem *field, int what)
 	if ( held[i].body != field->groupBody ) continue;
 	int own = held[i].node == field ? 1 : 2;
 	if ( what == 2 ) putBack(held[i]);
+	if ( what == 3 && ruler->defining && !::getenv("DEFINE_MARK_OFF") ) aside.push_back(held[i]);
 	held.erase(held.begin() + i);
 	return own; }
 	return 0;
+	
+}
+
+extern "C" int defineMark(GroupItem *source, int what, char *whichFile)
+{
+	
+	struct Open { GroupItem *src; int line; const char *last; GroupItem *lastNode; bool ranOut; bool file; bool said; };
+	struct Fresh { GroupItem *node; GroupItem *reg; };
+	static std::vector<Open> opens;
+	static std::vector<Fresh> fresh;
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	auto undo = []() {
+	::defineKeep(0,4);
+	for ( int i = (int)fresh.size() - 1; i >= 0; i-- ) {
+	Fresh &f = fresh[i];
+	if ( f.node->parent != f.reg ) continue;
+	::reportDefineRemoved(f.node,f.reg);
+	f.reg->remove(f.node->groupBody->tag); }
+	fresh.clear(); };
+	//  theControl DEFINE_MARK_OFF, inert when unset: no define is noted, so one that ran out reads as ended, as it did before (the rows' H7)
+	if ( ::getenv("DEFINE_MARK_OFF") ) return 0;
+	if ( what == 1 ) {
+	for ( int i = (int)opens.size() - 1; i >= 0; i-- ) {
+	if ( !opens[i].ranOut ) continue;
+	if ( opens[i].said ) { opens.erase(opens.begin() + i); continue; }
+	const char *nm = opens[i].src ? opens[i].src->groupBody->tag : "(no name)";
+	undo();
+	char late[600];
+	if ( opens[i].last ) ::snprintf(late,sizeof(late)," -- its define did not end: %s, found when the next define began; nothing in that define was defined",nm);
+	else ::snprintf(late,sizeof(late)," -- a define in it did not end -- found when the next define began; nothing in that define was defined");
+	if ( opens[i].last ) nm = opens[i].last;
+	fprintf(stderr,"REFUSED %s%s\n",nm,late);
+	::refusalNote((char*)"REFUSED ",(char*)nm,late);
+	opens.erase(opens.begin() + i); }
+	//  freshStart with no define open, nothing set aside or listed can belong to this one
+	if ( opens.empty() ) { ::defineKeep(0,5); fresh.clear(); }
+	Open o; o.src = ruler->sourceFILE; o.line = ruler->sourceLINE; o.last = 0; o.lastNode = 0; o.ranOut = false; o.file = false; o.said = false;
+	//  trueLine counted from the text's first character to the word define: sourceLINE counts a line end again each time a rule that failed had skipped it
+	const char *back = ruler->atRuleMark;
+	Buffer *buf = o.src ? o.src->getBuffer() : 0;
+	const char *base = buf ? buf->start : o.src ? o.src->getText() : 0;
+	o.file = buf != 0;
+	while ( back && base && back > base && (back[-1] == ' ' || back[-1] == '\t' || back[-1] == '\n' || back[-1] == '\r') ) back--;
+	if ( back && base && back >= base && (size_t)(back - base) <= ::strlen(base) ) {
+	o.line = 1;
+	for ( const char *c = base; c < back; c++ ) if ( *c == '\n' ) o.line++; }
+	opens.push_back(o);
+	return 0; }
+	if ( what == 0 ) {
+	if ( opens.empty() ) return 0;
+	const char *at = ruler->atRuleMark;
+	int deep = 0;
+	while ( at && *at ) {
+	if ( deep ) {
+	if ( at[0] == '/' && at[1] == '*' ) { deep++; at += 2; continue; }
+	if ( at[0] == '*' && at[1] == '/' ) { deep--; at += 2; continue; }
+	at++; continue; }
+	if ( *at == ' ' || *at == '\t' || *at == '\n' || *at == '\r' ) { at++; continue; }
+	if ( at[0] == '/' && at[1] == '/' ) { while ( *at && *at != '\n' ) at++; continue; }
+	if ( at[0] == '/' && at[1] == '*' ) { deep++; at += 2; continue; }
+	if ( at[0] == '/' && at[1] == '#' ) { at += 2; while ( *at && *at != '#' ) at++; if ( *at ) at++; continue; }
+	break; }
+	if ( at && *at == ';' ) {
+	opens.pop_back();
+	if ( opens.empty() ) { ::defineKeep(0,5); fresh.clear(); }
+	return 1; }
+	Open &o = opens.back();
+	o.ranOut = true;
+	//  inAFile no pop and no drive's foot ends a file, so a file says it here, where it ran out: the file can go on reading (a nameless entry in the middle), and then nothing else would say it
+	//  nothingDone a define that stopped before its first entry defined nothing: there is nothing to take out, and the file is abandoned there, which says it
+	if ( o.file && o.last ) {
+	const char *nm = o.src->groupBody->tag;
+	char said[900];
+	//  nameFirst the field leads, the file and the line follow (Tony, 2026-12-10 16:23): she knows the field first
+	::snprintf(said,sizeof(said)," -- its define did not end: %s, the define that begins on line %d ran out still waiting for a closing ; (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined",nm,o.line);
+	nm = o.last;
+	undo();
+	fprintf(stderr,"REFUSED %s%s\n",nm,said);
+	::refusalNote((char*)"REFUSED ",(char*)nm,said);
+	o.said = true; }
+	return 0; }
+	if ( what == 3 ) {
+	if ( opens.empty() || !source ) return 0;
+	opens.back().last = source->groupBody->tag;
+	opens.back().lastNode = source;
+	GroupItem *reg = source->parent;
+	if ( !reg ) return 0;
+	if ( whichFile ) return 0;
+	for ( auto &f : fresh ) if ( f.node == source ) return 0;
+	Fresh f; f.node = source; f.reg = reg;
+	fresh.push_back(f);
+	return 1; }
+	if ( what == 2 || what == 5 ) {
+	int n = 0;
+	::defineStopped(0,0);
+	for ( int i = (int)opens.size() - 1; i >= 0; i-- )
+	if ( opens[i].src == source ) { if ( !n ) ::defineStopped(opens[i].lastNode,1); opens.erase(opens.begin() + i); n++; }
+	if ( !n && what == 5 && !opens.empty() ) { ::defineStopped(opens.back().lastNode,1); opens.pop_back(); n++; }
+	if ( n ) undo();
+	return n; }
+	if ( what == 4 ) {
+	if ( opens.empty() ) return 0;
+	Open &o = opens.back();
+	//  wentOn a file that said its define did not end and then read on to its end was not abandoned
+	if ( o.said && !(ruler->atRuleMark && *ruler->atRuleMark) ) return 0;
+	const char *nm = o.src ? o.src->groupBody->tag : "(no name)";
+	char said[1200];
+	//  nameFirst the entry the define stopped at leads; where none was reached, the run's file and the define's line lead, as before
+	const char *lead = o.last ? o.last : whichFile ? whichFile : "(no file)";
+	if ( o.last ) ::snprintf(said,sizeof(said)," -- its define was left open: %s, the define that begins on line %d stopped at %s. A ; is left off (after a value, or the define's closing ; line), or an entry there is not a definition (is its name left off?)",nm,o.line,o.last);
+	else ::snprintf(said,sizeof(said)," -- A DEFINE WAS LEFT OPEN. Look in %s at the define that begins on line %d: it stopped before its first entry was done. A ; is left off (after a value, or the closing ; line of the define), or an entry there is not a definition (is its name left off?)",nm,o.line);
+	fprintf(stderr,"ABANDONED %s%s. Everything from there on was NEVER PARSED. The exit status is still 0.\n",lead,said);
+	::refusalNote((char*)"ABANDONED ",(char*)lead,said);
+	return 1; }
+	return 0;
+	
+}
+
+/*******************************************************************************
+    defineMark -- A DEFINE THAT DID NOT END (Tony, ruling 4 of 2026-12-09 and
+    2026-12-10 15:38). The define rule turns defining on at its first word and off
+    at endDef, BEFORE its closing ; is asked for, so a define that ran out of text
+    looked ended. This keeps one record per define that began: where it began, the
+    last entry it finished, and whether its closing ; was there when endDef fired.
+    what: 1 a define begins (processFlags)   0 endDef fired: ended if a ; is next,
+    else it ran out   3 a top-level entry was good (source is the entry): its name
+    is noted, and a NEW name is listed so a define that does not end can take it
+    out again   2 a pushed or driven text ends (source is that text): 1 if a
+    define that began in it never ended; the new names are taken out   5 the same,
+    and with no record for that text the newest record goes   4 the run is
+    abandoned: says where to look, 1 if it said so.
+*******************************************************************************/
+/*  defineStopped -- the entry a define that did not end had last finished, handed from defineMark to the pop and the
+    drive's foot so the refusal LEADS WITH THE FIELD'S NAME (Tony, 2026-12-10 16:23). what 1 sets it, 0 takes it.  */
+extern "C" GroupItem *defineStopped(GroupItem *entry, int what)
+{
+	
+	static GroupItem *stopped = 0;
+	if ( what == 1 ) { stopped = entry; return entry; }
+	GroupItem *was = stopped;
+	stopped = 0;
+	return was;
 	
 }
 
@@ -3099,10 +3258,28 @@ char 				*driveBase = 0;
 	ruler->branchKind = branchSave;
 	// openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
 	// keepOld an entry the open define had begun to write on is put back as it was (Tony, 2026-12-10)
+	// notEnded a define whose closing ; never came is not ended either (ruling 4, 2026-12-09; ruleActions defineMark)
+	if ( field && field->groupBody->flags.data )
+		{
+		if ( openDefine )
+			defineMark(field,5,0);
+		else
+		if ( defineMark(field,2,0) )
+			openDefine = 1;
+		}
 	if ( openDefine )
 		defineKeep(0,4);
+	// nameFirst the entry it stopped at leads the refusal, the text's name follows (Tony, 2026-12-10 16:23)
+	
+	if ( openDefine ) {
+	GroupItem *stoppedAt = ::defineStopped(0,0);
+	if ( stoppedAt ) {
+	char why[500];
+	::snprintf(why,sizeof(why),"its define did not end: the text %s ran out still waiting for a closing ; (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined",field ? field->groupBody->tag : "(no name)");
+	return ::refuse(stoppedAt,why); } }
+	
 	if ( openDefine )
-		return ::refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
+		return ::refuse(field,"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
 	return result;
 }
 
@@ -12631,9 +12808,17 @@ extern "C" GroupItem *popInputField(GroupItem *input)
 	int leaked = r->defining != (int)wasDef->getCount();
 	r->defining = (int)wasDef->getCount();
 	r->lastIndent = (int)wasInd->getCount();
+	//  notEnded a define whose closing ; never came is not ended either, though endDef turned defining off (ruling 4, 2026-12-09)
+	if ( !::getenv("DEFINE_RANOUT_STAYS") && ::defineMark(pushed,leaked ? 5 : 2,0) ) leaked = 1;
 	if ( leaked ) ::defineKeep(0,4);
-	if ( leaked )
-	::refuse(pushed,(char*)"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
+	//  nameFirst the entry it stopped at leads the refusal, the text's name follows (Tony, 2026-12-10 16:23); with no entry reached the text's name leads, as before
+	GroupItem *stoppedAt = leaked ? ::defineStopped(0,0) : 0;
+	if ( leaked && stoppedAt ) {
+	char why[500];
+	::snprintf(why,sizeof(why),"its define did not end: the text %s ran out still waiting for a closing ; (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined",pushed ? pushed->groupBody->tag : "(no name)");
+	::refuse(stoppedAt,why); }
+	else if ( leaked )
+	::refuse(pushed,(char*)"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
 	}
 	}
 	
@@ -13163,6 +13348,10 @@ GroupItem 	*target = item->groupBody->flags.fLAG ? item->parent : item;
 				break;
 			case 'D':
 				ruler->defining = !ruler->defining;
+				// notEnded the define's begin and its endDef are noted: endDef fires before the closing ; is asked for (ruleActions defineMark)
+				if ( ruler->defining )
+					defineMark(0,1,0);
+				else	defineMark(0,0,0);
 				if ( !ruler->defining )
 					ruler->lastIndent = 0;
 				break;
@@ -13804,6 +13993,16 @@ char 		*whichFile = "(no file)";
 	unconsumedInput  do NOT, so the discriminator is MATCH FAILURE and not malformity.
 	unconsumedInput  Reading the mark is what names it; the refusal flag cannot, because
 	unconsumedInput  half these cases never raise one.   docs/refusalScope.md  */
+	// defineOpen a define left open is the likeliest cause and the one she can fix: it is said first, with where to look (Tony, 2026-12-10 15:38)
+	if ( ::defineMark(0,4,whichFile) )
+		{
+		if ( *ruler->atRuleMark )
+			{
+			::fprintf(stderr,"    The text that was not read begins:\n");
+			::fprintf(stderr,"    %s\n",::getDebugText(ruler->atRuleMark,60));
+			}
+		return;
+		}
 	if ( *ruler->atRuleMark )
 		{
 		::fprintf(stderr,"ABANDONED %s -- the parse STOPPED with input left over. A statement failed to match, which ends Start's StatemenT+ repetition, so everything from here on was NEVER PARSED. The exit status is still 0. It resumes at:\n",whichFile);
@@ -15623,6 +15822,10 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 }
 /*	Warning: the following methods were referenced but not declared
 	read(int,char*,long)
+	defineMark(null*,int,null*)
+	defineMark(GroupItem*,int,null*)
+	defineMark(GroupItem*,int,null*)
+	defineMark(GroupItem*,int,null*)
 	driveStep(GroupItem*,GroupItem*,GroupItem*,null*,null*)
 	driveStep(GroupItem*,GroupItem*,GroupItem*,null*,GroupItem*)
 	accFold(GroupItem*)

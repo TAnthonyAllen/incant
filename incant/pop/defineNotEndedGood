@@ -1,0 +1,4 @@
+define
+    neOld = "the old value";
+    neIncluded = "by a good define in an included file";
+    ;
