@@ -47,6 +47,22 @@ lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 
        its own grammar. ALL FIVE GIVEN.
    PARKED FOR THE FORMS AFTERNOON: fixit defineRefusalRemovesOld (SEQ 861) -- Clay's lean: a refused redefine keeps
        the old entry, for every refusal, as the emptied text already does.
+ONE COMPARE ALL THE WAY NATIVE: >= AS A TRY AND BUY (Tony, 2026-12-10 15:07). DOCKETED as a gap filler, not
+   ruled, not built; kant plan, under the kant jitter (native coverage, set aside 2026-12-03). FOR CLOD AT YOUR NEXT
+   COMMIT: the DOCKETED line in Topics/kant's plan and on the shared page.
+   TONY'S WORDS: "take one of the parked compares, say >= and do a try and buy to see what all is involved in
+   eliminating the run this instruction the interpreted way for >=; we can schedule that when we can best fit it in."
+   WHAT IT IS FOR: learning the cost of taking one operator off testOP everywhere it appears, not speed (a repeat
+   show is 53 ms, kant 7; docs/mixedIfRecon.md).
+   WHAT CLAY EXPECTS IT TO MEET (to be measured, not ruled): >= is native today only as a marked if / while
+   condition with native sides (krNatCond). It stays on testOP (1) as a value, x = a >= b -- a false compare is
+   NOTHING, not a count, so native code must make "nothing" (a ruling may hide here); (2) when the kind pass did not
+   mark it (118 ifs of 369 held back that way); (3) inside an if whose arms are not all native (the all-or-nothing
+   cut of 2026-11-17). The old C++ jit's jitEmitCompare (jitEmitters.rtn) already emits a typed compare; whether
+   the kant jitter borrows its shape is part of the look.
+   SHAPE: a read-only look first (every >= in the 26 marked bodies, which of 1-3 holds each back), then one small
+   try and buy on the commonest case.
+
 A FIELD-CONTAINS-STRING MATCHER, AND A StringRoutines SPEED REVIEW (Tony, 2026-12-10 09:47 to 09:53). DOCKETED as a
    gap filler, not ruled, not built; kant plan, beside lookup (L1, L2). FOR CLOD AT YOUR NEXT COMMIT: the DOCKETED
    line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
