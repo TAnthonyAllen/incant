@@ -47,6 +47,23 @@ lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 
        its own grammar. ALL FIVE GIVEN.
    PARKED FOR THE FORMS AFTERNOON: fixit defineRefusalRemovesOld (SEQ 861) -- Clay's lean: a refused redefine keeps
        the old entry, for every refusal, as the emptied text already does.
+A FIELD-CONTAINS-STRING MATCHER, AND A StringRoutines SPEED REVIEW (Tony, 2026-12-10 09:47 to 09:53). DOCKETED as a
+   gap filler, not ruled, not built; kant plan, beside lookup (L1, L2). FOR CLOD AT YOUR NEXT COMMIT: the DOCKETED
+   line in Topics/kant's plan and on the shared page (the standing rule of 2026-11-28).
+   TONY'S WORDS: "we should have a field contains string matcher. Right now we could use the upTo matchers for that
+   but I worry it will be inefficient. StringRoutines.twk has a containsString routine in C++. It probably is not
+   as fast as greps algorithm. Maybe we can borrow from grep." 09:53: "add a review of all the StringRoutines
+   methods for strstr() like speedup opportunities."
+   WHAT CLAY READ: support/Frame/StringRoutines.twk containsString is the naive scan (strncmp at every position,
+   strlen of the substring each call); its one caller in Groups is a file-name test for "." (GroupRules). The
+   cheap borrow is libc: return strstr(text, substring) != 0; (a Horspool skip is ~20 lines if ever needed).
+   Edge to check: an empty substring (strstr says true even for empty text; the loop says false there).
+   A READ-ONLY LOOK FIRST, two parts: (1) the matcher's shape -- a rule term beside the upTo matchers, a test a
+   query can use, or both -- and a measure of an upTo-based contains over real fields, so speed is shown to matter
+   before it is tuned; (2) every routine in StringRoutines.twk read for a libc replacement or a cheap speedup
+   (strstr, strchr, memchr, memmem, strspn / strcspn; repeated strlen), each with its callers and whether
+   behaviour would change at an edge. The support repo is in the kitchen checklist.
+
 KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.md, SEQ 862), 2026-12-10:
    (1) 09:16: the 22 lines of f +% a b c in kantGrammar's bodies are RESPELLED, one +% per operand (both roads
        read it). Operators taking a list stay parked. TONY'S IDEA, DOCKETED as a gap filler (his words: "I do
@@ -62,38 +79,23 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
-HANDOFF, Clay to Clay, 2026-12-09 16:45, at the afternoon shutdown (replaces the note of 11:15, read and done).
-   SEALED TODAY, five strokes, no fleet row moved that was not meant to: 589 (group 11: ALL 39 MARKED, full monty
-   step 3 done), 590 (query-repair), 591 (assign-text: F-169 cured at the root, three lines, the old road's
-   string expression hands back a fresh field), 592 (SHUTDOWN: define-refuse-1, an emptied text and an unclosed
-   quote refuse by name in a define, pushed, driven and in a file for the first; pop.sh 4386, canary 493).
-   Read-only on trunk: docs/assignTextRecon.md, docs/lastREFRecon.md, docs/defineMistakesRecon.md.
-   THE NEXT MORNING SESSION (kant), in this order:
-   1. lastREF's five rulings, one at a time, plainly (docs/lastREFRecon.md; the list is on the shared page's
-      OPEN line). Clay's leans, not yet said to Tony: (a) top level reads nothing; (b) in a rule's action, the
-      label it fired on; (c) accept the three pins and the two that now refuse, and Clod looks into the two
-      old-jit JC rows before a buy; (d) naming lastREF stays lawful; (e) step 1 (a call puts it back) first.
-   2. THEN WRITE STEP 0 of kantGrammar on its own grammar as the morning's go order (Tony, 15:31: yes): the
-      read-only build of the 25 bodies on kantGrammar, nothing wired. The note is below, KANTGRAMMAR ON ITS
-      OWN GRAMMAR; Tony wants it slowly, step by step.
-   FOR CLOD AT HIS NEXT COMMIT (he sealed 592 saying the define mistakes "wait on Tony's five rulings": they
-      are GIVEN, in the note below, THE DEFINE MISTAKES, TONY'S FIVE RULINGS): carry them to Topics/forms and
-      the shared page; the DOCKETED lines for kantGrammar on its own grammar, the run-on warning, and the
-      returned-field-becomes-a-defined-field pattern; and FILE A FIXIT (Clay told Tony he would ask): for every
-      other refusal inside a define, the boundary removes the entry being defined, old value and all (SEQ 860).
-   THE DEFINE STROKES LEFT, Clay's order for later forms afternoons (said to Tony 16:23, not objected to):
-      a define that did not end (the missing ; pushed and in a file, the name left off; reads the bootstrap);
-      the lesson's runner checks the = left off (kant); a define in an action body refuses by name; an
-      attribute's emptied text (box label="" still reads quoteBody); the unknown bare name at top level (a
-      read-only count FIRST, with the count Clay owes for the misspelled-name warning: one order, two
-      numbers); the inner quote and the unclosed quote in a file wait on checkSkip. Then the ibFields lesson
-      for Paige; editing past stroke 3 is the big one after.
-   STILL OPEN, to raise when what is next is decided: the scaffolding sweep waits on a global switch (a design
-      ruling); lookup's first build (L1 with L2); Clod's note that x = runQuery(...) with no members leaves x's
-      old members (file it?); margins; a side on a rounded field.
-   TONY'S OWN: delete the merged branches define-refuse-1, assign-text, query-repair, monty-group11 (and the
-      older ones the shared page lists). Fable was at 75% at 15:31; it resets 2026-12-10 at noon. If tight in
-      the morning, Clay moves to Opus 5.5 first.
+HANDOFF, Clay to Clay, 2026-12-10 09:56, at the morning shutdown (replaces the note of 2026-12-09 16:45, read and done).
+   THIS MORNING (kant): lastREF's five rulings given (a to e, above); step 0 of kantGrammar on its own grammar done
+   (SEQ 862, docs/kantGrammarOwnRecon.md: 23 bodies, all build once three spellings change) and its two rulings
+   given (09:16, 09:17, above); lastREF step 1 BOUGHT (lastref-putback, SEQ 863; Tony 09:56 "bought" + SHUTDOWN):
+   a call puts lastREF back, the old jit too (about 14 lines, Tony accepted the cap), a bare accessor at top level
+   refuses by name, a rule's action holds its label; putBackT 8 rows; jitRefuseFlagT's defect cured by the way.
+   Clod's seal (593 expected) carries the numbers; READ IT FIRST at wake-up.
+   DOCKETED this morning: the spread idea (f +% a b c split under the covers); the contains matcher with a
+   StringRoutines speed review (above); fixits builderKnowsByTag, oldJitArgumentFirstCall (Clod's lane).
+   THE NEXT MORNING SESSION (kant), Clay's order, not yet said to Tony beyond "opens on": 1. kantGrammar step 1,
+   the respells A, B, C (small; Clod's); 2. lastREF step 2, the new road's bare accessor reads lastREF (kant;
+   cures newRoadBareTagInFor; kantClearWalked the specimen). Left for its own order: naming lastREF itself at
+   the top level refuses (a hook at name lookup, both roads; not a line or two).
+   FORMS AFTERNOON: fixit defineRefusalRemovesOld needs Tony's ruling (Clay's lean: keep the old entry for every
+   refusal; RULED, Tony 09:59: a refused redefine keeps the old entry, for every refusal; Clod counts first which refusals can fire inside a define; the afternoon's first order); then the define strokes in Clay's order (in git, the 2026-12-09 16:45 handoff).
+   ACCESS: Clay now has Dropbox/data (support/Frame holds StringRoutines.twk; InProcess/Frame did not resolve).
+   Fable reset at noon today; Clay ran on Opus 5.5 from 08:48.
    Delete this note once read.
 
 F-169, THE CURE AT THE ROOT: MOVED TO Go orders 2026-12-09 15:30 (GO 1). The text below is what was sent, but for its first two lines.
