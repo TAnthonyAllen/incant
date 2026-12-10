@@ -309,6 +309,15 @@ use ruler
         if openDefine                   defineMark(field,5,null);
         or defineMark(field,2,null)     openDefine = 1; }
     if openDefine   defineKeep(null,4);
+    // nameFirst the entry it stopped at leads the refusal, the text's name follows (Tony, 2026-12-10 16:23)
+    -%
+    if ( openDefine ) {
+        GroupItem *stoppedAt = ::defineStopped(0,0);
+        if ( stoppedAt ) {
+            char why[500];
+            ::snprintf(why,sizeof(why),"its define did not end: the text %s ran out still waiting for a closing ; (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined",field ? field->groupBody->tag : "(no name)");
+            return ::refuse(stoppedAt,why); } }
+    %-
     if openDefine   return refuse(field,"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
     return result;
 }

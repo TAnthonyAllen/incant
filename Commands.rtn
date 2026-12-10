@@ -530,7 +530,13 @@ extern GroupItem popInputField(GroupItem input)
         //  notEnded a define whose closing ; never came is not ended either, though endDef turned defining off (ruling 4, 2026-12-09)
         if ( !::getenv("DEFINE_RANOUT_STAYS") && ::defineMark(pushed,leaked ? 5 : 2,0) ) leaked = 1;
         if ( leaked ) ::defineKeep(0,4);
-        if ( leaked )
+        //  nameFirst the entry it stopped at leads the refusal, the text's name follows (Tony, 2026-12-10 16:23); with no entry reached the text's name leads, as before
+        GroupItem *stoppedAt = leaked ? ::defineStopped(0,0) : 0;
+        if ( leaked && stoppedAt ) {
+            char why[500];
+            ::snprintf(why,sizeof(why),"its define did not end: the text %s ran out still waiting for a closing ; (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined",pushed ? pushed->groupBody->tag : "(no name)");
+            ::refuse(stoppedAt,why); }
+        else if ( leaked )
             ::refuse(pushed,(char*)"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
         }
     }
