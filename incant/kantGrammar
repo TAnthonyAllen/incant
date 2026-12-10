@@ -720,10 +720,9 @@ define
     makeInstruct, makePrint, refusalSaid and bodyRefused whoever first uses the new road and whatever that caller searches
     (fixit newRoadBodyNeedsUtilities; Tony's rulings of 2026-11-30). It fires nothing and prints nothing: kgBindAll walks
     KantGrammar and builds every rule that carries a coded action, and makeInstruct and makePrint themselves. No arithmetic
-    (a count would stay in the shared scratch field). lastREF is kept and put back around the call, so the call primes nothing.  */
+    (a count would stay in the shared scratch field). A call puts lastREF back, so the call primes nothing (SEQ 863).  */
 registry(Utilities);
 define
-    kgKeep;
     kgReq owner source result;
     kgBindOne code={
         kgH := argument =< "builtinActoR";
@@ -758,9 +757,7 @@ define
             kgBindOne(*kgR);
         };
     ;
-kgKeep := *lastREF;
 kgBindAll();
-lastREF := *kgKeep;
 registry(KantGrammar);
 /*  loadedFiles  kantGrammar joins the loaded files (incant/setup), read by its own first line -- marked here with no action call, as utilities and styles are  */
 loadedFiles +% new("kantGrammar");

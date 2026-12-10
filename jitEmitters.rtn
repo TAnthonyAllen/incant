@@ -4418,7 +4418,10 @@ GroupRules  ruler = groupRules;
         printf("=== jitRefire: NOTHING COMPILED YET (call testing() first) ===\n");
         fflush(stdout);
         return 0; }
+    //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+    GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
     int r = gJitLastFn(jitBodyField(gJitLastAction));
+    entRef->gGroup = entGroup; entRef->flags.data = entData;
     printf("=== jitRefire result = %d ===\n", r); fflush(stdout);
     %-
     return trueResult;
@@ -4730,7 +4733,10 @@ extern int jitRunAction(GroupItem action)
         printf("=== jitRunAction: %s REUSED as %s ===\n", action->groupBody->tag, cached->name.c_str());
         gJitLastFn     = cached->fn;
         gJitLastAction = action;
+        //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+        GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
         int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
+        entRef->gGroup = entGroup; entRef->flags.data = entData;
         printf("=== jitRunAction result = %d ===\n", r);
         printf("=== jitDegrade count = %d ===\n", gJitDegradeCount);
         printf("=== jitCompile count = %d ===\n", gJitCompileCount);
@@ -4992,7 +4998,10 @@ extern int jitRunAction(GroupItem action)
         //  pinReport INCANT_JIT_PINS=1: how many collector objects each new slot keeps alive; unset, nothing printed
         if (::getenv("INCANT_JIT_PINS"))
             ::fprintf(stderr,"=== jitPins: %s keeps %zu ===\n", d.second.c_str(), gJitCache.back().pins.size()); }
+    //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+    GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
     int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
+    entRef->gGroup = entGroup; entRef->flags.data = entData;
     printf("=== jitRunAction result = %d ===\n", r); fflush(stdout);
     //  Reported UNCONDITIONALLY and with its value, so a rung can assert it.
     //  A presence-with-value line cannot pass by being deleted, which an

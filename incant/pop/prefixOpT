@@ -38,6 +38,11 @@ PX-18 (branchSignal) RETIRED BY MAPPING, SEQ 603: the entry is gone; its questio
 today's value -- is asked of the four ops that replace it, PX-69 breakSignal, PX-70 continueSignal, PX-71 returnValue, PX-72
 returnSignal. One thing differs and is pinned: on the new road each sets its signal with no keyword to read, so the top level refuses it (r1).
 
+RE-PINNED SEQ 863 (Tony, 2026-12-10, ruling c): PX-49 and PX-50, new road print item, r0 -> r1. A `.` with nothing on its left at a
+file's top level now refuses by name (REFUSED qb -- a bare accessor at a file's top level has no field to read; write the field: x.qb);
+in `print :. qb` the : is print's shortcut and the . is that same dot. PX-49's new road assignment was r1 already and is r1 by that line now.
+On the old road `. qb` is still read as the number .3 and refused as one.
+
 ROWS -- id, op, class, old road assignment, new road assignment, old road print item, new road print item
 PX-1	~=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
 PX-2	||	n	[0 |Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1
@@ -86,8 +91,8 @@ PX-45	:+	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[3 |Q |] r0 p
 PX-46	:%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
 PX-47	/=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
 PX-48	/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-49	.	u	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1
-PX-50	:.	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1
+PX-49	.	u	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1
+PX-50	:.	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1
 PX-51	-=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
 PX-52	--	u	[2 |Q |] r0 p0 x0 s1	[2 |Q |] r0 p0 x0 s1	[2 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
 PX-53	$$	u	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
