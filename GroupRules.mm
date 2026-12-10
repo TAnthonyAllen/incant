@@ -446,10 +446,15 @@ GroupItem 	*CodE = 0;
 GroupItem 	*MemberS = input->getLabelGroup("MemberS");
 GroupItem 	*grup = 0;
 GroupItem 	*item = 0;
+int 		kept = 0;
 	// refusedEntry aCTionTraiT refused this entry's own value and left its mark on the label: nothing is defined and nothing is removed, so an entry already there keeps what it held; the refusal ends here, as at the refusalBoundary below, or the NEXT entry would be removed for it (SEQ 860)
 	if ( NewGroup && NewGroup->groupBody->flags.fLAG )
 		{
 		NewGroup->groupBody->flags.fLAG = 0;
+		if ( isGROUP(NewGroup->groupBody->flags.data) )
+			defineKeep(NewGroup->getGroup(),2);
+		// refusedMember the mark on the DefinE label tells an enclosing entry not to take this one as a member
+		input->groupBody->flags.fLAG = 1;
 		clearRefusal(NewGroup);
 		return input;
 		}
@@ -608,7 +613,10 @@ GroupItem 	*item = 0;
 	if ( MemberS )
 		while ( item = MemberS->next(item) )
 			{
-			GroupItem 	*newMember = NewGroup->addMember(item);
+			// refusedMember a member whose own line refused is not added: a refused new name stays undefined (Tony, 2026-09-17)
+			if ( item->groupBody->flags.fLAG )
+				continue;
+			GroupItem *newMember = NewGroup->addMember(item);
 			// memberRehome the enclosing field got a copy, and a copy shares its children -- without this their parent is the source, whose parent is the parse label
 			if ( item->parent == MemberS && newMember != item )
 				memberRehome(item,newMember);
@@ -639,17 +647,29 @@ GroupItem 	*item = 0;
 		NewGroup->groupBody->flags.addingMembers = 0;
 	if ( ruler->currentDefine && ruler->currentDefine->groupBody == NewGroup->groupBody )
 		ruler->currentDefine = 0;
-	input->setGroup(NewGroup);
 	/*  refusalBoundary  IT NAMES WHAT IT REMOVES, AND IT REPORTS BEFORE IT REMOVES
 	refusalBoundary  so the name is read off a field that is still in the registry.
 	refusalBoundary  ruleActions.aCTionDefinE.refusalBoundary  */
+	// keepOld an entry already defined when this line began is put back as it was and stays (Tony, 2026-12-10 09:59); only what this line added to the registry is removed, never an entry that merely shares a refused member's name
 	if ( ruler->refused )
 		{
-		reportDefineRemoved(NewGroup,ruler->currentRegistry);
-		if ( ruler->currentRegistry )
+		kept = defineKeep(NewGroup,2);
+		if ( kept == 1 )
+			reportDefineKept(NewGroup,ruler->currentRegistry);
+		else
+		if ( ruler->currentRegistry && NewGroup->parent == ruler->currentRegistry )
+			{
+			reportDefineRemoved(NewGroup,ruler->currentRegistry);
 			ruler->currentRegistry->remove(NewGroup->groupBody->tag);
+			}
+		else	reportDefineNotAdded(NewGroup);
+		// refusedMember the label goes back holding no field and carrying the mark, so an enclosing entry does not take it as a member
+		input->groupBody->flags.fLAG = 1;
 		clearRefusal(NewGroup);
+		return input;
 		}
+	defineKeep(NewGroup,3);
+	input->setGroup(NewGroup);
 	return input;
 }
 
@@ -1505,6 +1525,8 @@ GroupItem 	*trait = input->get(1);
 		trait = trait->getGroup();
 	// ownValueOwnNode a definition's own name found in another registry, arriving with a value, gets its own node -- never the original's (SEQ 457)
 	 if ( ::traitOwnsValue(trait,TraiTdata ? TraiTdata : TraiTref) )  trait = new GroupItem(trait->groupBody->tag); 
+	// keepOld an entry already defined is copied before this line writes on it; aCTionDefinE puts it back if the line refuses
+	defineKeep(trait,1);
 	if ( Modifier )
 		{
 		trait->options.affiliation = 1;
@@ -1515,11 +1537,16 @@ GroupItem 	*trait = input->get(1);
 	// setSuffix a * or ? after a set refuses by name with the term-first cure (Tony, 2026-11-19)
 	if ( TraiTdata )
 		if ( ::refuseSetSuffix(trait,TraiTdata,Modifier) )
+			{
+			input->setGroup(trait);
+			input->groupBody->flags.fLAG = 1;
 			return input;
+			}
 	// refusedEntry the entry's own value is refused before it is written; the mark on the label tells aCTionDefinE, which then defines nothing
 	if ( TraiTdata )
 		if ( ::refuseDefineValue(trait,TraiTdata) )
 			{
+			input->setGroup(trait);
 			input->groupBody->flags.fLAG = 1;
 			return input;
 			}
@@ -2808,6 +2835,75 @@ char 		*name = item->getText();
 	return 1;
 }
 
+/*******************************************************************************
+    defineKeep -- A REFUSED REDEFINE KEEPS THE OLD ENTRY (Tony, ruled 2026-12-10 09:59).
+    aCTionTraiT writes a line's value onto the entry before aCTionDefinE runs, and the
+    attribute loop attaches everything on the line, so no test before the write can
+    serve every refusal. Instead an entry ALREADY DEFINED is copied when a define line
+    begins on it (its body, its own node's fields, its rStuff and the membership of
+    its two lists) and put back if the line refuses. A new name is never copied: it
+    stays undefined when refused (Tony, 2026-09-17).
+    what: 1 take (aCTionTraiT, the entry's own name only)   2 put back, 1 when field
+    is the copied node itself, 2 when it only shares its body   3 let go (the line was
+    good)   4 put back every copy still held (a define that did not end).
+*******************************************************************************/
+extern "C" int defineKeep(GroupItem *field, int what)
+{
+	
+	struct Kept { GroupItem *node; GroupBody *body; GroupBody *was; GroupItem *labelOf; GroupItem *ruleOf; GroupItem *parent;
+	RuleStuff *stuff; RuleStuff *stuffWas; GroupOptions options; std::vector<GroupItem*> list; std::vector<GroupItem*> props; };
+	static std::vector<Kept> held;
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	auto members = [](GroupList *l, std::vector<GroupItem*> &into) {
+	for ( GroupItem *m = l ? l->firstInList : 0; m; m = m->nextInParent ) into.push_back(m); };
+	auto relink = [](GroupList *l, std::vector<GroupItem*> &from) {
+	if ( !l ) return;
+	int n = (int)from.size();
+	for ( int k = 0; k < n; k++ ) {
+	from[k]->priorInParent = k ? from[k - 1] : 0;
+	from[k]->nextInParent  = k + 1 < n ? from[k + 1] : 0; }
+	l->firstInList = n ? from[0] : 0;
+	l->lastInList  = n ? from[n - 1] : 0;
+	l->listLength  = n; };
+	auto putBack = [&relink](Kept &k) {
+	*k.body = *k.was;
+	relink(k.body->groupList,k.list);
+	relink(k.body->propertyList,k.props);
+	k.node->labelOf = k.labelOf;
+	k.node->ruleOf  = k.ruleOf;
+	k.node->parent  = k.parent;
+	k.node->options = k.options;
+	k.node->rStuff  = k.stuff;
+	if ( k.stuff && k.stuffWas ) *k.stuff = *k.stuffWas; };
+	if ( what == 4 ) {
+	int n = (int)held.size();
+	while ( !held.empty() ) { putBack(held.back()); held.pop_back(); }
+	return n; }
+	if ( !field ) return 0;
+	if ( what == 1 ) {
+	ParseActivation *a = ruler->gParseActive;
+	if ( !ruler->defining || !field->groupBody->flags.isInitialized ) return 0;
+	if ( !a || !a->prev || a->prev->isFloor || !a->prev->instance ) return 0;
+	if ( ::compare(a->prev->instance->groupBody->tag,"NewGroup") != 0 ) return 0;
+	for ( auto &k : held ) if ( k.body == field->groupBody ) return 0;
+	Kept k;
+	k.node = field; k.body = field->groupBody; k.was = new GroupBody(*field->groupBody);
+	k.labelOf = field->labelOf; k.ruleOf = field->ruleOf; k.parent = field->parent; k.options = field->options;
+	k.stuff = field->rStuff; k.stuffWas = field->rStuff ? new RuleStuff(*field->rStuff) : 0;
+	members(k.body->groupList,k.list);
+	members(k.body->propertyList,k.props);
+	held.push_back(k);
+	return 1; }
+	for ( int i = (int)held.size() - 1; i >= 0; i-- ) {
+	if ( held[i].body != field->groupBody ) continue;
+	int own = held[i].node == field ? 1 : 2;
+	if ( what == 2 ) putBack(held[i]);
+	held.erase(held.begin() + i);
+	return own; }
+	return 0;
+	
+}
+
 // definersOf every occurrence of a rule -- the registry entry and each term carrying its tag -- and whether instanceRule() answers the REGISTRY's entry, as the shared-children invariant says it must (SEQ 216); prints the counts unconditionally; and whether every child of the shared list is parented to its owner
 extern "C" GroupItem *definersOf(GroupItem *input)
 {
@@ -3002,6 +3098,9 @@ char 				*driveBase = 0;
 		ruler->gParseActive = driveFloor.prev;
 	ruler->branchKind = branchSave;
 	// openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
+	// keepOld an entry the open define had begun to write on is put back as it was (Tony, 2026-12-10)
+	if ( openDefine )
+		defineKeep(0,4);
 	if ( openDefine )
 		return ::refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
 	return result;
@@ -12532,6 +12631,7 @@ extern "C" GroupItem *popInputField(GroupItem *input)
 	int leaked = r->defining != (int)wasDef->getCount();
 	r->defining = (int)wasDef->getCount();
 	r->lastIndent = (int)wasInd->getCount();
+	if ( leaked ) ::defineKeep(0,4);
 	if ( leaked )
 	::refuse(pushed,(char*)"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
 	}
@@ -13571,6 +13671,21 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	::fprintf(stderr,"ERROR processCode: %s parse failed\n",field->groupBody->tag);
 	::fprintf(stderr,"    failed at %s\n",::getDebugText(failText,40));
 	::fprintf(stderr,"    on line %s\n",::toStringFromInt(ruler->sourceLINE));
+}
+
+/*  reportDefineKept, reportDefineNotAdded -- THE BOUNDARY'S OTHER TWO VOICES, siblings of
+    reportDefineRemoved below: each names what the boundary did, never why the line refused.  */
+extern "C" void reportDefineKept(GroupItem *field, GroupItem *intoReg)
+{
+char 	*regName = "(no registry)";
+	if ( intoReg )
+		regName = intoReg->groupBody->tag;
+	::fprintf(stderr,"KEPT %s in %s -- a refusal fired while it was being defined again, so it is as it was before that line\n",field->groupBody->tag,regName);
+}
+
+extern "C" void reportDefineNotAdded(GroupItem *field)
+{
+	::fprintf(stderr,"NOT ADDED %s -- a refusal fired while it was being defined, so it was not added\n",field->groupBody->tag);
 }
 
 /*  reportDefineRemoved -- THE BOUNDARY'S VOICE. A SIBLING OF reportNoBody, NOT A REUSE
@@ -15545,6 +15660,7 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	measurePlusEQWrite(GroupItem*)
 	measurePlusEQWrite(GroupItem*)
 	refusalNote(char*,char*,char*)
+	defineKeep(null*,int)
 	interpretXPaccumWrap(GroupItem*,int)
 	floor(double)
 */

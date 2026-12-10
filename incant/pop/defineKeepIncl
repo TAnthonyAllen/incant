@@ -1,0 +1,5 @@
+define
+    dkVal = "a new value" dkNew="n" argument;
+    dkInclAfter = "ok";
+    ;
+cerr "DK the included file went on":;

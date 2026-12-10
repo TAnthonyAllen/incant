@@ -303,6 +303,8 @@ use ruler
     if floorPushed  ruler.gParseActive = driveFloor.prev;
     ruler.branchKind    = branchSave;
     // openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
+    // keepOld an entry the open define had begun to write on is put back as it was (Tony, 2026-12-10)
+    if openDefine   defineKeep(null,4);
     if openDefine   return refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
     return result;
 }

@@ -292,9 +292,13 @@ GroupItem   NewGroup    = input[1],
             MemberS:;
 GroupItem   grup,
             item;
+int         kept = 0;
     // refusedEntry aCTionTraiT refused this entry's own value and left its mark on the label: nothing is defined and nothing is removed, so an entry already there keeps what it held; the refusal ends here, as at the refusalBoundary below, or the NEXT entry would be removed for it (SEQ 860)
     if NewGroup && NewGroup.fLAG {
         NewGroup.fLAG = false;
+        if NewGroup.isGROUP     defineKeep(NewGroup.group,2);
+        // refusedMember the mark on the DefinE label tells an enclosing entry not to take this one as a member
+        input.fLAG = true;
         clearRefusal(NewGroup);
         return input; }
 use NewGroup
@@ -412,6 +416,8 @@ use NewGroup
         ***********************************************************************/
         if MemberS
             while item = MemberS.next(item) {
+                // refusedMember a member whose own line refused is not added: a refused new name stays undefined (Tony, 2026-09-17)
+                if item.fLAG    continue;
                 GroupItem newMember = NewGroup += item;
                 // memberRehome the enclosing field got a copy, and a copy shares its children -- without this their parent is the source, whose parent is the parse label
                 if item.parent == MemberS && newMember != item  memberRehome(item,newMember);
@@ -434,14 +440,23 @@ use NewGroup
     if registry && !parent  parent = currentRegistry;
     if addingMembers        addingMembers = false;
     if currentDefine && currentDefine.groupBody == NewGroup.groupBody    currentDefine = null;
-    input.group     = NewGroup;
     /*  refusalBoundary  IT NAMES WHAT IT REMOVES, AND IT REPORTS BEFORE IT REMOVES
         refusalBoundary  so the name is read off a field that is still in the registry.
         refusalBoundary  ruleActions.aCTionDefinE.refusalBoundary  */
+    // keepOld an entry already defined when this line began is put back as it was and stays (Tony, 2026-12-10 09:59); only what this line added to the registry is removed, never an entry that merely shares a refused member's name
     if ruler.refused {
-        reportDefineRemoved(NewGroup,currentRegistry);
-        if currentRegistry  currentRegistry.remove(NewGroup.tag);
-        clearRefusal(NewGroup); }
+        kept = defineKeep(NewGroup,2);
+        if kept == 1    reportDefineKept(NewGroup,currentRegistry);
+        or currentRegistry && NewGroup.parent == currentRegistry {
+            reportDefineRemoved(NewGroup,currentRegistry);
+            currentRegistry.remove(NewGroup.tag); }
+        else    reportDefineNotAdded(NewGroup);
+        // refusedMember the label goes back holding no field and carrying the mark, so an enclosing entry does not take it as a member
+        input.fLAG = true;
+        clearRefusal(NewGroup);
+        return input; }
+    defineKeep(NewGroup,3);
+    input.group     = NewGroup;
     return input;
 }
 
@@ -1225,17 +1240,23 @@ GroupItem   upFlags,
     if isGROUP      trait = group;
     // ownValueOwnNode a definition's own name found in another registry, arriving with a value, gets its own node -- never the original's (SEQ 457)
     -% if ( ::traitOwnsValue(trait,TraiTdata ? TraiTdata : TraiTref) )  trait = new GroupItem(trait->groupBody->tag); %-
+    // keepOld an entry already defined is copied before this line writes on it; aCTionDefinE puts it back if the line refuses
+    defineKeep(trait,1);
     if Modifier {
         isAttribute = true;
         if rStuff   trait = new(trait);
         else        setRuleStuff(); }
     // setSuffix a * or ? after a set refuses by name with the term-first cure (Tony, 2026-11-19)
     if TraiTdata
-        if refuseSetSuffix(trait,TraiTdata,Modifier)    return input;
+        if refuseSetSuffix(trait,TraiTdata,Modifier) {
+            input.group = trait;
+            input.fLAG  = true;
+            return input; }
     // refusedEntry the entry's own value is refused before it is written; the mark on the label tells aCTionDefinE, which then defines nothing
     if TraiTdata
         if refuseDefineValue(trait,TraiTdata) {
-            input.fLAG = true;
+            input.group = trait;
+            input.fLAG  = true;
             return input; }
     if TraiTdata    upFlags = TraiTdata["Modifier"];
     // packetIsSpent the flags are READ here and the node is TAKEN OFF -- nothing downstream reads a
@@ -2149,6 +2170,89 @@ extern int refuseDotUnaryOp(GroupItem op, GroupItem aop)
     refuse(op,why);
     free(why);
     return 1;
+}
+
+/*******************************************************************************
+    defineKeep -- A REFUSED REDEFINE KEEPS THE OLD ENTRY (Tony, ruled 2026-12-10 09:59).
+    aCTionTraiT writes a line's value onto the entry before aCTionDefinE runs, and the
+    attribute loop attaches everything on the line, so no test before the write can
+    serve every refusal. Instead an entry ALREADY DEFINED is copied when a define line
+    begins on it (its body, its own node's fields, its rStuff and the membership of
+    its two lists) and put back if the line refuses. A new name is never copied: it
+    stays undefined when refused (Tony, 2026-09-17).
+    what: 1 take (aCTionTraiT, the entry's own name only)   2 put back, 1 when field
+    is the copied node itself, 2 when it only shares its body   3 let go (the line was
+    good)   4 put back every copy still held (a define that did not end).
+*******************************************************************************/
+extern int defineKeep(GroupItem field, int what)
+{
+    -%
+    struct Kept { GroupItem *node; GroupBody *body; GroupBody *was; GroupItem *labelOf; GroupItem *ruleOf; GroupItem *parent;
+                  RuleStuff *stuff; RuleStuff *stuffWas; GroupOptions options; std::vector<GroupItem*> list; std::vector<GroupItem*> props; };
+    static std::vector<Kept> held;
+    GroupRules *ruler = GroupControl::groupController->groupRules;
+    auto members = [](GroupList *l, std::vector<GroupItem*> &into) {
+        for ( GroupItem *m = l ? l->firstInList : 0; m; m = m->nextInParent ) into.push_back(m); };
+    auto relink = [](GroupList *l, std::vector<GroupItem*> &from) {
+        if ( !l ) return;
+        int n = (int)from.size();
+        for ( int k = 0; k < n; k++ ) {
+            from[k]->priorInParent = k ? from[k - 1] : 0;
+            from[k]->nextInParent  = k + 1 < n ? from[k + 1] : 0; }
+        l->firstInList = n ? from[0] : 0;
+        l->lastInList  = n ? from[n - 1] : 0;
+        l->listLength  = n; };
+    auto putBack = [&relink](Kept &k) {
+        *k.body = *k.was;
+        relink(k.body->groupList,k.list);
+        relink(k.body->propertyList,k.props);
+        k.node->labelOf = k.labelOf;
+        k.node->ruleOf  = k.ruleOf;
+        k.node->parent  = k.parent;
+        k.node->options = k.options;
+        k.node->rStuff  = k.stuff;
+        if ( k.stuff && k.stuffWas ) *k.stuff = *k.stuffWas; };
+    if ( what == 4 ) {
+        int n = (int)held.size();
+        while ( !held.empty() ) { putBack(held.back()); held.pop_back(); }
+        return n; }
+    if ( !field ) return 0;
+    if ( what == 1 ) {
+        ParseActivation *a = ruler->gParseActive;
+        if ( !ruler->defining || !field->groupBody->flags.isInitialized ) return 0;
+        if ( !a || !a->prev || a->prev->isFloor || !a->prev->instance ) return 0;
+        if ( ::compare(a->prev->instance->groupBody->tag,"NewGroup") != 0 ) return 0;
+        for ( auto &k : held ) if ( k.body == field->groupBody ) return 0;
+        Kept k;
+        k.node = field; k.body = field->groupBody; k.was = new GroupBody(*field->groupBody);
+        k.labelOf = field->labelOf; k.ruleOf = field->ruleOf; k.parent = field->parent; k.options = field->options;
+        k.stuff = field->rStuff; k.stuffWas = field->rStuff ? new RuleStuff(*field->rStuff) : 0;
+        members(k.body->groupList,k.list);
+        members(k.body->propertyList,k.props);
+        held.push_back(k);
+        return 1; }
+    for ( int i = (int)held.size() - 1; i >= 0; i-- ) {
+        if ( held[i].body != field->groupBody ) continue;
+        int own = held[i].node == field ? 1 : 2;
+        if ( what == 2 ) putBack(held[i]);
+        held.erase(held.begin() + i);
+        return own; }
+    return 0;
+    %-
+}
+
+/*  reportDefineKept, reportDefineNotAdded -- THE BOUNDARY'S OTHER TWO VOICES, siblings of
+    reportDefineRemoved below: each names what the boundary did, never why the line refused.  */
+extern void reportDefineKept(GroupItem field, GroupItem intoReg)
+{
+String      regName = "(no registry)";
+    if intoReg      regName = intoReg.tag;
+    cerr "KEPT " field.tag " in " regName " -- a refusal fired while it was being defined again, so it is as it was before that line":;
+}
+
+extern void reportDefineNotAdded(GroupItem field)
+{
+    cerr "NOT ADDED " field.tag " -- a refusal fired while it was being defined, so it was not added":;
 }
 
 /*  reportDefineRemoved -- THE BOUNDARY'S VOICE. A SIBLING OF reportNoBody, NOT A REUSE

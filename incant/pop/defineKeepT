@@ -1,0 +1,243 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    defineKeepIncl File='incant/pop/defineKeepIncl';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests list;
+registry(DefineKeepT);
+define
+    dkBase=(define
+    dkVal = "the old value" dkAttr="old attr":
+        dkMem = "old member";
+    dkAct code={ cerr "dkAct, the old body, ran":; };
+    dkOther = "untouched";
+    ;
+#);
+    dkArg=(define
+    dkVal = "a new value" dkBefore="b" argument dkAfter="a";
+    ;
+#);
+    dkArgAct=(define
+    dkAct argument code={ cerr "dkAct, the REFUSED body, ran":; };
+    ;
+#);
+    dkFlag=(define
+    dkVal = "a new value" isRulE;
+    ;
+#);
+    dkNumber=(define
+    dkVal = "a new value" numbeR;
+    ;
+#);
+    dkRefOwn=(define
+    dkVal := dkNoSuchField;
+    ;
+#);
+    dkRefAttr=(define
+    dkVal = "a new value" held:=dkNoSuchField;
+    ;
+#);
+    dkBoth=(define
+    dkVal := dkOther = "x";
+    ;
+#);
+    dkSuffix=(define
+    dkVal=[abc]*;
+    ;
+#);
+    dkEmpty=(define
+    dkVal = "";
+    ;
+#);
+    dkNoEnd=(define
+    dkVal = "a new value" dkNew="n" = ;
+    ;
+#);
+    dkMixed=(define
+    dkOther = "changed, by the good line before";
+    dkVal = "a new value" argument;
+    dkLast = "defined, by the good line after";
+    ;
+#);
+    dkMember=(define
+    dkVal = "the parent's new value":
+        dkOther = "a member's value" argument;
+    ;
+#);
+    dkNewName=(define
+    dkFresh = "x" argument;
+    ;
+#);
+    dkNewMember=(define
+    dkVal = "the parent's newer value":
+        dkFreshMember = "x" argument;
+    ;
+#);
+    dkGood=(define
+    dkVal = "a good new value" dkGoodAttr="g";
+    dkAct code={ cerr "dkAct, the good new body, ran":; };
+    ;
+#);
+    dkRuleBase=(define
+    dkRule isRule open^="[" val?^=[a-z]+ close^="]";
+    ;
+#);
+    dkRuleOp=(define
+    dkRule op="noSuchOperator";
+    ;
+#);
+    dkRuleRef=(define
+    dkRule extra:=dkOther;
+    ;
+#);
+    dkRulePercent=(define
+    dkRule wide=40%;
+    ;
+#);
+    dkRuleArg=(define
+    dkRule more^="x" argument;
+    ;
+#);
+    dkRuleText="[ab]";
+    dkRow = "DK-0";
+    dkPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    dkDrive code={ StatemenT(argument); };
+    dkSay code={
+        cerr dkRow "holds" argument.listLengtH:;
+        for dsE in argument;
+            dsT := *dsE.taG;
+            dsN := *dsE.listLengtH;
+            dsX = "none";
+            dsX = *dsE.texT;
+            cerr dkRow "FIELD" dsT "[" dsX "] parts" dsN:;
+        };
+    dkRuleSay code={
+        dkParts := dkRule.listLengtH;
+        cerr dkRow "dkRule parts" dkParts:;
+        if dkRule(dkRuleText);  cerr dkRow "dkRule matches [ab]":;
+        else                    cerr dkRow "dkRule does NOT match [ab]":;
+        };
+    ;
+registry(DkPractice);
+search DefineKeepT DkPractice;
+cerr "DK BLOCK 0":;
+dkPush(dkBase);
+dkSay(DkPractice);
+dkAct();
+cerr "DK BLOCK 1":;
+dkPush(dkArg);
+dkRow = "DK-1"; dkSay(DkPractice);
+cerr "DK BLOCK 2":;
+dkPush(dkArgAct);
+dkRow = "DK-2"; dkSay(DkPractice);
+dkAct();
+cerr "DK BLOCK 3":;
+dkPush(dkFlag);
+dkRow = "DK-3"; dkSay(DkPractice);
+cerr "DK BLOCK 4":;
+dkPush(dkNumber);
+dkRow = "DK-4"; dkSay(DkPractice);
+cerr "DK BLOCK 5":;
+dkPush(dkRefOwn);
+dkRow = "DK-5"; dkSay(DkPractice);
+cerr "DK BLOCK 6":;
+dkPush(dkRefAttr);
+dkRow = "DK-6"; dkSay(DkPractice);
+cerr "DK BLOCK 7":;
+dkPush(dkBoth);
+dkRow = "DK-7"; dkSay(DkPractice);
+cerr "DK BLOCK 8":;
+dkPush(dkSuffix);
+dkPush(dkEmpty);
+dkRow = "DK-8"; dkSay(DkPractice);
+cerr "DK BLOCK 9":;
+dkPush(dkNoEnd);
+dkRow = "DK-9"; dkSay(DkPractice);
+cerr "DK BLOCK 10":;
+dkDrive(dkArg);
+dkDrive(dkArgAct);
+dkDrive(dkNoEnd);
+dkRow = "DK-10"; dkSay(DkPractice);
+dkAct();
+cerr "DK BLOCK 11":;
+it1 = FILe("define dkVal = 'a new value' dkNew='n' argument; ;");
+it1 = FILe("define dkAct argument code={ cerr 'dkAct, the REFUSED body, ran':; }; ;");
+dkRow = "DK-11"; dkSay(DkPractice);
+dkAct();
+cerr "DK BLOCK 12":;
+define
+    dkVal = "a new value" dkNew="n" argument;
+    ;
+dkRow = "DK-12"; dkSay(DkPractice);
+cerr "DK BLOCK 13":;
+include(defineKeepIncl);
+dkRow = "DK-13"; dkSay(DkPractice);
+cerr "DK BLOCK 14":;
+dkPush(dkMixed);
+dkRow = "DK-14"; dkSay(DkPractice);
+cerr "DK BLOCK 15":;
+dkPush(dkMember);
+dkRow = "DK-15"; dkSay(DkPractice);
+cerr "DK BLOCK 16":;
+dkPush(dkNewName);
+dkPush(dkNewMember);
+dkRow = "DK-16"; dkSay(DkPractice);
+cerr "DK BLOCK 17":;
+dkPush(dkGood);
+dkRow = "DK-17"; dkSay(DkPractice);
+dkAct();
+cerr "DK BLOCK 18":;
+registry(DkKeepRules);
+search DkKeepRules;
+dkPush(dkRuleBase);
+dkRow = "DK-18"; dkRuleSay();
+cerr "DK BLOCK 19":;
+dkPush(dkRuleOp);
+dkPush(dkRuleRef);
+dkPush(dkRulePercent);
+dkPush(dkRuleArg);
+dkRow = "DK-19"; dkRuleSay();
+dkSay(DkKeepRules);
+cerr "DEFINEKEEPT SENTINEL":;
+stop();
+
+defineKeepT -- a refused redefine keeps the old entry (SEQ 864; Clay's GO 1 of 2026-12-10; Tony's ruling of 2026-12-10 09:59: "a define
+that is refused leaves an entry already defined as it was, old value, attributes and action, for EVERY refusal"; a new name that is
+refused stays undefined, the 2026-09-17 ruling). Fixit defineRefusalRemovesOld, retired into these rows.
+
+Until this stroke eight refusal lines REMOVED an entry that was already defined, and "a define in it did not end" left the entry
+with its value overwritten. aCTionTraiT writes a line's value onto the entry before aCTionDefinE runs, so the cure is a copy: the
+entry is copied when a define line begins on it (defineKeep, ruleActions.rtn) and put back if the line refuses. The boundary then
+says KEPT, not REMOVED.
+
+Each block runs one or more defines and then lists the registry DkPractice, one line a field: its text and how many parts it holds.
+    DK-0   the base: dkVal (a value, one attribute, one member), dkAct (an action), dkOther.
+    DK-1   a retired argument attribute on dkVal, with a good attribute before it and one after: KEPT, nothing of the line stays.
+    DK-2   the same on dkAct with a new body: KEPT, and dkAct() runs the old body.
+    DK-3   a flag with no write case (isRulE).           DK-4   numbeR, read-only.
+    DK-5   := to a field on no search list, as dkVal's own value.     DK-6   the same on an attribute.
+    DK-7   a := and an = on one entry.
+    DK-8   the two that kept the entry already, and still do: a * after a set (it said REMOVED NewGroup; now it says neither) and
+           the emptied text. No KEPT line: these refuse before anything is written.
+    DK-9   a define that did not end (dkVal = "a new value" dkNew="n" = ;), pushed: the value was already the new one; it is put back.
+    DK-10  driven: the argument on dkVal, on dkAct, and the define that did not end.
+    DK-11  through kantGrammar's FILe: the argument on dkVal and on dkAct.
+    DK-12  written straight into this file.               DK-13  in an included file (a form is read this way); the file goes on.
+    DK-14  three entries, the middle one refused: the line before and the line after are defined, dkVal is kept.
+    DK-15  a refused MEMBER whose name is also an entry of the registry: the entry is kept (it was REMOVED), the member is not added.
+           The parent's own line was good, so the parent has its new value.
+    DK-16  a NEW name refused: REMOVED, as ruled 2026-09-17, and not in the list. A new member refused: NOT ADDED, the parent's parts unchanged.
+    DK-17  a good redefine at the foot: the kept entry still takes a new value and a new attribute.
+           PINNED AS READ, not this stroke's: a good redefine of an action's code does not replace the body it has already built.
+    DK-18  a rule, and it matches.   DK-19  four refusals on the rule (op= naming no operator, a := attribute, a % after a value,
+           the argument with a new term): KEPT four times, the same parts, and it still matches.
+H7: the take taken out of aCTionTraiT (the fix committed first), rebuilt: see pop.sh.

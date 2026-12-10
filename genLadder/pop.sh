@@ -8011,7 +8011,8 @@ kindRow "ruleOfT RO-4 the 23 cross-registry copies, by name (16 + kantGrammar's 
 kindRow "ruleOfT RO-5 isCopy code references in source (zero-reader census)" "$(cat *.twk *.rtn | grep 'isCopy' | grep -v 'isCopy=%d' | grep -vc '^[[:space:]]*//')" "0"
 #  RE-PINNED 2026-09-29 (stroke 4.3 family 1): 14 -> 18 -- GroupItem.instanceRule() adds four ruleOf lines (its test and
 #  return), the reader the definingRule() callers switch onto.
-kindRow "ruleOfT RO-6 ruleOf code lines in source (non-zero sibling of RO-5)" "$(cat *.twk *.rtn | grep -v '^[[:space:]]*//' | grep -c 'ruleOf')" "18"
+#  RE-PINNED 2026-12-10 (SEQ 864, define-keep-old): 18 -> 21 -- defineKeep copies and puts back an entry's ruleOf (its struct field, the copy, the put-back).
+kindRow "ruleOfT RO-6 ruleOf code lines in source (non-zero sibling of RO-5)" "$(cat *.twk *.rtn | grep -v '^[[:space:]]*//' | grep -c 'ruleOf')" "21"
 #  RO-7 (stroke 4.3, SEQ 231): the definingRule() ENGINE callers still to switch. Engine callers name their result
 #  `definer`; the instruments (canonOf, definersOf) do not, and are not counted. 5 on trunk before 4.3; family 1
 #  (runLeafParse, installParseMethod -> instanceRule) leaves 3: parse(), jitFieldMethod, jitShowRecord. Pinned by value
@@ -9175,6 +9176,46 @@ kindRow "defineRefuseT DR-7 in a file: inFile refused by name and not defined, i
 kindRow "defineRefuseT DR-8 NOT refused: a text that is the word quoteBody / PINNED AS READ, NOT COVERED: an attribute's emptied text reads quoteBody" "$(_drB 8 '^REFUSED') $(_dr 8)" "0 holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|box.label reads quoteBody|"
 kindRow "defineRefuseT DR-9 a good define at the foot still works" "$(_dr 9)" "holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|"
 kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7 one each, block 5 three), no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "8 0"
+#  ---- defineKeepT: A REFUSED REDEFINE KEEPS THE OLD ENTRY (Clay's GO 1 of 2026-12-10; Tony's ruling of 2026-12-10 09:59; SEQ 864).
+#  Eight refusal lines REMOVED an entry that was already defined, and "a define in it did not end" left it with its value overwritten.
+#  aCTionTraiT writes the line's value before aCTionDefinE runs, so the entry is copied when a define line begins on it (defineKeep,
+#  ruleActions.rtn) and put back if the line refuses; the boundary says KEPT. A new name refused is still REMOVED (2026-09-17); a
+#  refused member is not added, and no longer removes a registry entry that shares its name. Fixit defineRefusalRemovesOld retired
+#  into these rows (its droKeep is DK-1, its droAct DK-2, its control droEmpty DK-8). Each block lists the registry afterwards.
+#  H7, MEASURED 2026-12-10 (the take, defineKeep(trait,1), out of aCTionTraiT; the fix committed first, 336463f6; rebuilt; the fixture alone
+#  under an alarm): exit 0, sentinel reached, KEPT 0 times, REMOVED 15 times; DK-1 holds 2 (dkVal gone), DK-2 holds 1 (dkAct gone, its call
+#  refuses), DK-9 holds 1, DK-15 removes the registry's dkOther, DK-19 dkRule parts 0. Restored from git, md5 the same, rebuilt: KEPT 19.
+#  NOT RED UNDER THIS H7, said so: DK-8 (those two refuse before any write and never needed the copy) and DK-16's NOT ADDED line.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineKeepT)" > "$T/dk" 2> "$T/dk.e"; _dkx=$?
+kindRow "defineKeepT runs" "$_dkx" "0"
+sentinel "defineKeepT sentinel" "$T/dk.e" "DEFINEKEEPT SENTINEL"
+_dk () { sed 's/^ *//; s/ *$//' "$T/dk.e" | grep "^DK-$1 " | sed "s/^DK-$1 //; s/^FIELD //" | tr '\n' '|'; }
+_dkB () { sed 's/^ *//; s/ *$//' "$T/dk.e" | awk -v a="DK BLOCK $1" -v b="DK BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$2" | tr -d ' '; }
+_dkG="holds 3|dkAct [ dkAct ] parts 3|dkOther [ untouched ] parts 0|dkVal [ the old value ] parts 2|"
+_dkK='^KEPT dkVal in DkPractice -- a refusal fired while it was being defined again, so it is as it was before that line'
+_dkOld='^dkAct, the old body, ran'
+kindRow "defineKeepT DK-0 the base: three entries, and dkAct runs" "$(_dk 0) $(_dkB 0 "$_dkOld")" "holds 3|dkAct [ dkAct ] parts 2|dkOther [ untouched ] parts 0|dkVal [ the old value ] parts 2| 1"
+kindRow "defineKeepT DK-1 a retired argument on dkVal, a good attribute either side: refused, KEPT, nothing REMOVED / the entry as it was" "$(_dkB 1 '^REFUSED dkVal -- a declared `argument` attribute is retired') $(_dkB 1 "$_dkK") $(_dkB 1 '^REMOVED') $(_dk 1)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-2 the same on dkAct with a new body: refused, KEPT / dkAct() runs the old body, never the refused one" "$(_dkB 2 '^REFUSED dkAct -- a declared `argument` attribute is retired') $(_dkB 2 '^KEPT dkAct in DkPractice') $(_dkB 2 '^REMOVED') $(_dkB 2 "$_dkOld") $(_dkB 2 'REFUSED body, ran') $(_dk 2)" "1 1 0 1 0 $_dkG"
+kindRow "defineKeepT DK-3 a flag with no write case: refused, KEPT / the entry as it was" "$(_dkB 3 '^REFUSED dkVal -- a flag with no write case') $(_dkB 3 "$_dkK") $(_dkB 3 '^REMOVED') $(_dk 3)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-4 numbeR, read-only: refused, KEPT / the entry as it was" "$(_dkB 4 '^REFUSED dkVal -- numbeR is read-only') $(_dkB 4 "$_dkK") $(_dkB 4 '^REMOVED') $(_dk 4)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-5 a := to a field on no search list, as the entry's own value: refused, KEPT / the entry as it was" "$(_dkB 5 '^REFUSED dkNoSuchField -- a := in a define names a field') $(_dkB 5 "$_dkK") $(_dkB 5 '^REMOVED') $(_dk 5)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-6 the same := on an attribute: refused, KEPT / the entry as it was" "$(_dkB 6 '^REFUSED dkNoSuchField -- a := in a define names a field') $(_dkB 6 "$_dkK") $(_dkB 6 '^REMOVED') $(_dk 6)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-7 a := and an = on one entry: refused, KEPT / the entry as it was" "$(_dkB 7 '^REFUSED dkVal -- a := and an = on one attribute') $(_dkB 7 "$_dkK") $(_dkB 7 '^REMOVED') $(_dk 7)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-8 the two that kept the entry already (a * after a set, the emptied text): two refusals, no KEPT, no REMOVED (the set one said REMOVED NewGroup) / as it was" "$(_dkB 8 '^REFUSED dkVal') $(_dkB 8 '^KEPT') $(_dkB 8 '^REMOVED') $(_dk 8)" "2 0 0 $_dkG"
+kindRow "defineKeepT DK-9 a define that did not end, pushed, its value already written: refused by name / the old value is back" "$(_dkB 9 '^REFUSED dkNoEnd -- a define in it did not end') $(_dk 9)" "1 $_dkG"
+kindRow "defineKeepT DK-10 driven: the argument on dkVal and on dkAct, and the define that did not end: 3 refusals, 2 KEPT, 0 REMOVED, the old body runs / as it was" "$(_dkB 10 '^REFUSED') $(_dkB 10 '^KEPT') $(_dkB 10 '^REMOVED') $(_dkB 10 "$_dkOld") $(_dk 10)" "3 2 0 1 $_dkG"
+kindRow "defineKeepT DK-11 through kantGrammar's FILe: the argument on dkVal and on dkAct: 2 refusals, 2 KEPT, 0 REMOVED, the old body runs / as it was" "$(_dkB 11 '^REFUSED') $(_dkB 11 '^KEPT') $(_dkB 11 '^REMOVED') $(_dkB 11 "$_dkOld") $(_dk 11)" "2 2 0 1 $_dkG"
+kindRow "defineKeepT DK-12 written straight into the file: refused, KEPT / as it was" "$(_dkB 12 '^REFUSED dkVal') $(_dkB 12 "$_dkK") $(_dkB 12 '^REMOVED') $(_dk 12)" "1 1 0 $_dkG"
+kindRow "defineKeepT DK-13 in an included file: refused, KEPT, the file goes on and its next entry is defined / dkVal as it was" "$(_dkB 13 '^REFUSED dkVal') $(_dkB 13 "$_dkK") $(_dkB 13 '^REMOVED') $(_dkB 13 '^DK the included file went on') $(_dk 13)" "1 1 0 1 holds 4|dkAct [ dkAct ] parts 3|dkInclAfter [ ok ] parts 0|dkOther [ untouched ] parts 0|dkVal [ the old value ] parts 2|"
+_dkM="dkAct [ dkAct ] parts 3|dkInclAfter [ ok ] parts 0|dkLast [ defined, by the good line after ] parts 0|dkOther [ changed, by the good line before ] parts 0|"
+kindRow "defineKeepT DK-14 three entries, the middle one refused: the lines before and after are defined, dkVal is kept" "$(_dkB 14 '^REFUSED') $(_dkB 14 "$_dkK") $(_dk 14)" "1 1 holds 5|${_dkM}dkVal [ the old value ] parts 2|"
+kindRow "defineKeepT DK-15 a refused member named as a registry entry is: that entry is KEPT (it was REMOVED) and the member is not added; the parent's own good line stands" "$(_dkB 15 '^REFUSED dkOther') $(_dkB 15 '^KEPT dkOther in DkPractice') $(_dkB 15 '^REMOVED') $(_dk 15)" "1 1 0 holds 5|${_dkM}dkVal [ the parent's new value ] parts 2|"
+kindRow "defineKeepT DK-16 a NEW name refused is REMOVED and stays undefined (2026-09-17) / a new member refused is NOT ADDED, the parent's parts unchanged" "$(_dkB 16 '^REMOVED dkFresh from DkPractice') $(_dkB 16 '^NOT ADDED dkFreshMember') $(_dkB 16 '^KEPT') $(_dk 16)" "1 1 0 holds 5|${_dkM}dkVal [ the parent's newer value ] parts 2|"
+kindRow "defineKeepT DK-17 a good redefine at the foot: the kept entry takes a new value and a new attribute / PINNED AS READ: an action's built body is not replaced by a good redefine" "$(_dkB 17 '^REFUSED') $(_dk 17) $(_dkB 17 "$_dkOld") $(_dkB 17 'good new body')" "0 holds 5|${_dkM}dkVal [ a good new value ] parts 3| 1 0"
+kindRow "defineKeepT DK-18 a rule, and it matches" "$(_dk 18)" "dkRule parts 3|dkRule matches [ab]|"
+kindRow "defineKeepT DK-19 four refusals on the rule (op=, a := attribute, a % after a value, the argument with a new term): KEPT four times, nothing REMOVED / the same parts, and it still matches" "$(_dkB 19 '^REFUSED dkRule') $(_dkB 19 '^KEPT dkRule in DkKeepRules') $(_dkB 19 '^REMOVED') $(_dk 19)" "4 4 0 dkRule parts 3|dkRule matches [ab]|holds 1|dkRule [ dkRule ] parts 3|"
+kindRow "defineKeepT the run says REFUSED 25 times, KEPT 19, REMOVED once (the new name), NOT ADDED once, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *KEPT' "$T/dk.e" | tr -d ' ') $(grep -c '^ *REMOVED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *NOT ADDED' "$T/dk.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dk.e" | tr -d ' ')" "25 19 1 1 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a

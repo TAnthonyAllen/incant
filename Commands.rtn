@@ -527,6 +527,7 @@ extern GroupItem popInputField(GroupItem input)
         int leaked = r->defining != (int)wasDef->getCount();
         r->defining = (int)wasDef->getCount();
         r->lastIndent = (int)wasInd->getCount();
+        if ( leaked ) ::defineKeep(0,4);
         if ( leaked )
             ::refuse(pushed,(char*)"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
         }
