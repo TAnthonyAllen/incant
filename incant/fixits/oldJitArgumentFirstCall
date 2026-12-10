@@ -1,0 +1,62 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(OldJitArg);
+define
+    oaRoot
+        oaMid
+            oaLeaf;
+        oaBare;
+    oaWalk code={
+        print ~argument.taG:;
+        oaLen = argument.listLengtH;
+        if oaLen > 0;
+            iterate grup members on argument;
+            while ++grup;
+                print +;
+                oaWalk(*grup);
+                print $-;
+        };
+    oaDrive code={
+        oaWalk(oaRoot);
+        };
+    ;
+cerr "ANCHOR oldJitArgumentFirstCall -- a recursive walk that reads argument.taG, compiled by the old jit, then interpreted":;
+fixOldJitArgumentFirstCallHere = 0;
+print "== JITTED ==":;
+testing(oaDrive);
+print "== INTERPRETED (the oracle) ==":;
+oaDrive();
+cerr "PIN (today): the jitted half prints oaRoot four times and refuses iterate on a field with no list; the interpreted half prints oaRoot oaMid oaLeaf oaBare. Want: the two halves the same":;
+cerr "SENTINEL oldJitArgumentFirstCall reached the foot":;
+stop();
+
+LANE:  jit
+BLAST: DISJOINT
+OWNER: Clod     (Tony's ruling of 2026-12-10 09:29, by way of Clay's GO 1: "FILE the second fault as a fixit, not chased"; found at SEQ 863)
+SEVERITY: silent wrong values (the first call's argument at every depth), then two refusals; exit 0, degrade count 0.
+
+oldJitArgumentFirstCall -- in an action the OLD jit compiles as its own function (a recursive one: jitEmitSelfCall), a
+dotted read of the argument, argument.taG or argument.listLengtH, reads the argument of the FIRST call at every depth.
+Measured 2026-12-10 (kant source, the old C++ jit, trunk at seal 592, bare build), the run above:
+    jitted        oaRoot oaRoot oaRoot oaRoot, and REFUSED oaLeaf / oaBare -- iterate: the source has no list (the
+                  length read was oaRoot's, so the loop was entered for a leaf)
+    interpreted   oaRoot oaMid oaLeaf oaBare
+The walk itself goes to the right members: `iterate grup members on argument` and the call oaWalk(*grup) follow the
+tree. Only the dotted reads are wrong. The same walk spelled with bare accessors (print ~taG; length = listLengtH;) is
+right at every depth: that is the jit ladder's rung JC, incant/pop/jit/jitDfProbe, which is why JC never met this.
+Found when JC's body was respelled through argument to see whether that cured its lastREF lean (it did not; SEQ 863).
+
+NOT CHASED, by ruling. READ, NOT MEASURED: the argument is bound again at run time for each call (jitBindArgRT), so the
+slot itself moves; a guess is that the dotted read's operand is resolved once, when the body is emitted, to the field
+the slot held then. Nothing here shows it.
+WHO MEETS IT: only code run through the old jit (testing(), and jitter's rule door); the kant jitter is a different
+path. No fleet row reads it.
+
+NEXT: OPEN
+  What would generate an idea: the emitted IR for oaWalk's first print (is the operand of the dot a baked address, and
+      of which field), and the same body with the read taken through a local (oaA := argument; print ~oaA.taG).
+  Taken: the two halves print the same four lines. Not taken (today): the PIN line.
