@@ -14005,10 +14005,14 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 GroupItem 	*result = 0;
 GroupItem 	*capture = 0;
 GroupItem 	*ruleArg = 0;
+	// putBack a call leaves nothing behind: what lastREF held at entry is written back at the one exit (Tony, 2026-12-07 and 2026-12-10 ruling e; passthrough, the door's own spelling)
+	
+	GroupItem *raRef = ruler->lastREF->groupBody->gGroup; int raData = ruler->lastREF->groupBody->flags.data;
+	
 	if ( isCoded(field->groupBody->flags.actionType) )
 		if ( !::processCode(field,field) )
 			goto exitRunAction;
-	// lastREF a no-argument call leaves the action in lastREF
+	// lastREF on entry lastREF is the argument, the action itself when there is none
 	ruler->lastREF->setGroup(argument ? argument : field);
 	// mint argument is a runtime-minted binding slot, never a declared attribute -- above the jitting gate because BOTH ROADS need it flagged
 	ruleArg = field->get("argument");
@@ -14066,6 +14070,9 @@ GroupItem 	*ruleArg = 0;
 		}
 	::restoreLocalFields(field);
 exitRunAction:
+	
+	ruler->lastREF->groupBody->gGroup = raRef; ruler->lastREF->groupBody->flags.data = raData;
+	
 	// refusalArm activation-scoped: a refusal ends the action that raised it and NOT its caller, which gets a testable null
 	if ( ruler->refused )
 		{
