@@ -4827,6 +4827,8 @@ extern "C" void jitChanPopRT()
 	
 	if ( gChanStkTop > 0 ) {
 	gChanStkTop--;
+	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup     = gChanStkRef[gChanStkTop];
+	GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = gChanStkRefData[gChanStkTop];
 	if ( gChanStkBody[gChanStkTop] ) {
 	gChanStkBody[gChanStkTop]->gGroup     = gChanStkGroup[gChanStkTop];
 	gChanStkBody[gChanStkTop]->flags.data = gChanStkData[gChanStkTop];
@@ -4842,10 +4844,15 @@ extern "C" void jitChanPopRT()
 extern "C" void jitChanPushRT()
 {
 	
+	GroupItem *chRef = GroupControl::groupController->groupRules->lastREF;
 	if ( gChanStkTop < GCHAN_DEPTH ) {
 	gChanStkBody[gChanStkTop]  = gChanPendBody;
 	gChanStkGroup[gChanStkTop] = gChanPendGroup;
 	gChanStkData[gChanStkTop]  = gChanPendData;
+	// lastRefAtCall a compiled call sets lastREF to the argument just bound, as runAction does; what it held is kept for the pop. A call with no argument binds nothing and leaves lastREF as it is
+	gChanStkRef[gChanStkTop]     = chRef->groupBody->gGroup;
+	gChanStkRefData[gChanStkTop] = chRef->groupBody->flags.data;
+	if ( gChanPendBody && gChanPendBody->gGroup ) chRef->setGroup(gChanPendBody->gGroup);
 	gChanStkTop++;
 	}
 	gChanPendBody = 0; gChanPendGroup = 0; gChanPendData = 0;
@@ -7971,7 +7978,10 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	printf("=== jitRefire: NOTHING COMPILED YET (call testing() first) ===\n");
 	fflush(stdout);
 	return 0; }
+	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
 	int r = gJitLastFn(jitBodyField(gJitLastAction));
+	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	printf("=== jitRefire result = %d ===\n", r); fflush(stdout);
 	
 	return ruler->trueResult;
@@ -8067,7 +8077,10 @@ extern "C" int jitRunAction(GroupItem *action)
 	printf("=== jitRunAction: %s REUSED as %s ===\n", action->groupBody->tag, cached->name.c_str());
 	gJitLastFn     = cached->fn;
 	gJitLastAction = action;
+	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
 	int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
+	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	printf("=== jitRunAction result = %d ===\n", r);
 	printf("=== jitDegrade count = %d ===\n", gJitDegradeCount);
 	printf("=== jitCompile count = %d ===\n", gJitCompileCount);
@@ -8329,7 +8342,10 @@ extern "C" int jitRunAction(GroupItem *action)
 	//  pinReport INCANT_JIT_PINS=1: how many collector objects each new slot keeps alive; unset, nothing printed
 	if (::getenv("INCANT_JIT_PINS"))
 	::fprintf(stderr,"=== jitPins: %s keeps %zu ===\n", d.second.c_str(), gJitCache.back().pins.size()); }
+	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
+	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
 	int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
+	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	printf("=== jitRunAction result = %d ===\n", r); fflush(stdout);
 	//  Reported UNCONDITIONALLY and with its value, so a rung can assert it.
 	//  A presence-with-value line cannot pass by being deleted, which an
@@ -10480,6 +10496,8 @@ GroupItem 	*minted = 0;
 			{
 			argument = target;
 			target = ruler->lastREF->getGroup();
+			if ( !target )
+				return ::refuseTopBare(argument);
 			}
 		else	::fprintf(stderr,"opDot: lastREF not set\n");
 	// what arrived on the right, and whether it is a groupField
@@ -12814,6 +12832,9 @@ GroupItem 	*action = field;
 	
 	int actionBranchSave = GroupControl::groupController->groupRules->branchKind;
 	GroupControl::groupController->groupRules->branchKind = 0;
+	// labelIsLastREF in a rule's action lastREF is the label it fired on, as an action's is its argument; what it held is written back at the exit (Tony, 2026-12-10, ruling b)
+	GroupItem *paRef = GroupControl::groupController->groupRules->lastREF->groupBody->gGroup; int paData = GroupControl::groupController->groupRules->lastREF->groupBody->flags.data;
+	if ( label->groupBody->flags.isLabel ) GroupControl::groupController->groupRules->lastREF->setGroup(label);
 	
 	// labelToLocals a rule's locals take the label's contents; isLabel fields are not cleared below
 	if ( action->groupBody->flags.isRule )
@@ -12885,7 +12906,10 @@ GroupItem 	*action = field;
 		if ( bodyRefused ) { ruler->refused = 1; result = nullptr; }
 		
 		}
-	 GroupControl::groupController->groupRules->branchKind = actionBranchSave; 
+	
+	GroupControl::groupController->groupRules->branchKind = actionBranchSave;
+	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup = paRef; GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = paData;
+	
 	ruler->currentMETHOD->setGroup(priorMETHOD);
 	ruler->tempField = priorTempField;
 	return result;
@@ -12980,12 +13004,12 @@ char 		*failText = 0;
 		GroupItem *jdResolve = jdReg ? jdReg->get((char*)"krResolve") : 0, *jdCompile = jdReg ? jdReg->get((char*)"kwCompile") : 0;
 		if ( !jdResolve || !jdCompile ) ::refuse(field,(char*)"is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled");
 		else {
-		auto jdBuffer = ruler->toBUFFER; GroupItem *jdRef = ruler->lastREF->groupBody->gGroup; int jdData = ruler->lastREF->groupBody->flags.data, jdRefused = ruler->refused;
+		auto jdBuffer = ruler->toBUFFER; int jdRefused = ruler->refused;
 		GroupItem *jdNotes = jdReg->get((char*)"krNotes"); int jdQuiet = gIRDoorQuiet; gIRDoorQuiet = !(jdNotes && jdNotes->getCount());
 		::runAction(field,jdResolve);
 		::runAction(field,jdCompile);
 		gIRDoorQuiet = jdQuiet;
-		ruler->toBUFFER = jdBuffer; ruler->lastREF->groupBody->gGroup = jdRef; ruler->lastREF->groupBody->flags.data = jdData; ruler->refused = jdRefused; } } }
+		ruler->toBUFFER = jdBuffer; ruler->refused = jdRefused; } } }
 		
 		}
 	else {
@@ -13454,13 +13478,30 @@ extern "C" GroupItem *refuseStarArgument(GroupItem *raw)
 	return ::refuse(raw,"`*argument` -- argument is a binding and bare argument reads it; a star needs it bound to a holder");
 }
 
+// refuseTopBare a bare accessor, or a . with nothing on its left, read where lastREF holds nothing -- a file's top level, since a call puts lastREF back -- refuses by name (Tony, 2026-12-10, ruling a)
+extern "C" GroupItem *refuseTopBare(GroupItem *name)
+{
+	
+	static char why[256];
+	::snprintf(why,sizeof(why),"a bare accessor at a file's top level has no field to read; write the field: x.%s",name ? name->groupBody->tag : "taG");
+	return ::refuse(name,why);
+	
+}
+
 // refuseTopSignal TOPSTATEMENt's run (SEQ 516): run the statement through testOP; a signal still set when it finishes reached the top level unlanded -- refuse it by name and clear it
 extern "C" GroupItem *refuseTopSignal(GroupItem *stmt)
 {
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
 GroupItem 	*result = 0;
 	ruler->branchKind = 0;
-	 if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) result = ::testOP(stmt); 
+	// topHoldsNothing this run IS a file's top level on the new road: lastREF holds nothing for it (the rule's action it runs in holds its label), and is written back after (Tony, 2026-12-10, ruling a)
+	
+	if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) {
+	GroupBody *topRef = ruler->lastREF->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
+	topRef->gGroup = 0;
+	result = ::testOP(stmt);
+	topRef->gGroup = topGroup; topRef->flags.data = topData; }
+	
 	if ( ruler->branchKind == 1 )
 		::fprintf(stderr,"REFUSED break -- at the top level there is no loop or block to end\n");
 	else
@@ -14005,10 +14046,14 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 GroupItem 	*result = 0;
 GroupItem 	*capture = 0;
 GroupItem 	*ruleArg = 0;
+	// putBack a call leaves nothing behind: what lastREF held at entry is written back at the one exit (Tony, 2026-12-07 and 2026-12-10 ruling e; passthrough, the door's own spelling)
+	
+	GroupItem *raRef = ruler->lastREF->groupBody->gGroup; int raData = ruler->lastREF->groupBody->flags.data;
+	
 	if ( isCoded(field->groupBody->flags.actionType) )
 		if ( !::processCode(field,field) )
 			goto exitRunAction;
-	// lastREF a no-argument call leaves the action in lastREF
+	// lastREF on entry lastREF is the argument, the action itself when there is none
 	ruler->lastREF->setGroup(argument ? argument : field);
 	// mint argument is a runtime-minted binding slot, never a declared attribute -- above the jitting gate because BOTH ROADS need it flagged
 	ruleArg = field->get("argument");
@@ -14066,6 +14111,9 @@ GroupItem 	*ruleArg = 0;
 		}
 	::restoreLocalFields(field);
 exitRunAction:
+	
+	ruler->lastREF->groupBody->gGroup = raRef; ruler->lastREF->groupBody->flags.data = raData;
+	
 	// refusalArm activation-scoped: a refusal ends the action that raised it and NOT its caller, which gets a testable null
 	if ( ruler->refused )
 		{

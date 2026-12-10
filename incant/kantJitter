@@ -968,7 +968,6 @@ define
         krShowWalk(*kshS);
         cerr "KR" krAct "marked" argument.KinDs:;
         };
-    kjKeep;
     kjBReq owner source result;
     kjBindOne code={
         kjbC := argument =< "CodE";
@@ -988,9 +987,7 @@ define
             kjBindOne(*kjbR);
         };
     ;
-kjKeep := *lastREF;
 kjBindAll();
-lastREF := *kjKeep;
 loadedFiles +% new("kantJitter");
 bail();
 

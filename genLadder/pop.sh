@@ -8214,7 +8214,9 @@ kindRow "jitRefuseFlagT JRS-F = RS-F: b c d -- the later statements land (born r
 #  JRS-F's `a`: KNOWN DEFECT, jitSetFlagTemp re-aimed (SEQ 370 R3). The refused `a :. noPrinT` now runs interpreted at
 #  RUN time, and there opSetFlag receives a NULL argument (measured: interpreted, before or after the build, it receives
 #  `noPrinT`), takes its leading-dot arm, and sets nothing. Moves to 1 when that is cured.
-kindRow "jitRefuseFlagT JRS-F a's flag  # intended: 1 (= RS-F), jitSetFlagTemp" "$(grep '^JRS-F ' "$T/jrf" | awk '{print $6}')" "0"
+#  RE-PINNED 0 -> 1, SEQ 863: a body run from testing() is now entered as a call is, lastREF on the action itself, so the statement's bare
+#  noPrinT has a field to read at RUN time as it has interpreted, and the flag is set. The intended value; = RS-F.
+kindRow "jitRefuseFlagT JRS-F a's flag = RS-F (was the known defect, 0, until SEQ 863)" "$(grep '^JRS-F ' "$T/jrf" | awk '{print $6}')" "1"
 kindRow "jitRefuseFlagT REFUSED lines (jit-only, raises nothing)" "$(grep -c '^REFUSED' "$T/jrf")" "0"
 #  THE BOUNDARY CLEAR'S WITNESS: no value row can see it -- without it the refusal stands and every LATER statement is
 #  handed to the run-time call too, so the values still land (H7 #4, measured). The IR shows it: one run-time call with
@@ -10154,9 +10156,24 @@ sentinel "lastRefT sentinel" "$T/lr.e" "LASTREFT SENTINEL"
 _lr () { awk -v k="$1" '$1=="LASTREF" && $2==k {printf "%s ", $3}' "$T/lr.e"; }
 _lb () { awk -v k="$1" '$1=="LR" && $2==k && $3=="bare" {printf "%s ", $4}' "$T/lr.e"; }
 kindRow "lastRefT W in a walk, lastREF at the slot"        "$(_lr W-walk)"          "lrAlpha lrBeta "    # both roads
-kindRow "lastRefT X after a call in the item"              "$(_lr X-afterCall)"     "lrOther lrOther "   # both roads
-kindRow "lastRefT Y before a call in the item"             "$(_lr Y-beforeCall)"    "lrOther lrOther "   # both roads
-kindRow "lastRefT Z the next statement"                    "$(_lr Z-nextStatement)" "lrOther lrOther "   # both roads
+#  X, Y, Z RE-PINNED SEQ 863 (Tony, 2026-12-10, ruling c): a call puts lastREF back, so after lrEcho(lrOther) -- later in the item, earlier in
+#  it, or on the next statement -- lastREF is the walked member again. They read lrOther while runAction left its argument behind.
+kindRow "lastRefT X after a call in the item"              "$(_lr X-afterCall)"     "lrAlpha lrBeta "    # both roads
+kindRow "lastRefT Y before a call in the item"             "$(_lr Y-beforeCall)"    "lrAlpha lrBeta "    # both roads
+kindRow "lastRefT Z the next statement"                    "$(_lr Z-nextStatement)" "lrAlpha lrBeta "    # both roads
+#  putBackT SEQ 863 (lastREF step 1; Tony's five rulings of 2026-12-10): a call leaves nothing behind, a rule's action holds its label, and a
+#  bare accessor at a file's top level refuses by name. H7 (runAction's write-back line out, rebuilt, 2026-12-10): T-before reads kgBindAll
+#  (kantGrammar's foot), T-afterCall pbOther, T-afterRun and T-afterFile pbSolo; the top-level taG refuses nothing; lastRefT X, Y, Z read
+#  lrOther. N-afterCall and the new road's refusal stay: there the top-level run itself holds nothing (refuseTopSignal), not the put-back.
+run2 putBackT "$T/pb.o" "$T/pb.e"; check "putBackT runs" 0 $?
+sentinel "putBackT sentinel" "$T/pb.e" "PUTBACKT SENTINEL"
+_pb () { awk -v k="$1" '$1=="LASTREF" && $2==k {printf "%s ", $3}' "$T/pb.e"; }
+_ofeq "putBackT NOTHING LEFT BEHIND at the top level: before / after a call / after an action that fires a rule / after a string run on the new road" "$(_pb T-before)$(_pb T-afterCall)$(_pb T-afterRun)$(_pb T-afterFile)" "(null) (null) (null) (null) "
+_ofeq "putBackT the same on the new road: a top-level statement after a call" "$(_pb N-afterCall)" "(null) "
+_ofeq "putBackT A RULE'S ACTION: lastREF is the label it fired on, and a bare taG reads it (ruling b)" "$(_pb R-inRule)/ $(grep '^PB-R ' "$T/pb.e" | awk '{print $NF}')" "pbRule / pbRule"
+_ofeq "putBackT back in the action that fired the rule, lastREF is its own argument again" "$(_pb R-afterRule)" "pbSolo "
+_ofeq "putBackT TOP LEVEL, old road: a bare accessor refuses by name and the next statement runs (refusal lines / ran on)" "$(grep -c "^REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG" "$T/pb.e") $(grep -c '^PB-T ran on' "$T/pb.e")" "1 1"
+_ofeq "putBackT TOP LEVEL, new road: a . with nothing on its left refuses by the same line (refusal lines / all REFUSED lines in the run)" "$(grep -c "^REFUSED pbOther -- a bare accessor at a file's top level has no field to read; write the field: x.pbOther" "$T/pb.e") $(grep -c '^REFUSED' "$T/pb.e")" "1 2"
 kindRow "lastRefT O outside: the argument, then the action" "$(_lr O-outside)"     "lrSolo lrOut "      # both roads
 kindRow "lastRefT W bare taG in a walk"                    "$(_lb W)"               "lrAlpha lrBeta "    # intended the same [on: 1 1 -- D1]
 kindRow "lastRefT O bare taG outside a walk"               "$(_lb O)"               "lrSolo lrOut "      # intended the same [on: 1 1 -- D1]
@@ -11027,7 +11044,7 @@ echo "-- kantGrammar binds itself: the warm-up at its foot (warmupT; SEQ 818)."
 #  THE FIXIT'S REPRO, RETIRED BY MAPPING (incant/attic/newRoadBodyNeedsUtilities keeps its text): its five bodies, with the
 #  search line naming only the file's own registry, are WU-1; "today five REFUSED pairs" is the standing control WU-H7 below.
 #  CONTROLS, each measured 2026-12-01 on a scratch copy of incant/kantGrammar, one change each:
-#    the three call lines out            WU-3 built 0, plain 0 0; all seven bodies refuse on makeInstruct (WU-H7, run every time)
+#    the call line out                  WU-3 built 0, plain 0 0; all seven bodies refuse on makeInstruct (WU-H7, run every time)
 #    only the lastREF keep / restore out WU-0 reads "(null) / makePrint": the call primes lastREF
 #    refusalSaid's definition renamed    WU-2: the body holding the refused for RUNS (the silent half: a field that misses is
 #                                        a fresh local in each action, bear-trap 39, and nothing says so)
@@ -11047,9 +11064,9 @@ _ofeq "warmupT WU-3 the two plain actions the rule actions call are built too" "
 _wuPlain=$(awk '/^registry\(Utilities\);/{on=1} /^registry\(KantGrammar\);/{exit} on' $_wuK | sed -n 's/^    \([A-Za-z]*\) code={.*/\1/p' | sort | xargs)
 _wuNamed=$(sed -n 's/^        kgBindAction(\([A-Za-z]*\));/\1/p' $_wuK | sort | xargs)
 _ofeq "warmupT WU-3 the warm-up names every plain action of kantGrammar's first Utilities block" "$_wuNamed" "$_wuPlain"
-#  WU-4 and WU-H7 run on a scratch copy of kantGrammar with the three call lines out (the cwd's file shadows the tree's).
+#  WU-4 and WU-H7 run on a scratch copy of kantGrammar with the call line out (the cwd's file shadows the tree's).
 mkdir -p "$T/wuNo/incant"
-grep -vxF -e 'kgKeep := *lastREF;' -e 'kgBindAll();' -e 'lastREF := *kgKeep;' $_wuK > "$T/wuNo/incant/kantGrammar"
+grep -vxF -e 'kgBindAll();' $_wuK > "$T/wuNo/incant/kantGrammar"
 printf 'Start();\ninclude(utilities);\ncerr "WQ SENTINEL":;\nstop();\n' > "$T/wuQuiet"
 _wuRoot=$(pwd); _wuF="$_wuRoot/$(ip warmupT)"; _wuSF="$_wuRoot/$(ip sentinelT)"
 #  the control captures go under $T/wuNo, not $T: newRoadRefusedFoot reads every capture in $T, and these refusals are the control's
@@ -11057,7 +11074,7 @@ perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=
 ( cd "$T/wuNo" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > wqn.o 2> wqn.e; echo $? > wqn.x
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wun.o 2> wun.e; echo $? > wun.x
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuSF" > wsn.o 2>&1; echo $? > wsn.x )
-_ofeq "warmupT the scratch copy differs from kantGrammar by the three call lines only" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "3 0"
+_ofeq "warmupT the scratch copy differs from kantGrammar by the call line only (one line since SEQ 863: the kgKeep pair around it went with the put-back)" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "1 0"
 _ofeq "warmupT WU-4 THE WARM-UP PRINTS NOTHING: Start(); include(utilities); reads the same on both streams with the call and without (exits / stderr lines / same)" "$_wqx $(cat "$T/wuNo/wqn.x") / $(grep -c . "$T/wq.e") / $(cmp -s "$T/wq.o" "$T/wuNo/wqn.o" && cmp -s "$T/wq.e" "$T/wuNo/wqn.e" && echo same)" "0 0 / 1 / same"
 _ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals / bodies run)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}')" "0 1 / 0 00 / 7 7 / 0"
 #  sentinelT's two ST-2 rows (above) are read with the warm-up, since sentinelT includes utilities. This row says they read the

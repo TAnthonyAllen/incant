@@ -755,6 +755,9 @@ GroupItem   label = field,
     -%
     int actionBranchSave = GroupControl::groupController->groupRules->branchKind;
     GroupControl::groupController->groupRules->branchKind = 0;
+    // labelIsLastREF in a rule's action lastREF is the label it fired on, as an action's is its argument; what it held is written back at the exit (Tony, 2026-12-10, ruling b)
+    GroupItem *paRef = GroupControl::groupController->groupRules->lastREF->groupBody->gGroup; int paData = GroupControl::groupController->groupRules->lastREF->groupBody->flags.data;
+    if ( label->groupBody->flags.isLabel ) GroupControl::groupController->groupRules->lastREF->setGroup(label);
     %-
     // labelToLocals a rule's locals take the label's contents; isLabel fields are not cleared below
     if isRule {
@@ -811,7 +814,10 @@ use grup
         if ( bodyRanOff ) result = ::refuse(fireRule,"the rule ran off its end: it handed back no label, and nothing is adopted");
         if ( bodyRefused ) { ruler->refused = 1; result = nullptr; }
         %- }
-    -% GroupControl::groupController->groupRules->branchKind = actionBranchSave; %-
+    -%
+    GroupControl::groupController->groupRules->branchKind = actionBranchSave;
+    GroupControl::groupController->groupRules->lastREF->groupBody->gGroup = paRef; GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = paData;
+    %-
     currentMETHOD.group = priorMETHOD;
     tempField           = priorTempField;
     return result;
@@ -901,12 +907,12 @@ use field
                 GroupItem *jdResolve = jdReg ? jdReg->get((char*)"krResolve") : 0, *jdCompile = jdReg ? jdReg->get((char*)"kwCompile") : 0;
                 if ( !jdResolve || !jdCompile ) ::refuse(field,(char*)"is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled");
                 else {
-                    auto jdBuffer = ruler->toBUFFER; GroupItem *jdRef = ruler->lastREF->groupBody->gGroup; int jdData = ruler->lastREF->groupBody->flags.data, jdRefused = ruler->refused;
+                    auto jdBuffer = ruler->toBUFFER; int jdRefused = ruler->refused;
                     GroupItem *jdNotes = jdReg->get((char*)"krNotes"); int jdQuiet = gIRDoorQuiet; gIRDoorQuiet = !(jdNotes && jdNotes->getCount());
                     ::runAction(field,jdResolve);
                     ::runAction(field,jdCompile);
                     gIRDoorQuiet = jdQuiet;
-                    ruler->toBUFFER = jdBuffer; ruler->lastREF->groupBody->gGroup = jdRef; ruler->lastREF->groupBody->flags.data = jdData; ruler->refused = jdRefused; } } }
+                    ruler->toBUFFER = jdBuffer; ruler->refused = jdRefused; } } }
         %- }
     else {
         // handedPoint the drive hands back its floor's failure point as an offset into the code it drove (SEQ 292)
@@ -1451,9 +1457,13 @@ GroupItem   result = null,
             capture,
             ruleArg;
 use field
+    // putBack a call leaves nothing behind: what lastREF held at entry is written back at the one exit (Tony, 2026-12-07 and 2026-12-10 ruling e; passthrough, the door's own spelling)
+    -%
+    GroupItem *raRef = ruler->lastREF->groupBody->gGroup; int raData = ruler->lastREF->groupBody->flags.data;
+    %-
     if isCoded
         if !processCode(field,field)  goto exitRunAction;
-    // lastREF a no-argument call leaves the action in lastREF
+    // lastREF on entry lastREF is the argument, the action itself when there is none
     lastREF.group = argument ? argument : field;
     // mint argument is a runtime-minted binding slot, never a declared attribute -- above the jitting gate because BOTH ROADS need it flagged
     ruleArg = field["argument"];
@@ -1502,6 +1512,9 @@ use field
         result  = capture; }
     restoreLocalFields(field);
 exitRunAction:
+    -%
+    ruler->lastREF->groupBody->gGroup = raRef; ruler->lastREF->groupBody->flags.data = raData;
+    %-
     // refusalArm activation-scoped: a refusal ends the action that raised it and NOT its caller, which gets a testable null
     if ruler.refused {
         clearRefusal(result);

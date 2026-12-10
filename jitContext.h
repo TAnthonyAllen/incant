@@ -882,6 +882,9 @@ static int        gChanPendData  = 0;
 static GroupBody *gChanStkBody[GCHAN_DEPTH];
 static GroupItem *gChanStkGroup[GCHAN_DEPTH];
 static int        gChanStkData[GCHAN_DEPTH];
+// lastREF rides the same bracket: what it held at the push, written back at the pop (a compiled call leaves nothing behind; Tony, 2026-12-10 09:29)
+static GroupItem *gChanStkRef[GCHAN_DEPTH];
+static int        gChanStkRefData[GCHAN_DEPTH];
 static int        gChanStkTop = 0;
 
 // ⚠ THE CHANNEL'S DAILY INSTRUMENT MOVED OUT, 2026-09-04. gChanBinds/gChanSame

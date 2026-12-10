@@ -1,0 +1,51 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(PutBackT);
+define
+    pbOther="o";
+    pbSolo="s";
+    it1;
+    pbEcho code={ return 9; };
+    pbRule isRule NumbeR code={ cerr "PB-R bare taG in a rule's action" taG:; lastRefOf("R-inRule"); return *actionLabel; };
+    pbRun code={
+        pbRule("42");
+        lastRefOf("R-afterRule");
+        };
+    pbNew=(pbEcho(pbOther); lastRefOf("N-afterCall"); cerr "PB-N before":; print . pbOther:;#);
+    ;
+search PutBackT Utilities UnitTests list;
+lastRefOf("T-before");
+pbEcho(pbOther);
+lastRefOf("T-afterCall");
+pbRun(pbSolo);
+lastRefOf("T-afterRun");
+cerr "PB-T before":;
+print taG:;
+cerr "PB-T ran on":;
+it1 = FILe(pbNew);
+lastRefOf("T-afterFile");
+cerr "PUTBACKT SENTINEL":;
+stop();
+
+putBackT -- SEQ 863 (Tony's five rulings of 2026-12-10; lastREF step 1): A CALL PUTS lastREF BACK.
+Run alone; pop.sh reads the lines by name. lastRefOf("label") is the report verb (measure.twk): LASTREF <label> <tag held, or (null)>.
+
+  T-before, T-afterCall, T-afterRun, T-afterFile   at this file's top level lastREF holds nothing, before a call and after one:
+        an action called with an argument, an action that fires a rule, and a string run through FILe (the new road).
+        Before the put-back T-afterCall read pbOther and T-afterRun read pbSolo.
+  R-inRule       in a rule's coded action lastREF is the label the rule fired on (ruling b); the bare taG beside it reads the same tag.
+  R-afterRule    back in the action that fired the rule, lastREF is that action's own argument again (pbSolo).
+  PB-T           a bare accessor at the top level refuses by name (ruling a), and the next statement runs.
+  N-afterCall    on the new road, a top-level statement after a call: lastREF holds nothing.
+  PB-N           on the new road a `.` with nothing on its left at the top level refuses by the same line; the refusal ends that
+                 string's run, and the file's next statement (T-afterFile) runs.
+                 (A bare taG on the new road does not read lastREF yet: that is step 2.)
+H7 (pop.sh's comment carries the run): the put-back out of runAction, and T-afterCall, T-afterRun and N-afterCall name a field again.

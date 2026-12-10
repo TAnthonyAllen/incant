@@ -363,6 +363,16 @@ use target
 }
 
 
+// refuseTopBare a bare accessor, or a . with nothing on its left, read where lastREF holds nothing -- a file's top level, since a call puts lastREF back -- refuses by name (Tony, 2026-12-10, ruling a)
+extern GroupItem refuseTopBare(GroupItem name)
+{
+    -%
+    static char why[256];
+    ::snprintf(why,sizeof(why),"a bare accessor at a file's top level has no field to read; write the field: x.%s",name ? name->groupBody->tag : "taG");
+    return ::refuse(name,why);
+    %-
+}
+
 // opDot the . operator: the field a dot expression names -- a groupField accessor read off target, or target's component of that tag; local fields are ignored
 extern GroupItem opDot(GroupItem argument,GroupItem target)
 {
@@ -378,7 +388,8 @@ use argument
     if !argument
         if lastREF {
             argument = target;
-            target = lastREF.group; }
+            target = lastREF.group;
+            if !target  return refuseTopBare(argument); }
         else    cerr "opDot: lastREF not set":;
     // what arrived on the right, and whether it is a groupField
     measureDotOperands(argument,target);
@@ -1706,7 +1717,14 @@ extern GroupItem refuseTopSignal(GroupItem stmt)
 GroupRules  ruler = groupRules;
 GroupItem   result;
     ruler.branchKind = 0;
-    -% if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) result = ::testOP(stmt); %-
+    // topHoldsNothing this run IS a file's top level on the new road: lastREF holds nothing for it (the rule's action it runs in holds its label), and is written back after (Tony, 2026-12-10, ruling a)
+    -%
+    if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) {
+        GroupBody *topRef = ruler->lastREF->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
+        topRef->gGroup = 0;
+        result = ::testOP(stmt);
+        topRef->gGroup = topGroup; topRef->flags.data = topData; }
+    %-
     if ruler.branchKind == 1    cerr "REFUSED break -- at the top level there is no loop or block to end":;
     or ruler.branchKind == 2    cerr "REFUSED continue -- at the top level there is no loop or block to end":;
     or ruler.branchKind == 3    cerr "REFUSED return -- at the top level there is no loop or block to end":;
