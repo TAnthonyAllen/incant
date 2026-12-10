@@ -59,3 +59,12 @@ NEXT: OPEN -- it needs a ruling before a build. What would say:
       is a design, not a one-line cure. Not a recommendation: a guess at the shape.
   Taken: no REMOVED line for droKeep and droAct, entries 3, droKeep reads the old value, droAct (the old body) runs
       twice. Not taken (today): the PIN line.
+
+RETIRED 2026-12-10 (SEQ 864, branch define-keep-old), BY MAPPING, after Tony's ruling of 2026-12-10 09:59 (the old definition stays):
+    droKeep (a value entry, refused by the retired argument)  -> pop.sh defineKeepT DK-1
+    droAct (an action, the old body still runs)               -> defineKeepT DK-2
+    droEmpty, the control (the emptied text keeps the value)  -> defineKeepT DK-8 (and defineRefuseT DR-3)
+    no REMOVED line, entries 3                                -> the REMOVED count and the listing in each of those rows
+NEXT: REMEDY -- BEHAVIOUR. An entry already defined is copied when a define line begins on it and put back if the line refuses
+(defineKeep, ruleActions.rtn, called by aCTionTraiT and by aCTionDefinE's boundary). Taken: KEPT lines, entries 3, the old value,
+the old body twice. Not taken: the PIN line above.
