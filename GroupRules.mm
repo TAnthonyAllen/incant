@@ -4827,6 +4827,8 @@ extern "C" void jitChanPopRT()
 	
 	if ( gChanStkTop > 0 ) {
 	gChanStkTop--;
+	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup     = gChanStkRef[gChanStkTop];
+	GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = gChanStkRefData[gChanStkTop];
 	if ( gChanStkBody[gChanStkTop] ) {
 	gChanStkBody[gChanStkTop]->gGroup     = gChanStkGroup[gChanStkTop];
 	gChanStkBody[gChanStkTop]->flags.data = gChanStkData[gChanStkTop];
@@ -4842,10 +4844,15 @@ extern "C" void jitChanPopRT()
 extern "C" void jitChanPushRT()
 {
 	
+	GroupItem *chRef = GroupControl::groupController->groupRules->lastREF;
 	if ( gChanStkTop < GCHAN_DEPTH ) {
 	gChanStkBody[gChanStkTop]  = gChanPendBody;
 	gChanStkGroup[gChanStkTop] = gChanPendGroup;
 	gChanStkData[gChanStkTop]  = gChanPendData;
+	// lastRefAtCall a compiled call sets lastREF to the argument just bound, as runAction does; what it held is kept for the pop. A call with no argument binds nothing and leaves lastREF as it is
+	gChanStkRef[gChanStkTop]     = chRef->groupBody->gGroup;
+	gChanStkRefData[gChanStkTop] = chRef->groupBody->flags.data;
+	if ( gChanPendBody && gChanPendBody->gGroup ) chRef->setGroup(gChanPendBody->gGroup);
 	gChanStkTop++;
 	}
 	gChanPendBody = 0; gChanPendGroup = 0; gChanPendData = 0;
