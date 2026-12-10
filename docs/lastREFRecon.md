@@ -93,3 +93,12 @@ Each step is its own buy. Steps 1 and 2 do not depend on each other; 1 is the en
 - (c) The seven rows: the three lastRefT pins move to the walked member (they then say what the ruling says); PX-49 and PX-50 become refusals; JC is looked into first.
 - (d) Whether naming lastREF inside an action stays lawful (question 4).
 - (e) The order: step 1 first, as proposed, or step 2 first since it is what his respelled kantClearWalked needs.
+
+**RULED (Tony, 2026-12-10, 08:49 to 09:00, one at a time; as taken down in `IncantForms/WorkingOn/parked`, lastREF, TONY'S FIVE RULINGS):**
+- (a) At a file's top level a bare accessor REFUSES BY NAME (no warning channel exists yet; if one is built, this may move to it). Shape: `REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG`.
+- (b) In a rule's action lastREF is the label it fired on (actionLabel), as any action's is its argument on entry; a bare taG there reads the label's tag.
+- (c) lastRefT X, Y, Z are re-pinned to the walked member; prefixOpT PX-49 and PX-50 become refusals by name, as (a); the jit ladder's JC is looked into and reported before any buy.
+- (d) Naming lastREF stays lawful inside an action, as the local's name (as argument is); at a file's top level the name refuses by name, as (a). The foot pairs (kgKeep, kjKeep) and the door's saves go in step 1.
+- (e) Step 1 (a call puts lastREF back, the engine) before step 2 (the new road's bare accessor reads lastREF, kant).
+
+None is built.

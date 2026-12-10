@@ -35,6 +35,40 @@ lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 
    (a) 08:49: at a file's top level a bare accessor REFUSES BY NAME (no warning channel exists yet; if one is
        built, this may move to it). Shape: REFUSED taG -- a bare accessor at a file's top level has no field
        to read; write the field: x.taG
+   (b) 08:54: in a rule's action lastREF is the label it fired on (actionLabel), as any action's is its argument
+       on entry; a bare taG there reads the label's tag.
+   (c) 08:56: the seven rows: lastRefT X, Y, Z re-pinned to the walked member (what the ruling says); prefixOpT
+       PX-49 and PX-50 become refusals by name (as (a)); the jit ladder's JC is looked into by Clod and reported
+       before any buy.
+   (d) 08:59: naming lastREF stays lawful inside an action, as the local's name (as argument is); at a file's top
+       level the name refuses by name, as (a). The foot pairs (kgKeep, kjKeep) and the door's saves go in step 1.
+   (e) 09:00: step 1 (a call puts lastREF back, the engine) before step 2 (the new road's bare accessor reads
+       lastREF, kant). Timing (Clay's, not objected to): after this morning's read-only step 0 of kantGrammar on
+       its own grammar. ALL FIVE GIVEN.
+   PARKED FOR THE FORMS AFTERNOON: fixit defineRefusalRemovesOld (SEQ 861) -- Clay's lean: a refused redefine keeps
+       the old entry, for every refusal, as the emptied text already does.
+DRAFT, HOLD (behind GO 1, step 0's report; NOT a go until Tony says yes in chat): lastREF STEP 1, A CALL PUTS lastREF
+   BACK (kant topic; the engine). SEQ assigned by Clod. Branch lastref-putback; it STOPS for Tony's buy.
+   Tony's rulings 2026-12-10 08:49 to 09:00 (above, a to e); the measure is docs/lastREFRecon.md, item 6.
+   JC FIRST, READ-ONLY (ruling c): the jit ladder's JC rows went red under the put-back. Find why the old jit's
+      walk (jitDfProbe) leans on the leak and report it plainly; if its cure is not a respell of the probe, STOP
+      there for a ruling before building anything.
+   THE CHANGE: runAction (GroupActions.rtn) keeps what lastREF held at entry and writes it back at its exit, as
+      measured. In the same stroke: the foot pairs kgKeep (incant/kantGrammar) and kjKeep (incant/kantJitter) and
+      the kantJit door's lastREF save and restore go (ruling d).
+   THE TOP LEVEL (ruling a): a bare accessor at a file's top level refuses by name, shape
+      REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG
+      The same for naming lastREF itself there (ruling d), and a `.` or `:.` with nothing on its left there.
+      If this is not small on top of the put-back, build the put-back alone and say so; the refusal is then its
+      own order.
+   A RULE'S ACTION (ruling b): lastREF is the label it fired on. Say where a rule's coded action bound directly
+      (processAction, not runAction) gets it; if that is not a line or two, report it and leave it for its own order.
+   THE ROWS (ruling c): lastRefT X, Y, Z re-pinned by sentence to the walked member; prefixOpT PX-49, PX-50 to the
+      refusal by name; JC as its look finds. New rows: the top-level refusal; a rule's action reading its label;
+      nothing left behind after a call, both roads. H7: the put-back out, the rows red.
+   GRAMMAR: none expected; it must hold wherever an action runs: top level call, action body, form.
+   The full checklist on the branch against the bank. End with your PAUSE / CONTINUE call.
+
 HANDOFF, Clay to Clay, 2026-12-09 16:45, at the afternoon shutdown (replaces the note of 11:15, read and done).
    SEALED TODAY, five strokes, no fleet row moved that was not meant to: 589 (group 11: ALL 39 MARKED, full monty
    step 3 done), 590 (query-repair), 591 (assign-text: F-169 cured at the root, three lines, the old road's
