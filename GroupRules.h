@@ -185,6 +185,7 @@ extern "C" void debugRuleNamed(char *name);
 extern "C" void debugText(GroupItem *debugStuff, int flag);
 extern "C" int declareRuleOp(GroupItem *host, GroupItem *item);
 extern "C" int defineKeep(GroupItem *field, int what);
+extern "C" int defineMark(GroupItem *source, int what, char *whichFile);
 extern "C" GroupItem *definersOf(GroupItem *input);
 extern "C" void dispatcher(void *stuff);
 extern "C" GroupItem *displayFill(GroupItem *field);

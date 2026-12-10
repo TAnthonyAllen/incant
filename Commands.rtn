@@ -527,9 +527,11 @@ extern GroupItem popInputField(GroupItem input)
         int leaked = r->defining != (int)wasDef->getCount();
         r->defining = (int)wasDef->getCount();
         r->lastIndent = (int)wasInd->getCount();
+        //  notEnded a define whose closing ; never came is not ended either, though endDef turned defining off (ruling 4, 2026-12-09)
+        if ( !::getenv("DEFINE_RANOUT_STAYS") && ::defineMark(pushed,leaked ? 5 : 2,0) ) leaked = 1;
         if ( leaked ) ::defineKeep(0,4);
         if ( leaked )
-            ::refuse(pushed,(char*)"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
+            ::refuse(pushed,(char*)"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
         }
     }
     %-
@@ -582,6 +584,9 @@ GroupItem   target  = item.fLAG ? item.parent : item;
                         // condition on by default, off if entered as condition?
             case 'd':   deferred        = true;
             case 'D':   defining        = !defining;
+                        // notEnded the define's begin and its endDef are noted: endDef fires before the closing ; is asked for (ruleActions defineMark)
+                        if defining     defineMark(null,1,null);
+                        else            defineMark(null,0,null);
                         if !defining    lastIndent = 0;
             case 'e':   print "Exiting parse":;
                         exit(0);

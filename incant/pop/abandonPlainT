@@ -1,0 +1,10 @@
+Start();
+include(utilities);
+cerr "AP-1 the line before RAN":;
+cerr "a text with no closing quote ;
+cerr "AP-2 the line after RAN -- it should not have":;
+stop();
+
+abandonPlainT -- a file abandoned with NO define open (a quote that never closes, at statement level): the plain
+ABANDONED line, "the parse STOPPED with input left over". truncT and truncLitT pinned that wording until SEQ 865; both
+abandon inside a define, so they now read the define line, and this file keeps the plain one pinned.

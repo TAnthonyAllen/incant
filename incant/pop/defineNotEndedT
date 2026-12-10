@@ -1,0 +1,137 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    defineNotEndedGood File='incant/pop/defineNotEndedGood';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests list;
+registry(DefineNotEndedT);
+define
+    neBase=(define
+    neOld = "the old value";
+    ;
+#);
+    neRow4=(define
+    neOld = "a new value"
+    ;
+#);
+    neRow6=(define
+    neOld = "a new value";
+    neNew = "fresh";
+#);
+    neRow8first=(define
+    = "nameless";
+    neNew = "fresh";
+    ;
+#);
+    neRow8later=(define
+    neOld = "a new value";
+    = "nameless";
+    neNew = "fresh";
+    ;
+#);
+    neGood=(define
+    neOld = "a good new value";
+    neNew = "fresh, by a good define";
+    ;
+#);
+    neRow = "NE-0";
+    nePush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    neDrive code={ StatemenT(argument); };
+    neKant code={ it1 = FILe(argument); };
+    neSay code={
+        cerr neRow "holds" argument.listLengtH:;
+        for nsE in argument;
+            nsT := *nsE.taG;
+            nsX = "none";
+            nsX = *nsE.texT;
+            cerr neRow "FIELD" nsT "[" nsX "]":;
+        };
+    ;
+registry(NePractice);
+search DefineNotEndedT NePractice;
+nePush(neBase);
+cerr "NE BLOCK 1":;
+nePush(neRow4);
+neRow = "NE-1"; neSay(NePractice);
+cerr "NE BLOCK 2":;
+nePush(neRow6);
+neRow = "NE-2"; neSay(NePractice);
+cerr "NE BLOCK 3":;
+nePush(neRow8first);
+neRow = "NE-3"; neSay(NePractice);
+cerr "NE BLOCK 4":;
+nePush(neRow8later);
+neRow = "NE-4"; neSay(NePractice);
+cerr "NE BLOCK 5":;
+neDrive(neRow4);
+neRow = "NE-5"; neSay(NePractice);
+cerr "NE BLOCK 6":;
+neDrive(neRow6);
+neRow = "NE-6"; neSay(NePractice);
+cerr "NE BLOCK 7":;
+neDrive(neRow8later);
+neRow = "NE-7"; neSay(NePractice);
+cerr "NE BLOCK 8":;
+neKant(neRow4);
+neRow = "NE-8"; neSay(NePractice);
+cerr "NE BLOCK 9":;
+neKant(neRow6);
+neRow = "NE-9"; neSay(NePractice);
+cerr "NE BLOCK 10":;
+neKant(neRow8later);
+neRow = "NE-10"; neSay(NePractice);
+cerr "NE BLOCK 11":;
+nePush(neGood);
+neRow = "NE-11"; neSay(NePractice);
+cerr "NE BLOCK 12":;
+neDrive(neBase);
+include(defineNotEndedGood);
+neRow = "NE-12"; neSay(NePractice);
+cerr "NE BLOCK 13":;
+define
+    neOld = "a new value, in the file";
+    = "nameless";
+    neLate = "an assignment now, not an entry";
+    ;
+cerr "NE-13 the file went on after the nameless entry":;
+neRow = "NE-13"; neSay(NePractice);
+cerr "NE BLOCK 14":;
+define
+    neOld = "a good value, in the file";
+    ;
+neRow = "NE-14"; neSay(NePractice);
+cerr "NE BLOCK 15":;
+neDrive(neRow8first);
+neRow = "NE-15"; neSay(NePractice);
+cerr "NE BLOCK 16":;
+cerr "DEFINENOTENDEDT SENTINEL":;
+stop();
+
+defineNotEndedT -- a define that did not end (Tony, ruling 4 of 2026-12-09, and 2026-12-10 15:38; SEQ 865).
+The define rule turns defining off at endDef, BEFORE its closing ; is asked for, so a define that ran out of text looked
+ended: its entries stayed defined and nothing was said. Now it is refused by the text's name and defines nothing: an entry
+already defined is KEPT as it was, a new name is REMOVED.
+    neBase       defines neOld = "the old value" (the entry already defined, for every row).
+    NE-1..NE-4   pushed: row 4 (the ; after the value left off, so the one ; ends the entry and the define has none),
+                 row 6 (the closing ; line left off), row 8 with the name left off the first entry, and off a later one.
+    NE-5..NE-7   driven (StatemenT(text)): row 4, row 6, and the name off a later entry.
+    NE-8..NE-10  rows 4, 6 and 8-later through kantGrammar's FILe, called from an action. (The stray "REFUSED =" lines are
+                 FILe's own, as before.)
+    NE-11        a good define right after, pushed: it defines.
+    NE-12        a good define in an included file: nothing is said, it defines (the control for the file road).
+    NE-13        IN THE FILE, the name left off a later entry: the file goes on (the nameless line and the lines after
+                 it are read as statements), so it is said where the define ran out, with the line the define begins on.
+    NE-14        a good define in the file right after.
+    NE-15        driven, the name left off the FIRST entry. LAST ON PURPOSE: with kantGrammar loaded, a driven define
+                 whose first entry has no name leaves the run unable to define anything afterwards (seen at SEQ 865, the
+                 same with DEFINE_MARK_OFF, so older than this stroke; not chased).
+The files that are ABANDONED each need their own run: defineNotEndedF4, F6, F8 and defineNotEndedI (with ...Incl).

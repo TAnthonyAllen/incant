@@ -304,8 +304,12 @@ use ruler
     ruler.branchKind    = branchSave;
     // openDefineSaid a define the message left open is refused by name, as popInputField refuses one (fixit defineNoNameAbandons): until now the drive put defining back and said nothing
     // keepOld an entry the open define had begun to write on is put back as it was (Tony, 2026-12-10)
+    // notEnded a define whose closing ; never came is not ended either (ruling 4, 2026-12-09; ruleActions defineMark)
+    if field && field.data {
+        if openDefine                   defineMark(field,5,null);
+        or defineMark(field,2,null)     openDefine = 1; }
     if openDefine   defineKeep(null,4);
-    if openDefine   return refuse(field,"a define in it did not end -- one of its entries is not a definition (is its name left off?), so that entry and what follows it in the define were not defined");
+    if openDefine   return refuse(field,"a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined");
     return result;
 }
 

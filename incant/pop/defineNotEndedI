@@ -1,0 +1,18 @@
+Start();
+include(utilities);
+registry(fILEs);
+define
+    defineNotEndedIncl File='incant/pop/defineNotEndedIncl';
+    ;
+registry(NeFile);
+define
+    nfOld = "the old value";
+    ;
+search NeFile Utilities;
+cerr "NF-1 the line before the include RAN":;
+include(defineNotEndedIncl);
+cerr "NF-2 the line after it RAN -- it should not have":;
+stop();
+
+defineNotEndedI -- a define that did not end, in an INCLUDED file (a form is read so): the line names the included file
+and the line the define begins on IN THAT FILE. See defineNotEndedT.

@@ -6104,7 +6104,9 @@ for _f in truncT truncLitT; do
         echo "  FAIL  $_f $pfx-2 ran $_n times -- the file was NOT truncated, so this fixture"
         echo "        is measuring nothing and the report below is about something else"; fail=1
     fi
-    if grep -qF "ABANDONED incant/pop/$_f -- the parse STOPPED with input left over" "$T/$_f.e"; then
+    #  RE-PINNED SEQ 865 (a define that did not end): both files abandon INSIDE a define, so the line now says a define was open and
+    #  where to look. The plain "the parse STOPPED with input left over" wording is pinned by abandonPlainT, which has no define open.
+    if grep -qF "ABANDONED incant/pop/$_f -- A DEFINE WAS LEFT OPEN. Look in incant/pop/$_f at the define that begins on line" "$T/$_f.e"; then
         echo "  ok    $_f $pfx-3 the abandonment is NAMED, with the file"; green=$((green+1))
     else
         echo "  FAIL  $_f $pfx-3 the file was abandoned SILENTLY. Actual:"
@@ -9216,6 +9218,59 @@ kindRow "defineKeepT DK-17 a good redefine at the foot: the kept entry takes a n
 kindRow "defineKeepT DK-18 a rule, and it matches" "$(_dk 18)" "dkRule parts 3|dkRule matches [ab]|"
 kindRow "defineKeepT DK-19 four refusals on the rule (op=, a := attribute, a % after a value, the argument with a new term): KEPT four times, nothing REMOVED / the same parts, and it still matches" "$(_dkB 19 '^REFUSED dkRule') $(_dkB 19 '^KEPT dkRule in DkKeepRules') $(_dkB 19 '^REMOVED') $(_dk 19)" "4 4 0 dkRule parts 3|dkRule matches [ab]|holds 1|dkRule [ dkRule ] parts 3|"
 kindRow "defineKeepT the run says REFUSED 25 times, KEPT 19, REMOVED once (the new name), NOT ADDED once, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *KEPT' "$T/dk.e" | tr -d ' ') $(grep -c '^ *REMOVED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *NOT ADDED' "$T/dk.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dk.e" | tr -d ' ')" "25 19 1 1 0"
+#  ---- defineNotEndedT: A DEFINE THAT DID NOT END (Tony, ruling 4 of 2026-12-09, and 2026-12-10 15:38; SEQ 865) ----
+#  The define rule turns defining off at endDef, BEFORE its closing ; is asked for, so a define that ran out of text looked ended: rows 4
+#  (the ; after the value left off) and 6 (the closing ; line left off) defined their entries and said nothing, and row 8 was refused only
+#  when the name was off the FIRST entry. Now (ruleActions defineMark): pushed, driven and through FILe it is refused by the text's name and
+#  defines nothing (an entry already defined is KEPT, a new name REMOVED); in a file the ABANDONED line says a define was open and where to
+#  look: the file, the line the define begins on, the entry it stopped at. NE-15 is last on purpose (the fixture says why).
+#  H7 (DEFINE_MARK_OFF, the control switch: no define is noted, so one that ran out reads as ended, as before): the _off rows below pin
+#  what the same fixtures read with it set; they differ from the rows above them, so each row above is red without the mechanism.
+_ne () { sed 's/^ *//; s/ *$//' "$1" | grep "^NE-$2 " | sed "s/^NE-$2 //; s/^FIELD //" | tr '\n' '|'; }
+_neB () { sed 's/^ *//; s/ *$//' "$1" | awk -v a="NE BLOCK $2" -v b="NE BLOCK $(($2 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$3" | tr -d ' '; }
+_neOld="holds 1|neOld [ the old value ]|"
+_neK='^KEPT neOld in NePractice'
+_neR='^REMOVED neNew from NePractice'
+_neW=' -- a define in it did not end -- it was still waiting for its closing ; when the text ended'
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineNotEndedT)" > "$T/ne" 2> "$T/ne.e"; _nex=$?
+kindRow "defineNotEndedT runs" "$_nex" "0"
+sentinel "defineNotEndedT sentinel" "$T/ne.e" "DEFINENOTENDEDT SENTINEL"
+kindRow "defineNotEndedT NE-1 pushed, the ; after the value left off: refused by name, neOld KEPT / as it was" "$(_neB "$T/ne.e" 1 "^REFUSED neRow4$_neW") $(_neB "$T/ne.e" 1 "$_neK") $(_ne "$T/ne.e" 1)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-2 pushed, the closing ; line left off: refused by name, neOld KEPT, the new name REMOVED / as it was" "$(_neB "$T/ne.e" 2 "^REFUSED neRow6$_neW") $(_neB "$T/ne.e" 2 "$_neK") $(_neB "$T/ne.e" 2 "$_neR") $(_ne "$T/ne.e" 2)" "1 1 1 $_neOld"
+kindRow "defineNotEndedT NE-3 pushed, the name off the first entry: refused by name (as before, the new wording) / as it was" "$(_neB "$T/ne.e" 3 "^REFUSED neRow8first$_neW") $(_ne "$T/ne.e" 3)" "1 $_neOld"
+kindRow "defineNotEndedT NE-4 pushed, the name off a later entry: refused by name, neOld KEPT / as it was" "$(_neB "$T/ne.e" 4 "^REFUSED neRow8later$_neW") $(_neB "$T/ne.e" 4 "$_neK") $(_ne "$T/ne.e" 4)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-5 driven, the ; after the value left off: refused by name, KEPT / as it was" "$(_neB "$T/ne.e" 5 "^REFUSED neRow4$_neW") $(_neB "$T/ne.e" 5 "$_neK") $(_ne "$T/ne.e" 5)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-6 driven, the closing ; line left off: refused by name, KEPT, REMOVED / as it was" "$(_neB "$T/ne.e" 6 "^REFUSED neRow6$_neW") $(_neB "$T/ne.e" 6 "$_neK") $(_neB "$T/ne.e" 6 "$_neR") $(_ne "$T/ne.e" 6)" "1 1 1 $_neOld"
+kindRow "defineNotEndedT NE-7 driven, the name off a later entry: refused by name, KEPT / as it was" "$(_neB "$T/ne.e" 7 "^REFUSED neRow8later$_neW") $(_neB "$T/ne.e" 7 "$_neK") $(_ne "$T/ne.e" 7)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-8 through FILe, the ; after the value left off: refused by name, KEPT / as it was" "$(_neB "$T/ne.e" 8 "^REFUSED neRow4$_neW") $(_neB "$T/ne.e" 8 "$_neK") $(_ne "$T/ne.e" 8)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-9 through FILe, the closing ; line left off: refused by name, KEPT, REMOVED / as it was" "$(_neB "$T/ne.e" 9 "^REFUSED neRow6$_neW") $(_neB "$T/ne.e" 9 "$_neK") $(_neB "$T/ne.e" 9 "$_neR") $(_ne "$T/ne.e" 9)" "1 1 1 $_neOld"
+kindRow "defineNotEndedT NE-10 through FILe, the name off a later entry: refused by name, KEPT / as it was" "$(_neB "$T/ne.e" 10 "^REFUSED neRow8later$_neW") $(_neB "$T/ne.e" 10 "$_neK") $(_ne "$T/ne.e" 10)" "1 1 $_neOld"
+kindRow "defineNotEndedT NE-11 A GOOD DEFINE RIGHT AFTER, pushed: nothing refused, nothing KEPT, it defines both" "$(_neB "$T/ne.e" 11 '^REFUSED\|^KEPT\|^REMOVED') $(_ne "$T/ne.e" 11)" "0 holds 2|neNew [ fresh, by a good define ]|neOld [ a good new value ]|"
+kindRow "defineNotEndedT NE-12 a good define in an included file: nothing said, it defines (the file road's control)" "$(_neB "$T/ne.e" 12 '^REFUSED\|^KEPT\|^REMOVED') $(_ne "$T/ne.e" 12)" "0 holds 3|neIncluded [ by a good define in an included file ]|neNew [ fresh, by a good define ]|neOld [ the old value ]|"
+kindRow "defineNotEndedT NE-13 IN THE FILE, the name off a later entry, and the file goes on: said where it ran out, with the define's own line (100) and the entry it stopped at; neOld KEPT / the file went on, as it was" "$(_neB "$T/ne.e" 13 '^REFUSED incant/pop/defineNotEndedT -- a define in it did not end -- look at the define that begins on line 100: it stopped after its entry neOld, still waiting for its closing ;') $(_neB "$T/ne.e" 13 "$_neK") $(_ne "$T/ne.e" 13)" "1 1 the file went on after the nameless entry|holds 3|neIncluded [ by a good define in an included file ]|neNew [ fresh, by a good define ]|neOld [ the old value ]|"
+kindRow "defineNotEndedT NE-13 the define's line is the true one: line 100 of the fixture is that define" "$(sed -n 100p "$(ip defineNotEndedT)")" "define"
+kindRow "defineNotEndedT NE-14 a good define in the file right after: nothing said, it defines" "$(_neB "$T/ne.e" 14 '^REFUSED\|^KEPT\|^REMOVED') $(_ne "$T/ne.e" 14)" "0 holds 3|neIncluded [ by a good define in an included file ]|neNew [ fresh, by a good define ]|neOld [ a good value, in the file ]|"
+kindRow "defineNotEndedT NE-15 driven, the name off the first entry: refused by name / nothing moved" "$(_neB "$T/ne.e" 15 "^REFUSED neRow8first$_neW") $(_ne "$T/ne.e" 15)" "1 holds 3|neIncluded [ by a good define in an included file ]|neNew [ fresh, by a good define ]|neOld [ a good value, in the file ]|"
+kindRow "defineNotEndedT the run is never ABANDONED" "$(grep -c '^ *ABANDONED' "$T/ne.e" | tr -d ' ')" "0"
+DEFINE_MARK_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineNotEndedT)" > "$T/neo" 2> "$T/neo.e"
+kindRow "defineNotEndedT H7 (DEFINE_MARK_OFF): rows 4 and 6 pushed are NOT refused and the entries are defined, as before the stroke" "$(_neB "$T/neo.e" 1 '^REFUSED') $(_ne "$T/neo.e" 1) $(_neB "$T/neo.e" 2 '^REFUSED') $(_ne "$T/neo.e" 2)" "0 holds 1|neOld [ a new value ]| 0 holds 2|neNew [ fresh ]|neOld [ a new value ]|"
+kindRow "defineNotEndedT H7 (DEFINE_MARK_OFF): in the file, the name off a later entry says nothing of the define and leaves the new value" "$(_neB "$T/neo.e" 13 'a define in it did not end') $(_ne "$T/neo.e" 13 | sed 's/.*neOld/neOld/')" "0 neOld [ a new value, in the file ]|"
+#  THE FILES THAT ARE ABANDONED, each its own run. The line is read whole: the file, the define's own line, the entry it stopped at.
+_nfA () { grep '^ABANDONED' "$T/$1.e" | sed 's/ *$//'; }
+_nfTail='. A ; is left off (after a value, or the closing ; line of the define), or an entry there is not a definition (is its name left off?). Everything from there on was NEVER PARSED. The exit status is still 0.'
+for _f in defineNotEndedF4 defineNotEndedF6 defineNotEndedF8 defineNotEndedI abandonPlainT; do
+    perl -e 'alarm 30; exec @ARGV' "$B" "$(ip $_f)" > "$T/$_f.o" 2> "$T/$_f.e"; kindRow "$_f runs (exit 0: an abandoned file is silent to the shell)" "$?" "0"
+done
+kindRow "defineNotEndedF4 IN A FILE, the ; after the value left off: the line before ran, the line after did not / ABANDONED says a define was open, the file, line 9, the entry nfOld" "$(grep -c '^NF-1 ' "$T/defineNotEndedF4.e") $(grep -c '^NF-2 ' "$T/defineNotEndedF4.e") / $(_nfA defineNotEndedF4)" "1 0 / ABANDONED incant/pop/defineNotEndedF4 -- A DEFINE WAS LEFT OPEN. Look in incant/pop/defineNotEndedF4 at the define that begins on line 9: it stopped after its entry nfOld$_nfTail"
+kindRow "defineNotEndedF4 nothing in that define was defined: refused by the file's name, nfOld KEPT" "$(grep -c '^REFUSED incant/pop/defineNotEndedF4 -- a define in it did not end -- look at the define that begins on line 9: it stopped after its entry nfOld' "$T/defineNotEndedF4.e") $(grep -c '^KEPT nfOld in NeFile' "$T/defineNotEndedF4.e")" "1 1"
+kindRow "defineNotEndedF6 IN A FILE, the closing ; line left off: ABANDONED says the file, line 9, the entry nfNew / nfOld KEPT, nfNew REMOVED" "$(grep -c '^NF-1 ' "$T/defineNotEndedF6.e") $(grep -c '^NF-2 ' "$T/defineNotEndedF6.e") / $(_nfA defineNotEndedF6) / $(grep -c '^KEPT nfOld in NeFile' "$T/defineNotEndedF6.e") $(grep -c '^REMOVED nfNew from NeFile' "$T/defineNotEndedF6.e")" "1 0 / ABANDONED incant/pop/defineNotEndedF6 -- A DEFINE WAS LEFT OPEN. Look in incant/pop/defineNotEndedF6 at the define that begins on line 9: it stopped after its entry nfNew$_nfTail / 1 1"
+kindRow "defineNotEndedF8 IN A FILE, the name off the first entry: ABANDONED says the file, line 9, and that no entry was done" "$(grep -c '^NF-1 ' "$T/defineNotEndedF8.e") $(grep -c '^NF-2 ' "$T/defineNotEndedF8.e") / $(_nfA defineNotEndedF8)" "1 0 / ABANDONED incant/pop/defineNotEndedF8 -- A DEFINE WAS LEFT OPEN. Look in incant/pop/defineNotEndedF8 at the define that begins on line 9: it stopped before its first entry was done$_nfTail"
+kindRow "defineNotEndedF4 F6 F8: line 9 of each file is its define" "$(sed -n 9p "$(ip defineNotEndedF4)")$(sed -n 9p "$(ip defineNotEndedF6)")$(sed -n 9p "$(ip defineNotEndedF8)")" "definedefinedefine"
+kindRow "defineNotEndedI IN AN INCLUDED FILE (a form is read so): ABANDONED names the run's file, then the INCLUDED file and the define's line IN IT (3), and the entry" "$(grep -c '^NI-1 ' "$T/defineNotEndedI.e") $(grep -c '^NI-2 \|^NF-2 ' "$T/defineNotEndedI.e") / $(_nfA defineNotEndedI)" "1 0 / ABANDONED incant/pop/defineNotEndedI -- A DEFINE WAS LEFT OPEN. Look in defineNotEndedIncl at the define that begins on line 3: it stopped after its entry nfNew$_nfTail"
+kindRow "defineNotEndedI line 3 of the included file is its define" "$(sed -n 3p "$(ip defineNotEndedIncl)")" "define"
+kindRow "abandonPlainT NO DEFINE OPEN: the plain ABANDONED line, as before (truncT and truncLitT pinned it until SEQ 865)" "$(grep -c '^AP-1 ' "$T/abandonPlainT.e") $(grep -c '^AP-2 ' "$T/abandonPlainT.e") $(grep -c '^ABANDONED incant/pop/abandonPlainT -- the parse STOPPED with input left over' "$T/abandonPlainT.e") $(grep -c 'A DEFINE WAS LEFT OPEN' "$T/abandonPlainT.e")" "1 0 1 0"
+DEFINE_MARK_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineNotEndedF6)" > "$T/nfo.o" 2> "$T/nfo.e"
+kindRow "defineNotEndedF6 H7 (DEFINE_MARK_OFF): the plain ABANDONED line, no word of a define, nothing KEPT" "$(grep -c '^ABANDONED incant/pop/defineNotEndedF6 -- the parse STOPPED' "$T/nfo.e") $(grep -c 'A DEFINE WAS LEFT OPEN\|^KEPT\|did not end' "$T/nfo.e")" "1 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
