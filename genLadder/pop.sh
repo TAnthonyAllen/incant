@@ -1040,6 +1040,24 @@ _ofeq "kgOwnT KO-4 no body names the old working fields: live lines of kantGramm
 fi
 
 #  ============================================================================
+#  ⚑ exitStatus -- SEQ 868 (Tony's rulings of 2026-12-11 10:28 to 10:31; docs/exitStatusRecon.md), stroke 1 of 2: A RUN THAT ENDS ABANDONED EXITS 3.
+#  0 is a clean run, 2 could not open the file (unchanged), 3 the run was abandoned part way. A refusal alone is STILL 0: exit 4 is stroke 2,
+#  and EX-3's want turns to 4 then. Four runs, each by exit and by what it said; the ABANDONED line's last sentence names the status.
+#  H7 (run SEQ 868): on trunk's binary, before the change, EX-1 reads [0 1 0] and EX-5 reads [0 1]; both red.
+_exP='Start();\ninclude(utilities);\nsearch reset stack Grokking;\ncerr "EX BEFORE":;\n'
+printf "${_exP}"'.5\ncerr "EX AFTER":;\nstop();\n' > "$T/ex1.k"
+printf "${_exP}"'cerr "EX AFTER":;\nstop();\n' > "$T/ex2.k"
+printf "${_exP}"'cerr "EX" taG:;\nstop();\n' > "$T/ex3.k"
+for _exn in 1 2 3; do perl -e 'alarm 20; exec @ARGV' "$B" "$T/ex$_exn.k" > "$T/ex$_exn.e" 2>&1; echo $? > "$T/ex$_exn.x"; done
+perl -e 'alarm 20; exec @ARGV' "$B" "$T/exNoSuchFile.k" > "$T/ex4.e" 2>&1; echo $? > "$T/ex4.x"
+_exr () { echo "$(cat "$T/ex$1.x") $(grep -c '^ABANDONED' "$T/ex$1.e") $(grep -c '^EX AFTER' "$T/ex$1.e")"; }
+_ofeq "exitStatus EX-1 an abandoned run: exit 3 / ABANDONED once / the line after did not run" "$(_exr 1)" "3 1 0"
+_ofeq "exitStatus EX-2 a clean run: exit 0 / no ABANDONED / the line after ran / stop() reached" "$(_exr 2) $(grep -c '^stop: end parsing' "$T/ex2.e")" "0 0 1 1"
+_ofeq "exitStatus EX-3 a run with a refusal, not abandoned: exit STILL 0 until stroke 2 / REFUSED once / no ABANDONED / stop() reached" "$(cat "$T/ex3.x") $(grep -c '^REFUSED taG ' "$T/ex3.e") $(grep -c '^ABANDONED' "$T/ex3.e") $(grep -c '^stop: end parsing' "$T/ex3.e")" "0 1 0 1"
+_ofeq "exitStatus EX-4 a file that cannot be opened: exit 2, as before / no ABANDONED" "$(cat "$T/ex4.x") $(grep -c '^ABANDONED' "$T/ex4.e")" "2 0"
+_ofeq "exitStatus EX-5 the ABANDONED line names the status: 'The exit status is 3' / 'is still 0'" "$(grep -c '^ABANDONED .*The exit status is 3' "$T/ex1.e") $(grep -c 'exit status is still 0' "$T/ex1.e")" "1 0"
+
+#  ============================================================================
 #  ⚑ refusedCondT -- F-147, SEQ 556 (Tony, 2026-11-07): a refused condition crashed the new road at exit 139. Per row, by value: exit, the
 #  child's refusal, the attach's refusal by name, the statement after it still runs, and the sentinel. Each run bounded at 20 s.
 _rcF=$(ip refusedCondT)
@@ -1592,7 +1610,8 @@ while IFS='^' read -r _id _st _to _te _io _ie; do
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/kx.$_id.k" > "$T/kx.$_id.o" 2> "$T/kx.$_id.e"; echo $? > "$T/kx.$_id.x"
     cat "$T/kx.$_id.o" >> "$T/kx.$_id.e"
     if [ "$_id" = "KO-1" ]; then
-        _ofeq "kwExprT $_id exit (old road top level abandons the file, exit 0)" "$(cat "$T/kx.$_id.x")" "0"
+        #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): the old road's top level abandons this file, so the shell now hears it; the row reads the ABANDONED line too
+        _ofeq "kwExprT $_id exit, ABANDONED lines (old road top level abandons the file: exit 3)" "$(cat "$T/kx.$_id.x") $(grep -c '^ABANDONED' "$T/kx.$_id.e")" "3 1"
     else
         _ofeq "kwExprT $_id exit, sentinel" "$(cat "$T/kx.$_id.x") $(grep -c '^KX SENTINEL' "$T/kx.$_id.e")" "0 1"
     fi
@@ -5222,7 +5241,10 @@ done
 for _qn in "qnHi ExpressioN" "qnPr StatemenT" "qnCe StatemenT" "qnPs StatemenT" "qnEq ExpressioN" "qnAbc ExpressioN"; do
     set -- $_qn
     sed "s/^QNDRIVE;\$/$2($1);/" incant/pop/quoteNatT > "$T/$1.twk"
-    $B "$T/$1.twk" > "$T/$1.o" 2> "$T/$1.e" & _cap "quoteNatT $1"; check "quoteNatT $1 ($2) runs" 0 $?
+    #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): qnHi's drive leaves input unread and the run ends ABANDONED, so it exits 3 and says so; the other five end clean, exit 0, no ABANDONED line
+    $B "$T/$1.twk" > "$T/$1.o" 2> "$T/$1.e" & _cap "quoteNatT $1"; _qx=$?
+    _qw="0 0"; [ "$1" = qnHi ] && _qw="3 1"
+    _ofeq "quoteNatT $1 ($2) runs: exit, ABANDONED lines" "$_qx $(grep -c '^ABANDONED' "$T/$1.e")" "$_qw"
     sentinel "quoteNatT $1 sentinel" "$T/$1.e" "QUOTENAT SENTINEL"
     _qr=$(awk '/^QN BEGIN/{f=1} /^QN RETURNED/{f=0} f' "$T/$1.e" | grep -c "PARSERESULT")
     echo "  ..    quoteNatT $1 parseRule arrivals in the drive = $_qr (want > 0)"
@@ -5607,7 +5629,8 @@ else echo "  FAIL  stmtRejT srDot -- the bare .5 statement was NOT refused"; fai
 #  rejected-parse ruling): the rejection IS the report, so it must never go quiet. `.5` with
 #  no `;` at the top of a file: the ABANDONED report names the file and the text left over.
 printf 'Start();\ninclude(utilities);\nsearch reset stack Grokking;\ncerr "TL BEFORE":;\n.5\ncerr "TL AFTER":;\ncerr "TL SENTINEL":;\nstop();\n' > "$T/tlFail.twk"
-$B "$T/tlFail.twk" > "$T/tlFail.e" 2>&1; check "top-level failed statement runs (exit 0)" 0 $?
+#  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): the file is abandoned at .5, and the exit status says so; the ABANDONED line is asserted in the row below
+$B "$T/tlFail.twk" > "$T/tlFail.e" 2>&1; check "top-level failed statement runs (exit 3: the run was abandoned)" 3 $?
 if grep -q '^TL BEFORE' "$T/tlFail.e" && grep -q 'ABANDONED .*tlFail.twk -- the parse STOPPED' "$T/tlFail.e" && grep -q '^    \.5#' "$T/tlFail.e"; then
      echo "  ok    a top-level statement whose parse fails reports ABANDONED, naming what was left (.5)"; green=$((green+1))
 else echo "  FAIL  a top-level parse failure went QUIET -- no ABANDONED report naming .5"; fail=1; fi
@@ -6119,7 +6142,9 @@ fi
 #  sibling, "the later statement did not run" is also true of a file that died at line one.
 for _f in truncT truncLitT; do
     pfx=TR; if [ "$_f" = truncLitT ]; then pfx=TL; fi
-    run2 "$_f" "$T/$_f.o" "$T/$_f.e"; check "$_f runs (exit 0 -- truncation is SILENT to the shell)" 0 $?
+    #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): truncation is no longer silent to the shell; the rows below still read the ABANDONED line and what ran
+    run2 "$_f" "$T/$_f.o" "$T/$_f.e"; _trx=$?
+    _ofeq "$_f runs: exit, ABANDONED lines (exit 3 -- truncation is no longer silent to the shell)" "$_trx $(grep -c '^ABANDONED' "$T/$_f.e")" "3 1"
     if grep -q "^$pfx-1 the statement before the bad define RAN" "$T/$_f.e"; then
         echo "  ok    $_f $pfx-1 ran -- the run got as far as the bad define"; green=$((green+1))
     else
@@ -9287,10 +9312,13 @@ kindRow "defineNotEndedT H7 (DEFINE_MARK_OFF): in the file, the name off a later
 _nfA () { grep '^ABANDONED' "$T/$1.e" | sed 's/ *$//'; }
 #  NAME FIRST (Tony, 2026-12-10 16:23, re-pinned the same day before the buy): each message leads with the FIELD the define stopped at,
 #  the file and the line after it; where no entry was reached (F8, NE-3, NE-15) the file or the text's name leads, as before.
-_nfName=". A ; is left off (after a value, or the define's closing ; line), or an entry there is not a definition (is its name left off?). Everything from there on was NEVER PARSED. The exit status is still 0."
-_nfTail='. A ; is left off (after a value, or the closing ; line of the define), or an entry there is not a definition (is its name left off?). Everything from there on was NEVER PARSED. The exit status is still 0.'
+#  RE-PINNED SEQ 868: the two tails below end "The exit status is 3." (was "is still 0."), the message's own last sentence turned round with the status
+_nfName=". A ; is left off (after a value, or the define's closing ; line), or an entry there is not a definition (is its name left off?). Everything from there on was NEVER PARSED. The exit status is 3."
+_nfTail='. A ; is left off (after a value, or the closing ; line of the define), or an entry there is not a definition (is its name left off?). Everything from there on was NEVER PARSED. The exit status is 3.'
 for _f in defineNotEndedF4 defineNotEndedF6 defineNotEndedF8 defineNotEndedI abandonPlainT; do
-    perl -e 'alarm 30; exec @ARGV' "$B" "$(ip $_f)" > "$T/$_f.o" 2> "$T/$_f.e"; kindRow "$_f runs (exit 0: an abandoned file is silent to the shell)" "$?" "0"
+    perl -e 'alarm 30; exec @ARGV' "$B" "$(ip $_f)" > "$T/$_f.o" 2> "$T/$_f.e"; _nfx=$?
+    #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): an abandoned file is no longer silent to the shell; each still says ABANDONED once
+    kindRow "$_f runs: exit, ABANDONED lines (exit 3: an abandoned file tells the shell)" "$_nfx $(grep -c '^ABANDONED' "$T/$_f.e")" "3 1"
 done
 kindRow "defineNotEndedF4 IN A FILE, the ; after the value left off: the line before ran, the line after did not / ABANDONED leads with the field nfOld, then the file and line 9" "$(grep -c '^NF-1 ' "$T/defineNotEndedF4.e") $(grep -c '^NF-2 ' "$T/defineNotEndedF4.e") / $(_nfA defineNotEndedF4)" "1 0 / ABANDONED nfOld -- its define was left open: incant/pop/defineNotEndedF4, the define that begins on line 9 stopped at nfOld$_nfName"
 kindRow "defineNotEndedF4 nothing in that define was defined: refused by the field's name, nfOld KEPT" "$(grep -c '^REFUSED nfOld -- its define did not end: incant/pop/defineNotEndedF4, the define that begins on line 9 ran out still waiting for a closing ;' "$T/defineNotEndedF4.e") $(grep -c '^KEPT nfOld in NeFile' "$T/defineNotEndedF4.e")" "1 1"
@@ -9412,7 +9440,9 @@ kindRow "ruleThisT no rule body refuses \$\$ or fails to parse (born red SEQ 401
 kindRow "ruleThisT dumpField(this) in the rule lists rtFirst, rtSecond by name (born red SEQ 401: 0 0)" "$(_rtd "$T/rt" rule rtFirst) $(_rtd "$T/rt" rule rtSecond)" "1 1"
 kindRow "ruleThisT control: RT-3 the action ran past \$\$this" "$(grep -c '^RT-3 ' "$T/rt")" "1"
 kindRow "ruleThisT control: dumpField(this) in the action lists atFirst, atSecond" "$(_rtd "$T/rt" action atFirst) $(_rtd "$T/rt" action atSecond)" "1 1"
-"$CB" "$(ip ruleThisTopT)" > "$T/rtt" 2>&1; check "ruleThisTopT runs (a top-level refusal abandons the file, still exit 0)" 0 $?
+#  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): the top-level refusal abandons the file, so the run exits 3 and says ABANDONED
+"$CB" "$(ip ruleThisTopT)" > "$T/rtt" 2>&1; _rttx=$?
+_ofeq "ruleThisTopT runs: exit, ABANDONED lines (a top-level refusal abandons the file: exit 3)" "$_rttx $(grep -c '^ABANDONED' "$T/rtt")" "3 1"
 kindRow "ruleThisTopT a top-level \$\$this stays refused, and what follows it is abandoned: REFUSED \$\$, RTT-0, RTT-1" "$(grep -c '^REFUSED \$\$ ' "$T/rtt") $(grep -c '^RTT-0 ' "$T/rtt") $(grep -c '^RTT-1 ' "$T/rtt")" "1 1 0"
 
 #  ⚑ irWhole / irParts / irDoor -- SEQ 664 (Tony, 2026-11-16): THE KANT JITTER'S ONE DOOR. kant writes LLVM IR as text

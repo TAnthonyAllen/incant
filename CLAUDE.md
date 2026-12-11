@@ -316,6 +316,10 @@ live in `IncantForms/Windows/`. `XML/BackupXML/` and `XML/WorkingOn/incant++` ar
 > **0**. So the run is indistinguishable from a short, complete, successful one — and every
 > assertion that ran before the bad line still passes.
 >
+> ⚠⚠ **DATED 2026-12-11 (SEQ 868, Tony's ruling of 10:28): A RUN THAT ENDS ABANDONED NOW EXITS 3**, and its ABANDONED line says so. Exit 2 is
+> still could-not-open; a refusal that does not abandon the run is still exit 0 until stroke 2 (exit 4). The sentinel rule below stands:
+> a row that expects an abandoned run pins exit 3 AND the ABANDONED line.
+>
 > **This is worse than the SIGSEGV case above, because 139 is at least visible.** A truncated
 > fixture reports green on the rows it reached and simply *does not have* the rows it didn't.
 >
