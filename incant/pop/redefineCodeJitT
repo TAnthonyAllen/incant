@@ -1,0 +1,45 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(RedefineJit);
+define
+    rjV=0;
+    rjAct code={
+        rjV = rjV + 1;
+        };
+    ;
+jitter;
+rjAct();
+rjAct();
+cerr "RJ after two calls of body ONE: rjV = [" rjV "]":;
+define
+    rjAct code={
+        rjV = rjV + 10;
+        };
+    ;
+rjAct();
+rjAct();
+cerr "RJ after two calls of body TWO: rjV = [" rjV "]":;
+define
+    rjAct code={
+        rjV = rjV + 100;
+        };
+    ;
+rjAct();
+cerr "RJ after one call of body THREE: rjV = [" rjV "]":;
+cerr "REDEFINECODEJITT SENTINEL":;
+stop();
+
+redefineCodeJitT -- a good redefine replaces an action's code, under jitter; (the old jitter).
+Road: emitted (old road, compiled at the first call). Tony, ruled 2026-12-11 14:52; SEQ 869.
+
+rjAct adds to rjV. Under jitter; its first call compiles it and every later call fires the compiled function, kept
+in the jitter's cache by the action's body. A redefine makes that slot stop answering (replaceActionCode,
+ruleActions.rtn), so the next call compiles the new code, under a new name: jit_rjAct, then jit_rjAct_r1, then
+jit_rjAct_r2 (jitBuildFunction reads CodeTurN). A name once compiled cannot be compiled again in the process.
+Wanted: 2, then 22, then 122. Before the cure: 2, 4, 5 (the first function went on firing).
+The interpreted twin (pop.sh deletes the jitter; line) reads the same three numbers.
+NOT COVERED, said so: another compiled action that INLINED rjAct keeps the code it inlined.

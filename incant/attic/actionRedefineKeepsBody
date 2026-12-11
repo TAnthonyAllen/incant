@@ -39,7 +39,18 @@ CodE or two).
 WHO MEETS IT: the forms editing road and the lesson's runDefinition, the same people as defineRefusalRemovesOld: she edits
 an action's code, the define is accepted, and nothing she runs changes.
 
-NEXT: OPEN -- it needs a ruling before a build. What would say:
+RETIRED 2026-12-11 (SEQ 869), by mapping into pop.sh's redefineCodeT rows: arAct OLD once then NEW, and arFresh NEW, are
+RC-1 (rcAct, rcFresh); the run's exit 0 and its sentinel are that fixture's first two rows. The PIN line above is the old
+reading and no longer true.
+MEASURED before the build (lldb on trunk's binary at this file's stop): arAct held CodE (old), BlocK, frameSTAK, CodE (new),
+BlocK; arFresh held CodE (old), CodE (new), BlocK, frameSTAK. Two CodE, the old one first, and every reader takes the first.
+
+NEXT: REMEDY -- BEHAVIOUR. Ruled (Tony, 2026-12-11 14:52): a define that is accepted and gives an action new code replaces
+its code. Site: replaceActionCode, ruleActions.rtn, called from aCTionDefinE where the code attribute was added.
+Taken: arAct runs OLD once, then NEW; arFresh runs NEW. Not taken: arAct OLD twice and arFresh OLD.
+
+The text below is as it stood while the question was open.
+WAS: NEXT: OPEN -- it needs a ruling before a build. What would say:
   the ruling: does a good redefine of an action's code replace the body (the natural reading of an edit), or is code,
       like attributes, only ever added, with replacing an action being some other act?
   a measurement first: what the entry holds after the redefine (one CodE or two, and which one the build reads).

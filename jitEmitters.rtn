@@ -287,6 +287,8 @@ extern int jitBuildFunction(GroupItem action)
                 fnName[n++] = ((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') ||
                                (*p >= '0' && *p <= '9') || *p == '_') ? *p : '_'; }
         fnName[n] = 0;
+        //  codeTurn an action whose code was replaced compiles under a new name: the old one is taken for the life of the process (replaceActionCode)
+        if (GroupItem *turn = action->getProperty((char*)"CodeTurN")) snprintf(fnName + n, sizeof(fnName) - n, "_r%d", turn->getCount());
     }
     //  ⚠ COLLISION-FREE PER COMPILE IS STILL REQUIRED and is now CHECKED rather
     //  than guaranteed by a counter. Two functions in one module must not share a
