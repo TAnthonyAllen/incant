@@ -317,6 +317,13 @@ _lst=$(grep -A5 '^list tests the for statement:' "$T/base" | tr '\n' '|'); _lstG
 if [ "$_lst" = "$_lstG" ] && [ "$(grep -c '^list tests the for statement:' "$T/base")" = 2 ]; then
     echo "  ok    baselineTests list's output = the golden's, both blocks (F-146: list hands back its label explicitly)"; green=$((green+1))
 else echo "  FAIL  baselineTests list's output moved from the golden -- got [$_lst] want [$_lstG]"; fail=1; fi
+#  testARG GO 1 of 2026-12-11 (Chati's first question): an ACTION reads what it was called with as `argument`. From SEQ 518
+#  (2026-11-03) to this date testARG read `actionLabel`, a rule's name, and printed its own tag three times; nothing pinned it.
+#  The three lines against the golden's (hasGroup, 35, 57). 35 then 57 is the non-zero pair: a tag echo cannot give them.
+_tar=$(grep '^testARG: Argument is:' "$T/base" | tr '\n' '|'); _tarG=$(grep '^testARG: Argument is:' "$(ip baselineTests).golden" | tr '\n' '|')
+if [ "$_tar" = "$_tarG" ] && [ "$(grep -c '^testARG: Argument is:' "$T/base")" = 3 ]; then
+    echo "  ok    baselineTests testARG prints what it was called with, three calls = the golden's (hasGroup, 35, 57)"; green=$((green+1))
+else echo "  FAIL  baselineTests testARG moved from the golden -- got [$_tar] want [$_tarG]"; fail=1; fi
 #  testRecursion SEQ 374 R3 (Tony): recurSaveT's four cases copied into unitTests (the fleet rows stay in recurSaveT) -- f(4) a
 #  local across the call, g(4) the argument after the call, h / k(5 - 1) callee arithmetic beside a computed argument.
 #  On the engine before the SEQ 374 cure it read 10 4 104 10.

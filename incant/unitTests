@@ -136,7 +136,7 @@ define
     simpleIF code={ print "simpleIF:":`; if righty; maximus = righty + 35; else maximus = 12; anotherTest(); };
     stringTest code={ print "stringTest:"`what = righty + 2, "added 2 to righty" whatsIt; };
     testOR code={ print "testOR:"`; if !righty || feeling; print Saw righty feeling:; else print "I see nothing":; };
-    testARG code={ print "testARG: Argument is:" actionLabel:; };
+    testARG code={ print "testARG: Argument is:" argument:; };
     testGet code={ sumple[width] = 251; print "testGet: should set sumple width to 251. It is", sumple.width:; };
     testIndentBlock code={
         print "testIndentBlock:":;
@@ -145,7 +145,7 @@ define
             print ~Two:;
         print ~-Three:;
         print ~-Four:; };
-    testNew code={ grup = new(actionLabel); grup++; return grup; };
+    testNew code={ grup = new(argument); grup++; return grup; };
     testList code={
         print `"Processing testList action that runs list rule":;
         list("righty 3.1 seven eight nine;"); };
@@ -153,7 +153,7 @@ define
         print "testUnary:":;
         grup = 0;
         if ++grup; print ``"++grup is" grup:;
-        if grup++; print ``"now grup++ is still" grup "Unary operators must preceed their actionLabel":; };
+        if grup++; print ``"now grup++ is still" grup "Unary operators must preceed their argument":; };
     testInterpret code={
         print "testInterpret":`"dot test:", maximus.taG:;
         maximus = 11;

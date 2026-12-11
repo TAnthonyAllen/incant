@@ -3313,6 +3313,9 @@ decision it asks of Tony, in one sentence.
     dispatches and pending rulings there. The rules are the ones above, unchanged: nothing parked starts until it is in
     Go orders or Tony sends it in chat, and Clod does not write pending rulings. Where a line above names a section of
     incant++ that moved, read the parked file.
+  - **THE BAR is `~/Dropbox/data/theBar.txt` (on Tony's Mac `~/Library/CloudStorage/Dropbox/data/theBar.txt`; in no repo).**
+    Haps, Clay, Chati and Clod write entries there, newest at the top, each headed NAME, date. Clod reads it at wake-up
+    when an order says so and writes there only when an order asks (noted 2026-12-11).
   - **Every report ends with Clod's own call, one line: PAUSE or CONTINUE, and why in a few words (Tony, standing,
     2026-11-30).** Tony and Clay may override it.
   - **Before starting any go order, Clod says in chat which one, in one line: its GO number and title (Tony, 2026-11-27,
