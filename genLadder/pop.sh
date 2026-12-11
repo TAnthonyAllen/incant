@@ -9267,10 +9267,50 @@ _dkM="dkAct [ dkAct ] parts 3|dkInclAfter [ ok ] parts 0|dkLast [ defined, by th
 kindRow "defineKeepT DK-14 three entries, the middle one refused: the lines before and after are defined, dkVal is kept" "$(_dkB 14 '^REFUSED') $(_dkB 14 "$_dkK") $(_dk 14)" "1 1 holds 5|${_dkM}dkVal [ the old value ] parts 2|"
 kindRow "defineKeepT DK-15 a refused member named as a registry entry is: that entry is KEPT (it was REMOVED) and the member is not added; the parent's own good line stands" "$(_dkB 15 '^REFUSED dkOther') $(_dkB 15 '^KEPT dkOther in DkPractice') $(_dkB 15 '^REMOVED') $(_dk 15)" "1 1 0 holds 5|${_dkM}dkVal [ the parent's new value ] parts 2|"
 kindRow "defineKeepT DK-16 a NEW name refused is REMOVED and stays undefined (2026-09-17) / a new member refused is NOT ADDED, the parent's parts unchanged" "$(_dkB 16 '^REMOVED dkFresh from DkPractice') $(_dkB 16 '^NOT ADDED dkFreshMember') $(_dkB 16 '^KEPT') $(_dk 16)" "1 1 0 holds 5|${_dkM}dkVal [ the parent's newer value ] parts 2|"
-kindRow "defineKeepT DK-17 a good redefine at the foot: the kept entry takes a new value and a new attribute / PINNED AS READ: an action's built body is not replaced by a good redefine" "$(_dkB 17 '^REFUSED') $(_dk 17) $(_dkB 17 "$_dkOld") $(_dkB 17 'good new body')" "0 holds 5|${_dkM}dkVal [ a good new value ] parts 3| 1 0"
+#  DK-17 RE-PINNED 2026-12-11 (SEQ 869), "1 0" -> "0 1": a good redefine now REPLACES an action's code (Tony's ruling of 14:52; replaceActionCode), so dkAct runs the good new body and never the old one. The row had pinned the old reading by name.
+kindRow "defineKeepT DK-17 a good redefine at the foot: the kept entry takes a new value and a new attribute / dkAct runs the good new body, never the old one" "$(_dkB 17 '^REFUSED') $(_dk 17) $(_dkB 17 "$_dkOld") $(_dkB 17 'good new body')" "0 holds 5|${_dkM}dkVal [ a good new value ] parts 3| 0 1"
 kindRow "defineKeepT DK-18 a rule, and it matches" "$(_dk 18)" "dkRule parts 3|dkRule matches [ab]|"
 kindRow "defineKeepT DK-19 four refusals on the rule (op=, a := attribute, a % after a value, the argument with a new term): KEPT four times, nothing REMOVED / the same parts, and it still matches" "$(_dkB 19 '^REFUSED dkRule') $(_dkB 19 '^KEPT dkRule in DkKeepRules') $(_dkB 19 '^REMOVED') $(_dk 19)" "4 4 0 dkRule parts 3|dkRule matches [ab]|holds 1|dkRule [ dkRule ] parts 3|"
 kindRow "defineKeepT the run says REFUSED 25 times, KEPT 19, REMOVED once (the new name), NOT ADDED once, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *KEPT' "$T/dk.e" | tr -d ' ') $(grep -c '^ *REMOVED' "$T/dk.e" | tr -d ' ') $(grep -c '^ *NOT ADDED' "$T/dk.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dk.e" | tr -d ' ')" "25 19 1 1 0"
+#  ---- redefineCodeT: A GOOD REDEFINE REPLACES AN ACTION'S CODE (Tony, ruled 2026-12-11 14:52; Clay's GO 1 of that afternoon; SEQ 869).
+#  An accepted define that gave an action new code ADDED a second CodE to its property list, and every reader takes the first, so the
+#  old code went on running, built or not (fixit actionRedefineKeepsBody). aCTionDefinE now hands new code to replaceActionCode
+#  (ruleActions.rtn): the old CodE and any BlocK built from it leave first, the kant jitter's marks go with them, the old jitter's slot
+#  stops answering, and both jitters compile the new body under a new name (CodeTurN). Attributes and members still add. A refused
+#  line still keeps the old entry whole (defineKeepT). The fixit retired into these rows: its arAct is RC-1's rcAct, its arFresh RC-1's
+#  rcFresh, its exit 0 and its sentinel the first two rows.
+#  H7, MEASURED 2026-12-11 (trunk's binary, which has no replaceActionCode, on the three fixtures alone under an alarm): exit 0 and the
+#  sentinel each time; every block of redefineCodeT runs body ONE (RC-1 to RC-6 and RC-9 red, RC-7's new body red); redefineCodeKjT runs
+#  body ONE five times and compiles once; redefineCodeJitT reads 2, 4, 5. NOT RED UNDER THIS H7, said so: RC-0, RC-7's two attributes,
+#  and RC-8 (a refused redefine kept the old code before this stroke too).
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineCodeT)" > "$T/rc" 2> "$T/rc.e"; _rcx=$?
+kindRow "redefineCodeT runs" "$_rcx" "0"
+sentinel "redefineCodeT sentinel" "$T/rc.e" "REDEFINECODET SENTINEL"
+_rc () { sed 's/^ *//; s/ *$//' "$T/rc.e" | awk -v a="RC BLOCK $1" -v b="RC BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -v '^$' | tr '\n' '|'; }
+kindRow "redefineCodeT RC-0 the base, pushed: three of the five actions are called, so each has a built body" "$(_rc 0)" "rcAct ran body ONE|rcMark ran body ONE|rcKeep ran body ONE|"
+kindRow "redefineCodeT RC-1 defined again at the file's top level: the action already built and the one never built both run the NEW code (the fixit's run)" "$(_rc 1)" "rcAct ran body TWO|rcFresh ran body TWO|"
+kindRow "redefineCodeT RC-2 defined again by a pushed text" "$(_rc 2)" "rcAct ran body THREE|"
+kindRow "redefineCodeT RC-3 defined again in an included file, which goes on" "$(_rc 3)" "RC the included file went on|rcAct ran body FOUR|"
+kindRow "redefineCodeT RC-4 defined again through utilities' runPushed, the lesson's road; two calls, the second on the body built at the first" "$(_rc 4)" "rcAct ran body FIVE|rcAct ran body FIVE|"
+kindRow "redefineCodeT RC-5 defined again driven, StatemenT(argument)" "$(_rc 5)" "rcAct ran body SIX|"
+kindRow "redefineCodeT RC-6 an action marked newRoad, defined again without restating the mark: the new code, twice" "$(_rc 6)" "rcMark ran body TWO|rcMark ran body TWO|"
+kindRow "redefineCodeT RC-7 a redefine that adds an attribute: the new code runs and the old attribute is still there beside the new" "$(_rc 7)" "rcKeep ran body TWO|RC-7 rcKeep holds rcFirst [ first ] and rcSecond [ second ]|"
+kindRow "redefineCodeT RC-8 a REFUSED redefine of code: two refusals, two KEPT, and each action runs the code it had (built: SIX; never built: ONE), never the refused body" "$(_rc 8 | tr '|' '\n' | grep -c '^REFUSED rc') $(_rc 8 | tr '|' '\n' | grep -c '^KEPT rc') $(_rc 8 | tr '|' '\n' | grep 'ran' | tr '\n' '|')" "2 2 rcAct ran body SIX|rcNever ran body ONE|"
+kindRow "redefineCodeT RC-9 a rule whose action code is defined again: it still matches, three times, and its action runs ONE then TWO twice; its parts are unchanged" "$(_rc 9)" "rcRule's action ran body ONE|RC-9 rcRule matched|rcRule's action ran body TWO|RC-9 rcRule matched|rcRule's action ran body TWO|RC-9 rcRule matched|RC-9 rcRule parts 6|"
+kindRow "redefineCodeT the run says REFUSED twice and KEPT twice (RC-8's), and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/rc.e" | tr -d ' ') $(grep -c '^ *KEPT' "$T/rc.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/rc.e" | tr -d ' ')" "2 2 0"
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineCodeKjT)" > "$T/rk" 2> "$T/rk.e"; _rkx=$?
+kindRow "redefineCodeKjT runs" "$_rkx" "0"
+sentinel "redefineCodeKjT sentinel" "$T/rk.e" "REDEFINECODEKJT SENTINEL"
+kindRow "redefineCodeKjT the kant jitter at the door: body ONE twice (3), TWO twice (30), THREE once (300), in that order" "$(sed 's/^ *//; s/ *$//' "$T/rk.e" | grep '^rkAct ran' | sed 's/^rkAct ran body //; s/ and reads / /' | tr '\n' '|')" "ONE 3|ONE 3|TWO 30|TWO 30|THREE 300|"
+kindRow "redefineCodeKjT three compiles under three names (kw_rkAct, kw_rkAct_r1, kw_rkAct_r2), none REUSED, nothing refused" "$(grep -c '^=== compileIR: kw_rkAct COMPILED' "$T/rk.e") $(grep -c '^=== compileIR: kw_rkAct_r1 COMPILED' "$T/rk.e") $(grep -c '^=== compileIR: kw_rkAct_r2 COMPILED' "$T/rk.e") $(grep -c 'REUSED' "$T/rk.e") $(grep -c 'REFUSED' "$T/rk.e")" "1 1 1 0 0"
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineCodeJitT)" > "$T/rj" 2>&1; _rjx=$?
+kindRow "redefineCodeJitT runs" "$_rjx" "0"
+sentinel "redefineCodeJitT sentinel" "$T/rj" "REDEFINECODEJITT SENTINEL"
+_rjv () { grep '^ *RJ after' "$1" | sed 's/.*rjV = \[ *//; s/ *\].*//' | tr '\n' ' '; }
+sed '/^jitter;$/d' "$(ip redefineCodeJitT)" > "$T/rjI.src"; "$CB" "$T/rjI.src" > "$T/rjI" 2>&1
+kindRow "redefineCodeJitT the interpreted twin: 2, then 22, then 122" "$(_rjv "$T/rjI")" "2 22 122 "
+kindRow "redefineCodeJitT under jitter; : the same three numbers (trunk read 2 4 5, the first function went on firing)" "$(_rjv "$T/rj")" "2 22 122 "
+kindRow "redefineCodeJitT witness: rjAct built 3 called 5 (each body was compiled, so the numbers come from compiled runs)" "$(grep -c '^=== jitter: rjAct built 3 called 5 ===' "$T/rj")" "1"
 #  ---- defineNotEndedT: A DEFINE THAT DID NOT END (Tony, ruling 4 of 2026-12-09, and 2026-12-10 15:38; SEQ 865) ----
 #  The define rule turns defining off at endDef, BEFORE its closing ; is asked for, so a define that ran out of text looked ended: rows 4
 #  (the ; after the value left off) and 6 (the closing ; line left off) defined their entries and said nothing, and row 8 was refused only

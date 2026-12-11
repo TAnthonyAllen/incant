@@ -561,8 +561,9 @@ int 		kept = 0;
 						item->setRStuff(new RuleStuff(item));
 					else	item->setRStuff(new RuleStuff(item->getRStuff()));
 				// codeIsAProperty an action's CodE is an artifact, so it goes on the property list, never among the terms (stroke 3)
+				// codeReplaces new code REPLACES the code the entry held, and drops the body built from it, so the next call builds from the new (Tony, 2026-12-11 14:52)
 				if ( item == CodE )
-					grup = NewGroup->addProperty(item);
+					grup = replaceActionCode(NewGroup,item);
 				else	grup = NewGroup->addAttribute(item);
 				}
 	/***********************************************************************
@@ -4697,6 +4698,8 @@ extern "C" int jitBuildFunction(GroupItem *action)
 	fnName[n++] = ((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') ||
 	(*p >= '0' && *p <= '9') || *p == '_') ? *p : '_'; }
 	fnName[n] = 0;
+	//  codeTurn an action whose code was replaced compiles under a new name: the old one is taken for the life of the process (replaceActionCode)
+	if (GroupItem *turn = action->getProperty((char*)"CodeTurN")) snprintf(fnName + n, sizeof(fnName) - n, "_r%d", turn->getCount());
 	}
 	//  ⚠ COLLISION-FREE PER COMPILE IS STILL REQUIRED and is now CHECKED rather
 	//  than guaranteed by a counter. Two functions in one module must not share a
@@ -13851,6 +13854,53 @@ RuleStuff 	*ruleStuff = field->getRStuff();
 	if ( field->groupBody->gParseMethod == ::parseRule || (ruleStuff->max > 1 && (!field->groupBody->flags.data || field->groupBody->flags.data > 3)) )
 		return 1;
 	return 0;
+}
+
+/*******************************************************************************
+    replaceActionCode -- A GOOD REDEFINE REPLACES AN ACTION'S CODE (Tony, ruled
+    2026-12-11 14:52). aCTionDefinE hands the new CodE here in place of adding it.
+    An entry that already held code used to get a SECOND CodE on its property
+    list, and every reader takes the first, so the old code went on running. Here
+    the old CodE and any BlocK built from it leave the list first (the entry's own
+    and its builtinActoR carrier's), so the next call builds from the new code.
+    The marks the kant jitter left (KanT, KinDs, SurE) go with the body, the old
+    jitter's slot stops answering, and CodeTurN counts the replacements: both
+    jitters put it in the name of the next function they compile, because a name
+    once compiled cannot be compiled again. Attributes and members are not
+    touched (a redefine adds to them). A refused line puts the old CodE and
+    BlocK back through defineKeep, which saved the list's membership.
+    A rule's code goes back into its carrier, where setActions had moved it.
+*******************************************************************************/
+extern "C" GroupItem *replaceActionCode(GroupItem *field, GroupItem *code)
+{
+	
+	GroupItem *holder = field->actionHolder();
+	GroupItem *home = field;
+	int had = 0;
+	for ( int pass = 0; pass < 2; pass++ ) {
+	GroupItem *at = pass ? holder : field;
+	if ( pass && holder == field ) break;
+	for ( int which = 0; which < 2; which++ )
+	while ( GroupItem *old = at->getProperty((char*)(which ? "BlocK" : "CodE")) ) {
+	GroupItem *was = old->parent;
+	at->removeProperty(old);
+	old->parent = was;
+	if ( !which && at != field ) home = at;
+	had = 1; } }
+	if ( had ) {
+	field->remove((char*)"KanT");
+	field->remove((char*)"KinDs");
+	field->remove((char*)"SurE");
+	GroupItem *turn = field->getProperty((char*)"CodeTurN");
+	if ( !turn ) {
+	turn = new GroupItem("CodeTurN");
+	turn->groupBody->flags.noPrint = 1;
+	turn = field->addProperty(turn); }
+	turn->setCount(turn->getCount() + 1);
+	for ( JitCacheSlot &s : gJitCache ) if ( s.body == field->groupBody ) s.body = 0;
+	if ( JitterTally *t = ::jitterTallyFind(field->groupBody) ) t->notJittable = false; }
+	return home->addProperty(code);
+	
 }
 
 // reportCodeFail WHERE a code body failed to parse -- rule, position and line, on cerr because print may be diverted

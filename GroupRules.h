@@ -542,6 +542,7 @@ extern "C" GroupItem *refuseTopSignal(GroupItem *stmt);
 extern "C" GroupItem *refuseUnknownOperator(GroupItem *op, GroupItem *target);
 extern "C" int refuseValueTarget(GroupItem *op, GroupItem *target);
 extern "C" int repeatsInLoop(GroupItem *field);
+extern "C" GroupItem *replaceActionCode(GroupItem *field, GroupItem *code);
 extern "C" void reportCodeFail(GroupItem *field, char *failText);
 extern "C" void reportDefineKept(GroupItem *field, GroupItem *intoReg);
 extern "C" void reportDefineNotAdded(GroupItem *field);

@@ -12,6 +12,11 @@ define
             cerr "REFUSED" argument.taG "-- kwCompile: the action has no built chain":;
             return 0;
         kwName = string $"kw_" argument.taG$;
+        kwTurned = 0;
+        if argument.CodeTurN;   kwTurned = 1;
+        if kwTurned == 1;
+            kwTurn = argument.CodeTurN;
+            kwName = string $"kw_" argument.taG "_r" kwTurn$;
         kwBlk   := argument.BlocK;
         kwStmts := *kwBlk[2];
         kwNat = 0;

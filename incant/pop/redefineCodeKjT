@@ -1,0 +1,43 @@
+Start();
+kantJit = 1;
+include(utilities);
+register(RedefineKj);
+define
+    rkAct newRoad code={
+        rkV = 1 + 2;
+        cerr "rkAct ran body ONE and reads" rkV:;
+        };
+    ;
+search KantJitter;
+jitNotes();
+rkAct();
+rkAct();
+cerr "RK redefine":;
+define
+    rkAct code={
+        rkV = 10 + 20;
+        cerr "rkAct ran body TWO and reads" rkV:;
+        };
+    ;
+rkAct();
+rkAct();
+cerr "RK redefine again":;
+define
+    rkAct code={
+        rkV = 100 + 200;
+        cerr "rkAct ran body THREE and reads" rkV:;
+        };
+    ;
+rkAct();
+cerr "REDEFINECODEKJT SENTINEL":;
+stop();
+
+redefineCodeKjT -- a good redefine replaces an action's code, with the kant jitter at the door (kantJit = 1).
+Road: kant, new road, compiled at the door (Tony, ruled 2026-12-11 14:52; SEQ 869).
+
+rkAct is marked newRoad, so its body is compiled when it is first built and the action is marked KanT with the
+compiled function's name. A redefine drops the body and that mark (replaceActionCode, ruleActions.rtn). The next call
+builds and compiles the new code. A name once compiled cannot be compiled again in the process, so the new function's
+name carries the count of replacements: kw_rkAct, then kw_rkAct_r1, then kw_rkAct_r2 (kwCompile reads CodeTurN).
+What would go wrong without the new name: compileIR answers REUSED for kw_rkAct and the old machine code runs.
+jitNotes() turns on the door's COMPILED lines so the rows can count three compiles under three names.

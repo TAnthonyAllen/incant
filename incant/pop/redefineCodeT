@@ -1,0 +1,126 @@
+Start();
+include(utilities);
+registry(fILEs);
+define
+    redefineCodeIncl File='incant/pop/redefineCodeIncl';
+    ;
+registry(RedefineCodeT);
+define
+    rcBase=(define
+    rcAct code={ cerr "rcAct ran body ONE":; };
+    rcFresh code={ cerr "rcFresh ran body ONE":; };
+    rcMark newRoad code={ cerr "rcMark ran body ONE":; };
+    rcKeep rcFirst="first" code={ cerr "rcKeep ran body ONE":; };
+    rcNever code={ cerr "rcNever ran body ONE":; };
+    ;
+#);
+    rcPushed=(define
+    rcAct code={ cerr "rcAct ran body THREE":; };
+    ;
+#);
+    rcLesson=(define
+    rcAct code={ cerr "rcAct ran body FIVE":; };
+    ;
+#);
+    rcDriven=(define
+    rcAct code={ cerr "rcAct ran body SIX":; };
+    ;
+#);
+    rcMarkNew=(define
+    rcMark code={ cerr "rcMark ran body TWO":; };
+    ;
+#);
+    rcAdds=(define
+    rcKeep rcSecond="second" code={ cerr "rcKeep ran body TWO":; };
+    ;
+#);
+    rcRefused=(define
+    rcAct argument code={ cerr "rcAct ran the REFUSED body":; };
+    rcNever argument code={ cerr "rcNever ran the REFUSED body":; };
+    ;
+#);
+    rcPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    rcDrive code={ StatemenT(argument); };
+    rcText="[]";
+    ;
+registry(RcPractice);
+search Utilities RedefineCodeT RcPractice;
+cerr "RC BLOCK 0":;
+rcPush(rcBase);
+rcAct();
+rcMark();
+rcKeep();
+cerr "RC BLOCK 1":;
+define
+    rcAct code={ cerr "rcAct ran body TWO":; };
+    rcFresh code={ cerr "rcFresh ran body TWO":; };
+    ;
+rcAct();
+rcFresh();
+cerr "RC BLOCK 2":;
+rcPush(rcPushed);
+rcAct();
+cerr "RC BLOCK 3":;
+include(redefineCodeIncl);
+rcAct();
+cerr "RC BLOCK 4":;
+runPushed(rcLesson);
+rcAct();
+rcAct();
+cerr "RC BLOCK 5":;
+rcDrive(rcDriven);
+rcAct();
+cerr "RC BLOCK 6":;
+rcPush(rcMarkNew);
+rcMark();
+rcMark();
+cerr "RC BLOCK 7":;
+rcPush(rcAdds);
+rcKeep();
+cerr "RC-7 rcKeep holds rcFirst [" rcKeep.rcFirst "] and rcSecond [" rcKeep.rcSecond "]":;
+cerr "RC BLOCK 8":;
+rcPush(rcRefused);
+rcAct();
+rcNever();
+cerr "RC BLOCK 9":;
+define
+    rcRule isRule open^="[" close^="]" code={ cerr "rcRule's action ran body ONE":; return actionLabel; };
+    ;
+if rcRule(rcText);  cerr "RC-9 rcRule matched":;
+define
+    rcRule code={ cerr "rcRule's action ran body TWO":; return actionLabel; };
+    ;
+if rcRule(rcText);  cerr "RC-9 rcRule matched":;
+if rcRule(rcText);  cerr "RC-9 rcRule matched":;
+cerr "RC-9 rcRule parts" rcRule.listLengtH:;
+cerr "RC BLOCK 10":;
+cerr "REDEFINECODET SENTINEL":;
+stop();
+
+redefineCodeT -- A GOOD REDEFINE REPLACES AN ACTION'S CODE (Tony, ruled 2026-12-11 14:52; Clay's GO 1 of that afternoon; SEQ 869).
+Road: kant, both body roads (rcMark is marked newRoad; the rest are read on the old grammar).
+
+What it asks. An action is defined, sometimes called (so its body is built), then defined again with new code by a define
+that is accepted. The call after it must run the NEW code. Before the cure it ran the old: the entry got a second CodE on
+its property list and every reader takes the first (fixit actionRedefineKeepsBody; replaceActionCode in ruleActions.rtn).
+
+The blocks. Each redefines by a different road, so the rule is pinned where it must hold.
+    0   the base, pushed: five actions. rcAct, rcMark and rcKeep are called, so each has a built body. rcFresh and rcNever are not.
+    1   at this file's top level: rcAct (built) and rcFresh (never built) both run their new code. This is the fixit's run.
+    2   a pushed text.
+    3   an included file (incant/pop/redefineCodeIncl), which goes on after its define.
+    4   the lesson's road: utilities' runPushed, which is what runDefinition runs a definition box through. Called twice,
+        so the second call runs the body built at the first.
+    5   driven: StatemenT(argument).
+    6   the action marked newRoad, redefined WITHOUT restating the mark: the mark is an attribute and stays, the body is
+        read again on kantGrammar. Called twice.
+    7   a redefine that adds an attribute: the old attribute is still there beside the new one, and the new code runs.
+    8   a REFUSED redefine of code (the retired argument attribute): KEPT, and the action runs the code it had before the
+        refused line, whether its body was built (rcAct, body SIX) or never built (rcNever, body ONE).
+    9   a RULE whose action code is defined again: the rule still matches and its action runs the new code. A rule's
+        code lives in its builtinActoR carrier, and the new code goes back there.
+The jitters have their own two fixtures: redefineCodeKjT (the kant jitter at the door) and redefineCodeJitT (jitter;).
