@@ -3451,8 +3451,96 @@ define
         StatemenT();
         popInputField();
         };
+    /***************************************************************************
+        THE = LEFT OFF (Tony's ruling 2 of 2026-12-09; SEQ 870). To kant
+        greeting "Hello, Paige"; is a field with no value and one quoted
+        member, so the define rule says nothing (124 legitimate lines are
+        spelled that way). The lesson's runner explains it: after a box has
+        run clean, rnSlipWalk reads the box's text with a small grammar
+        (rnBox: quoted texts, names, ; and any other character, white space
+        skipped) and finds each entry spelled NAME "one quoted text" ; at the
+        start of an entry (after the word define, or after a ;). For each it
+        asks the field of that name (rnSlipSee, called by a driven statement,
+        since the name is only text here): no value and at least one member,
+        and it says so, field first. Nothing is undone: the define stands.
+        LEFT ALONE, because the text is not spelled that way: two quoted
+        texts or more, anything between the name and the quoted text (=, :=,
+        isRule, an attribute), anything between the quoted text and the ;
+        (an attribute, a - or other modifier), an entry named by a quoted
+        text, and a member line under a parent's colon. Either quote counts.
+        NOT TOLD APART, and it cannot be: a list meant to have one quoted
+        member (envOnce "styles";) is the same text and the same field, so
+        it gets the same line. The line ends in a question for that reason.
+        ranHint is how many it said; ranClean is still 1 (nothing refused).
+    ***************************************************************************/
+    rnWs isRule rnWsC^=[ \t\r\n]+;
+    rnDq isRule rnDqC^='"' rnBody*^=[^"] rnDqEnd^='"';
+    rnSq isRule rnSqC^="'" rnBody*^=[^'] rnSqEnd^="'";
+    rnName isRule rnNameC^=[a-zA-Z0-9]+;
+    rnSemi isRule rnSemiC^=";";
+    rnChar isRule rnCharC^=[^;"' \t\r\na-zA-Z0-9];
+    rnPiece isRule
+        rnWs^;
+        rnDq^;
+        rnSq^;
+        rnName^;
+        rnSemi^;
+        rnChar^;
+    rnBox isRule rnPiece+;
+    rnStmt;
+    rnHint;
+    rnQuote = 2;
+    ranHint = 0;
+    rnSlipSee code={
+        rnsV = 9;
+        rnsV = argument.datA;
+        rnsN = 0;
+        rnsN = argument.listLengtH;
+        rnsT = "";
+        if rnsN > 0;
+            for rnsM in argument;
+                rnsT = string $*rnsM.texT$;
+        rnsOk = 0;
+        if rnsV == 0;
+            if rnsN > 0;    rnsOk = 1;
+        if rnsOk == 1;
+            ranHint = ranHint + 1;
+            if rnQuote == 2;    rnHint = string $argument.taG _ "-- it has no value; its text became a member. Did you mean" _ argument.taG _ '= "' rnsT '";?'$;
+            if rnQuote == 1;    rnHint = string $argument.taG _ "-- it has no value; its text became a member. Did you mean" _ argument.taG _ "= '" rnsT "';?"$;
+            cerr rnHint:;
+        };
+    rnSlipWalk newRoad code={
+        rnTree := rnBox(argument);
+        rnAt = 0;
+        rnNm = "";
+        rnP := *rnTree.firsT;
+        while rnP.datA != 0;
+            rnL := *rnP.firsT;
+            rnK = string $*rnL.taG$;
+            rnNext = 0;
+            if rnK == "rnNameC";
+                rnX = string $*rnL.texT$;
+                if rnAt == 1;
+                    rnNm = string $rnX$;
+                    rnNext = 2;
+                if rnX == "define";     rnNext = 1;
+            if rnK == "rnDqC";
+                if rnAt == 2;       rnNext = 3;
+                if rnAt == 2;       rnQuote = 2;
+            if rnK == "rnSqC";
+                if rnAt == 2;       rnNext = 3;
+                if rnAt == 2;       rnQuote = 1;
+            if rnK == "rnSemiC";
+                rnNext = 1;
+                if rnAt == 3;
+                    rnStmt = string $"rnSlipSee(" rnNm ");"$;
+                    StatemenT(rnStmt);
+            rnAt = rnNext;
+            rnP := *rnP.nexT;
+        };
     runDefinition code={
         ranClean = 0;
+        ranHint = 0;
         rnR := argument;
         rnOk = 1;
         if *rnR["on"];          rnOk = rnOk + 1;
@@ -3499,6 +3587,9 @@ define
         rnSays = "ran clean";
         if rnAfter == rnBefore;     ranClean = 1;
         if rnAfter != rnBefore;     rnSays = string $*rnReg["newest"]$;
+        // eqLeftOff a box that ran clean is read for the = left off; the hint is what the show field says (Tony, ruling 2 of 2026-12-09)
+        if ranClean == 1;           rnSlipWalk(*rnSrc);
+        if ranHint > 0;             rnSays = string $rnHint$;
         // textOnly the text alone, so the show field keeps its attributes (F-169)
         *rnShow = rnSays.texT;
         cout "=== runDefinition" rnForm rnSrcN ": refusals" rnBefore "to" rnAfter ", shows [" rnSays "] ===":;
