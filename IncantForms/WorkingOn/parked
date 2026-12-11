@@ -105,6 +105,21 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+THE BAR OF 2026-12-10/11, WHAT IT ADDS TO THE DOCKET (Clay, 2026-12-11 09:05; Tony: "yes that works for me").
+   RULED: a non-zero exit when a run is abandoned or a refusal is standing (Haps: "I agree"); GO 2 counts it.
+   TONY: GC (KE-5) to be BUMPED UP the docket ("I would much like to get it working"); a read-only re-look first.
+   DOCKETED, gap fillers: the silent ones census (Clod's "ten things kant does that you will not guess" -> a primer
+   page -> one refusal at a time; Tony: "how does kant assist a user to handle failure"); the query design's two
+   principles (Clod: where-used a WALK, not a kept index; one way of asking, several printers -- answers as fields,
+   printing separate); the app's face (Haps: a welcome form with a command line at the bottom and a display above,
+   IBkant as help, show(field) loads and runs a file, save(field); the app helps organize, save, restore and query
+   the user's environment), forms; Tony's .o try-and-buy (compiled actions, ruleMethod in place of code={} in setup,
+   kantGrammar, utilities; a few fields first), behind the start-up measure.
+   TALK, NOT RULED: user files at run time. Tony leans jitter replaces interpreter, but an iPhone has no jitter. Clay:
+   iOS refuses executable memory to apps, so emitting raw machine code meets the same wall (not detection); code
+   compiled BEFORE shipping is allowed -> a build-time compiled library + the interpreter for user files works on an
+   iPhone (Clod's lean). The plan-of-record line would become "jitter where a jitter is allowed". Tony's to rule.
+
 HANDOFF, Clay to Clay, 2026-12-10 09:56, at the morning shutdown (replaces the note of 2026-12-09 16:45, read and done).
    THIS MORNING (kant): lastREF's five rulings given (a to e, above); step 0 of kantGrammar on its own grammar done
    (SEQ 862, docs/kantGrammarOwnRecon.md: 23 bodies, all build once three spellings change) and its two rulings
@@ -122,6 +137,15 @@ HANDOFF, Clay to Clay, 2026-12-10 09:56, at the morning shutdown (replaces the n
    refusal; RULED, Tony 09:59: a refused redefine keeps the old entry, for every refusal; Clod counts first which refusals can fire inside a define; the afternoon's first order); then the define strokes in Clay's order (in git, the 2026-12-09 16:45 handoff).
    ACCESS: Clay now has Dropbox/data (support/Frame holds StringRoutines.twk; InProcess/Frame did not resolve).
    Fable reset at noon today; Clay ran on Opus 5.5 from 08:48.
+   THE AFTERNOON (forms), added 16:45: sealed 594 (define-keep-old: a refused redefine keeps the old entry, every
+   refusal) and 595 SHUTDOWN (define-not-ended: refused by name, the ABANDONED line leads with the FIELD'S NAME,
+   then file and line -- Tony's point). Members: as built (15:34). Fixits waiting on Tony: actionRedefineKeepsBody
+   (a good redefine of an action's code still runs the old code -- does it replace?). Clod's GO 2 take on kant as an
+   app is in Clod response: talk it through with Tony at a calm moment (his push back: does a user's own file still
+   compile at run time? that ruling comes before image vs builder; and KE-5 matters more than start for an app).
+   DOCKETED this afternoon: >= all the way native (with Tony's compareValues tiers), kant as an app (far end of the
+   jitter-save entry). THE BAR: Clay's first cut on kant as an app, plus the AI customer and the full query
+   facility, top of ~/Dropbox/data/theBar.txt; Clod's turn, then Chati.
    Delete this note once read.
 
 F-169, THE CURE AT THE ROOT: MOVED TO Go orders 2026-12-09 15:30 (GO 1). The text below is what was sent, but for its first two lines.
