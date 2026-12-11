@@ -1,0 +1,81 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(KgOwnT);
+define
+    koReq owner source result rule;
+    koSeen=0;
+    koBuilt=0;
+    koX;
+    koTry code={
+        koReq.rule   := KantGrammar["STARt"];
+        koOk = 0;
+        bodyRefused = 0;
+        if compileIn(koReq);    koOk = 1;
+        koRef = bodyRefused;
+        koSeen = koSeen + 1;
+        if koOk == 1;
+            if koRef == 0;  koBuilt = koBuilt + 1;
+        cerr "KO body" argument.taG "compileIn" koOk "bodyRefused" koRef:;
+        };
+    koRule code={
+        koH := argument =< "builtinActoR";
+        if koH.isGrouP == 1;
+            koC := *koH =< "CodE";
+            if koC.isGrouP == 1;
+                koReq.owner  := *koC;
+                koReq.source := *koC;
+                koTry(argument);
+        };
+    koAction code={
+        koAC := argument =< "CodE";
+        if koAC.isGrouP == 0;   cerr "KO body" argument.taG "NO CodE":;
+        if koAC.isGrouP == 1;
+            koReq.owner  := argument;
+            koReq.source := *koAC;
+            koTry(argument);
+        };
+    koAll code={
+        koAction(makeInstruct);
+        koAction(makePrint);
+        koAction(kgBindOne);
+        koAction(kgBindAction);
+        koAction(kgBindAll);
+        for koR in KantGrammar;
+            koRule(*koR);
+        };
+    koBad code={ koX = koX *; };
+    koGood code={ koX = 4; };
+    koNone;
+    ;
+search KgOwnT KantGrammar Grokking Utilities UnitTests;
+koAll();
+cerr "KO TOTAL seen" koSeen "built" koBuilt:;
+koAction(koGood);
+koAction(koBad);
+koAction(koNone);
+cerr "KO SENTINEL reached the foot":;
+stop();
+
+kgOwnT -- kantGrammar's own bodies BUILD on kantGrammar (SEQ 867, 2026-12-11; step 1 of kantGrammar on its own grammar;
+Tony's rulings of 2026-12-10 09:16 and 09:17; docs/kantGrammarOwnRecon.md).
+
+Step 0's look, kept as a fixture. Each of the 23 bodies written code={ in incant/kantGrammar (18 rule actions and the 5
+helpers makeInstruct, makePrint, kgBindOne, kgBindAction, kgBindAll) is handed to compileIn with rule KantGrammar STARt,
+the owner the warm-up uses (a rule's CodE, an action itself). Nothing is attached: the result is dropped, nothing is
+wired, the bodies that RUN are still the ones the warm-up built on incant/grammar. A body counts as built when compileIn
+answers true and bodyRefused reads 0.
+
+The total is 40, not 23: seventeen more rules (WHILe, If, the FOR and ITER family and the rest) carry
+ruleMethod=OPERATOr and reach OPERATOr's one body, so it is built once for each. After the respells: 40 seen, 40 built.
+Before them step 0 read 7 of 23, one process a body. This fixture is one process, and on the file as it was it reads 5
+built of 36 seen (a body that does not hand back ends the walk's action): that run is its control, it goes red.
+Controls after the walk: koGood builds (1 / 0); koBad, a statement that ends in an operator, is refused (bodyRefused 1);
+koNone has no code and says NO CodE. The rows are in pop.sh.

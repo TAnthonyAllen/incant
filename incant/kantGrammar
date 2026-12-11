@@ -31,14 +31,17 @@ define
     bodyRefused=0;
     // makeInstruct builds one instruct from a field carrying two entries, the op and its operand, binds testOP and returns it; it clears its pieces, so the next build starts empty (SEQ 478 R0). Each rule keeps its own missing-part check (Tony, SEQ 494 R1)
     // plainReturn the return copy carries the method binding, so the instruct comes back still bound to testOP (Tony, SEQ 497)
+    // taggedMint an instruct is a NEW field tagged instruct, filled from the working field kgInst and bound after: a tag has no write case, and = carries no method. The working field is not named instruct, nor the run's ADJACENt, because the builder knows its products by those tags (fixit builderKnowsByTag; Tony, 2026-12-10 09:17; SEQ 867)
+    // onePerOperand one +% per operand, a holder starred: the new road builds no list of operands, and the star is the list arm's one-level unwrap written out (Tony, 2026-12-10 09:16; SEQ 867)
     makeInstruct code={
         miOp    := argument[1];
         miOpnd  := argument[2];
-        instruct    +% *miOp;
-        instruct    +% *miOpnd;
-        instruct.methoD = "testOP";
-        target      := copyOf(instruct);
-        clear(instruct);
+        kgInst    +% *miOp;
+        kgInst    +% *miOpnd;
+        target      := new("instruct");
+        *target = kgInst;
+        *target.methoD = "testOP";
+        clear(kgInst);
         clear(argument);
         return  *target;
         };
@@ -68,13 +71,15 @@ define
         itemsMint   := copyOf(printItems);
         mpCount = argument.listLengtH;
         if mpCount == 3;
-            instruct    +% *mpOp;
-            instruct    +% *itemsMint;
-            built       := copyOf(instruct);
-            clear(instruct);
+            kgInst    +% *mpOp;
+            kgInst    +% *itemsMint;
+            built       := new("instruct");
+            *built = kgInst;
+            clear(kgInst);
             clear(argument);
             return  *built;
-        miArgs      +% mpOp itemsMint;
+        miArgs      +% *mpOp;
+        miArgs      +% *itemsMint;
         built       := makeInstruct(miArgs);
         clear(argument);
         return  *built;
@@ -204,17 +209,18 @@ define
                     return *actionLabel;
             if *startBox == "(";    op := Operators["call"];
             else                    op := Operators["=["];
-            instruct    +% *op;
+            kgInst    +% *op;
             // baseIsTheName a subscript's base is the NAME written, never what it holds: unWrap follows every holder, so a declared holder already holding something when the body was first built was replaced by what it held, and h["x"] read the held field while *h["x"] starred it once too often (SEQ 808; the star law). Two stars take off the label's two wrappings and stop at the name. A call keeps unWrap: not measured, not changed
             // calleeIsTheName the same for a call (Tony, 2026-11-30; fixit newRoadCallThroughHolder): the callee is the name written, so a bare h(x) through a holder is not the call of what h held when the body was built
-            instruct    +% **ANYtoken;
+            kgInst    +% **ANYtoken;
             if hasArg == 1;
                 arg     = *EXPRESSIOn;
-                instruct    +% *arg;
+                kgInst    +% *arg;
             // oneCallOneNode the call is copied INTO the label and the local cleared: returned by identity, the local was one node for every call built, so each ran the last callee (SEQ 510)
             // no method here: a rule's return RUNS a node that has one (bear-trap 34) -- EXPRESSIOn binds it on arrival
-            icall       := copyOf(instruct);
-            clear(instruct);
+            icall       := new("instruct");
+            *icall = kgInst;
+            clear(kgInst);
             *actionLabel   := *icall;
             return  *actionLabel;
         return ANYtoken;
@@ -227,7 +233,8 @@ define
             cur := *cur.nexT;
         op := Operators["seq"];
         stmtsMint   := copyOf(stmts);
-        miArgs      +% op stmtsMint;
+        miArgs      +% *op;
+        miArgs      +% *stmtsMint;
         built       := makeInstruct(miArgs);
         bodyRefused = 0;
         if refusalSaid == 1;    bodyRefused = 1;
@@ -241,7 +248,8 @@ define
         :actionLabel shortcut;
         scText      := copyOf(*shortcut);
         op := Operators["printShortcut"];
-        miArgs      +% op scText;
+        miArgs      +% *op;
+        miArgs      +% *scText;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -249,7 +257,8 @@ define
     // PRINt only builds (rung 1, Tony 2026-10-27): its sink is printList, stdout or printTO's divert; makePrint builds it
     PRINt code={
         op := Operators["printList"];
-        mpArgs      +% stuff op;
+        mpArgs      +% *stuff;
+        mpArgs      +% *op;
         built       := makePrint(mpArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -258,7 +267,9 @@ define
     STRINGXp code={
         op := Operators["stringList"];
         sjBare = 1;
-        mpArgs      +% stuff op sjBare;
+        mpArgs      +% *stuff;
+        mpArgs      +% *op;
+        mpArgs      +% sjBare;
         built       := makePrint(mpArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -309,7 +320,8 @@ define
             opArms  +% *sv;
             slot := *slot.nexT;
         armsMint    := copyOf(opArms);
-        miArgs      +% opR armsMint;
+        miArgs      +% *opR;
+        miArgs      +% *armsMint;
         built       := makeInstruct(miArgs);
         // loopTrait an op carrying ownsBody walks down its own body and rebinds each seq it owns to bodySeq (loopOwnsBody, SEQ 516)
         if *opR["ownsBody"];    loopOwnsBody(*built);
@@ -346,7 +358,8 @@ define
         lMint       := copyOf(*actionLabel);
         *lMint.methoD = "aCTionSearch";
         op := Operators["runRule"];
-        miArgs      +% op lMint;
+        miArgs      +% *op;
+        miArgs      +% *lMint;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -355,7 +368,8 @@ define
         lMint       := copyOf(*actionLabel);
         *lMint.methoD = "aCTionDEBUG";
         op := Operators["runRule"];
-        miArgs      +% op lMint;
+        miArgs      +% *op;
+        miArgs      +% *lMint;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -365,7 +379,8 @@ define
         lMint       := copyOf(*actionLabel);
         *lMint.methoD = "aCTionScopeValue";
         op := Operators["runRule"];
-        miArgs      +% op lMint;
+        miArgs      +% *op;
+        miArgs      +% *lMint;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -374,7 +389,8 @@ define
         lMint       := copyOf(*actionLabel);
         *lMint.methoD = "aCTionScopeXP";
         op := Operators["runRule"];
-        miArgs      +% op lMint;
+        miArgs      +% *op;
+        miArgs      +% *lMint;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -382,7 +398,8 @@ define
     // CERr builds as PRINt does (SEQ 496): its sink is cerrList, stderr
     CERr code={
         op := Operators["cerrList"];
-        mpArgs      +% stuff op;
+        mpArgs      +% *stuff;
+        mpArgs      +% *op;
         built       := makePrint(mpArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -390,7 +407,8 @@ define
     // COUt builds as PRINt does (SEQ 496): its sink is coutList, stdout and never printTO's divert (KANT-23)
     COUt code={
         op := Operators["coutList"];
-        mpArgs      +% stuff op;
+        mpArgs      +% *stuff;
+        mpArgs      +% *op;
         built       := makePrint(mpArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -403,7 +421,8 @@ define
             cur := *cur.nexT;
         op := Operators["seq"];
         stmtsMint   := copyOf(blockStmts);
-        miArgs      +% op stmtsMint;
+        miArgs      +% *op;
+        miArgs      +% *stmtsMint;
         built       := makeInstruct(miArgs);
         *actionLabel   := *built;
         return  *actionLabel;
@@ -487,10 +506,12 @@ define
                 if pfIs == 1;
                     pfOp = pf;
                     pfBase := *cur;
-                    instruct    +% pfOp pfBase;
-                    instruct.methoD = "testOP";
-                    postI       := copyOf(instruct);
-                    clear(instruct);
+                    kgInst      +% *pfOp;
+                    kgInst      +% *pfBase;
+                    postI       := new("instruct");
+                    *postI = kgInst;
+                    *postI.methoD = "testOP";
+                    clear(kgInst);
                     clear(pfOp);
                 if pre.datA != 0;
                     // prefixesNest walk back from the operand over the counted run: the nearest prefix wraps first, so - - qv reads 3 (SEQ 571 R0)
@@ -532,26 +553,40 @@ define
                         if sbGo == 1;
                             if *pOp.taG != "deref";     sbPut = 1;
                         if sbPut == 1;
-                            if sbN > 2;     instruct    +% sbOp opnd sbArg;
-                            if sbN < 3;     instruct    +% sbOp opnd;
-                            instruct.methoD = "testOP";
-                            opnd        := copyOf(instruct);
-                            clear(instruct);
+                            if sbN > 2;
+                                kgInst      +% *sbOp;
+                                kgInst      +% *opnd;
+                                kgInst      +% *sbArg;
+                            if sbN < 3;
+                                kgInst      +% *sbOp;
+                                kgInst      +% *opnd;
+                            opnd        := new("instruct");
+                            *opnd = kgInst;
+                            *opnd.methoD = "testOP";
+                            clear(kgInst);
                             sbGo = 0;
-                        instruct    +% pOp opnd;
+                        kgInst      +% *pOp;
+                        kgInst      +% *opnd;
                         // an instruct is known by its method: testOP runs it (SEQ 428)
-                        instruct.methoD = "testOP";
-                        opnd        := copyOf(instruct);
-                        clear(instruct);
+                        opnd        := new("instruct");
+                        *opnd = kgInst;
+                        *opnd.methoD = "testOP";
+                        clear(kgInst);
                         clear(pOp);
                         pp := *pp.prioR;
                         npre = npre - 1;
                     if sbGo == 1;
-                        if sbN > 2;     instruct    +% sbOp opnd sbArg;
-                        if sbN < 3;     instruct    +% sbOp opnd;
-                        instruct.methoD = "testOP";
-                        opnd        := copyOf(instruct);
-                        clear(instruct);
+                        if sbN > 2;
+                            kgInst      +% *sbOp;
+                            kgInst      +% *opnd;
+                            kgInst      +% *sbArg;
+                        if sbN < 3;
+                            kgInst      +% *sbOp;
+                            kgInst      +% *opnd;
+                        opnd        := new("instruct");
+                        *opnd = kgInst;
+                        *opnd.methoD = "testOP";
+                        clear(kgInst);
                         sbGo = 0;
                     clear(pre);
                     wrapped = 1;
@@ -590,10 +625,13 @@ define
                         dOp = dotOp;
                         if wrapped == 0;    opnd := *cur;
                         if *dotR.taG == "instruct";     *dotR.methoD = "testOP";
-                        instruct    +% dOp opnd dotR;
-                        instruct.methoD = "testOP";
-                        opnd        := copyOf(instruct);
-                        clear(instruct);
+                        kgInst      +% *dOp;
+                        kgInst      +% *opnd;
+                        kgInst      +% *dotR;
+                        opnd        := new("instruct");
+                        *opnd = kgInst;
+                        *opnd.methoD = "testOP";
+                        clear(kgInst);
                         clear(dOp);
                         wrapped = 1;
                         cur := *dotR;
@@ -605,15 +643,16 @@ define
                     if *nx.instructTypE == 0;   nxOpnd = 1;
                 // wrappedJoins a prefixed operand joins as its prefix instruct, so - qa inside a run keeps its - (SEQ 468 R3)
                 if nxOpnd == 1;
-                    if wrapped == 1;    ADJACENt +% *opnd;
-                    else                ADJACENt +% *cur;
+                    if wrapped == 1;    kgRun +% *opnd;
+                    else                kgRun +% *cur;
                     cur := *nx;
                     continue;
-                if ADJACENt.listLengtH != 0;
-                    if wrapped == 1;    ADJACENt +% *opnd;
-                    else                ADJACENt +% *cur;
-                    opnd := copyOf(ADJACENt);
-                    clear(ADJACENt);
+                if kgRun.listLengtH != 0;
+                    if wrapped == 1;    kgRun +% *opnd;
+                    else                kgRun +% *cur;
+                    opnd        := new("ADJACENt");
+                    *opnd = kgRun;
+                    clear(kgRun);
                     // adjacentRefused a list meeting ANY operator, either side, refuses by name: list operators are parked, not forbidden (SEQ 467, SEQ 468 R0)
                     adjRef = 0;
                     if op.datA != 0;    adjRef = 1;
@@ -630,9 +669,12 @@ define
                 if op.datA != 0 && target.datA != 0;
                     if arg.datA != 0;
                         if kind == 1;
-                            instruct    +% op target arg;
-                            instruct.methoD = "testOP";
-                            target      := copyOf(instruct);
+                            kgInst      +% *op;
+                            kgInst      +% *target;
+                            kgInst      +% *arg;
+                            target      := new("instruct");
+                            *target = kgInst;
+                            *target.methoD = "testOP";
                         else
                             // chainRefused a comparison arriving while one is pending is a chain (a < b < c): refused by name, the old road's wording, never folded as (a < b) < c (SEQ 570 R0)
                             if kind == 2;
@@ -673,21 +715,32 @@ define
                                         refusalSaid = 1;
                                         clear(*actionLabel);
                                         return *actionLabel;
-                            instruct +% op target;
-                            instruct    = kind;
-                            instruct.methoD = "testOP";
-                            if kind == 2;   cmpP := copyOf(instruct);
-                            if kind == 3;   logP := copyOf(instruct);
+                            kgInst      +% *op;
+                            kgInst      +% *target;
+                            kgInst    = kind;
+                            if kind == 2;
+                                cmpP        := new("instruct");
+                                *cmpP = kgInst;
+                                *cmpP.methoD = "testOP";
+                            if kind == 3;
+                                logP        := new("instruct");
+                                *logP = kgInst;
+                                *logP.methoD = "testOP";
                             // a second assign nests: it becomes the pending one's argument, completed at the end; asgO keeps the outermost
                             if kind == 4;
                                 if asgP.datA != 0;
-                                    newA    := copyOf(instruct);
+                                    newA        := new("instruct");
+                                    *newA = kgInst;
+                                    *newA.methoD = "testOP";
                                     *asgP   +% *newA;
                                     if asgO.datA == 0;  asgO = asgP;
                                     asgP    = newA;
-                                else    asgP := copyOf(instruct);
+                                else
+                                    asgP        := new("instruct");
+                                    *asgP = kgInst;
+                                    *asgP.methoD = "testOP";
                             target = arg;
-                    clear(instruct);
+                    clear(kgInst);
                     clear(arg);
                     clear(op);
             cur := *cur.nexT;

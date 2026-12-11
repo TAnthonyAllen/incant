@@ -126,3 +126,21 @@ makePrint, EXPRESSIOn) are swapped while in use.
 these bodies; `kantJitter`'s own bodies (not in the order).
 
 **RULED (Tony, 2026-12-10; `IncantForms/WorkingOn/parked`, STEP 0's TWO RULINGS):** (1) 09:16, the 22 lines are respelled, one `+%` per operand; operators taking a list stay parked. His idea, docketed, not ruled: spread `f +% a b c` under the covers instead. (2) 09:17, the two working fields are renamed in kantGrammar's bodies, the tags kept; fixit `builderKnowsByTag` filed for the fault that stays. Step 1, the respells, comes after lastREF's step 1.
+
+## Step 1, the respells: built on branch kg-respell (SEQ 867, 2026-12-11), not bought
+
+- **A, done as ruled.** The 22 lines are one `+%` per operand. Which operands take a star was measured, not read: a
+  witness line before each of the 22 printed each operand's isGrouP over 167 fixtures (190,543 readings). Every operand
+  was a holder every time but `sjBare`, a plain count, which stays plain. Four lines no fixture reaches (SEARCh, DEBUg,
+  and the subscript pair inside the prefix loop) were read by eye: the same holders as their measured twins.
+- **B and C, done, with one thing the ruling did not know: a tag cannot be written in kant** (`x.taG = v` has no write
+  case and is refused by name). So "each mint is tagged where it is made" is spelled `x := new("instruct"); *x = kgInst;`
+  and, where the working field had been bound, `*x.methoD = "testOP";` after it (`=` carries no method). The same for the
+  run: `opnd := new("ADJACENt"); *opnd = kgRun;`. The working fields are `kgInst` and `kgRun`. 14 mints.
+- **Both roads.** Old road (the bodies that run today): the fleet reads as banked but for two re-pins by sentence, both
+  expected: the jitter's walk line of OPERATOr's body is native 4, not 3 (one statement more), 36 rows; and a refused
+  call's attach names `kgInst`, not `instruct`, 2 rows. New road: `incant/pop/kgOwnT`, this file's look kept as a
+  fixture: 40 bodies seen, 40 built (the 23, and OPERATOr's once more for each of the 17 rules that share it).
+- **Not measured, as before:** whether a body built on kantGrammar makes the same chain as its old-road build. That is
+  step 2. Nothing is wired: the bodies that run are still the warm-up's, built on incant/grammar.
+

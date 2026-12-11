@@ -961,12 +961,14 @@ while IFS='|' read -r _id _st _pin; do
     #  REGISTERED SEQ 601 (Tony, 2026-11-10): ITERATe is a parent, so jitterRule(ITERATe) opts in its four shapes (SEQ 595's parent arm)
     #  and the exit report names them. The door row SUMS built and fired over the four; fired equals the old single rule's on every
     #  row, built equals it but on RD-6 and RD-7, which fire two DIFFERENT shapes (attributes then members): two rules built, 2 for 1.
-    #  The walk line is the default action's, native 3 handed 8 (the hand action's was native 15 handed 8), one per shape that fired.
+    #  The walk line is the default action's, native 4 handed 8 (the hand action's was native 15 handed 8), one per shape that fired.
+    #  RE-PINNED SEQ 867 (2026-12-11), every walk line of the default action, here and in ruleForT and ruleIfT: native 3 -> native 4. OPERATOr's body
+    #  has one statement more: its `miArgs +% opR armsMint;` is two lines now, one +% per operand (Tony's ruling of 2026-12-10 09:16), and the new one is native.
     _f=1; _b=1; case "$_id" in RD-6|RD-7) _f=2; _b=2;; esac
     #  RE-PINNED SEQ 602 R3 (Tony, 2026-11-10), RD-6 and RD-7 at built 2: each iterate shape is its own rule, so two shapes fired build two (SEQ 601).
     _dl="built, fired summed over ITERATe's four shapes"; [ "$_b" = 2 ] && _dl="$_dl -- each iterate shape is its own rule, so two shapes fired build two (SEQ 601)"
     fdRow "ruleDoorT $_id through the door: $_dl" "$(grep -E '^=== jitter rule: ITER(BOTh|ATTRs|MEMBERs|PLAIn) built [0-9]+ fired [0-9]+ ===$' "$T/rd.$_id.c.e" | awk '{b+=$6; f+=$8} END {print b+0, f+0}')" "0 0" "$_b $_f"
-    fdRow "ruleDoorT $_id walk lines: a shape's, native 3 handed 8" "$(grep -cE '^=== jitter rule walk: ITER(BOTh|ATTRs|MEMBERs|PLAIn) native 3 handed 8 ===' "$T/rd.$_id.c.e")" "0" "$_b"
+    fdRow "ruleDoorT $_id walk lines: a shape's, native 4 handed 8" "$(grep -cE '^=== jitter rule walk: ITER(BOTh|ATTRs|MEMBERs|PLAIn) native 4 handed 8 ===' "$T/rd.$_id.c.e")" "0" "$_b"
     fdRow "ruleDoorT $_id the parent itself is not opted: lines naming ITERATe built" "$(grep -c '^=== jitter rule: ITERATe built' "$T/rd.$_id.c.e")" "1" "0"
 done < "$T/rd.list"
 _ofeq "ruleDoorT rows ran (9 of 9)" "$_rdn" "9"
@@ -1021,6 +1023,23 @@ _ofeq "ruleDoorT KEEPs' label carries its term, compiled" "$(grep -c 'word=abc' 
 fi
 
 #  ============================================================================
+#  ⚑ kgOwnT -- SEQ 867 (2026-12-11; Tony's rulings of 2026-12-10 09:16, 09:17): kantGrammar's own bodies BUILD on kantGrammar. Step 0's
+#  look kept as a fixture: each body handed to compileIn with rule KantGrammar STARt, nothing attached, nothing wired. 40 seen = the 23
+#  bodies written code={ and OPERATOr's once more for each of the 17 rules that carry ruleMethod=OPERATOr.
+#  H7 (run SEQ 867): on incant/kantGrammar as it was before the respells the total reads [36 5] and KO-2 reads 5 of 23. The stars: with them taken off the seven `miArgs +% *op;` lines putBackT alone (under an alarm) reads REFUSED instruct -- not an instruct; the whole fleet under that control did not finish in ten minutes.
+_koF=$(ip kgOwnT)
+if [ -f "$_koF" ]; then
+perl -e 'alarm 60; exec @ARGV' "$B" "$_koF" > "$T/ko.o" 2> "$T/ko.e"; _kox=$?
+_ofeq "kgOwnT KO-0 exit, sentinel" "$_kox $(grep -c '^KO SENTINEL reached the foot' "$T/ko.e")" "0 1"
+_ofeq "kgOwnT KO-1 every body kantGrammar holds builds on kantGrammar (seen / built)" "$(sed -n 's/^KO TOTAL seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$T/ko.e")" "40 40"
+_kon=0; for _kb in makeInstruct makePrint kgBindOne kgBindAction kgBindAll INVOKEr STARt SHORTCUt PRINt STRINGXp LOOPRESTRICt FORWORd OPERATOr SEARCh DEBUg SCOPEVALUe SCOPEXp CERr COUt BLOCk TOPSTATEMENt XPRESs EXPRESSIOn; do
+    [ "$(grep -c "^KO body $_kb compileIn 1 bodyRefused 0" "$T/ko.e")" = 1 ] && _kon=$((_kon+1)); done
+_ofeq "kgOwnT KO-2 the 23 bodies written code={, each by name, built once" "$_kon" "23"
+_ofeq "kgOwnT KO-3 controls: a good body builds / a bad one is refused (bodyRefused 1) / a field with no code says so" "$(grep -c '^KO body koGood compileIn 1 bodyRefused 0' "$T/ko.e") $(grep -c '^KO body koBad compileIn . bodyRefused 1' "$T/ko.e") $(grep -c '^KO body koNone NO CodE' "$T/ko.e")" "1 1 1"
+_ofeq "kgOwnT KO-4 no body names the old working fields: live lines of kantGrammar naming instruct or ADJACENt outside a quote" "$(sed -n '27,/^kgBindAll();/p' "$(dirname "$(dirname "$_koF")")/kantGrammar" | grep -v '^ *//' | sed 's/"[^"]*"//g' | grep -c '\binstruct\b\|\bADJACENt\b')" "0"
+fi
+
+#  ============================================================================
 #  ⚑ refusedCondT -- F-147, SEQ 556 (Tony, 2026-11-07): a refused condition crashed the new road at exit 139. Per row, by value: exit, the
 #  child's refusal, the attach's refusal by name, the statement after it still runs, and the sentinel. Each run bounded at 20 s.
 _rcF=$(ip refusedCondT)
@@ -1052,6 +1071,8 @@ while IFS='|' read -r _id _st _nm; do
         #  attach into retArms, and its second refusal line, are gone (one refusal per statement, SEQ 596 R1)
         fdRow "refusedCondT $_id the retArms attach line | REFUSED lines in all (SEQ 596 R1: one refusal per statement)" "$(grep -c '^REFUSED retArms -- Operator +% -- an operand that is nothing' "$T/rc.$_id.e") | $(grep -c '^REFUSED' "$T/rc.$_id.e")" "1 | 2" "0 | 1"
     else
+        #  RE-PINNED SEQ 867 (2026-12-11): INVOKEr's working field is kgInst, not instruct (Tony's ruling of 2026-12-10 09:17: the working fields renamed,
+        #  the tags kept), so the refusal of its attach names kgInst. The fixture's third field carries the name.
         _ofeq "refusedCondT $_id the attach's refusal names $_nm" "$(grep -c "^REFUSED $_nm -- Operator +% -- an operand that is nothing" "$T/rc.$_id.e")" "1"
     fi
     _ofeq "refusedCondT $_id the next statement ran" "$(grep -c '^NEXT' "$T/rc.$_id.o")" "1"
@@ -1348,7 +1369,7 @@ while IFS='|' read -r _id _f _g _ref _st _pin; do
     _ofeq "ruleForT $_id compiled = interpreted, stderr" "$(_rfe "$T/rf.$_id.c.e")" "$(_rfe "$T/rf.$_id.i.e")"
     fdRow "ruleForT $_id through the door, jitterRule(FOr): FORBACk and FORWARd fired, summed" "$(_rfsum "$T/rf.$_id.c.e")" "0" "$_f"
     _rfk=1; [ "$_id" = RF-8 ] && _rfk=2
-    fdRow "ruleForT $_id walk line native 3 handed 8, one line per rule fired" "$(grep -c '^=== jitter rule walk: FOR\(BACk\|WARd\) native 3 handed 8 ===' "$T/rf.$_id.c.e")" "0" "$_rfk"
+    fdRow "ruleForT $_id walk line native 4 handed 8, one line per rule fired" "$(grep -c '^=== jitter rule walk: FOR\(BACk\|WARd\) native 4 handed 8 ===' "$T/rf.$_id.c.e")" "0" "$_rfk"
     #  F-146 REGISTERED (SEQ 567 R2): the guard goes, so every row's intended is 0; RF-O reads 1 today
     fdRow "ruleForT $_id guard lines" "$(grep -c '^REFUSED FOr -- a compiled rule handed back a count' "$T/rf.$_id.c.e")" "$_g" "0"
     #  SEQ 594 REGISTERED: RF-S and RF-O move to FORWARd's slot names; RF-R keeps today's wording (LOOPRESTRICt's own action) and the
@@ -1402,9 +1423,9 @@ while IFS='|' read -r _id _f _ref _st _pin; do
     _ofeq "ruleIfT $_id compiled = interpreted, stdout" "$(_rdv "$T/ri.$_id.c.o")" "$(_rdv "$T/ri.$_id.i.o")"
     _ofeq "ruleIfT $_id compiled = interpreted, stderr" "$(_rie "$T/ri.$_id.c.e")" "$(_rie "$T/ri.$_id.i.e")"
     fdRow "ruleIfT $_id through the door: built 1 fired $_f" "$(grep -c "^=== jitter rule: If built 1 fired $_f ===" "$T/ri.$_id.c.e")" "0" "1"
-    #  SEQ 592 REGISTERED: If takes the default action, so the door compiles OPERATOr's body for it -- the walk line moves to native 3 handed 8
+    #  SEQ 592 REGISTERED: If takes the default action, so the door compiles OPERATOr's body for it -- the walk line moves to native 3 handed 8 (native 4 since SEQ 867)
     #  (WHILe's measured figure, SEQ 580), and the three refusals move to the slot names (the fixture's third field stays today's wording)
-    fdRow "ruleIfT $_id walk line: native 5 handed 10 | native 3 handed 8" "$(grep -c '^=== jitter rule walk: If native 5 handed 10 ===' "$T/ri.$_id.c.e") | $(grep -c '^=== jitter rule walk: If native 3 handed 8 ===' "$T/ri.$_id.c.e")" "1 | 0" "0 | 1"
+    fdRow "ruleIfT $_id walk line: native 5 handed 10 | native 4 handed 8" "$(grep -c '^=== jitter rule walk: If native 5 handed 10 ===' "$T/ri.$_id.c.e") | $(grep -c '^=== jitter rule walk: If native 4 handed 8 ===' "$T/ri.$_id.c.e")" "1 | 0" "0 | 1"
     if [ -n "$_ref" ]; then
         case "$_id" in RI-C) _rn="REFUSED If -- its EXPRESSIOn handed up nothing";; RI-S) _rn="REFUSED If -- its STATEMENt handed up nothing";; RI-E) _rn="REFUSED If -- its ELSe handed up nothing";; *) _rn="NO-INTENDED-WORDING";; esac
         #  SEQ 596 R1 REGISTERED: one refusal per statement -- the default action's slot line goes (1 1 -> 0 0) and each arm prints one REFUSED line
