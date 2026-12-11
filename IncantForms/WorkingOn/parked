@@ -105,6 +105,13 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+THE NON-ZERO EXIT, TONY'S FOUR RULINGS (docs/exitStatusRecon.md, SEQ 866), 2026-12-11:
+   (1) 10:28: TWO codes: 3 = the run was ABANDONED part way; 4 = it ran to the end with a refusal; both -> 3 (2 is
+       already "could not open the file").
+   (2) 10:29: "standing" = ANY refusal anywhere in the run -> 4 (Tony: "lots of fleet rows change but no avoiding it").
+   (3) 10:30: a fixture that refuses on purpose says so IN ITS ROW (expected exit 4, and the row asserts the refusal
+       happened); NO kant spelling turns the status back to 0.
+   (4) 10:31: TWO strokes: abandoned (exit 3, 11 rows) first, then refusals (exit 4, about 476 rows re-pinned by rule).
 THE BAR OF 2026-12-10/11, WHAT IT ADDS TO THE DOCKET (Clay, 2026-12-11 09:05; Tony: "yes that works for me").
    RULED: a non-zero exit when a run is abandoned or a refusal is standing (Haps: "I agree"); GO 2 counts it.
    TONY: GC (KE-5) to be BUMPED UP the docket ("I would much like to get it working"); a read-only re-look first.
