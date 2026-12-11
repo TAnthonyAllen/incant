@@ -556,6 +556,15 @@
   ok    refusalsT C-4 ERRANT: a request naming a box the form does not have is refused by name, nothing run, the line untouched = [1 / RF-LINE C-4 [ ran clean ] height 40 ranClean 0]
   ok    refusalsT CONTROL, A's cure out (DEFINE_LEAK_STAYS): the file is ABANDONED at the LINE after the nameless define (the rest of its own line still runs) / pages reached after A-2 / sentinel = [1 / 0 / 0]
   ok    refusalsT CONTROL, the writer out (REFUSALS_NOT_NOTED): the refusals are still printed (six) / the highest count any page read / pages whose line showed a refusal = [6 / 0 / 0]
+  ok    runnerEqT exit / sentinel / lines on stderr that say it has no value (pages 1, 6, 7) / REFUSED lines / ABANDONED lines = [0 1 3 0 0]
+  ok    runnerEqT RQ-1 THE = LEFT OFF, run from a form's box: the line names the field first and asks; nothing refused (ranClean 1); THE DEFINE STANDS as kant made it (no value, one member) = [RQ-LINE slip [ greeting -- it has no value; its text became a member. Did you mean greeting = "Hello, Paige";? ] ranClean 1 ranHint 1;RQ-SHAPE greeting value 0 members 1 / stderr 1]
+  ok    runnerEqT RQ-2 THE GOOD SPELLING SAYS NOTHING: ran clean, and the field has its value = [RQ-LINE good [ ran clean ] ranClean 1 ranHint 0;RQ-SHAPE salute value 13 members 0]
+  ok    runnerEqT RQ-3 A REAL LIST LEFT ALONE: two quoted members = [RQ-LINE two [ ran clean ] ranClean 1 ranHint 0;RQ-SHAPE pair value 0 members 2]
+  ok    runnerEqT RQ-4 LEFT ALONE: a quoted member and an attribute = [RQ-LINE attr [ ran clean ] ranClean 1 ranHint 0;RQ-SHAPE tinted value 0 members 2]
+  ok    runnerEqT RQ-5 LEFT ALONE: a rule that spells a literal = [RQ-LINE rule [ ran clean ] ranClean 1 ranHint 0]
+  ok    runnerEqT RQ-6 THREE ENTRIES, THE SLIP SECOND, a ; inside a quoted value: the one slip is named, by its own name = [RQ-LINE many [ second -- it has no value; its text became a member. Did you mean second = "two";? ] ranClean 1 ranHint 1;RQ-SHAPE second value 0 members 1]
+  ok    runnerEqT RQ-7 THE SLIP IN SINGLE QUOTES is caught too, and the line keeps the quote = [RQ-LINE single quotes [ single -- it has no value; its text became a member. Did you mean single = 'one';? ] ranClean 1 ranHint 1;RQ-SHAPE single value 0 members 1]
+  ok    runnerEqT RQ-8 KANT AT LARGE UNCHANGED: the same slip at a file's top level says nothing (stderr lines on the page) and is defined the same way = [0 / RQ-SHAPE topLevel value 0 members 1]
 -- the popup belongs to its form: it closes with it, has no resize, and modal stops the form's clicks (windowOwnerT).
   ok    windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other = [0 1 14]
   ok    windowOwnerT W-0 only the form is open = [owA [ first ] hits 0 targets 0 / holds Host]
@@ -790,7 +799,7 @@
   ok    viewerT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    windowLoopT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
-  ok    utilities marks exactly the thirty-two: newRoad bodies named = [32 cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showForm showPathRoot tsBoxWarn tsLookFind typeset ]
+  ok    utilities marks exactly the thirty-three (thirty-two a show reaches, and rnSlipWalk): newRoad bodies named = [33 cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook rnSlipWalk selectionPick setFrame setLook setLookByName showForm showPathRoot tsBoxWarn tsLookFind typeset ]
 -- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT and seven old-road twins; tester's shape; a show done twice; the refusals; six fixtures armed).
   ok    montyNewT (group 7b) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 1 0 / 1 1 1 1 1 2]
   ok    montyNewT (group 7b) the PDF is the one group 1's rows read = [same]
@@ -912,4 +921,4 @@
   ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
   ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 813 green, see above
+FORMS POP FAILED -- 822 green, see above
