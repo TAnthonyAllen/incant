@@ -516,8 +516,8 @@ int 		kept = 0;
 	if ( traitRefMarks(NewGroup,Attributes) )
 		Attributes = 0;
 	// localsGoWithIt a line that gives an action new code takes off the locals its old body made, BEFORE the line's attributes go on: a line attribute of an old local's name would otherwise be written into that local (Tony, 2026-12-11 15:37)
-	if ( Attributes )
-		dropBodyLocals(NewGroup,Attributes);
+	// noIfHere called bare (it takes a null): a statement opening with the words if Attributes would take the directive anchor of that spelling from the loop below
+	dropBodyLocals(NewGroup,Attributes);
 	if ( Attributes )
 		while ( item = Attributes->next(item) )
 			if ( item->groupBody->flags.noPrint && immediateACTION(item->groupBody->flags.methodType) )
