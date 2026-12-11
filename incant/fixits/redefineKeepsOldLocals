@@ -1,0 +1,50 @@
+Start();
+include(utilities);
+registry(RedefineLocals);
+define
+    rlAct code={
+        rlName = 5;
+        cerr "rlAct, the old body, made a local rlName and reads" rlName:;
+        };
+    ;
+search Utilities RedefineLocals list;
+cerr "ANCHOR redefineKeepsOldLocals -- rlAct's old body makes a local rlName; then a field rlName is defined, and rlAct and rlFresh are defined with the same new body":;
+fixRedefineKeepsOldLocalsHere = 0;
+rlAct();
+define
+    rlName = "the defined field";
+    rlAct code={
+        cerr "rlAct, the new body, reads rlName as [" rlName "]":;
+        };
+    rlFresh code={
+        cerr "rlFresh, the same body, reads rlName as [" rlName "]":;
+        };
+    ;
+rlAct();
+rlFresh();
+cerr "Want: both read [ the defined field ].":;
+cerr "PIN (today): rlAct reads [ rlName ], the old body's local, empty, answering with its own name; rlFresh reads [ the defined field ].":;
+cerr "SENTINEL redefineKeepsOldLocals reached the foot":;
+stop();
+
+LANE:  define
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-11, at the buy of redefine-code: "File fixits for things to know 1 and 2"; found at SEQ 869)
+SEVERITY: silent. No refusal; the new body reads an empty local where it names a defined field.
+
+redefineKeepsOldLocals -- the names an action's OLD body made as locals stay on the action after its code is replaced,
+and the new body's names find them first. Measured 2026-12-11 (kant, old road; trunk after the merge of redefine-code,
+bare build): the run above. rlAct's first body makes a local rlName. A field rlName is then defined, and rlAct and
+rlFresh are defined with the same new body. rlFresh reads the defined field. rlAct reads its old local, which is
+cleared on entry and so answers with its own name.
+
+What is known: a body's names are made on the action when the body is built, as attributes flagged local; a redefine
+adds to attributes and members (ruled 2026-12-11 14:52), and replaceActionCode takes off the CodE, the BlocK and the
+jitter's marks only. So the old locals are still there when the new body is built.
+NOT MEASURED: a body marked newRoad; a rule (its locals live in its CodE, which is replaced, so it may not have this).
+
+NEXT: OPEN -- it needs a ruling before a build: when code is replaced, do the old body's locals go with it?
+  They are attributes by storage, and the ruling says attributes add; but the author never wrote them.
+  What would say more: the same run on a newRoad body and on a rule; a count of what else is flagged local on an
+  action (argument, this, tempField must stay).
+  Taken: both read [ the defined field ]. Not taken (today): the PIN line.

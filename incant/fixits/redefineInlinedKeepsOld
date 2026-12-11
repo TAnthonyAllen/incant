@@ -1,0 +1,58 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(RedefineInlined);
+define
+    riV=0;
+    riCb code={
+        riV = riV + 1;
+        };
+    riCa code={
+        riCb();
+        };
+    ;
+cerr "ANCHOR redefineInlinedKeepsOld -- under jitter; riCa calls riCb twice, riCb is defined again to add 10, riCa calls it twice more":;
+fixRedefineInlinedKeepsOldHere = 0;
+jitter;
+riCa();
+riCa();
+cerr "after two calls of riCa, riCb adding 1: riV = [" riV "]   (want 2)":;
+define
+    riCb code={
+        riV = riV + 10;
+        };
+    ;
+riCa();
+riCa();
+cerr "after two more calls of riCa, riCb now adding 10: riV = [" riV "]   (want 22)":;
+riCb();
+cerr "after one direct call of riCb: riV = [" riV "]   (10 more than the line above)":;
+cerr "PIN (today): 2, then 4, then 14. Want: 2, then 22, then 32 (what the run reads with the jitter; line taken out).":;
+cerr "SENTINEL redefineInlinedKeepsOld reached the foot":;
+stop();
+
+LANE:  jitter
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-11, at the buy of redefine-code: "File fixits for things to know 1 and 2"; found at SEQ 869)
+SEVERITY: silent. The redefine is accepted, the action itself runs its new code, and a caller compiled earlier does not.
+
+redefineInlinedKeepsOld -- under jitter; (the old jitter, road: emitted) a compiled action that INLINED another keeps
+the code it inlined after that other is defined again with new code. Measured 2026-12-11 (trunk after the merge of
+redefine-code, bare build): the run above. riCa is compiled at its first call with riCb's body inlined; riCb is then
+defined again; riCa goes on adding 1 (riV 2, then 4). A direct call of riCb runs the new code (4 to 14): the witness
+line says riCb built 1 called 1, so that call compiled the new body. With the jitter; line taken out: 2, 22, 32.
+
+What is known: replaceActionCode (ruleActions.rtn) makes the redefined action's own cache slot stop answering. It does
+not know which other compiled functions inlined that action, and nothing in the cache records it.
+NOT MEASURED: a caller that calls instead of inlining; the kant jitter at the door (its calls go through testOP, so it
+should not have this; not run).
+
+NEXT: BEST GUESS -- not a recommendation. Two candidates, neither tried:
+  (a) record, per cache slot, the bodies it inlined (jitInlinePush sees each one); a redefine then also stops every
+      slot that inlined the action, and each recompiles under a new name at its next call. Grade: plausible, small;
+      what would kill it: a caller whose own name cannot take a new turn because its CodeTurN is its own count.
+  (b) a redefine under jitter; stops every slot. Grade: certainly correct, costs a recompile of everything.
+  Taken: 2, then 22, then 32. Not taken (today): the PIN line.
