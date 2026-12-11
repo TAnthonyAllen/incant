@@ -105,6 +105,20 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+HANDOFF, Clay to Clay, 2026-12-11 16:40, at the afternoon shutdown (forms). READ CLOD'S SEAL FIRST.
+   SEALED THIS AFTERNOON: 598 redefine-code (a good redefine replaces an action's code, both jitters recompile under a
+   new name; fixits redefineInlinedKeepsOld, redefineKeepsOldLocals filed); 599 runner-eq (runDefinition says
+   "greeting -- it has no value; its text became a member. Did you mean ...?"); redefine-locals built (SEQ 871): Tony
+   told to send "bought: redefine-locals, SHUTDOWN" -- the old body's locals go with its code (isLocal, not noPrint,
+   not isArgument), a rule left alone. Faces of globals stay (no flag tells them from line attributes).
+   THE BAR, new at its top today: Clay's brief for Chati (the tutorial, two fronts, one template: testARG as a pseudo
+   form); Clay's topic LITTLE WORDS ALL THE WAY DOWN (Haps 15:57: the drawing language + the Forth-like one; every rule
+   an expression of little words; PostScript as the proof; Clay's caution: words as the engine's inner tongue).
+   HWF parked today: a Windows port via a thin platform layer (if Paige's boyfriend tries it, a recon first).
+   NEXT KANT MORNING: stroke 2, exit 4 for any refusal; kantGrammar step 2; lastREF step 2; GC re-look (bumped).
+   NEXT FORMS AFTERNOON: the define strokes left (a define in an action body refuses; an attribute's emptied text;
+   the unknown bare name count with the misspelled-name count); Chati's pseudo form when it lands.
+
 RULED (Tony, 2026-12-11 15:37; fixit redefineKeepsOldLocals): when an action's code is replaced, the LOCALS ITS OLD
    BODY MADE GO WITH IT (the new body makes its own when built); attributes written on the define line stay (they are
    the user's). Tony: "More work for the GC" -- each dropped body and its locals are garbage, and the collector frees
