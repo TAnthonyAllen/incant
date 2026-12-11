@@ -105,6 +105,11 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+RULED (Tony, 2026-12-11 15:37; fixit redefineKeepsOldLocals): when an action's code is replaced, the LOCALS ITS OLD
+   BODY MADE GO WITH IT (the new body makes its own when built); attributes written on the define line stay (they are
+   the user's). Tony: "More work for the GC" -- each dropped body and its locals are garbage, and the collector frees
+   no field today (KE-5): one more reason it is bumped up. Not built.
+
 A WINDOWS PORT, AND A THIN PLATFORM LAYER (Tony, 2026-12-11 15:00 to 15:05). HWF, NOT DOCKETED AS WORK: "Not a right
    now task". Why it came up: Paige works in a Microsoft environment and (Tony's guess) her boyfriend may be tempted to
    try the port. Tony LIKES the thin-platform-layer concept (one seam under drawing and windows that Mac, Windows and
