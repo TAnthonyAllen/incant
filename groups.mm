@@ -23,13 +23,15 @@ char 		*name = argv[1];
 		::loadInputFromFile(source);
 		::parseOnFloor(boot);
 		/*  abandonedRun  THE OUTERMOST BOUNDARY. A refusal still standing here means the
-		abandonedRun  rest of the file was never parsed -- say so, because exit 0 will
-		abandonedRun  not.   ruleActions.reportRunAbandoned  */
+		abandonedRun  rest of the file was never parsed -- say so, and exit 3 (below).
+		abandonedRun    ruleActions.reportRunAbandoned  */
 		::reportRunAbandoned(name);
 		
 		/*  windowsLoop a script that ends without stop() ends here: the same loop (guiHost.mm, windows stroke 4)  */
 		void windowsRunAtEnd();
 		windowsRunAtEnd();
+		/*  exitThree a run that ended ABANDONED exits 3 (Tony, 2026-12-11 10:28): 0 is a clean run, 2 could not open the file  */
+		if ( runAbandoned(0) ) return 3;
 		
 		}
 }

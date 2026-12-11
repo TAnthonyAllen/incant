@@ -557,6 +557,7 @@ extern "C" void restoreLocalFields(GroupItem *action);
 extern "C" GroupItem *ruleMethod(GroupItem *input);
 extern "C" GroupItem *ruleOfCensus(GroupItem *input);
 extern "C" GroupItem *ruleOpOf(GroupItem *label);
+extern "C" int runAbandoned(int mark);
 extern "C" GroupItem *runAccAnd(GroupItem *field);
 extern "C" GroupItem *runAccAssign(GroupItem *field);
 extern "C" GroupItem *runAccChain(GroupItem *field);

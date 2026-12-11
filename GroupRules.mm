@@ -3029,7 +3029,7 @@ extern "C" int defineMark(GroupItem *source, int what, char *whichFile)
 	const char *lead = o.last ? o.last : whichFile ? whichFile : "(no file)";
 	if ( o.last ) ::snprintf(said,sizeof(said)," -- its define was left open: %s, the define that begins on line %d stopped at %s. A ; is left off (after a value, or the define's closing ; line), or an entry there is not a definition (is its name left off?)",nm,o.line,o.last);
 	else ::snprintf(said,sizeof(said)," -- A DEFINE WAS LEFT OPEN. Look in %s at the define that begins on line %d: it stopped before its first entry was done. A ; is left off (after a value, or the closing ; line of the define), or an entry there is not a definition (is its name left off?)",nm,o.line);
-	fprintf(stderr,"ABANDONED %s%s. Everything from there on was NEVER PARSED. The exit status is still 0.\n",lead,said);
+	fprintf(stderr,"ABANDONED %s%s. Everything from there on was NEVER PARSED. The exit status is 3.\n",lead,said);
 	::refusalNote((char*)"ABANDONED ",(char*)lead,said);
 	return 1; }
 	return 0;
@@ -13996,6 +13996,7 @@ char 		*whichFile = "(no file)";
 	// defineOpen a define left open is the likeliest cause and the one she can fix: it is said first, with where to look (Tony, 2026-12-10 15:38)
 	if ( ::defineMark(0,4,whichFile) )
 		{
+		::runAbandoned(1);
 		if ( *ruler->atRuleMark )
 			{
 			::fprintf(stderr,"    The text that was not read begins:\n");
@@ -14005,8 +14006,9 @@ char 		*whichFile = "(no file)";
 		}
 	if ( *ruler->atRuleMark )
 		{
-		::fprintf(stderr,"ABANDONED %s -- the parse STOPPED with input left over. A statement failed to match, which ends Start's StatemenT+ repetition, so everything from here on was NEVER PARSED. The exit status is still 0. It resumes at:\n",whichFile);
+		::fprintf(stderr,"ABANDONED %s -- the parse STOPPED with input left over. A statement failed to match, which ends Start's StatemenT+ repetition, so everything from here on was NEVER PARSED. The exit status is 3. It resumes at:\n",whichFile);
 		::refusalNote("ABANDONED ",whichFile," -- the parse STOPPED with input left over; everything from there on was never parsed");
+		::runAbandoned(1);
 		::fprintf(stderr,"    %s\n",::getDebugText(ruler->atRuleMark,60));
 		return;
 		}
@@ -14019,8 +14021,9 @@ char 		*whichFile = "(no file)";
 	wordingCorrected  statement level does NOT stop plain statements, it silences ACTION
 	wordingCorrected  AND COMMAND DISPATCH -- so stop() is never entered and MORE gets
 	wordingCorrected  parsed, not less. The message now claims only what is true of both.  */
-	::fprintf(stderr,"ABANDONED %s -- the run ended with a refusal outstanding. Nothing after the REFUSED line above is reliable: action and command dispatch is silenced, so statements can be skipped AND a stop() can be missed, leaving the region below it parsed as source. The exit status is still 0\n",whichFile);
+	::fprintf(stderr,"ABANDONED %s -- the run ended with a refusal outstanding. Nothing after the REFUSED line above is reliable: action and command dispatch is silenced, so statements can be skipped AND a stop() can be missed, leaving the region below it parsed as source. The exit status is 3\n",whichFile);
 	::refusalNote("ABANDONED ",whichFile," -- the run ended with a refusal outstanding");
+	::runAbandoned(1);
 }
 
 // resetField the reset command (reset immediateAction=resetField): for now it knows buffers, and resets the mark
@@ -14196,6 +14199,16 @@ GroupItem 	*hold = 0;
 	if ( hold )
 		return hold->getGroup();
 	return ::refuse(label,"no op= declared on its rule -- the default action has no operator");
+}
+
+// runAbandoned the run's ABANDONED mark: reportRunAbandoned sets it (1), main reads it (0) and exits 3. Exit 2 stays could-not-open; a refusal alone is still 0 until stroke 2 (Tony, 2026-12-11 10:28; SEQ 868)
+extern "C" int runAbandoned(int mark)
+{
+	
+	static int abandoned = 0;
+	if ( mark ) abandoned = 1;
+	return abandoned;
+	
 }
 
 // runAccAnd the logic tier, &&: evaluate the left side, early-out on false, else the right side decides -- a SENTINEL either way
