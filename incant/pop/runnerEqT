@@ -1,0 +1,66 @@
+Start();
+windows = 2;
+show(firstLight);
+registry(RqPractice);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    rqAsk on source show;
+    rqClick code={
+        rqAsk.on := argument;
+        rqAsk.source = "rqBox";
+        rqAsk.show = "rqLine";
+        runDefinition(rqAsk);
+        };
+    rqHost window x=40 y=60 width=420 height=200 down fill:=white font:=normalFont color:=blue
+        rqBox='define greeting "Hello, Paige"; ;' height=60 editable border;
+        rqGo="Run" height=30 border onClick:=rqClick;
+        rqLine="not run yet" height=40 border;
+    ;
+show(rqHost);
+search FORMs;
+registry(RunnerEqT);
+define
+    rqOnBox form:=rqHost px=100 py=30;
+    rqOnGo form:=rqHost px=100 py=75;
+    rqAll form:=rqHost key="selectAll";
+    rqTyGood form:=rqHost text='define salute = "Hello, Paige"; ;';
+    rqTyTwo form:=rqHost text='define pair "a" "b"; ;';
+    rqTyAttr form:=rqHost text='define tinted "x" color="red"; ;';
+    rqTyRule form:=rqHost text='define rqLit isRule "a"-; ;';
+    rqTyMany form:=rqHost text='define first = "one"; second "two"; third = "x; y"; ;';
+    rqTySq form:=rqHost text="define single 'one'; ;";
+    rqLineSay code={
+        rlF := rqHost["rqLine"];
+        rlT = string $*rlF$;
+        cout "RQ-LINE" argument "[" rlT "] ranClean" ranClean "ranHint" ranHint:;
+        };
+    rqShape code={
+        rqsD = 9;
+        rqsD = argument.datA;
+        cout "RQ-SHAPE" argument.taG "value" rqsD "members" argument.listLengtH:;
+        };
+    ;
+search RunnerEqT Utilities;
+register(RqPractice);
+cout "RQ-PAGE 1":;  cerr "RQ-PAGE 1":;  windowClick(rqOnGo);    rqLineSay("slip");  rqShape(greeting);
+cout "RQ-PAGE 2":;  cerr "RQ-PAGE 2":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTyGood);   windowClick(rqOnGo);    rqLineSay("good");  rqShape(salute);
+cout "RQ-PAGE 3":;  cerr "RQ-PAGE 3":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTyTwo);    windowClick(rqOnGo);    rqLineSay("two");   rqShape(pair);
+cout "RQ-PAGE 4":;  cerr "RQ-PAGE 4":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTyAttr);   windowClick(rqOnGo);    rqLineSay("attr");  rqShape(tinted);
+cout "RQ-PAGE 5":;  cerr "RQ-PAGE 5":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTyRule);   windowClick(rqOnGo);    rqLineSay("rule");
+cout "RQ-PAGE 6":;  cerr "RQ-PAGE 6":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTyMany);   windowClick(rqOnGo);    rqLineSay("many");  rqShape(second);
+cout "RQ-PAGE 7":;  cerr "RQ-PAGE 7":;  windowClick(rqOnBox);   windowEditKey(rqAll);   windowType(rqTySq);     windowClick(rqOnGo);    rqLineSay("single quotes");     rqShape(single);
+cout "RQ-PAGE 8":;  cerr "RQ-PAGE 8":;
+define
+    topLevel "Hello, Paige";
+    ;
+rqShape(topLevel);
+cout "RQ-PAGE END":;    cerr "RQ-PAGE END":;
+cerr "RUNNEREQT SENTINEL":;
+stop();
+#  THE = LEFT OFF, CAUGHT BY THE LESSON'S RUNNER (Tony's ruling 2 of 2026-12-09; SEQ 870; kant, incant/utilities, runDefinition).
+#  greeting "Hello, Paige"; is a lawful one-member list to kant, so the define rule says nothing. runDefinition, after a box runs clean, reads the
+#  box's text for an entry spelled NAME "one quoted text" ; and asks the field of that name: no value and a member, and it says so in the show field
+#  and on stderr. The define stands. Pages: 1 the slip; 2 the good spelling; 3 two quoted members; 4 a quoted member and an attribute; 5 a rule's
+#  literal; 6 three entries, the slip second, a ; inside a quoted value; 7 the slip in single quotes; 8 the slip at a file's top level, no runner.
+#  H7 (run by hand at the build, SEQ 870): the same file on trunk's utilities reads ran clean on pages 1, 6 and 7.
