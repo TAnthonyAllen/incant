@@ -105,6 +105,16 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+A WINDOWS PORT, AND A THIN PLATFORM LAYER (Tony, 2026-12-11 15:00 to 15:05). HWF, NOT DOCKETED AS WORK: "Not a right
+   now task". Why it came up: Paige works in a Microsoft environment and (Tony's guess) her boyfriend may be tempted to
+   try the port. Tony LIKES the thin-platform-layer concept (one seam under drawing and windows that Mac, Windows and
+   perhaps an iPhone each fill in; or draw through a cross-platform library such as Skia or Cairo). WHEN IT HAPPENS, IF
+   IT HAPPENS: an in-depth recon first to choose the approach. Clay's quick read (not measured): the engine travels
+   (tok C++, BDWGC, LLVM; Mac-only bits small: one dirent read, one thread call, paths, the Xcode build; whether tok
+   itself runs there to be checked); the Mac-bound code is concentrated: GroupDraw (~1,000 lines, ~80 Core Graphics
+   calls, Core Text) and guiHost.mm (~1,400 lines, Cocoa windows, events, Apple's text view). Editing is the hardest
+   piece to match. Estimate, unmeasured: engine days to a couple of weeks; drawing and windows a campaign of weeks.
+
 HANDOFF, Clay to Clay, 2026-12-11 11:00, at the morning shutdown (the 2026-12-10 handoff below is read and done).
    THIS MORNING (kant): testARG fixed on trunk (the 11-03 rename caught three unitTests lines; Chati answered at the
    top of theBar); seal 596 kg-respell bought (all 23 kantGrammar bodies build on kantGrammar; tags by new-field
