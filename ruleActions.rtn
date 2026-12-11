@@ -340,6 +340,8 @@ use NewGroup
             Process Attributes.
         ***********************************************************************/
         if traitRefMarks(NewGroup,Attributes)   Attributes = null;
+        // localsGoWithIt a line that gives an action new code takes off the locals its old body made, BEFORE the line's attributes go on: a line attribute of an old local's name would otherwise be written into that local (Tony, 2026-12-11 15:37)
+        if Attributes   dropBodyLocals(NewGroup,Attributes);
 use item
         if Attributes
             while item = Attributes.next(item)
@@ -2221,6 +2223,42 @@ extern GroupItem replaceActionCode(GroupItem field, GroupItem code)
         for ( JitCacheSlot &s : gJitCache ) if ( s.body == field->groupBody ) s.body = 0;
         if ( JitterTally *t = ::jitterTallyFind(field->groupBody) ) t->notJittable = false; }
     return home->addProperty(code);
+    %-
+}
+
+/*******************************************************************************
+    dropBodyLocals -- A REPLACED BODY'S LOCALS GO WITH IT (Tony, ruled 2026-12-11 15:37).
+    Called by aCTionDefinE before a line's attributes are attached. When the line
+    carries code and the action already holds code, every attribute the old body
+    made as a local is unlinked: isLocal, and neither noPrint (this, tempField: the
+    define makes those) nor isArgument (runAction's binding). An attribute written
+    on a define line never has isLocal, so it stays. A rule is left alone: its
+    body's locals live in its CodE, which replaceActionCode takes off whole.
+    NOT TAKEN OFF: the faces of globals the old body named (they are not locals and
+    carry no flag of their own). Each keeps its parent, as the old CodE does, so
+    defineKeep's put back of a refused line finds the entry whole. Returns how many.
+*******************************************************************************/
+extern int dropBodyLocals(GroupItem field, GroupItem attributes)
+{
+    -%
+    if ( !field || !attributes || field->groupBody->flags.isRule ) return 0;
+    GroupList *line = attributes->groupBody->groupList;
+    int coded = 0;
+    for ( GroupItem *m = line ? line->firstInList : 0; m; m = m->nextInParent )
+        if ( m->groupBody->tag && ::compare(m->groupBody->tag,"code") == 0 ) coded = 1;
+    if ( !coded ) return 0;
+    GroupItem *holder = field->actionHolder();
+    if ( !field->getProperty((char*)"CodE") && !(holder && holder->getProperty((char*)"CodE")) ) return 0;
+    std::vector<GroupItem*> gone;
+    GroupList *own = field->groupBody->groupList;
+    for ( GroupItem *m = own ? own->firstInList : 0; m; m = m->nextInParent ) {
+        auto &f = m->groupBody->flags;
+        if ( f.isLocal && !f.noPrint && !f.isArgument ) gone.push_back(m); }
+    for ( GroupItem *m : gone ) {
+        GroupItem *was = m->parent;
+        m->remove();
+        m->parent = was; }
+    return (int)gone.size();
     %-
 }
 

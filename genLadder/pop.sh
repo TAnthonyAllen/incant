@@ -9310,6 +9310,23 @@ _rjv () { grep '^ *RJ after' "$1" | sed 's/.*rjV = \[ *//; s/ *\].*//' | tr '\n'
 sed '/^jitter;$/d' "$(ip redefineCodeJitT)" > "$T/rjI.src"; "$CB" "$T/rjI.src" > "$T/rjI" 2>&1
 kindRow "redefineCodeJitT the interpreted twin: 2, then 22, then 122" "$(_rjv "$T/rjI")" "2 22 122 "
 kindRow "redefineCodeJitT under jitter; : the same three numbers (trunk read 2 4 5, the first function went on firing)" "$(_rjv "$T/rj")" "2 22 122 "
+#  ---- redefineLocalsT: A REPLACED BODY'S LOCALS GO WITH IT (Tony, ruled 2026-12-11 15:37; SEQ 871; fixit redefineKeepsOldLocals, retired by
+#  mapping to RL-1). A name a body makes is an attribute of the action flagged isLocal; a redefine with new code left them, and the new body's
+#  names found them first. dropBodyLocals (ruleActions.rtn) takes them off before the line's attributes go on. H7, run at the build: trunk's
+#  binary (the mechanism absent) reads the old locals in RL-1, RL-3 and RL-4 (counts 2 and 1 stay, the names answer with their own tags);
+#  RL-2, RL-5 (a rule's locals live in its CodE, already replaced whole), RL-6 and RL-7 do not move, as controls should not.
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineLocalsT)" > "$T/rl" 2> "$T/rl.e"; _rlx=$?
+kindRow "redefineLocalsT runs" "$_rlx" "0"
+sentinel "redefineLocalsT sentinel" "$T/rl.e" "REDEFINELOCALST SENTINEL"
+_rl () { sed 's/^ *//; s/ *$//' "$T/rl.e" | awk -v a="RL BLOCK $1" -v b="RL BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -v '^$' | sed 's/ \[line [0-9]*\]//' | tr '\n' '|'; }
+kindRow "redefineLocalsT RL-0 every old body runs before the fields of its locals' names are defined, so each makes a local" "$(_rl 0)" "rlAct, the old body, reads its local rlName as 5|rlMark, the old body, reads its local rlmName as 5|rlKeep, the old body, reads its local rlkName as 5|rlOnly's one body ran|rlRule, the old body, reads its local rlrName as 5|RL-0 rlRule matched|"
+kindRow "redefineLocalsT RL-1 THE FIXIT'S RUN: the action defined again holds none of the old body's locals (2 -> 0) and reads the defined field as the fresh action does, twice" "$(_rl 1)" "RL-COUNT rlAct holds 2 locals a body made|RL-COUNT rlAct holds 0 locals a body made|rlAct, the new body, reads rlName as [ the defined field ]|rlFresh, the same body, reads rlName as [ the defined field ]|rlAct, the new body, reads rlName as [ the defined field ]|"
+kindRow "redefineLocalsT RL-2 DEFINE-LINE ATTRIBUTES STAY, with what the old body wrote into one" "$(_rl 2)" "RL-2 rlAct's define-line attributes after the redefine: rlOnLine [ 7 ] rlShared [ the old body wrote it ]|"
+kindRow "redefineLocalsT RL-3 a line attribute named as an old local reads its line value, on the first call and on the built body" "$(_rl 3)" "rlAct, the third body, reads rlLater as [ given on the line ]|rlAct, the third body, reads rlLater as [ given on the line ]|"
+kindRow "redefineLocalsT RL-4 a newRoad body, the same: 1 -> 0, and the new body reads the defined field twice" "$(_rl 4)" "RL-COUNT rlMark holds 1 locals a body made|RL-COUNT rlMark holds 0 locals a body made|rlMark, the new body, reads rlmName as [ the defined field ]|rlMark, the new body, reads rlmName as [ the defined field ]|"
+kindRow "redefineLocalsT RL-5 a rule, the same: its new action code reads the defined field, and it still matches" "$(_rl 5)" "rlRule, the new body, reads rlrName as [ the defined field ]|RL-5 rlRule matched|"
+kindRow "redefineLocalsT RL-6 A REFUSED code redefine KEEPS THE OLD LOCALS (1 and 1) and the old body" "$(_rl 6)" "RL-COUNT rlKeep holds 1 locals a body made|REFUSED rlKeep -- a declared \`argument\` attribute is retired -- delete it; runAction mints the binding slot|KEPT rlKeep in RedefineLocalsT -- a refusal fired while it was being defined again, so it is as it was before that line|RL-COUNT rlKeep holds 1 locals a body made|rlKeep, the old body, reads its local rlkName as 5|"
+kindRow "redefineLocalsT RL-7 a redefine with NO code keeps the body and its locals (1 and 1), and adds its attribute" "$(_rl 7)" "RL-COUNT rlOnly holds 1 locals a body made|RL-COUNT rlOnly holds 1 locals a body made|rlOnly's one body ran|RL-7 rlOnly holds rloAdded [ added ]|"
 kindRow "redefineCodeJitT witness: rjAct built 3 called 5 (each body was compiled, so the numbers come from compiled runs)" "$(grep -c '^=== jitter: rjAct built 3 called 5 ===' "$T/rj")" "1"
 #  ---- defineNotEndedT: A DEFINE THAT DID NOT END (Tony, ruling 4 of 2026-12-09, and 2026-12-10 15:38; SEQ 865) ----
 #  The define rule turns defining off at endDef, BEFORE its closing ; is asked for, so a define that ran out of text looked ended: rows 4

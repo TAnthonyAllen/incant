@@ -1,0 +1,134 @@
+Start();
+include(utilities);
+registry(RedefineLocalsT);
+define
+    rlAct rlOnLine=7 rlShared="line value" code={
+        rlName = 5;
+        rlLater = 6;
+        rlShared = "the old body wrote it";
+        cerr "rlAct, the old body, reads its local rlName as" rlName:;
+        };
+    rlMark newRoad code={
+        rlmName = 5;
+        cerr "rlMark, the old body, reads its local rlmName as" rlmName:;
+        };
+    rlKeep code={
+        rlkName = 5;
+        cerr "rlKeep, the old body, reads its local rlkName as" rlkName:;
+        };
+    rlOnly code={
+        rloName = 5;
+        cerr "rlOnly's one body ran":;
+        };
+    rlRule isRule open^="[" close^="]" code={
+        rlrName = 5;
+        cerr "rlRule, the old body, reads its local rlrName as" rlrName:;
+        return actionLabel;
+        };
+    rlText = "[]";
+    rlRefused=(define
+    rlKeep argument code={ cerr "rlKeep ran the REFUSED body":; };
+    ;
+#);
+    rlPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    rlCount newRoad code={
+        rlcN = 0;
+        rlcAll = "";
+        for attributes rlcA in argument;
+            rlcL = 0;
+            rlcL = *rlcA.isLocaL;
+            rlcP = 0;
+            rlcP = *rlcA.noPrinT;
+            rlcG = 0;
+            rlcG = *rlcA.isArgumenT;
+            rlcIs = 0;
+            if rlcL == 1;
+                if rlcP == 0;
+                    if rlcG == 0;   rlcIs = 1;
+            if rlcIs == 1;      rlcN = rlcN + 1;
+        cerr "RL-COUNT" argument.taG "holds" rlcN "locals a body made":;
+        };
+    ;
+search Utilities RedefineLocalsT;
+cerr "RL BLOCK 0":;
+rlAct();
+rlMark();
+rlKeep();
+rlOnly();
+if rlRule(rlText);  cerr "RL-0 rlRule matched":;
+cerr "RL BLOCK 1":;
+rlCount(rlAct);
+define
+    rlName = "the defined field";
+    rlmName = "the defined field";
+    rlkName = "the defined field";
+    rlrName = "the defined field";
+    rlAct code={
+        cerr "rlAct, the new body, reads rlName as [" rlName "]":;
+        };
+    rlFresh code={
+        cerr "rlFresh, the same body, reads rlName as [" rlName "]":;
+        };
+    ;
+rlCount(rlAct);
+rlAct();
+rlFresh();
+rlAct();
+cerr "RL BLOCK 2":;
+cerr "RL-2 rlAct's define-line attributes after the redefine: rlOnLine [" rlAct.rlOnLine "] rlShared [" rlAct.rlShared "]":;
+cerr "RL BLOCK 3":;
+define
+    rlAct rlLater="given on the line" code={
+        cerr "rlAct, the third body, reads rlLater as [" rlLater "]":;
+        };
+    ;
+rlAct();
+rlAct();
+cerr "RL BLOCK 4":;
+rlCount(rlMark);
+define
+    rlMark code={
+        cerr "rlMark, the new body, reads rlmName as [" rlmName "]":;
+        };
+    ;
+rlCount(rlMark);
+rlMark();
+rlMark();
+cerr "RL BLOCK 5":;
+define
+    rlRule code={
+        cerr "rlRule, the new body, reads rlrName as [" rlrName "]":;
+        return actionLabel;
+        };
+    ;
+if rlRule(rlText);  cerr "RL-5 rlRule matched":;
+cerr "RL BLOCK 6":;
+rlCount(rlKeep);
+rlPush(rlRefused);
+rlCount(rlKeep);
+rlKeep();
+cerr "RL BLOCK 7":;
+rlCount(rlOnly);
+define
+    rlOnly rloAdded="added";
+    ;
+rlCount(rlOnly);
+rlOnly();
+cerr "RL-7 rlOnly holds rloAdded [" rlOnly.rloAdded "]":;
+cerr "RL BLOCK 8":;
+cerr "REDEFINELOCALST SENTINEL":;
+stop();
+#  A REPLACED BODY'S LOCALS GO WITH IT (Tony, ruled 2026-12-11 15:37; SEQ 871; fixit redefineKeepsOldLocals, retired by mapping to RL-1).
+#  A name an action's body makes is an attribute of the action flagged isLocal. Before this, a redefine with new code left them on the action, and
+#  the new body's names found them first: a name the new body meant as a defined field read an empty old local. dropBodyLocals (ruleActions.rtn)
+#  takes them off when a define line carries code and the action already holds code, before the line's attributes go on.
+#  0 every old body runs BEFORE the fields of its locals' names are defined, so each makes a local (a name found is bound, not made).
+#  1 the fixit's run: rlAct, redefined, reads the defined field as rlFresh does, twice (the second on the built body); its count goes 2 to 0.
+#  2 define-line attributes stay, with what the old body wrote into one.   3 a line attribute named as an old local reads its line value.
+#  4 a newRoad body, the same.   5 a rule, the same (its locals live in its CodE, which is replaced whole).
+#  6 a REFUSED code redefine keeps the old locals (count 1 and 1) and the old body.   7 a redefine with no code keeps the body and its locals.
+#  NOT COVERED: the faces of globals the old body named stay on the action (they are not locals).
