@@ -23,7 +23,7 @@ define
 rlAct();
 rlFresh();
 cerr "Want: both read [ the defined field ].":;
-cerr "PIN (today): rlAct reads [ rlName ], the old body's local, empty, answering with its own name; rlFresh reads [ the defined field ].":;
+cerr "PIN (until 2026-12-11, SEQ 871): rlAct read [ rlName ], the old body's local, empty, answering with its own name; rlFresh reads [ the defined field ].":;
 cerr "SENTINEL redefineKeepsOldLocals reached the foot":;
 stop();
 
@@ -43,7 +43,16 @@ adds to attributes and members (ruled 2026-12-11 14:52), and replaceActionCode t
 jitter's marks only. So the old locals are still there when the new body is built.
 NOT MEASURED: a body marked newRoad; a rule (its locals live in its CodE, which is replaced, so it may not have this).
 
-NEXT: OPEN -- it needs a ruling before a build: when code is replaced, do the old body's locals go with it?
+RETIRED BY MAPPING, 2026-12-11 (SEQ 871): its run is incant/pop/redefineLocalsT block 1, pop.sh row RL-1.
+What was not measured when it was filed now is: a newRoad body (RL-4) had it; a rule (RL-5) did not.
+
+NEXT: REMEDY -- BEHAVIOUR. Ruled (Tony, 2026-12-11 15:37): when an action's code is replaced, the locals its old body
+made go with it; attributes written on the define line stay; a refused redefine keeps the old entry whole.
+Site: dropBodyLocals, ruleActions.rtn, called from aCTionDefinE before a line's attributes are attached.
+Taken: both read [ the defined field ]. Not taken: the PIN line.
+
+The text below is as it stood while the question was open.
+WAS: NEXT: OPEN -- it needs a ruling before a build: when code is replaced, do the old body's locals go with it?
   They are attributes by storage, and the ruling says attributes add; but the author never wrote them.
   What would say more: the same run on a newRoad body and on a rule; a count of what else is flagged local on an
   action (argument, this, tempField must stay).
