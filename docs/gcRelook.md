@@ -223,3 +223,62 @@ passes + 1 members again.
 The 110-field form was not re-run (firstLight was the subject). No count of pins, listeners or call records. The
 parse holder was not named in SEQ 872; section 6 names it. A first debugger tally ran on an emptied fixture and reported no growth; it was caught by
 its sentinel being absent, re-run, and only the second tally is cited.
+
+## 7. Who reads that member list after a statement has finished (SEQ 876, Tony's order of 2026-12-12 afternoon)
+
+Read-only, on trunk at seal 602. Road named per row. Searched: every `.twk`, `.rtn`, `jitContext.h`, `guiHost.mm`,
+`measure.twk`; `incant/`, `IncantForms/`, `genLadder/`, `jitLadder/` (attic aside); `Directives/` and `groupDirectives`.
+Positive controls: the `.label` grep returns attachLabel's own read; the kant grep returns kantGrammar's `STARt` walk.
+
+### ONE PLAIN LINE
+
+Nothing reads the two lists after the fact, so nothing breaks, provided the cut is made at exactly two places and
+nowhere else. Two readers WOULD break if the cut were made at every statement list; each has a one-line fix, which is
+to leave its list alone.
+
+### The two lists, exactly
+
+- **Seat 1, the file's root (tok).** `Start StatemenT-+;` parsed by `parseOnFloor` (`GroupActions.rtn:656`; callers
+  `GroupMain.twk:452` and `groups.twk:29`, both drop the result). Each statement's label reaches
+  `attachLabel`'s last line, `dest +% lab;` (`GroupItem.twk`), with `dest` the label in Start's record.
+- **Seat 2, a rule run as a command with no text (tok).** `StatemenT();` after `pushInputField` reaches driveStep's
+  old-road arm, `rule.parse(ruler.stuffOf(ruler.gParseActive),0,null)` (`GroupActions.rtn`, oldRoadAttach), and its
+  label is attached under whatever record is running. `StatemenT(text)` pushes a floor and is not attached today.
+
+### The readers
+
+| reader | road | reads the list after the statement? | breaks? | fix |
+|---|---|---|---|---|
+| `attachLabel` | tok | it is the writer | | the cut is here |
+| Start's own action | kant | Start has none (`incant/grammar:178`); parseOnFloor's result is dropped twice | no | |
+| **kantGrammar's `STARt` action** (`incant/kantGrammar:229`) | kant | **yes**: it walks `actionLabel.firsT` / `.nexT` over its statements and builds the seq instruct; 131 `STARt(` / `FILe(` calls in the fleet rely on it | **only if the cut were at every statement list** | cut only under the record that sits on parseOnFloor's floor; `STARt` and `FILe` are driven on a drive's floor and never match |
+| **a generated body that calls an old-road rule** (F-120, F-116: every print shortcut) | tok | **yes**: the new-road activation reads the label attached into it | **only if seat 2 were cut for every caller** | keep the attach when the running record is new-road (`instance.hasNewParse`); drop it when it is old-road |
+| `incant/query` | kant | no: no read of a label's parent, sibling or of a statement rule (0 hits) | no | |
+| show, showNow, a form's Run line (`incant/utilities` runPushed, runDefinition) | kant | no: `StatemenT();` is a bare call, result dropped; `StatemenT(rnStmt)` has text, so it is on a floor | no | |
+| `lastREF` | tok | no: it holds its own pointer in a collector node | no | |
+| the loops (`iterate`, `while ++`, backward walk `Instruct.rtn:760`) and the accessors `.parenT` `.nexT` `.prioR` | tok / kant | only through a field holding a statement's OWN label; census: 0 captures of a `StatemenT(` / `Start(` result, 0 reads of `actionLabel.parenT/.nexT/.prioR` | no | such a holder would read null where it read Start or a neighbour: an answer, not a crash |
+| a label captured from INSIDE a statement (`:=`) | kant | no; its `parent` still points up at its statement | no | it keeps its one statement alive: memory, not a crash |
+| a refusal's `[line N]` | tok | no: `sourceLINE`, a counter | no | |
+| the ABANDONED report | tok | no: the input mark and the file name | no | |
+| `labelTree`, `labelSpans`, `treeOf` | tok | no: they print the label they are handed; `treeOf` drives on a floor | no | |
+| measure callouts, the directive bodies | tok | no: each reads the record or label it is handed (`measure.twk:481, 647`); no directive names `gParseActive` | no | |
+| defineKeep, dropBodyLocals, an action's cached BlocK | tok | no: held by the action's CodE and by registries | no | |
+| the jitters | tok / kant | no: pins hold what code bakes; no statement label is baked | no | |
+| Tony, in Xcode | | **yes, by eye**: Start's label will no longer list the file's statements | a debugging habit, not a run | none; named so it is not a surprise |
+
+### The outside pointer, chased
+
+The one pointer from memory the collector does not own (section 6) was read again with malloc stack logging on:
+it sits in a table of pairs, `(address, 0x28)`, three in a row, each address a 32-byte node of a different pass
+(`0x101106810`, `...960`, `...ab0`). malloc has no record of the block. **Best reading, not proven: the collector's own
+mark stack**, whose entries are (start, length) pairs and which is scratch memory left as it was after a collection.
+If so it is not a reader. The try settles it the hard way: the fleet and the ladder under `GCSTRESS` with the poison
+armed, so any reader of a freed node faults at its first read.
+
+### Two things the cut must not do
+
+- **It must not call `remove()`.** Removing the last member takes the `clearList` branch and leaves the node's
+  `parent` and sibling pointers set (`GroupItem.twk` remove). One kept statement would then hold its neighbours. The
+  cut is to NOT ATTACH at the two seats, which leaves the label with no parent and no siblings.
+- **It leaves the new road's file root alone.** `FILe TOPSTATEMENt+` (kantGrammar) gathers every top-level statement
+  under FILe's label in the same way. That is a third seat, not in this order; named, not cut.
