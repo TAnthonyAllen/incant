@@ -41,7 +41,7 @@ Clod's fixit incantations waiting: 42 (oldest: defineCapture, since 2026-10-02)
 |---|---|---|
 | `docs/wakeup.md` | 57 / 60 | this page. |
 | `Topics/forms` | 281 / 280, over by 1 at seal 601 (the local search list's docket line; the next forms session opens with the trim) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
-| `Topics/kant` | 201 / 200, over by 1 at seal 601 (its digest line; the next kant session opens with the trim) | the language, its grammar in kant, the jitter. Plan: the full monty (docs/fullMontyRecon.md). |
+| `Topics/kant` | 200 / 200 (trimmed 2026-12-12 afternoon: the line calling tester Tony's driver, stale since 2026-11-30) | the language, its grammar in kant, the jitter. Plan: the full monty (docs/fullMontyRecon.md). |
 | `Topics/drawing` | 140 / 160 | drawing, sub-topic of forms: the floor, the floor census, the box and text property rulings. |
 | `Topics/windows` | 120 / 120 | sibling of forms (2026-11-19): the click, the resize, describe, editing, the collector; starts once tabs runs on mock clicks. |
 | `Topics/typesetting` | 120 / 120 | sub-topic of forms until forms step 7. |
