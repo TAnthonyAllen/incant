@@ -283,7 +283,7 @@ armed, so any reader of a freed node faults at its first read.
 - **It leaves the new road's file root alone.** `FILe TOPSTATEMENt+` (kantGrammar) gathers every top-level statement
   under FILe's label in the same way. That is a third seat, not in this order; named, not cut.
 
-## 8. Step 1, built on branch collector-step1 (SEQ 877, 2026-12-12; a try-and-buy, NOT BOUGHT)
+## 8. Step 1, built on branch collector-step1 (SEQ 877, 2026-12-12; a try-and-buy, BOUGHT by Tony the same day, seal 603)
 
 ### ONE PLAIN LINE
 

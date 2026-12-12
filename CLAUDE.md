@@ -3344,6 +3344,8 @@ file.** Both stay tracked and commit with routine work (scratch under Tony's nam
 line in scratch is not a finding unless Tony asks. Where a paragraph below says tester is shared, or that Tony marks
 lines in it for Clod, read it as dated: it was true until this ruling.
 
+⚠⚠ **`IncantForms/WorkingOn/chati` IS CHATI'S DRIVER, THE COUNTERPART OF scratch. Tony, ruled 2026-12-12 16:54.** It runs `IncantForms/WorkingOn/tutorial`, which stays the incantation that defines the form. **Chati owns chati: nobody else writes in it** (Clod created it once, on the order). It commits with the IncantForms WIP in each kitchen pass. Any engine defect Chati hits becomes a fixit in Clod's lane. No formsPop rows for it yet.
+
 ⚠⚠ **`IncantForms/WorkingOn/tester` IS TRACKED, IT COMMITS WITH ROUTINE WORK, AND CLOD MAY
 WRITE IN IT. Tony, 2026-09-22: "tester can be committed when you are committing."** This
 **reverses SEQ 105 R4 (2026-09-01)**, which gitignored it; the ignore entry is **removed**, not

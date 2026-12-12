@@ -1,0 +1,58 @@
+Start();
+windows = 2;
+include(styles);
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    tutorialFile File='incant/fixitParts/popupStallTutorial';
+    ;
+search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+include(tutorialFile);
+register(PopupStall);
+define
+    psOnPicker form:=tutorialTests px=120 py=95;
+    psInOption form:=tutorialTestMenu px=100 py=50;
+    ;
+search PopupStall FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+show(tutorialTests);
+cerr "ANCHOR popupOffscreenStall -- the tutorial's picker carries popup:=tutorialTestMenu; one offscreen click on it":;
+fixPopupOffscreenStallHere = 0;
+cerr "PS-1 the window is shown; clicking the picker":;
+windowClick(psOnPicker);
+cerr "PS-2 the click on the picker returned":;
+windowClick(psInOption);
+cerr "PS-3 the click on an option returned":;
+cerr "SENTINEL popupStall reached the foot":;
+stop();
+
+LANE:  forms
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-12: "file Chati's offscreen popup:= stall, which stops after windowOffscreen while popupAttrT gets through on the same binary"; Chati's bar note of 2026-12-12)
+SEVERITY: loud in the end (exit 139), but for a long moment it looks like a hang, and under a test's alarm it is a timeout.
+
+popupOffscreenStall -- road: kant form, tok engine. Chati's report: with popup:=tutorialTestMenu on the tutorial's
+picker, an offscreen run (windows = 2) reaches the popup's windowOffscreen line on the click and never reaches the
+next statement; incant/pop/popupAttrT reaches its sentinel on the same binary.
+
+THIS FILE IS CLOD'S RECONSTRUCTION, NOT CHATI'S OWN TEST (I do not have hers). incant/fixitParts/popupStallTutorial
+is the tutorial as of 2026-12-12 with one change: the picker's onClick:=tutorialToggleMenu became
+popup:=tutorialTestMenu. Measured 2026-12-12 on trunk after the merge of collector-step1:
+  - PS-1 prints, then the click prints two refusals:
+      REFUSED x -- Operator + -- cannot apply to these operands [line 22]
+      windowOffscreen: REFUSING tutorialTestMenu -- frame is 0x0; a window needs a laid-out form
+  - PS-2 never prints. The run ends at exit 139.
+  - The crash stack (run under script -q /dev/null): copyDeep calling itself at GroupRules.mm:2625 without end, until
+    the stack is used up; the fault is in the collector clearing stack inside gcEngine's operator new.
+So in this reconstruction the stall is copyDeep walking a structure that leads back to itself. Hers stopped after the
+windowOffscreen line and mine refuses at it, so the two may differ in how the menu form is dressed (hers may have
+carried a window's attributes); the runaway copy is the likely common part, NOT proven.
+
+What is not known: which link closes the loop. Candidates, none measured: tutorialTests holds
+tutorialTestContent form:=tutorialTestPage, and tutorialTestPage is bound to tutorialTestDetails or to the menu;
+the picker now holds the menu by popup:=; popupAttrT's pqPop is not reachable from the form that carries it.
+Whether copyDeep should refuse a loop by name is a design question, not answered here.
+
+NEXT: OPEN. What would generate an answer: stop in copyDeep at depth 50 and print the tags of the last eight
+fields on the stack; the repeating run of names is the loop.
+  Taken: PS-2 and PS-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PS-1.

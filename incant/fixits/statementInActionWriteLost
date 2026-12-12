@@ -1,0 +1,62 @@
+Start();
+include(utilities);
+search reset stack Grokking;
+register(StmtInAction);
+define
+    saX = 0;
+    saY = 0;
+    saText=(saX = 5;
+#);
+    saPrint=(cerr "   the pushed statement ran, and reads saX as [" saX "]":;
+#);
+    saRun code={
+        pushInputField(saText);
+        StatemenT();
+        popInputField();
+        };
+    saShow code={
+        pushInputField(saPrint);
+        StatemenT();
+        popInputField();
+        };
+    saDirect code={
+        saY = 5;
+        };
+    ;
+search StmtInAction Utilities list;
+cerr "ANCHOR statementInActionWriteLost -- an action pushes the text 'saX = 5;' and runs StatemenT(); on it":;
+fixStatementInActionWriteLostHere = 0;
+saRun();
+cerr "after saRun():    saX = [" saX "]   (want 5)":;
+saShow();
+saDirect();
+cerr "after saDirect(): saY = [" saY "]   (want 5; the control, the same write in the action's own body)":;
+saX = 7;
+cerr "after saX = 7; at the top level: saX = [" saX "]   (want 7; the control, the field can be written)":;
+cerr "SENTINEL statementInActionWriteLost reached the foot":;
+stop();
+
+LANE:  parse
+BLAST: SHARED
+OWNER: Clod     (Tony, 2026-12-12, at the buy of collector-step1: "file the gcX = 5; run through StatemenT() inside an action leaving gcX at 0 (trunk too)"; found at SEQ 877)
+SEVERITY: silent. Exit 0, no refusal, nothing printed; the statement simply has no effect.
+
+statementInActionWriteLost -- road: kant (old road). An action pushes a field's text as input and runs StatemenT(); on it,
+the way utilities' runPushed does. Called from a top-level statement of a file, the pushed statement has no effect:
+'saX = 5;' leaves saX at 0, and a pushed cerr line prints nothing. Measured 2026-12-12 on trunk before and after the
+merge of collector-step1 (same result on both, so the collector's step 1 did not cause it): the run above.
+
+What is known:
+  - The text is parsed: on trunk, before the collector's step 1, 20,000 passes of this loop grew the heap by 1.78KB a
+    pass, which is a parsed statement kept.
+  - The same result with the text held as a (...#) value and as a quoted string.
+  - The same result through utilities' own runPushed(saText).
+  - The two controls read right: the same write in an action's own body, and the same write at the top level.
+  - A form's Run line goes through runPushed too (runDefinition, incant/utilities) and DOES take effect there; formsPop
+    pins it. The difference between that call and this one is not found. Candidates, none measured: the Run line is
+    reached from a window's event and not from a statement of a file; it passes a starred holder (*rnSrc).
+NOT MEASURED: whether the statement is parsed and never run, or run against another field; the new road.
+
+NEXT: OPEN. What would generate an answer: parseTrace over the one saRun() call, to see whether StatemenT's label
+method fires; then the same call made from a form's Run line beside it, and the first line where the two traces part.
+  Taken: saX reads 5 after saRun(), and the pushed cerr line prints. Not taken (today): saX 0, no line.

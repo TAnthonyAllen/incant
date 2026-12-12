@@ -1,0 +1,150 @@
+/*
+    Forms lesson 1. A form is a field.
+    scratch includes these definitions and opens the lesson with show(tutorial).
+    The window in the preview can also be opened with show(tutorialHello).
+    Browse unit tests opens the source and output of individual UnitTests actions.
+*/
+register(FORMs);
+define
+    tutorialHello window width=440 height=80 down
+        helloHeading="Hello" text height=38 align=center valign=center;
+        helloMessage="This is my first form." text height=42 align=center valign=center;
+    ;
+
+define
+    lessonCodeFont family="Menlo" size=11;
+    lessonUpdateGreeting code={
+        lessonGreetingText = string $argument$;
+        lessonPreviewHeading := tutorialHello["helloHeading"];
+        *lessonPreviewHeading = lessonGreetingText.texT;
+        };
+    ;
+
+define
+    tutorialOpenTests code={
+        tutorialReadTest(tutorialDefaultTest);
+        tutorialCloseMenu();
+        };
+    ;
+
+define
+    tutorial window x=180 y=150 width=900 height=478 margin=24 gap=10 down fill:=paleGray font:=normalFont color:=black title="Incant Forms"
+        lessonTitle="A form is a field" text height=48 font:=titleFont color:=blue valign=center bottomBorder strokeColor:=blue;
+        lessonIntro="A window is a field that holds other fields. The word down puts the two text fields one below the other, in the order you write them." text height=42;
+        lessonMain across height=198 gap=16
+            lessonCode down width=525 gap=6
+                sourceHeading="What you write" text height=28 font:=headerFont color:=blue;
+                lessonSource="register(FORMs);
+define
+    tutorialHello window width=440 height=80 down
+        helloHeading=\"Hello\" text height=38 align=center valign=center;
+        helloMessage=\"This is my first form.\" text height=42 align=center valign=center;
+    ;" text height=152 font:=lessonCodeFont fill:=white border strokeColor:=gray rounded;
+            lessonResult down gap=6
+                resultHeading="What you see" text height=28 font:=headerFont color:=blue;
+                lessonPreview form:=tutorialHello height=80 fill:=white border strokeColor:=gray rounded;
+                lessonTry="Edit the greeting and click outside to apply." text height=30;
+                lessonGreeting="Hello" text height=36 fill:=lightBlue border strokeColor:=blue rounded valign=center editable onEdit:=lessonUpdateGreeting;
+        lessonRule="Including the file defines the form. Run show(tutorialHello); to open it. The := in form:=tutorialHello refers to a field that already exists, so the example is defined first." text height=56;
+        lessonTestsLink="Browse unit tests" text height=36 width=170 align=center valign=center fill:=lightGreen border strokeColor:=green rounded onClick:=tutorialOpenTests;
+    ;
+
+// One teaching note per UnitTests action, keyed by its exact name.
+// The browser reads the action body and printed output from the running suite.
+register(dESCRIPTIONs);
+define
+    anotherTest="Reads the shared maximus fixture, prints it, then prints maximus + 3. On a fresh run the fixture is 11, so the sum is 14.";
+    ifTest="Walks the three members of aGroup. With righty set to 13, one takes the outer and inner if branches, two takes the outer or branch, and three takes the outer else.";
+    formatTest="Prints the same line with different spacing and a field-width specifier. Look for #12s in the action, then compare the spacing in the output.";
+    testUnary="Starts grup at zero and shows the value after ++grup. Then executes grup++. Compare the second printed count with the wording on that line.";
+    ;
+
+register(FORMs);
+define
+    // Each menu option names a curated no-argument action. Add a call description
+    // when the browser takes on tests that need arguments or fixture setup.
+    tutorialDefaultTest testName="anotherTest";
+    tutorialMenuOpen=0;
+    tutorialTestPage;
+    tutorialPrintBuffer buffer;
+    tutorialSelectedTest;
+    tutorialReadTest code={
+        tutName = string $argument["testName"]$;
+        tutorialSelectedTest := UnitTests[tutName];
+        tutCode := *tutorialSelectedTest["CodE"];
+        tutSource = string $*tutCode$;
+        tutNotes := dESCRIPTIONs[tutName];
+        tutTitle = string $tutName "()"$;
+        tutPane := tutorialTestDetails;
+        tutChoices := tutorialTests["tutorialTestChoices"];
+        tutMenuField := *tutChoices["tutorialTestPicker"];
+        tutMenuLabel = string tutName "▾";
+        tutHeadingField := *tutPane["tutorialTestTitle"];
+        tutNotesField := *tutPane["tutorialTestNotes"];
+        tutCodeField := *tutPane["tutorialTestCode"];
+        tutOutputField := *tutPane["tutorialTestOutput"];
+        *tutMenuField = tutMenuLabel.texT;
+        *tutHeadingField = tutTitle.texT;
+        *tutNotesField = *tutNotes.texT;
+        *tutCodeField = tutSource.texT;
+        *tutOutputField = "Click Run test to see what this action prints.";
+        };
+    tutorialChooseTest code={
+        tutorialReadTest(argument);
+        tutorialCloseMenu();
+        };
+    tutorialCloseMenu code={
+        tutorialMenuOpen = 0;
+        tutorialTestPage := tutorialTestDetails;
+        show(tutorialTests);
+        };
+    tutorialToggleMenu code={
+        if tutorialMenuOpen == 1;
+            tutorialCloseMenu();
+            return;
+        tutorialMenuOpen = 1;
+        tutorialTestPage := tutorialTestMenu;
+        show(tutorialTests);
+        };
+    tutorialRunTest code={
+        if !tutorialSelectedTest.isGrouP; return;
+        printTO(tutorialPrintBuffer);
+        *tutorialSelectedTest();
+        printTO(0);
+        tutOutput = string $tutorialPrintBuffer$;
+        tutPane := tutorialTestDetails;
+        tutOutputField := *tutPane["tutorialTestOutput"];
+        *tutOutputField = tutOutput.texT;
+        tutorialCloseMenu();
+        };
+    ;
+
+define
+    tutorialTestMenu down gap=4
+        openAnotherTest="anotherTest · Arithmetic" testName="anotherTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openIfTest="ifTest · Branching" testName="ifTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openFormatTest="formatTest · Formatting" testName="formatTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openUnaryTest="testUnary · Increment" testName="testUnary" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        tutorialMenuCancel="Cancel" text width=255 height=31 align=center valign=center onClick:=tutorialCloseMenu;
+    ;
+
+define
+    tutorialTestDetails down gap=6
+        tutorialTestTitle="Choose a test" text height=29 font:=headerFont color:=blue valign=center;
+        tutorialTestNotes="Choose a test to see what it does." text height=48;
+        tutorialTestSourceHeading="Action body from UnitTests" text height=24 font:=headerFont color:=blue;
+        tutorialTestCode=" " text height=242 font:=lessonCodeFont fill:=white border strokeColor:=gray rounded;
+        tutorialTestOutputHeading="Printed output" text height=24 font:=headerFont color:=blue;
+        tutorialTestOutput=" " text height=116 font:=lessonCodeFont fill:=white border strokeColor:=gray rounded;
+    ;
+
+tutorialTestPage := tutorialTestDetails;
+define
+    tutorialTests window x=185 y=125 width=1020 height=668 margin=24 gap=10 down fill:=paleGray font:=normalFont color:=black title="Incant UnitTests"
+        tutorialTestsTitle="Unit tests" text height=44 font:=titleFont color:=blue valign=center bottomBorder strokeColor:=blue;
+        tutorialTestChoices across height=34 gap=8
+            tutorialTestPicker="Choose a test ▾" text width=255 align=center valign=center fill:=white border strokeColor:=blue rounded popup:=tutorialTestMenu;
+            tutorialTestSpacer;
+            tutorialTestRun="Run test" text width=130 align=center valign=center fill:=lightGreen border strokeColor:=green rounded onClick:=tutorialRunTest;
+        tutorialTestContent form:=tutorialTestPage;
+    ;

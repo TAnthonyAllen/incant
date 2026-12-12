@@ -1,0 +1,19 @@
+/*****************************************************************************
+	Chati's driver: the counterpart of scratch (Tony's) and tester (Clod's).
+	Chati owns this file and nobody else writes in it (Tony, ruled 2026-12-12 16:54).
+	It runs the tutorial; IncantForms/WorkingOn/tutorial stays the incantation
+	that defines the form. Run it from Groups:  incant IncantForms/WorkingOn/chati
+	Created by Clod on Tony's order, with the lines scratch used that day.
+*****************************************************************************/
+Start();
+include(styles);
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    tutorialFile File='IncantForms/WorkingOn/tutorial';
+    ;
+search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+include(tutorialFile);
+show(tutorial);
+stop();
