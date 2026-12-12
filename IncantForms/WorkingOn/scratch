@@ -2,8 +2,15 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+include(styles);
 include(utilities);
 include(unitTests);
-search UnitTests Utilities;
+registry(fILEs);
+define
+    tutorialFile File='IncantForms/WorkingOn/tutorial';
+    ;
+search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+include(tutorialFile);
+show(tutorial);
 stop();
 
