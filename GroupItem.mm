@@ -535,6 +535,9 @@ ParseActivation 	*destRec = 0;
 	// alreadyIsParentLabel lines below would attach it to itself
 	if ( lab == dest )
 		return;
+	// rootKeepsNone a statement that has finished is not attached under the root that is reading the file: nothing reads that list, and it was the one holder of every parsed statement (the collector, step 1; SEQ 877; docs/gcRelook.md sections 6 to 8)
+	// rootKeepsNone ONLY a repeating noLabel term (Start's StatemenT-+) under one of the two roots: the record on parseOnFloor's floor, or the rule run as a command with no text (a file's Start();). A driven STARt walks its own statements and is neither
+	 if ( pStuff && destRec && stuff->noLabel && stuff->max > 1 && ( (destRec->prev && (void*)destRec->prev == gFileRootFloor) || (gCommandRoot && (void*)destRec->instance == gCommandRoot) ) ) return; 
 	if ( promote && isGROUP(lab->groupBody->flags.data) && stuff->max > 1 )
 		{
 		 ::measureAttachRepeat(stuff,lab); 

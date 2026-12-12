@@ -1067,6 +1067,24 @@ _ofeq "exitStatus EX-4 a file that cannot be opened: exit 2, as before / no ABAN
 _ofeq "exitStatus EX-6 a refusal, then a good statement, and the file ends with no stop(): exit 4 / REFUSED once / no ABANDONED / the line after ran" "$(cat "$T/ex6.x") $(grep -c '^REFUSED taG ' "$T/ex6.e") $(grep -c '^ABANDONED' "$T/ex6.e") $(grep -c 'EX AFTER' "$T/ex6.e")" "4 1 0 1"
 _ofeq "exitStatus EX-7 abandoned wins: EX-1's run noted a refusal and was abandoned, and exits 3 (exit / REFUSED lines / ABANDONED lines)" "$(cat "$T/ex1.x") $(grep -c '^REFUSED' "$T/ex1.e") $(grep -c '^ABANDONED' "$T/ex1.e")" "3 1 1"
 _ofeq "exitStatus EX-5 the ABANDONED line names the status: 'The exit status is 3' / 'is still 0'" "$(grep -c '^ABANDONED .*The exit status is 3' "$T/ex1.e") $(grep -c 'exit status is still 0' "$T/ex1.e")" "1 0"
+#  ⚑ collectStmtT -- THE COLLECTOR, STEP 1 (SEQ 877; Tony's ruling of 2026-12-12 15:24; docs/gcRelook.md sections 6 to 8). A statement that has
+#  finished is not kept: its label is not attached under the root reading the file (Start's StatemenT-+), nor under the statement that ran a rule
+#  as a command (StatemenT(); after pushInputField). Until now each stayed for the life of the run, about 1.7KB a statement. Read from the
+#  collector's own lines (GC_PRINT_STATS): the heap after the last collection at 5,000 and at 20,000 statements. The KiB are the machine's, so the
+#  rows compare and never pin them (H3): growth under 1,000 KiB where trunk grew 26,048, and bytes freed above zero where trunk freed none.
+#  H7 (run SEQ 877): trunk's binary reads grew 26048 and freed 0 on both seats, both rows red.
+#  Run with GCSTRESS unset whatever the harness was given: a forced collection every N allocations changes what the collector's lines report.
+_csHeap () { grep '^GC #' "$1" | tail -1 | sed 's/.*heap \([0-9]*\) KiB.*/\1/'; }
+_csFreed () { grep '^GC #' "$1" | sed 's/.*freed \([0-9]*\) bytes.*/\1/' | awk '{s+=$1} END{print (s > 1048576) ? "freed" : "none"}'; }
+_csTop () { { printf 'Start();\ninclude(utilities);\nregistry(GcT);\ndefine\n    gtX = 0;\n    ;\nsearch GcT Utilities list;\n'; yes 'gtX = 5;' | head -$1; printf 'print "GCT SENTINEL":;\nstop();\n'; } > "$T/cs.top.$1"; }
+_csCmd () { { printf 'Start();\ninclude(utilities);\nregistry(GcC);\ndefine\n    gcX = 0;\n    gcText=(gcX = 5;\n#);\n    gcN = 0;\n    gcLoop code={\n        while gcN < %s;\n            pushInputField(gcText);\n            StatemenT();\n            popInputField();\n            gcN += 1;\n        };\n    ;\nsearch GcC Utilities list;\ngcLoop();\nprint "GCC SENTINEL" gcN gcX:;\nstop();\n' "$1"; } > "$T/cs.cmd.$1"; }
+for _csn in 5000 20000; do
+    _csTop $_csn; _csCmd $_csn
+    for _csk in top cmd; do env -u GCSTRESS GC_PRINT_STATS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$T/cs.$_csk.$_csn" > "$T/cs.$_csk.$_csn.o" 2> "$T/cs.$_csk.$_csn.e"; echo $? > "$T/cs.$_csk.$_csn.x"; done
+done
+_csRow () { _csg=$(( $(_csHeap "$T/cs.$1.20000.e") - $(_csHeap "$T/cs.$1.5000.e") )); echo "$( [ "$_csg" -lt 1000 ] && echo flat || echo "grew $_csg") $(_csFreed "$T/cs.$1.20000.e") x$(cat "$T/cs.$1.20000.x") s$(grep -c "$2" "$T/cs.$1.20000.o")"; }
+_ofeq "collectStmtT CS-1 20,000 statements at a file's top level: the heap does not grow past 5,000's / the collector frees / exit / sentinel" "$(_csRow top '^GCT SENTINEL')" "flat freed x0 s1"
+_ofeq "collectStmtT CS-2 20,000 statements run as a command (pushInputField, StatemenT();): the same, and the loop ran 20,000 times (the sentinel reads the count)" "$(_csRow cmd '^GCC SENTINEL 20000 ')" "flat freed x0 s1"
 
 #  ============================================================================
 #  ⚑ refusedCondT -- F-147, SEQ 556 (Tony, 2026-11-07): a refused condition crashed the new road at exit 139. Per row, by value: exit, the
