@@ -3228,9 +3228,18 @@ char 				*driveBase = 0;
 			result = ::parseR(rule,intoField);
 		else {
 			// oldRoadAttach an old-road rule called from INSIDE a new-road activation attaches into that activation -- with parse(0) attachLabel dropped its label, and every print shortcut vanished (F-120, F-116); a real drive has pushed its floor, so it still passes 0
-			if ( ruler->gParseActive && !ruler->gParseActive->isFloor )
-				result = rule->parse(ruler->stuffOf(ruler->gParseActive),0,0);
-			else	result = rule->parse(0,0,0);
+			// commandNotKept a rule run as a command from an OLD-road statement is not that statement's: its label is handed back and attached nowhere, so the collector can free it (the collector, step 1; SEQ 877). The new-road activation of F-120 still takes it
+			
+			ParseActivation *running = ruler->gParseActive;
+			if ( running && !running->isFloor && running->instance && running->instance->groupBody->flags.hasNewParse )
+			result = rule->parse(ruler->stuffOf(running),0,0);
+			else if ( !floorPushed ) {
+			// commandRoot with no text of its own the rule reads on in the caller's input: it is the root of what it parses (a file's Start(); is this call)
+			void *rootWas = gCommandRoot; gCommandRoot = (void*)rule;
+			result = rule->parse(0,0,0);
+			gCommandRoot = rootWas; }
+			else    result = rule->parse(0,0,0);
+			
 			}
 		}
 	// floorLabel a generated root that SUCCEEDED hands back the label its floor holds (trueResult when it parked none); a failure hands back what the fire did
@@ -12588,7 +12597,10 @@ GroupRules 			*ruler = GroupControl::groupController->groupRules;
 	topFloor.failPoint = 0;
 	ruler->gParseActive = &topFloor;
 	// activeNotSubject the record takes GroupRules' scope, so re-mention ruler (bear-trap #58)
+	// fileRoot this floor is the file's root while its parse runs; the one before it is put back (a parse inside a parse)
+	 void *rootWas = gFileRootFloor; gFileRootFloor = (void*)&topFloor; 
 	result = rule->parse(0,0,0);
+	 gFileRootFloor = rootWas; 
 	ruler->gParseActive = topFloor.prev;
 	return result;
 }

@@ -359,6 +359,13 @@ inline void jitNoteArm(GroupBody *b, int seen) {
 // needed this; the #9 guard makes it necessary.)
 class GroupItem;
 inline std::vector<GroupItem*> gJitSeeded;
+// gFileRootFloor the floor parseOnFloor pushed for the file being run, 0 outside one. attachLabel reads it: a finished
+// statement's label is not attached under the file's root, so the collector can free it (the collector, step 1; SEQ 877).
+// A stack address held as void*: it is compared, never followed.
+inline void *gFileRootFloor = 0;
+// gCommandRoot the old-road rule being run as a command with no text of its own (a file's first line, Start();, runs the
+// grammar's Start this way, and that Start parses the rest of the file), 0 outside one. Compared, never followed.
+inline void *gCommandRoot = 0;
 
 // gNewParseInFlight — ABOLISHED 2026-08-29, WITH THE TWO-CHANNEL WORLD IT
 // GUARDED. Obituary kept deliberately: it was a correct answer to a question

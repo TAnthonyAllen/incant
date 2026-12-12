@@ -282,3 +282,77 @@ armed, so any reader of a freed node faults at its first read.
   cut is to NOT ATTACH at the two seats, which leaves the label with no parent and no siblings.
 - **It leaves the new road's file root alone.** `FILe TOPSTATEMENt+` (kantGrammar) gathers every top-level statement
   under FILe's label in the same way. That is a third seat, not in this order; named, not cut.
+
+## 8. Step 1, built on branch collector-step1 (SEQ 877, 2026-12-12; a try-and-buy, NOT BOUGHT)
+
+### ONE PLAIN LINE
+
+A statement that has finished is no longer kept. The heap stops growing with the number of statements parsed: from
+about 1.78KB a statement to nothing the collector owns, with about 45 bytes a statement left in strings.
+
+### What section 7 had wrong, found by the first build
+
+Seat 1 is not the record on parseOnFloor's floor. A file's first line, `Start();`, runs the grammar's `Start` **as a
+command** (RunRulE, no text), and that Start parses the rest of the file. The bootstrap Start on parseOnFloor's floor
+only ever holds that one `Start();` statement. So the first build cured seat 2 and left a top-level file growing
+exactly as before; the debugger showed the record below the file's Start was RunRulE's, not the floor. Both roots are
+marked now.
+
+### The cut (tok and C++; no kant, no grammar, no layout)
+
+- `jitContext.h`: two globals, compared and never followed. `gFileRootFloor` (the floor parseOnFloor pushed) and
+  `gCommandRoot` (the old-road rule being run as a command with no text of its own).
+- `GroupActions.rtn` parseOnFloor sets and restores the first. driveStep's old-road arm sets and restores the second
+  around `rule.parse(null,0,null)`, and takes that arm whenever the running record is old-road: the command's label is
+  handed back and attached nowhere (seat 2). A new-road running record still takes the label (F-120).
+- `GroupItem.twk` attachLabel, before its two attaching lines: a label arriving through a **repeating noLabel term**
+  (`StatemenT-+`) under one of the two roots is not attached (seat 1). Nothing else is skipped: a driven `STARt` or
+  `FILe`, a rule's own children, a block's statements all attach as before.
+- Not `remove()`: the label is never attached, so it has no parent and no siblings to leave behind.
+
+### The numbers (same runs as SEQ 872, same day, both binaries; `GC_PRINT_STATS=1`, `/usr/bin/time -l`)
+
+"Heap" is the collector's heap after the last collection. Every run exit 0, sentinel present.
+
+| run | trunk: freed / heap / peak | branch: freed / heap / peak |
+|---|---|---|
+| copy loop, 200,000 (control) | 27.3 MB / 7,056 KiB / 11.5 MB | 27.3 MB / 7,056 KiB / 11.5 MB |
+| relayout, 1,000 (control) | 138.3 MB / 12,576 KiB / 18.0 MB | 139.9 MB / 12,576 KiB / 18.1 MB |
+| parseOnly, 5,000 (`StatemenT();` in an action) | 0.0 MB / 12,656 KiB / 17.5 MB | 11.2 MB / 7,056 KiB / 11.8 MB |
+| parseOnly, 20,000 | 0.0 MB / 38,704 KiB / 44.3 MB | 55.2 MB / 7,056 KiB / 12.4 MB |
+| redefine in an action, 20,000 | 20.1 MB / 38,624 KiB / 49.1 MB | 263.0 MB / 7,056 KiB / 17.1 MB |
+| a file of 5,000 top-level statements | 0.0 MB / 12,656 KiB / 17.5 MB | 11.3 MB / 7,056 KiB / 11.8 MB |
+| a file of 20,000 top-level statements | 0.0 MB / 38,704 KiB / 44.5 MB | 55.2 MB / 7,056 KiB / 12.5 MB |
+
+**Per statement**, from 5,000 to 20,000 (15,000 statements):
+
+| | trunk | branch |
+|---|---|---|
+| collector heap | 26,048 KiB more: **1.78KB a statement** (the 1.7KB of section 1) | 0 KiB more: **0** |
+| the process's peak footprint | 26.8 MB more: 1.83KB a statement | 0.6 to 0.7 MB more: **about 45 bytes a statement** |
+
+The 45 bytes are the strings section 3 names (a label's tag and text are malloc'd and no class has a destructor):
+the node is freed and its strings are left. That is the next stroke's, not this one's.
+
+### The fleet
+
+Two new rows, `collectStmtT` CS-1 (a file's top level) and CS-2 (run as a command): the heap at 20,000 statements is
+within 1,000 KiB of the heap at 5,000 and the collector freed more than 1 MB. They compare and pin no KiB (H3).
+H7: on trunk's binary both read `grew 26048 none`.
+
+**Seen, not chased (no row failed, so it is context):** in the command fixture the statement `gcX = 5;` run by
+`StatemenT();` inside an action leaves the registry's `gcX` at 0, on trunk's binary and the branch's alike. The row
+pins the loop count, not that value.
+
+### The witness: the fleet and the ladder with the collector forced and freed nodes poisoned
+
+`GCSTRESS=1000` (a collection every 1,000 allocations on the main thread; a freed node is poisoned, so a reader of one
+faults at its first read). Trunk's binary first, as the control, then the branch's, same tree.
+
+| | JIT ladder | pop.sh |
+|---|---|---|
+| trunk's binary | exit 0, 236 ok | 4497 green; FAIL rows = the bank's 63, and the two new rows (red on trunk, as they must be) |
+| the branch's binary | exit 0, 236 ok | 4497 green; FAIL rows = the bank's 63, and the two new rows, which misread under the harness's own stress setting and now run with it unset |
+
+No fault, no crash, no row moved between the two binaries. So the outside pointer of sections 6 and 7 is not a reader
+of a freed statement: with every statement freed and poisoned, nothing read one.
