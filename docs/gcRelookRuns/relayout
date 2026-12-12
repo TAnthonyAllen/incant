@@ -1,0 +1,26 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+registry(fILEs);
+define
+    firstLightFile File='IncantForms/Windows/firstLight';
+    ;
+include(styles);
+search cOLOr fONTs sTYLEs;
+include(firstLightFile);
+register(GcR2);
+search GcR2 FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+define
+    g2Req form:=firstLight;
+    g2N = 0;
+    g2L;
+    g2Loop code={
+        while g2N < 1000;
+            g2L := setFrame(g2Req);
+            g2N += 1;
+        };
+    ;
+g2Loop();
+print "GCR2 SENTINEL layouts [" g2N "]":;
+stop();

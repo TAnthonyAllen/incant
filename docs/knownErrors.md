@@ -919,6 +919,8 @@ pinned at 4. Both halves are live fleet checks and neither is a pinned defect.
 
 ## KE-5 — **the collector never frees a GroupItem: plain `new` is uncollectable.** Found 2026-11-06, because Tony asked whether the GC ran. Status: open, for Tony's ruling.
 
+⚠⚠ **DATED 2026-12-12 (SEQ 872, docs/gcRelook.md): THIS HEADER IS THE STATE BEFORE 2026-11-10.** GroupItem, GroupBody, GroupList and RuleStuff have been collected since seals 421-422 (base class `gcEngine`). Measured today: the control loop below, 2,000,000 passes, holds 7MB and frees 304MB; 5,000 relayouts of firstLight hold 12MB. What is still kept is every statement kant parses, about 1.7KB each, holder not named; strings and the other plain-`new` classes are still never freed. The entry stays open for that. Everything below is the 2026-11-06 record, left as written.
+
 **When the recon opens (Tony, 2026-11-07):** the jitter's interaction with the collector comes first: baked GroupItem addresses in JIT code memory, which the collector does not scan.
 
 **Measured (bare binary, merged trunk):**

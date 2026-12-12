@@ -1,0 +1,18 @@
+Start();
+include(utilities);
+registry(GcR);
+define
+    gcV = "copyMe";
+    gcM;
+    gcN = 0;
+    gcFound;
+    gcLoop code={
+        while gcN < 200000;
+            gcM := copyOf(gcV);
+            gcN += 1;
+        };
+    ;
+search GcR Utilities list;
+gcLoop();
+print "GCR1 SENTINEL passes [" gcN "]":;
+stop();

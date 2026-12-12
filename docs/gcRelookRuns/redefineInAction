@@ -1,0 +1,31 @@
+Start();
+include(utilities);
+registry(GcR3);
+define
+    g3Act code={
+        g3a = 5;
+        g3b = 6;
+        g3c = "a local string";
+        };
+    g3Text=(define
+    g3Act code={
+        g3a = 5;
+        g3b = 6;
+        g3c = "a local string";
+        };
+    ;
+#);
+    g3N = 0;
+    g3Loop code={
+        while g3N < 2000;
+            pushInputField(g3Text);
+            StatemenT();
+            popInputField();
+            g3Act();
+            g3N += 1;
+        };
+    ;
+search GcR3 Utilities list;
+g3Loop();
+print "GCR3 SENTINEL redefines [" g3N "]":;
+stop();

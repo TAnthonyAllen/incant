@@ -1,0 +1,154 @@
+# The collector, a re-look (SEQ 872, assigned by Clod; GO 1 of 2026-12-12 11:10)
+
+Read-only. Nothing built, no branch, no fleet row moved. Road: **kant** fixtures on today's bare `~/bin/incant`
+(built 2026-12-11 16:02, trunk at seal 600); **tok** and C++ where a line reads source. The run files are in
+`docs/gcRelookRuns/` (four loops; the loop count is the one number to edit). Every number below was taken today with
+`GC_PRINT_STATS=1` and `/usr/bin/time -l`, exit status read from the binary, sentinel checked.
+
+## ONE PLAIN LINE
+
+The collector works: a copy loop and a relayout of firstLight now give back everything they make. What is still kept
+is **every statement kant parses**, about 1.7KB each and never freed; that, not the redefine itself, is what grows when
+an action is redefined in a loop. The records that say "frees no field" are stale since seal 422 (2026-11-10).
+
+## 1. What is true today, measured
+
+"Heap" is the collector's heap after the last collection; "freed" is the sum of every collection's freed bytes.
+libgc never hands heap back to the system, so a flat heap is the sign that garbage is being reused.
+
+| run | passes | collections | freed | heap at the end | peak footprint | exit |
+|---|---|---|---|---|---|---|
+| **copy loop** `m := copyOf(v);` (KE-5's control) | 20,000 | 13 | 1.0 MB | 3.9 MB | | 0 |
+| | 200,000 | 20 | 27.4 MB | 6.9 MB | | 0 |
+| | 2,000,000 | 89 | 304.3 MB | **6.9 MB** | 11.5 MB | 0 |
+| **relayout** `l := setFrame(req);` on firstLight | 200 | 24 | 26.4 MB | 12.3 MB | | 0 |
+| | 1,000 | 59 | 139.9 MB | 12.3 MB | | 0 |
+| | 5,000 | 231 | 688.4 MB | **12.3 MB** | 20.5 MB | 0 |
+| **redefine in a loop** (a define block pushed and parsed inside an action, then the action called) | 2,000 | 19 | 3.7 MB | 9.2 MB | | 0 |
+| | 10,000 | 33 | 11.3 MB | 22.1 MB | 30.1 MB | 0 |
+| | 20,000 | 43 | 20.0 MB | **37.7 MB** | 49.0 MB | 0 |
+
+- **Copy loop: cured.** KE-5 recorded 415MB at 2,000,000 passes and nothing freed. Today 7MB, flat from 200,000 on.
+- **Relayout: cured, on firstLight.** About 138KB of garbage a layout, all of it given back; the heap does not move
+  between 200 and 5,000 layouts. (KE-5's 300KB a layout was the 110-field form; that form was not re-run. Its loop
+  is the same calls, so I expect the same, and that is an expectation, not a measurement.)
+- **Redefine: grows about 1.6KB each, and about 1.0KB each is freed.** So the dropped body and its locals are partly
+  collected, and something else is kept.
+
+### What the redefine loop is really keeping
+
+The loop was split, one change at a time (H15), 5,000 and 20,000 passes each:
+
+| the loop body | freed | heap at 5,000 | heap at 20,000 | grows? |
+|---|---|---|---|---|
+| push the text field and pop it, nothing parsed | 0.0 MB | 2.9 MB | 2.9 MB | no |
+| call the action only | 7.3 MB | 3.9 MB | 6.9 MB | no (the copy loop's plateau) |
+| **parse a plain statement, `g3X = 5;`, with `StatemenT()`** | **0.0 MB** | 12.4 MB | **37.8 MB** | **yes, 1.7KB a statement** |
+| redefine, action never called | 0.0 MB | 9.3 MB | 29.8 MB | yes, 1.4KB each |
+| the same redefine as 20,000 blocks at a file's top level, each followed by a call | 18.2 MB | | 70.3 MB | yes, 3.3KB (two statements a pass) |
+
+**So the keeper is the parse, not the define.** A one-token assignment parsed 20,000 times keeps as much as 20,000
+redefines, and frees nothing at all. Every top-level statement of every file, and every command a form's Run line
+parses, is kept for the life of the process. The redefine's own garbage (the old body, the locals dropBodyLocals took
+off) looks collected: the redefine-and-call loop frees 1.0KB a pass, where parsing alone frees nothing and
+calling alone frees 0.4KB.
+
+### Which record is stale
+
+| record | says | verdict |
+|---|---|---|
+| `Topics/kant` State, "collector" | the four node classes are collected (seals 421-422) | **true** |
+| `docs/knownErrors.md` KE-5 header | "never frees a GroupItem ... Status: open" | **stale since 2026-11-10**; dated in this commit |
+| `Topics/kant` plan line and `docs/wakeup.md` DOCKETED | "it frees no field today" | **stale**; dated in this commit |
+| `IncantForms/WorkingOn/parked` (bar notes of 12-10/11) | "the collector frees no field today (KE-5)" | **stale**; Clay's notes, named here and not edited |
+| CLAUDE.md, Core Architecture | "inherits from `gc`" | the base is `gcEngine` (gcEngine.h); left, one word off |
+| Clod's memory note | "the collector frees no GroupItem" | stale; corrected |
+
+## 2. What holds what is not freed
+
+By kind. "Measured" means a number from today; the rest is read from source.
+
+- **The parse (measured: 1.7KB a statement, 0 freed).** The holder is **not named yet.** It is collectable memory that
+  stays reachable: a debugger tally of every never-freed allocation (`GC_malloc_uncollectable`, by caller, 100 against
+  300 passes) showed none growing with the parse. Candidates, none measured: the labels a parse mints, attached under
+  their rule or its home list; label reuse; the statement left in a rule's result slot; `lastREF`. Naming it is the
+  next stroke (section 5).
+- **Registries and home lists.** The controller is a root and reaches every registry, so anything defined lives until
+  it is removed. That is by design. A redefine replaces the entry in place, so it does not grow.
+- **Parent and member links.** A list keeps its members; a member's `parent` keeps the parent. dropBodyLocals removes
+  a local and then **puts its `parent` pointer back** (`ruleActions.rtn`, `m->parent = was`), so a dropped local still
+  points at the action. That direction keeps the action alive, not the local; harmless unless something holds the local.
+- **defineKeep's copy (measured in the tally).** A redefine makes two `Kept` records (a copy of the body and of its
+  rStuff, plus the two lists' membership) in two static vectors. Their storage is plain `new`, so it is a root while it
+  exists. They are let go when the define ends (`what == 5`) or put back when it refuses, so they are short-lived:
+  11 small allocations a redefine, 336 bytes, freed by `delete`. Not a leak. A define that never ends would keep them.
+- **The two jitters' baked pointers.** The C++ JIT has 96 direct bake sites and 59 calls through the bake helpers today
+  (95 and 57 at seal 417). Since stroke 2 each `gJitCache` slot carries `pins`, the list of collector objects its code
+  bakes in, and the vector's storage is a root: baked nodes live as long as the slot. A slot is never removed, so a
+  compiled action's old body is kept by its slot after a redefine. Count not taken (needs a tap). The kant jitter
+  (`incant/kantJitter`) writes IR as text; a grep of it for `inttoptr` and for long integer constants found none, so
+  by that search it bakes no addresses itself. Not searched: the C++ door it hands the text to.
+- **Statics.** Scanned (F-153, SEQ 747: an open window does not hide our globals; the roots already registered stay).
+  Counts of static pointer and container declarations: GroupRules.mm 12, guiHost.mm 10, jitContext.h 3. Each is a root
+  for whatever it holds. `guiHost.mm` keeps a window's form in an uncollectable three-slot block on purpose.
+- **Listeners.** Held by the field listened to; copies carry none since seals 549-550. Not counted.
+- **Call records (`incant/query`).** Not measured. The action-call-only loop is flat, so an ordinary call keeps nothing.
+
+## 3. What is still outside the collector
+
+| class | allocator | freed? |
+|---|---|---|
+| GroupItem, GroupBody, GroupList, RuleStuff | `gcEngine` → `GC_malloc` | **collected** |
+| `Stak` / `GroupStak` arrays | plain `new` → uncollectable, scanned (stroke 2, R4) | only by `delete`; they are roots |
+| JitData, Buffer, PLGset, BitMAP, Frame's hash and link nodes, every `std::` container | plain `new` → `GC_malloc_uncollectable` | only by an explicit `delete`; roots meanwhile |
+| strings: `tag`, `gText`, set text | `malloc` / `calloc` / `strdup` (93 call sites in the top-level `.mm`) | **never.** No class has a destructor, so collecting a field leaves its strings behind |
+| a window's text copies | `GC_MALLOC_ATOMIC` (guiHost.mm, two sites) | collected |
+| LLVM's objects | plain `new` → uncollectable; code memory is LLVM's own `mmap` | never (a compiled function is never dropped) |
+| Apple's objects (windows, fonts, PDF contexts), off-main threads | Apple's allocators | Apple's rules; a collected field that held one leaks it |
+
+Roughly: the node graph is collected, and what hangs off a node that is not itself a node (its strings, a JitData, a
+Buffer) is left behind when the node goes. In the copy loop that shows as the process footprint, not the heap: flat at
+11.5MB over 2,000,000 passes, so the strings a copy shares or reuses are not growing there.
+
+## 4. What moved since docs/gcRecon.md (2026-11-10)
+
+- **Strokes 1 and 2 were built and bought** (seals 419-422): the instruments (`collect`, `poisonProbe`, `GCSTRESS`),
+  the base class, the pin list, the Stak arrays. gcRecon's "nothing is collectable" is the state before them.
+- **F-153 (SEQ 747, 2026-11-22):** `GC_set_no_dls` does not hide our globals once a window is open.
+- **Windows became real** (2026-11-22 to 12-02): the window loop, clicks, popups, the editor. guiHost.mm now holds the
+  form in an uncollectable block and copies text into atomic collector memory. gcRecon's "no window opens while the
+  JIT runs" no longer holds as a reason for safety; windowGcT pins the roots.
+- **The kant jitter** (seals 493-498 and after) is newer than the 152-site count; see section 2.
+- **defineKeep (12-10) and dropBodyLocals (12-11):** two new short-lived holders and one new source of garbage.
+- **listeners no longer travel with a copy** (seals 549-550): fewer accidental holders.
+- **Exit 3 on an abandoned run** (seal 597): a harness for section 5 must read the exit status with that in mind.
+
+## 5. The smallest next stroke, proposed, NOT BUILT
+
+**Name what holds a parsed statement, then let it go when the statement is finished.** Two steps, the first read-only.
+
+- **Step 0, a measurement, no trunk change.** In a clone outside Dropbox, link a libgc built with back pointers
+  (`KEEP_BACK_PTRS`) and run `docs/gcRelookRuns/parseOnly`; `GC_generate_random_backtrace` on a handful of kept
+  objects prints the chain from each to its root. That names the holder by structure, where today there are four
+  guesses. If the chains disagree with each other, there is more than one holder and the stroke is sized again.
+- **Step 1, the try-and-buy.** Cut that one link at the point a top-level statement (or a statement run by
+  `StatemenT()`) has finished. What it changes: where the holder is cleared; no layout, no grammar.
+- **The number that shows it worked** (H4, a value and not an absence): parseOnly at 20,000 reads heap 37.8MB and
+  freed 0.0MB today; after, the heap is flat between 5,000 and 20,000 and freed is above 20MB. Redefine-in-a-loop at
+  20,000 goes from 37.7MB to flat. The copy loop and relayout stay at 6.9MB and 12.3MB (the controls, run first).
+  H7: put the link back and parseOnly grows again.
+- **How it could bite.** A freed field that something still points at is a crash, not a leak. The readers to check
+  before cutting: an action body's cached BlocK (held by its action, so it should be safe, and it is the case to
+  prove); a label a caller captured with `:=` and reads later; a refusal's `[line N]`; `lastREF`; a listener or a
+  form's command that fires after the statement that made it; and compiled code, whose pins keep what it bakes but
+  not what a statement merely passed through. The witness is the stroke-1 instrument: the fleet and the JIT ladder
+  under `GCSTRESS` with the poison armed, so a missed reader faults at its first read instead of later.
+
+**Not proposed now:** freeing strings with their field (a finalizer or a collector-owned string), and dropping a
+redefined action's `gJitCache` slot. Both are real; neither is the growth measured here.
+
+## What was not done
+
+The 110-field form was not re-run (firstLight was the subject). No count of pins, listeners or call records. The
+parse holder is not named. A first debugger tally ran on an emptied fixture and reported no growth; it was caught by
+its sentinel being absent, re-run, and only the second tally is cited.
