@@ -60,4 +60,4 @@ BO-1^it1 = STARt("while 1; { print 1:; break; }"); testOP(it1); print 9:;^[1 |9 
 BO-2^it1 = STARt("while qz < 3; { qz = qz + 1; if qz == 2; continue; print qz:; }"); testOP(it1); print 9:;^[1 |3 |9 |] r0 x0 s1^1 1
 BO-3^boNew(boV); qr = boV(); print qr:; print 9:;^[1 |5 |9 |] r0 x0 s1^1 1
 BO-4^boNew(boR); boR(); print 9:;^[1 |9 |] r0 x0 s1^1 1
-BO-5^it1 = FILe("break;"); it1 = FILe("continue;"); it1 = FILe("return 5;"); it1 = FILe("return;"); print 9:;^[9 |] r4 x0 s1^4 4
+BO-5^it1 = FILe("break;"); it1 = FILe("continue;"); it1 = FILe("return 5;"); it1 = FILe("return;"); print 9:;^[9 |] r4 x4 s1^4 4

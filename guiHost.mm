@@ -1357,6 +1357,8 @@ extern "C" void windowsRun()
 }
 
 void windowsRunAtEnd() { windowsRun(); }
+//  exitFour the C++ name Layout's windowWillClose can declare inside an Objective-C method: the run's status (ruleActions runExitStatus; SEQ 875)
+int windowsExitStatus() { return runExitStatus(); }
 
 //  isWindowForm 1 when the form was written with the window attribute (markWindow set isWindow at its define), else 0. The attribute itself is not kept on the form, and kant has no accessor for the flag; show reads this to decide between a window and the PDF (Tony, 2026-11-22)
 extern "C" GroupItem *isWindowForm(GroupItem *input)

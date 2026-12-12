@@ -792,8 +792,10 @@ use ruler
         /*  windowsLoop the script has ended: with a window shown the event loop runs here until the last one closes (guiHost.mm, windows stroke 4)  */
         void windowsRun();
         windowsRun();
+        /*  exitFour stop() ends the process with the run's status: 4 when a refusal was noted anywhere in the run, else 0 (ruleActions runExitStatus)  */
+        ::exit(::runExitStatus());
         %-
-        exit(0); }
+        }
     return  input;
 }
 

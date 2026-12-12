@@ -385,7 +385,7 @@ fi
 #  inside a stdout buffer boundary ("outer-then, inner-then BASELINENEW SENTINEL"), and filtering
 #  the sentinel line deleted a real output line -- BN-3 went red on an artifact of the capture.
 #  The sentinel is checked on stderr; the comparisons read stdout only.
-run2 baselineTestsNew "$T/baseN" "$T/baseN.err"; check "baselineTestsNew runs" 0 $?
+run2 baselineTestsNew "$T/baseN" "$T/baseN.err"; check "baselineTestsNew runs" 4 $?
 sentinel "baselineTestsNew reached its end (BASELINENEW SENTINEL)" "$T/baseN.err" "BASELINENEW SENTINEL"
 #  exposedA SEQ 329 R0 (Tony), bucket (a), switch on: green on trunk by luck -- bodies built from bare reads of 1; with D1 the real body is generated and the candidate refuses it at compile.
 if grep -q "^setParse ended and that ends compileRules" "$T/baseN"; then
@@ -451,6 +451,13 @@ sentinel "optFlagsT new road reached its end (OPTFLAGS SENTINEL)" "$T/ofn.e" "OP
 #  H7-shaped guard: a new-road run whose parser(Start) did not happen would compare the old road with itself
 #  kindRow is defined far below (pop.sh:5614), so these rows compare inline -- a call to it here would evaporate (copy the idiom, lose the helper)
 _ofeq () { if [ "$2" = "$3" ]; then echo "  ok    $1 = [$3]"; green=$((green+1)); else echo "  FAIL  $1 -- got [$2] want [$3]"; fail=1; fi; }
+#  ⚑ THE EXIT-4 RE-PIN, SEQ 875 (Tony's rulings of 2026-12-11 10:28 to 10:31; his order of 2026-12-12 15:23), stroke 2 of 2: A RUN THAT REACHES ITS
+#  END WITH A REFUSAL ANYWHERE IN IT EXITS 4 (3 if it was abandoned, which wins; 2 could not open; 0 clean). ONE RULE re-pinned every row
+#  below that pinned exit 0 on a run that refuses on purpose: its 0 became 4, and nothing else in the row changed. Exit 4 comes only from a
+#  noted refusal (refusalNote sets the mark), so a row that pins 4 asserts the refusal happened. The rows were found by running the fleet
+#  on the new binary, not picked: 464 here, each read as "got = want with the status 0 turned 4".
+#  _xw <id> <ids...>: where one row line serves a loop, the ids whose run refuses on purpose are named in the row; it says 4 for those, 0 for the rest.
+_xw () { _xwi="$1"; shift; for _xwj in "$@"; do if [ "$_xwi" = "$_xwj" ]; then echo 4; return; fi; done; echo 0; }
 _ofeq "optFlagsT new road ran parser(Start)" "$(grep -c '^setParse ended and that ends compileRules' "$T/ofn.o")" "1"
 _ofl () { grep "OF-$2 \[" "$1" | head -1; }
 for _n in 1 2 3 4 5 6 7 8; do
@@ -654,7 +661,7 @@ _ofeq "ifT IF-2 new road: if qa > qb; print 77:; prints nothing (paired with its
 fdRow "ifT IF-3 new road: the else arm prints 88" "$(_ifv "$T/if.IF-3.n")" "" "88 |"
 fdRow "ifT IF-4 new road: an if inside STARt, between two prints" "$(_ifv "$T/if.IF-4.n")" "1 |3 |" "1 |2 |3 |"
 #  IF-R (SEQ 473 R3): testOP handed a raw label refuses by name instead of calling null; the next statement runs, the run exits 0
-_ofeq "ifT IF-R testOP on a raw label refuses by name, next runs, exit 0 (refused / next / exit)" "$(grep -c '^REFUSED it1 -- not an instruct$' "$T/if.IF-R.ne") $(grep -c '^IF NEXT' "$T/if.IF-R.ne") $(cat "$T/if.IF-R.nx")" "1 1 0"
+_ofeq "ifT IF-R testOP on a raw label refuses by name, next runs, exit 4 (refused / next / exit)" "$(grep -c '^REFUSED it1 -- not an instruct$' "$T/if.IF-R.ne") $(grep -c '^IF NEXT' "$T/if.IF-R.ne") $(cat "$T/if.IF-R.nx")" "1 1 4"
 else echo "  FAIL  ifT MISSING"; fail=1
 fi
 
@@ -710,7 +717,7 @@ for _e in "ctVal()|no argument" "ctVal(ctEmpty)|an argument that has no text"; d
     _ec=${_e%%|*}; _ew=${_e#*|}
     { cat "$T/ct.pre"; printf '%s\ntestOP(it1);\n%s\ncerr "CT SENTINEL":;\nstop();\n' "it1 = If(\"if ctX = $_ec; ctR = 1;\");" 'cerr "CT if " ctR:;'; } > "$T/ct.err.nk"
     perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.err.nk" > "$T/ct.err.out" 2> "$T/ct.err.err"; _ecx=$?
-    _ofeq "callTruthT a rule called from the new road with $_ew refuses by name, reads false (refusal / if / exit)" "$(grep -c "^REFUSED .* -- a rule called with $_ew" "$T/ct.err.err") $(grep '^CT if' "$T/ct.err.err" | tr -d ' ') x$_ecx" "1 CTif0 x0"
+    _ofeq "callTruthT a rule called from the new road with $_ew refuses by name, reads false (refusal / if / exit)" "$(grep -c "^REFUSED .* -- a rule called with $_ew" "$T/ct.err.err") $(grep '^CT if' "$T/ct.err.err" | tr -d ' ') x$_ecx" "1 CTif0 x4"
     { cat "$T/ct.pre"; printf 'define\n    ctGo code={\n        if ctX = %s;\n            ctR = 1;\n        };\n    ;\nctGo();\ncerr "CT if " ctR:;\ncerr "CT SENTINEL":;\nstop();\n' "$_ec"; } > "$T/ct.err.ok"
     perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.err.ok" > "$T/ct.err.out" 2> "$T/ct.err.err"; _ecx=$?
     _ofeq "callTruthT the same on the OLD road reads false in SILENCE, pinned as reported (refusals / if / exit)" "$(grep -c '^REFUSED' "$T/ct.err.err") $(grep '^CT if' "$T/ct.err.err" | tr -d ' ') x$_ecx" "0 CTif0 x0"
@@ -809,7 +816,7 @@ _ofeq "branchT IF-5 old road (control): an if whose arm is a block" "$(_btv "$T/
 _ofeq "branchT IF-6 old road (control): if ...; break; at the top is ignored, the next statement runs" "$(_btv "$T/bt.IF-6.o")" "5 |"
 for _id in BR-1 BR-2 BR-C BR-R BL-1 IF-5 IF-6 TG-1 IF-7; do
     _tw="0 1"; case $_id in IF-5|IF-6|TG-1) _tw="139 0";; esac
-    fdRow "branchT $_id new road runs to its end (exit / next)" "$(cat "$T/bt.$_id.nx") $(grep -c '^BT NEXT' "$T/bt.$_id.ne")" "$_tw" "0 1"
+    fdRow "branchT $_id new road runs to its end (exit / next)" "$(cat "$T/bt.$_id.nx") $(grep -c '^BT NEXT' "$T/bt.$_id.ne")" "$_tw" "$(_xw "$_id" TG-1) 1"
 done
 fdRow "branchT BR-1 new road: STARt stops at break, nothing refuses" "$(_btv "$T/bt.BR-1.n") $(grep -c '^REFUSED' "$T/bt.BR-1.ne")" "1 |2 | 0" "1 | 0"
 fdRow "branchT BR-2 new road: the top-level statement after the STARt runs (no leak)" "$(_btv "$T/bt.BR-2.n")" "1 |2 |3 |" "1 |3 |"
@@ -1000,8 +1007,8 @@ _rdg FELLOFf "ANS 1 |"         "ANS untouched |"  "ANS untouched |" "ANS untouch
 #  F-146 (SEQ 567 R3): a compiled ACTION that refuses mid-body hands back nothing (kind 0), as interpreted. The rule door masks the kind (it
 #  re-arms the refusal), so an action carries the row. H7 (the armed exit's kind 0 removed): compiled reads ANS 1, a box.
 _ras='it1 = "untouched"; it1 = refAct(); print "ANS" it1:;'; _rdrun aI "" "$_ras"; _rdrun aC "jitter;" "$_ras"
-_ofeq "ruleDoorT RA refAct interpreted: refused, adopts nothing; exit, sentinel" "$(_rdv "$T/rd.aI.o") x$(cat "$T/rd.aI.x") s$(grep -c '^RD SENTINEL' "$T/rd.aI.e")" "ANS it1 | x0 s1"
-_ofeq "ruleDoorT RA refAct compiled = interpreted: adopts nothing; exit, sentinel" "$(_rdv "$T/rd.aC.o") x$(cat "$T/rd.aC.x") s$(grep -c '^RD SENTINEL' "$T/rd.aC.e")" "ANS it1 | x0 s1"
+_ofeq "ruleDoorT RA refAct interpreted: refused, adopts nothing; exit, sentinel" "$(_rdv "$T/rd.aI.o") x$(cat "$T/rd.aI.x") s$(grep -c '^RD SENTINEL' "$T/rd.aI.e")" "ANS it1 | x4 s1"
+_ofeq "ruleDoorT RA refAct compiled = interpreted: adopts nothing; exit, sentinel" "$(_rdv "$T/rd.aC.o") x$(cat "$T/rd.aC.x") s$(grep -c '^RD SENTINEL' "$T/rd.aC.e")" "ANS it1 | x4 s1"
 _ofeq "ruleDoorT RA refAct went compiled: built 1 called 1" "$(grep -c '^=== jitter: refAct built 1 called 1 ===' "$T/rd.aC.e")" "1"
 #  SEQ 559: the copy keeps its tag and value, a star on a star reads through natively; native above 0 on both
 _rds='it1 = COPYs("abc");'; _rdrun cI "" "$_rds"; _rdrun cC "jitterRule(COPYs);" "$_rds"
@@ -1030,7 +1037,7 @@ fi
 _koF=$(ip kgOwnT)
 if [ -f "$_koF" ]; then
 perl -e 'alarm 60; exec @ARGV' "$B" "$_koF" > "$T/ko.o" 2> "$T/ko.e"; _kox=$?
-_ofeq "kgOwnT KO-0 exit, sentinel" "$_kox $(grep -c '^KO SENTINEL reached the foot' "$T/ko.e")" "0 1"
+_ofeq "kgOwnT KO-0 exit, sentinel" "$_kox $(grep -c '^KO SENTINEL reached the foot' "$T/ko.e")" "4 1"
 _ofeq "kgOwnT KO-1 every body kantGrammar holds builds on kantGrammar (seen / built)" "$(sed -n 's/^KO TOTAL seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$T/ko.e")" "40 40"
 _kon=0; for _kb in makeInstruct makePrint kgBindOne kgBindAction kgBindAll INVOKEr STARt SHORTCUt PRINt STRINGXp LOOPRESTRICt FORWORd OPERATOr SEARCh DEBUg SCOPEVALUe SCOPEXp CERr COUt BLOCk TOPSTATEMENt XPRESs EXPRESSIOn; do
     [ "$(grep -c "^KO body $_kb compileIn 1 bodyRefused 0" "$T/ko.e")" = 1 ] && _kon=$((_kon+1)); done
@@ -1041,20 +1048,24 @@ fi
 
 #  ============================================================================
 #  ⚑ exitStatus -- SEQ 868 (Tony's rulings of 2026-12-11 10:28 to 10:31; docs/exitStatusRecon.md), stroke 1 of 2: A RUN THAT ENDS ABANDONED EXITS 3.
-#  0 is a clean run, 2 could not open the file (unchanged), 3 the run was abandoned part way. A refusal alone is STILL 0: exit 4 is stroke 2,
-#  and EX-3's want turns to 4 then. Four runs, each by exit and by what it said; the ABANDONED line's last sentence names the status.
+#  0 is a clean run, 2 could not open the file (unchanged), 3 the run was abandoned part way. STROKE 2 (SEQ 875, Tony's order of 2026-12-12
+#  15:23): a run that reaches its end with a refusal anywhere in it exits 4, at stop() (EX-3) and at the file's end (EX-6); abandoned wins
+#  (EX-7: EX-1's run says REFUSED too, and exits 3). H7 (run SEQ 875): on trunk's binary EX-3 and EX-6 read exit 0, both red. Four runs, each by exit and by what it said; the ABANDONED line's last sentence names the status.
 #  H7 (run SEQ 868): on trunk's binary, before the change, EX-1 reads [0 1 0] and EX-5 reads [0 1]; both red.
 _exP='Start();\ninclude(utilities);\nsearch reset stack Grokking;\ncerr "EX BEFORE":;\n'
 printf "${_exP}"'.5\ncerr "EX AFTER":;\nstop();\n' > "$T/ex1.k"
 printf "${_exP}"'cerr "EX AFTER":;\nstop();\n' > "$T/ex2.k"
 printf "${_exP}"'cerr "EX" taG:;\nstop();\n' > "$T/ex3.k"
-for _exn in 1 2 3; do perl -e 'alarm 20; exec @ARGV' "$B" "$T/ex$_exn.k" > "$T/ex$_exn.e" 2>&1; echo $? > "$T/ex$_exn.x"; done
+printf "${_exP}"'cerr "EX" taG:;\ncerr "EX AFTER":;\n' > "$T/ex6.k"
+for _exn in 1 2 3 6; do perl -e 'alarm 20; exec @ARGV' "$B" "$T/ex$_exn.k" > "$T/ex$_exn.e" 2>&1; echo $? > "$T/ex$_exn.x"; done
 perl -e 'alarm 20; exec @ARGV' "$B" "$T/exNoSuchFile.k" > "$T/ex4.e" 2>&1; echo $? > "$T/ex4.x"
 _exr () { echo "$(cat "$T/ex$1.x") $(grep -c '^ABANDONED' "$T/ex$1.e") $(grep -c '^EX AFTER' "$T/ex$1.e")"; }
 _ofeq "exitStatus EX-1 an abandoned run: exit 3 / ABANDONED once / the line after did not run" "$(_exr 1)" "3 1 0"
 _ofeq "exitStatus EX-2 a clean run: exit 0 / no ABANDONED / the line after ran / stop() reached" "$(_exr 2) $(grep -c '^stop: end parsing' "$T/ex2.e")" "0 0 1 1"
-_ofeq "exitStatus EX-3 a run with a refusal, not abandoned: exit STILL 0 until stroke 2 / REFUSED once / no ABANDONED / stop() reached" "$(cat "$T/ex3.x") $(grep -c '^REFUSED taG ' "$T/ex3.e") $(grep -c '^ABANDONED' "$T/ex3.e") $(grep -c '^stop: end parsing' "$T/ex3.e")" "0 1 0 1"
+_ofeq "exitStatus EX-3 a run with a refusal, not abandoned, ended by stop(): exit 4 (stroke 2, SEQ 875; it was 0) / REFUSED once / no ABANDONED / stop() reached" "$(cat "$T/ex3.x") $(grep -c '^REFUSED taG ' "$T/ex3.e") $(grep -c '^ABANDONED' "$T/ex3.e") $(grep -c '^stop: end parsing' "$T/ex3.e")" "4 1 0 1"
 _ofeq "exitStatus EX-4 a file that cannot be opened: exit 2, as before / no ABANDONED" "$(cat "$T/ex4.x") $(grep -c '^ABANDONED' "$T/ex4.e")" "2 0"
+_ofeq "exitStatus EX-6 a refusal, then a good statement, and the file ends with no stop(): exit 4 / REFUSED once / no ABANDONED / the line after ran" "$(cat "$T/ex6.x") $(grep -c '^REFUSED taG ' "$T/ex6.e") $(grep -c '^ABANDONED' "$T/ex6.e") $(grep -c 'EX AFTER' "$T/ex6.e")" "4 1 0 1"
+_ofeq "exitStatus EX-7 abandoned wins: EX-1's run noted a refusal and was abandoned, and exits 3 (exit / REFUSED lines / ABANDONED lines)" "$(cat "$T/ex1.x") $(grep -c '^REFUSED' "$T/ex1.e") $(grep -c '^ABANDONED' "$T/ex1.e")" "3 1 1"
 _ofeq "exitStatus EX-5 the ABANDONED line names the status: 'The exit status is 3' / 'is still 0'" "$(grep -c '^ABANDONED .*The exit status is 3' "$T/ex1.e") $(grep -c 'exit status is still 0' "$T/ex1.e")" "1 0"
 
 #  ============================================================================
@@ -1069,7 +1080,7 @@ while IFS='|' read -r _id _st _nm; do
     _rcn=$((_rcn+1))
     { cat "$T/rc.pre"; printf '%s\nprint "NEXT":;\ncerr "RC SENTINEL":;\nstop();\n' "$_st"; } > "$T/rc.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/rc.$_id.k" > "$T/rc.$_id.o" 2> "$T/rc.$_id.e"; echo $? > "$T/rc.$_id.x"
-    _ofeq "refusedCondT $_id exit, sentinel" "$(cat "$T/rc.$_id.x") $(grep -c '^RC SENTINEL' "$T/rc.$_id.e")" "0 1"
+    _ofeq "refusedCondT $_id exit, sentinel" "$(cat "$T/rc.$_id.x") $(grep -c '^RC SENTINEL' "$T/rc.$_id.e")" "4 1"
     _ofeq "refusedCondT $_id the child's refusal by name" "$(grep -c '^REFUSED + -- a list of adjacent operands' "$T/rc.$_id.e")" "1"
     if [ "$_id" = RC-While ] || [ "$_id" = RC-sWhile ]; then
         #  SEQ 580 REGISTERED: WHILe's default action refuses its condition slot by the slot's label, before any attach
@@ -1109,7 +1120,7 @@ while IFS='^' read -r _id _st _to _tr _io _ir; do
     _won=$((_won+1))
     { cat "$T/wo.pre"; printf '%s\nprint "NEXT":;\ncerr "WO SENTINEL":;\nstop();\n' "$_st"; } > "$T/wo.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/wo.$_id.k" > "$T/wo.$_id.o" 2> "$T/wo.$_id.e"; echo $? > "$T/wo.$_id.x"
-    _ofeq "whileOpT $_id exit, sentinel" "$(cat "$T/wo.$_id.x") $(grep -c '^WO SENTINEL' "$T/wo.$_id.e")" "0 1"
+    _ofeq "whileOpT $_id exit, sentinel" "$(cat "$T/wo.$_id.x") $(grep -c '^WO SENTINEL' "$T/wo.$_id.e")" "$(_xw "$_id" WO-1 WO-2 WO-4) 1"
     fdRow "whileOpT $_id stdout" "$(grep -v '^stop: \|^Search list: \|^NEXT\|^ *$' "$T/wo.$_id.o" | tr '\n' '|')" "$_to" "$_io"
     #  SEQ 596 R1 REGISTERED: the column holds EVERY REFUSED line -- today the first refusal and the default action's slot line, intended the first alone
     fdRow "whileOpT $_id refusals" "$(grep '^REFUSED\|parse failed' "$T/wo.$_id.e" | sed 's/ \[line [0-9]*\]//' | tr '\n' '|')" "$_tr" "$_ir"
@@ -1128,7 +1139,7 @@ while IFS='^' read -r _id _st _to _tr _io _ir; do
     _dpn=$((_dpn+1))
     { cat "$T/dp.pre"; printf '%s\nprint "NEXT":;\ncerr "DP SENTINEL":;\nstop();\n' "$_st"; } > "$T/dp.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/dp.$_id.k" > "$T/dp.$_id.o" 2> "$T/dp.$_id.e"; echo $? > "$T/dp.$_id.x"
-    _ofeq "doOpT $_id exit, sentinel" "$(cat "$T/dp.$_id.x") $(grep -c '^DP SENTINEL' "$T/dp.$_id.e")" "0 1"
+    _ofeq "doOpT $_id exit, sentinel" "$(cat "$T/dp.$_id.x") $(grep -c '^DP SENTINEL' "$T/dp.$_id.e")" "$(_xw "$_id" DP-1 DP-2 DP-4) 1"
     fdRow "doOpT $_id stdout" "$(grep -v '^stop: \|^Search list: \|^NEXT\|^ *$' "$T/dp.$_id.o" | tr '\n' '|')" "$_to" "$_io"
     #  SEQ 596 R1 REGISTERED: the column holds EVERY REFUSED line -- today the first refusal and the default action's slot line, intended the first alone
     fdRow "doOpT $_id refusals" "$(grep '^REFUSED\|parse failed' "$T/dp.$_id.e" | sed 's/ \[line [0-9]*\]//' | tr '\n' '|')" "$_tr" "$_ir"
@@ -1147,7 +1158,7 @@ while IFS='^' read -r _id _st _to _tr _io _ir; do
     _ion=$((_ion+1))
     { cat "$T/io.pre"; printf '%s\nprint "NEXT":;\ncerr "IO SENTINEL":;\nstop();\n' "$_st"; } > "$T/io.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/io.$_id.k" > "$T/io.$_id.o" 2> "$T/io.$_id.e"; echo $? > "$T/io.$_id.x"
-    _ofeq "ifOpT $_id exit, sentinel" "$(cat "$T/io.$_id.x") $(grep -c '^IO SENTINEL' "$T/io.$_id.e")" "0 1"
+    _ofeq "ifOpT $_id exit, sentinel" "$(cat "$T/io.$_id.x") $(grep -c '^IO SENTINEL' "$T/io.$_id.e")" "$(_xw "$_id" IO-1 IO-2 IO-3 IO-5) 1"
     fdRow "ifOpT $_id stdout" "$(grep -v '^stop: \|^Search list: \|^NEXT\|^ *$' "$T/io.$_id.o" | tr '\n' '|')" "$_to" "$_io"
     #  SEQ 596 R1 REGISTERED: the column holds EVERY REFUSED line -- today the first refusal and the default action's slot line, intended the first alone
     fdRow "ifOpT $_id refusals" "$(grep '^REFUSED\|parse failed' "$T/io.$_id.e" | sed 's/ \[line [0-9]*\]//' | tr '\n' '|')" "$_tr" "$_ir"
@@ -1169,7 +1180,7 @@ while IFS='^' read -r _id _st _to _tr _io _ir; do
     _fon=$((_fon+1))
     { cat "$T/fo.pre"; printf '%s\nprint "NEXT":;\ncerr "FO SENTINEL":;\nstop();\n' "$_st"; } > "$T/fo.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/fo.$_id.k" > "$T/fo.$_id.o" 2> "$T/fo.$_id.e"; echo $? > "$T/fo.$_id.x"
-    _ofeq "forOpT $_id exit, sentinel" "$(cat "$T/fo.$_id.x") $(grep -c '^FO SENTINEL' "$T/fo.$_id.e")" "0 1"
+    _ofeq "forOpT $_id exit, sentinel" "$(cat "$T/fo.$_id.x") $(grep -c '^FO SENTINEL' "$T/fo.$_id.e")" "$(_xw "$_id" FO-1 FO-2 FO-3 FO-4 FO-5 FO-6) 1"
     fdRow "forOpT $_id stdout" "$(grep -v '^stop: \|^Search list: \|^NEXT\|^ *$' "$T/fo.$_id.o" | tr '\n' '|')" "$_to" "$_io"
     #  SEQ 596 R1 REGISTERED: the column holds EVERY REFUSED line -- today the first refusal and the default action's slot line, intended the first alone
     fdRow "forOpT $_id refusals" "$(grep '^REFUSED\|parse failed' "$T/fo.$_id.e" | sed 's/ \[line [0-9]*\]//' | tr '\n' '|')" "$_tr" "$_ir"
@@ -1190,7 +1201,7 @@ while IFS='^' read -r _id _st _oo _or _no _nr; do
     { cat "$T/ax.pre"; printf '%s\nprint "Q":;\ncerr "AX SENTINEL":;\nstop();\n' "$_st"; } > "$T/ax.$_id.o.k"
     { cat "$T/ax.pre"; printf 'it1 = FILe("%s");\nprint "Q":;\ncerr "AX SENTINEL":;\nstop();\n' "$_st"; } > "$T/ax.$_id.n.k"
     for _r in o n; do perl -e 'alarm 20; exec @ARGV' "$B" "$T/ax.$_id.$_r.k" > "$T/ax.$_id.$_r.o" 2> "$T/ax.$_id.$_r.e"; echo $? > "$T/ax.$_id.$_r.x"; done
-    _ofeq "arrowExprT $_id exit, sentinel, old | new" "$(cat "$T/ax.$_id.o.x") $(grep -c '^AX SENTINEL' "$T/ax.$_id.o.e") | $(cat "$T/ax.$_id.n.x") $(grep -c '^AX SENTINEL' "$T/ax.$_id.n.e")" "0 1 | 0 1"
+    _ofeq "arrowExprT $_id exit, sentinel, old | new" "$(cat "$T/ax.$_id.o.x") $(grep -c '^AX SENTINEL' "$T/ax.$_id.o.e") | $(cat "$T/ax.$_id.n.x") $(grep -c '^AX SENTINEL' "$T/ax.$_id.n.e")" "4 1 | 4 1"
     if [ "$_id" = AX-5 ]; then
         #  SEQ 597 R0 REGISTERED: <- retires as an operator, so the ordinary rebind AX-5 stops being the control and refuses by name on both roads
         fdRow "arrowExprT $_id old road: x <- y, stdout / REFUSED <- lines (retired: refused by name)" "$(_axv "$T/ax.$_id.o")" "$_oo / $_or" "Q | / 1"
@@ -1222,14 +1233,14 @@ while IFS='	' read -r _id _op _cl _oa _na _opr _npr; do
     _sa="qr = $_op qb; print qr:;"; _sp="print $_op qb:;"
     _v1=$(_pxrun "$_pxn.oa" "$_sa"); _v2=$(_pxrun "$_pxn.na" "it1 = FILe(\"$_sa\");"); _v3=$(_pxrun "$_pxn.op" "$_sp"); _v4=$(_pxrun "$_pxn.np" "it1 = FILe(\"$_sp\");")
     if [ "$_cl" = n ]; then
-        fdRow "prefixOpT $_id $_op old road, assignment" "$_v1" "$_oa" "[0 |Q |] r1 p1 x0 s1"
-        fdRow "prefixOpT $_id $_op new road, assignment" "$_v2" "$_na" "[0 |Q |] r1 p1 x0 s1"
-        fdRow "prefixOpT $_id $_op old road, print item" "$_v3" "$_opr" "[Q |] r1 p1 x0 s1"
+        fdRow "prefixOpT $_id $_op old road, assignment" "$_v1" "$_oa" "[0 |Q |] r1 p1 x4 s1"
+        fdRow "prefixOpT $_id $_op new road, assignment" "$_v2" "$_na" "[0 |Q |] r1 p1 x4 s1"
+        fdRow "prefixOpT $_id $_op old road, print item" "$_v3" "$_opr" "[Q |] r1 p1 x4 s1"
         #  RE-PINNED SEQ 599 A3 (Tony, 2026-11-10): in a print, : + - are shortcuts (SHORTCUt). These five never reach the expression as
         #  an operator in a prefix position -- print's flag reader takes : + and - first -- so they are pinned at the shortcuts' own behaviour.
         case "$_id" in
             PX-44|PX-45|PX-50|PX-57|PX-61) _ofeq "prefixOpT $_id $_op new road, print item -- in a print, : + - are shortcuts (SHORTCUt), pinned" "$_v4" "$_npr" ;;
-            *) fdRow "prefixOpT $_id $_op new road, print item" "$_v4" "$_npr" "[Q |] r1 p1 x0 s1" ;;
+            *) fdRow "prefixOpT $_id $_op new road, print item" "$_v4" "$_npr" "[Q |] r1 p1 x4 s1" ;;
         esac
     else
         _ofeq "prefixOpT $_id $_op (a unary, pinned) old | new assignment, old | new print item" "$_v1 | $_v2 | $_v3 | $_v4" "$_oa | $_na | $_opr | $_npr"
@@ -1298,9 +1309,9 @@ while IFS='	' read -r _k _a _b _c _d _e; do
     if [ "$_k" = OP ]; then
         _nbo=$((_nbo+1))
         _nbrun "qr = qa $_a qb; print qr:; print 7:;" "$_a"
-        fdRow "notBuiltT $_a between two operands, old road" "$_nbv" "[0 |7 |Q |] nb0 o1 x0 s1" "[0 |7 |Q |] nb1 o0 x0 s1"
+        fdRow "notBuiltT $_a between two operands, old road" "$_nbv" "[0 |7 |Q |] nb0 o1 x0 s1" "[0 |7 |Q |] nb1 o0 x4 s1"
         _nbrun "it1 = FILe(\"qr = qa $_a qb; print qr:;\"); print 7:;" "$_a"
-        fdRow "notBuiltT $_a between two operands, new road" "$_nbv" "[0 |7 |Q |] nb0 o1 x0 s1" "[7 |Q |] nb1 o0 x0 s1"
+        fdRow "notBuiltT $_a between two operands, new road" "$_nbv" "[0 |7 |Q |] nb0 o1 x0 s1" "[7 |Q |] nb1 o0 x4 s1"
     elif [ "$_k" = ROW ]; then
         _nbo=$((_nbo+1))
         _nbrun "$_b" "$_c"
@@ -1380,8 +1391,8 @@ while IFS='|' read -r _id _f _g _ref _st _pin; do
     _rfn=$((_rfn+1)); _pin="${_pin%|}"; [ -n "$_pin" ] && _pin="$_pin|"
     _rfrun "$_id.i" "" "$_st"
     _rfrun "$_id.c" "$_rfArm" "$_st"
-    _ofeq "ruleForT $_id interpreted exit, sentinel" "$(cat "$T/rf.$_id.i.x") $(grep -c '^RF SENTINEL' "$T/rf.$_id.i.e")" "0 1"
-    _ofeq "ruleForT $_id compiled exit, sentinel" "$(cat "$T/rf.$_id.c.x") $(grep -c '^RF SENTINEL' "$T/rf.$_id.c.e")" "0 1"
+    _ofeq "ruleForT $_id interpreted exit, sentinel" "$(cat "$T/rf.$_id.i.x") $(grep -c '^RF SENTINEL' "$T/rf.$_id.i.e")" "$(_xw "$_id" RF-S RF-O RF-R) 1"
+    _ofeq "ruleForT $_id compiled exit, sentinel" "$(cat "$T/rf.$_id.c.x") $(grep -c '^RF SENTINEL' "$T/rf.$_id.c.e")" "$(_xw "$_id" RF-S RF-O RF-R) 1"
     _ofeq "ruleForT $_id interpreted value" "$(_rdv "$T/rf.$_id.i.o")" "${_pin}NEXT |"
     _ofeq "ruleForT $_id compiled = interpreted, stdout" "$(_rdv "$T/rf.$_id.c.o")" "$(_rdv "$T/rf.$_id.i.o")"
     _ofeq "ruleForT $_id compiled = interpreted, stderr" "$(_rfe "$T/rf.$_id.c.e")" "$(_rfe "$T/rf.$_id.i.e")"
@@ -1435,8 +1446,8 @@ while IFS='|' read -r _id _f _ref _st _pin; do
     _rin=$((_rin+1)); _pin="${_pin%|}"; [ -n "$_pin" ] && _pin="$_pin|"
     _rirun "$_id.i" "" "$_st"
     _rirun "$_id.c" "$_riArm" "$_st"
-    _ofeq "ruleIfT $_id interpreted exit, sentinel" "$(cat "$T/ri.$_id.i.x") $(grep -c '^RI SENTINEL' "$T/ri.$_id.i.e")" "0 1"
-    _ofeq "ruleIfT $_id compiled exit, sentinel" "$(cat "$T/ri.$_id.c.x") $(grep -c '^RI SENTINEL' "$T/ri.$_id.c.e")" "0 1"
+    _ofeq "ruleIfT $_id interpreted exit, sentinel" "$(cat "$T/ri.$_id.i.x") $(grep -c '^RI SENTINEL' "$T/ri.$_id.i.e")" "$(_xw "$_id" RI-C RI-S RI-E) 1"
+    _ofeq "ruleIfT $_id compiled exit, sentinel" "$(cat "$T/ri.$_id.c.x") $(grep -c '^RI SENTINEL' "$T/ri.$_id.c.e")" "$(_xw "$_id" RI-C RI-S RI-E) 1"
     _ofeq "ruleIfT $_id interpreted value" "$(_rdv "$T/ri.$_id.i.o")" "${_pin}NEXT |"
     _ofeq "ruleIfT $_id compiled = interpreted, stdout" "$(_rdv "$T/ri.$_id.c.o")" "$(_rdv "$T/ri.$_id.i.o")"
     _ofeq "ruleIfT $_id compiled = interpreted, stderr" "$(_rie "$T/ri.$_id.c.e")" "$(_rie "$T/ri.$_id.i.e")"
@@ -1476,7 +1487,7 @@ _ccn=0
 while IFS='^' read -r _id _ref _st _today _int; do
     _ccn=$((_ccn+1))
     _ccrun "$_id" "$_st"
-    _ofeq "chainCmpT $_id exit, sentinel (the next statement runs)" "$(cat "$T/cc.$_id.x") $(grep -c '^CC SENTINEL' "$T/cc.$_id.e")" "0 1"
+    _ofeq "chainCmpT $_id exit, sentinel (the next statement runs)" "$(cat "$T/cc.$_id.x") $(grep -c '^CC SENTINEL' "$T/cc.$_id.e")" "$(_xw "$_id" CC-1 CC-2 CC-3 CC-4 CC-5 CC-6 CC-7 CC-8 CC-P CC-A) 1"
     fdRow "chainCmpT $_id value" "$(_rdv "$T/cc.$_id.o")" "${_today}NEXT |" "${_int}NEXT |"
     if [ -n "$_ref" ]; then
         fdRow "chainCmpT $_id refused by name as a chained comparison, naming $_ref" "$(grep -c "^REFUSED $_ref -- a chained comparison (a < b < c) -- refused by name (SEQ 318 R1)" "$T/cc.$_id.e")" "0" "1"
@@ -1492,7 +1503,7 @@ else echo "  FAIL  chainCmpT MISSING"; fail=1; fi
 _pxF=$(ip postfixT)
 if [ -f "$_pxF" ]; then
 perl -e 'alarm 30; exec @ARGV' "$B" "$_pxF" > "$T/px.o" 2> "$T/px.e"; echo $? > "$T/px.x"
-_ofeq "postfixT exit, sentinel, stderr lines (PX-K1's one refusal)" "$(cat "$T/px.x") $(grep -c '^PX SENTINEL' "$T/px.o") $(grep -c . "$T/px.e")" "0 1 1"
+_ofeq "postfixT exit, sentinel, stderr lines (PX-K1's one refusal)" "$(cat "$T/px.x") $(grep -c '^PX SENTINEL' "$T/px.o") $(grep -c . "$T/px.e")" "4 1 1"
 _ofeq "postfixT road proof: the act column is built on the new road" "$(grep '^PX RP' "$T/px.o" | sed 's/ *$//')" "PX RP [ 7 ]"
 _ofeq "postfixT PX-K1 an operand after ++ keeps the old reading: binary, refused by name" "$(grep -c '^REFUSED xl1 -- Operator ++ ' "$T/px.e")" "1"
 _pxv () { grep "^$1 $2 " "$T/px.o" | head -1 | sed "s/^$1 $2 //; s/ *\$//"; }
@@ -1546,8 +1557,8 @@ while IFS='^' read -r _id _f _st _iv _rf; do
           printf 'qr = "pre";\nit1 = STARt("%s"); testOP(it1);\nprint "QR" qr:;\nprint "NEXT":;\ncerr "RE SENTINEL":;\nstop();\n' "$_st"; } > "$T/re.$_id.$_v.k"
         perl -e 'alarm 20; exec @ARGV' "$B" "$T/re.$_id.$_v.k" > "$T/re.$_id.$_v.o" 2> "$T/re.$_id.$_v.e"; echo $? > "$T/re.$_id.$_v.x"
     done
-    _ofeq "ruleExprT $_id interpreted exit, sentinel" "$(cat "$T/re.$_id.i.x") $(grep -c '^RE SENTINEL' "$T/re.$_id.i.e")" "0 1"
-    _ofeq "ruleExprT $_id compiled exit, sentinel" "$(cat "$T/re.$_id.c.x") $(grep -c '^RE SENTINEL' "$T/re.$_id.c.e")" "0 1"
+    _ofeq "ruleExprT $_id interpreted exit, sentinel" "$(cat "$T/re.$_id.i.x") $(grep -c '^RE SENTINEL' "$T/re.$_id.i.e")" "$(_xw "$_id" RE-8) 1"
+    _ofeq "ruleExprT $_id compiled exit, sentinel" "$(cat "$T/re.$_id.c.x") $(grep -c '^RE SENTINEL' "$T/re.$_id.c.e")" "$(_xw "$_id" RE-8) 1"
     _ofeq "ruleExprT $_id interpreted value: $_st" "$(_rer "$T/re.$_id.i.o")" "${_iv}NEXT |"
     fdRow "ruleExprT $_id compiled value = interpreted: $_st" "$(_rer "$T/re.$_id.c.o")" "QR pre |NEXT |" "${_iv}NEXT |"
     fdRow "ruleExprT $_id compiled-only refusal lines (+% on nothing)" "$(grep -c '^REFUSED instruct -- Operator +% -- an operand that is nothing' "$T/re.$_id.c.e")" "$_rf" "0"
@@ -1613,7 +1624,7 @@ while IFS='^' read -r _id _st _to _te _io _ie; do
         #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): the old road's top level abandons this file, so the shell now hears it; the row reads the ABANDONED line too
         _ofeq "kwExprT $_id exit, ABANDONED lines (old road top level abandons the file: exit 3)" "$(cat "$T/kx.$_id.x") $(grep -c '^ABANDONED' "$T/kx.$_id.e")" "3 1"
     else
-        _ofeq "kwExprT $_id exit, sentinel" "$(cat "$T/kx.$_id.x") $(grep -c '^KX SENTINEL' "$T/kx.$_id.e")" "0 1"
+        _ofeq "kwExprT $_id exit, sentinel" "$(cat "$T/kx.$_id.x") $(grep -c '^KX SENTINEL' "$T/kx.$_id.e")" "$(_xw "$_id" KE-1 KE-2 KE-3 KE-4 KE-5) 1"
     fi
     fdRow "kwExprT $_id stdout" "$(_kxo "$T/kx.$_id.o")" "$_to" "$_io"
     fdRow "kwExprT $_id stderr: keywords refused by name / ABANDONED / PARSEFAIL" "$(_kxs "$T/kx.$_id.e")" "$_te" "$_ie"
@@ -1648,7 +1659,7 @@ _ofeq "iterT IR-4 old road (control): break at the second member" "$(_irv "$T/ir
 _ofeq "iterT IR-5 old road (control): after the loop *ic prints nothing" "$(_irv "$T/ir.IR-5.o")" "1 |2 |3 |7 |"
 _ofeq "iterT IR-0 new road: the iterate built alone, not run, prints nothing and the file runs on (stdout / exit / sentinel)" "[$(_irv "$T/ir.IR-0.n")] $(cat "$T/ir.IR-0.nx") $(grep -c '^IR SENTINEL' "$T/ir.IR-0.ne")" "[] 0 1"
 for _id in IR-1 IR-2 IR-3 IR-4 IR-5; do
-    fdRow "iterT $_id new road runs to its end (exit / sentinel)" "$(cat "$T/ir.$_id.nx") $(grep -c '^IR SENTINEL' "$T/ir.$_id.ne")" "142 0" "0 1"
+    fdRow "iterT $_id new road runs to its end (exit / sentinel)" "$(cat "$T/ir.$_id.nx") $(grep -c '^IR SENTINEL' "$T/ir.$_id.ne")" "142 0" "$(_xw "$_id" IR-3) 1"
 done
 fdRow "iterT IR-1 new road: ++ walks three in order" "$(_irv "$T/ir.IR-1.n")" "" "1 |2 |3 |"
 fdRow "iterT IR-2 new road: -- walks last first" "$(_irv "$T/ir.IR-2.n")" "" "3 |2 |1 |"
@@ -1786,7 +1797,7 @@ _ieR IE-8  "a nested if / else inside an else arm" "inner then |after | R0 x0"
 _ieR IE-9  "a nested if / else inside a then arm, an outer else" "inner then |after | R0 x0"
 _ieR IE-10 "a several-statement then arm, a one-statement else" "else |after | R0 x0"
 _ieR IE-11 "a one-statement then arm, a several-statement else" "else1 |else2 |after | R0 x0"
-_ieR IE-12 "a brace block arm refuses by name and the action is removed (by design)" " R2 x0" " R3 x0"
+_ieR IE-12 "a brace block arm refuses by name and the action is removed (by design)" " R2 x4" " R3 x4"
 _ieR IE-13 "if on a call's truth (F-160), true, with an else" "then |after | R0 x0"
 _ieR IE-14 "if on a call's truth (F-160), false, with an else" "else |after | R0 x0"
 _ieR IE-15 "an else after an if whose arm returns" "arm1 |5 |arm2 |tail |7 |after | R0 x0"
@@ -1807,13 +1818,13 @@ _ieR IE-26 "a return carrying a named member (a copyDeep record)" "w 5 |after | 
 #  and ends the action at the compare (IE-27, IE-32 to IE-34); holder against holder stays legal (IE-30, IE-31); *h is the
 #  spelling (IE-29); a field with a list against a value is user beware, pinned as it reads (IE-35). RE-PIN of IE-27: it read
 #  "h == 2 no" in silence until the law; now it refuses.
-_ieR IE-27 "h == 2, a holder against a count, refuses by name" "before | R1 x0"
+_ieR IE-27 "h == 2, a holder against a count, refuses by name" "before | R1 x4"
 _ieR IE-29 "*h == 2 reads through the holder" "*h == 2 yes |after | R0 x0"
 _ieR IE-30 "holder == holder, both hold the same field: legal, yes" "same yes |after | R0 x0"
 _ieR IE-31 "holder == holder, different fields: legal, no" "different no |after | R0 x0"
-_ieR IE-32 "2 != h, the holder on the right, refuses by name" "before | R1 x0"
-_ieR IE-33 "h < qb, a holder against a field carrying a value, refuses by name" "before | R1 x0"
-_ieR IE-34 "h == \"x\", a holder against a string, refuses by name" "before | R1 x0"
+_ieR IE-32 "2 != h, the holder on the right, refuses by name" "before | R1 x4"
+_ieR IE-33 "h < qb, a holder against a field carrying a value, refuses by name" "before | R1 x4"
+_ieR IE-34 "h == \"x\", a holder against a string, refuses by name" "before | R1 x4"
 _ieR IE-35 "a field with a list against a value: user beware, pinned as it reads (R4)" "list == 2 no |list == 3 no |after | R0 x0"
 _ieR IE-36 "several arguments as a request field: the callee reads argument.w and argument.h" "12 |20 |after | R0 x0"
 _ieR IE-37 "a kept cursor: iterate, break, and a second while ++ goes on from there" "stopped at 2 |then 3 |after | R0 x0"
@@ -1822,7 +1833,7 @@ for _r in o n; do _e=oe; [ $_r = n ] && _e=ne
     _ofeq "ifElseShapeT the refusal names patient and cure ($_r road): IE-27 / IE-32 / IE-33 / IE-34" "$(_ieM "$T/ie.IE-27.$_e") / $(_ieM "$T/ie.IE-32.$_e") / $(_ieM "$T/ie.IE-33.$_e") / $(_ieM "$T/ie.IE-34.$_e")" "h -- Operator == -- h holds qa; compare *h / h -- Operator != -- h holds qa; compare *h / h -- Operator < -- h holds qa; compare *h / h -- Operator == -- h holds qa; compare *h"
 done
 #  the law at TOP LEVEL: old road the statement in the file, new road STARt on its text then testOP (ieH := qa; ieK := qa)
-for _tp in 'TP-1|if ieH == 2; print "yes":; else print "no":;|after | R1 x0 1' 'TP-2|if *ieH == 2; print "yes":; else print "no":;|yes |after | R0 x0 1' 'TP-3|if ieH == ieK; print "same yes":; else print "same no":;|same yes |after | R0 x0 1'; do
+for _tp in 'TP-1|if ieH == 2; print "yes":; else print "no":;|after | R1 x4 1' 'TP-2|if *ieH == 2; print "yes":; else print "no":;|yes |after | R0 x0 1' 'TP-3|if ieH == ieK; print "same yes":; else print "same no":;|same yes |after | R0 x0 1'; do
     _tid=${_tp%%|*}; _trest=${_tp#*|}; _tit=${_trest%%|*}; _twant=${_trest#*|}
     { cat "$T/ie.pre"; printf '%s\nprint "after":;\ncerr "IE SENTINEL":;\nstop();\n' "$_tit"; } > "$T/ie.$_tid.ok"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/ie.$_tid.ok" > "$T/ie.$_tid.o" 2> "$T/ie.$_tid.oe"; echo $? > "$T/ie.$_tid.ox"
@@ -1864,28 +1875,28 @@ _rrR RR-1  "if rule(x): value, empty match, failure" "value true |empty true |fa
 _rrR RR-2  "if t = rule(x): value, empty match, failure" "value true |empty true |fail false |after | R0 x0"
 #  RE-PIN 2026-11-19 (Tony's ruling): a := as an if / while / do condition refuses by name with its cure; RR-3 read
 #  "fail true" in silence before. RR-6 and RR-7 respelled to the cure (t := rule(x); if *t) to keep asking their question.
-_rrR RR-3  "if t := rule(x) refuses by name with the cure" "before | R1 x0"
+_rrR RR-3  "if t := rule(x) refuses by name with the cure" "before | R1 x4"
 _rrR RR-4  "while t = rule(x): a match loops (capped at 3), a failure runs no pass" "value 3 |empty 3 |fail 0 |after | R0 x0"
-_rrR RR-5  "after if t = rule(x), *t.val refuses (as read)" " R1 x0"
+_rrR RR-5  "after if t = rule(x), *t.val refuses (as read)" " R1 x4"
 _rrR RR-6  "t := rule(x); if *t; then *t.val reads the piece" "val ab |after | R0 x0"
 _rrR RR-7  "after an empty match, close is there and the absent val echoes its tag" "close ] |val y |after | R0 x0"
-_rrR RR-8  "after a failure, reading a piece refuses by name" "before | R1 x0"
+_rrR RR-8  "after a failure, reading a piece refuses by name" "before | R1 x4"
 #  RE-PIN 2026-11-19 (Tony): a modifier belongs to the term, before the =; rs respelled val*^=[a-z], and RR-9's empty reads true
 _rrR RR-9  "the star on the term, val*^=[a-z]: zero or more, [] matches" "set-star value true |set-star empty true |after | R0 x0"
 _rrR RR-10 "after if t = rule(x), the unstarred t.val reads the piece" "val ab |after | R0 x0"
 _rrR RR-11 "t := rule(x); if *t: value, empty match, failure" "value true |empty true |fail false |after | R0 x0"
-_rrR RR-12 "while t := rule(x) refuses by name with the cure" "before | R1 x0"
-_rrR RR-13 "a do loop's while t := rule(x) refuses before the body runs" "before | R1 x0"
-_rrR RR-14 "a * written after a set refuses where the rule is defined; the rest of the define stands" "rr14 ran |"' R1 x0'
-_rrR RR-15 "a ? written after a set refuses where the rule is defined" "rr15 ran |"' R1 x0'
+_rrR RR-12 "while t := rule(x) refuses by name with the cure" "before | R1 x4"
+_rrR RR-13 "a do loop's while t := rule(x) refuses before the body runs" "before | R1 x4"
+_rrR RR-14 "a * written after a set refuses where the rule is defined; the rest of the define stands" "rr14 ran |"' R1 x4'
+_rrR RR-15 "a ? written after a set refuses where the rule is defined" "rr15 ran |"' R1 x4'
 _rrR RR-16 "a + after a set is the set's own run, one or more, and stays legal" "set+ value true |set+ empty false |after | R0 x0"
 #  calling an action vs calling a rule (docs/kantPatterns.md), pinned as read; RR-20, RR-21 differ by road
 _rrR RR-17 "an empty CSV cell, val*^=[^,]: ab, and , both match; the comma piece reads" "cell ab, true |cell , true |comma , |after | R0 x0"
 _rrR RR-18 "cells+ over ,, matches two pieces and ends" "cells ,, true |cells pieces 2 |after | R0 x0"
 _rrR RR-19 "a rule's code reads its label as *actionLabel and returns it; the piece reads after" "piece after cd |after | R0 x0"
 _ofeq "ruleResultT RR-19 the rule's code ran on its label, reading val (old / new)" "$(grep -c '^RR its val cd' "$T/rr.RR-19.oe") $(grep -c '^RR its val cd' "$T/rr.RR-19.ne")" "1 1"
-_rrR RR-20 "a rule with no argument: old road false in silence, new road refuses by name" "before |no argument false |after | R0 x0" "before | R1 x0"
-_rrR RR-21 "a rule with an argument that has no text: old false in silence, new refuses" "before |no text false |after | R0 x0" "before | R1 x0"
+_rrR RR-20 "a rule with no argument: old road false in silence, new road refuses by name" "before |no argument false |after | R0 x0" "before | R1 x4"
+_rrR RR-21 "a rule with an argument that has no text: old false in silence, new refuses" "before |no text false |after | R0 x0" "before | R1 x4"
 _rrR RR-22 "an action takes anything as argument and hands back what return gives" "argument 5 |argument ab |argument aGrp |value 7 |after | R0 x0"
 #  RE-PIN 2026-11-19 (Tony, R1 and R2): a returned 0 reads false on both grammars (RR-23's new road read true); an action
 #  that hands back nothing reads false, as a failed rule does (RR-24 read true on both)
@@ -1896,7 +1907,7 @@ _rrM () { sed -n 's/^REFUSED \(.*\) \[line [0-9]*\]$/\1/p' "$1" | head -1; }
 _ofeq "ruleResultT RR-3 / RR-12 the refusal names t and its cure (old road)" "$(_rrM "$T/rr.RR-3.oe") / $(_rrM "$T/rr.RR-12.oe")" "t -- if t := ... is always true (t holds a field); write t := ...; then if *t / t -- while t := ... is always true (t holds a field); write t := ...; then while *t"
 _ofeq "ruleResultT RR-3 / RR-12 the refusal names t and its cure (new road)" "$(_rrM "$T/rr.RR-3.ne") / $(_rrM "$T/rr.RR-12.ne")" "t -- if t := ... is always true (t holds a field); write t := ...; then if *t / t -- while t := ... is always true (t holds a field); write t := ...; then while *t"
 #  the same at TOP LEVEL: old road the statement in the file, new road STARt on its text then testOP
-for _tp in 'TP-1|if rrT := rv(rvFail); print "yes":; else print "no":;|after | R1 x0 1' 'TP-2|if rrT = rv(rvFail); print "yes":; else print "no":;|no |after | R0 x0 1' 'TP-3|while rrT := rv(rvVal); { rrN = rrN + 1; if rrN == 3; break; }|after | R1 x0 1' 'TP-4|do { rrN = rrN + 1; } while rrT := rv(rvFail);|after | R1 x0 1'; do
+for _tp in 'TP-1|if rrT := rv(rvFail); print "yes":; else print "no":;|after | R1 x4 1' 'TP-2|if rrT = rv(rvFail); print "yes":; else print "no":;|no |after | R0 x0 1' 'TP-3|while rrT := rv(rvVal); { rrN = rrN + 1; if rrN == 3; break; }|after | R1 x4 1' 'TP-4|do { rrN = rrN + 1; } while rrT := rv(rvFail);|after | R1 x4 1'; do
     _tid=${_tp%%|*}; _trest=${_tp#*|}; _tit=${_trest%%|*}; _twant=${_trest#*|}
     { cat "$T/rr.pre"; printf '%s\nprint "after":;\ncerr "RR SENTINEL":;\nstop();\n' "$_tit"; } > "$T/rr.$_tid.ok"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/rr.$_tid.ok" > "$T/rr.$_tid.o" 2> "$T/rr.$_tid.oe"; echo $? > "$T/rr.$_tid.ox"
@@ -2000,21 +2011,21 @@ done < "$T/tl.list"
 _ofeq "topLevelT rows ran (12 of 12)" "$(ls "$T"/tl.TL-*.ne 2>/dev/null | wc -l | tr -d ' ')" "12"
 _tlN () { fdRow "topLevelT $1 FILe: $2 (value / sentinel)" "$(_tlv "$T/tl.$1.n" "$T/tl.$1.ne" "$T/tl.$1.nx") $(grep -c '^TL SENTINEL' "$T/tl.$1.ne")" "$3" "$4 1"; }
 _tlN TL-1 "two prints run in order" " R0 x0 1" "1 |2 | R0 x0"
-_tlN TL-2 "a top-level break refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x0"
-_tlN TL-3 "a top-level continue refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x0"
-_tlN TL-4 "a top-level return refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x0"
+_tlN TL-2 "a top-level break refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x4"
+_tlN TL-3 "a top-level continue refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x4"
+_tlN TL-4 "a top-level return refuses by name, both prints run" " R0 x0 1" "1 |2 | R1 x4"
 _tlN TL-5 "a break inside a top-level block ends that block only" " R0 x0 1" "1 |3 | R0 x0"
 _tlN TL-6 "a define lands between two prints" " R0 x0 1" "2 |9 | R0 x0"
 #  TL-7 RE-PINNED (intended, Tony, SEQ 513 ruling): a top-level statement that FINISHES with a branch signal set is refused by
 #  name and the signal cleared. Was CONTEXT, not ruled (nothing refused). TL-8 continue and TL-9 return added in the same shape
-_tlN TL-7 "a break inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x0"
-_tlN TL-8 "a continue inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x0"
-_tlN TL-9 "a return inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x0"
+_tlN TL-7 "a break inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x4"
+_tlN TL-8 "a continue inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x4"
+_tlN TL-9 "a return inside a top-level if: the statement is refused by name, the next runs" "2 | R0 x0 1" "2 | R1 x4"
 #  TL-10 the control for the scoping (Tony, 2026-11-02): a break in a BRACED top-level if-arm lands at its block, no refusal
 _tlN TL-10 "a break in a braced top-level if-arm lands at its block, nothing refuses, the next runs" "2 | R0 x0 1" "2 | R0 x0"
 #  TL-11 / TL-12 born red (SEQ 516 R1): a continue or a return inside a top-level block reaches the top level unlanded
-_tlN TL-11 "a continue inside a top-level block: the block stops, the statement is refused by name, the next runs" "1 |3 | R0 x0 1" "1 |3 | R1 x0"
-_tlN TL-12 "a return inside a top-level block: the block stops, the statement is refused by name, the next runs" "1 |3 | R0 x0 1" "1 |3 | R1 x0"
+_tlN TL-11 "a continue inside a top-level block: the block stops, the statement is refused by name, the next runs" "1 |3 | R0 x0 1" "1 |3 | R1 x4"
+_tlN TL-12 "a return inside a top-level block: the block stops, the statement is refused by name, the next runs" "1 |3 | R0 x0 1" "1 |3 | R1 x4"
 fdRow "topLevelT TL-7 the refusal names break" "$(grep -c '^REFUSED break -- at the top level there is no loop or block to end' "$T/tl.TL-7.ne")" "0" "1"
 fdRow "topLevelT TL-8 the refusal names continue" "$(grep -c '^REFUSED continue -- at the top level there is no loop or block to end' "$T/tl.TL-8.ne")" "0" "1"
 fdRow "topLevelT TL-9 the refusal names return" "$(grep -c '^REFUSED return -- at the top level there is no loop or block to end' "$T/tl.TL-9.ne")" "0" "1"
@@ -2249,7 +2260,7 @@ sed -e 's/^testing(\(.*\));/\1();/' -e '/^jitter;$/d' "$_nifuF" > "$T/nifu.p"; p
 rm -f "$T/nifu.w"; INCANT_JITTER_ERR="$T/nifu.w" perl -e 'alarm 30; exec @ARGV' "$B" "$_nifuF" > "$T/nifu.o" 2> "$T/nifu.e"; _nifux=$?
 _nifuv () { grep '^U[NAC] ' "$1" | tr -s ' ' | sort | tr '\n' '|'; }
 #  RE-AIMED 2026-11-05 (Tony, R1): after a refusal the new road ENDS THE ACTION, as the old road does -- refusal is terminal for the unit that raised it, and the unit is the action. So `UA new va` must not print. Born red until the cure, its own stroke.
-fdRow "newJitIfUnsetT plain (the control): each road's local echoes its tag, exit, sentinel" "$(_nifuv "$T/nifup.o") x$_nifupx s$(grep -c '^NEWJITIFUNSET SENTINEL' "$T/nifup.e")" "UA new va |UC new uc |UC old ud |UN new un |UN old uo | x0 s1" "UC new uc |UC old ud |UN new un |UN old uo | x0 s1"
+fdRow "newJitIfUnsetT plain (the control): each road's local echoes its tag, exit, sentinel" "$(_nifuv "$T/nifup.o") x$_nifupx s$(grep -c '^NEWJITIFUNSET SENTINEL' "$T/nifup.e")" "UA new va |UC new uc |UC old ud |UN new un |UN old uo | x0 s1" "UC new uc |UC old ud |UN new un |UN old uo | x4 s1"
 _ofeq "newJitIfUnsetT compiled runs (exit, sentinel)" "x$_nifux s$(grep -c '^NEWJITIFUNSET SENTINEL' "$T/nifu.e")" "x0 s1"
 fdRow "newJitIfUnsetT new road compiled: a local written only in an arm not taken reads its tag" "$(grep '^UN new' "$T/nifu.o" | tr -s ' ')" "UN new 0 " "UN new un "
 fdRow "newJitIfUnsetT OLD-road twin compiled: the same shape" "$(grep '^UN old' "$T/nifu.o" | tr -s ' ')" "UN old 0 " "UN old uo "
@@ -2383,9 +2394,9 @@ jitter;
 perl -e 'alarm 30; exec @ARGV' "$B" "$_clF" > "$T/cl.o" 2> "$T/cl.e"; _clx=$?
 rm -f "$T/cl.w"; INCANT_JITTER_ERR="$T/cl.w" perl -e 'alarm 30; exec @ARGV' "$B" "$T/cl.k" > "$T/clj.o" 2> "$T/clj.e"; _cljx=$?
 _clv () { grep -v '^stop: \|^Search list: \|^Assign at end\|^=== \|^ *$' "$1" | tr '\n' '|'; }
-_ofeq "newJitCallT twin (no jitter): exit, sentinel" "$_clx $(grep -c '^NEWJITCALL SENTINEL' "$T/cl.o")" "0 1"
+_ofeq "newJitCallT twin (no jitter): exit, sentinel" "$_clx $(grep -c '^NEWJITCALL SENTINEL' "$T/cl.o")" "4 1"
 _ofeq "newJitCallT twin holds the shapes: a string, a number, a callee's return riding up, a refusal ending the callee only" "$(_clv "$T/cl.o" | grep -c 'CL cC |r |s |s |CL cD |r |1.5 |1.5 |.*CL t7 |after r |.*CL h1 |7 |')" "1"
-_ofeq "newJitCallT under jitter;: exit, sentinel" "$_cljx $(grep -c '^NEWJITCALL SENTINEL' "$T/clj.o")" "0 1"
+_ofeq "newJitCallT under jitter;: exit, sentinel" "$_cljx $(grep -c '^NEWJITCALL SENTINEL' "$T/clj.o")" "4 1"
 _ofeq "newJitCallT under jitter; = the twin, every shape" "$(_clv "$T/clj.o")" "$(_clv "$T/cl.o")"
 _ofeq "newJitCallT under jitter; refuses by name once per refusing call, as the twin" "$(grep -c '^REFUSED hz' "$T/clj.e")" "$(grep -c '^REFUSED hz' "$T/cl.e")"
 fdRow "newJitCallT the self-call: native above 0 for the call statements" "$(grep -h '^=== jitter calls: c[A-H] ' "$T/cl.w" 2>/dev/null | awk '{printf "%s %s %s %s;", $4, $6, $8, $10}')" "" "cA 1 0 0;cB 1 0 0;cC 1 0 0;cD 1 0 0;cE 1 0 0;cF 1 0 0;cG 1 0 0;cH 1 0 0;"
@@ -2434,7 +2445,7 @@ _bcF=$(ip codeBraceT)
 _bcv () { awk -v k="BC $1" '$0 ~ /^BC / { on = ($0 == k" ") || ($0 == k); next } on && $0 !~ /^(stop: |Search list: | *$)/ { printf "%s|", $0 }' "$T/bc.o"; }
 if [ -f "$_bcF" ]; then
 perl -e 'alarm 30; exec @ARGV' "$B" "$_bcF" > "$T/bc.o" 2> "$T/bc.e"; _bcx=$?
-_ofeq "codeBraceT runs (exit)" "$_bcx" "0"
+_ofeq "codeBraceT runs (exit)" "$_bcx" "4"
 _ofeq "codeBraceT BC-3 (control): a { in a string (sentinel / value)" "$(grep -c '^BC SENTINEL BC-3' "$T/bc.e") $(_bcv 'BC-3')" "1 { |7 |"
 #  BIC, BC-2 RE-PINNED (intended, Tony, SEQ 512 amendment): a block brace in an action body is a USER ERROR -- refused by
 #  name, the definition removed, the define's other members and the file run on. Was: the braced arm runs
@@ -2497,7 +2508,7 @@ done
 #  the day the refusal is deleted and the rebind silently does nothing -- and
 #  that is not hypothetical: B's own H7 negative control measured it. Gate
 #  removed, B4/B5 read 41, `argument := x` SILENTLY REPOINTS THE CALLER'S FIELD.
-run1 argBindT "$T/abt"; check "argBindT runs" 0 $?
+run1 argBindT "$T/abt"; check "argBindT runs" 4 $?
 sentinel "argBindT sentinel (no truncation)" "$T/abt" "ARGBIND SENTINEL"
 for _b in "B1 read through the argument        7" \
           "B2 caller after \`argument = 5\`      5" \
@@ -2602,7 +2613,7 @@ done
 #  present means the run COMPLETED and BAD was SKIPPED. Sentinel absent would
 #  mean the run DIED, which is a different fact. Without the pairing this passes
 #  on any truncated run.
-run1 argRetiredT "$T/art2"; check "argRetiredT runs" 0 $?
+run1 argRetiredT "$T/art2"; check "argRetiredT runs" 4 $?
 sentinel "argRetiredT sentinel (no truncation)" "$T/art2" "ARGRETIRED SENTINEL"
 if grep -q "REFUSED arBad -- a declared .argument. attribute is retired" "$T/art2"; then
     echo "  ok    argRetiredT the retired spelling REFUSES BY NAME, with the respell"; green=$((green+1))
@@ -2774,7 +2785,7 @@ done
 #  CF-3/CF-4 + the refusal line: processingCodE is a READ of the nearest floor and a kant write
 #  refuses by name -- BORN RED on trunk, where the write set the global and silenced the rest
 #  of the file (no CF-3, no CF-4, no sentinel).
-run1 compileFloorT "$T/cft"; check "compileFloorT runs" 0 $?
+run1 compileFloorT "$T/cft"; check "compileFloorT runs" 4 $?
 sentinel "compileFloorT sentinel (no truncation)" "$T/cft" "COMPILEFLOOR SENTINEL"
 for _j in "CF-0 processingCodE after a good compile   ->  0" \
           "CF-1 processingCodE after a failed compile ->  0" \
@@ -2816,7 +2827,7 @@ else echo "  FAIL  leafLabelT new road LlWord read [$_lnw], want [SPAN 2 LlWord 
 #  ⚠ starDotNullT -- `*x.y` WITH x HOLDING NOTHING REFUSES BY NAME (SEQ 301 R0, fixit starDotNull). Born red on trunk:
 #  exit 139, zero output (opDot's non-groupField arm read target[tag] through null). H7 (guard removed), this fixture
 #  alone under an alarm -> 139 again.
-run1 starDotNullT "$T/sdn"; check "starDotNullT runs" 0 $?
+run1 starDotNullT "$T/sdn"; check "starDotNullT runs" 4 $?
 sentinel "starDotNullT sentinel (no truncation)" "$T/sdn" "STARDOTNULL SENTINEL"
 for _j in "REFUSED result -- opDot: the left of this dot holds nothing" \
           "SD-1 the temporary spelling reads through ->  hv" \
@@ -2875,7 +2886,7 @@ else echo "  FAIL  compileInT CI-H block between the compile markers was: $_h"; 
 #  ⚠ setFlagTopT -- `x :. noPrinT` AT TOP LEVEL (SEQ 298 R1, PIN ONLY). Born RED and stays red until the fixit
 #  setFlagTopLevel (owner Clod) is stepped: the top-level SET fails ("opSetFlag: missing operand"); the read is sound,
 #  as the in-action sibling shows. Two reads: the read-back and dumpContents' noPrint column.
-run1 setFlagTopT "$T/sft"; check "setFlagTopT runs" 0 $?
+run1 setFlagTopT "$T/sft"; check "setFlagTopT runs" 4 $?
 sentinel "setFlagTopT sentinel (no truncation)" "$T/sft" "SETFLAGTOP SENTINEL"
 for _j in "SFT-1 top-level :. read-back  ->  1" \
           "SFT-2 in-action :. read-back  ->  1" \
@@ -3202,7 +3213,7 @@ done
 #  ⚠ ROWS A, C, D READ BACK AS THEIR OWN TAG. That is bear-trap #26 working as
 #  designed -- a refusal leaves the field with no data, and a field with no data
 #  returns its tag -- so pinning the echo is pinning "holds nothing".
-run1 spacingT "$T/spc"; check "spacingT runs" 0 $?
+run1 spacingT "$T/spc"; check "spacingT runs" 4 $?
 if grep -q "SPACINGT SENTINEL" "$T/spc"; then
     echo "  ok    spacingT sentinel (no truncation)"; green=$((green+1))
 else
@@ -3406,7 +3417,7 @@ done
 #  L4d is not noise either: with the capture pointing at the source, the star has
 #  nothing to follow and refuses, so the pair moves together exactly as the two
 #  laws predict.
-run1 pointerT "$T/ptr"; check "pointerT runs" 0 $?
+run1 pointerT "$T/ptr"; check "pointerT runs" 4 $?
 if grep -q "POINTERT SENTINEL" "$T/ptr"; then
     echo "  ok    pointerT sentinel (no truncation)"; green=$((green+1))
 else
@@ -3739,7 +3750,7 @@ fi
 #
 #  stderr, not stdout: every line the fixture prints is cerr, deliberately, so a
 #  run that ends badly cannot lose it in a block buffer.
-run2 parseClass "$T/pco" "$T/pce"; check "parseClass runs" 0 $?
+run2 parseClass "$T/pco" "$T/pce"; check "parseClass runs" 4 $?
 sentinel "parseClass" "$T/pce" "PARSECLASS SENTINEL"
 grep '^PC ' "$T/pce" | sort > "$T/pcp"
 diffcheck "parseClass.target (setParse classification)" genLadder/parseClass.target "$T/pcp"
@@ -3874,7 +3885,7 @@ fi
 #  the builtinActoR attachment in Generate.rtn's setParse and this reads 4
 #  attempted / 4 REFUSED -- that was the measured baseline of the three-arm
 #  probe. designDocs ProblemRecords isGroupActorPoison carries the table.
-run2 anyOrNumT "$T/aon" "$T/aone"; check "anyOrNumT runs" 0 $?
+run2 anyOrNumT "$T/aon" "$T/aone"; check "anyOrNumT runs" 4 $?
 sentinel "anyOrNumT sentinel (no truncation)" "$T/aone" "VERIFY SENTINEL"
 aonline=$(grep -m1 '^compile census:' "$T/aone")
 aonwant="compile census: 4 attempted, 0 refused"
@@ -3980,7 +3991,7 @@ fi
 #
 #  ⚠ TF-7 PINS THE NAMES, not just the count, and it is the row that survives a
 #  renumbering: a count says something moved, the names say WHAT.
-run1 traitFlagsT "$T/tf"; check "traitFlagsT runs" 0 $?
+run1 traitFlagsT "$T/tf"; check "traitFlagsT runs" 4 $?
 sentinel "traitFlagsT sentinel (no truncation)" "$T/tf" "TRAITFLAGS SENTINEL"
 #  ⚠ RE-PINNED 2026-09-21, SEQ 184 step 2, Tony's signature on the drafted sentence:
 #  TF-2/3/4 +2 and TF-6 -2 because `Attributes` and `Looper`, the only two converted
@@ -4397,7 +4408,7 @@ iterrun () {                    # iterrun <fixture> <target> <label>  -- PARKED
 #  the parked list being quietly right. A parked item that starts passing and is
 #  left parked is how a parked item becomes a forgotten one.
 iterrunLIVE () {                # iterrunLIVE <fixture> <target> <label>  -- NOT parked
-    run2 "$1" "$T/$1.o" "$T/$1.e"; check "$3 exit 0" 0 $?
+    run2 "$1" "$T/$1.o" "$T/$1.e"; check "$3 exit 4 (the walk refuses on purpose; 0 before SEQ 875)" 4 $?
     grep -vE "^Search list:|^stop:|^$" "$T/$1.o" > "$T/$1.f"
     diffcheck "$3" "$2" "$T/$1.f"
 }
@@ -4608,7 +4619,7 @@ diffcheck "displayForm baseline (interpreter pin)" genLadder/displayForm.base "$
 #  changed. If action locals stop being cleared per invocation, this row is the
 #  first thing in the fleet that will say so, and the right response is a ruling,
 #  not a repair. bear-trap #38 is its twin one construct over.
-run1 actionLocalT "$T/alc";  check "actionLocalT runs" 0 $?
+run1 actionLocalT "$T/alc";  check "actionLocalT runs" 4 $?
 sentinel "actionLocalT sentinel" "$T/alc" "ACTIONLOCALT SENTINEL"
 if grep -q "^AL D ok" "$T/alc"; then
     echo "  ok    action-local: a DECLARED counter is shared across actions (3 bumps land)"; green=$((green+1))
@@ -4635,7 +4646,7 @@ fi
 #  fixture carrying only one of them cannot tell the two refusals apart.
 #  ⚠ EXIT 0 IS THE F-22 ASSERTION. A 139 here is F-22 reopening and this fixture
 #  is its reproducer.
-run1 starIdiomT "$T/sid";    check "starIdiomT runs (star idiom through a command return)" 0 $?
+run1 starIdiomT "$T/sid";    check "starIdiomT runs (star idiom through a command return)" 4 $?
 sentinel "starIdiomT sentinel" "$T/sid" "IDIOM SENTINEL"
 if grep -q "^ROW1 member fifth" "$T/sid"; then
     echo "  ok    star reaches a command-returned field and the walk completes"; green=$((green+1))
@@ -4730,7 +4741,7 @@ fi
 #  still attach, or the refusal is equally consistent with +/ being broken. ML-3 reads
 #  the length from a LATER action, because a refusal is terminal for the action and the
 #  line after the refused statement never runs.
-run2 memberLitT "$T/ml.o" "$T/ml.e"; check "memberLitT runs" 0 $?
+run2 memberLitT "$T/ml.o" "$T/ml.e"; check "memberLitT runs" 4 $?
 sentinel "memberLitT sentinel (no truncation)" "$T/ml.e" "MEMBERLIT SENTINEL"
 if grep -qF "ML-1 length =  1" "$T/ml.e"; then
     echo "  ok    memberLitT ML-1 +/ a FIELD still attaches -- 1 (anti-vacuity control)"; green=$((green+1))
@@ -4774,7 +4785,7 @@ fi
 #  SEQ 689: the fixture called minusMinusStarsub, a name defined nowhere (the action is tpMinusMinusStarsub), so that row never ran
 #  and the map read 35 rows; an undefined call now refuses, the typo is cured, the row runs and is TRUE: 5 of 36, ratchet unchanged.
 TPWANT=5
-run2 testPrecedence "$T/tp.o" "$T/tp.e"; check "testPrecedence runs" 0 $?
+run2 testPrecedence "$T/tp.o" "$T/tp.e"; check "testPrecedence runs" 4 $?
 sentinel "testPrecedence sentinel (no truncation)" "$T/tp.e" "PRECEDENCE SENTINEL"
 #  ⚠ THE EXTRACTOR READS A LEADING MINUS, AND A NEGATIVE COUNT IS LOUD. It used to strip
 #  with `s/[^0-9].*//`, which CANNOT PARSE A MINUS SIGN: a `-8` came back as the EMPTY
@@ -4820,7 +4831,7 @@ fi
 #  `<<` IS THE STANDING NEGATIVE CONTROL and must stay methodless. `+/` gains a road in
 #  the store-operator fold and stops refusing by design; this row is what keeps the gate
 #  honest afterwards. Re-pointing it at another methodless token wants a sentence (H6).
-run1 opRoadT "$T/ord"; check "opRoadT runs" 0 $?
+run1 opRoadT "$T/ord"; check "opRoadT runs" 4 $?
 if grep -qF "ROAD-A registered +% len =  1" "$T/ord"; then
     echo "  ok    opRoadT ROAD-A registered +% still stores -- 1 (anti-vacuity sibling)"; green=$((green+1))
 else
@@ -4846,7 +4857,7 @@ else
     echo "  ok    opRoadT ROAD-C absent -- the refusal is terminal (paired with ROAD-B)"; green=$((green+1))
 fi
 
-run1 storeT "$T/stw"; check "storeT runs" 0 $?
+run1 storeT "$T/stw"; check "storeT runs" 4 $?
 sentinel "storeT sentinel (no truncation)" "$T/stw" "STORET SENTINEL"
 _swn=0
 #  SEQ 597: <- retired as an operator and is no longer a writer; wRebind retired by mapping to wSetGroup (:= 102). Ten writers.
@@ -4960,7 +4971,7 @@ neighbour () {
     fi
 }
 
-run1 dirT "$T/dirv"; check "directives runs (opIN buffer arm)" 0 $?
+run1 dirT "$T/dirv"; check "directives runs (opIN buffer arm)" 4 $?
 sentinel "directives sentinel" "$T/dirv" "DIRT SENTINEL"
 for _r in "buffer arm reached (replaceAt ran)|Running replaceAt" \
           "replaceAt REPLACED its match|	Stick this in instead" \
@@ -5004,7 +5015,7 @@ fi
 #  echoes, pinned AS echoes: a leading dot with nothing to its left is unchanged
 #  by the fold, and if either ever answers with a value the fold has reached a
 #  seam it was ruled to leave alone.
-run2 dotChainT "$T/dc.o" "$T/dc.e"; check "dotChainT runs" 0 $?
+run2 dotChainT "$T/dc.o" "$T/dc.e"; check "dotChainT runs" 4 $?
 sentinel "dotChainT sentinel" "$T/dc.o" "DOTCHAIN SENTINEL"
 for _r in "DC-1 a.b        = MIDVAL|DC-1 a.b        =  MIDVAL" \
           "DC-2 a.b.c      = LEAFVAL  (THE FOLD)|DC-2 a.b.c      =  LEAFVAL" \
@@ -5175,7 +5186,7 @@ else echo "  FAIL  paReachT: something now reaches parseAction -- apply clear-on
 for _un in "unNeg ExpressioN" "unDot ExpressioN" "unSet StatemenT" "unAbc ExpressioN" "unPrDot StatemenT" "unPr05 StatemenT"; do
     set -- $_un
     sed "s/^UNDRIVE;\$/$2($1);/" incant/pop/unaryNatT > "$T/$1.twk"
-    $B "$T/$1.twk" > "$T/$1.o" 2> "$T/$1.e" & _cap "unaryNatT $1"; check "unaryNatT $1 ($2) runs" 0 $?
+    $B "$T/$1.twk" > "$T/$1.o" 2> "$T/$1.e" & _cap "unaryNatT $1"; _unx=$?; check "unaryNatT $1 ($2) runs" "$(_xw "$1" unDot unPrDot)" $_unx
     sentinel "unaryNatT $1 sentinel" "$T/$1.e" "UNARYNAT SENTINEL"
     _ur=$(awk '/^UN BEGIN/{f=1} /^UN RETURNED/{f=0} f' "$T/$1.e" | grep -c "PARSERESULT")
     echo "  ..    unaryNatT $1 parseRule arrivals in the drive = $_ur (want > 0)"
@@ -5198,7 +5209,7 @@ if [ -z "$(_unout unPrDot)" ]; then echo "  ok    unaryNatT unPrDot value -- the
 else echo "  FAIL  unaryNatT unPrDot value -- the refused print printed [$(_unout unPrDot)]"; fail=1; fi
 if [ "$(_unout unPr05)" = "0.5 " ]; then echo "  ok    unaryNatT unPr05 control -- print 0.5; printed 0.5"; green=$((green+1))
 else echo "  FAIL  unaryNatT unPr05 control -- expected '0.5 ': [$(_unout unPr05)]"; fail=1; fi
-run2 dotNumT "$T/dn.o" "$T/dn.e"; check "dotNumT runs" 0 $?
+run2 dotNumT "$T/dn.o" "$T/dn.e"; check "dotNumT runs" 4 $?
 sentinel "dotNumT sentinel" "$T/dn.e" "DOTNUM SENTINEL"
 if grep -q 'REFUSED .*`\.5` is not a number.*write 0\.5' "$T/dn.e"; then echo "  ok    dotNumT old road refuses .5 by name"; green=$((green+1))
 else echo "  FAIL  dotNumT old road did not refuse .5 by name"; fail=1; fi
@@ -5241,9 +5252,9 @@ done
 for _qn in "qnHi ExpressioN" "qnPr StatemenT" "qnCe StatemenT" "qnPs StatemenT" "qnEq ExpressioN" "qnAbc ExpressioN"; do
     set -- $_qn
     sed "s/^QNDRIVE;\$/$2($1);/" incant/pop/quoteNatT > "$T/$1.twk"
-    #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): qnHi's drive leaves input unread and the run ends ABANDONED, so it exits 3 and says so; the other five end clean, exit 0, no ABANDONED line
+    #  RE-PINNED SEQ 868 (Tony's ruling of 2026-12-11 10:28: a run that ends ABANDONED exits 3): qnHi's drive leaves input unread and the run ends ABANDONED, so it exits 3 and says so; the other five reach their end with no ABANDONED line, and exit 4 since SEQ 875 (each drive refuses)
     $B "$T/$1.twk" > "$T/$1.o" 2> "$T/$1.e" & _cap "quoteNatT $1"; _qx=$?
-    _qw="0 0"; [ "$1" = qnHi ] && _qw="3 1"
+    _qw="4 0"; [ "$1" = qnHi ] && _qw="3 1"
     _ofeq "quoteNatT $1 ($2) runs: exit, ABANDONED lines" "$_qx $(grep -c '^ABANDONED' "$T/$1.e")" "$_qw"
     sentinel "quoteNatT $1 sentinel" "$T/$1.e" "QUOTENAT SENTINEL"
     _qr=$(awk '/^QN BEGIN/{f=1} /^QN RETURNED/{f=0} f' "$T/$1.e" | grep -c "PARSERESULT")
@@ -5377,7 +5388,7 @@ else echo "  FAIL  probeDoorT the stmtRejT rejects do not all read 0/0"; fail=1;
 #  Owed since the failed-return fix, which was interpreted-only. Each input armed on its root carrier and, where it
 #  opens with a keyword, on that rule's carrier. H7 for the door's carrier cache, measured when it was added: without
 #  it, re-arming a carrier recompiled it and 20 jitted drives were refused (duplicate symbol).
-run2 site1RoadsT "$T/s1r.o" "$T/s1r.e"; check "site1RoadsT runs" 0 $?
+run2 site1RoadsT "$T/s1r.o" "$T/s1r.e"; check "site1RoadsT runs" 4 $?
 sentinel "site1RoadsT sentinel" "$T/s1r.e" "SITE1ROADS SENTINEL"
 if [ "$(grep -c 'PROBE REFUSED' "$T/s1r.o")" -eq 0 ]; then echo "  ok    site1RoadsT no jitted drive refused"; green=$((green+1))
 else echo "  FAIL  site1RoadsT $(grep -c 'PROBE REFUSED' "$T/s1r.o") jitted drives refused"; fail=1; fi
@@ -5452,7 +5463,7 @@ else echo "  FAIL  adoptT PROPERTY adoptions = 0 -- the witness saw nothing, so 
 #  TRUE at consumed 0, and Token+ ran to 100 fires. runOP's jitting term call-through now covers hasNewParse.
 #  H7, measured at landing: with the arm back at isRule alone, % reads JITTED consumed 0 fires 100 and : bb cc JITTED
 #  verdict 1. Controls (abc, 42 rest, the iterate line) first; subjects jitted twice.
-run2 tokJitT "$T/tj.o" "$T/tj.e"; check "tokJitT runs" 0 $?
+run2 tokJitT "$T/tj.o" "$T/tj.e"; check "tokJitT runs" 4 $?
 sentinel "tokJitT sentinel" "$T/tj.e" "TOKJIT SENTINEL"
 _tjl() { grep "^PROBEDRIVE root=ExpressioN armed=Token $1 " "$T/tj.e" | sed -n "${2}p" | sed 's/.* ret=[0-9]* //'; }
 for _tp in "1 1 abc" "2 2 42rest" "3 3 iterate" "4 4 %-fire1" "5 4 %-fire2" "6 5 colon-fire1" "7 5 colon-fire2"; do
@@ -5492,7 +5503,7 @@ else echo "  FAIL  driveLeakT the caller was abandoned after the drives (F-125)"
 #  new road as on the old (was 1/17) -- which gives Attributes and endDef their first accept, so both leave nopick and
 #  certify. The other flips under it (old road = new road after, all six): `aa isRule tt=[a-z]+;` 1/17, `e+3` 1/3,
 #  `#5.2d` 1/5, `#-5s` 1/4, `=[a-z]` 1/5. Engines agree throughout (diff=0).
-run2 sweepT "$T/sw.o" "$T/sw.e"; check "sweepT runs" 0 $?
+run2 sweepT "$T/sw.o" "$T/sw.e"; check "sweepT runs" 4 $?
 if grep -qxE 'SWEEP SENTINEL ?' "$T/sw.e"; then echo "  ok    sweepT sentinel (exact line)"; green=$((green+1)); else echo "  FAIL  sweepT sentinel missing -- the file was abandoned or truncated"; fail=1; fi
 #  RE-PINNED 2026-09-29 (0f24004, Tony's QuotE respell): 47 -> 49 carriers certified -- QuotE1 and QuotE2 are two new
 #  rules the sweep reaches, and both AGREE at degrade 0; diff stays 0.
@@ -5521,7 +5532,7 @@ _orcN=$(sort -u jitLadder/station2/pairs.sweep | grep -c .)
 if grep -q '#)' jitLadder/station2/pairs.sweep; then echo "  FAIL  oldRoad column: pairs.sweep carries #) -- a (...#) literal cannot hold it"; fail=1; fi
 for _om in old do se; do
     python3 genLadder/oldRoadOracle.py jitLadder/station2/pairs.sweep $_om "$T/orc_$_om.twk" "$T/orcKeys"
-    $B "$T/orc_$_om.twk" > "$T/orc_$_om.o" 2> "$T/orc_$_om.e" & _cap "oldRoad $_om"; check "oldRoad column $_om runs" 0 $?
+    $B "$T/orc_$_om.twk" > "$T/orc_$_om.o" 2> "$T/orc_$_om.e" & _cap "oldRoad $_om"; check "oldRoad column $_om runs" 4 $?
     sentinel "oldRoad column $_om sentinel" "$T/orc_$_om.e" "ORACLE SENTINEL"
     awk '/^KEY /{if(k!="" && k!="warm") print k" REFUSED"; k=$2; next} /^ORC /{if(k!="warm") print k" "$3"/"$5; k=""} /^ORACLE SENTINEL/{if(k!="" && k!="warm") print k" REFUSED"; k=""}' "$T/orc_$_om.e" > "$T/orc_$_om.v"
     _on=$(grep -c . "$T/orc_$_om.v")
@@ -5553,7 +5564,7 @@ done
 #  parseContainer's lookup loops kept matching after a hit (== then =), overran the message and relabelled the match;
 #  on the new road `==` assigned and `+=` did nothing. H7, measured at landing: without the break, consumed reads -1,
 #  oEqNo reads s2Y 5 s2N 3 and oPe reads 1.
-run2 opLenT "$T/ol.o" "$T/ol.e"; check "opLenT runs" 0 $?
+run2 opLenT "$T/ol.o" "$T/ol.e"; check "opLenT runs" 4 $?
 sentinel "opLenT sentinel" "$T/ol.e" "OPLEN SENTINEL"
 _oll() { grep "^PROBEDRIVE root=ExpressioN armed=Token" "$T/ol.e" | sed -n "${1}p" | sed 's/.* ret=[0-9]* //'; }
 #  RE-PINNED terms 6 -> 5 (SEQ 288 R1, 2026-10-03): guardOK as an argument cannot outlive its call; the stored bit
@@ -5595,7 +5606,7 @@ done
 #  and sentinel, and the Xpress flag reads 0.
 for _sr in srElse srIf srPrint srDo srSub srDot srOk; do
     sed "s/SRDRIVE/$_sr/" incant/pop/stmtRejT > "$T/$_sr.twk"
-    $B "$T/$_sr.twk" > "$T/$_sr.o" 2> "$T/$_sr.e" & _cap "stmtRejT $_sr"; check "stmtRejT $_sr runs" 0 $?
+    $B "$T/$_sr.twk" > "$T/$_sr.o" 2> "$T/$_sr.e" & _cap "stmtRejT $_sr"; _srx=$?; check "stmtRejT $_sr runs" "$(_xw "$_sr" srDot)" $_srx
     if grep -qxE 'SR RETURNED ?' "$T/$_sr.e" && grep -qxE 'STMTREJ SENTINEL ?' "$T/$_sr.e"; then
          echo "  ok    stmtRejT $_sr -- the drive returned and the file reached its sentinel (exact lines)"; green=$((green+1))
     else echo "  FAIL  stmtRejT $_sr -- the file did not continue past the drive (F-121)"; fail=1; fi
@@ -5659,7 +5670,7 @@ else echo "  FAIL  a top-level parse failure went QUIET -- no ABANDONED report n
 #  DW-2 runs under ONE generated parse, so the control returning proves generation is not
 #  the variable and proves the file got past its own preamble. A pin whose file never
 #  started would otherwise be indistinguishable from a pin that ran and failed.
-run2 doWhileNameT "$T/dwn.o" "$T/dwn.e"; check "doWhileNameT runs" 0 $?
+run2 doWhileNameT "$T/dwn.o" "$T/dwn.e"; check "doWhileNameT runs" 4 $?
 sentinel "doWhileNameT sentinel" "$T/dwn.e" "DOWHILENAME SENTINEL"
 #  ⚠ RE-PINNED 1 -> 2, 2026-09-23 (Clay, Tony's merge ruling): A DIRECT DO NOW LOOPS; ONE PASS WAS
 #  THE OLD ROAD'S DEFECT. try-fire-root moved statement execution into fireLabelMethod (gated by
@@ -5947,10 +5958,10 @@ run1 modSeamT "$T/mst"; _msec=$?
 #  MS-7 is PINNED to the bare-literal spelling fault this file's header already names: the new
 #  road refuses `GrouP has a parse method but no compiled body` and consumes 0. It is the root's
 #  spelling, not a defect -- re-root repT as `one="a"+` to ask the new road a real question.
-if [ "$_msec" = 0 ]; then
-    echo "  ok    modSeamT exit 0 -- F-103 no longer crashes (fixed by 0f24004)"; green=$((green+1))
+if [ "$_msec" = 4 ]; then
+    echo "  ok    modSeamT exit 4 -- F-103 no longer crashes (fixed by 0f24004); 4 since SEQ 875, the run refuses on purpose (MS-7)"; green=$((green+1))
 else
-    echo "  FAIL  modSeamT exit $_msec, want 0 (F-103 was fixed by 0f24004; 139 is its return)"; fail=1
+    echo "  FAIL  modSeamT exit $_msec, want 4 (F-103 was fixed by 0f24004; 139 is its return)"; fail=1
 fi
 _r5f=$(_msfired "MS-5 repT OLD" "MS-5-BACK" repT)
 _r5b=$(_mswin "MS-5 repT OLD" "MS-5-BACK" base); _r5m=$(_mswin "MS-5 repT OLD" "MS-5-BACK" mark)
@@ -6206,7 +6217,7 @@ fi
 #  define still truncates -- and that is NOT the flag: with the boundary in place the run
 #  reaches main reading refused=0 and truncates anyway, so it is the failed MATCH
 #  abandoning the parse. Using a define here would measure that instead.
-run2 abandonT "$T/ab.o" "$T/ab.e"; check "abandonT runs" 0 $?
+run2 abandonT "$T/ab.o" "$T/ab.e"; check "abandonT runs" 4 $?
 _abn=$(grep -c "^AB-1 marker ran" "$T/ab.e")
 if [ "$_abn" = 2 ]; then
     echo "  ok    abandonT AB-1 ran TWICE -- the refusal is scoped to its statement"; green=$((green+1))
@@ -6246,7 +6257,7 @@ fi
 #  ⚠ AN ABSENCE ASSERTS NOTHING ALONE (H4), so SP-2 is read with TWO positives: SP-1 says
 #  execution continued at all, and SP-3 says the stop actually FIRED rather than the file
 #  merely ending. Without SP-3, SP-2 would pass on any run that died early.
-run2 stopPreT "$T/sp.o" "$T/sp.e"; check "stopPreT runs" 0 $?
+run2 stopPreT "$T/sp.o" "$T/sp.e"; check "stopPreT runs" 4 $?
 if grep -qF "SP-1 a plain statement after the refusal STILL RAN" "$T/sp.e"; then
     echo "  ok    stopPreT SP-1 execution is NOT halted by a refusal"; green=$((green+1))
 else
@@ -6286,7 +6297,7 @@ fi
 #  EVERY ROW DISCRIMINATES: the long read and the prefix read give DIFFERENT
 #  answers. 3>=3 is 1 where 3>3 is 0; 1+=2 is 3 where 1+2 leaves 1; 3+/4 is 3
 #  where 3+4 is 7. A row both reads could satisfy would pin nothing.
-run2 opPrefixT "$T/opp.o" "$T/opp.e"; check "opPrefixT runs" 0 $?
+run2 opPrefixT "$T/opp.o" "$T/opp.e"; check "opPrefixT runs" 4 $?
 sentinel "opPrefixT sentinel" "$T/opp.o" "OPPREFIXT SENTINEL"
 for _r in "ge     3>=3 (prefix > answers 0)|OPP ge     3>=3   =  1" \
           "le     3<=3 (prefix < answers 0)|OPP le     3<=3   =  1" \
@@ -6517,7 +6528,7 @@ else
     echo "  FAIL  andProbe AP-5c if !aTrue; MOVED -- ! on a 1-holding field must read false"; fail=1
 fi
 
-run1 sentinelT "$T/snt"; check "sentinelT runs" 0 $?
+run1 sentinelT "$T/snt"; check "sentinelT runs" 4 $?
 sentinel "sentinelT sentinel (no truncation)" "$T/snt" "SENTINELT SENTINEL"
 if grep -qF "ST-1 caller read       = 111" "$T/snt"; then
     echo "  ok    sentinelT ST-1 opAddPointer: an armed statement STORES NOTHING (111 stands)"; green=$((green+1))
@@ -6829,7 +6840,7 @@ fi
 #
 #  ⚠ UC-0 IS THE ANTI-VACUITY CONTROL. A run that read nothing would print 0 for both
 #  UC-1 and UC-2; UC-0 at 3 says the bag really does have three members.
-run2 unaryClassT "$T/uc.o" "$T/uc.e"; check "unaryClassT runs" 0 $?
+run2 unaryClassT "$T/uc.o" "$T/uc.e"; check "unaryClassT runs" 4 $?
 sentinel "unaryClassT sentinel (no truncation)" "$T/uc.o" "UNARYCLASS SENTINEL"
 if grep -q "UC-0 control  ucBag.listLengtH  bare  =  3 " "$T/uc.e" \
    && grep -q "UC-1 access   \*ucH.listLengtH         =  3 " "$T/uc.e" \
@@ -6989,7 +7000,7 @@ fi
 #  undeclared counter incremented in an iterate body reads back zero while the
 #  same walk demonstrably prints all eight members. Separate finding, reported;
 #  this row does not depend on it.
-run1 iterRefuseT "$T/irf";   check "iterRefuseT runs (a refused iterate returns)" 0 $?
+run1 iterRefuseT "$T/irf";   check "iterRefuseT runs (a refused iterate returns)" 4 $?
 sentinel "iterRefuseT sentinel" "$T/irf" "ITERREFUSET SENTINEL"
 #  ⚠ RE-PINNED 2026-09-05 to refuse()'s uniform line.
 if grep -q "^REFUSED irLeaf -- iterate: the source has no list" "$T/irf"; then
@@ -7598,7 +7609,7 @@ diffcheck "parserCoverage.target (parser() over the whole grammar: 47 compile of
 #  The all-39 companion that exits 139 by design is incant/trigDO39, and it is
 #  DELIBERATELY NOT HERE -- rule H5, a fixture that cannot return deletes the
 #  rest of the suite.
-run1 trigDO "$T/tdo"; check "trigDO runs" 0 $?
+run1 trigDO "$T/tdo"; check "trigDO runs" 4 $?
 #  ⚠ TWO ROWS ADDED 2026-09-17 WITH THE STATEMENT-BOUNDARY RULING, AND THEY ARE ABOUT
 #  THIS FILE'S DEAD REGION RATHER THAN ITS ARMS. trigDO has stop() at line 95 and 425
 #  lines of prose below it. While an outstanding refusal silenced command dispatch, that
@@ -8107,7 +8118,7 @@ kindRow "ruleTermT RT-4 leftBrace is a rule by REGISTRATION (no punctuation mast
 #  trunk e680c77 (12 rules: the bootstrap called setActions() before adding terms, and forward
 #  definitions got their actor before the later definition added terms). Counted here in shell from
 #  the printed child order, never through an accessor (bear-trap 55). "actors" is the non-zero sibling.
-run2 actorOrderT "$T/ao.o" "$T/ao.e"; check "actorOrderT runs" 0 $?
+run2 actorOrderT "$T/ao.o" "$T/ao.e"; check "actorOrderT runs" 4 $?
 sentinel "actorOrderT sentinel" "$T/ao.o" "ACTORORDER SENTINEL"
 #  RESPELLED 2026-09-28 WITH STROKE 3 (sentence, H6): the actor left the term list for the property list, so
 #  AO-1 counts actors FOUND BY LOOKUP (33, unchanged in value) and AO-2 counts rules with a builtinActoR
@@ -8129,7 +8140,7 @@ kindRow "actorOrderT AO-2 rules with a builtinActoR AMONG their children (names 
 #  termCountT -- OBJECT MODEL STROKE 3: artifacts no longer change a rule's term count. Every Grokking
 #  rule's list walked at rest and again after parser(Start) + a compiled action; counted in shell.
 #  Born RED on 0733d44 (56 rules move; Braced/Parens/QuotE read 4/4/3 at rest against the grammar's 3/3/2).
-run2 termCountT "$T/tc.o" "$T/tc.e"; check "termCountT runs" 0 $?
+run2 termCountT "$T/tc.o" "$T/tc.e"; check "termCountT runs" 4 $?
 sentinel "termCountT sentinel" "$T/tc.o" "TERMCOUNT SENTINEL"
 tcCount () { awk -v want="$1" '/^TCPHASE/{p=$2;next} /^TCR /{r=$2;n[p" "r]+=0;next} /^TCC /{n[p" "r]++; tot[p]++}
  END{ if(want=="differ"){d=0;for(k in n){split(k,a," "); if(a[1]=="rest" && n["after "a[2]]!=n[k]) d++}; print d}
@@ -8188,7 +8199,7 @@ kindRow "ruleGlobalT RG-4 no fire saw the last fire's local" "$(grep '^RG-4' "$T
 #  refusal, FR-0 prints, red.
 #  RETIRED BY MAPPING 2026-10-15 (SEQ 359 R1): flaG is a GroupField again (Tony), so FR-1 / FR-0 re-aim to `:. fLAG`,
 #  still no groupField -- the notAFlag refusal keeps its only pin. The fixture's dead region carries the mapping.
-run1 flagRetiredT "$T/frt";   check "flagRetiredT runs" 0 $?
+run1 flagRetiredT "$T/frt";   check "flagRetiredT runs" 4 $?
 sentinel "flagRetiredT sentinel" "$T/frt" "FLAGRETIRED SENTINEL"
 kindRow "flagRetiredT FR-1 the refusal names :. fLAG" "$(grep -c '^REFUSED frX -- `:. fLAG` -- not a groupField' "$T/frt")" "1"
 kindRow "flagRetiredT FR-0 the refused statement's block was abandoned" "$(grep -c '^FR-0' "$T/frt")" "0"
@@ -8200,7 +8211,7 @@ kindRow "flagRetiredT FR-2 an unflagged count increments" "$(grep '^FR-2' "$T/fr
 #  Controls cannot refuse: the fixture's total REFUSED count is exactly VT-1..7. Interpreted only: under jitting
 #  tempField is opDot's accessor carrier, and the identity refused jitDotAssignT's x.name = v (measured, JD-1..3 red). R2 pins a *= -1 and a = -a,
 #  value and kind. H7: refuseValueTarget's test removed -> the REFUSED rows red. The jit road is jitValueTargetT below.
-run1 valueTargetT "$T/vtt";   check "valueTargetT runs" 0 $?
+run1 valueTargetT "$T/vtt";   check "valueTargetT runs" 4 $?
 sentinel "valueTargetT sentinel" "$T/vtt" "VALUETARGET SENTINEL"
 for _vt in "1 +=" "2 =" "3 -=" "4 *=" "5 /=" "6 ++" "7 --"; do
     set -- $_vt
@@ -8228,7 +8239,7 @@ kindRow "valueTargetT R2-4 number a = -a, kind" "$(grep '^R2-4 ' "$T/vtt" | awk 
 #  until SEQ 365; SEQ 365 refused all four at EMIT time (four REFUSED lines, JVT-8's a jit-only fold-step refusal);
 #  SEQ 370 runs a refused statement interpreted at RUN time, so the jitted half raises exactly what the interpreted half
 #  raises -- three (+=, =, ++); JVT-8 a 10 with no refusal, VT-8's answer.
-run1 jitValueTargetT "$T/jvt";   check "jitValueTargetT runs" 0 $?
+run1 jitValueTargetT "$T/jvt";   check "jitValueTargetT runs" 4 $?
 sentinel "jitValueTargetT sentinel" "$T/jvt" "JITVALUETARGET SENTINEL"
 kindRow "jitValueTargetT jitted (not routed to jitRunIfTest)" "$(grep -c '^=== jitRunAction: entering on jvDrive' "$T/jvt")" "1"
 kindRow "jitValueTargetT degrade count" "$(sed -n 's/^=== jitDegrade count = \([0-9]*\) ===/\1/p' "$T/jvt")" "0"
@@ -8252,13 +8263,13 @@ kindRow "jitValueTargetT interpreted half: REFUSED lines" "$(printf '%s\n' "$_jv
 #  interpreted twin (refuseScopeT). Born red on trunk (SEQ 365's local clear): JRS-A n 10 b 1 c 7 d 6, JRS-F a 0 b 0 c 7
 #  d 5, JRS-U printed an emit-time REFUSED line. H7: the run-time call replaced by emitting nothing -> JRS-A, JRS-F and
 #  JRS-U red; the refusal exit removed -> JRS-A red.
-run1 refuseScopeT "$T/rst";   check "refuseScopeT runs" 0 $?
+run1 refuseScopeT "$T/rst";   check "refuseScopeT runs" 4 $?
 sentinel "refuseScopeT sentinel" "$T/rst" "REFUSESCOPE SENTINEL"
 kindRow "refuseScopeT RS-A a refusal ends the body: n b c d" "$(grep '^RS-A ' "$T/rst" | awk '{print $6, $8, $10, $12}')" "10 0 1 5"
 kindRow "refuseScopeT RS-F :. does not refuse interpreted: a b c d" "$(grep '^RS-F ' "$T/rst" | awk '{print $6, $8, $10, $12}')" "1 1 7 6"
 kindRow "refuseScopeT RS-U untaken branch: n b c d" "$(grep '^RS-U ' "$T/rst" | awk '{print $6, $8, $10, $12}')" "10 1 7 6"
 kindRow "refuseScopeT REFUSED lines (RS-A's only)" "$(grep -c '^REFUSED' "$T/rst")" "1"
-run1 jitRefuseScopeT "$T/jrs";   check "jitRefuseScopeT runs" 0 $?
+run1 jitRefuseScopeT "$T/jrs";   check "jitRefuseScopeT runs" 4 $?
 sentinel "jitRefuseScopeT sentinel" "$T/jrs" "JITREFUSESCOPE SENTINEL"
 kindRow "jitRefuseScopeT jitted" "$(grep -c '^=== jitRunAction: entering on rsBody' "$T/jrs")" "1"
 kindRow "jitRefuseScopeT JRS-A = RS-A: n b c d (born red 2026-10-16, green since SEQ 372)" "$(grep '^JRS-A ' "$T/jrs" | awk '{print $6, $8, $10, $12}')" "10 0 1 5"
@@ -8288,7 +8299,7 @@ kindRow "jitRefuseUntakenT REFUSED lines (an untaken branch refuses nothing) (bo
 #  jitParseRefuseT (R0, R1): pgAct's first parse happens inside testing()'s build (jitting set). Its pass-1 refusal
 #  ("kant has no parenthetical expressions") must PRINT, once, as on trunk -- the silence is scoped to the emit walk -- and
 #  must end with the parse: no run-time interpreted call in the IR. Born red on 02f2cec: REFUSED 0, stmtRT 1.
-run1 jitParseRefuseT "$T/jpr";   check "jitParseRefuseT runs" 0 $?
+run1 jitParseRefuseT "$T/jpr";   check "jitParseRefuseT runs" 4 $?
 sentinel "jitParseRefuseT sentinel" "$T/jpr" "JITPARSEREFUSE SENTINEL"
 kindRow "jitParseRefuseT a c (= interpreted: 12 7)" "$(grep '^JPR ' "$T/jpr" | awk '{print $(NF-2), $NF}')" "12 7"
 kindRow "jitParseRefuseT the parse's refusal printed, once (born red 2026-10-16, green since SEQ 372)" "$(grep -c '^REFUSED Token -- kant has no parenthetical expressions' "$T/jpr")" "1"
@@ -8367,7 +8378,7 @@ kindRow "jitStarIdiomT JSI-I the interpreted twin alone: members walked (the int
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip itRT)" > "$T/itrt" 2>&1; _itrtx=$?
 sed '/^jitter;$/d' "$(ip itRT)" > "$T/itrtI.src"; "$CB" "$T/itrtI.src" > "$T/itrtI" 2>&1; _itrtIx=$?
 _itv () { sed -n 's/^IT-1 children walked \[ *\([0-9]*\) *\].*/\1/p' "$1"; }
-fdRow "itRT jitted run's exit under a 10 s alarm" "$_itrtx" "0" "0"
+fdRow "itRT jitted run's exit under a 10 s alarm" "$_itrtx" "0" "4"
 #  ⚠ RE-PINNED SEQ 442 R4 (2026-10-28): 247 -> 248. The walk counts Operators' entries, and rung 1 added one (printList).
 #  Control: printList removed from incant/setup, the walk read 247 again on the same binary.
 #  ⚠ RE-PINNED SEQ 446 S2 (2026-10-28): 248 -> 249, the seq entry in Operators (control: removed, 248 again).
@@ -8407,7 +8418,7 @@ fdRow "itRT IT-1 jitted: children walked" "$(_itv "$T/itrt")" "276" "281"
 _itr () { grep '^REFUSED' "$1" | sed 's/ \[line [0-9]*\]//'; }
 fdRow "itRT REFUSED lines in the jitted run (intended: the twin's count)" "$(_itr "$T/itrt" | grep -c .)" "85" "$(_itr "$T/itrtI" | grep -c .)"
 fdRow "itRT REFUSED lines in the jitted run = the twin's, by name" "$( [ "$(_itr "$T/itrt")" = "$(_itr "$T/itrtI")" ] && echo same || echo differ)" "differ" "same"
-check "itRT interpreted twin runs" 0 $_itrtIx
+check "itRT interpreted twin runs" 4 $_itrtIx
 sentinel "itRT interpreted twin sentinel" "$T/itrtI" "ITRT SENTINEL"
 fdRow "itRT IT-1 the interpreted twin: children walked (the intended value)" "$(_itv "$T/itrtI")" "276" "281"
 
@@ -8416,9 +8427,9 @@ fdRow "itRT IT-1 the interpreted twin: children walked (the intended value)" "$(
 #  plain count. BORN RED at SEQ 402's cure: the record lives for the whole compile, so bRec emits the iterator step (LB-2
 #  reads 5, jit_bRec carries an iterNext). # intended: LB-2 = the twin's 6, no iterNext in jit_bRec. lDrive's own loop
 #  keeps the iterator step for lc (iterNext x2: lR, lc). Its own 10 s alarm (a cursor gone wrong can run away, H5).
-INCANT_JIT_DUMP=1 INCANT_JITTER_ERR="$T/jcl.ir" perl -e 'alarm 10; exec @ARGV' "$B" "$(ip jitCursorLifeT)" > "$T/jcl" 2>&1; check "jitCursorLifeT runs" 0 $?
+INCANT_JIT_DUMP=1 INCANT_JITTER_ERR="$T/jcl.ir" perl -e 'alarm 10; exec @ARGV' "$B" "$(ip jitCursorLifeT)" > "$T/jcl" 2>&1; check "jitCursorLifeT runs" 4 $?
 sentinel "jitCursorLifeT sentinel" "$T/jcl" "JITCURSORLIFE SENTINEL"
-sed '/^jitter;$/d' "$(ip jitCursorLifeT)" > "$T/jclI.src"; "$CB" "$T/jclI.src" > "$T/jclI" 2>&1; check "jitCursorLifeT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip jitCursorLifeT)" > "$T/jclI.src"; "$CB" "$T/jclI.src" > "$T/jclI" 2>&1; check "jitCursorLifeT interpreted twin runs" 4 $?
 sentinel "jitCursorLifeT interpreted twin sentinel" "$T/jclI" "JITCURSORLIFE SENTINEL"
 _jcl2 () { sed -n 's/^LB-2 B.s ++lc value \[ *\([^ ]*\) *\].*/\1/p' "$1"; }
 _jclIt () { awk -v f="define i32 @$2(" '/^=== IR .*post-mem2reg/{p=0} index($0,f)==1{p=1;next} p&&/^}/{p=0} p&&/%iterNext[0-9]* = call/{n++} END{print n+0}' "$1"; }
@@ -8438,14 +8449,14 @@ kindRow "jitCursorLifeT jit_lDrive's IR: iterNext calls -- lR and the handed-ove
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip itBackRT)" > "$T/ibrt" 2>&1; _ibrtx=$?
 sed '/^jitter;$/d' "$(ip itBackRT)" > "$T/ibrtI.src"; "$CB" "$T/ibrtI.src" > "$T/ibrtI" 2>&1; _ibrtIx=$?
 _ibv () { sed -n 's/^IB-1 children walked back \[ *\([0-9]*\) *\].*/\1/p' "$1"; }
-fdRow "itBackRT jitted run's exit under a 10 s alarm" "$_ibrtx" "142" "0"
+fdRow "itBackRT jitted run's exit under a 10 s alarm" "$_ibrtx" "142" "4"
 #  ⚠ RE-PINNED SEQ 442 R4 (2026-10-28): 247 -> 248. The walk counts Operators' entries, and rung 1 added one (printList).
 #  Control: printList removed from incant/setup, the walk read 247 again on the same binary.
 #  ⚠ RE-PINNED SEQ 446 S2 (2026-10-28): 248 -> 249, the seq entry in Operators (control: removed, 248 again).
 fdRow "itBackRT IB-1 jitted: children walked back" "$(_ibv "$T/ibrt")" "276" "281"
 fdRow "itBackRT REFUSED lines in the jitted run (intended: the twin's count)" "$(_itr "$T/ibrt" | grep -c .)" "2" "$(_itr "$T/ibrtI" | grep -c .)"
 fdRow "itBackRT REFUSED lines in the jitted run = the twin's, by name" "$( [ "$(_itr "$T/ibrt")" = "$(_itr "$T/ibrtI")" ] && echo same || echo differ)" "differ" "same"
-check "itBackRT interpreted twin runs" 0 $_ibrtIx
+check "itBackRT interpreted twin runs" 4 $_ibrtIx
 sentinel "itBackRT interpreted twin sentinel" "$T/ibrtI" "ITBACKRT SENTINEL"
 fdRow "itBackRT IB-1 the interpreted twin: children walked back (the intended value)" "$(_ibv "$T/ibrtI")" "276" "281"
 
@@ -8582,7 +8593,7 @@ while IFS='|' read -r _id _kv _ct _ex _in; do
     else
         kindRow "testerChainT $_id kant: $_xp" "$(_tcv "$T/tc.$_id" $_id kant)" "$_kv"
     fi
-    fdRow "testerChainT $_id exit / sentinel: $_xp" "$_x $_sn" "$_ex" "0 1"
+    fdRow "testerChainT $_id exit / sentinel: $_xp" "$_x $_sn" "$_ex" "$(_xw "$_id" TC-10) 1"
     fdRow "testerChainT $_id chain: $_xp" "$(_tcv "$T/tc.$_id" $_id chain)" "$_ct" "${_in:-$_kv}"
 done <<'TCROWS'
 TC-1|10|10|0 1
@@ -8647,7 +8658,7 @@ for _id in $(sed -n 's/^\([IO][TR]-[0-9]*\)|.*/\1/p' "$_itF"); do
       printf '%s\ncerr :;\ncerr "ITT SENTINEL":;\nstop();\n' "$(printf '%s' "$_bd" | sed 's/; /;\
 /g')"; } > "$T/it.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/it.$_id.k" > "$T/it.$_id" 2>&1; _x=$?
-    _ie="0 1"; [ "$_id" = OR-12 ] && _ie="139 0"
+    _ie="$(_xw "$_id" IT-2 IT-3 IT-4 IT-7 IT-10 IT-11 IT-12 OR-7) 1"; [ "$_id" = OR-12 ] && _ie="139 0"
     kindRow "instructTargetT $_id exit / sentinel" "$_x $(grep -c '^ITT SENTINEL' "$T/it.$_id")" "$_ie"
 done
 kindRow "instructTargetT IT-0 control: true / false read" "$(_itv IT-0 'IT-0 true') $(_itv IT-0 'IT-0 false')" "1 0"
@@ -8783,7 +8794,7 @@ while IFS='|' read -r _id _sv _rc; do
       printf 'register(StaleTempRow);\ndefine\n    R code={ sr = 9; %s sr = %s; };\n    ;\nsearch StaleTempRow Generating UnitTests Utilities StaleTempT list;\nR();\ncerr "%s [" sr "]":;\ncerr "STALETEMP SENTINEL":;\nstop();\n' "$_pre" "$_xp" "$_id"; } > "$T/st.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/st.$_id.k" > "$T/st.$_id" 2>&1; _x=$?
     _sn=$(grep -c '^STALETEMP SENTINEL' "$T/st.$_id"); _rf=$(grep -c '^REFUSED ' "$T/st.$_id")
-    kindRow "staleTempT $_id exit / sentinel: $_pre $_xp" "$_x $_sn" "0 1"
+    kindRow "staleTempT $_id exit / sentinel: $_pre $_xp" "$_x $_sn" "4 1"
     if [ "${_id%%-*}" = "SC" ]; then
         kindRow "staleTempT $_id control sr / refusals: $_pre $_xp" "$(_stv "$T/st.$_id" $_id) $_rf" "$_sv $_rc"
     else
@@ -8936,7 +8947,7 @@ kindRow "jitReturnMidT the interpreted twin: RM-1 RM-2 (the intended values)" "$
 #  on every exit of the inlined region. Each section: an inlined callee with the caller's argument, a self-call, then the
 #  caller reads its own `argument` field at run time (a handed-over cerr). PINNED AT TODAY'S VALUES (trunk, seal 194),
 #  which are the twin's; these rows carry Stroke B's H7 (ii) and (iii), and the cure must leave them as they are.
-perl -e 'alarm 10; exec @ARGV' "$B" "$(ip jitInlineBindT)" > "$T/jib" 2>&1; check "jitInlineBindT runs" 0 $?
+perl -e 'alarm 10; exec @ARGV' "$B" "$(ip jitInlineBindT)" > "$T/jib" 2>&1; check "jitInlineBindT runs" 4 $?
 sentinel "jitInlineBindT sentinel" "$T/jib" "JITINLINEBIND SENTINEL"
 kindRow "jitInlineBindT IB-1 fall-through: the caller's argument after each self-call = the twin" "$(_jt "$T/jib" IB-1)" "0 1 2"
 kindRow "jitInlineBindT IB-2 callee ends on a refused statement: = the twin" "$(_jt "$T/jib" IB-2)" "0 1 2"
@@ -8945,7 +8956,7 @@ kindRow "jitInlineBindT IB-3 callee ends on a handed-over mid-body return: = the
 kindRow "jitInlineBindT IB-4 nested inline: = the twin" "$(_jt "$T/jib" IB-4)" "0 1 2"
 kindRow "jitInlineBindT IB-5 the tail after the mid-body return never ran = the twin" "$(_jt "$T/jib" IB-5)" "0"
 kindRow "jitInlineBindT witness: ibF ibFr ibFm ibFn each built 1 called 1" "$(grep -c '^=== jitter: ibF[rmn]* built 1 called 1 ===' "$T/jib")" "4"
-sed '/^jitter;$/d' "$(ip jitInlineBindT)" > "$T/jibI.src"; "$CB" "$T/jibI.src" > "$T/jibI" 2>&1; check "jitInlineBindT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip jitInlineBindT)" > "$T/jibI.src"; "$CB" "$T/jibI.src" > "$T/jibI" 2>&1; check "jitInlineBindT interpreted twin runs" 4 $?
 sentinel "jitInlineBindT interpreted twin sentinel" "$T/jibI" "JITINLINEBIND SENTINEL"
 kindRow "jitInlineBindT the interpreted twin: IB-1 IB-2 IB-3 IB-4, IB-5 (the intended values)" "$(_jt "$T/jibI" IB-1) / $(_jt "$T/jibI" IB-2) / $(_jt "$T/jibI" IB-3) / $(_jt "$T/jibI" IB-4) / $(_jt "$T/jibI" IB-5)" "0 1 2 / 0 1 2 / 0 1 2 / 0 1 2 / 0"
 
@@ -8954,7 +8965,7 @@ kindRow "jitInlineBindT the interpreted twin: IB-1 IB-2 IB-3 IB-4, IB-5 (the int
 #  bound at emit only, to null; tcRule's handed-over iterate then read an unbound `argument` (SEQ 392 R2). Intended = the
 #  plain run. BORN RED at SEQ 396's pre-registration (170 `REFUSED argument` lines; 170 TCR / TCC lines against 664).
 awk '/^Start\(\);/ && !d {print; print "jitter;"; d=1; next} {print}' "$(ip termCountT)" > "$T/tcJ.src"
-perl -e 'alarm 60; exec @ARGV' "$B" "$T/tcJ.src" > "$T/tcJ.o" 2> "$T/tcJ.e"; check "termCountT jitted runs" 0 $?
+perl -e 'alarm 60; exec @ARGV' "$B" "$T/tcJ.src" > "$T/tcJ.o" 2> "$T/tcJ.e"; check "termCountT jitted runs" 4 $?
 sentinel "termCountT jitted sentinel" "$T/tcJ.o" "TERMCOUNT SENTINEL"
 kindRow "termCountT jitted: REFUSED argument lines -- an unbound inlined argument (born red SEQ 396: 170)" "$(grep -c '^REFUSED argument ' "$T/tcJ.e")" "0"
 #  greenDrift SEQ 463 R2 (2026-10-29): 670 -> 672 -- SHORTCUt's term is shortcut=SHORTCUTs (Shape S): a code action fires on a
@@ -8977,7 +8988,7 @@ kindRow "jitHoistT jitted HZ-1 printed (born red 2026-10-21; green since SEQ 391
 #  the action, not its caller, so the caller rows are the non-zero sibling. Each new-road row has its old-road twin, the oracle.
 #  H7 (fix committed first, single fixture, alarm): opBodySeq's guard out, the movers AR-8, AR-J1, newJitIfUnsetT plain go red; opWhile's and opDo's out, while1 and do1 hang (exit 142); opIf's out, ifcall reads tail 1 -- an action called in the else arm clears the refusal, so the action runs on; opFor's out, the refusal count reads 19, the body running again and refusing once per pass. seq, while, do, for and if otherwise wind down with the guards out too, because a standing refusal silences operators, so those rows pin the behaviour and do not discriminate. No twin for while1 / do1: the old road hangs on both.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip refusalEndsT)" > "$T/re" 2> "$T/re.e"; _rex=$?
-kindRow "refusalEndsT runs" "$_rex" "0"
+kindRow "refusalEndsT runs" "$_rex" "4"
 sentinel "refusalEndsT sentinel" "$T/re" "REFUSALENDS SENTINEL"
 _re () { grep "^RE $1 " "$T/re" | sed -e "s/^RE $1 //" -e 's/ *$//'; }
 kindRow "refusalEndsT every action refused, by name" "$(grep -c '^REFUSED hz' "$T/re.e")" "16"
@@ -9040,7 +9051,7 @@ kindRow "scopeValueNewT SV-9 bare taG in the walk reads 1 on the new road, the t
 #  Stroke 3b (2026-11-20, for attributes): FORATTRs/FORBACKATTRs out -> FM-6 and FM-3 refused, red; followedBy after attributes out ->
 #  FM-11 reads ft ft, red; the attrs ops passing no filter (rebuilt) -> FM-3 and FM-6 walk m1 m2 m3 too, red.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip forMembersT)" > "$T/fm" 2> "$T/fm.e"; _fmx=$?
-kindRow "forMembersT runs" "$_fmx" "0"
+kindRow "forMembersT runs" "$_fmx" "4"
 sentinel "forMembersT sentinel" "$T/fm" "FORMEMBERS SENTINEL"
 _fm () { grep "^$1 " "$T/fm" | sed 's/^[^ ]* //' | tr -d ' ' | tr '\n' '|'; }
 kindRow "forMembersT the eleven bodies build on kantGrammar" "$(grep -c '^FMN BUILT [A-Za-z]* 1' "$T/fm.e" | tr -d ' ') of 11" "11 of 11"
@@ -9080,14 +9091,14 @@ kindRow "printDotT PD-5 pdA + pdB.val reads 7 (the dot binds first; non-zero)" "
 #  H7 (fix committed first, single fixture): (1) the mark not read -> NM-1 [     7 ] and nmBad walks, red; (2) bodyRefused not read
 #  -> nmBad is not refused and prints NM-3 ran, red.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip newRoadMarkT)" > "$T/nm" 2> "$T/nm.e"; _nmx=$?
-kindRow "newRoadMarkT runs" "$_nmx" "0"
+kindRow "newRoadMarkT runs" "$_nmx" "4"
 sentinel "newRoadMarkT sentinel" "$T/nm" "NEWROADMARK SENTINEL"
 kindRow "newRoadMarkT unmarked twins on the old grammar: road proof, and the old for-filter walks a b c" "$(sed -n '/^NM OLD/,/^NM NEW/p' "$T/nm" | grep '^NM-1 ' | sed 's/ *$//') $(sed -n '/^NM OLD/,/^NM NEW/p' "$T/nm" | grep -c '^NM-3 nmE' | tr -d ' ')" "NM-1 [     7 ] 3"
 kindRow "newRoadMarkT marked nmGood read on kantGrammar, both calls (cached body reached twice)" "$(sed -n '/^NM NEW/,/^NM AFTER/p' "$T/nm" | grep '^NM-[12] ' | sed 's/ *$//' | tr '\n' '|')" "NM-1 [ 7 ]|NM-2 7 nmArg|NM-1 [ 7 ]|NM-2 7 nmArg2|"
 kindRow "newRoadMarkT marked nmBad refused by name on both calls, and nothing of it ran (no fallback)" "$(grep -c '^REFUSED nmBad -- is marked newRoad, and its body does not build on kantGrammar' "$T/nm.e" | tr -d ' ') $(sed -n '/^NM NEW/,$p' "$T/nm" | grep -c '^NM-3' | tr -d ' ')" "2 0"
 kindRow "newRoadMarkT the only other refusal lines are the two FOr trailing-word lines" "$(grep -c '^REFUSED' "$T/nm.e" | tr -d ' ')" "4"
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip newRoadMarkNoKgT)" > "$T/nk" 2> "$T/nk.e"; _nkx=$?
-kindRow "newRoadMarkNoKgT runs" "$_nkx" "0"
+kindRow "newRoadMarkNoKgT runs" "$_nkx" "4"
 sentinel "newRoadMarkNoKgT sentinel" "$T/nk" "NEWROADMARKNOKG SENTINEL"
 kindRow "newRoadMarkNoKgT marked body refused by name with kantGrammar not loaded, not run; the unmarked one runs" "$(grep -c "^REFUSED nkGood -- is marked newRoad, and KantGrammar's STARt is not loaded" "$T/nk.e" | tr -d ' ') $(grep -c '^NK-1' "$T/nk" | tr -d ' ') $(grep -c '^NK-2 ran' "$T/nk" | tr -d ' ')" "1 0 1"
 #  ---- starSubT: A STAR THEN A SUBSCRIPT ON A HELD FIELD, BOTH ROADS (full monty step 3, GO 4 item 1; 2026-11-27). *h["name"] is (*h)["name"].
@@ -9125,7 +9136,7 @@ kindRow "starHeldIfT nothing refused on either road" "$(grep -c '^REFUSED' "$T/s
 #  is a star read and does not refuse; TT-4 refused before and still does; TT-5 and TT-6 are controls; TT-7 (if x ==;) and TT-8 (sq =;) are caught by the
 #  same test. H7 (the takesTwo block out, committed first): the four refusal rows, the count row and the new-road value row go red.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip takesTwoT)" > "$T/tt" 2> "$T/tt.e"; _ttx=$?
-kindRow "takesTwoT runs" "$_ttx" "0"
+kindRow "takesTwoT runs" "$_ttx" "4"
 sentinel "takesTwoT sentinel" "$T/tt.e" "TAKESTWO SENTINEL"
 _ttBlk () { awk -v a="$1" -v b="$2" '$0 ~ "^"a" *$" {p=1; next} $0 ~ "^"b" *$" {p=0} p && /^(TT-[0-9] sq|REFUSED)/' "$T/tt.e" | sed 's/ *$//; s/ \[line [0-9]*\]$//' | tr '\n' '|'; }
 _ttOld=$(_ttBlk "TT OLD" "TT NEW"); _ttNew=$(_ttBlk "TT NEW" "TAKESTWO SENTINEL")
@@ -9146,7 +9157,7 @@ kindRow "takesTwoT new road: the five refused bodies say they do not build, by n
 #  Each match row stands against a hand loop where one can be written. The signs refuse by name; ? + * and jitEmitter= leave nothing kant
 #  can read and are PINNED AS READ (a ruling for Tony). H7 (the leaf's value check out, committed first): QT-2, QT-3, QT-4, QT-R2 and QT-R4 go red; the member guard out of runQuery: QT-7 reads 2:att:m1:.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qt" 2> "$T/qt.e"; _qtx=$?
-kindRow "queryT runs" "$_qtx" "0"
+kindRow "queryT runs" "$_qtx" "4"
 sentinel "queryT sentinel" "$T/qt.e" "QUERYT SENTINEL"
 _qt () { sed 's/^ *//; s/ *$//' "$T/qt.e" | grep "^QT-$1 " | sed 's/.*-> *//' | tr '\n' '|'; }
 _qtSix="6:>=:>:==:<=:<:!=:|"
@@ -9185,7 +9196,7 @@ kindRow "queryT QT-H3 a query whose source is the registry its own actions live 
 kindRow "incant/query defines its four actions and no other field: no working field of a query is a candidate (names defined at the file's define)" "$(sed -n '/^define$/,/^    ;$/p' incant/query | grep '^    [^ /;]' | awk '{print $1}' | sort | xargs)" "queryBuild queryLeaf querySigns runQuery"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip queryT)" > "$T/qtw" 2> "$T/qtw.e"; _qtwx=$?
 _qtW () { sed 's/^ *//; s/ *$//' "$T/qtw.e" | awk -v a="$1" -v b="$2" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "^NEWROADCALL $3\$" | tr -d ' '; }
-kindRow "queryT armed run exits 0, and all four actions are read on kantGrammar (each called at least once on the new road)" "$_qtwx $(for a in runQuery querySigns queryBuild queryLeaf; do grep -q "NEWROADCALL $a\$" "$T/qtw.e" && printf '%s ' "$a"; done)" "0 runQuery querySigns queryBuild queryLeaf "
+kindRow "queryT armed run exits 0, and all four actions are read on kantGrammar (each called at least once on the new road)" "$_qtwx $(for a in runQuery querySigns queryBuild queryLeaf; do grep -q "NEWROADCALL $a\$" "$T/qtw.e" && printf '%s ' "$a"; done)" "4 runQuery querySigns queryBuild queryLeaf "
 kindRow "queryT A QUERY RUN TWICE BUILDS ITS BODY ONCE: in the second run of qTest, runQuery calls / queryBuild calls" "$(_qtW 'QT BLOCK B' 'QT BLOCK R' runQuery) $(_qtW 'QT BLOCK B' 'QT BLOCK R' queryBuild)" "1 0"
 kindRow "queryT the redefined query: three runs, two builds (first use, and once after the redefinition)" "$(_qtW 'QT BLOCK R' 'QT SIGNS' runQuery) $(_qtW 'QT BLOCK R' 'QT SIGNS' queryBuild)" "3 2"
 #  ---- assignTextT: F-169, THE CURE AT THE ROOT (Clay's GO 1 of 2026-12-09 15:30; Tony, 11:08: "yes on the three line cure"; SEQ 858).
@@ -9214,7 +9225,7 @@ kindRow "assignTextT no part named PrintXP is left on any target, and nothing wa
 #  lists the registry afterwards. NOT COVERED, pinned as read: an attribute's emptied text; the unclosed quote written in a file (ABANDONED).
 #  H7 (the call out of aCTionTraiT, committed first, rebuilt): 0 refusals; DR-1 defines greeting reading quoteBody; DR-4 reads "Hello,.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineRefuseT)" > "$T/dr" 2> "$T/dr.e"; _drx=$?
-kindRow "defineRefuseT runs" "$_drx" "0"
+kindRow "defineRefuseT runs" "$_drx" "4"
 sentinel "defineRefuseT sentinel" "$T/dr.e" "DEFINEREFUSET SENTINEL"
 _dr () { sed 's/^ *//; s/ *$//' "$T/dr.e" | grep "^DR-$1 " | sed "s/^DR-$1 //; s/^FIELD //" | tr '\n' '|'; }
 _drB () { sed 's/^ *//; s/ *$//' "$T/dr.e" | awk -v a="DR BLOCK $1" -v b="DR BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$2" | tr -d ' '; }
@@ -9242,7 +9253,7 @@ kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7
 #  refuses), DK-9 holds 1, DK-15 removes the registry's dkOther, DK-19 dkRule parts 0. Restored from git, md5 the same, rebuilt: KEPT 19.
 #  NOT RED UNDER THIS H7, said so: DK-8 (those two refuse before any write and never needed the copy) and DK-16's NOT ADDED line.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineKeepT)" > "$T/dk" 2> "$T/dk.e"; _dkx=$?
-kindRow "defineKeepT runs" "$_dkx" "0"
+kindRow "defineKeepT runs" "$_dkx" "4"
 sentinel "defineKeepT sentinel" "$T/dk.e" "DEFINEKEEPT SENTINEL"
 _dk () { sed 's/^ *//; s/ *$//' "$T/dk.e" | grep "^DK-$1 " | sed "s/^DK-$1 //; s/^FIELD //" | tr '\n' '|'; }
 _dkB () { sed 's/^ *//; s/ *$//' "$T/dk.e" | awk -v a="DK BLOCK $1" -v b="DK BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$2" | tr -d ' '; }
@@ -9284,7 +9295,7 @@ kindRow "defineKeepT the run says REFUSED 25 times, KEPT 19, REMOVED once (the n
 #  body ONE five times and compiles once; redefineCodeJitT reads 2, 4, 5. NOT RED UNDER THIS H7, said so: RC-0, RC-7's two attributes,
 #  and RC-8 (a refused redefine kept the old code before this stroke too).
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineCodeT)" > "$T/rc" 2> "$T/rc.e"; _rcx=$?
-kindRow "redefineCodeT runs" "$_rcx" "0"
+kindRow "redefineCodeT runs" "$_rcx" "4"
 sentinel "redefineCodeT sentinel" "$T/rc.e" "REDEFINECODET SENTINEL"
 _rc () { sed 's/^ *//; s/ *$//' "$T/rc.e" | awk -v a="RC BLOCK $1" -v b="RC BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -v '^$' | tr '\n' '|'; }
 kindRow "redefineCodeT RC-0 the base, pushed: three of the five actions are called, so each has a built body" "$(_rc 0)" "rcAct ran body ONE|rcMark ran body ONE|rcKeep ran body ONE|"
@@ -9316,7 +9327,7 @@ kindRow "redefineCodeJitT under jitter; : the same three numbers (trunk read 2 4
 #  binary (the mechanism absent) reads the old locals in RL-1, RL-3 and RL-4 (counts 2 and 1 stay, the names answer with their own tags);
 #  RL-2, RL-5 (a rule's locals live in its CodE, already replaced whole), RL-6 and RL-7 do not move, as controls should not.
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip redefineLocalsT)" > "$T/rl" 2> "$T/rl.e"; _rlx=$?
-kindRow "redefineLocalsT runs" "$_rlx" "0"
+kindRow "redefineLocalsT runs" "$_rlx" "4"
 sentinel "redefineLocalsT sentinel" "$T/rl.e" "REDEFINELOCALST SENTINEL"
 _rl () { sed 's/^ *//; s/ *$//' "$T/rl.e" | awk -v a="RL BLOCK $1" -v b="RL BLOCK $(($1 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -v '^$' | sed 's/ \[line [0-9]*\]//' | tr '\n' '|'; }
 kindRow "redefineLocalsT RL-0 every old body runs before the fields of its locals' names are defined, so each makes a local" "$(_rl 0)" "rlAct, the old body, reads its local rlName as 5|rlMark, the old body, reads its local rlmName as 5|rlKeep, the old body, reads its local rlkName as 5|rlOnly's one body ran|rlRule, the old body, reads its local rlrName as 5|RL-0 rlRule matched|"
@@ -9343,7 +9354,7 @@ _neK='^KEPT neOld in NePractice'
 _neR='^REMOVED neNew from NePractice'
 _neW=' -- a define in it did not end -- it was still waiting for its closing ; when the text ended'
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineNotEndedT)" > "$T/ne" 2> "$T/ne.e"; _nex=$?
-kindRow "defineNotEndedT runs" "$_nex" "0"
+kindRow "defineNotEndedT runs" "$_nex" "4"
 sentinel "defineNotEndedT sentinel" "$T/ne.e" "DEFINENOTENDEDT SENTINEL"
 kindRow "defineNotEndedT NE-1 pushed, the ; after the value left off: refused by name, neOld KEPT / as it was" "$(_neB "$T/ne.e" 1 "^REFUSED neOld -- its define did not end: the text neRow4 ran out still waiting for a closing ;") $(_neB "$T/ne.e" 1 "$_neK") $(_ne "$T/ne.e" 1)" "1 1 $_neOld"
 kindRow "defineNotEndedT NE-2 pushed, the closing ; line left off: refused by name, neOld KEPT, the new name REMOVED / as it was" "$(_neB "$T/ne.e" 2 "^REFUSED neNew -- its define did not end: the text neRow6 ran out still waiting for a closing ;") $(_neB "$T/ne.e" 2 "$_neK") $(_neB "$T/ne.e" 2 "$_neR") $(_ne "$T/ne.e" 2)" "1 1 1 $_neOld"
@@ -9512,7 +9523,7 @@ printf 'define i32 @kantProbe(ptr %%a) {\nentry:\n  %%t1 = add i32 40, 2\n  ret 
 kindRow "irWhole the buffer holds the IR text byte for byte" "$(cmp -s "$T/irw.e" "$T/ir.want" && echo same)" "same"
 "$CB" "$(ip irParts)" > "$T/irp.o" 2> "$T/irp.e"; check "irParts runs" 0 $?
 kindRow "irParts the text built from parts is the same bytes, and the counter's next temp is %t2" "$(cmp -s "$T/irp.e" "$T/ir.want" && echo same) $(grep -c '^next temp would be %t2' "$T/irp.o")" "same 1"
-"$CB" "$(ip irDoor)" > "$T/ird" 2>&1; check "irDoor runs" 0 $?
+"$CB" "$(ip irDoor)" > "$T/ird" 2>&1; check "irDoor runs" 4 $?
 sentinel "irDoor sentinel" "$T/ird" "ID SENTINEL"
 kindRow "irDoor ID-1 kant text compiled through the door returns 42" "$(grep -c '^ID-1 first call returns 42 ' "$T/ird")" "1"
 kindRow "irDoor ID-2 compile once: COMPILED 1, REUSED 1 at count 1, second call 42" "$(grep -c '^=== compileIR: kantProbe COMPILED, compile count = 1 ===' "$T/ird") $(grep -c '^=== compileIR: kantProbe REUSED, compile count = 1 ===' "$T/ird") $(grep -c '^ID-2 second call returns 42 ' "$T/ird")" "1 1 1"
@@ -9539,7 +9550,7 @@ sed -n '/^KJ TEXT BEGIN/,/^KJ TEXT END/p' "$T/kj2.e" | sed -e '1d' -e '$d' > "$T
 _ofeq "kantJitT nj1's text is the pinned text, and two runs write the same bytes" "$(cmp -s "$T/kj.t1" "$T/kj.want" && echo pinned) $([ -s "$T/kj.t1" ] && cmp -s "$T/kj.t1" "$T/kj.t2" && echo same)" "pinned same"
 _kaF=$(ip kantJitArgT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_kaF" > "$T/ka.o" 2> "$T/ka.e"; _kax=$?
-_ofeq "kantJitArgT S1b: nl3an(2) through the door = its plain run (value / refusals of lv3a / exit / sentinel)" "$(_kjv "$T/ka.o" 'NL AL-3a n' 'NL KR plain') R$(grep -c '^REFUSED lv3a ' "$T/ka.e") x$_kax s$(grep -c '^KANTJITARGT SENTINEL' "$T/ka.e")" "NL AL-3a n |0 |1 |2 |NL KR plain | R0 x0 s1"
+_ofeq "kantJitArgT S1b: nl3an(2) through the door = its plain run (value / refusals of lv3a / exit / sentinel)" "$(_kjv "$T/ka.o" 'NL AL-3a n' 'NL KR plain') R$(grep -c '^REFUSED lv3a ' "$T/ka.e") x$_kax s$(grep -c '^KANTJITARGT SENTINEL' "$T/ka.e")" "NL AL-3a n |0 |1 |2 |NL KR plain | R0 x4 s1"
 _ofeq "kantJitArgT a refusal inside the body crosses the door as it does plainly: 1, one refusal each, no 2, the driver goes on" "$(_kjv "$T/ka.o" 'NL KR plain' 'NL END') R$(grep -c '^REFUSED hz -- Operator - ' "$T/ka.e")" "NL KR plain |1 |NL KR after plain |NL KR door |1 |NL KR after door |NL END | R2"
 
 #  ⚑ kantJitCallT -- SEQ 667 (Tony, 2026-11-16): THE KANT JITTER, STEP 2b -- the engine calls the compiled function. An action
@@ -9551,8 +9562,8 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$_kcF" > "$T/kc.o" 2> "$T/kc.e"; _kcx=$?
 sed '/^kjCompile(/d;/^kjFired(/d' "$_kcF" > "$T/kc.twin"
 perl -e 'alarm 30; exec @ARGV' "$B" "$T/kc.twin" > "$T/kct.o" 2> "$T/kct.e"; _kctx=$?
 _kcWant="KC ROW1 nl3an(2), no plain call first |0 |1 |2 |KC ROW2 locals, called twice |seen |5 |seen |5 |KC ROW3 a self-call with two locals |0 0 |1 2 |2 4 |KC ROW4a compiled called from interpreted |ki in |kc 4 |ki out |KC ROW4b interpreted called from compiled |kr in |kp 8 |kr out |KC END |"
-_ofeq "kantJitCallT twin (nothing compiled): rows 1-4, exit, sentinel, compiles of kj_" "$(_kjv "$T/kct.o" 'KC ROW1' 'KC END') x$_kctx s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kct.e") c$(grep -c '^=== compileIR: kj_' "$T/kct.e")" "$_kcWant x0 s1 c0"
-_ofeq "kantJitCallT compiled, ordinary calls = the twin: rows 1-4, exit, sentinel" "$(_kjv "$T/kc.o" 'KC ROW1' 'KC END') x$_kcx s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kc.e")" "$_kcWant x0 s1"
+_ofeq "kantJitCallT twin (nothing compiled): rows 1-4, exit, sentinel, compiles of kj_" "$(_kjv "$T/kct.o" 'KC ROW1' 'KC END') x$_kctx s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kct.e") c$(grep -c '^=== compileIR: kj_' "$T/kct.e")" "$_kcWant x4 s1 c0"
+_ofeq "kantJitCallT compiled, ordinary calls = the twin: rows 1-4, exit, sentinel" "$(_kjv "$T/kc.o" 'KC ROW1' 'KC END') x$_kcx s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kc.e")" "$_kcWant x4 s1"
 _ofeq "kantJitCallT the compiled functions ran, one fire per call, self-calls included (nl3an kl kd kc kr)" "$(grep '^KJ FIRED ' "$T/kc.e" | awk '{printf "%s %s;", $3, $4}')" "nl3an 3;kl 2;kd 3;kc 1;kr 1;"
 _ofeq "kantJitCallT nothing refused in rows 1-4 (REFUSED lines other than ky's)" "$(grep '^REFUSED ' "$T/kc.e" | grep -vc '^REFUSED ky ')" "0"
 _ofeq "kantJitCallT control: unmarked kx prints its chain; marked with a function that never calls testOP it prints nothing" "$(_kjv "$T/kc.o" 'KC CONTROL' 'KC BAD MARK')" "KC CONTROL |kx ran its chain |KC BAD MARK |"
@@ -9568,8 +9579,8 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$_kwF" > "$T/kw2.o" 2> "$T/kw2.e"
 sed '/^kwCompile(/d;/^kwRan(/d' "$_kwF" > "$T/kw.twin"
 perl -e 'alarm 30; exec @ARGV' "$B" "$T/kw.twin" > "$T/kwt.o" 2> "$T/kwt.e"; _kwtx=$?
 _kwWant="KW S1 |7 |1 |3 |14 |4.5 |7 |21 |7 |21 |KW ROW2 a return in the middle |r1 |got 42 |KW ROW3 a break that reaches the top |b1 |loop 1 |b1 |loop 2 |after loop |KW ROW4 a refusal in the middle |1 |caller went on |KW ROW5 a member that is no instruct |n1 |n2 |KW END |"
-_ofeq "kantJitWalkT twin (nothing compiled): the seven, a return, a break, a refusal (stdout / exit / sentinel / compiles / refusals of hz)" "$(_kjv "$T/kwt.o" 'KW S1' 'KW END') x$_kwtx s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/kwt.e") R$(grep -c '^REFUSED hz -- Operator - ' "$T/kwt.e")" "$_kwWant x0 s1 c0 R1"
-_ofeq "kantJitWalkT walked, ordinary calls = the twin (stdout / exit / sentinel / compiles / refusals of hz)" "$(_kjv "$T/kw.o" 'KW S1' 'KW END') x$_kwx s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kw.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/kw.e") R$(grep -c '^REFUSED hz -- Operator - ' "$T/kw.e")" "$_kwWant x0 s1 c11 R1"
+_ofeq "kantJitWalkT twin (nothing compiled): the seven, a return, a break, a refusal (stdout / exit / sentinel / compiles / refusals of hz)" "$(_kjv "$T/kwt.o" 'KW S1' 'KW END') x$_kwtx s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/kwt.e") R$(grep -c '^REFUSED hz -- Operator - ' "$T/kwt.e")" "$_kwWant x4 s1 c0 R1"
+_ofeq "kantJitWalkT walked, ordinary calls = the twin (stdout / exit / sentinel / compiles / refusals of hz)" "$(_kjv "$T/kw.o" 'KW S1' 'KW END') x$_kwx s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kw.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/kw.e") R$(grep -c '^REFUSED hz -- Operator - ' "$T/kw.e")" "$_kwWant x4 s1 c11 R1"
 _ofeq "kantJitWalkT the seven ran every statement: the text's count = the chain's length, per action" "$(grep '^KW RAN nj' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')" "$(grep '^KW LEN nj' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')"
 _ofeq "kantJitWalkT the seven's lengths are real numbers (anti-vacuity for the row above)" "$(grep '^KW LEN nj' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')" "nj1 2;nj2 2;nj3 3;nj4 4;nj5 3;nj6 5;nj7 5;"
 _ofeq "kantJitWalkT early endings, statements run of length: return 2 of 3, break 4 of 3 over two calls, refusal 3 of 4" "$(grep '^KW RAN kw[rbf]' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}') $(grep '^KW LEN kw[rbf]' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')" "kwr 2;kwb 4;kwf 3; kwr 3;kwb 3;kwf 4;"
@@ -9623,10 +9634,10 @@ for _v in kc kw; do
     perl -e 'alarm 30; exec @ARGV' "$B" "$T/$_v.restwin" > "$T/${_v}rt.o" 2> "$T/${_v}rt.e"; echo $? > "$T/${_v}rt.x"
 done
 _krsum () { grep '^KR .* marked ' "$1" | awk '{n+=$4} END{print n+0}'; }
-_ofeq "kindResolveT row 3, 2b marked: twin = the unmarked want (rows 1-4 / exit / sentinel / instructs marked)" "$(_kjv "$T/kcrt.o" 'KC ROW1' 'KC END') x$(cat "$T/kcrt.x") s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kcrt.e") m$(_krsum "$T/kcrt.e")" "$_kcWant x0 s1 m$(_krsum "$T/kcr.e")"
-_ofeq "kindResolveT row 3, 2b marked: compiled = the unmarked want, one fire per call (rows 1-4 / exit / sentinel / fires)" "$(_kjv "$T/kcr.o" 'KC ROW1' 'KC END') x$(cat "$T/kcr.x") s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kcr.e") $(grep '^KJ FIRED ' "$T/kcr.e" | awk '{printf "%s %s;", $3, $4}')" "$_kcWant x0 s1 nl3an 3;kl 2;kd 3;kc 1;kr 1;"
-_ofeq "kindResolveT row 3, 2c marked: twin = the unmarked want (stdout / exit / sentinel)" "$(_kjv "$T/kwrt.o" 'KW S1' 'KW END') x$(cat "$T/kwrt.x") s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwrt.e")" "$_kwWant x0 s1"
-_ofeq "kindResolveT row 3, 2c marked: walked = the unmarked want, and the statement counts are the unmarked run's (stdout / exit / sentinel / KW RAN)" "$(_kjv "$T/kwr.o" 'KW S1' 'KW END') x$(cat "$T/kwr.x") s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwr.e") $(grep '^KW RAN ' "$T/kwr.e" | awk '{printf "%s %s;", $3, $4}')" "$_kwWant x0 s1 $(grep '^KW RAN ' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')"
+_ofeq "kindResolveT row 3, 2b marked: twin = the unmarked want (rows 1-4 / exit / sentinel / instructs marked)" "$(_kjv "$T/kcrt.o" 'KC ROW1' 'KC END') x$(cat "$T/kcrt.x") s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kcrt.e") m$(_krsum "$T/kcrt.e")" "$_kcWant x4 s1 m$(_krsum "$T/kcr.e")"
+_ofeq "kindResolveT row 3, 2b marked: compiled = the unmarked want, one fire per call (rows 1-4 / exit / sentinel / fires)" "$(_kjv "$T/kcr.o" 'KC ROW1' 'KC END') x$(cat "$T/kcr.x") s$(grep -c '^KANTJITCALLT SENTINEL' "$T/kcr.e") $(grep '^KJ FIRED ' "$T/kcr.e" | awk '{printf "%s %s;", $3, $4}')" "$_kcWant x4 s1 nl3an 3;kl 2;kd 3;kc 1;kr 1;"
+_ofeq "kindResolveT row 3, 2c marked: twin = the unmarked want (stdout / exit / sentinel)" "$(_kjv "$T/kwrt.o" 'KW S1' 'KW END') x$(cat "$T/kwrt.x") s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwrt.e")" "$_kwWant x4 s1"
+_ofeq "kindResolveT row 3, 2c marked: walked = the unmarked want, and the statement counts are the unmarked run's (stdout / exit / sentinel / KW RAN)" "$(_kjv "$T/kwr.o" 'KW S1' 'KW END') x$(cat "$T/kwr.x") s$(grep -c '^KANTJITWALKT SENTINEL' "$T/kwr.e") $(grep '^KW RAN ' "$T/kwr.e" | awk '{printf "%s %s;", $3, $4}')" "$_kwWant x4 s1 $(grep '^KW RAN ' "$T/kw.e" | awk '{printf "%s %s;", $3, $4}')"
 #  2b's actions all compute from `argument`, whose kind the pass cannot know, so it marks none of their ops (kl's `seen = 5` is the one store); nl3an and kd call themselves,
 #  which the walk must not follow into the callee (before krInside the pass never ended on them: exit 139).
 _ofeq "kindResolveT row 3 is not vacuous: the pass ran on every action (2b: 9 actions, 1 marked -- kl's store, two self-calls; 2c: 11 actions, 28 marked -- nj5's + since 3c)" "$(grep -c '^KR .* marked ' "$T/kcr.e") $(_krsum "$T/kcr.e") $(grep -c '^KR .* marked ' "$T/kwr.e") $(_krsum "$T/kwr.e")" "9 1 11 28"
@@ -9728,8 +9739,8 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$T/sk.twin" > "$T/skt.o" 2> "$T/skt.e"; _sk
 _skWant="SK ROW1 the three misreads of SEQ 677, directly: clear, = new, = a group field |sqNew x1 |sqGrp skG1 |SK ROW2 the same three by a callee on its argument |sqNewC x1 |sqGrpC skG1 |SK ROW3 M4, through a holder: a group, a new field, clear, a number |sqH1 skG1 |sqH2 x1 |sqH4 4 |SK ROW4 a printed local is still native |sqPr 3 |sqPr 4 |SK ROW5 a callee writes a value into its argument: 2.5 into a count, 4 into a number |sqArg 4 |sqArgN 5 |SK ROW6 a store into a not-sure local; what is computed from one; one handed to a call after a native loop |sqSt 4 41 |sqChain skG11 6 |sqLoop 3 4 |SK ROW7 called twice |sqGrp skG1 |sqGrp skG1 |sqLoop 3 4 |sqLoop 3 4 |SK END |"
 _skR () { grep -c '^REFUSED a -- Operator + -- cannot apply' "$1"; }
 _skn () { grep -o "SK NATIVE $1 [01 ]*" "$T/sk.e" | sed "s/SK NATIVE $1 //; s/ *$//"; }
-_ofeq "sureKindT twin (nothing compiled): rows 1-7; sqClr, sqClrC and sqH3 refuse at the + and print nothing (stdout / exit / sentinel / compiles / + refusals in rows 1-7 and M5 / other refusals)" "$(_kjv "$T/skt.o" 'SK ROW1' 'SK END') x$_sktx s$(grep -c '^SUREKINDT SENTINEL' "$T/skt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/skt.e") R$(_skR "$T/skt.e") o$(grep '^REFUSED\|ERROR' "$T/skt.e" | grep -vc 'Operator + -- cannot apply')" "$_skWant x0 s1 c0 R4 o0"
-_ofeq "sureKindT native = the twin: the three misreads directly, by a callee and through a holder; the printed local; the callee's value; the store, the chain, the loop (stdout / exit / sentinel / compiles / + refusals: the twin's 4, M5's sqBy2 refusing as the twin does since SEQ 682 / other refusals)" "$(_kjv "$T/sk.o" 'SK ROW1' 'SK END') x$_skx s$(grep -c '^SUREKINDT SENTINEL' "$T/sk.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/sk.e") R$(_skR "$T/sk.e") o$(grep '^REFUSED\|ERROR' "$T/sk.e" | grep -vc 'Operator + -- cannot apply')" "$_skWant x0 s1 c19 R4 o0"
+_ofeq "sureKindT twin (nothing compiled): rows 1-7; sqClr, sqClrC and sqH3 refuse at the + and print nothing (stdout / exit / sentinel / compiles / + refusals in rows 1-7 and M5 / other refusals)" "$(_kjv "$T/skt.o" 'SK ROW1' 'SK END') x$_sktx s$(grep -c '^SUREKINDT SENTINEL' "$T/skt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/skt.e") R$(_skR "$T/skt.e") o$(grep '^REFUSED\|ERROR' "$T/skt.e" | grep -vc 'Operator + -- cannot apply')" "$_skWant x4 s1 c0 R4 o0"
+_ofeq "sureKindT native = the twin: the three misreads directly, by a callee and through a holder; the printed local; the callee's value; the store, the chain, the loop (stdout / exit / sentinel / compiles / + refusals: the twin's 4, M5's sqBy2 refusing as the twin does since SEQ 682 / other refusals)" "$(_kjv "$T/sk.o" 'SK ROW1' 'SK END') x$_skx s$(grep -c '^SUREKINDT SENTINEL' "$T/sk.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/sk.e") R$(_skR "$T/sk.e") o$(grep '^REFUSED\|ERROR' "$T/sk.e" | grep -vc 'Operator + -- cannot apply')" "$_skWant x4 s1 c19 R4 o0"
 _ofeq "sureKindT a not-sure local's reads are on testOP, per top-level statement 1 native / 0 testOP: clear, = new, = group; by a callee; through a holder" "$(_skn sqClr);$(_skn sqNew);$(_skn sqGrp);$(_skn sqClrC);$(_skn sqNewC);$(_skn sqGrpC);$(_skn sqH1);$(_skn sqH2);$(_skn sqH3);$(_skn sqH4)" "1 0 0 0;1 0 0 0;1 0 0 0;1 0 0 0;1 0 0 0;1 0 0 0;1 0 0 0 0;1 0 0 0 0;1 0 0 0 0;1 0 0 0 0"
 _ofeq "sureKindT a printed local stays sure and its read native (sqPr); a local handed to a call is on testOP, the answer unchanged (sqArg, sqArgN)" "$(_skn sqPr);$(_skn sqArg);$(_skn sqArgN)" "1 0 1 0;1 0 0 0;1 0 0 0"
 _ofeq "sureKindT a known-kind store into a not-sure local is still native (sqSt's third); what is computed from one is not sure, its neighbours are (sqChain: b c on testOP, d e native); a loop writing a local handed to a call later goes to testOP whole (sqLoop)" "$(_skn sqSt);$(_skn sqChain);$(_skn sqLoop)" "1 0 1 0 0;1 0 0 0 1 1 0;1 1 0 0 0 0"
@@ -9756,8 +9767,8 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$T/sl.twin" > "$T/slt.o" 2> "$T/slt.e"; _sl
 _slWant="SL ROW1 a slot local read after a testOP statement changed it |slRd in 11 |slRd 11 12 |SL ROW2 printed after native stores |slPr 8 6 |SL ROW3 returned as the action's value |slRet 16 |SL ROW4 a count into a number slot |slWid 2 3 |SL ROW5 the excluded narrowing local |slNar 3 4 |SL ROW6 a not-sure local and slot locals in one loop |slMix 6 4 3 |SL ROW7 nested loops |slNest 69 4 3 |SL ROW8 a return on testOP mid-function after native stores, the locals read by a callee just before |slMid peek 6 7 |slMid 7 |SL ROW9 a refusal on testOP after a native loop, the locals read by a callee just before |slRef peek 3 3 |SL ROW10 a callee writes a count by name into a slot local stored no more after |slBy peek 9 4 10 |SL ROW11 each called again |slRd in 11 |slRd 11 12 |slPr 8 6 |slRet 16 |slWid 2 3 |slNar 3 4 |slMix 6 4 3 |slNest 69 4 3 |slMid peek 6 7 |slMid 7 |slRef peek 3 3 |slBy peek 9 4 10 |SL ROW12 the reload kind check: a callee changes a slot local's kind by name; the rest of the action runs interpreted |slGr peek slG 4 slG1 |slKS count <- string 3 2 |slKN count <- number 4 3 |slKCN count <- clear, number 3.5 2.5 |slKNC number <- count 5 4 |slKNCC number <- clear, count 5 4 |slKCS count <- clear, string xy1 xy |slGr peek slG 4 slG1 |slKS count <- string 3 2 |slKN count <- number 4 3 |slKCN count <- clear, number 3.5 2.5 |slKNC number <- count 5 4 |slKNCC number <- clear, count 5 4 |slKCS count <- clear, string xy1 xy |SL ROW13 the riders: the change from a call inside a loop body and an if body; the excused local given a value first |slLp group from a loop body slG1 2 |slIf group from an if body slG1 |slEs empty, then a string, then a = 3 31 3 |slEg empty, then a group, then a = 3 31 3 |slLp group from a loop body slG1 2 |slIf group from an if body slG1 |slEs empty, then a string, then a = 3 31 3 |slEg empty, then a group, then a = 3 31 3 |SL END |"
 _slR () { grep -c '^REFUSED [ga] -- Operator + -- cannot apply' "$1"; }
 _sln () { grep -o "SL NATIVE $1 [01 ]*" "$T/sl.e" | sed "s/SL NATIVE $1 //; s/ *$//"; }
-_ofeq "kantSlotT twin (nothing compiled): rows 1-13 (stdout / exit / sentinel / compiles / slRef's and slKC's refusals at the + / other refusals)" "$(_kjv "$T/slt.o" 'SL ROW1' 'SL END') x$_sltx s$(grep -c '^KANTSLOTT SENTINEL' "$T/slt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/slt.e") R$(_slR "$T/slt.e") o$(grep '^REFUSED\|ERROR' "$T/slt.e" | grep -vc 'Operator + -- cannot apply')" "$_slWant x0 s1 c0 R4 o0"
-_ofeq "kantSlotT native = the twin: read after testOP changed it; printed; returned; a count into a number slot; the narrowing local; a not-sure local beside slots in a loop; nested loops; a return and a refusal on testOP after native stores; a callee's count by name survives; row 12, a callee changes a slot local's kind by name; row 13, the same from a loop body and an if body, and an unwritten local given a value first (stdout / exit / sentinel / compiles / refusals / other)" "$(_kjv "$T/sl.o" 'SL ROW1' 'SL END') x$_slx s$(grep -c '^KANTSLOTT SENTINEL' "$T/sl.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/sl.e") R$(_slR "$T/sl.e") o$(grep '^REFUSED\|ERROR' "$T/sl.e" | grep -vc 'Operator + -- cannot apply')" "$_slWant x0 s1 c22 R4 o0"
+_ofeq "kantSlotT twin (nothing compiled): rows 1-13 (stdout / exit / sentinel / compiles / slRef's and slKC's refusals at the + / other refusals)" "$(_kjv "$T/slt.o" 'SL ROW1' 'SL END') x$_sltx s$(grep -c '^KANTSLOTT SENTINEL' "$T/slt.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/slt.e") R$(_slR "$T/slt.e") o$(grep '^REFUSED\|ERROR' "$T/slt.e" | grep -vc 'Operator + -- cannot apply')" "$_slWant x4 s1 c0 R4 o0"
+_ofeq "kantSlotT native = the twin: read after testOP changed it; printed; returned; a count into a number slot; the narrowing local; a not-sure local beside slots in a loop; nested loops; a return and a refusal on testOP after native stores; a callee's count by name survives; row 12, a callee changes a slot local's kind by name; row 13, the same from a loop body and an if body, and an unwritten local given a value first (stdout / exit / sentinel / compiles / refusals / other)" "$(_kjv "$T/sl.o" 'SL ROW1' 'SL END') x$_slx s$(grep -c '^KANTSLOTT SENTINEL' "$T/sl.e") c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/sl.e") R$(_slR "$T/sl.e") o$(grep '^REFUSED\|ERROR' "$T/sl.e" | grep -vc 'Operator + -- cannot apply')" "$_slWant x4 s1 c22 R4 o0"
 _ofeq "kantSlotT per top-level statement 1 native / 0 testOP (slRd's if prints, so it is testOP; slRef stops at its seventh)" "$(_sln slRd);$(_sln slMix);$(_sln slMid);$(_sln slRef);$(_sln slBy)" "1 0 1 0;1 1 1 1 0 0;1 1 1 0 0 1 0;1 1 1 0 1 0 0 1 0;1 1 0 1 0"
 _ofeq "kantSlotT the text's own counts, statements run / testOP calls, each called twice (slRef stops at 7 of 9 each time)" "$(grep '^SL RAN sl' "$T/sl.e" | grep -v ' slGr\| slK\| slLp\| slIf\| slE' | awk '{printf "%s %s %s;", $3, $4, $6}')" "slRd 8 4;slPr 8 2;slRet 6 2;slWid 8 2;slNar 8 2;slMix 12 4;slNest 8 2;slMid 10 4;slRef 14 6;slBy 10 4;"
 sed -n '/^SL TEXT BEGIN/,/^SL TEXT END/p' "$T/sl.e" | sed -e '1d' -e '$d' > "$T/sl.t1"
@@ -9787,7 +9798,7 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$_ecF" > "$T/ec.o" 2> "$T/ec.e"; _ecx=$?
 sed '/^kwCompile(/d' "$_ecF" > "$T/ec.twin"
 perl -e 'alarm 30; exec @ARGV' "$B" "$T/ec.twin" > "$T/ect.o" 2> "$T/ect.e"; _ectx=$?
 _ecr () { _kjv "$T/ec.o" "EC $1" "EC $2" | sed "s/^EC $1 |//; s/EC $2 |\$//"; }
-_ofeq "emptyCallT runs to its end, nothing fails to build but the old road's empty subscript (exit / sentinel / processCode errors / twin exit)" "x$_ecx s$(grep -c '^EMPTYCALLT SENTINEL' "$T/ec.e") E$(grep -c '^ERROR processCode' "$T/ec.e") x$_ectx" "x0 s1 E1 x0"
+_ofeq "emptyCallT runs to its end, nothing fails to build but the old road's empty subscript (exit / sentinel / processCode errors / twin exit)" "x$_ecx s$(grep -c '^EMPTYCALLT SENTINEL' "$T/ec.e") E$(grep -c '^ERROR processCode' "$T/ec.e") x$_ectx" "x4 s1 E1 x4"
 _ofeq "emptyCallT a: f() as a statement and inside an expression, old road (control)" "$(_ecr 'a OLD' 'a NEW')" "fz ran |fz ran |8 |"
 _ofeq "emptyCallT a: the same in a new-road action, a new-road action calling a new-road callee, and a top-level text" "$(_ecr 'a NEW' 'a NEW callee new')/$(_ecr 'a NEW callee new' 'a TOP')/$(_ecr 'a TOP' 'b OLD')" "fz ran |fz ran |8 |/fz ran |fz ran |8 |/fz ran |fz ran |8 |"
 _ofeq "emptyCallT b: inside f called as f(), old road (control): argument has no data and prints its own name, taG and @.taG read f" "$(_ecr 'b OLD' 'b NEW')" "0 |argument |fb |fb |"
@@ -9809,7 +9820,7 @@ echo "-- holdCallT / holdCallJitT: a call through a holder, both roads side by s
 _hcRun () { INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip $1)" > "$T/$1.o" 2> "$T/$1.e"; _hcx=$?; sed 's/ \[line [0-9]*\]$//; s/ *$//' "$T/$1.e" > "$T/$1.n"; }
 _hcOf () { awk -v want="$2" -v road="$3" '/^R[0-9A-Z]+ (old|new)$/ { on = ($1 == want && $2 == road); next } /^MOVED$|SENTINEL/ { on = 0; next } on { sub(/^ */,""); printf "%s|", $0 }' "$T/$1.n"; }
 _hcRun holdCallT
-_ofeq "holdCallT exit / sentinel / bodies that did not build / 'has no method' lines" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallT.n") $(grep -c 'parse failed' "$T/holdCallT.n") $(grep -c 'has no method' "$T/holdCallT.n")" "0 1 0 0"
+_ofeq "holdCallT exit / sentinel / bodies that did not build / 'has no method' lines" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallT.n") $(grep -c 'parse failed' "$T/holdCallT.n") $(grep -c 'has no method' "$T/holdCallT.n")" "4 1 0 0"
 _hcNo="a call to a name with nothing to call -- not a rule, an action or a method (defined nowhere, or bound to a fresh local when its body was built)"
 _ofeq "holdCallT rows 1, 2: *hH(7) runs what hH holds now, hA and after the move hB, in the same marked body" "$(_hcOf holdCallT R1 new)" "ran hA 7|ran hB 7|"
 _ofeq "holdCallT row 3: bare hH(7) is refused by name on the new road, before and after the move" "$(_hcOf holdCallT R3 new)" "REFUSED hH -- $_hcNo|REFUSED hH -- $_hcNo|"
@@ -9821,7 +9832,7 @@ _ofeq "holdCallT row 7: showFinish's own line, *sfShow(*sfF) in an if arm, runs 
 for _hc in R1 R3 R5 R6L R6B R7 R9; do [ "$(_hcOf holdCallT $_hc old)" = "$(_hcOf holdCallT $_hc new)" ] || echo -n "$_hc "; done > "$T/hc.dis"
 _ofeq "holdCallT the two roads say the same lines in R1 R3 R5 R6L R6B R7 R9 (cases that differ; R4 and R6A are pinned each above: the old road also quotes the call)" "$(cat "$T/hc.dis")" ""
 _hcRun holdCallJitT
-_ofeq "holdCallJitT kantJit on: exit / sentinel / stderr = holdCallT's, line numbers apart" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallJitT.n") $(cmp -s "$T/holdCallT.n" "$T/holdCallJitT.n" && echo same || echo differs)" "0 1 same"
+_ofeq "holdCallJitT kantJit on: exit / sentinel / stderr = holdCallT's, line numbers apart" "$_hcx $(grep -c '^HOLDCALLT SENTINEL' "$T/holdCallJitT.n") $(cmp -s "$T/holdCallT.n" "$T/holdCallJitT.n" && echo same || echo differs)" "4 1 same"
 _ofeq "emptyCallT the whole file compiled = its twin (stdout a OLD to END)" "$(_kjv "$T/ec.o" 'EC a OLD' 'EC END' | cksum)" "$(_kjv "$T/ect.o" 'EC a OLD' 'EC END' | cksum)"
 _ofeq "emptyCallT f: an empty subscript refuses by name on the new road, in an action and in a top-level text; the old road fails the action's build by name (refusals of ea / processCode oF)" "$(grep -c '^REFUSED ea -- an empty subscript' "$T/ec.e") $(grep -c '^ERROR processCode: oF parse failed' "$T/ec.e")" "2 1"
 _ofeq "emptyCallT i (measured, not ruled): inside fi, @.taG then this.taG, called fi() fi(ex) box.fi() box.fi(ex): old road / new road" "$(_ecr 'i OLD' 'i NEW')/$(_ecr 'i NEW' 'i END')" "fi |this |ex |this |fi |this |ex |this |/fi |this |ex |this |fi |this |ex |this |"
@@ -9849,7 +9860,7 @@ fdRow "ruleReturnOpT RR-2T road ii: testOP(**ret) runs the chain -- exit, value"
 #  wired when the buy landed; no other row counts the seat per coded rule. PINNED AT TODAY'S VALUES. FS-4's LEN reads 0 on
 #  BOTH roads where the fixture's header predicted 3: pinned as measured, not blessed (entries.listLengtH inside the code).
 _fsR="fsOldRule fsNewRule fsFieldOld fsFieldNew fsArrayOld fsArrayNew"
-run1 fireSeatT "$T/fst";   check "fireSeatT runs" 0 $?
+run1 fireSeatT "$T/fst";   check "fireSeatT runs" 4 $?
 sentinel "fireSeatT sentinel" "$T/fst" "FIRESEAT SENTINEL"
 _fsA=""; _fsO=""; for _r in $_fsR; do
     _fsA="$_fsA$(grep -c "ACTFIRE fireLabelMethod $_r\$" "$T/fst") "
@@ -10111,7 +10122,7 @@ kindRow "jitFlagPlusT JFP-1 flagged ++x jitted (born red 2026-10-16, green since
 #  keeps its literal value; an operator keeps (op). After S4b all 21 identical, the six calls / subscripts (09 10 11 15 16
 #  21) included. H7 (S4b): Parens' label dropped -> those six red by value. PC-1..5 are controls by value.
 #  envScoped exported inside a subshell, so it ends with the call -- see zeroWidthT's PARSERETURN run (SEQ 380 R0)
-( export INCANT_ACCUM_TRACE=pa; run1 pass1SeqT "$T/p1s" );   check "pass1SeqT runs" 0 $?
+( export INCANT_ACCUM_TRACE=pa; run1 pass1SeqT "$T/p1s" );   check "pass1SeqT runs" 4 $?
 sentinel "pass1SeqT sentinel" "$T/p1s" "PASS1SEQ SENTINEL"
 _p1s () { awk -v m="^PS-$1 " '$0 ~ m {f=1; next} f && /^ACCUM SEQ/ {sub(/^ACCUM SEQ +/,""); o=""; for(i=1;i<=NF;i++){t=$i; if(t !~ /\(op\)$/ && t !~ /^Token=/) sub(/=.*/,"",t); o=o (o==""?"":" ") t}; print o; exit}' "$T/p1s"; }
 kindRow "pass1SeqT ACCUM SEQ lines (exactly the 21 pa statements)" "$(grep -c '^ACCUM SEQ' "$T/p1s")" "21"
@@ -10150,7 +10161,7 @@ kindRow "pass1SeqT PC-5 pl[1]" "$(grep '^PC-5 ' "$T/p1s" | awk '{print $NF}')" "
 #  no operand directly before it refuses by name and the next statement runs. BORN RED: today each ABANDONS THE FILE, so
 #  no GR line, no AB-1, no sentinel. AB-1 is a.b(c) -- R3 named it a control, but pob.pm(pb) abandons today (TokenXP's one
 #  InvokeArg slot); pinned at its 2026-10-06 reading, (pob.pm)(pb) = 5.
-run1 groupRefuseT "$T/grf";   check "groupRefuseT runs" 0 $?
+run1 groupRefuseT "$T/grf";   check "groupRefuseT runs" 4 $?
 sentinel "groupRefuseT sentinel (born red 2026-10-15 -- the file abandoned; green since SEQ 362)" "$T/grf" "GROUPREFUSE SENTINEL"
 for _gr in 1 2 3 4 5; do
     kindRow "groupRefuseT GR-$_gr the line before 'next ran' is the refusal (born red 2026-10-15, green since SEQ 362)" "$(awk -v n="^GR-$_gr next ran" '$0 ~ n {print (index(prev,"REFUSED")==1 && index(prev,"kant has no parenthetical expressions")>0)} {prev=$0}' "$T/grf")" "1"
@@ -10209,7 +10220,7 @@ kindRow "hasActionT HA SemI control: no actor, no action" "$(_ha SemI)" "0"
 #  TODAY AND EXPECTED TO MOVE under D1-D4 (docs/expressionRecon.md). Each row's INTENDED value is the comment beside it,
 #  never the pin. A "tag echo" is the field's own name (bear-trap 26: a false compare or opNOT returns null). jitAttrPop
 #  :69-70 are also pinned on the jit road by jitLadder rung JA (25/75/125); A6/A7 are their shapes, interpreted.
-run2 exprPinT "$T/ept.o" "$T/ept.e"; check "exprPinT runs" 0 $?
+run2 exprPinT "$T/ept.o" "$T/ept.e"; check "exprPinT runs" 4 $?
 sentinel "exprPinT sentinel" "$T/ept.e" "EXPRPIN SENTINEL"
 _ep () { awk -v k="$1" '$1=="EP" && $2==k {print $3; exit}' "$T/ept.e"; }
 kindRow "exprPinT A1 qa * qb + qc"                         "$(_ep A1)"    "23"        # intended 23
@@ -10379,7 +10390,7 @@ kindRow "lastRefT Z the next statement"                    "$(_lr Z-nextStatemen
 #  bare accessor at a file's top level refuses by name. H7 (runAction's write-back line out, rebuilt, 2026-12-10): T-before reads kgBindAll
 #  (kantGrammar's foot), T-afterCall pbOther, T-afterRun and T-afterFile pbSolo; the top-level taG refuses nothing; lastRefT X, Y, Z read
 #  lrOther. N-afterCall and the new road's refusal stay: there the top-level run itself holds nothing (refuseTopSignal), not the put-back.
-run2 putBackT "$T/pb.o" "$T/pb.e"; check "putBackT runs" 0 $?
+run2 putBackT "$T/pb.o" "$T/pb.e"; check "putBackT runs" 4 $?
 sentinel "putBackT sentinel" "$T/pb.e" "PUTBACKT SENTINEL"
 _pb () { awk -v k="$1" '$1=="LASTREF" && $2==k {printf "%s ", $3}' "$T/pb.e"; }
 _ofeq "putBackT NOTHING LEFT BEHIND at the top level: before / after a call / after an action that fires a rule / after a string run on the new road" "$(_pb T-before)$(_pb T-afterCall)$(_pb T-afterRun)$(_pb T-afterFile)" "(null) (null) (null) (null) "
@@ -10393,7 +10404,7 @@ kindRow "lastRefT W bare taG in a walk"                    "$(_lb W)"           
 kindRow "lastRefT O bare taG outside a walk"               "$(_lb O)"               "lrSolo lrOut "      # intended the same [on: 1 1 -- D1]
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
-run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 0 $?
+run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
 sentinel "methodWriteT sentinel" "$T/mw.e" "METHODWRITE SENTINEL"
 _mw () { awk -v k="$1" '$1=="MW" && $2==k {print $3; exit}' "$T/mw.e"; }
 kindRow "methodWriteT L3 three +% lines, length"            "$(_mw L3)" "3"
@@ -10409,7 +10420,7 @@ kindRow "methodWriteT IC invokE = 1 then = 0 clears"        "$(_mw IC)" "0"
 kindRow "methodWriteT I0 invokE never written, control"     "$(_mw I0)" "0"
 #  loneOpT SEQ 327 R1 (Tony): a lone operator is NOT an ExpressioN -- the candidate refuses each by name. It ran with the
 #  switch forced on, whatever the caller's; a plain run now, the old road retired, 2026-10-13 (SEQ 353).
-$B "$(ip loneOpT)" > "$T/lo.o" 2> "$T/lo.e" & _cap loneOpT; check "loneOpT runs" 0 $?
+$B "$(ip loneOpT)" > "$T/lo.o" 2> "$T/lo.e" & _cap loneOpT; check "loneOpT runs" 4 $?
 sentinel "loneOpT sentinel" "$T/lo.e" "LONEOP SENTINEL"
 kindRow "loneOpT + refused by name, lines"     "$(grep -c '^REFUSED + -- a prefix operator with no operand' "$T/lo.e")" "1"   # intended 1
 kindRow "loneOpT ! refused by name, lines"     "$(grep -c '^REFUSED ! -- a prefix operator with no operand' "$T/lo.e")" "1"   # intended 1
@@ -10588,7 +10599,7 @@ kindRow "jitBlockCtlT interpreted, pz"          "$(_bjv jitBlockCtlT int)"  "7" 
 #  switches: exit 0 and the statement refused by name. Today switch on exits 139 (runOPaccum's acU arm calls opAssign as a
 #  unary); switch off the old road refuses `&` by name.
 run2 unaryNoTargetT "$T/ut.o" "$T/ut.e"; _ute=$?
-fdRow "unaryNoTargetT x &= y, exit" "$_ute" "139" "0"  # the old road retired, 2026-10-13
+fdRow "unaryNoTargetT x &= y, exit" "$_ute" "139" "4"  # the old road retired, 2026-10-13
 fdRow "unaryNoTargetT x &= y, refused by name, lines" "$(grep -c '^REFUSED' "$T/ut.e")" "0" "1"  # the old road retired, 2026-10-13
 
 #  ⚑ opMixT -- SEQ 347 R3 (Tony, 2026-10-12): mixed operands. Count / NUMBER left reads a STRING / TOKEN right as its count;
@@ -10832,7 +10843,7 @@ _ofeq "registryHomeT RH-3 control: a name said twice in its own registry still o
 _spF=$(ip stringPointerT)
 perl -e 'alarm 30; exec @ARGV' env INCANT_NOVIEW=1 "$B" "$_spF" > "$T/sp.o" 2> "$T/sp.e"; _spx=$?
 _spl () { grep "^$1" "$T/sp.e" | sed "s/^$1 *//; s/ *$//" | tr '\n' '/'; }
-_ofeq "stringPointerT exit / sentinel" "$_spx $(grep -c '^STRINGPOINTER SENTINEL' "$T/sp.e")" "0 1"
+_ofeq "stringPointerT exit / sentinel" "$_spx $(grep -c '^STRINGPOINTER SENTINEL' "$T/sp.e")" "4 1"
 #  RE-PINNED SEQ 737: the walk tests data (R1b) and the last step leaves no value (R1a), so it is three turns and ends by itself.
 _ofeq "stringPointerT SP-1 while s.datA; ++s; over ff9 reads ff9, f9, 9" "$(_spl 'SP-1 turn')" "1 reads [ ff9 ]/2 reads [ f9 ]/3 reads [ 9 ]/"
 _ofeq "stringPointerT SP-2 the walk takes 3 turns over 3 characters and ends by itself" "$(_spl 'SP-2 turns')" "3/"
@@ -10869,7 +10880,7 @@ _pcF=$(ip percentT)
 perl -e 'alarm 20; exec @ARGV' "$B" "$_pcF" > "$T/pc.o" 2> "$T/pc.e"; _pcx=$?
 _pcl () { grep "^$1" "$T/pc.o" | sed "s/^$1 *//; s/ *$//"; }
 _pcm () { grep "^MODSOF width in $1 " "$T/pc.e" | sed -n 's/.* pct=\([0-9]*\) .* modPercent=\([0-9]*\) .*/pct=\1 modPercent=\2/p'; }
-_ofeq "percentT exit / sentinel" "$_pcx $(grep -c '^PERCENT SENTINEL' "$T/pc.o")" "0 1"
+_ofeq "percentT exit / sentinel" "$_pcx $(grep -c '^PERCENT SENTINEL' "$T/pc.o")" "4 1"
 _ofeq "percentT the read's control: source set, a field never set" "$(_pcl 'PC control source') $(_pcl 'PC control unset')" "1 0"
 fdRow "percentT width=50% is a unit on the value" "$(_pcl 'PD width=50% bit')" "0 value 50" "1 value 50"
 fdRow "percentT a field's own value, declared=50%" "$(_pcl 'PD declared=50% bit')" "0 value 50" "1 value 50"
@@ -10913,7 +10924,7 @@ fdRow "replaceFlagT printDefinition shows what :% attached, and closes" "$(grep 
 #  argRoadsT -- argument is a binding, and bare argument is the spelling on both roads (Tony, 2026-11-05, R1; docs/argumentRecon.md). Each pair: the same text on both roads, at 0 and at 3, so a row cannot pass on a constant. Born red on trunk: every new-road row here.
 _arF=$(ip argRoadsT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_arF" > "$T/ar.o" 2> "$T/ar.e"; _arX=$?
-_ofeq "argRoadsT exit status" "$_arX" "0"
+_ofeq "argRoadsT exit status" "$_arX" "4"
 _ofeq "argRoadsT sentinel" "$(grep -c '^AR SENTINEL' "$T/ar.e")" "1"
 _arv () { grep "^AR $1" "$T/ar.e" | sed "s/^AR $1 *//" | xargs; }
 _ofeq "argRoadsT AR-1 argument - 1, new road, 0 and 3" "$(_arv 'Minus new x=')" "-1 2"
@@ -10940,7 +10951,7 @@ jitter;
 " "$_arF" > "$T/arj.k"
 perl -e 'alarm 30; exec @ARGV' "$B" "$T/arj.k" > "$T/arj.o" 2> "$T/arj.e"; _arjX=$?
 _arjv () { grep "^AR $1" "$T/arj.e" | sed "s/^AR $1 *//" | xargs; }
-_ofeq "argRoadsT under jitter; exit, sentinel" "$_arjX $(grep -c '^AR SENTINEL' "$T/arj.e")" "0 1"
+_ofeq "argRoadsT under jitter; exit, sentinel" "$_arjX $(grep -c '^AR SENTINEL' "$T/arj.e")" "4 1"
 fdRow "argRoadsT AR-J1 under jitter; *argument on a non-holder refuses at all four sites, and the old road's silent -1 is gone" "$(grep -c '^REFUSED argument -- .\*argument. -- argument is a binding' "$T/arj.e") $(_arjv 'StarPlain old x=')/$(_arjv 'StarPlain new x=')" "4 /x" "4 /"
 _ofeq "argRoadsT AR-J2 under jitter; *argument bound to a holder reads through it" "$(_arjv 'StarHeld old x=') $(_arjv 'StarHeld new x=')" "5 5"
 _ofeq "argRoadsT AR-J3 under jitter; bare argument, new road" "$(_arjv 'Minus new x=') $(_arjv 'Rec new 3=')" "-1 2 s"
@@ -10966,7 +10977,7 @@ _ofeq "parentChainT PC-8 PINNED TODAY, intended NOT RULED: that child's parent i
 #  FA-1 is the non-zero siblings' zero. FA-9 PINS A KNOWN DEFECT, NOT A WANT: noPrinT=0 writes the registry's own field number, because aCTionTraiT writes the value onto the entry (the value-capture half of incant/fixits/defineCapture). The cure moves that row.
 _faF=$(ip flagAttrT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_faF" > "$T/fa.o" 2> "$T/fa.e"; _faX=$?
-_ofeq "flagAttrT exit status" "$_faX" "0"
+_ofeq "flagAttrT exit status" "$_faX" "4"
 _ofeq "flagAttrT sentinel" "$(grep -c '^FA SENTINEL' "$T/fa.e")" "1"
 _fav () { grep "^FA $1" "$T/fa.e" | sed "s/^FA $1 *//" | xargs; }
 _ofeq "flagAttrT FA-1 no flag attribute: the zeros" "$(_fav 'plain noPrint=')" "0 attrs= 0"
@@ -10985,7 +10996,7 @@ _ofeq "flagAttrT FA-9 PINNED DEFECT: noPrinT=0 writes the table's field number" 
 #  H7 (fix committed first, single fixture): the near-miss arm out, the six and noPrinX=5 go silent; the exact-flag arm out, isRulE is silent and its field survives.
 _fnF=$(ip flagNearT)
 perl -e 'alarm 20; exec @ARGV' "$B" "$_fnF" > "$T/fn.o" 2> "$T/fn.e"; _fnX=$?
-_ofeq "flagNearT exit / sentinel" "$_fnX $(grep -c '^FLAGNEAR SENTINEL' "$T/fn.e")" "0 1"
+_ofeq "flagNearT exit / sentinel" "$_fnX $(grep -c '^FLAGNEAR SENTINEL' "$T/fn.e")" "4 1"
 _fnw () { grep -c "^WARNING $1 in $2 looks like flag $3 -- kept as an attribute" "$T/fn.e"; }
 _fnv () { grep "^FN $1" "$T/fn.e" | sed "s/^FN $1 *//" | xargs; }
 for _fn in "isLocal fnL isLocaL" "isMacro fnM isMacrO" "byRef fnB byReF" "isBin fnI isBiN" "noprint fnP noPrinT" "noPrinX fnX noPrinT"; do set -- $_fn
@@ -11006,7 +11017,7 @@ _ofeq "flagNearT the corpus: no warnings" "$_fnC" ""
 #  N rows go through FILe. A row whose value is a later change's is paired with the same field's row before the change. H7s are in docs/traitRefRecon.md (retired 2026-11-11, git c3180398).
 _drF=$(ip defineRefT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_drF" > "$T/dr.o" 2> "$T/dr.e"; _drX=$?
-_ofeq "defineRefT exit status" "$_drX" "0"
+_ofeq "defineRefT exit status" "$_drX" "4"
 _ofeq "defineRefT sentinel" "$(grep -c '^DR SENTINEL' "$T/dr.e")" "1"
 _drv () { grep "^DR $1" "$T/dr.e" | sed "s/^DR $1 *//" | xargs; }
 _ofeq "defineRefT DR-1 := holds the field, then sees wall go 5 -> 6" "$(_drv 'hold kind=')" "6 value= 5 6 value= 6"
@@ -11068,7 +11079,7 @@ _ofeq "copyListenT CL-5 every level of a copyDeep: a write to the copy of a list
 #  alone under an alarm: with updateListeners' two hasListeners lines removed, a listener writing its own notifier recurses until the run dies: exit 139, no re-entry row, no sentinel.
 _ntF=$(ip notifyT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_ntF" > "$T/nt.o" 2> "$T/nt.e"; _ntX=$?
-_ofeq "notifyT exit / sentinel" "$_ntX $(grep -c '^NOTIFYT SENTINEL' "$T/nt.e")" "0 1"
+_ofeq "notifyT exit / sentinel" "$_ntX $(grep -c '^NOTIFYT SENTINEL' "$T/nt.e")" "4 1"
 _ofeq "notifyT NT-1 every value write fires once: count = += *= /= ++ --, += in an action; number = += *=; text = +=; holder :=" "$(grep '^NT fires' "$T/nt.e" | awk '{print $NF}' | xargs)" "1 1 1 1 1 1 1 1 1 1 1 1 1"
 _ofeq "notifyT NT-2 an attach (+%) and a flag (:.) change no value and fire nothing; the arithmetic itself is right (nSrc 31, nNum 7)" "$(grep '^NT quiet' "$T/nt.e" | awk '{print $NF}' | xargs) / $(grep '^NT value' "$T/nt.e" | xargs)" "0 0 / NT value nSrc 31 nNum 7"
 #  NT-3 CURED 2026-11-12 (Tony, wakeup dispatch ruling 2): opMinusEQ asks hasMembers, so a field's attributes -- the listener list among them -- are not its content.
@@ -11225,10 +11236,10 @@ echo "-- a refusal names the true file line (lineNoT, searchAtBuild; SEQ 694)."
 _lnF=$(ip lineNoT)
 perl -e 'alarm 60; exec @ARGV' "$B" "$_lnF" > "$T/ln.o" 2> "$T/ln.e"; _lnx=$?
 _lnL () { grep "^REFUSED $1 -- " "$T/ln.e" | sed 's/.*\[line \([0-9]*\)\].*/\1/' | tr '\n' ' '; }
-_ofeq "lineNoT exit / sentinel" "$_lnx $(grep -c '^LINENOT SENTINEL' "$T/ln.e")" "0 1"
+_ofeq "lineNoT exit / sentinel" "$_lnx $(grep -c '^LINENOT SENTINEL' "$T/ln.e")" "4 1"
 _ofeq "lineNoT LN-1..LN-4 line 1; after a three-line string; after a (...#) literal and a code body; two lines on" "$(_lnL lnOne)$(_lnL lnTwo)$(_lnL lnThree)$(_lnL lnFour)" "1 7 17 19 "
 perl -e 'alarm 60; exec @ARGV' "$B" IncantForms/WorkingOn/searchAtBuild > "$T/sab.o" 2> "$T/sab.e"; _sabx=$?
-_ofeq "searchAtBuild its two refusals name the lines of the calls that ran the body (exit / lines)" "$_sabx $(grep '^REFUSED fxLaterOne -- ' "$T/sab.e" | sed 's/.*\[line \([0-9]*\)\].*/\1/' | tr '\n' ' ')" "0 30 37 "
+_ofeq "searchAtBuild its two refusals name the lines of the calls that ran the body (exit / lines)" "$_sabx $(grep '^REFUSED fxLaterOne -- ' "$T/sab.e" | sed 's/.*\[line \([0-9]*\)\].*/\1/' | tr '\n' ' ')" "4 30 37 "
 
 echo "-- a call to an undefined name refuses by name (undefCallT, SEQ 689)."
 #  ⚑ undefCallT -- Tony, 2026-11-18: a call to a name with nothing to call refuses by name; it used to do nothing at exit 0.
@@ -11237,7 +11248,7 @@ echo "-- a call to an undefined name refuses by name (undefCallT, SEQ 689)."
 _ucF=$(ip undefCallT)
 perl -e 'alarm 60; exec @ARGV' "$B" "$_ucF" > "$T/uc.o" 2> "$T/uc.e"; _ucx=$?
 _ucR () { grep -c "^REFUSED $1 -- a call to a name with nothing to call" "$T/uc.e"; }
-_ofeq "undefCallT exit / sentinel" "$_ucx $(grep -c '^UNDEFCALLT SENTINEL' "$T/uc.e")" "0 1"
+_ofeq "undefCallT exit / sentinel" "$_ucx $(grep -c '^UNDEFCALLT SENTINEL' "$T/uc.e")" "4 1"
 _ofeq "undefCallT UC-1 a name defined nowhere, called at the top level: refused by name; the next statement runs" "$(_ucR ucTopNoSuch) $(grep -c '^UC-1 next top-level statement runs' "$T/uc.e")" "1 1"
 _ofeq "undefCallT UC-2 SB-1's case: a call bound to a fresh local at build refuses by name, before and after the callee exists; a body built later runs it" "$(_ucR ucLater) $(grep -c '^UC-2 ucLater ran' "$T/uc.e")" "2 1"
 _ofeq "undefCallT UC-3 the refusal ends the action: the statement after the call does not run, the next top-level one does" "$(_ucR ucNoSuchName) $(grep -c '^UC-3 a statement after the refused call' "$T/uc.e") $(grep -c '^UC-2b a statement after' "$T/uc.e") $(grep -c '^UC-3 next top-level statement runs' "$T/uc.e")" "1 0 0 1"
@@ -11263,7 +11274,7 @@ echo "-- kantGrammar binds itself: the warm-up at its foot (warmupT; SEQ 818)."
 #    refusalSaid's definition renamed    WU-2: the body holding the refused for RUNS (the silent half: a field that misses is
 #                                        a fresh local in each action, bear-trap 39, and nothing says so)
 _wuK=incant/kantGrammar
-run2 warmupT "$T/wu.o" "$T/wu.e"; check "warmupT runs" 0 $?
+run2 warmupT "$T/wu.o" "$T/wu.e"; check "warmupT runs" 4 $?
 sentinel "warmupT sentinel" "$T/wu.e" "WARMUPT SENTINEL"
 _ofeq "warmupT WU-0 lastREF is as the foot found it: before include(utilities) / after" "$(grep '^LASTREF WU-' "$T/wu.e" | awk '{print $3}' | xargs)" "(null) (null)"
 _ofeq "warmupT WU-1 THE FIXIT'S FIVE: newRoad bodies with a cerr or print line, only their own registry searched, all run" "$(grep '^WU-1 ' "$T/wu.e" "$T/wu.o" | sed 's/^[^:]*://; s/ *$//' | sort | tr '\n' ';') $(grep -c 'REFUSED makeInstruct\|REFUSED makePrint' "$T/wu.e")" "WU-1 A two words 3;WU-1 Bword 3;WU-1 C two words 3;WU-1 D two words 3;WU-1 E plus-equals 4; 0"
@@ -11290,7 +11301,7 @@ perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuSF" > wsn.o 2>&1; echo $? > wsn.x )
 _ofeq "warmupT the scratch copy differs from kantGrammar by the call line only (one line since SEQ 863: the kgKeep pair around it went with the put-back)" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "1 0"
 _ofeq "warmupT WU-4 THE WARM-UP PRINTS NOTHING: Start(); include(utilities); reads the same on both streams with the call and without (exits / stderr lines / same)" "$_wqx $(cat "$T/wuNo/wqn.x") / $(grep -c . "$T/wq.e") / $(cmp -s "$T/wq.o" "$T/wuNo/wqn.o" && cmp -s "$T/wq.e" "$T/wuNo/wqn.e" && echo same)" "0 0 / 1 / same"
-_ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals / bodies run)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}')" "0 1 / 0 00 / 7 7 / 0"
+_ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals / bodies run)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}')" "4 1 / 0 00 / 7 7 / 0"
 #  sentinelT's two ST-2 rows (above) are read with the warm-up, since sentinelT includes utilities. This row says they read the
 #  same without it: a first draft of the warm-up counted with n = n + 1, left a value in the shared scratch field, and turned
 #  both red (SEQ 816). The warm-up does no arithmetic.

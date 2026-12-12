@@ -65,7 +65,8 @@ cerr "PCOV SENTINEL":;
 stop();
 KANT
     perl -e 'alarm 30; exec @ARGV' "$B" "$T/d" > "$T/o" 2> "$T/e"; x=$?
-    if [ $x != 0 ] || ! grep -q "PCOV SENTINEL" "$T/e"; then
+    #  SEQ 875: exit 4 is a run that reached its end with a refusal in it (the NOBODY lines below name it); only another status is a crash
+    if { [ $x != 0 ] && [ $x != 4 ]; } || ! grep -q "PCOV SENTINEL" "$T/e"; then
         echo "  CRASH $r (exit $x, sentinel $(grep -c 'PCOV SENTINEL' "$T/e"))"; bad=$((bad+1)); continue; fi
     g=$(grep -c "^$r = CodE {" "$T/o"); c=$(grep -c "^compile succeeded for $r\$" "$T/o")
     why=$(cat "$T/o" "$T/e" | grep -E "(REFUSED|ERROR)" | grep -F "$r" | head -1 | sed -e 's/  */ /g' -e 's/ *\[line [0-9]*\]//')

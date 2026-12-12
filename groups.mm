@@ -30,8 +30,8 @@ char 		*name = argv[1];
 		/*  windowsLoop a script that ends without stop() ends here: the same loop (guiHost.mm, windows stroke 4)  */
 		void windowsRunAtEnd();
 		windowsRunAtEnd();
-		/*  exitThree a run that ended ABANDONED exits 3 (Tony, 2026-12-11 10:28): 0 is a clean run, 2 could not open the file  */
-		if ( runAbandoned(0) ) return 3;
+		/*  exitStatus a run that ended ABANDONED exits 3, one that reached its end with a refusal in it exits 4 (Tony, 2026-12-11 10:28): 0 is a clean run, 2 could not open the file  */
+		return runExitStatus();
 		
 		}
 }
