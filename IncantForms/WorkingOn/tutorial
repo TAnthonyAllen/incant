@@ -148,3 +148,53 @@ define
             tutorialTestRun="Run test" text width=130 align=center valign=center fill:=lightGreen border strokeColor:=green rounded onClick:=tutorialRunTest;
         tutorialTestContent form:=tutorialTestPage;
     ;
+bail();
+
+TUTORIAL LOOK INVENTORY
+
+The names below are the visual dependencies of the current tutorial.
+The form points directly at named fonts and colours today. To add dark,
+shiny, or other named looks, bind the visual roles to look placeholders
+once, then let each look supply the values for those roles.
+
+FONTS
+
+    normalFont      Palatino 14. Body text and controls in both windows.
+    titleFont       Palatino 24 bold. The two window headings.
+    headerFont      Palatino 14 bold. Section headings and the test name.
+    lessonCodeFont  Menlo 11. Defined in this file. Lesson source, test
+                    action bodies, and test output.
+
+    tutorialHello has no font or text colour of its own. In the lesson
+    preview it inherits them. A standalone show uses the renderer defaults.
+
+COLOURS
+
+    paleGray    Background of the lesson and unit-test windows.
+    white       Source and output panels, greeting preview, test picker,
+                and options in the test menu.
+    black       Inherited text colour in both windows.
+    blue        Headings and title rules, plus the borders of the editable
+                greeting and the test picker.
+    gray        Borders of the source and output panels, greeting preview,
+                and menu options.
+    lightBlue   Fill of the editable greeting field.
+    lightGreen  Fill of Browse unit tests and Run test.
+    green       Border of Browse unit tests and Run test.
+
+STYLES AND OTHER APPEARANCE ATTRIBUTES
+
+    No named styles are applied. The panels and controls mark rounded and
+    border inline. The two window headings use bottomBorder for their rules.
+    The named colours above are the values passed to fill, color, and
+    strokeColor. If a new look also needs different corner radii or border
+    treatment, those inline attributes are the places to revisit.
+
+LOOK ROLES
+
+    Controls/styles already defines pageFill, bodyFont, headingFont,
+    textColor, and lineColor. The tutorial also uses distinct choices for
+    its panel fill, editable fill, action fill and border, accent text and
+    borders, section font, and code font. Keep those roles distinct where a
+    look needs to vary them independently, even when they share a value in
+    one look.
