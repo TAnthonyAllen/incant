@@ -9,6 +9,27 @@
 /*******************************************************************************
     Rulings pending for Tony
 *******************************************************************************/
+From Clay, 2026-12-12 12:02, at the morning shutdown. FOUR, from Clod's two reports (SEQ 873, 874). None is urgent;
+take them at the afternoon's open, one at a time.
+A. THE COLLECTOR: was  Start StatemenT-+;  meant to leave NO label under Start? (- is noLabel, yet every top-level
+   statement's label is attached under Start and stays; that list is the one holder of every parsed statement.
+   docs/gcRelook.md section 6.) Only Tony knows what the - was for.
+B. THE COLLECTOR, STEP 1: is it a go? When a statement has finished running, its label comes off the list it was
+   attached to (two seats: StatemenT+ under Start, and a StatemenT() called from an action). Clay's lean: yes, as a
+   try-and-buy, with Clod's census of who walks Start's members afterwards FIRST (a test driver reading a whole
+   parse tree, the abandoned-run report), and the one outside pointer he saw chased before anything is freed.
+C. THE LOCAL SEARCH LIST: the command-line file has no includer (setup is popped before it is pushed). Clay's lean:
+   it starts from the list setup left. Nothing else makes sense.
+D. THE LOCAL SEARCH LIST: should a search typed in a form's command box last? Today the window's put-back (seal
+   538) takes it off after that one call; ruling (3) of 10:59 says a pushed text shares its pusher's list. Clay's
+   lean: it lasts FOR THAT WINDOW (the window's kept list is the one it changes), and reaches no other window and
+   no file. "The local search list is your problem, not anyone elses."
+THE COUNT, for the record (SEQ 874, docs/searchListRecon.md): step 1 breaks ONE incantation, the fixture stylesT
+   (re-aimed, not a loss); 17 print a shorter Search list line; 574 do not move; 11 not measured. Only two include
+   targets carry a search line (Controls/styles, Windows/descriptions). NOT TRACED: the abandoned way out of an
+   included file. A small reversal; no need knocking for step 2.
+
+
 From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 1. RULED BY TONY 2026-11-30 (it blocks group 7c: showFinish's `*sfShow(*sfF);` exits 139 on the new road, SEQ 813):
    on the new road *h(x) calls what is held NOW; a bare h(x) refuses by name, as the old road does; no crash on any
@@ -149,6 +170,21 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        (one slot, one meaning); the cure, later: a mark of their own. Then step 1 (the respells, A, B, C) is a
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
+
+HANDOFF, Clay to Clay, 2026-12-12 12:05, at the morning shutdown (kant; a read-only morning). READ CLOD'S SEAL FIRST.
+   THE AFTERNOON OPENS WITH THE FOUR RULINGS (Tony, 12:03: "yes to that"), at the top of this file, A to D, one at a
+   time; THEN the non-zero exit's stroke 2 (needs its order; about 476 rows re-pinned by rule), then kantGrammar's
+   step 2, lastREF's step 2. Forms' define strokes and Chati's pseudo form (posted in theBar 12-11; Tony's blank
+   form is IncantForms/WorkingOn/tutorial) wait behind kant today unless Tony says otherwise.
+   THE MORNING: the collector WORKS (SEQ 872; KE-5's "frees no field" was stale). One leak named (SEQ 873): every
+   parsed statement's label stays under Start. Step 1 not ordered. The local search list RULED (10:59, 11:03: local
+   to a file, step 1 only, no spelling reaches the includer); the form half was built at seal 538; the count
+   (SEQ 874) is one fixture broken, stylesT. Not ordered.
+   The directive lines Clod found in GroupRules.mm (11:53) were probably Tony's; he says the bare retok is fine.
+   theBar: Clay's turn of the morning and Clod's of midday are on top; Haps's POSTSCRIPT, OH MY is answered.
+   Tony takes the weekend off from the gym (every day this week): no gym order today or tomorrow.
+   Claude Duet: Tony asked; Clay's view was skip it for the project.
+
 
 HANDOFF, Clay to Clay, 2026-12-11 16:40, at the afternoon shutdown (forms). READ CLOD'S SEAL FIRST.
    SEALED THIS AFTERNOON: 598 redefine-code (a good redefine replaces an action's code, both jitters recompile under a
