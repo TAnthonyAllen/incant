@@ -63,6 +63,10 @@ void viewDidEndLiveResize()
 void windowWillClose(Notification notification)
 {
     cout "Window closing: will exit":;
-    exit(0);
+    -%
+    /*  exitFour the last window closing ends the run with its status, as stop() does (guiHost windowsExitStatus, ruleActions runExitStatus)  */
+    int windowsExitStatus();
+    ::exit(windowsExitStatus());
+    %-
 }
 }

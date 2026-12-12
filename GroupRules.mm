@@ -13573,7 +13573,10 @@ ParseActivation 	*rec = ruler->gParseActive;
 extern "C" void refusalNote(char *lead, char *name, char *tail)
 {
 	
-	if ( !lead || ::getenv("REFUSALS_NOT_NOTED") ) return;
+	if ( !lead ) return;
+	//  exitFour the run's status hears every refusal, before the registry is asked for: REFUSALS_NOT_NOTED and a run with no rEFUSALs yet still exit 4 (ruleActions runRefused)
+	::runRefused(1);
+	if ( ::getenv("REFUSALS_NOT_NOTED") ) return;
 	GroupItem *reg = GroupControl::groupController->getRegistry((char*)"rEFUSALs");
 	GroupItem *newest = reg ? reg->get((char*)"newest") : 0;
 	GroupItem *count = reg ? reg->get((char*)"count") : 0;
@@ -14290,7 +14293,7 @@ GroupItem 	*hold = 0;
 	return ::refuse(label,"no op= declared on its rule -- the default action has no operator");
 }
 
-// runAbandoned the run's ABANDONED mark: reportRunAbandoned sets it (1), main reads it (0) and exits 3. Exit 2 stays could-not-open; a refusal alone is still 0 until stroke 2 (Tony, 2026-12-11 10:28; SEQ 868)
+// runAbandoned the run's ABANDONED mark: reportRunAbandoned sets it (1), runExitStatus reads it (0). Exit 2 stays could-not-open (Tony, 2026-12-11 10:28; SEQ 868)
 extern "C" int runAbandoned(int mark)
 {
 	
@@ -14539,6 +14542,16 @@ exitRunAction:
 	return result;
 }
 
+// runExitStatus what the process exits with, asked wherever a run ends (main's end, stop(), a window closing): 3 the run was ABANDONED part way, 4 it ran to its end with a refusal anywhere in it, 0 clean; abandoned wins (Tony, 2026-12-11 10:28 to 10:31; SEQ 875)
+extern "C" int runExitStatus()
+{
+	
+	if ( runAbandoned(0) ) return 3;
+	if ( runRefused(0) ) return 4;
+	return 0;
+	
+}
+
 // runLeafParse fire a leaf's parse method through its defining rule; a missing method is a named refusal, never a call
 extern "C" GroupItem *runLeafParse(GroupItem *field)
 {
@@ -14761,6 +14774,16 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 			
 			}
 	return ::runOPdirect(op,target,arg);
+}
+
+// runRefused the run's REFUSED mark: refusalNote, the one place every refusal is noted, sets it (1); runExitStatus reads it (0). Nothing clears it: no kant spelling turns the status back (Tony, 2026-12-11 10:29, 10:30; SEQ 875)
+extern "C" int runRefused(int mark)
+{
+	
+	static int refused = 0;
+	if ( mark ) refused = 1;
+	return refused;
+	
 }
 
 // runRule the drive step with no report; a generated root hands back its label, and the kant caller gets one bit
@@ -15278,8 +15301,9 @@ int 		bailing = 0;
 		/*  windowsLoop the script has ended: with a window shown the event loop runs here until the last one closes (guiHost.mm, windows stroke 4)  */
 		void windowsRun();
 		windowsRun();
+		/*  exitFour stop() ends the process with the run's status: 4 when a refusal was noted anywhere in the run, else 0 (ruleActions runExitStatus)  */
+		::exit(::runExitStatus());
 		
-		::exit(0);
 		}
 	return input;
 }

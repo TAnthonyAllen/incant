@@ -2522,13 +2522,35 @@ String      regName = "(no registry)";
 }
 
 
-// runAbandoned the run's ABANDONED mark: reportRunAbandoned sets it (1), main reads it (0) and exits 3. Exit 2 stays could-not-open; a refusal alone is still 0 until stroke 2 (Tony, 2026-12-11 10:28; SEQ 868)
+// runAbandoned the run's ABANDONED mark: reportRunAbandoned sets it (1), runExitStatus reads it (0). Exit 2 stays could-not-open (Tony, 2026-12-11 10:28; SEQ 868)
 extern int runAbandoned(int mark)
 {
     -%
     static int abandoned = 0;
     if ( mark ) abandoned = 1;
     return abandoned;
+    %-
+}
+
+
+// runRefused the run's REFUSED mark: refusalNote, the one place every refusal is noted, sets it (1); runExitStatus reads it (0). Nothing clears it: no kant spelling turns the status back (Tony, 2026-12-11 10:29, 10:30; SEQ 875)
+extern int runRefused(int mark)
+{
+    -%
+    static int refused = 0;
+    if ( mark ) refused = 1;
+    return refused;
+    %-
+}
+
+
+// runExitStatus what the process exits with, asked wherever a run ends (main's end, stop(), a window closing): 3 the run was ABANDONED part way, 4 it ran to its end with a refusal anywhere in it, 0 clean; abandoned wins (Tony, 2026-12-11 10:28 to 10:31; SEQ 875)
+extern int runExitStatus()
+{
+    -%
+    if ( runAbandoned(0) ) return 3;
+    if ( runRefused(0) ) return 4;
+    return 0;
     %-
 }
 

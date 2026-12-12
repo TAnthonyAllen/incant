@@ -945,7 +945,10 @@ use field
 extern void refusalNote(String lead,String name,String tail)
 {
     -%
-    if ( !lead || ::getenv("REFUSALS_NOT_NOTED") ) return;
+    if ( !lead ) return;
+    //  exitFour the run's status hears every refusal, before the registry is asked for: REFUSALS_NOT_NOTED and a run with no rEFUSALs yet still exit 4 (ruleActions runRefused)
+    ::runRefused(1);
+    if ( ::getenv("REFUSALS_NOT_NOTED") ) return;
     GroupItem *reg = GroupControl::groupController->getRegistry((char*)"rEFUSALs");
     GroupItem *newest = reg ? reg->get((char*)"newest") : 0;
     GroupItem *count = reg ? reg->get((char*)"count") : 0;

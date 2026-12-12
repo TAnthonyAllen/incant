@@ -44,14 +44,14 @@ in `print :. qb` the : is print's shortcut and the . is that same dot. PX-49's n
 On the old road `. qb` is still read as the number .3 and refused as one.
 
 ROWS -- id, op, class, old road assignment, new road assignment, old road print item, new road print item
-PX-1	~=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
-PX-2	||	n	[0 |Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1
-PX-3	|	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[| 3 |Q |] r0 p0 x0 s1
-PX-4	&&	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[0 |Q |] r0 p0 x0 s1
-PX-5	^	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[^ 3 |Q |] r0 p0 x0 s1
-PX-6	IN	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-7	GO	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[GO 3 |Q |] r0 p0 x0 s1
-PX-8	modedOP	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1
+PX-1	~=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[qb |Q |] r0 p0 x0 s1
+PX-2	||	n	[0 |Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[1 |Q |] r0 p0 x0 s1
+PX-3	|	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[| 3 |Q |] r0 p0 x0 s1
+PX-4	&&	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[0 |Q |] r0 p0 x0 s1
+PX-5	^	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[^ 3 |Q |] r0 p0 x0 s1
+PX-6	IN	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-7	GO	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[GO 3 |Q |] r0 p0 x0 s1
+PX-8	modedOP	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[3 |Q |] r0 p0 x0 s1
 PX-9	negate	u	[-3 |Q |] r0 p0 x0 s1	[-3 |Q |] r0 p0 x0 s1	[-3 |Q |] r0 p0 x0 s1	[-3 |Q |] r0 p0 x0 s1
 PX-10	deref	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
 PX-11	printList	u	[1 |Q |] r0 p0 x0 s1	[1 |Q |] r0 p0 x0 s1	[1 |Q |] r0 p0 x0 s1	[1 |Q |] r0 p0 x0 s1
@@ -66,52 +66,52 @@ PX-20	doLoop	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q 
 PX-21	forLoop	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
 PX-22	forBack	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
 PX-23	iterateOn	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
-PX-24	call	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r0 p0 x0 s1
-PX-25	runRule	u	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-26	?	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[? 3 |Q |] r0 p0 x0 s1
-PX-27	>>	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[>> 3 |Q |] r0 p0 x0 s1
-PX-28	>=	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-29	>	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-30	==	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-31	=[	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-32	=/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-33	=%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-34	=<	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-35	=	n	[0 |Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
-PX-36	<=	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-37	<<	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[<< 3 |Q |] r0 p0 x0 s1
-PX-38	<:	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-39	<-	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p1 x0 s1
-PX-40	<	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-41	:>	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-42	:=	n	[0 |Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
-PX-43	:<	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-44	:-	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-45	:+	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-46	:%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-47	/=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-48	/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-49	.	u	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-50	:.	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-51	-=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
+PX-24	call	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r0 p0 x0 s1
+PX-25	runRule	u	[0 |Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1
+PX-26	?	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[? 3 |Q |] r0 p0 x0 s1
+PX-27	>>	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[>> 3 |Q |] r0 p0 x0 s1
+PX-28	>=	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-29	>	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-30	==	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-31	=[	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-32	=/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-33	=%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-34	=<	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-35	=	n	[0 |Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[qb |Q |] r0 p0 x0 s1
+PX-36	<=	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-37	<<	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[<< 3 |Q |] r0 p0 x0 s1
+PX-38	<:	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[3 |Q |] r0 p0 x0 s1
+PX-39	<-	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p1 x4 s1
+PX-40	<	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-41	:>	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-42	:=	n	[0 |Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[qb |Q |] r0 p0 x0 s1
+PX-43	:<	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-44	:-	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[3 |Q |] r0 p0 x0 s1
+PX-45	:+	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[3 |Q |] r0 p0 x0 s1
+PX-46	:%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-47	/=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-48	/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-49	.	u	[0 |Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1
+PX-50	:.	n	[0 |Q |] r1 p1 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r1 p0 x4 s1	[Q |] r1 p0 x4 s1
+PX-51	-=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[qb |Q |] r0 p0 x0 s1
 PX-52	--	u	[2 |Q |] r0 p0 x0 s1	[2 |Q |] r0 p0 x0 s1	[2 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
 PX-53	$$	u	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
 PX-54	-	u	[-3 |Q |] r0 p0 x0 s1	[-3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-55	+=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[qb |Q |] r0 p0 x0 s1
+PX-55	+=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[qb |Q |] r0 p0 x0 s1
 PX-56	++	u	[4 |Q |] r0 p0 x0 s1	[4 |Q |] r0 p0 x0 s1	[4 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
 PX-57	+*	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
-PX-58	+%	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-59	+<	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1
-PX-60	+/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
+PX-58	+%	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-59	+<	n	[0 |Q |] r1 p1 x0 s1	[3 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[Q |] r1 p0 x0 s1
+PX-60	+/	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
 PX-61	+	n	[0 |Q |] r1 p1 x0 s1	[Q |] r1 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-62	*=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
+PX-62	*=	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
 PX-63	*	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
 PX-64	@	u	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1	[3 |Q |] r0 p0 x0 s1
-PX-65	&	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x0 s1	[& 3 |Q |] r0 p0 x0 s1
-PX-66	%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x0 s1	[] r0 p0 x139 s0
-PX-67	!=	n	[0 |Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1
+PX-65	&	n	[0 |Q |] r1 p1 x0 s1	[0 |Q |] r1 p0 x0 s1	[Q |] r1 p1 x4 s1	[& 3 |Q |] r0 p0 x0 s1
+PX-66	%	n	[0 |Q |] r1 p1 x0 s1	[] r0 p0 x139 s0	[Q |] r1 p1 x4 s1	[] r0 p0 x139 s0
+PX-67	!=	n	[0 |Q |] r1 p1 x0 s1	[1 |Q |] r0 p0 x0 s1	[Q |] r1 p1 x4 s1	[1 |Q |] r0 p0 x0 s1
 PX-68	!	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r0 p0 x0 s1
-PX-69	breakSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-70	continueSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-71	returnValue	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1
-PX-72	returnSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x0 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x0 s1
+PX-69	breakSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x4 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x4 s1
+PX-70	continueSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x4 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x4 s1
+PX-71	returnValue	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x4 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x4 s1
+PX-72	returnSignal	u	[qr |Q |] r0 p0 x0 s1	[qr |Q |] r1 p0 x4 s1	[Q |] r0 p0 x0 s1	[Q |] r1 p0 x4 s1

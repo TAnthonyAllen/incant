@@ -320,6 +320,11 @@ live in `IncantForms/Windows/`. `XML/BackupXML/` and `XML/WorkingOn/incant++` ar
 > still could-not-open; a refusal that does not abandon the run is still exit 0 until stroke 2 (exit 4). The sentinel rule below stands:
 > a row that expects an abandoned run pins exit 3 AND the ABANDONED line.
 >
+> ⚠⚠ **DATED 2026-12-12 (SEQ 875, Tony's order of 15:23; his rulings of 2026-12-11 10:29 to 10:31): A RUN THAT REACHES ITS END WITH A REFUSAL
+> ANYWHERE IN IT EXITS 4**, at `stop()`, at the file's end, or when a window closes it. Abandoned wins (3). The codes are 0 clean, 2 could not
+> open, 3 abandoned, 4 refused. A row whose fixture refuses on purpose pins exit 4, and no kant spelling turns the status back to 0. So an
+> exit 0 now also says no refusal was noted; a refusal the jit's emit walk does not announce is noted when the statement runs.
+>
 > **This is worse than the SIGSEGV case above, because 139 is at least visible.** A truncated
 > fixture reports green on the rows it reached and simply *does not have* the rows it didn't.
 >

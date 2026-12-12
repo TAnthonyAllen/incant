@@ -70,8 +70,8 @@ OP	:>
 OP	:<
 OP	:-
 OP	&
-ROW	NB-C1	if qa | qb; print 1:; else print 2:; print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x0 s1
-ROW	NB-C2	it1 = FILe("if qa | qb; print 1:; else print 2:;"); print 7:;	|	[1 |7 |Q |] nb0 o0 x0 s1	[7 |Q |] nb1 o0 x0 s1
-ROW	NB-A1	nbAct(); print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x0 s1
-ROW	NB-A2	testing(nbAct); print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x0 s1
-ROW	NB-A3	nbNew(nbN); nbN(); print 7:;	|	[6 |7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x0 s1
+ROW	NB-C1	if qa | qb; print 1:; else print 2:; print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x4 s1
+ROW	NB-C2	it1 = FILe("if qa | qb; print 1:; else print 2:;"); print 7:;	|	[1 |7 |Q |] nb0 o0 x0 s1	[7 |Q |] nb1 o0 x4 s1
+ROW	NB-A1	nbAct(); print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x4 s1
+ROW	NB-A2	testing(nbAct); print 7:;	|	[7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x4 s1
+ROW	NB-A3	nbNew(nbN); nbN(); print 7:;	|	[6 |7 |Q |] nb0 o1 x0 s1	[7 |Q |] nb1 o0 x4 s1

@@ -1,7 +1,6 @@
 #import <Cocoa/Cocoa.h>
 #import <string.h>
 #import <stdio.h>
-#import <stdlib.h>
 #import "OCroutines.h"
 #import "GroupItem.h"
 #import "Stylish.h"
@@ -43,6 +42,10 @@ double 	baseY = [self frame].size.height - point.y;
 - (void)windowWillClose:(NSNotification*)notification
 {
 	::printf("Window closing: will exit\n");
-	::exit(0);
+	
+	/*  exitFour the last window closing ends the run with its status, as stop() does (guiHost windowsExitStatus, ruleActions runExitStatus)  */
+	int windowsExitStatus();
+	::exit(windowsExitStatus());
+	
 }
 @end

@@ -91,11 +91,11 @@ IO-10 both filter words are no shape (SEQ 604): the statement is not an iterate 
 ROWS, separated by ^ -- id ^ statements ^ value today ^ value intended
 IO-1^it1 = STARt("iterate ic on fm; while ++ic; print *ic:;"); testOP(it1); print 9:;^[7 |8 |4 |5 |6 |9 |] r0 adj0 pre0 plus0 x0 s1^[7 |8 |4 |5 |6 |9 |] r0 adj0 pre0 plus0 x0 s1
 IO-2^it1 = STARt("iterate ic attributes on *hs; while ++ic; print *ic:;"); testOP(it1); print 9:;^[1 |2 |3 |9 |] r0 adj0 pre0 plus0 x0 s1^[1 |2 |3 |9 |] r0 adj0 pre0 plus0 x0 s1
-IO-3^it1 = STARt("iterate ic on / fsrc; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r2 adj1 pre0 plus0 x0 s1^[9 |] r2 adj0 pre1 plus0 x0 s1
-IO-4^it1 = STARt("iterate ic on fsrc + 1; while ++ic; print *ic:;"); testOP(it1); print 9:;^[1 |2 |3 |9 |] r1 adj0 pre1 plus0 x0 s1^[9 |] r1 adj0 pre0 plus1 x0 s1
-IO-5^it1 = STARt("iterate ic on dsrc; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r1 adj0 pre0 plus0 x0 s1^[9 |] r1 adj0 pre0 plus0 x0 s1
-IO-6^it1 = STARt("iterate ic members attributes on fm; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r1 adj0 pre0 plus0 x0 s1^[9 |] r1 adj0 pre0 plus0 x0 s1
-IO-7^it1 = STARt("iterate on fsrc; print 5:;"); testOP(it1); print 9:;^[5 |9 |] r0 adj0 pre0 plus0 x0 s1^[5 |9 |] r1 adj0 pre0 plus0 x0 s1
-IO-8^it1 = FILe("iterate ic members on fm;"); it1 = FILe("while ++ic; print 4:;"); print 9:;^[4 |4 |4 |9 |] r1 adj0 pre0 plus0 x0 s1^[4 |4 |4 |9 |] r1 adj0 pre0 plus0 x0 s1
+IO-3^it1 = STARt("iterate ic on / fsrc; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r2 adj1 pre0 plus0 x0 s1^[9 |] r2 adj0 pre1 plus0 x4 s1
+IO-4^it1 = STARt("iterate ic on fsrc + 1; while ++ic; print *ic:;"); testOP(it1); print 9:;^[1 |2 |3 |9 |] r1 adj0 pre1 plus0 x0 s1^[9 |] r1 adj0 pre0 plus1 x4 s1
+IO-5^it1 = STARt("iterate ic on dsrc; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r1 adj0 pre0 plus0 x4 s1^[9 |] r1 adj0 pre0 plus0 x4 s1
+IO-6^it1 = STARt("iterate ic members attributes on fm; while ++ic; print *ic:;"); testOP(it1); print 9:;^[9 |] r1 adj0 pre0 plus0 x4 s1^[9 |] r1 adj0 pre0 plus0 x4 s1
+IO-7^it1 = STARt("iterate on fsrc; print 5:;"); testOP(it1); print 9:;^[5 |9 |] r0 adj0 pre0 plus0 x0 s1^[5 |9 |] r1 adj0 pre0 plus0 x4 s1
+IO-8^it1 = FILe("iterate ic members on fm;"); it1 = FILe("while ++ic; print 4:;"); print 9:;^[4 |4 |4 |9 |] r1 adj0 pre0 plus0 x4 s1^[4 |4 |4 |9 |] r1 adj0 pre0 plus0 x4 s1
 IO-9^ioNew(ioN); ioN(); print 9:;^[4 |5 |6 |6 |9 |] r0 adj0 pre0 plus0 x0 s1^[4 |5 |6 |6 |9 |] r0 adj0 pre0 plus0 x0 s1
-IO-10^it1 = STARt("iterate ic attributes members on fm; while ++ic; print *ic:;"); testOP(it1); print 9:;^[7 |8 |9 |] r0 adj0 pre0 plus0 x0 s1^[9 |] r1 adj0 pre0 plus0 x0 s1
+IO-10^it1 = STARt("iterate ic attributes members on fm; while ++ic; print *ic:;"); testOP(it1); print 9:;^[7 |8 |9 |] r0 adj0 pre0 plus0 x0 s1^[9 |] r1 adj0 pre0 plus0 x4 s1

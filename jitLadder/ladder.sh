@@ -1493,11 +1493,13 @@ fi
 echo "-- JXD-5  A CALL WITH NO TARGET REFUSES, AND ENDS THE ACTION, ON BOTH ROADS."
 $B "$(ip jitNoTargetT)" > "$T/jitNoTargetT" 2>&1
 nte=$?
-if [ $nte != 0 ]; then echo "  FAIL  JXD-5 -- nonzero exit ($nte)"; fail=1
+#  RE-PINNED SEQ 875 (Tony's rulings of 2026-12-11 10:28 to 10:31; his order of 2026-12-12 15:23): a run that reaches its end with a refusal in it
+#  exits 4. This fixture refuses on purpose, four times (the row below counts them), so its run is pinned at exit 4; it was 0.
+if [ $nte != 4 ]; then echo "  FAIL  JXD-5 -- exit $nte, want 4 (the run refuses on purpose)"; fail=1
 elif ! grep -qF "NT SENTINEL" "$T/jitNoTargetT"; then
-    echo "  FAIL  JXD-5 -- TRUNCATED at exit 0; nothing in this run is interpretable"; fail=1
+    echo "  FAIL  JXD-5 -- TRUNCATED at exit 4; nothing in this run is interpretable"; fail=1
 else
-    echo "  ok    JXD-5 runs, sentinel"; green=$((green+1))
+    echo "  ok    JXD-5 runs (exit 4), sentinel"; green=$((green+1))
     if [ "$(grep -c '=== jitRunAction: entering on ntDriver' "$T/jitNoTargetT")" = "1" ]; then echo "  ok    JXD-5 the compiled fires are compiled (jitRunAction entered once)"; green=$((green+1))
     else echo "  FAIL  JXD-5 jitRunAction did not enter on ntDriver -- the compiled half measured the interpreter"; fail=1; fi
     _nt() { sed -n "s/.*NT $1 : ntA = \([0-9a-zA-Z]*\) *ntB = \([0-9a-zA-Z]*\) *ntC = \([0-9a-zA-Z]*\).*/\1 \2 \3/p" "$T/jitNoTargetT" | head -1; }
