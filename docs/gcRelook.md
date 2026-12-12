@@ -147,8 +147,79 @@ Buffer) is left behind when the node goes. In the copy loop that shows as the pr
 **Not proposed now:** freeing strings with their field (a finalizer or a collector-owned string), and dropping a
 redefined action's `gJitCache` slot. Both are real; neither is the growth measured here.
 
+## 6. Step 0: what holds a parsed statement (SEQ 873, GO 2 of 2026-12-12 11:28)
+
+Read-only again, and no special collector build was needed: the chain was read with the debugger on today's bare
+binary. `docs/gcRelookRuns/whoHolds.py` is the script (lldb; it stops at pass 150 of a 300-pass parseOnly, records
+every engine allocation of one pass, runs to the end, forces a collection, asks the collector which of those objects
+are still marked, then searches all writable memory for pointers to them).
+
+### ONE PLAIN LINE
+
+A parsed statement is held by **the member list of the label above it**. It is one holder, not several. Each
+statement's label is attached as a member of the label of whatever was parsing when it ran, and nothing ever takes it
+off: at the top of a file that is the file's root label `Start`; inside an action it is the label of the top-level
+statement that called the action.
+
+### The chain, root first (300-pass run)
+
+| what | tag | members | held by |
+|---|---|---|---|
+| the root | label `Start`, no parent | 41 (every top-level statement run so far, setup's and utilities' included) | **the C stack**: the live parse of rule Start (two stack slots), for as long as the run lasts |
+| the statement that is running | label `StatemenT` (the file's `g3Loop();`) | **301**: one per `StatemenT()` call the action made, plus its own | `Start`'s member list (`nextInParent` / `priorInParent` from its siblings) |
+| one kept statement | label `StatemenT` (`g3X = 5;`), 1 member | | the running statement's member list, the same two sibling slots |
+| under it | label `ExpressioN`, its members `g3X`, `=`, `Token`, and the built instruct `acA` with its own `g3X`, `=`, `Token` | | `parent` and member lists, all inside the kept statement; `acA` sits in ExpressioN's body, slot `gGroup` |
+
+301 members after 300 passes is the check that this is the growth and not a look-alike.
+
+### What one pass makes and keeps
+
+One pass makes **45 engine objects, 3,440 bytes**. **16 stay, 1,160 bytes** (the collector rounds each up, and the
+tags and text are malloc'd beside them, which is where 1.7KB a statement comes from). The other 29 are freed: the
+labels of `ANYtoken` and `Token` terms, the accumulator's scratch (`acSeq`, `acX`, `acPend`, `acRest`) and a `g3X`
+from resolveName.
+
+Every one of the 16 is reached only through the kept statement's label, except one pointer worth a line of its own:
+**a RuleStuff (or GroupList, both are 32 bytes) of that pass is also pointed at from memory the collector does not
+own** (malloc memory, address not identified). It is kept alive today by a `Token` label's `rStuff`. If the statement
+were freed, that outside pointer would be left pointing at freed memory. It may be a stale copy in a freed malloc
+block; not chased.
+
+### A lead, read and not measured
+
+Both grammars spell the root `Start StatemenT-+;` (`STARt STATEMENt-+;`), and `-` is noLabel. The labels are attached
+under `Start` all the same: mintLabel is called from `GroupItem::parse`, and `attachLabel` (GroupItem.twk:223) puts
+a label under the nearest live record's label. Whether the `-` is meant to stop exactly this is Tony's to say.
+
+### Step 1, said again now that the holder has a name. NOT BUILT
+
+**Let go:** when a statement has finished running, take its label off the member list it was attached to. Two seats,
+one mechanism: the `StatemenT+` repetition under `Start`, and a `StatemenT()` called as a command from an action.
+Nothing else is cut. Whatever a finished statement made that something still holds (a defined field in its registry,
+a holder made with `:=`, a cached body) stays alive through that holder, because the collector follows it.
+
+**Which of the five bites this holder actually serves:**
+
+| bite | does the member list serve it? |
+|---|---|
+| a cached BlocK | **No.** A body is held by its action's CodE; in the kept pass nothing of a body hangs under `Start`. |
+| a label captured with `:=` | **No.** The holder keeps its own pointer and the collector sees it. But the captured label's `parent` still points up at the statement, so a capture keeps its whole statement alive: memory, not a crash. |
+| a refusal's `[line N]` | **Not by the finished ones.** The line is the running top-level statement's, which is still attached while it runs. To check before cutting: that nothing reads it after the detach. |
+| `lastREF` | **No.** Its own pointer. |
+| a listener or a form command that fires later | **No.** They live on fields in registries. |
+
+**What it does serve, and so what could bite:** anything that walks the root's members after the fact. Candidates to
+census before the build, none measured: a test driver that reads the whole tree of a parse (`labelTree`, treeOf,
+parser's coverage rows), a rule other than Start that is run as a command and whose caller then reads the label it
+returned (that label must stay attached, or at least alive: the returned pointer keeps it alive, the detach only
+removes it from the list), and the abandoned-run report. And the outside pointer above.
+
+**The number, unchanged:** parseOnly at 20,000 from heap 37.8MB and freed 0 to a flat heap; the top-level redefine
+run flat; the copy loop and relayout unmoved. H7: put the attach back and the running statement's label reads
+passes + 1 members again.
+
 ## What was not done
 
 The 110-field form was not re-run (firstLight was the subject). No count of pins, listeners or call records. The
-parse holder is not named. A first debugger tally ran on an emptied fixture and reported no growth; it was caught by
+parse holder was not named in SEQ 872; section 6 names it. A first debugger tally ran on an emptied fixture and reported no growth; it was caught by
 its sentinel being absent, re-run, and only the second tally is cited.

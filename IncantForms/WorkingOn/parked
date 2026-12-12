@@ -68,6 +68,13 @@ Topics/forms plan, the shared page's DOCKETED line, a note in Clod response. No 
    such a row is to move the search line up into the includer. Clay flags the count to Tony before a buy; a
    large count is the need knocking.
    The cheat pattern (a temporary registry put first) works inside one file as it does now.
+   CORRECTED 2026-12-12 11:36, from Clod's bar turn of midday: THE FORM HALF IS ALREADY BUILT. Since seal 538
+   (SEQ 754) every window keeps the search list it was opened under and runs each call into kant under it, and
+   show puts the list back when done. So Clay's "a form keeps a holder on its file's list" is not new work; step 1
+   is the file half only. Also from Clod: an action body binds its names when first built, with the list of that
+   moment (SEQ 688). By grep, not a run: 9 of the 23 files in IncantForms/Windows have a top-level search line;
+   incant/pop's fixtures carry 1,071. The deciding count (files that rely on a list set by a file they included)
+   needs a run: GO 3 of 11:28, item 3. Clod's idea, not ruled: a form able to print the list it holds.
 
 lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 morning, one at a time:
    (a) 08:49: at a file's top level a bare accessor REFUSES BY NAME (no warning channel exists yet; if one is
@@ -161,6 +168,8 @@ RULED (Tony, 2026-12-11 15:37; fixit redefineKeepsOldLocals): when an action's c
    BODY MADE GO WITH IT (the new body makes its own when built); attributes written on the define line stay (they are
    the user's). Tony: "More work for the GC" -- each dropped body and its locals are garbage, and the collector frees
    no field today (KE-5): one more reason it is bumped up. Not built.
+   CORRECTED 2026-12-12 (SEQ 872, docs/gcRelook.md): STALE. The collector does free fields; what is kept is each
+   parsed statement, and a field's strings.
 
 A WINDOWS PORT, AND A THIN PLATFORM LAYER (Tony, 2026-12-11 15:00 to 15:05). HWF, NOT DOCKETED AS WORK: "Not a right
    now task". Why it came up: Paige works in a Microsoft environment and (Tony's guess) her boyfriend may be tempted to
