@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2439008 bytes  Dec 11 16:02
+  bin   2439424 bytes  Dec 12 16:05
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -158,7 +158,7 @@
   ok    envSetT exit / sentinel / a set name, an empty one, one not set, and the shell's own three answers = [0 1 ES set 1 1 ES empty 0 0 ES unset 0 0]
   ok    viewerUnsetT INCANT_NOVIEW NOT SET: exit / sentinel / VU-1 viewer = 0 still off / VU-2 opened / what the stand-in open was handed = [0 1 viewer off; opened /tmp/incantTest.pdf; -g /tmp/incantTest.pdf]
 -- the stash: show finds a form by name (stashT, showBootT; SEQ 688).
-  ok    stashT exit / sentinel = [0 1]
+  ok    stashT exit / sentinel = [4 1]
   ok    stashT ST-1 THE 2b GUARD: after Start(), the bare names read nothing and the stash entries read their File = [ST-1 bare firstLight 0 bare descriptions 0 sTASh[firstLight] 1 sTASh[descriptions] 1]
   ok    stashT ST-2 a file on disk not on the list: refused not in the stash, nothing loaded (refusals / deferred lines before ST-4) = [1 1]
   ok    stashT ST-3 no file and no entry: refused the same way = [1]
@@ -191,7 +191,7 @@
   ok    tabClickT TK-5 selectTab under a parent with no tabs:= refuses naming the field and the parent; tabSelected unchanged = [1 tabOne]
   ok    tabClickT TK-6 the definition is never written: its thirdCard is not hidden after the clicks = [TK-6 the definition's thirdCard isHidden 0]
 -- pour: data poured into a form (pourT; SEQ 741).
-  ok    pourT exit / sentinel = [0 1]
+  ok    pourT exit / sentinel = [4 1]
   ok    pourT PT-1 cOLOr poured: 15 rows whatever fits, names in cOLOr's order by their length (black blue darkBrown ... wall white) = [5 4 9 10 4 5 9 10 7 8 11 3 10 4 5 ]
   ok    pourT PT-2 the swatch text is the value (7 characters, 15 times) and its colour is contrast's: white on 3 (black, blue, darkBrown), black on 12 = [15 / r0 g0 b0 x12;r255 g255 b255 x3;]
   ok    pourT PT-3 the swatch pixels are the members' colours: rows 1, 2, 14, 15; below row 15 is the page = [r0 g0 b0 | r0 g81 b186 | r247 g232 b170 | r255 g255 b255 | r255 g255 b255]
@@ -541,7 +541,7 @@
   ok    windowLookT L-9 INDENTED LINES, a definition: open against shut = [within 4 / ink 682, x 4..93 y 469..527 in both]
   ok    windowLookT THE CONTROL, the match taken out: pages of the nine that differ by more than 1000 pixels / pages whose ink sits in the same rows open and shut = [9 / 0]
 -- Editing, stroke 3: a nameless define comes back to its caller, and the newest refusal is kept where a form can read it (refusalsT).
-  ok    refusalsT exit / sentinel / REFUSED lines on stderr (A-2, A-3, A-4, B-2, B-3, C-2) / REFUSING lines (C-4's) / ABANDONED lines = [0 1 6 1 0]
+  ok    refusalsT exit / sentinel / REFUSED lines on stderr (A-2, A-3, A-4, B-2, B-3, C-2) / REFUSING lines (C-4's) / ABANDONED lines = [4 1 6 1 0]
   ok    refusalsT A-1 a good definition run from an action: defined, the registry untouched (two entries, count 0, newest none) = [RF-SAY before count 0 entries 2 newest [ none ];RF-SAY good count 0 entries 2 newest [ none ];RF-READ greeting [ Hello, Paige ]]
   ok    refusalsT A-2 THE NAMELESS DEFINE COMES BACK TO ITS CALLER: refused by name, and THE NEXT LINE OF THE FILE IS READ (the fixit's AFTER line) = [1 / RF-AFTER the line after the nameless define is read;RF-SAY noname count 1 newest [ REFUSED rfNoName -- a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined ]]
   ok    refusalsT A-3 the same through two actions: the outer one goes on after the call; a good definition run after it is defined = [RF-OUTER back from the call that ran rfNoName;RF-SAY again count 2 newest [ REFUSED rfNoName -- a define in it did not end -- it was still waiting for its closing ; when the text ended (a ; is left off, or an entry is not a definition: is its name left off?), so nothing in that define was defined ];RF-READ greeting [ Hello, Paige ]]
@@ -642,7 +642,7 @@
   ok    looksByNameT LB-8 A HELD FORM WHOSE LIST LACKS THE NAME uses its own default with one trace line: lbHost under dark, host black, lbHeld red (standard) = [r0 g0 b0 a255 / r239 g43 b45 a255 / 1]
   ok    looksByNameT LB-6 the list prints after four draws as defined = [firstLightLooks standard pageFill=wall; dark pageFill=black;]
 -- the kant environment, first piece (envT).
-  ok    envT exit / sentinel = [0 1]
+  ok    envT exit / sentinel = [4 1]
   ok    envT EN-1 fileNames:= IN PLACE OF environment's: firstLight from the stash, styles and utilities loaded once each though styles is named twice, unitTests not at all; drawn = [deferred|to IncantForms/PDF/output.pdf| / kantGrammar styles utilities]
   ok    envT EN-2 showPath derives from environment.root: root . gives the relative path = [IncantForms/PDF/output.pdf]
   ok    envT EN-3 searchNames:= FORMs Utilities: drawn; fileNames not named, so environment's stand and unitTests loads first (deferred) = [deferred|to IncantForms/PDF/output.pdf|]
@@ -728,7 +728,7 @@
   ok    montyLookOldT setLook alone on the old road draws the same PDF as on the new = [same]
   ok    montyOld4T its three copies are utilities' bodies, the mark and the loop's spelling aside (bodies that differ or are missing) = [0]
   ok    montyOld4T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three = [3 / 0]
-  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
+  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [4 same same]
   ok    styleScopeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    styleMergeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    lookT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
@@ -776,7 +776,7 @@
   ok    starTwoT S2-2 the layout after it is the old road's, as read on trunk before the mark (md5 of the lines from S2 BEFORE to S2 AFTER) / its lines = [f43a20dd2a237854211b2452cf30419e 15]
   ok    starTwoOldT exit / sentinel / fillDownAcross on the old road here: new-road calls / the same lines as starTwoT = [0 1 0 same]
   ok    reframeT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
-  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
+  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [4 same same]
   ok    noRoomT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    pourDeriveT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    frameStoreT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
@@ -813,14 +813,14 @@
   ok    montyOld7bT THE MILESTONE CHECK: firstLight's PDF with the six on the new road = with the six on the old road, byte for byte (dates and trailer ID blanked) = [same]
   ok    montyStartOnlyT TESTER'S SHAPE (Start(); show(firstLight); -- Tony's ruling, option a): exit / sentinel / stderr noise / show, showCheckFiles, showLoadFiles built before kantGrammar loads and old road (0 0 0); showStage, showSearch, showAddRegs new / showForm new / it draws, the PDF = montyNewT's = [0 1 0 / 0 0 0 1 1 2 / 1 / same]
   ok    montyShowTwiceT a show done twice (the second goes through showNow): exit / sentinel / stderr noise / new-road calls / showForm / the PDF = montyNewT's = [0 1 0 / 2 2 1 1 2 3 / 2 / same]
-  ok    montyShowRefuseT exit / sentinel / new-road calls (five shows) / marked bodies refused = [0 1 / 5 5 1 1 3 4 / 0]
+  ok    montyShowRefuseT exit / sentinel / new-road calls (five shows) / marked bodies refused = [4 1 / 5 5 1 1 3 4 / 0]
   ok    montyShowRefuseT on the new road, each refusal once: not in the stash (show) / a files list naming no fILEs entry (showCheckFiles) / a search list naming no registry (showAddRegs); and the shows that draw (a file named twice, a plain request) = [1 1 1 / 2]
-  ok    montyShowRefuseOldT exit / sentinel / marks left / new-road calls / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShowRefuseT's = [0 1 / 000000 / 0 0 0 0 0 0 / same same]
+  ok    montyShowRefuseOldT exit / sentinel / marks left / new-road calls / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShowRefuseT's = [4 1 / 000000 / 0 0 0 0 0 0 / same same]
   ok    searchOnceT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 same same / 0 0 0 2 2 4]
   ok    cheatShow with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 same same / 1 1 1 1 1 2]
   ok    ibStashT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 same same / 1 1 1 1 1 2]
-  ok    stashT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 same same / 0 0 1 1 1 2]
-  ok    envT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 same same / 0 0 0 2 4 6]
+  ok    stashT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [4 same same / 0 0 1 1 1 2]
+  ok    envT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [4 same same / 0 0 0 2 4 6]
   ok    group 7a's three armed captures, group 7b's bodies in them (new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs): showT / viewerT / windowLoopT / and showPathsT = [5 5 0 0 5 5 / 3 3 0 0 3 3 / 3 3 0 0 3 3 / 3 3 0 0 3 3]
   ok    the three helpers hold no filtered loop in either spelling and each holds the guard both roads read (showCheckFiles / showLoadFiles / showAddRegs: filtered loops, guard lines) = [0 1 / 0 1 / 0 1]
 -- full monty step 3, group 7c: showFinish and showNow on the new road (montyNewT, montyShowTwiceT, montyStartOnlyT; three old-road twins; montyShow7cT and its twin; the armed captures).
@@ -831,9 +831,9 @@
   ok    montyShowNowOldT (two shows) exit / sentinel / stderr noise / the mark left on showNow / new-road calls showFinish showNow / the six of 7b and showForm as montyShowTwiceT / the PDF against montyNewT's = [0 1 0 / 0 / 1 0 / 2 2 1 1 2 3 2 / same]
   ok    montyOld7cT (two shows) both on the old road: exit / sentinel / stderr noise / marks left / new-road calls showFinish showNow / the six of 7b and showForm still new = [0 1 0 / 00 / 0 0 / 2 2 1 1 2 3 2]
   ok    montyOld7cT THE MILESTONE CHECK: firstLight's PDF, shown twice, with showFinish and showNow on the new road = with both on the old road, byte for byte (dates and trailer ID blanked) = [same]
-  ok    montyShow7cT exit / sentinel / new-road calls showFinish showNow (five shows) / marked bodies refused = [0 1 / 2 3 / 0]
+  ok    montyShow7cT exit / sentinel / new-road calls showFinish showNow (five shows) / marked bodies refused = [4 1 / 2 3 / 0]
   ok    montyShow7cT on the new road, each refusal once: showFinish, a file that loads and defines no form / showNow, a search list naming no registry once the form is loaded; and the pages that draw (first, again, after the refusal) and those that do not (empty, noreg) = [1 1 / 1 1 1 / 0 0]
-  ok    montyShow7cOldT exit / sentinel / marks left / new-road calls showFinish showNow / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShow7cT's = [0 1 / 00 / 0 0 / same same]
+  ok    montyShow7cOldT exit / sentinel / marks left / new-road calls showFinish showNow / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShow7cT's = [4 1 / 00 / 0 0 / same same]
   ok    the twin is montyShow7cT with the unmark action and its call added, nothing else (lines of the live part that differ) / the unmark is called before the first show = [14 / before]
   ok    the armed captures, group 7c's bodies in them (new-road calls: showFinish showNow): showT / viewerT / windowLoopT / showPathsT / ibStashT / searchOnceT / cheatShow / stashT / envT / montyShowRefuseT = [0 5 / 0 3 / 0 3 / 0 3 / 1 0 / 1 0 / 1 0 / 1 0 / 2 2 / 1 2]
   ok    showFinish and showNow hold no for loop, and each holds its one call through a holder, spelled with the star (loops / star calls: showFinish, showNow) / incant/showFinish is the one line that calls showFinish, show's one line the one that calls showNow = [0 1 / 0 1 / 1 1]
@@ -847,7 +847,7 @@
   ok    montyOld8T all three on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame and resolveLook, which call them, still on the new = [0 1 0 / 000 / 0 0 0 / 2 16]
   ok    montyOld8T THE MILESTONE CHECK: firstLight's PDF with group 8's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked) = [same]
   ok    the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (montyPourPlanOldT, montyPourContrastOldT, montyFitHeightOldT, montyOld8T) / none carries a copy of a body = [before before before before / 0]
-  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    pourT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [4 same same / 0]
   ok    pourDeriveT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
   ok    colorListT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
   ok    pourWriteT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
@@ -896,7 +896,7 @@
   ok    montyOld11T THE MILESTONE CHECK: firstLight's PDF with group 11's two on the new road = with the two on the old road, byte for byte (dates and trailer ID blanked) = [same]
   ok    the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (the two single twins, montyOld11T) / none carries a copy of a body = [before before before / 0]
   ok    windowClimbT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
-  ok    envT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
+  ok    envT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [4 same same / 0]
   ok    the two fixtures reach what firstLight does not (anti-vacuity): windowClimbT a field marked outlineOver, so drawOver's test is true and drawBorder is called more often than drawFill (new-road calls) / envT showPathRoot under root elsewhere, then under root . again = [more / elsewhere/IncantForms/PDF/output.pdf IncantForms/PDF/output.pdf]
   ok    neither body holds a loop or a filtered spelling (for loops: drawOver showPathRoot / filtered loops in the two) = [0 0 / 0]
 -- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
@@ -914,7 +914,7 @@
   ok    montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte = [0 1 0 / same]
   ok    montyJitTwiceT all forty marked bodies compile, by name: montyJitT's thirty-nine and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
   ok    montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / no compiled body went through the chain walk (witness lines) / compiles refused = [showFinish 1 ran showNow 1 ran / 0 / 0]
-  ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [0 1 / 1 / 0 / none]
+  ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [4 1 / 1 / 0 / none]
   ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
   ok    jitWarmT exit / sentinel / stderr lines = [0 1 5]
   ok    jitWarmT JW-1 lastREF is as the foot found it: before the include / after / after a second include = [(null) (null) (null)]
