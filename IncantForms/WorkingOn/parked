@@ -31,6 +31,44 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+MOVED TO GO ORDERS (incant++) 2026-12-12 11:10, Tony approved 11:09: THE COLLECTOR (KE-5), A READ-ONLY RE-LOOK.
+   Tony, 11:07: kant's morning items (the non-zero exit's stroke 2, kantGrammar's step 2, lastREF's step 2) move
+   to the afternoon; a gap filler or two this morning if the re-look is quick.
+
+THE LOCAL SEARCH LIST, RULED BY TONY 2026-12-12 10:59 ("ruled as is then"). NOT BUILT. A docket gap filler
+(forms; it bites when the tutorial form runs a command). For Clod at the next kitchen: one DOCKETED line in
+Topics/forms plan, the shared page's DOCKETED line, a note in Clod response. No SEQ, no branch, no build.
+   Tony, 10:46, setting up the blank tutorial form for Chati (IncantForms/WorkingOn/tutorial): "we only got one
+   search list and an incoming incantation can, probably will, change the search list and when the incantation is
+   done, no one will know it got changed. We need a way to have a local search list???"
+   Tony, 10:53: no recon yet, the design first. 10:58: "I tend to lean to local unless the file says otherwise
+   because seems safer; note to user: you cannot screw up the enclosing search list unless you do so explicitly;
+   the local search list is your problem, not anyone elses".
+   THE RULING:
+   (1) An included FILE gets a search list of its own. It starts as a copy of its includer's list (the members;
+       the registries are shared). A search line changes that list only. Lookup reads the top list. When the file
+       ends, by its foot, bail(), stop() or an abandoned run, its list goes with it; nothing is put back.
+   (2) LOCAL IS THE ONLY WAY, FOR NOW. TWO STEPS (Tony, 11:03: "Lets get a local search list first without
+       giving user a way to pooch the includer search list. That pooching can happen later when we see the
+       need come knocking").
+       STEP 1: the local list, and NO spelling that reaches the includer's list.
+       STEP 2, NOT ORDERED, waits for a need: one explicit word on the search line (as reset is a word there
+       today) by which a file changes its includer's list. The word is not chosen.
+   (3) A PUSHED TEXT is not a file: it shares the list of whoever pushed it (the lesson's runner, runDefinition,
+       so a search Paige types in the command box lasts).
+   CLAY'S DESIGN, NOT RULED LINE BY LINE (Tony ruled the default and (3); the rest is how I would build it):
+   the list hangs on the input stack's record for the file (the stack bail() already pops), so "the current
+   incantation" is the top of that stack and nesting is free. CLOD TO CONFIRM from the code that every way out of
+   a file passes one pop, the abandoned one too (incant has no finally).
+   A form defined in a file keeps a holder (:=) on that file's list and puts it on top while one of its actions
+   runs; the list outlives the pop because the form holds it. An action called from another incantation still
+   looks names up in the caller's list, as today.
+   NOT MEASURED, AND NO RECON ORDERED: which incantations include a file in order to set the search list. They
+   will stop seeing those registries; the fleet's red rows name them. With no step 2 word, the only cure for
+   such a row is to move the search line up into the includer. Clay flags the count to Tony before a buy; a
+   large count is the need knocking.
+   The cheat pattern (a temporary registry put first) works inside one file as it does now.
+
 lastREF, TONY'S FIVE RULINGS (docs/lastREFRecon.md, its foot), given 2026-12-10 morning, one at a time:
    (a) 08:49: at a file's top level a bare accessor REFUSES BY NAME (no warning channel exists yet; if one is
        built, this may move to it). Shape: REFUSED taG -- a bare accessor at a file's top level has no field
