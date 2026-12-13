@@ -1064,24 +1064,31 @@ _ofeq "chainSpansT CH-3 a registered field's list and value (chList's two member
 fi
 
 #  ============================================================================
-#  ⚑ kgSwapT -- SEQ 880 (2026-12-13; Clay's GO 2 of 10:16, part B; Tony's ruling of 10:16: a pass-two body is the same as its pass-one self when
-#  the chains it BUILDS for other bodies are the same; docs/kantGrammarOwnRecon.md step 2). XPRESs built on kantGrammar and put in the warm-up's
-#  place, IN THIS PROCESS ONLY, then 81 bodies built and printed with chainSpans; the same file run again with the swap line out.
+#  ⚑ kgSwapT -- SEQ 880 and 881 (2026-12-13; Clay's GO 2 and GO 3; Tony's rulings of 10:16: a pass-two body is the same as its pass-one self
+#  when the chains it BUILDS for other bodies are the same; and of 10:55: none passes without having run; docs/kantGrammarOwnRecon.md steps 2, 3).
+#  All 23 of kantGrammar's bodies built on kantGrammar and put in the warm-up's place, IN THIS PROCESS ONLY, then 82 bodies built and printed
+#  with chainSpans and a firing section for the bodies the builds never reach; the same file run again with the swap lines out.
 #  H7 (run SEQ 880): with a wrong XPRESs swapped in (xi := *EXPRESSIOn;) 21 of 81 build and the prints differ in 48,110 lines.
+#  Run once at SEQ 881, not pinned (23 runs): one more body per stage, every stage's print the same bytes as the plain run's.
 _ksF=$(ip kgSwapT)
 if [ -f "$_ksF" ]; then
-grep -v '^swap();$' "$_ksF" > "$T/ksA.k"
+grep -v -E '^(swGo[A-Za-z]*\(\)|swAct\([A-Za-z]*\));$' "$_ksF" > "$T/ksA.k"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/ksA.k" > "$T/ksA.o" 2> "$T/ksA.e"; _ksax=$?
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$_ksF" > "$T/ksB.o" 2> "$T/ksB.e"; _ksbx=$?
 grep -v '^NEWROADCALL' "$T/ksA.e" > "$T/ksA.c"
 awk '/^SW before/{s=1} /^SW end/{s=0; next} !s' "$T/ksB.e" | grep -v '^NEWROADCALL' > "$T/ksB.c"
 _ksRun () { echo "$1 $(grep -c '^KO SENTINEL reached the foot' "$2") $(sed -n 's/^KO TOTAL seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$2")"; }
-_ofeq "kgSwapT KS-1 the plain run: exit / sentinel / bodies seen, built" "$(_ksRun $_ksax "$T/ksA.e")" "0 1 81 81"
-_ofeq "kgSwapT KS-2 the swapped run: exit / sentinel / bodies seen, built" "$(_ksRun $_ksbx "$T/ksB.e")" "0 1 81 81"
-_ofeq "kgSwapT KS-3 which XPRESs ran, by the new-road call witness: the plain run none / the swapped run some" "$(grep -c '^NEWROADCALL XPRESs' "$T/ksA.e") $([ "$(grep -c '^NEWROADCALL XPRESs' "$T/ksB.e")" -gt 1000 ] && echo over1000)" "0 over1000"
-_ofeq "kgSwapT KS-4 the swap took: the bound BlocK is statements before (StatemenT lines) / instructs after (instruct lines, returnValue)" "$(awk '/^SW before/,/^SW pass two/' "$T/ksB.e" | grep -c '^CHAIN . StatemenT') $(awk '/^SW after/,/^SW end/' "$T/ksB.e" | grep -c '^CHAIN . instruct') $(awk '/^SW after/,/^SW end/' "$T/ksB.e" | grep -c '^CHAIN . returnValue (op)')" "4 9 1"
-_ofeq "kgSwapT KS-5 THE SAME CHAINS: the two prints, whole, are the same bytes / and not empty (over 30,000 chain lines)" "$(cmp -s "$T/ksA.c" "$T/ksB.c" && echo same) $([ "$(grep -c '^CHAIN ' "$T/ksA.c")" -gt 30000 ] && echo over30000)" "same over30000"
-_ofeq "kgSwapT KS-6 XPRESs's return landed: lines saying a rule 'ran off its end' in the swapped run" "$(grep -c 'ran off its end' "$T/ksB.e")" "0"
+_ofeq "kgSwapT KS-1 the plain run: exit (two fired refusals) / sentinel / bodies seen, built / swap lines left in it" "$(_ksRun $_ksax "$T/ksA.e") $(grep -c '^SW ' "$T/ksA.e")" "4 1 82 82 0"
+_ofeq "kgSwapT KS-2 the swapped run: exit / sentinel / bodies seen, built" "$(_ksRun $_ksbx "$T/ksB.e")" "4 1 82 82"
+_ofeq "kgSwapT KS-3 the 23 swaps: built on kantGrammar with nothing refused / swaps tried" "$(grep -c '^SW pass two built .* 1 bodyRefused 0' "$T/ksB.e") $(grep -c '^SW pass two built' "$T/ksB.e")" "23 23"
+_ksn=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
+    [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/ksB.e")" -gt 0 ] && _ksn=$((_ksn+1)); done
+_ofeq "kgSwapT KS-4 NONE PASSES WITHOUT HAVING RUN, by the new-road call witness: the plain run's lines / of the 23 swapped bodies, by name, those that ran (OPERATOr's as If)" "$(grep -c '^NEWROADCALL' "$T/ksA.e") $_ksn" "0 23"
+_ofeq "kgSwapT KS-5 THE SAME CHAINS: the two prints, whole, are the same bytes / stdout too / and not empty (over 30,000 chain lines)" "$(cmp -s "$T/ksA.c" "$T/ksB.c" && echo same) $(cmp -s "$T/ksA.o" "$T/ksB.o" && echo same) $([ "$(grep -c '^CHAIN ' "$T/ksA.c")" -gt 30000 ] && echo over30000)" "same same over30000"
+_ofeq "kgSwapT KS-6 every return landed: lines saying a rule 'ran off its end' in the swapped run" "$(grep -c 'ran off its end' "$T/ksB.e")" "0"
+_ksFire () { awk '/^FIRE BEGIN/,/^FIRE END/' "$1" > "$T/ksF.t"; echo "$(grep -c '^REFUSED FOr a trailing attributes' "$T/ksF.t") $(grep -c '^REFUSED FOr bogus' "$T/ksF.t") $(grep -c '^FIRE top level 5' "$T/ksF.t") $(grep -c '^FIRE swFq after FILe 5' "$T/ksF.t") $(grep '^FIRE bound block of rule SWTWIn' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n') $(grep '^FIRE bound block of swDummy' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n')"; }
+_ofeq "kgSwapT KS-7 the fired bodies did their work, swapped run: the two FOr refusals / the top level ran and wrote / kgBindOne bound the scratch rule (0 then 1) / kgBindAction bound the scratch action (0 then 1)" "$(_ksFire "$T/ksB.e")" "1 1 1 1 01 01"
+_ofeq "kgSwapT KS-8 the same in the plain run (the sibling: the firing section is real on both)" "$(_ksFire "$T/ksA.e")" "1 1 1 1 01 01"
 fi
 
 #  ============================================================================

@@ -297,3 +297,102 @@ INVOKEr, OPERATOr, the kgBind three, then makePrint, makeInstruct, EXPRESSIOn. T
    BlocK that may be running.
 3. Still a scratch process. Where pass two lives in kantGrammar, how it is switched on, and what a body that fails in
    pass two does are the picture's open questions and want rulings before anything is swapped on trunk.
+
+## Step 3, the other 22: every body through pass two, scratch-only (SEQ 881, assigned by Clod, 2026-12-13)
+
+Clay's GO 3 of 2026-12-13 10:55; Tony's three rulings of 10:55 (each of the bodies that never fire gets a row that fires
+it; the builder's own three last, stop if one cannot be swapped safely; where pass two lives on trunk is not now).
+Nothing swapped on trunk. No engine code changed.
+
+**In one line:** all 23 bodies, each built on kantGrammar and put in the warm-up's place one more at a time, build the
+same chains for the 82 bodies, byte for byte, at every one of the 23 stages; every one of them ran.
+
+### What was run (kant; trunk after seal 604, a bare build)
+
+Twenty-four runs of one file: the plain run, then 23 stages, stage k swapping the first k bodies of the order below
+(XPRESs is stage 1, as in step 2). A swap is step 2's: the body's own CodE built on STARt, its chain put into the BlocK
+the warm-up bound (content, then testOP). A later swap is built by the bodies already swapped, so the last stages are
+partly pass two read by pass two. Each run then builds and prints 82 bodies (step 2's 81 and SWTWIn, a scratch rule)
+and runs a firing section for the bodies those builds never reach. Each stage's print, whole, was compared with the
+plain run's; stdout too.
+
+The last stage is the fixture `incant/pop/kgSwapT` (rows KS-1 to KS-8). The 22 stages before it were run once and are
+not pinned (23 more runs in the fleet).
+
+### Body by body
+
+"Ran" is the new-road call witness's count for that body in the last stage (the plain run reads 0 for every one).
+At each stage the body added there ran in that stage.
+
+| stage | body | pass two built / refused | ran | where it fires | difference |
+|---|---|---|---|---|---|
+| 1 | XPRESs | 1 / 0 | 2062 | the builds and the firing section | none |
+| 2 | LOOPRESTRICt | 1 / 0 | 1 | the firing section only | none |
+| 3 | FORWORd | 1 / 0 | 1 | the firing section only | none |
+| 4 | PRINt | 1 / 0 | 1 | the builds | none |
+| 5 | CERr | 1 / 0 | 92 | the builds and the firing section | none |
+| 6 | COUt | 1 / 0 | 8 | the builds | none |
+| 7 | SHORTCUt | 1 / 0 | 200 | the builds and the firing section | none |
+| 8 | STRINGXp | 1 / 0 | 49 | the builds | none |
+| 9 | SEARCh | 1 / 0 | 1 | the firing section only | none |
+| 10 | DEBUg | 1 / 0 | 1 | the firing section only | none |
+| 11 | SCOPEXp | 1 / 0 | 7 | the builds | none |
+| 12 | SCOPEVALUe | 1 / 0 | 4 | the builds | none |
+| 13 | BLOCk | 1 / 0 | 600 | the builds and the firing section | none |
+| 14 | STARt | 1 / 0 | 95 | the builds and the firing section | none |
+| 15 | TOPSTATEMENt | 1 / 0 | 2 | the firing section only | none |
+| 16 | INVOKEr | 1 / 0 | 640 | the builds | none |
+| 17 | OPERATOr | 1 / 0 | 1041 | the builds and the firing section (as CONTINUe 9, ELSEIf 9, FORATTRs 3, FORMEMBERs 7, FORWARd 12, If 805, RETURNVALUe 126, RETURn 26, WHILe 44) | none |
+| 18 | kgBindAll | 1 / 0 | 1 | the firing section only | none |
+| 19 | kgBindAction | 1 / 0 | 3 | the firing section only | none |
+| 20 | kgBindOne | 1 / 0 | 68 | the firing section only | none |
+| 21 | makePrint | 1 / 0 | 144 | the builds and the firing section | none |
+| 22 | makeInstruct | 1 / 0 | 1976 | the builds and the firing section | none |
+| 23 | EXPRESSIOn | 1 / 0 | 3270 | the builds and the firing section | none |
+
+**Differences: none, at any stage.** 38,067 lines a run, 37,667 of them chain lines. Taken out before comparing, as in
+step 2: the witness's NEWROADCALL lines and each swap's own before-and-after section.
+
+OPERATOr's one body is shared by 17 rules; the witness names the rule that fired. Nine of the 17 fired (the table);
+the other eight (Do, FORBACk, the ITER three, BREAk and the rest) hold the same BlocK and did not fire here.
+
+### The ones that never fire in the builds (ruling 1)
+
+Each is fired in the firing section, in the plain run and the swapped run alike, and what it did is read, not only that
+it ran (rows KS-4, KS-7, KS-8):
+
+- LOOPRESTRICt, FORWORd: a body with a trailing `attributes`, and one with `for bogus x in y;`, are built; each
+  refuses by its own line.
+- SEARCh, DEBUg (not on the list of six; they do not fire in the 82 builds either): a body with `search Utilities;`
+  and one with `debug swLR;` are built.
+- TOPSTATEMENt: `FILe("...")` reads two top-level statements; the first writes 5 into a field, the second prints it.
+- kgBindAction: binds a scratch action (its BlocK is absent before, present after).
+- kgBindAll, kgBindOne: `kgBindAll();` is called again; it walks KantGrammar and kgBindOne binds the one rule left
+  unbound, SWTWIn (absent before, present after).
+
+### The builder's own three (ruling 2)
+
+makePrint, makeInstruct and EXPRESSIOn swapped with no trouble, and the reason is the place of the swap, not luck:
+the new chain is built first, by the bodies as they stand, and the content is put in afterwards, between two
+statements of the driving file, when no kantGrammar body is running. Nothing is ever swapped while it is in use. No
+workaround was needed and none was made.
+
+### What bears on where pass two lives (ruling 3; nothing here is decided)
+
+- **At kantGrammar's foot, nothing of kantGrammar is running**, which is the condition the swap needs. A swap made
+  from inside one of its own actions (kgBindOne swapping while EXPRESSIOn is on the stack) was not tried.
+- **The old road's compile of a kant body failed for me with KantGrammar in the search list** (`ERROR processCode: CodE
+  parse failed` at the body's first statement, in step 2's twin try). With the list reset, as it is at the foot, it
+  compiles. Cause not isolated. It matters if pass one is ever re-run later than the foot.
+- **Order did not matter here**: every prefix of this order gave the same chains. Other orders were not tried.
+- **kgBindAction has no guard**: called again on a bound action it binds a second BlocK beside the first (kgBindOne
+  skips a bound rule). Read from its code when kgBindAll was fired again; which of the two then runs was not read.
+- **A failing body**: none failed, so what one does is still unmeasured. The swap as written keeps the pass-one
+  BlocK when the pass-two build hands back false.
+- **Exit status**: the fixture exits 4 only because it fires two refusals on purpose.
+
+### Not measured
+
+A show with the 23 swapped (the PDF, the 39 run and not only built); the kant jitter on the swapped bodies; pass two
+read by a fully pass-two kantGrammar from a clean start (step 4: here the first swaps are built by pass-one bodies);
+the swap at kantGrammar's foot itself; timing (what pass two adds to start-up).

@@ -8,6 +8,16 @@ define
 include(kantGrammar);
 search reset stack KantGrammar Grokking;
 search Utilities UnitTests;
+registry(KantGrammar);
+define
+    SWTWIn         EXPRESSIOn SemI- ;
+    SWTWIn code={
+        :actionLabel EXPRESSIOn;
+        xi := **EXPRESSIOn;
+        *actionLabel := *xi;
+        return  *actionLabel;
+        };
+    ;
 registry(KgSwapT);
 define
     koReq owner source result rule;
@@ -45,30 +55,150 @@ define
             koReq.source := *koAC;
             koTry(argument);
         };
-    swOne code={
+    swRule code={
         swH := argument =< "builtinActoR";
         swC := *swH =< "CodE";
         swOld := *swH =< "BlocK";
-        cerr "SW before the swap, the bound BlocK of" argument.taG:;
-        chainSpans(swOld);
-        swReq.rule   := KantGrammar["STARt"];
         swReq.owner  := *swC;
         swReq.source := *swC;
+        cerr "SW before" argument.taG:;
+        chainSpans(swOld);
+        swReq.rule   := KantGrammar["STARt"];
         swOk = 0;
+        bodyRefused = 0;
         if compileIn(swReq);    swOk = 1;
-        cerr "SW pass two built" swOk "bodyRefused" bodyRefused:;
+        cerr "SW pass two built" argument.taG swOk "bodyRefused" bodyRefused:;
         if swOk == 1;
             swNew = swReq.result;
             *swOld = *swNew;
             *swOld.methoD = "testOP";
         swNow := *swH =< "BlocK";
-        cerr "SW after the swap, the bound BlocK of" argument.taG:;
+        cerr "SW after" argument.taG:;
         chainSpans(swNow);
         cerr "SW end":;
         };
-    swap code={
+    swAct code={
+        swC := argument =< "CodE";
+        swOld := argument =< "BlocK";
+        swReq.owner  := argument;
+        swReq.source := *swC;
+        cerr "SW before" argument.taG:;
+        chainSpans(swOld);
+        swReq.rule   := KantGrammar["STARt"];
+        swOk = 0;
+        bodyRefused = 0;
+        if compileIn(swReq);    swOk = 1;
+        cerr "SW pass two built" argument.taG swOk "bodyRefused" bodyRefused:;
+        if swOk == 1;
+            swNew = swReq.result;
+            *swOld = *swNew;
+            *swOld.methoD = "testOP";
+        swNow := argument =< "BlocK";
+        cerr "SW after" argument.taG:;
+        chainSpans(swNow);
+        cerr "SW end":;
+        };
+    swGoBLOCk code={
         for swR in KantGrammar;
-            if *swR.taG == "XPRESs";    swOne(*swR);
+            if *swR.taG == "BLOCk";    swRule(*swR);
+        };
+    swGoCERr code={
+        for swR in KantGrammar;
+            if *swR.taG == "CERr";    swRule(*swR);
+        };
+    swGoCOUt code={
+        for swR in KantGrammar;
+            if *swR.taG == "COUt";    swRule(*swR);
+        };
+    swGoDEBUg code={
+        for swR in KantGrammar;
+            if *swR.taG == "DEBUg";    swRule(*swR);
+        };
+    swGoEXPRESSIOn code={
+        for swR in KantGrammar;
+            if *swR.taG == "EXPRESSIOn";    swRule(*swR);
+        };
+    swGoFORWORd code={
+        for swR in KantGrammar;
+            if *swR.taG == "FORWORd";    swRule(*swR);
+        };
+    swGoINVOKEr code={
+        for swR in KantGrammar;
+            if *swR.taG == "INVOKEr";    swRule(*swR);
+        };
+    swGoLOOPRESTRICt code={
+        for swR in KantGrammar;
+            if *swR.taG == "LOOPRESTRICt";    swRule(*swR);
+        };
+    swGoOPERATOr code={
+        for swR in KantGrammar;
+            if *swR.taG == "OPERATOr";    swRule(*swR);
+        };
+    swGoPRINt code={
+        for swR in KantGrammar;
+            if *swR.taG == "PRINt";    swRule(*swR);
+        };
+    swGoSCOPEVALUe code={
+        for swR in KantGrammar;
+            if *swR.taG == "SCOPEVALUe";    swRule(*swR);
+        };
+    swGoSCOPEXp code={
+        for swR in KantGrammar;
+            if *swR.taG == "SCOPEXp";    swRule(*swR);
+        };
+    swGoSEARCh code={
+        for swR in KantGrammar;
+            if *swR.taG == "SEARCh";    swRule(*swR);
+        };
+    swGoSHORTCUt code={
+        for swR in KantGrammar;
+            if *swR.taG == "SHORTCUt";    swRule(*swR);
+        };
+    swGoSTARt code={
+        for swR in KantGrammar;
+            if *swR.taG == "STARt";    swRule(*swR);
+        };
+    swGoSTRINGXp code={
+        for swR in KantGrammar;
+            if *swR.taG == "STRINGXp";    swRule(*swR);
+        };
+    swGoTOPSTATEMENt code={
+        for swR in KantGrammar;
+            if *swR.taG == "TOPSTATEMENt";    swRule(*swR);
+        };
+    swGoXPRESs code={
+        for swR in KantGrammar;
+            if *swR.taG == "XPRESs";    swRule(*swR);
+        };
+    swSrc
+        swMemA=1;
+        swMemB=2;
+    swLR code={
+        for grup in swSrc; attributes
+            cerr "FIRE never":;
+        };
+    swFW code={
+        for bogus swX in swSrc;
+            cerr "FIRE never":;
+        };
+    swDummy code={ swDv = 4; };
+    swSE code={ search Utilities; };
+    swDB code={ debug swLR; };
+    swFq=0;
+    swShow code={
+        swDb := argument =< "BlocK";
+        cerr "FIRE bound block of" argument.taG "isGrouP" swDb.isGrouP:;
+        chainSpans(swDb);
+        };
+    swShowRule code={
+        swTh := argument =< "builtinActoR";
+        swTb := *swTh =< "BlocK";
+        cerr "FIRE bound block of rule" argument.taG "isGrouP" swTb.isGrouP:;
+        chainSpans(swTb);
+        };
+    swTwinShow code={
+        for swR in KantGrammar;
+            if *swR.taG == "SWTWIn";    swShowRule(*swR);
         };
     koAll code={
         koAction(makeInstruct);
@@ -122,28 +252,85 @@ define
         };
     ;
 search KgSwapT KantGrammar Grokking Utilities UnitTests;
-swap();
+swGoXPRESs();
+swGoLOOPRESTRICt();
+swGoFORWORd();
+swGoPRINt();
+swGoCERr();
+swGoCOUt();
+swGoSHORTCUt();
+swGoSTRINGXp();
+swGoSEARCh();
+swGoDEBUg();
+swGoSCOPEXp();
+swGoSCOPEVALUe();
+swGoBLOCk();
+swGoSTARt();
+swGoTOPSTATEMENt();
+swGoINVOKEr();
+swGoOPERATOr();
+swAct(kgBindAll);
+swAct(kgBindAction);
+swAct(kgBindOne);
+swAct(makePrint);
+swAct(makeInstruct);
+swGoEXPRESSIOn();
 koAll();
 cerr "KO TOTAL seen" koSeen "built" koBuilt:;
+cerr "FIRE BEGIN":;
+koAction(swLR);
+koAction(swFW);
+koAction(swSE);
+koAction(swDB);
+it1 = FILe("swFq = 5; cerr \"FIRE top level\" swFq:;");
+cerr "FIRE swFq after FILe" swFq:;
+search reset stack Grokking;
+search KgSwapT Utilities UnitTests;
+swTwinShow();
+swShow(swDummy);
+kgBindAction(swDummy);
+kgBindAll();
+swTwinShow();
+swShow(swDummy);
+cerr "FIRE END":;
 cerr "KO SENTINEL reached the foot":;
 stop();
 
-kgSwapT -- kantGrammar on its own grammar, step 2: XPRESs through pass two, the same chains (SEQ 880, 2026-12-13; Clay's GO 2
-of 10:16, part B; Tony's ruling of 10:16; docs/kantGrammarOwnRecon.md).
+kgSwapT -- kantGrammar on its own grammar, steps 2 and 3: every body through pass two, the same chains (SEQ 880 and 881,
+2026-12-13; Clay's GO 2 and GO 3; Tony's rulings of 10:16 and 10:55; docs/kantGrammarOwnRecon.md).
 
-RULED: a pass-two body is the same as its pass-one self when the chains it BUILDS for other bodies are the same.
+RULED (10:16): a pass-two body is the same as its pass-one self when the chains it BUILDS for other bodies are the same.
+RULED (10:55): none of the bodies passes without having run.
 
-This file is the swapped run. swap() builds XPRESs's own CodE on kantGrammar's STARt (pass two), puts that chain into the
-BlocK the warm-up bound under XPRESs (content, then the method testOP), and prints the bound BlocK before and after. Then
-koAll builds 81 bodies with compileIn on STARt, nothing attached, and prints each chain with chainSpans: kantGrammar's own
-(the 5 helpers, and every rule with a coded action, 35, OPERATOr's body once for each rule that shares it), the 33 bodies
-marked newRoad in incant/utilities and the 8 marked at kantGrammar's foot. The swap lives in this process only: nothing
-on disk changes and incant/kantGrammar still binds the warm-up's XPRESs.
+This file is the swapped run. Each swGo<RULe>() or swAct(action) line near the foot builds one body's own CodE on
+kantGrammar's STARt (pass two) and puts that chain into the BlocK the warm-up bound for it (content, then the method
+testOP), printing the bound BlocK before and after. All 23 bodies are swapped, XPRESs first, the builder's own three
+(makePrint, makeInstruct, EXPRESSIOn) last; a later swap is built by the bodies already swapped. The swap is made
+between statements of this file, when no kantGrammar body is running. It lives in this process only: nothing on disk
+changes and incant/kantGrammar still binds the warm-up's bodies.
 
-pop.sh runs this file twice: as written, and with the one line swap(); taken out (the warm-up's XPRESs). The rows compare
-the two prints whole, and read the new-road call witness (INCANT_NEWROAD_CALLS) to say which XPRESs ran: none in the
-plain run, every one in the swapped run.
+Then koAll builds 82 bodies with compileIn on STARt, nothing attached, and prints each chain with chainSpans:
+kantGrammar's own (5 helpers, 35 rules with a coded action, and SWTWIn, this file's scratch rule), the 33 bodies marked
+newRoad in incant/utilities and the 8 marked at kantGrammar's foot.
 
+Then the firing section (FIRE BEGIN to FIRE END), for the bodies the 82 builds never reach:
+    LOOPRESTRICt    swLR is built: a trailing attributes refuses by name
+    FORWORd         swFW is built: for bogus ... refuses by name
+    SEARCh, DEBUg   swSE and swDB are built
+    TOPSTATEMENt    FILe("...") reads two statements at the top level; the first sets swFq to 5, the second prints it
+    kgBindAction    binds swDummy (its BlocK reads isGrouP 0 before, 1 after)
+    kgBindAll, kgBindOne    kgBindAll() walks KantGrammar and kgBindOne binds SWTWIn, the one rule left unbound
+                    (0 before, 1 after). The search list is reset first, as at kantGrammar's foot: the old road's
+                    compile of a kant body failed for me with KantGrammar in the search list (cause not isolated).
+
+pop.sh runs this file twice: as written, and with the swap lines taken out. The rows compare the two prints whole and
+stdout, and read the new-road call witness (INCANT_NEWROAD_CALLS): none in the plain run; in the swapped run every one
+of the 23 by name (OPERATOr's body under the rules that share it: If, WHILe and the rest).
+
+Run once at SEQ 881 and not pinned (23 runs): one more body swapped per stage, each stage's print the same bytes as the
+plain run's, and the body added at each stage ran in that stage.
 The list of marked bodies is written out by name; a body marked later is not here until it is added.
 Control, run at SEQ 880: with a wrong XPRESs swapped in (one star, xi := *EXPRESSIOn;) 21 of 81 build and the prints
-differ in 48,110 lines, so the comparison does read what XPRESs hands back.
+differ in 48,110 lines, so the comparison does read what a body hands back.
+A name used by two actions of this file must be declared (bear-trap 39): the first draft of the swap shared an
+undeclared swOld between two actions and died at exit 139.
