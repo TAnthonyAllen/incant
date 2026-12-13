@@ -75,6 +75,7 @@ define
     ruleOpOf immediateAction;
     makeDisplay immediateAction=makeDisplay;
     labelSpans immediateAction;
+    chainSpans immediateAction;
     listenTo immediateAction noPrint;
     load immediateAction=loadDirectory noPrint;
     macro immediateAction=processFlags noPrint;

@@ -1,0 +1,58 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(ChainSpansT);
+define
+    chReq owner source result rule;
+    chList
+        chMemA=1;
+        chMemB=2;
+    chX=0;
+    chBody code={
+        chX = chX + 2;
+        chN := copyOf(chList);
+        return chX;
+        };
+    chShow code={
+        chC := chBody =< "CodE";
+        chReq.rule   := KantGrammar["STARt"];
+        chReq.owner  := chBody;
+        chReq.source := *chC;
+        chOk = 0;
+        bodyRefused = 0;
+        if compileIn(chReq);    chOk = 1;
+        chRef = bodyRefused;
+        cerr "CH built" chOk "bodyRefused" chRef:;
+        chOut = chReq.result;
+        cerr "CH CHAIN BEGIN":;
+        chainSpans(chOut);
+        cerr "CH CHAIN END":;
+        cerr "CH SPAN BEGIN":;
+        labelSpans(chOut);
+        cerr "CH SPAN END":;
+        };
+    ;
+search ChainSpansT KantGrammar Grokking Utilities UnitTests;
+chShow();
+cerr "CH SENTINEL reached the foot":;
+stop();
+
+chainSpansT -- the chain printer (SEQ 879, 2026-12-13; Clay's GO 2 of 10:16, part A; docs/kantGrammarOwnRecon.md, step 2).
+
+chainSpans prints a built chain's own nodes and nothing else, so two builds of one body can be compared line for line.
+It NAMES and does not walk: an Operators entry (op), any other registry's own entry (entry), an action's local (local).
+None of the three prints a value: what an operator's entry holds is setup data (assignTier, irCOUNT and the like), what a
+registered field or a local holds is run state. A chain's own node (an instruct, a literal, a mint) prints as labelSpans
+prints it.
+
+chBody is built on kantGrammar's STARt and never attached or run. It is printed twice, by chainSpans and by labelSpans,
+so each row that says "not printed" has its sibling that says labelSpans does print it: the operator's own members, and
+chList's two members (chList is a registered field that holds a list and is an operand of the call).
+The rows are in pop.sh.

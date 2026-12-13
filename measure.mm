@@ -202,6 +202,50 @@ GroupItem 	*canon = 0;
 	return canon;
 }
 
+// chainSpans print a built chain as CHAIN <depth> <tag>, one line per node, the chain's own nodes only -- an Operators entry, any other registry's own entry and an action's local are NAMED and not walked, and print no value: what they hold is setup data or run state, never the chain (Clay's GO 2 of 2026-12-13; H3). A chain's own node prints its span or text as labelSpans does; no addresses
+extern "C" GroupItem *chainSpans(GroupItem *field)
+{
+	
+	struct CS {
+	static const char *stopAt(GroupItem *n)
+	{
+	GroupItem *reg = n->groupBody->registry;
+	if ( reg && reg == GroupControl::groupController->groupRules->opFields ) return "(op)";
+	if ( reg && n->groupBody->tag )
+	{
+	GroupItem *own = reg->get(n->groupBody->tag);
+	if ( own && own->groupBody == n->groupBody ) return "(entry)";
+	}
+	if ( n->groupBody->flags.isLocal || n->groupBody->flags.isArgument ) return "(local)";
+	return 0;
+	}
+	static void walk(GroupItem *n, int d)
+	{
+	if ( !n ) return;
+	const char *tag = n->groupBody->tag ? n->groupBody->tag : "(untagged)";
+	const char *stop = d > 1 ? stopAt(n) : 0;
+	if ( stop ) { ::fprintf(stderr,"CHAIN %d %s %s\n",d,tag,stop); return; }
+	if ( isTOKEN(n->groupBody->flags.data) && n->getText() )
+	::fprintf(stderr,"CHAIN %d %s [%.*s]\n",d,tag,(int)n->getCount(),n->getText());
+	else if ( n->groupBody->flags.data && !isGROUP(n->groupBody->flags.data) && n->getText() )
+	::fprintf(stderr,"CHAIN %d %s [%s]\n",d,tag,n->getText());
+	else
+	::fprintf(stderr,"CHAIN %d %s\n",d,tag);
+	if ( n->groupBody->groupList )
+	for ( GroupItem *c = n->groupBody->groupList->firstInList; c; c = c->nextInParent )
+	walk(c,d + 1);
+	}
+	};
+	GroupItem *n = field;
+	int hops = 0;
+	while ( n && isGROUP(n->groupBody->flags.data) && !n->groupBody->groupList && hops++ < 8 ) n = n->getGroup();
+	if ( !n ) ::fprintf(stderr,"CHAIN (none)\n");
+	else      CS::walk(n,1);
+	::fflush(stderr);
+	
+	return GroupControl::groupController->groupRules->trueResult;
+}
+
 /*  SAME MUST EQUAL BINDS, and the row asserts a NON-ZERO total too, because 0 of 0
     is agreement between two absences. ⚠ It reads the counters through
     GroupControl::groupController->groupRules -- a class member, NOT a file static,
