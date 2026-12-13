@@ -144,3 +144,88 @@ these bodies; `kantJitter`'s own bodies (not in the order).
 - **Not measured, as before:** whether a body built on kantGrammar makes the same chain as its old-road build. That is
   step 2. Nothing is wired: the bodies that run are still the warm-up's, built on incant/grammar.
 
+
+## Step 2, one body through pass two: read-only (SEQ 878, assigned by Clod, 2026-12-13)
+
+Clay's GO 1 of 2026-12-13 10:04 (Tony's yes). Nothing built, nothing wired, nothing swapped in; trunk's code is
+unchanged. Measured in kant with scratch probes, the fleet binary at seal 603, a bare build.
+
+**In one line:** the two builds of XPRESs are not the same chain and cannot be: each road builds its own form. Statement
+for statement they hold the same operators and the same operands in the same order.
+
+### The body: XPRESs
+
+Four code lines, the fewest of the seven with LOOPRESTRICt and kgBindAll. Picked over those two because it has no print
+(the two roads build a print in very different ways), calls no helper, was not touched by the respells, and runs for
+every expression statement of every new-road body, so when it is swapped it is the body with the most use.
+
+    :actionLabel EXPRESSIOn;
+    xi := **EXPRESSIOn;
+    *actionLabel := *xi;
+    return  *actionLabel;
+
+### How it was read
+
+(a) Pass one: the BlocK the warm-up attached under XPRESs's builtinActoR, printed with `labelSpans`; its expressions
+are held, not listed, so their trees were read with the accumulator's own trace (`INCANT_ACCUM_TRACE=1`, the ACCUM TREE
+lines). (b) Pass two: XPRESs's CodE handed to `compileIn` with `rule := KantGrammar["STARt"]`, as `kgOwnT` does
+(`compileIn` 1, `bodyRefused` 0), the result printed with `labelSpans` and never attached. LOOPRESTRICt was printed the
+same way as a second look; it reads the same story and is not written up.
+
+### The two, side by side
+
+| statement | pass one (old road) | pass two (new road) |
+|---|---|---|
+| wrapper | BlocK, one StatemenT per statement | BlocK holding `seq` and `blockStmts`, one instruct per statement |
+| `:actionLabel EXPRESSIOn;` | StatemenT > scopeList (actionLabel, EXPRESSIOn) | instruct: `runRule`, SCOPEXp > scopeList (actionLabel, EXPRESSIOn) |
+| `xi := **EXPRESSIOn;` | ExpressioN holding acA: xi, `:=`, acU (`*`, acU (`*`, EXPRESSIOn)) | instruct [4]: `:=`, xi, instruct (deref, instruct (deref, EXPRESSIOn)) |
+| `*actionLabel := *xi;` | ExpressioN holding acA: acU (`*`, actionLabel), `:=`, acU (`*`, xi) | instruct [4]: `:=`, instruct (deref, actionLabel), instruct (deref, xi) |
+| `return *actionLabel;` | StatemenT > BrancheS, ExpressioN holding acU (`*`, actionLabel) | instruct: `returnValue`, opArms > instruct (deref, actionLabel) |
+
+### Every difference, and whether it changes what the body does
+
+1. **The form.** Old road: operand, operator, operand, in tier nodes (acA an assign, acU a prefix), each run by its
+   tier's executor. New road: operator first, then its operands, every node an instruct run by testOP. This is the
+   two roads themselves. By reading it changes nothing: same operator, same operands, same order, in all three
+   expressions.
+2. **The star.** Old road: the Operators entry `*` in a prefix seat. New road: the entry `deref`. Both end in opDeref
+   (`deref unary ruleMethod=opDeref` in incant/setup; the old road's prefix star, by reading). No change expected.
+3. **The scope statement.** Old road: the statement itself. New road: a `runRule` instruct over a mint of the
+   statement's label, which runs the same C++ scope method when the chain runs (kantGrammar's SCOPEXp, bridgeRun). The
+   same method on the same list; when it runs is the same place in the body.
+4. **The return.** Old road: a branch statement and its expression. New road: `returnValue` over its one arm. The 39
+   marked bodies return this way today, but none of them is a RULE's action: a rule's action returning through
+   `returnValue` has never run. This is the difference I would watch first.
+5. **The number 4 on the two assign instructs.** EXPRESSIOn writes the tier number into an instruct it parks
+   (`kgInst = kind;`, 4 is assign). It is on every new-road assign already. Not a difference in what runs.
+6. **The wrapper** (`seq`, `blockStmts`). The new road's body is one seq instruct; `compileIn` binds its BlocK to testOP.
+   As for every marked body.
+
+Counted as noise: the lines `labelSpans` prints under an operator (assignTier, irCOUNT and the like). They are the
+Operators entry's own members in incant/setup, the same entry on both roads, not part of the chain. No addresses print.
+
+**NOT RUN.** Every "no change" above is by reading. Running the pass-two XPRESs means putting it where the warm-up's
+sits, which is the swap this order leaves out. Two scratch tries at a twin rule (the same four lines on a rule of
+another name, one bound from each road, both driven on `twX = 7 + 2;`) did not get as far as running either twin's
+action, so they say nothing and are not evidence.
+
+**No fixture row.** `labelSpans` walks into each operator's entry, so a pin of the pass-two tree would move whenever
+incant/setup's operator attributes do. A row waits for a printer that stops at an operator (below).
+
+### What "same chain" should mean (proposed, not ruled)
+
+A pass-one body and a pass-two body will never print alike, for any of the 23. So the comparison has to be one of:
+
+- **A. Same work.** A pass-two body is the same as its pass-one self when the chains IT BUILDS for other bodies are the
+  same. For XPRESs: build the 39 marked bodies (and kantGrammar's own 23) once with the warm-up's XPRESs and once with
+  the pass-two XPRESs in its place, in a scratch process, and compare the printed chains, which are both new-road chains
+  and can match line for line. This is step 2 of the picture as first written ("same chains built for the 39").
+  It needs the swap, in a scratch process only.
+- **B. Same again.** Pass two read by pass two prints the same as pass two read by pass one. Both are new-road chains.
+  This is step 4, the proof; it cannot be done for one body alone until that body is swapped.
+- **C. Same statements.** The table above, done by a script for all 23: per statement, the operators and operands in
+  order, each road's form flattened to one line. It never runs anything, so it cannot see difference 4.
+
+My call: A, one body at a time, XPRESs first, in a scratch process; C is cheap and worth having beside it but is not
+proof. Both want one small thing first: a chain printer that stops at an operator entry, so the print holds only the
+chain. That printer is tok (a sibling of labelSpans in measure.twk), so it is a build and needs its own order.
