@@ -1047,6 +1047,23 @@ _ofeq "kgOwnT KO-4 no body names the old working fields: live lines of kantGramm
 fi
 
 #  ============================================================================
+#  ⚑ chainSpansT -- SEQ 879 (2026-12-13; Clay's GO 2 of 10:16, part A; docs/kantGrammarOwnRecon.md step 2): THE CHAIN PRINTER. chainSpans prints a
+#  built chain's own nodes only: an Operators entry (op), another registry's own entry (entry) and an action's local (local) are named, not
+#  walked, and print no value. One small body built on kantGrammar's STARt, never run, printed by chainSpans and by labelSpans: every row that
+#  says "not printed" carries the count labelSpans prints beside it (H4's non-zero sibling).
+#  H7 (run SEQ 879): on trunk's binary chainSpans is no command; CH-0 reads [4 1 1] and CH-1 to CH-3 read empty or 0 on the chain side, all red.
+_chF=$(ip chainSpansT)
+if [ -f "$_chF" ]; then
+perl -e 'alarm 60; exec @ARGV' "$B" "$_chF" > "$T/ch.o" 2> "$T/ch.e"; _chx=$?
+sed -n '/^CH CHAIN BEGIN/,/^CH CHAIN END/p' "$T/ch.e" | grep '^CHAIN ' > "$T/ch.chain"
+sed -n '/^CH SPAN BEGIN/,/^CH SPAN END/p' "$T/ch.e" | grep '^SPAN ' > "$T/ch.span"
+_ofeq "chainSpansT CH-0 exit / sentinel / the body built, nothing refused" "$_chx $(grep -c '^CH SENTINEL reached the foot' "$T/ch.e") $(grep -c '^CH built 1 bodyRefused 0' "$T/ch.e")" "0 1 1"
+_ofeq "chainSpansT CH-1 the whole chain, line for line" "$(sed 's/^CHAIN //' "$T/ch.chain" | tr '\n' '|')" "1 BlocK|2 seq (op)|2 blockStmts|3 instruct [4]|4 = (op)|4 chX (entry)|4 instruct|5 + (op)|5 chX (entry)|5 TOKEn [2]|3 instruct [4]|4 := (op)|4 chN (local)|4 instruct|5 call (op)|5 copyOf (entry)|5 chList (entry)|3 instruct|4 returnValue (op)|4 opArms|5 chX (entry)|"
+_ofeq "chainSpansT CH-2 an operator's own members (assignTier, irCOUNT): chainSpans prints none / labelSpans prints them" "$(grep -cE ' (assignTier|irCOUNT)' "$T/ch.chain") $(grep -cE ' (assignTier|irCOUNT)' "$T/ch.span")" "0 5"
+_ofeq "chainSpansT CH-3 a registered field's list and value (chList's two members, chX's 0): chainSpans prints none / labelSpans prints them" "$(grep -cE ' chMem[AB]| chX \[' "$T/ch.chain") $(grep -cE ' chMem[AB]| chX \[' "$T/ch.span")" "0 5"
+fi
+
+#  ============================================================================
 #  ⚑ exitStatus -- SEQ 868 (Tony's rulings of 2026-12-11 10:28 to 10:31; docs/exitStatusRecon.md), stroke 1 of 2: A RUN THAT ENDS ABANDONED EXITS 3.
 #  0 is a clean run, 2 could not open the file (unchanged), 3 the run was abandoned part way. STROKE 2 (SEQ 875, Tony's order of 2026-12-12
 #  15:23): a run that reaches its end with a refusal anywhere in it exits 4, at stop() (EX-3) and at the file's end (EX-6); abandoned wins

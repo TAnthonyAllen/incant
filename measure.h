@@ -20,6 +20,7 @@ extern "C" GroupItem *auditRStuff(GroupItem *argument);
 extern "C" int auditSpurious(GroupItem *registry);
 extern "C" GroupItem *branchKindOf(GroupItem *argument);
 extern "C" GroupItem *canonOf(GroupItem *argument);
+extern "C" GroupItem *chainSpans(GroupItem *field);
 extern "C" GroupItem *chanReport(GroupItem *input);
 extern "C" void includeGroupList(GroupItem *field);
 extern "C" GroupItem *labelSpans(GroupItem *field);
