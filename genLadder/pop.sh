@@ -1064,6 +1064,27 @@ _ofeq "chainSpansT CH-3 a registered field's list and value (chList's two member
 fi
 
 #  ============================================================================
+#  ⚑ kgSwapT -- SEQ 880 (2026-12-13; Clay's GO 2 of 10:16, part B; Tony's ruling of 10:16: a pass-two body is the same as its pass-one self when
+#  the chains it BUILDS for other bodies are the same; docs/kantGrammarOwnRecon.md step 2). XPRESs built on kantGrammar and put in the warm-up's
+#  place, IN THIS PROCESS ONLY, then 81 bodies built and printed with chainSpans; the same file run again with the swap line out.
+#  H7 (run SEQ 880): with a wrong XPRESs swapped in (xi := *EXPRESSIOn;) 21 of 81 build and the prints differ in 48,110 lines.
+_ksF=$(ip kgSwapT)
+if [ -f "$_ksF" ]; then
+grep -v '^swap();$' "$_ksF" > "$T/ksA.k"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/ksA.k" > "$T/ksA.o" 2> "$T/ksA.e"; _ksax=$?
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$_ksF" > "$T/ksB.o" 2> "$T/ksB.e"; _ksbx=$?
+grep -v '^NEWROADCALL' "$T/ksA.e" > "$T/ksA.c"
+awk '/^SW before/{s=1} /^SW end/{s=0; next} !s' "$T/ksB.e" | grep -v '^NEWROADCALL' > "$T/ksB.c"
+_ksRun () { echo "$1 $(grep -c '^KO SENTINEL reached the foot' "$2") $(sed -n 's/^KO TOTAL seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$2")"; }
+_ofeq "kgSwapT KS-1 the plain run: exit / sentinel / bodies seen, built" "$(_ksRun $_ksax "$T/ksA.e")" "0 1 81 81"
+_ofeq "kgSwapT KS-2 the swapped run: exit / sentinel / bodies seen, built" "$(_ksRun $_ksbx "$T/ksB.e")" "0 1 81 81"
+_ofeq "kgSwapT KS-3 which XPRESs ran, by the new-road call witness: the plain run none / the swapped run some" "$(grep -c '^NEWROADCALL XPRESs' "$T/ksA.e") $([ "$(grep -c '^NEWROADCALL XPRESs' "$T/ksB.e")" -gt 1000 ] && echo over1000)" "0 over1000"
+_ofeq "kgSwapT KS-4 the swap took: the bound BlocK is statements before (StatemenT lines) / instructs after (instruct lines, returnValue)" "$(awk '/^SW before/,/^SW pass two/' "$T/ksB.e" | grep -c '^CHAIN . StatemenT') $(awk '/^SW after/,/^SW end/' "$T/ksB.e" | grep -c '^CHAIN . instruct') $(awk '/^SW after/,/^SW end/' "$T/ksB.e" | grep -c '^CHAIN . returnValue (op)')" "4 9 1"
+_ofeq "kgSwapT KS-5 THE SAME CHAINS: the two prints, whole, are the same bytes / and not empty (over 30,000 chain lines)" "$(cmp -s "$T/ksA.c" "$T/ksB.c" && echo same) $([ "$(grep -c '^CHAIN ' "$T/ksA.c")" -gt 30000 ] && echo over30000)" "same over30000"
+_ofeq "kgSwapT KS-6 XPRESs's return landed: lines saying a rule 'ran off its end' in the swapped run" "$(grep -c 'ran off its end' "$T/ksB.e")" "0"
+fi
+
+#  ============================================================================
 #  ⚑ exitStatus -- SEQ 868 (Tony's rulings of 2026-12-11 10:28 to 10:31; docs/exitStatusRecon.md), stroke 1 of 2: A RUN THAT ENDS ABANDONED EXITS 3.
 #  0 is a clean run, 2 could not open the file (unchanged), 3 the run was abandoned part way. STROKE 2 (SEQ 875, Tony's order of 2026-12-12
 #  15:23): a run that reaches its end with a refusal anywhere in it exits 4, at stop() (EX-3) and at the file's end (EX-6); abandoned wins

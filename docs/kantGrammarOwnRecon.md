@@ -229,3 +229,71 @@ A pass-one body and a pass-two body will never print alike, for any of the 23. S
 My call: A, one body at a time, XPRESs first, in a scratch process; C is cheap and worth having beside it but is not
 proof. Both want one small thing first: a chain printer that stops at an operator entry, so the print holds only the
 chain. That printer is tok (a sibling of labelSpans in measure.twk), so it is a build and needs its own order.
+
+## Step 2 continued: "same chain" ruled, and XPRESs through pass two (SEQ 879 and 880, 2026-12-13)
+
+**RULED (Tony, 2026-12-13 10:16):** a pass-two body is the same as its pass-one self when the chains IT BUILDS for other
+bodies are the same. The comparison of the two roads above (SEQ 878) was the wrong question; it stays as a record of
+what each road builds.
+
+**The printer (SEQ 879, bought, seal 604).** `chainSpans(x)` prints a built chain's own nodes only: an Operators entry
+(op), any other registry's own entry (entry) and an action's local (local) are named, not walked, and print no value.
+Fixture `incant/pop/chainSpansT`.
+
+**In one line:** with the pass-two XPRESs in the warm-up's place, in a scratch process, all 81 bodies build the same
+chains, byte for byte.
+
+### What was run (kant; trunk at seal 604, a bare build; `incant/pop/kgSwapT`)
+
+One file, run twice. The swapped run builds XPRESs's own CodE on kantGrammar's STARt and puts that chain into the BlocK
+the warm-up bound under XPRESs (its content, then the method testOP). The plain run leaves the warm-up's. Each run then
+builds 81 bodies with `compileIn` on STARt, attaches nothing, and prints every chain with `chainSpans`:
+
+- kantGrammar's own: the 5 helpers and the 35 rules with a coded action (the 23 bodies, OPERATOr's once for each rule
+  that shares it), 40;
+- the marked bodies: 33 marked `newRoad` in incant/utilities and the 8 marked at kantGrammar's foot, 41. (The plan's
+  count is 39 and showNow; the files hold 41 marks today. The difference was not chased.)
+
+Nothing on disk is swapped: incant/kantGrammar still binds the warm-up's XPRESs.
+
+### The result
+
+| | plain run | swapped run |
+|---|---|---|
+| bodies seen / built | 81 / 81 | 81 / 81 |
+| exit | 0 | 0 |
+| XPRESs run from a new-road chain (the call witness) | 0 times | 1,677 times |
+| the print | 37,146 lines, 36,766 of them chain lines | the same bytes |
+
+**Differences: none.** Noise taken out before comparing, and why: the witness's own NEWROADCALL lines (they are the
+measurement of which XPRESs ran), and the swapped run's section that prints XPRESs's bound BlocK before and after (the
+plain run has no such section). Nothing else was filtered; stdout is the same too.
+
+**The return.** XPRESs's `return *actionLabel;` is a `returnValue` instruct in a RULE's action, which had never run.
+It ran, 1,677 times. Each time it handed back the rule's label holding the expression's instruct: no fire was refused
+as "the rule ran off its end" (0 lines), and every expression statement in the 81 bodies reached its place in its
+body's chain exactly as with the warm-up's XPRESs.
+
+**Control, run:** a wrong XPRESs swapped in the same way (one star, `xi := *EXPRESSIOn;`) builds 21 of 81 and the print
+differs in 48,110 lines. So the comparison does read what XPRESs hands back.
+
+**Pinned:** pop.sh, kgSwapT KS-1 to KS-6.
+
+**Not measured:** XPRESs built by a pass-two XPRESs (pass two read by pass two, step 4); any body but XPRESs; a show
+with the swapped XPRESs (the PDF); the swap made at kantGrammar's foot, where it would live. The 81 chains are built
+and printed, never run.
+
+### Step 3, proposed, not ruled
+
+The other 22 the same way, in the same file: a list of bodies to swap, one more each time, the print compared with the
+plain run's after each. Order, smallest first and the builder's own three last: LOOPRESTRICt, FORWORd, then the small
+rule actions (PRINt, CERr, COUt, SHORTCUt, STRINGXp, SEARCh, DEBUg, SCOPEXp, SCOPEVALUe, BLOCk, STARt), TOPSTATEMENt,
+INVOKEr, OPERATOr, the kgBind three, then makePrint, makeInstruct, EXPRESSIOn. Three things to settle as it goes:
+
+1. A body that the 81 builds never fire (LOOPRESTRICt and FORWORd only refuse; TOPSTATEMENt runs at a file's top level;
+   the kgBind three run once at the foot) passes the comparison without having run. Each needs a row that fires it.
+   The call witness says which ran.
+2. makeInstruct, makePrint and EXPRESSIOn are in use while the swap itself builds. The swap puts new content into a
+   BlocK that may be running.
+3. Still a scratch process. Where pass two lives in kantGrammar, how it is switched on, and what a body that fails in
+   pass two does are the picture's open questions and want rulings before anything is swapped on trunk.
