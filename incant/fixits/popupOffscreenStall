@@ -53,6 +53,23 @@ tutorialTestContent form:=tutorialTestPage, and tutorialTestPage is bound to tut
 the picker now holds the menu by popup:=; popupAttrT's pqPop is not reachable from the form that carries it.
 Whether copyDeep should refuse a loop by name is a design question, not answered here.
 
+THE SECOND CASE, CHATI'S OWN SHAPE (added 2026-12-13, GO 4; her bar notes of 2026-12-12 and 2026-12-13).
+Run it by itself, since the first case never returns:   incant incant/fixitParts/popupStallWindowCase
+Its form is incant/fixitParts/popupStallWindow: the menu is a separate window, width=255 height=184, modal=1, held by
+the picker's popup:=; no tutorialTestPage holder and no field holding the page (the details form is held directly);
+the driver runs tutorialOpenTests() before the click, and clicks the picker at (100,95). Clod's rebuild from her
+words, not her file (her snapshot was overwritten). Measured 2026-12-13 on trunk at seal 605:
+  - stdout carries her trace line for line: windowClick tutorialTests at (100,95): tutorialTestPicker / selected /
+    opened popup tutorialTestMenu / popup ... each none at 209 237 / belongs to tutorialTests, no resize / is modal.
+  - stderr's last line is hers: windowOffscreen: a window 255 x 184, not shown. No refusal prints. PW-2 never prints.
+  - The run ends at exit 139 with the same stack as the first case: copyDeep calling itself at GroupRules.mm:2625
+    until the stack is used up, the fault in the collector clearing stack inside gcEngine's operator new.
+So a full-sized popup window and a 0 by 0 one end the same way: the 0x0 refusal of the first case is beside the
+point, and the form holder is not the loop (this case has none). Under a short alarm the long recursion reads as a
+stall, which fits her report; that hers and this one are the same fault is likely, NOT proven (her file is gone).
+NOT measured: the case with modal taken off (she says it stalled the same); which link closes the loop.
+  Taken: PW-2 and PW-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PW-1.
+
 NEXT: OPEN. What would generate an answer: stop in copyDeep at depth 50 and print the tags of the last eight
 fields on the stack; the repeating run of names is the loop.
   Taken: PS-2 and PS-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PS-1.

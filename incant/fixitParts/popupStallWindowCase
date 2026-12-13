@@ -1,0 +1,26 @@
+Start();
+windows = 2;
+include(styles);
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    tutorialWindowFile File='incant/fixitParts/popupStallWindow';
+    ;
+search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+include(tutorialWindowFile);
+register(PopupStallWindow);
+define
+    pwOnPicker form:=tutorialTests px=100 py=95;
+    pwInOption form:=tutorialTestMenu px=100 py=50;
+    ;
+search PopupStallWindow FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+cerr "PW-0 opening the tests as Chati's driver did (tutorialOpenTests)":;
+tutorialOpenTests();
+cerr "PW-1 the tests are open; clicking the picker at (100,95)":;
+windowClick(pwOnPicker);
+cerr "PW-2 the click on the picker returned":;
+windowClick(pwInOption);
+cerr "PW-3 the click on an option returned":;
+cerr "SENTINEL popupStallWindow reached the foot":;
+stop();

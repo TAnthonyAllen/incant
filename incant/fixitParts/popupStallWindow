@@ -1,0 +1,107 @@
+/*
+    popupOffscreenStall, the second case: Chati's own shape as she described it at the bar (2026-12-12).
+    The menu is a separate window, width=255 height=184, held by the picker's popup:=. There is no
+    page holder and no field holding the page. Clod's rebuild from her words, not her file.
+*/
+register(FORMs);
+define
+    lessonCodeFont family="Menlo" size=11;
+    tutorialOpenTests code={
+        tutorialReadTest(tutorialDefaultTest);
+        tutorialCloseMenu();
+        };
+    ;
+
+register(dESCRIPTIONs);
+define
+    anotherTest="Reads the shared maximus fixture, prints it, then prints maximus + 3.";
+    ifTest="Walks the three members of aGroup.";
+    formatTest="Prints the same line with different spacing.";
+    testUnary="Starts grup at zero and shows the value after ++grup.";
+    ;
+
+register(FORMs);
+define
+    // Each menu option names a curated no-argument action. Add a call description
+    // when the browser takes on tests that need arguments or fixture setup.
+    tutorialDefaultTest testName="anotherTest";
+    tutorialMenuOpen=0;
+    tutorialPrintBuffer buffer;
+    tutorialSelectedTest;
+    tutorialReadTest code={
+        tutName = string $argument["testName"]$;
+        tutorialSelectedTest := UnitTests[tutName];
+        tutCode := *tutorialSelectedTest["CodE"];
+        tutSource = string $*tutCode$;
+        tutNotes := dESCRIPTIONs[tutName];
+        tutTitle = string $tutName "()"$;
+        tutPane := tutorialTestDetails;
+        tutChoices := tutorialTests["tutorialTestChoices"];
+        tutMenuField := *tutChoices["tutorialTestPicker"];
+        tutMenuLabel = string tutName "▾";
+        tutHeadingField := *tutPane["tutorialTestTitle"];
+        tutNotesField := *tutPane["tutorialTestNotes"];
+        tutCodeField := *tutPane["tutorialTestCode"];
+        tutOutputField := *tutPane["tutorialTestOutput"];
+        *tutMenuField = tutMenuLabel.texT;
+        *tutHeadingField = tutTitle.texT;
+        *tutNotesField = *tutNotes.texT;
+        *tutCodeField = tutSource.texT;
+        *tutOutputField = "Click Run test to see what this action prints.";
+        };
+    tutorialChooseTest code={
+        tutorialReadTest(argument);
+        tutorialCloseMenu();
+        };
+    tutorialCloseMenu code={
+        tutorialMenuOpen = 0;
+        show(tutorialTests);
+        };
+    tutorialToggleMenu code={
+        if tutorialMenuOpen == 1;
+            tutorialCloseMenu();
+            return;
+        tutorialMenuOpen = 1;
+        show(tutorialTests);
+        };
+    tutorialRunTest code={
+        if !tutorialSelectedTest.isGrouP; return;
+        printTO(tutorialPrintBuffer);
+        *tutorialSelectedTest();
+        printTO(0);
+        tutOutput = string $tutorialPrintBuffer$;
+        tutPane := tutorialTestDetails;
+        tutOutputField := *tutPane["tutorialTestOutput"];
+        *tutOutputField = tutOutput.texT;
+        tutorialCloseMenu();
+        };
+    ;
+
+define
+    tutorialTestMenu window width=255 height=184 down gap=4 modal=1
+        openAnotherTest="anotherTest · Arithmetic" testName="anotherTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openIfTest="ifTest · Branching" testName="ifTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openFormatTest="formatTest · Formatting" testName="formatTest" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        openUnaryTest="testUnary · Increment" testName="testUnary" text width=255 height=31 align=center valign=center fill:=white border strokeColor:=gray rounded onClick:=tutorialChooseTest;
+        tutorialMenuCancel="Cancel" text width=255 height=31 align=center valign=center onClick:=tutorialCloseMenu;
+    ;
+
+define
+    tutorialTestDetails down gap=6
+        tutorialTestTitle="Choose a test" text height=29 font:=headerFont color:=blue valign=center;
+        tutorialTestNotes="Choose a test to see what it does." text height=48;
+        tutorialTestSourceHeading="Action body from UnitTests" text height=24 font:=headerFont color:=blue;
+        tutorialTestCode=" " text height=242 font:=lessonCodeFont fill:=white border strokeColor:=gray rounded;
+        tutorialTestOutputHeading="Printed output" text height=24 font:=headerFont color:=blue;
+        tutorialTestOutput=" " text height=116 font:=lessonCodeFont fill:=white border strokeColor:=gray rounded;
+    ;
+
+define
+    tutorialTests window x=185 y=125 width=1020 height=668 margin=24 gap=10 down fill:=paleGray font:=normalFont color:=black title="Incant UnitTests"
+        tutorialTestsTitle="Unit tests" text height=44 font:=titleFont color:=blue valign=center bottomBorder strokeColor:=blue;
+        tutorialTestChoices across height=34 gap=8
+            tutorialTestPicker="Choose a test ▾" text width=255 align=center valign=center fill:=white border strokeColor:=blue rounded popup:=tutorialTestMenu;
+            tutorialTestSpacer;
+            tutorialTestRun="Run test" text width=130 align=center valign=center fill:=lightGreen border strokeColor:=green rounded onClick:=tutorialRunTest;
+        tutorialTestContent form:=tutorialTestDetails;
+    ;
