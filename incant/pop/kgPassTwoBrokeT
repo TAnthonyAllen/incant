@@ -10,6 +10,9 @@ define
 search KgPassTwoBrokeT Utilities;
 bkDB();
 bkOK();
+cerr "BK second include begins":;
+include(kantPassTwo);
+cerr "BK second include ends":;
 cerr "BK SENTINEL":;
 stop();
 
@@ -25,3 +28,5 @@ pop.sh runs this file three ways, none of them in the tree's own incant/:
     on a scratch copy of incant/setup   whose fILEs entry names a file that is not there: the include at kantGrammar's
                                         foot ends the run, exit 2, by the engine's own could-not-open line.
 bkOK is the sibling that shows the other bodies went on working.
+The second include(kantPassTwo); is the guard's row: the file leaves at its first line, so nothing is built between
+the two markers (the witness reads no line there; a swap would print hundreds).

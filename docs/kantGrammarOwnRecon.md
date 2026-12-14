@@ -396,3 +396,73 @@ workaround was needed and none was made.
 A show with the 23 swapped (the PDF, the 39 run and not only built); the kant jitter on the swapped bodies; pass two
 read by a fully pass-two kantGrammar from a clean start (step 4: here the first swaps are built by pass-one bodies);
 the swap at kantGrammar's foot itself; timing (what pass two adds to start-up).
+
+## Step 4, pass two on trunk behind a switch: built on branch kg-pass-two (SEQ 883, assigned by Clod, 2026-12-14), not bought
+
+Clay's GO 1 of 2026-12-14 09:55; Tony's three rulings of 09:52 (pass two in its own file, run at kantGrammar's foot after
+the warm-up; one switch, off by default; a failing body is refused by name and keeps its pass-one chain). kant only:
+no C++, no rebuild, canary 504.
+
+**In one line:** with the switch on, from a clean start, all 23 bodies are swapped at kantGrammar's foot, and built
+again by that grammar they print the same chains, byte for byte, as before and as step 3's last stage.
+
+### What was built
+
+- **`incant/kantPassTwo`** (66 live lines): `kpRule` and `kpAct` are step 3's swap (the body's own CodE built on STARt,
+  the chain's content put into the BlocK the warm-up bound, then the method testOP); `kpAll` names the 23 in step 3's
+  order. It guards itself by its mark in `loadedFiles`. Its actions live in Utilities and are read on incant/grammar.
+- **The switch:** pROPERTIEs' `kgPassTwo`, 0 as shipped (incant/setup). Set `kgPassTwo = 1;` before utilities loads, as
+  kantJit is set. One line at kantGrammar's foot, after `kgBindAll();`: `if kgPassTwo == 1;   include(kantPassTwo);`.
+- **kgBindAction's guard** (step 3 (c)): it leaves an action that already carries a BlocK alone, as kgBindOne leaves a
+  bound rule. Four lines. The swap never calls it.
+
+### What was measured (the fleet binary, a bare build)
+
+| | reads |
+|---|---|
+| the 23, four prints each (bound and fresh, before and after a second swap built wholly by pass-two bodies) | the same bytes, all 23 (P2-2) |
+| the same against step 3's last stage (kgSwapT's swapped run) | the same bytes, all 23, kgSwapT's scratch rule SWTWIn taken out of its side (P2-3) |
+| step 3's whole comparison with the swap made by the foot (82 bodies) | the same print but for 105 lines: the pass-two file's own five names where a chain lists Utilities' entries (P2-6) |
+| every one of the 23 ran from its new-road chain | 23 of 23 by name (P2-5); switch off, none (KS-4) |
+| show(firstLight), switch on, both shapes | the PDF the same bytes as with the switch off (formsPop, montyPassTwoT, montyPassTwoStartT) |
+| a body broken on purpose (DEBUg's list line put back, a scratch copy) | `REFUSED DEBUg -- its body did not build on kantGrammar in pass two; it keeps the chain pass one built`; DEBUg runs from pass one, the rest from pass two, the run goes on, exit 4 (P2-8) |
+| a second include of the file | builds nothing (P2-10) |
+| the warm-up taken out, switch on | 23 refusals by name ("pass one bound no chain for it"), exit 4; it was exit 139 before the guard |
+| start-up, `Start(); include(utilities); stop();`, best of 9 | 61 ms off, 89 ms on |
+| H7, the file's `kpAll();` line out | P2-4 reads 0 witness lines in round 1; P2-5 reads 0 of 23 |
+
+### The fleet
+
+Switch off: pop.sh 4523 green (4511 and the 12 new rows), the bank's 63 red by name; ladder passed; formsPop 825
+(822 and 3) with F-149; printPop passed; ddPop, decodePop and frontier as their captures.
+
+Switch on (the default flipped in incant/setup for one run, then put back): 4459 green. 64 rows read red that are
+green or differently red with it off, and one banked-red row reads green. A report, not a pin:
+
+| rows | what | why |
+|---|---|---|
+| 44 | ruleDoorT 9, ruleExprT 8, ruleForT 12, ruleIfT 15: the "jitter rule walk" line | the rule door (C++) prints no walk line for a swapped body. What the rules answer did not move. Not in this stroke. |
+| 1 | termCountT jitted, banked red | red both ways; its md5 differs |
+| 10 | defineNotEndedT 9, iterOpT IO-8 | **exit 139.** A star handed nothing: testOP calls opDeref with a null. The old road refuses the same statement by name. It is the new road's fault, not pass two's: a plain newRoad body does it with the switch off (fixit newRoadStarOnNothingCrash). |
+| 3 | sentinelT ST-2 (2), warmupT's ST-2 row | opRem's refusal needs the shared scratch field never written. It moves the same way with the switch OFF once any new-road body has run arithmetic (measured: reads 12). The warm-up's old caution. |
+| 2 | warmupT WU-4, WU-H7 | the control takes the warm-up out; with the switch on pass two then refuses all 23 by name |
+| 2 | kgSwapT KS-4, kgPassTwoT P2-6 | they are the switch-off siblings: their plain run is no longer plain |
+| 2 | baselineTestsNew "runs" (exit 0, pinned 4), the newRoad-refused foot row | **BN-4, banked red, reads GREEN:** after parser(Start) a marked body builds, because kantGrammar's own actions are already chains. The refusal the two rows pin is gone. |
+
+### Not as the ruling's letter, for Tony's word
+
+- **The file missing.** R2 asks for a refusal by name and, by its example, a run that goes on. What happens: the include
+  ends the run, exit 2, with the engine's line `getFile: could not open file: incant/kantPassTwo` (P2-9). kant cannot ask
+  whether a file is there, so going on would be C++.
+- **The switch set late.** It is read once, at kantGrammar's foot. Set after utilities has loaded it does nothing and
+  nothing says so.
+
+### Not measured
+
+The kant jitter (kantJit) with the switch on; any order but step 3's; a swap made while a kantGrammar body is running;
+what the rule door does with a swapped body beyond its missing walk line.
+
+### What stands between this and the switch on by default
+
+The star-on-nothing crash (10 rows; proposed cure in the fixit, one refusal in testOP, C++); the rule door on swapped
+bodies (44 rows); opRem's scratch-field refusal (3 rows); then the rows that are the switch's own siblings get re-pinned.
