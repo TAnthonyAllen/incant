@@ -995,6 +995,16 @@ Dispatch (Clay → Clod), C++ assessment, read-only, SEQ yours, in five gap-fill
 /*******************************************************************************
     Docketed notes (verbatim from Clod response in incant++, kept here so Clay's trim of that section does not lose them)
 *******************************************************************************/
+DOCKETED, 2026-12-14 (by Clay's bookkeeping note of 2026-12-13 18:05; no SEQ, no branch: nothing built, nothing measured). A KANT GAP FILLER: COPYDEEP AND LISTS THAT LOOP.
+TONY'S WORDS (2026-12-13 17:52 to 17:54): "I worry about copyDeep. It is going to keep running into recursive lists. Not
+   easy to fix. Would be nice to not need to use it; also probably not easy to avoid."
+WHAT IS KNOWN: both popup cases die in copyDeep calling itself until the stack is gone, exit 139 (seal 606, fixit
+   popupOffscreenStall; run incant/fixitParts/popupStallWindowCase). Which link closes the loop is not found.
+THE LOOK, read-only first: every caller of copyDeep; which can meet a loop; which link closes the popup loop; a try of a
+   memo table (original to copy, a field met again reuses its copy) on popupOffscreenStall.
+WHAT IS OPEN: what a copy shares and what it gets its own of (parents, listeners). Avoiding copyDeep is the harder road
+   (setFrame lays out a copy because a definition is never written).
+
 DOCKETED, 2026-12-05 08:39 (no SEQ, no branch: nothing built, nothing measured). A GAP FILLER: SAVING WHAT THE JITTER MAKES.
 TONY'S WORDS (2026-12-05 08:31): "Clods speed estimates on jitting: does it take into account saving the LLVM IR code
    jitting generates and the firing up a jitted action from that IR? Or does it assume we go thru the whole jitting
