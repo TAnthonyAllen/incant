@@ -2162,6 +2162,52 @@ GroupItem 	*grup = 0;
 		}
 }
 
+/*  bodyDefineNote -- which body is being built, and whether a define was refused in it (SEQ 885). what 1 a build
+    begins for entry and the one before is handed back   2 the build ends, entry is the one before, put back
+    3 the body being built   4 a define was refused in entry's body   5 was one refused in entry's body? taken
+    6 the same, left standing.  */
+extern "C" GroupItem *bodyDefineNote(GroupItem *entry, int what)
+{
+	
+	static GroupItem *building = 0, *saidFor = 0;
+	if ( what == 1 ) { GroupItem *was = building; building = entry; if ( saidFor == entry ) saidFor = 0; return was; }
+	if ( what == 2 ) { building = entry; return entry; }
+	if ( what == 3 ) return building;
+	if ( what == 4 ) { saidFor = entry; return entry; }
+	if ( what == 5 || what == 6 ) {
+	if ( !entry || saidFor != entry ) return 0;
+	if ( what == 5 ) saidFor = 0;
+	return entry; }
+	return 0;
+	
+}
+
+// bodyDefineRefuse A DEFINE IN AN ACTION BODY IS REFUSED BY NAME (Tony's ruling 5 of 2026-12-09 16:22: an action makes locals, not global fields); 1 = refused, and the define's opening command fails. Asked where a define begins: the nearest floor carries a name owner only while a body is built, so a define at the top level, in a pushed text or in a driven one is not met. The field the define names first leads (Tony, 2026-12-10 16:23); a second try at the same define in the same build says nothing more
+extern "C" int bodyDefineRefuse()
+{
+	
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	GroupItem *owner = ruler->floorNameOwner();
+	if ( !owner ) return 0;
+	//  theControl BODY_DEFINE_OFF, inert when unset: the define begins as it did before (the rows' H7)
+	if ( ::getenv("BODY_DEFINE_OFF") ) return 0;
+	GroupItem *body = ::bodyDefineNote(0,3);
+	if ( !body ) body = owner;
+	if ( ::bodyDefineNote(body,6) ) return 1;
+	const char *at = ruler->atRuleMark;
+	while ( at && (*at == ' ' || *at == '\t' || *at == '\n' || *at == '\r' || *at == '{' || *at == ':') ) at++;
+	char name[200];
+	int n = 0;
+	while ( at && n < 199 && ((*at >= 'a' && *at <= 'z') || (*at >= 'A' && *at <= 'Z') || (*at >= '0' && *at <= '9') || *at == '_') ) name[n++] = *at++;
+	name[n] = 0;
+	char why[500];
+	::snprintf(why,sizeof(why),"a define in the body of %s %s; an action makes locals, not global fields",body->groupBody->flags.isRule ? "rule" : "action",body->groupBody->tag);
+	::refuse(new GroupItem(::strdup(n ? name : "(no name)")),why);
+	::bodyDefineNote(body,4);
+	return 1;
+	
+}
+
 /*******************************************************************************
                             Commands.rtn
     Home for extern methods backing the cOMMANDs base registry. Commands fire
@@ -2529,6 +2575,7 @@ GroupItem 	*ciOwner = 0;
 GroupItem 	*ciSource = 0;
 GroupItem 	*ciSlot = 0;
 GroupItem 	*ciRule = 0;
+GroupItem 	*ciWas = 0;
 GroupItem 	*got = 0;
 GroupItem 	*result = 0;
 char 		*failText = 0;
@@ -2560,9 +2607,14 @@ char 		*failText = 0;
 		ciSlot = spec->addAttribute(new GroupItem("result"));
 	ciSlot->setGroup(0);
 	// twoChannels the old road's compile sets both: its mark (inCompile) and its name owner; a rule's build sets only the name owner, so the new road's own kant actions keep running while it builds (SEQ 502 R1a)
+	// bodyDefine a define refused in the source fails the compile, whatever the parse made of the rest (ruleActions bodyDefineRefuse)
+	ciWas = bodyDefineNote(ciOwner,1);
 	if ( ciRule )
 		result = driveStep(ciSource,blockRULE,ciReport,0,ciOwner);
 	else	result = driveStep(ciSource,blockRULE,ciReport,ciOwner,ciOwner);
+	bodyDefineNote(ciWas,2);
+	if ( bodyDefineNote(ciOwner,5) )
+		result = 0;
 	// newRoadBody a rule's build hands back its label; its first member is the built seq instruct (measured with no owner, SEQ 502): the action's BlocK takes the instruct's contents and is bound to testOP, so processAction runs the chain unchanged. WIP -- with the owner on the floor the build's own kant actions do not run (SEQ 502 R1 stop)
 	if ( ciRule && result && result != ruler->falseResult )
 		{
@@ -8256,7 +8308,7 @@ extern "C" int jitProbeDrive(GroupItem *rule, GroupItem *armed, char *msg, int j
 	ruler->divertToRule = 1;
 	//  probeFloor A DRIVE HIDES ITS CALLER: the floor goes on before the push and comes off before the single return (stroke 5.5f, SEQ 241)
 	ParseActivation probeFloor;
-	probeFloor.instance = 0; probeFloor.isFloor = 1; probeFloor.compileOwner = 0; probeFloor.label = 0; probeFloor.prev = ruler->gParseActive;
+	probeFloor.instance = 0; probeFloor.isFloor = 1; probeFloor.compileOwner = 0; probeFloor.nameOwner = 0; probeFloor.label = 0; probeFloor.prev = ruler->gParseActive;
 	ruler->gParseActive = &probeFloor;
 	//  branchFrame a drive door is a frame for the control slot until D-22 unifies the doors (SEQ 264 R2)
 	int probeBranchSave = ruler->branchKind;
@@ -13265,6 +13317,7 @@ GroupItem 	*code = 0;
 GroupItem 	*result = 0;
 GroupItem 	*priorMETHOD = ruler->currentMETHOD->getGroup();
 GroupItem 	*action = field;
+GroupItem 	*buildWas = 0;
 int 		indenter = ruler->lastIndent;
 int 		nrMarked = 0;
 char 		*failText = 0;
@@ -13299,6 +13352,8 @@ char 		*failText = 0;
 	 bool walkSave = gJitEmitWalk; gJitEmitWalk = false; 
 	 int jitSave = GroupControl::groupController->groupRules->jitting; GroupControl::groupController->groupRules->jitting = 0; 
 	// newRoadMark an action marked newRoad reads its body on kantGrammar's STARt, as compileIn's rule arm does; any failure, a statement refused in the build included (kantGrammar's bodyRefused, or refuse()), refuses naming the action -- no fallback to the old grammar (Tony, 2026-11-20; scaffolding, every mark comes off in one sweep)
+	// bodyDefine the body being built is noted, so a define met in it is refused naming this entry; the build then fails on either road (ruleActions bodyDefineRefuse)
+	buildWas = bodyDefineNote(field,1);
 	
 	GroupItem *nrMark = field->groupBody->flags.isRule ? 0 : field->get((char*)"newRoad");
 	int nrRefusedSave = ruler->refused, nrFailed = 0;
@@ -13319,13 +13374,17 @@ char 		*failText = 0;
 	else nrFailed = 1; }
 	if ( nrFailed ) {
 	result = 0;
-	::refuse(field,(char*)(nrStart ? "is marked newRoad, and its body does not build on kantGrammar; it is not read on the old grammar"
+	//  bodyDefineSaid a define refused in the body has named the action already; the line about kantGrammar would send the reader to the wrong place
+	if ( !::bodyDefineNote(field,6) ) ::refuse(field,(char*)(nrStart ? "is marked newRoad, and its body does not build on kantGrammar; it is not read on the old grammar"
 	: "is marked newRoad, and KantGrammar's STARt is not loaded; it is not read on the old grammar")); }
 	else ruler->refused = nrRefusedSave; }
 	nrMarked = nrMark != 0;
 	
 	if ( !nrMarked )
 		result = ::driveStep(code,blockRULE,codeReport,action,action);
+	bodyDefineNote(buildWas,2);
+	if ( bodyDefineNote(field,5) )
+		result = 0;
 	 GroupControl::groupController->groupRules->jitting = jitSave; 
 	 gJitEmitWalk = walkSave; if ( walkSave ) ::clearRefusal(field); 
 	if ( result )
@@ -13401,6 +13460,9 @@ GroupItem 	*target = item->groupBody->flags.fLAG ? item->parent : item;
 				target->groupBody->flags.deferred = 1;
 				break;
 			case 'D':
+				// bodyDefine a define that begins while a body is built is refused by name and its opening command fails (ruleActions bodyDefineRefuse)
+				if ( !ruler->defining && bodyDefineRefuse() )
+					return 0;
 				ruler->defining = !ruler->defining;
 				// notEnded the define's begin and its endDef are noted: endDef fires before the closing ; is asked for (ruleActions defineMark)
 				if ( ruler->defining )
@@ -15968,6 +16030,7 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	defineMark(GroupItem*,int,null*)
 	defineMark(GroupItem*,int,null*)
 	driveStep(GroupItem*,GroupItem*,GroupItem*,null*,null*)
+	interpretXPaccumWrap(GroupItem*,int)
 	driveStep(GroupItem*,GroupItem*,GroupItem*,null*,GroupItem*)
 	accFold(GroupItem*)
 	accFold(GroupItem*)
@@ -16005,6 +16068,5 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	measurePlusEQWrite(GroupItem*)
 	refusalNote(char*,char*,char*)
 	defineKeep(null*,int)
-	interpretXPaccumWrap(GroupItem*,int)
 	floor(double)
 */

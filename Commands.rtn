@@ -589,7 +589,9 @@ GroupItem   target  = item.fLAG ? item.parent : item;
             case 'c':   isCondition     = true;
                         // condition on by default, off if entered as condition?
             case 'd':   deferred        = true;
-            case 'D':   defining        = !defining;
+            case 'D':   // bodyDefine a define that begins while a body is built is refused by name and its opening command fails (ruleActions bodyDefineRefuse)
+                        if !defining && bodyDefineRefuse()  return null;
+                        defining        = !defining;
                         // notEnded the define's begin and its endDef are noted: endDef fires before the closing ; is asked for (ruleActions defineMark)
                         if defining     defineMark(null,1,null);
                         else            defineMark(null,0,null);

@@ -165,6 +165,8 @@ extern "C" GroupItem *appendGroupNumberMarked(double value, int written, GroupIt
 extern "C" GroupItem *appendGroupNumberValue(double value, GroupItem *FormaT, Buffer *buffer);
 extern "C" GroupItem *appendGroupValue(int value, GroupItem *FormaT, Buffer *buffer);
 extern "C" void appendPrintXP(GroupItem *stuff, Buffer *buffer);
+extern "C" GroupItem *bodyDefineNote(GroupItem *entry, int what);
+extern "C" int bodyDefineRefuse();
 extern "C" GroupItem *cLEAR(GroupItem *input);
 extern "C" GroupItem *callIR(GroupItem *field);
 extern "C" int callIsRule(GroupItem *target);
