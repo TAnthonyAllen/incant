@@ -111,8 +111,8 @@ Each block runs one or more defines and then lists the registry DrPractice, one 
     DR-6   a define of three entries, the middle one emptied: before and after are defined, greeting keeps its value.
            (The refusal ends at the refused entry. Left standing it took the NEXT entry with it: REMOVED after.)
     DR-7   in a file, written straight into this one: inFile is refused and not defined, inFileAfter is, the file goes on.
-    DR-8   NOT REFUSED, on purpose: a text that is the word quoteBody is a text. NOT COVERED, pinned as read: an attribute's
-           emptied text (box label="") still reads quoteBody; only an entry's own value is tested.
+    DR-8   NOT REFUSED, on purpose: a text that is the word quoteBody is a text. COVERED SINCE SEQ 886 (attrEmptiedT): an attribute's
+           emptied text (box label="") refuses box by name, and box is not defined.
     DR-9   a good define at the foot still works.
 NOT HERE: the unclosed quote written in a file. There the quote closes at the next quote, lines later, and the rest of the
 file is not read (ABANDONED); this fixture would end with it. Not cured in this stroke: said in the report.

@@ -9368,9 +9368,11 @@ kindRow "defineRefuseT DR-4 the unclosed quote, pushed: refused by name once / g
 kindRow "defineRefuseT DR-5 driven: the emptied text, the unclosed quote, the emptied text in single quotes: 2 and 1 refusals / nothing moves" "$(_drB 5 "^$_drE") $(_drB 5 "^$_drO") $(_dr 5)" "2 1 $_drG"
 kindRow "defineRefuseT DR-6 three entries, the middle one emptied: one refusal, nothing REMOVED / before and after defined, greeting kept" "$(_drB 6 "^$_drE") $(_drB 6 '^REMOVED') $(_dr 6)" "1 0 holds 3|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|"
 kindRow "defineRefuseT DR-7 in a file: inFile refused by name and not defined, inFileAfter defined, the file goes on" "$(_drB 7 '^REFUSED inFile -- its text is empty') $(_drB 7 '^REMOVED') $(_dr 7)" "1 0 holds 4|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|"
-kindRow "defineRefuseT DR-8 NOT refused: a text that is the word quoteBody / PINNED AS READ, NOT COVERED: an attribute's emptied text reads quoteBody" "$(_drB 8 '^REFUSED') $(_dr 8)" "0 holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|box.label reads quoteBody|"
-kindRow "defineRefuseT DR-9 a good define at the foot still works" "$(_dr 9)" "holds 6|after [ two ]|before [ one ]|box [ box ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|"
-kindRow "defineRefuseT the run says REFUSED eight times (blocks 1, 3, 4, 6 and 7 one each, block 5 three), no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "8 0"
+#  RE-PINNED SEQ 886 (an attribute's emptied text refuses the field by name, attrEmptiedT): DR-8's second push, box label="";, was pinned AS READ, not
+#  covered; it is covered now, so box is refused and not defined (one REFUSED line in block 8, holds 5, box.label reads 0), DR-9 holds 5, and the run says REFUSED nine times.
+kindRow "defineRefuseT DR-8 NOT refused: a text that is the word quoteBody / REFUSED since SEQ 886: an attribute's emptied text, box is not defined" "$(_drB 8 '^REFUSED box -- its attribute label has an empty text') $(_drB 8 '^REFUSED') $(_dr 8)" "1 1 holds 5|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|box.label reads 0|"
+kindRow "defineRefuseT DR-9 a good define at the foot still works" "$(_dr 9)" "holds 5|after [ two ]|before [ one ]|greeting [ Hello, Paige ]|inFileAfter [ ok ]|named [ quoteBody ]|"
+kindRow "defineRefuseT the run says REFUSED nine times (blocks 1, 3, 4, 6, 7 and 8 one each, block 5 three), no more, and never ABANDONED" "$(grep -c '^ *REFUSED' "$T/dr.e" | tr -d ' ') $(grep -c 'ABANDONED' "$T/dr.e" | tr -d ' ')" "9 0"
 #  ---- defineKeepT: A REFUSED REDEFINE KEEPS THE OLD ENTRY (Clay's GO 1 of 2026-12-10; Tony's ruling of 2026-12-10 09:59; SEQ 864).
 #  Eight refusal lines REMOVED an entry that was already defined, and "a define in it did not end" left it with its value overwritten.
 #  aCTionTraiT writes the line's value before aCTionDefinE runs, so the entry is copied when a define line begins on it (defineKeep,
@@ -9554,6 +9556,32 @@ kindRow "defineBodyT the whole run: no define that did not end, no line about ka
 BODY_DEFINE_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineBodyT)" > "$T/dbo" 2> "$T/dbo.e"
 kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the one-line body RUNS and its field is a global, as before the stroke" "$(_dbB "$T/dbo.e" 1 '^REFUSED') $(_dbB "$T/dbo.e" 1 'it should not') $(_dbB "$T/dbo.e" 1 '^DB-FIELD dbMadeOne$')" "0 1 1"
 kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the indented define reads the did-not-end line again" "$(_dbB "$T/dbo.e" 3 '^REFUSED CodE -- a define in it did not end') $(_dbB "$T/dbo.e" 3 'a define in the body of')" "1 0"
+#  ---- attrEmptiedT: AN ATTRIBUTE'S EMPTIED TEXT REFUSES THE FIELD BY NAME (Clay's GO 1 of 2026-12-14 16:04; Tony's ruling of 2026-12-01; SEQ 886) ----
+#  Before: box label=""; defined box, and its label read quoteBody, silently (defineRefuseT DR-8 pinned it as read). Now the attribute is
+#  marked where its value is read (ruleActions emptiedAttrMark, in aCTionTraiT) and the FIELD is refused in aCTionDefinE, where it is known
+#  (emptiedAttrRefuse): the field first, then the attribute, in seal 592's words; a new name REMOVED, an old entry KEPT, a member NOT ADDED.
+#  FOUND ON THE WAY (AE-6): an entry's OWN emptied value with an attribute after it on the line was not seen by seal 592's refusal.
+#  The count first, read-only: no tracked incantation writes an attribute's emptied text on purpose (only DR-8's fixture line, which pinned it).
+#  H7 (ATTR_EMPTIED_OFF, the control switch): the _off rows pin what the same fixture reads with it set.
+_aeB () { sed 's/^ *//; s/ *$//' "$1" | awk -v a="AE BLOCK $2" -v b="AE BLOCK $(($2 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$3" | tr -d ' '; }
+_ae () { sed 's/^ *//; s/ *$//' "$1" | grep "^AE-$2 " | sed "s/^AE-$2 //; s/^FIELD //" | tr '\n' '|'; }
+_aeW=' has an empty text: the two quotes hold nothing, and kant has no empty text -- put the text between the quotes; it was not defined'
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip attrEmptiedT)" > "$T/ae" 2> "$T/ae.e"; _aex=$?
+kindRow "attrEmptiedT runs" "$_aex" "4"
+sentinel "attrEmptiedT sentinel" "$T/ae.e" "ATTREMPTIEDT SENTINEL"
+kindRow "attrEmptiedT AE-1 pushed, a new name: refused, the field first, then the attribute; REMOVED / the entry after it in the same define is defined" "$(_aeB "$T/ae.e" 1 "^REFUSED aeFresh -- its attribute aeLabel$_aeW") $(_aeB "$T/ae.e" 1 '^REMOVED aeFresh from AePractice') $(_ae "$T/ae.e" 1)" "1 1 holds 1|aeSecond [ the entry after it, in the same define ]|"
+kindRow "attrEmptiedT AE-2 driven, single quotes: refused, REMOVED / nothing more defined" "$(_aeB "$T/ae.e" 2 "^REFUSED aeFreshS -- its attribute aeLabelS$_aeW") $(_aeB "$T/ae.e" 2 '^REMOVED aeFreshS from AePractice') $(_ae "$T/ae.e" 2)" "1 1 holds 1|aeSecond [ the entry after it, in the same define ]|"
+kindRow "attrEmptiedT AE-3 in the file: refused, REMOVED / the next entry is defined and the file goes on" "$(_aeB "$T/ae.e" 3 "^REFUSED aeFile -- its attribute aeLabel$_aeW") $(_aeB "$T/ae.e" 3 '^REMOVED aeFile from AePractice') $(_ae "$T/ae.e" 3)" "1 1 holds 2|aeFileAfter [ the entry after it, in the file ]|aeSecond [ the entry after it, in the same define ]|"
+kindRow "attrEmptiedT AE-4 a redefine: refused, the old entry KEPT with its old value and its old attribute" "$(_aeB "$T/ae.e" 4 "^REFUSED aeOld -- its attribute aeLabel$_aeW") $(_aeB "$T/ae.e" 4 '^KEPT aeOld in AePractice') $(_ae "$T/ae.e" 4 | sed 's/.*aeOld \[/aeOld [/; s/|aeParent.*aeOld.aeLabel/ \/ aeOld.aeLabel/')" "1 1 aeOld [ the old value ] / aeOld.aeLabel reads the old label|"
+kindRow "attrEmptiedT AE-5 a member's attribute: the member is refused and NOT ADDED, the parent's good line stands" "$(_aeB "$T/ae.e" 5 "^REFUSED aeKid -- its attribute aeLabel$_aeW") $(_aeB "$T/ae.e" 5 '^NOT ADDED aeKid') $(_ae "$T/ae.e" 5 | sed 's/.*aeParent \[/aeParent [/; s/|aeSecond[^|]*|/ \/ /')" "1 1 aeParent [ the parent's new value ] / aeParent holds 0|"
+kindRow "attrEmptiedT AE-6 FOUND ON THE WAY: an entry's own emptied value with an attribute after it is refused, in seal 592's words; not defined" "$(_aeB "$T/ae.e" 6 '^REFUSED aeOwnV -- its text is empty: the two quotes hold nothing') $(_aeB "$T/ae.e" 6 'FIELD aeOwnV')" "1 0"
+kindRow "attrEmptiedT AE-7 the controls: nothing refused; an attribute whose text is the word quoteBody is a text; a good attribute is defined" "$(_aeB "$T/ae.e" 7 '^REFUSED\|^KEPT\|^REMOVED') $(sed 's/^ *//; s/ *$//' "$T/ae.e" | grep '^AE-7 ae[NF][a-z]*\.aeLabel' | sed 's/^AE-7 //' | tr '\n' '|')" "0 aeNamed.aeLabel reads quoteBody|aeFine.aeLabel reads a good label|"
+kindRow "attrEmptiedT the whole run: five attribute refusals, one own-value refusal, never ABANDONED" "$(grep -c "^ *REFUSED [A-Za-z]* -- its attribute " "$T/ae.e" | tr -d ' ') $(grep -c '^ *REFUSED [A-Za-z]* -- its text is empty' "$T/ae.e" | tr -d ' ') $(grep -c '^ *ABANDONED' "$T/ae.e" | tr -d ' ')" "5 1 0"
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip attrEmptiedKT)" > "$T/aek" 2> "$T/aek.e"; _aekx=$?
+_aeL () { grep '^ *REFUSED\|^ *KEPT\|^ *REMOVED\|^ *NOT ADDED\|^ *AE' "$1" | sed 's/ \[line [0-9]*\]//; s/ *$//' | md5 -q; }
+kindRow "attrEmptiedKT WITH kantGrammar LOADED AND SEARCHED FIRST: exit, sentinel, and the same refusal and field lines as the plain run" "$_aekx $(grep -c 'ATTREMPTIEDT SENTINEL' "$T/aek.e" | tr -d ' ') $([ "$(_aeL "$T/ae.e")" = "$(_aeL "$T/aek.e")" ] && echo same || echo DIFFER) $(grep -c "^ *REFUSED [A-Za-z]* -- its attribute " "$T/aek.e" | tr -d ' ')" "4 1 same 5"
+ATTR_EMPTIED_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip attrEmptiedT)" > "$T/aeo" 2> "$T/aeo.e"
+kindRow "attrEmptiedT H7 (ATTR_EMPTIED_OFF): nothing is refused, and the emptied attribute's field is defined, as before the stroke" "$(grep -c '^ *REFUSED' "$T/aeo.e" | tr -d ' ') $(_aeB "$T/aeo.e" 1 'FIELD aeFresh ') $(_aeB "$T/aeo.e" 6 'FIELD aeOwnV \[ quoteBody \]')" "0 1 1"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a

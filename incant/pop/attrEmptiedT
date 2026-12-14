@@ -1,0 +1,113 @@
+Start();
+include(utilities);
+registry(AttrEmptiedT);
+define
+    aeNew=(define
+    aeFresh = "v" aeLabel="" aeAfter="a";
+    aeSecond = "the entry after it, in the same define";
+    ;
+#);
+    aeSingle=(define
+    aeFreshS = "v" aeLabelS='';
+    ;
+#);
+    aeBase=(define
+    aeOld = "the old value" aeLabel="the old label";
+    aeParent = "the parent";
+    ;
+#);
+    aeRedo=(define
+    aeOld = "a new value" aeLabel="";
+    ;
+#);
+    aeMember=(define
+    aeParent = "the parent's new value":
+        aeKid = "a member" aeLabel="";
+    ;
+#);
+    aeOwn=(define
+    aeOwnV = "" aeLabel="a good label";
+    ;
+#);
+    aeGood=(define
+    aeNamed = "v" aeLabel="quoteBody";
+    aeFine = "v" aeLabel="a good label";
+    ;
+#);
+    aeRow = "AE-0";
+    aePush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        };
+    aeDrive code={ StatemenT(argument); };
+    aeSay code={
+        cerr aeRow "holds" argument.listLengtH:;
+        for asE in argument;
+            asT := *asE.taG;
+            asX = "none";
+            asX = *asE.texT;
+            cerr aeRow "FIELD" asT "[" asX "]":;
+        };
+    ;
+registry(AePractice);
+search AttrEmptiedT AePractice Utilities;
+cerr "AE BLOCK 1":;
+aePush(aeNew);
+aeRow = "AE-1";
+aeSay(AePractice);
+cerr "AE BLOCK 2":;
+aeDrive(aeSingle);
+aeRow = "AE-2";
+aeSay(AePractice);
+cerr "AE BLOCK 3":;
+define
+    aeFile = "v" aeLabel="";
+    aeFileAfter = "the entry after it, in the file";
+    ;
+aeRow = "AE-3";
+aeSay(AePractice);
+cerr "AE BLOCK 4":;
+aePush(aeBase);
+aePush(aeRedo);
+aeRow = "AE-4";
+aeSay(AePractice);
+cerr "AE-4 aeOld.aeLabel reads" aeOld.aeLabel:;
+cerr "AE BLOCK 5":;
+aePush(aeMember);
+aeRow = "AE-5";
+aeSay(AePractice);
+cerr "AE-5 aeParent holds" aeParent.listLengtH:;
+cerr "AE BLOCK 6":;
+aePush(aeOwn);
+aeRow = "AE-6";
+aeSay(AePractice);
+cerr "AE BLOCK 7":;
+aePush(aeGood);
+aeRow = "AE-7";
+aeSay(AePractice);
+cerr "AE-7 aeNamed.aeLabel reads" aeNamed.aeLabel:;
+cerr "AE-7 aeFine.aeLabel reads" aeFine.aeLabel:;
+cerr "AE BLOCK 8":;
+cerr "ATTREMPTIEDT SENTINEL":;
+stop();
+
+attrEmptiedT -- an attribute written with an emptied text refuses the field by name (SEQ 886, 2026-12-14; Clay's GO 1
+of 16:04; the define mistakes' next stroke; Tony's ruling of 2026-12-01: the define mistakes refuse by name).
+
+Before it, box label=""; defined box and its label read quoteBody, silently (defineRefuseT DR-8 pinned it as read).
+Now the field is refused, the field's name first, then the attribute, in the words seal 592 gave a field's own emptied
+text. Nothing of that line is defined: a new name is REMOVED, an entry already defined is KEPT with its old value and
+its old attribute, a member whose attribute is emptied is NOT ADDED and its parent stands. The other entries of the
+same define are defined.
+
+BLOCK 1 pushed, a new name, an attribute after the emptied one, an entry after it.  BLOCK 2 driven, single quotes.
+BLOCK 3 in the file; the file goes on.  BLOCK 4 a redefine: KEPT.  BLOCK 5 a member's attribute.
+BLOCK 6 found on the way: an entry's OWN emptied value with an attribute after it on the line was not seen by seal
+592's refusal (the mark stood past the space); it is refused now, in 592's words.
+BLOCK 7 the controls: an attribute whose text is the word quoteBody is a text; a good attribute is defined.
+
+attrEmptiedKT is this file with kantGrammar loaded and searched first; pop.sh reads that its refusal lines are the same.
+
+H7 (ATTR_EMPTIED_OFF set): nothing is refused, the emptied attribute reads quoteBody, and BLOCK 6's entry is defined
+reading quoteBody.

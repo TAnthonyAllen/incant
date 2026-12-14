@@ -197,6 +197,8 @@ extern "C" GroupItem *driveStep(GroupItem *field, GroupItem *rule, GroupItem *re
 extern "C" int dropBodyLocals(GroupItem *field, GroupItem *attributes);
 extern "C" GroupItem *dumpContents(GroupItem *stuff);
 extern "C" GroupItem *dupTermRefusal(GroupItem *rule);
+extern "C" int emptiedAttrMark(GroupItem *trait, GroupItem *value);
+extern "C" int emptiedAttrRefuse(GroupItem *host, GroupItem *attributes);
 extern "C" GroupItem *enclosingInstance(GroupItem *field);
 extern "C" RuleStuff *enclosingStuff(GroupItem *askField, RuleStuff *askStuff);
 extern "C" GroupItem *envIsSet(GroupItem *name);
