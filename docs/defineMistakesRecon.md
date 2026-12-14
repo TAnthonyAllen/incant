@@ -130,3 +130,19 @@ None of the five is built. Filed after the first stroke (2026-12-10): fixit `def
 **THE REDEFINE CLAUSE, DROPPED (Tony, 2026-12-14, at the buy):** "a redefine whose new body won't build refuses at its call, like any other". A body is read at its first call, so a redefine whose new code holds a define is accepted at the define and the old code is replaced; the new body then refuses at each call and nothing is defined. No look inside the code's text at the define line. DB-10 pins it. The bare `StatemenT();` case is filed: fixit `newRoadBareStatementAfterPush`, Clod's lane.
 
 **Rows.** pop.sh defineBodyT, 15: DB-1 to DB-4 (each road, each spelling), DB-5 a second call, DB-6 the control, DB-7 and DB-8 the lawful text on each road, DB-9 the top level, DB-10 the redefine as it reads, the whole run, and two H7 rows by BODY_DEFINE_OFF.
+
+## An attribute's emptied text refuses the field by name (SEQ 886, 2026-12-14; branch attr-emptied, not bought)
+
+**One plain line:** `box label="";` now refuses box by name and defines nothing of that line, where it defined box with a label reading `quoteBody`.
+
+**What it read before (measured, kant).** Pushed, driven and in a file, with `""` and with `''`: nothing printed, the field defined, the attribute reading `quoteBody`. The same with kantGrammar loaded and searched first: one define rule serves both.
+
+**The count (read-only).** Every tracked file under `incant`, `IncantForms` and `Tests` was searched for an equals sign followed by an emptied quote, with a positive control (defineKeepT's `dkVal = "";` is found). No incantation writes an attribute's emptied text on purpose. The hits: seven are an entry's own value in fixtures (refused since seal 592); three are assignments in action bodies (`rnsT = "";`, not a define); one is defineRefuseT's `box label="";`, the line that pinned this as read. One prose note is worth knowing: `IncantForms/Windows/list` line 53, a direction that is not ruled, imagines `missing=""` as a cell's blank look; with this refusal that spelling would have to be another. Not searched: untracked files (incant++).
+
+**The cure, where seal 592's lives.** `emptiedAttrMark` (ruleActions.rtn) marks the attribute in aCTionTraiT, where the value and the quotes are read; `emptiedAttrRefuse` refuses the FIELD in aCTionDefinE, the only place the field is known, right after the `:=` marks are read. The refusal boundary there does the rest: a new name REMOVED, an entry already defined KEPT with its old value and attributes, a member NOT ADDED and its parent standing. No grammar change; checkSkip and the bootstrap are not touched. Canary 506 -> 508.
+
+**The words.** `REFUSED box -- its attribute label has an empty text: the two quotes hold nothing, and kant has no empty text -- put the text between the quotes; it was not defined`.
+
+**Found on the way, cured.** Seal 592's own-value refusal did not see `greeting = "" label="x";`: with an attribute after the value the parse mark stands past the space, and the test looked one character back. Both tests now step back over the space. attrEmptiedT AE-6.
+
+**Rows.** pop.sh attrEmptiedT and attrEmptiedKT, 12: AE-1 pushed, AE-2 driven, AE-3 in the file, AE-4 a redefine KEPT, AE-5 a member, AE-6 the own value with an attribute after it, AE-7 the controls, the whole run, the kantGrammar twin, H7 by ATTR_EMPTIED_OFF. Re-pinned by sentence: defineRefuseT DR-8, DR-9 and its REFUSED count (eight to nine), which had pinned the attribute as read.
