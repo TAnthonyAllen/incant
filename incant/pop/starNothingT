@@ -1,0 +1,36 @@
+Start();
+include(utilities);
+registry(StarNothingT);
+define
+    snEmpty;
+    snFull=7;
+    snHold;
+    snOld code={ snA := **snEmpty; cerr "SN the old-road body went on (it should not: the refusal ends it)":; };
+    snNew newRoad code={ snB := **snEmpty; cerr "SN the new-road body went on (it should not)":; };
+    snGood newRoad code={ snHold := snFull; snC = *snHold; cerr "SN the control read" snC:; };
+    ;
+search StarNothingT Utilities;
+cerr "PIN 1 the old road: a star handed nothing refuses by name":;
+snOld();
+cerr "PIN 2 the new road: the same statement in a body marked newRoad":;
+snNew();
+cerr "PIN 3 the control: a star on a holder that holds something, on the new road":;
+snGood();
+cerr "SENTINEL reached the foot -- the new road refused and the file went on":;
+stop();
+
+What this fixture is
+
+starNothingT -- a star handed nothing refuses by name on both roads (SEQ 884, 2026-12-14; Clay's GO 1 of 10:38). It
+was the fixit newRoadStarOnNothingCrash (filed at SEQ 883, found by pass two) and came into the fleet with its cure.
+
+`snB := **snEmpty;`: the inner star on an empty holder lawfully yields nothing (the star ruling, Tony, 2026-09-05), and
+the outer star is then handed nothing. The old road refuses in the accumulator (GroupActions.rtn, nullDeref, SEQ 327
+D3). The new road ran testOP straight into opDeref, which reads its operand's body, and the run ended at exit 139.
+The cure is the same refusal in testOP, in the old road's words, word for word.
+
+PIN 1 is the old road, PIN 2 the new road, each followed by one REFUSED deref line and by neither "went on" line (a
+refusal ends the action). PIN 3 is the control: a star on a holder that holds something reads 7 on the new road, so
+the refusal is not taking every star. The run reaches its SENTINEL and exits 4.
+
+H7 (the two lines out of testOP, rebuilt): PIN 2 is followed by nothing and the run ends at 139.

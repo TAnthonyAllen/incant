@@ -15356,6 +15356,9 @@ GroupItem 	*lookup = 0;
 		return 0;
 	target = ::followArgument(target);
 	argument = ::followArgument(argument);
+	// nullDeref the new road's seat for the old road's refusal (runOPaccum's acU arm, SEQ 327 D3): a star handed NOTHING refuses by name before opDeref, which reads its operand's body and ended exit 139 on a null (SEQ 884; fixit newRoadStarOnNothingCrash)
+	if ( op->groupBody->flags.isUnary && ::compare(op->groupBody->tag,"deref") == 0 && !argument && !target )
+		return ::refuse(op,"a star on an operand that is nothing -- the inner read yielded null (the accumulator candidate, SEQ 327 D3)");
 	// unarySlot a unary instruct built as `op target` carries its one operand in slot 2 -- slot 3, when present, keeps priority
 	// notBuilt the new road's seat for the same refusal runOPdirect makes: a reserved operator is named here, where the op is still in hand (SEQ 599 A0)
 	 if ( isOperator(op->groupBody->flags.instructType) && (void*)op->groupBody->gOp == (void*)&opNotBuilt ) return ::refuse(op,(char*)"is not built yet -- a reserved operator (SEQ 599)"); 
