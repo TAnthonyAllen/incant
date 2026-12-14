@@ -184,3 +184,17 @@ against the cheat and, after the buy, unchanged against `incant/utilities`. The 
 `box` holds one member, `zA`, and `zA` holds five parts: its height, `zB`, a height, `zC`, a height. Nothing is printed. This
 is define as designed (Tony, 2026-12-09), and it is how an entry wraps its attributes over lines on purpose. If a field you
 defined cannot be found, look for a missing `;` on the line above it. Measured: `docs/defineMistakesRecon.md`, row 9.
+
+**18. A switch that a file reads once, as it loads, must be set before that file loads. Set later it does nothing and
+nothing says so.** A silent one (Tony, 2026-12-14).
+
+    Start();
+    kgPassTwo = 1;          the switch first
+    include(utilities);     utilities includes kantGrammar, whose foot reads the switch
+
+`kgPassTwo` (pass two of kantGrammar on its own grammar) is read once, by one line at `incant/kantGrammar`'s foot. Written
+after `include(utilities);` it is 1 and pass two never ran: no refusal, no word, exit 0. `kantJit` loads its jitter the
+same way, from one line in `incant/utilities`, but a marked body read later with the jitter not loaded refuses by name;
+`kgPassTwo` has no such later door. To see which you got: `loadedFiles["kantPassTwo"]` holds the file's mark when it ran.
+With the switch on and the file missing, the include ends the run at exit 2 by the engine's could-not-open line (ruled as
+built, Tony, 2026-12-14). Measured: `docs/kantGrammarOwnRecon.md`, step 4.
