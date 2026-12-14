@@ -1148,6 +1148,13 @@ _ofeq "kgPassTwoBrokeT P2-7 as written (the sibling): exit / sentinel / refusals
 _ofeq "kgPassTwoBrokeT P2-8 RULING 3, A BODY THAT DOES NOT BUILD IN PASS TWO: exit 4 / the run reached its foot / two refusals, the second naming DEBUg / DEBUg never ran from a new-road chain, the other bodies did / DEBUg's pass-one chain still built the debug statement, the good body computed" "$(cat "$T/p2/brk/b.x") $(_p2B "$T/p2/brk/b.e")" "4 1 / 2 1 / 0 some / 1 1"
 _ofeq "kgPassTwoBrokeT P2-10 THE SWAP RUNS ONCE: a second include(kantPassTwo); builds nothing (both markers / witness lines between them / the sibling: witness lines before the first marker, some)" "$(grep -c '^BK second include' "$T/p2/ok.e") / $(awk '/^BK second include begins/{on=1} /^BK second include ends/{on=0} on && /^NEWROADCALL/{n++} END{print n+0}' "$T/p2/ok.e") / $(awk '/^BK second include begins/{exit} /^NEWROADCALL/{n++} END{print (n>0)?"some":0}' "$T/p2/ok.e")" "2 / 0 / some"
 _ofeq "kgPassTwoBrokeT P2-9 THE SWITCH ON AND THE FILE MISSING: exit 2 / the engine's could-not-open line names the file / the run did not go on / no body ran from a new-road chain" "$(cat "$T/p2/miss/m.x") / $(grep -c 'getFile: could not open file: incant/kantPassTwoGONE' "$T/p2/miss/m.e") / $(grep -c '^BK SENTINEL' "$T/p2/miss/m.e") / $(grep -c '^NEWROADCALL' "$T/p2/miss/m.e")" "2 / 1 / 0 / 0"
+#  starNothingT (SEQ 884, 2026-12-14; Clay's GO 1 of 10:38): a star handed nothing refuses by name on the new road as on the old; it ended at exit 139
+#  in testOP. The fixit newRoadStarOnNothingCrash, promoted with its cure. H7 (testOP's nullDeref lines out, rebuilt): SN-2 reads exit 139, no sentinel.
+~/bin/incant "$(ip starNothingT)" > "$T/p2/sn.o" 2> "$T/p2/sn.e"; _snx=$?
+_snR='REFUSED deref -- a star on an operand that is nothing -- the inner read yielded null (the accumulator candidate, SEQ 327 D3)'
+_ofeq "starNothingT SN-1 the old road: PIN 1 is followed by the refusal, by name (the line after PIN 1 is it)" "$(awk '/^PIN 1 /{getline; print}' "$T/p2/sn.e" | grep -cF "$_snR")" "1"
+_ofeq "starNothingT SN-2 THE NEW ROAD, A PLAIN newRoad BODY, THE SWITCH OFF: the same refusal word for word after PIN 2 / exit / sentinel / neither body went on" "$(awk '/^PIN 2 /{getline; print}' "$T/p2/sn.e" | grep -cF "$_snR") / $_snx / $(grep -c '^SENTINEL reached the foot' "$T/p2/sn.e") / $(grep -c 'went on' "$T/p2/sn.e")" "1 / 4 / 1 / 0"
+_ofeq "starNothingT SN-3 the control: a star on a holder that holds something still reads it on the new road / refusals in the run, two" "$(grep -c '^SN the control read 7' "$T/p2/sn.e") / $(grep -c '^REFUSED' "$T/p2/sn.e")" "1 / 2"
 fi
 
 #  ============================================================================
