@@ -1,0 +1,9 @@
+Start();
+kgPassTwo = 1;
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyPassTwoStartT -- montyPassTwoT in tester's shape (SEQ 883, 2026-12-14): Start(); the switch; show(firstLight); and
+nothing included by hand, so show loads utilities (and with it kantGrammar and incant/kantPassTwo) itself.
+The harness reads the same things as for montyPassTwoT.

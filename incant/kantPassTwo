@@ -1,0 +1,103 @@
+if loadedFiles["kantPassTwo"];   bail();
+registry(Utilities);
+define
+    kpReq owner source result rule;
+    kpRule code={
+        kpH := argument =< "builtinActoR";
+        kpC := *kpH =< "CodE";
+        kpOld := *kpH =< "BlocK";
+        if kpOld.isGrouP == 0;  cerr "REFUSED" argument.taG "-- pass one bound no chain for it, so pass two has nothing to replace":;
+        if kpOld.isGrouP == 1;
+            kpReq.owner  := *kpC;
+            kpReq.source := *kpC;
+            kpReq.rule   := KantGrammar["STARt"];
+            kpOk = 0;
+            bodyRefused = 0;
+            if compileIn(kpReq);    kpOk = 1;
+            if bodyRefused == 1;    kpOk = 0;
+            if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
+            if kpOk == 1;
+                kpNew = kpReq.result;
+                *kpOld = *kpNew;
+                *kpOld.methoD = "testOP";
+        };
+    kpAct code={
+        kpC := argument =< "CodE";
+        kpOld := argument =< "BlocK";
+        if kpOld.isGrouP == 0;  cerr "REFUSED" argument.taG "-- pass one bound no chain for it, so pass two has nothing to replace":;
+        if kpOld.isGrouP == 1;
+            kpReq.owner  := argument;
+            kpReq.source := *kpC;
+            kpReq.rule   := KantGrammar["STARt"];
+            kpOk = 0;
+            bodyRefused = 0;
+            if compileIn(kpReq);    kpOk = 1;
+            if bodyRefused == 1;    kpOk = 0;
+            if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
+            if kpOk == 1;
+                kpNew = kpReq.result;
+                *kpOld = *kpNew;
+                *kpOld.methoD = "testOP";
+        };
+    kpGo code={
+        for kpR in KantGrammar;
+            if *kpR.taG == argument;    kpRule(*kpR);
+        };
+    kpAll code={
+        kpGo("XPRESs");
+        kpGo("LOOPRESTRICt");
+        kpGo("FORWORd");
+        kpGo("PRINt");
+        kpGo("CERr");
+        kpGo("COUt");
+        kpGo("SHORTCUt");
+        kpGo("STRINGXp");
+        kpGo("SEARCh");
+        kpGo("DEBUg");
+        kpGo("SCOPEXp");
+        kpGo("SCOPEVALUe");
+        kpGo("BLOCk");
+        kpGo("STARt");
+        kpGo("TOPSTATEMENt");
+        kpGo("INVOKEr");
+        kpGo("OPERATOr");
+        kpAct(kgBindAll);
+        kpAct(kgBindAction);
+        kpAct(kgBindOne);
+        kpAct(makePrint);
+        kpAct(makeInstruct);
+        kpGo("EXPRESSIOn");
+        };
+    ;
+kpAll();
+loadedFiles +% new("kantPassTwo");
+bail();
+
+kantPassTwo -- pass two of kantGrammar on its own grammar (SEQ 883, 2026-12-14; Clay's GO 1 of 09:55; Tony's three rulings
+of 09:52; docs/kantGrammarOwnRecon.md, step 4).
+
+What Is kantPassTwo Doing
+    Pass one is kantGrammar as it loads: its 23 action bodies are read on incant/grammar (the warm-up at its foot builds
+    them). Pass two is this file: the working kantGrammar reads each of those 23 bodies again, on itself, and the chain it
+    builds is put in the warm-up's place (the bound BlocK takes the new chain's content, then the method testOP).
+    kantGrammar's foot includes this file after the warm-up, when pROPERTIEs' kgPassTwo is 1. It is 0 as shipped.
+
+kantPassTwo Usage Guide
+    Set kgPassTwo = 1; before utilities loads (utilities includes kantGrammar), as kantJit is set.
+    On, with this file missing, the include at kantGrammar's foot ends the run: getFile: could not open file, exit 2.
+    Set after kantGrammar has loaded, the switch does nothing and nothing says so: it is read once, at that foot.
+    A body that does not build in pass two is refused by name, here, and keeps its pass-one chain; the run goes on.
+    A body pass one bound no chain for (the warm-up did not run) is refused by name too; nothing is put in.
+    The swap runs once: this file guards itself by its mark in loadedFiles, and kantGrammar guards itself the same way.
+    The order is step 3's, the one measured at 23 stages: XPRESs first, the builder's own three (makePrint,
+    makeInstruct, EXPRESSIOn) last. A later body is built by the bodies already swapped.
+    A body added to kantGrammar must be added to kpAll by name; pop.sh's row kgPassTwoT P2-0 fails until it is.
+    The swap is made here, at the foot, where no kantGrammar body is running. Do not call kpRule or kpAct from inside a
+    kantGrammar action: a swap while the body is in use was never tried.
+    These actions are not marked newRoad and are not among the 23: they are read on incant/grammar.
+    No arithmetic here (the warm-up's caution: a count would stay in the shared scratch field).
+
+Current State -- WIP
+    Settled: the switch off, nothing here is read and the fleet is unmoved.
+    Settled: the switch on, the 23 swap from a clean start and build the same chains again (pass two read by pass two).
+    Not done: the switch on by default; the kant jitter on the swapped bodies.

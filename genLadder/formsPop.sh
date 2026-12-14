@@ -2366,6 +2366,19 @@ for _mgB in "windowClimbT 120" "envT 60"; do
 done
 _ofeq "the two fixtures reach what firstLight does not (anti-vacuity): windowClimbT a field marked outlineOver, so drawOver's test is true and drawBorder is called more often than drawFill (new-road calls) / envT showPathRoot under root elsewhere, then under root . again" "$([ "$(grep -c '^NEWROADCALL drawBorder$' "$T/m11.windowClimbT.e")" -gt "$(grep -c '^NEWROADCALL drawFill$' "$T/m11.windowClimbT.e")" ] && echo more || echo NOTMORE) / $(awk '/^EN PAGE root/{p=1; next} /^EN PAGE end/{p=0} p {print $2}' "$T/m11.envT.o" | xargs)" "more / elsewhere/IncantForms/PDF/output.pdf IncantForms/PDF/output.pdf"
 _ofeq "neither body holds a loop or a filtered spelling (for loops: $_m11names / filtered loops in the two)" "$(for _m11b in $_m11names; do _mgBody incant/utilities $_m11b | grep -c '^ *for ' | tr -d ' '; done | xargs) / $(for _m11b in $_m11names; do _mgBody incant/utilities $_m11b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "0 0 / 0"
+echo "-- kantGrammar on its own grammar, step 4: a show with pass two switched on (montyPassTwoT, montyPassTwoStartT; SEQ 883)."
+#  ⚑ pROPERTIEs' kgPassTwo = 1; before utilities loads: kantGrammar's foot includes incant/kantPassTwo and its 23 action bodies run from the
+#  chains kantGrammar built for them (pop.sh's kgPassTwoT rows are the proof). Here: firstLight shown that way draws the same PDF, byte for
+#  byte, as with the switch off, in both shapes. The witness names kantGrammar's own bodies only when the switch is on (montyNewT's run reads
+#  none: its 39 names are all form bodies), so "own" below cannot pass on a run that measured pass one.
+_p2Own () { grep -cE '^NEWROADCALL (EXPRESSIOn|makeInstruct|makePrint|XPRESs|INVOKEr|BLOCk|STARt)$' "$1" | sed 's/^[1-9][0-9]*$/some/'; }
+_mgRun montyNewT
+_ofeq "montyPassTwoT the switch-off sibling, montyNewT: kantGrammar's own bodies named by the witness" "$(_p2Own "$T/mg.e")" "0"
+_mgRun montyPassTwoT
+_ofeq "montyPassTwoT show(firstLight) with pass two on: exit / sentinel / stderr noise / drawFill, drawBorder, drawImage calls / kantGrammar's own bodies ran from new-road chains / the PDF = montyNewT's, byte for byte" "$_mgx $_mgSent $_mgNoise / $_mgCounts / $(_p2Own "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "0 1 0 / 16 16 16 / some / same"
+_mgRun montyPassTwoStartT
+_ofeq "montyPassTwoStartT tester's shape (Start(); the switch; show(firstLight);): exit / sentinel / stderr noise / draw calls / kantGrammar's own bodies ran / the PDF = montyNewT's" "$_mgx $_mgSent $_mgNoise / $_mgCounts / $(_p2Own "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "0 1 0 / 16 16 16 / some / same"
+
 echo "-- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT)."
 #  GO 1 (Clay, 2026-12-01; ruled by Tony 2026-12-03 09:13 on SEQ 830's stop; SEQ 831, assigned by Clod). THE DOOR is processCode's jitDoor
 #  (GroupActions.rtn): a body marked newRoad, just read on kantGrammar, is handed to KantJitter's krResolve and kwCompile when pROPERTIEs'
