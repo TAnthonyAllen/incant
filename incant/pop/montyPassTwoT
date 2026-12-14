@@ -1,0 +1,15 @@
+Start();
+kgPassTwo = 1;
+include(utilities);
+show(firstLight);
+print "MONTY SENTINEL":;
+stop();
+
+montyPassTwoT -- kantGrammar on its own grammar, step 4 (SEQ 883, 2026-12-14): montyNewT with pass two switched on.
+
+kgPassTwo = 1; before utilities loads, so kantGrammar's foot includes incant/kantPassTwo and its 23 action bodies run from
+the chains kantGrammar built for them. Then firstLight is shown: every marked body of the show is read by those bodies.
+The harness (genLadder/formsPop.sh) reads: the PDF, dates and trailer ID blanked, against montyNewT's, byte for byte;
+that kantGrammar's own bodies ran from new-road chains (the call witness names EXPRESSIOn, makeInstruct and the rest,
+which it never does with the switch off); and the draw counts as montyNewT's.
+montyPassTwoStartT is tester's shape, Start(); then the show, with nothing included by hand.

@@ -793,15 +793,18 @@ define
                         *kgH +< *kgBlk;
         };
     kgBindAction code={
+        // boundOnce an action that already carries a BlocK is left alone, as kgBindOne leaves a bound rule: called again it bound a second BlocK beside the first (SEQ 881, cured SEQ 883)
         kgAC := argument =< "CodE";
         if kgAC.isGrouP == 1;
-            kgReq.owner  := argument;
-            kgReq.source := *kgAC;
-            if compileIn(kgReq);
-                kgBlk = kgReq.result;
-                *kgBlk :. noPrinT;
-                argument :. isActioN;
-                argument +< *kgBlk;
+            kgAB := argument =< "BlocK";
+            if kgAB.isGrouP == 0;
+                kgReq.owner  := argument;
+                kgReq.source := *kgAC;
+                if compileIn(kgReq);
+                    kgBlk = kgReq.result;
+                    *kgBlk :. noPrinT;
+                    argument :. isActioN;
+                    argument +< *kgBlk;
         };
     kgBindAll code={
         kgBindAction(makeInstruct);
@@ -811,6 +814,11 @@ define
         };
     ;
 kgBindAll();
+/*  passTwo  kantGrammar on its own grammar, step 4 (Tony's rulings of 2026-12-14 09:52): with pROPERTIEs' kgPassTwo on, incant/kantPassTwo reads this file's
+    23 action bodies again, on kantGrammar, and puts each chain in the warm-up's place. Here, after the warm-up, no kantGrammar body is running. Off, as
+    shipped, nothing is read. On with the file missing, the include ends the run by name (getFile: could not open file, exit 2), as any include of a
+    missing file does: kant cannot ask whether a file is there. The switch is read here and nowhere else. kantPassTwo guards itself  */
+if kgPassTwo == 1;   include(kantPassTwo);
 registry(KantGrammar);
 /*  loadedFiles  kantGrammar joins the loaded files (incant/setup), read by its own first line -- marked here with no action call, as utilities and styles are  */
 loadedFiles +% new("kantGrammar");

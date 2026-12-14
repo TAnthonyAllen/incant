@@ -1,0 +1,27 @@
+Start();
+kgPassTwo = 1;
+include(utilities);
+registry(KgPassTwoBrokeT);
+define
+    bkLR;
+    bkDB newRoad code={ debug bkLR; cerr "BK debug body ran":; };
+    bkOK newRoad code={ bkV = 2 + 3; cerr "BK good body" bkV:; };
+    ;
+search KgPassTwoBrokeT Utilities;
+bkDB();
+bkOK();
+cerr "BK SENTINEL":;
+stop();
+
+kgPassTwoBrokeT -- kantGrammar on its own grammar, step 4, Tony's ruling 3 of 2026-12-14 09:52 (SEQ 883): a body that does
+not build in pass two is refused by name and keeps its pass-one chain; the run goes on and exits 4.
+
+pop.sh runs this file three ways, none of them in the tree's own incant/:
+    as written                          nothing refuses, exit 0, DEBUg runs from its pass-two chain (the sibling)
+    on a scratch copy of kantGrammar    DEBUg's two respelled lines put back as the one list line (miArgs +% op lMint;),
+                                        which incant/grammar reads and kantGrammar refuses. DEBUg is refused by name by
+                                        incant/kantPassTwo and keeps the warm-up's chain: bkDB, whose body holds a debug
+                                        statement, still builds and runs, and the witness never names DEBUg.
+    on a scratch copy of incant/setup   whose fILEs entry names a file that is not there: the include at kantGrammar's
+                                        foot ends the run, exit 2, by the engine's own could-not-open line.
+bkOK is the sibling that shows the other bodies went on working.

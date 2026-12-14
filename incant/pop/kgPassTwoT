@@ -1,0 +1,107 @@
+Start();
+kgPassTwo = 1;
+include(utilities);
+include(unitTests);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(KgPassTwoT);
+define
+    ptReq owner source result rule;
+    ptSeen=0;
+    ptBuilt=0;
+    ptRound=0;
+    ptBound code={
+        cerr "PT bound" ptRound argument.taG:;
+        ptB := argument =< "BlocK";
+        chainSpans(ptB);
+        cerr "PT end" argument.taG:;
+        };
+    ptBoundRule code={
+        ptH := argument =< "builtinActoR";
+        cerr "PT bound" ptRound argument.taG:;
+        ptB := *ptH =< "BlocK";
+        chainSpans(ptB);
+        cerr "PT end" argument.taG:;
+        };
+    ptTry code={
+        ptReq.rule   := KantGrammar["STARt"];
+        ptOk = 0;
+        bodyRefused = 0;
+        if compileIn(ptReq);    ptOk = 1;
+        ptRef = bodyRefused;
+        ptSeen = ptSeen + 1;
+        if ptOk == 1;
+            if ptRef == 0;  ptBuilt = ptBuilt + 1;
+        cerr "PT fresh" ptRound argument.taG "compileIn" ptOk "bodyRefused" ptRef:;
+        ptOut = ptReq.result;
+        chainSpans(ptOut);
+        cerr "PT end" argument.taG:;
+        };
+    ptFreshRule code={
+        ptH := argument =< "builtinActoR";
+        ptC := *ptH =< "CodE";
+        ptReq.owner  := *ptC;
+        ptReq.source := *ptC;
+        ptTry(argument);
+        };
+    ptFresh code={
+        ptAC := argument =< "CodE";
+        ptReq.owner  := argument;
+        ptReq.source := *ptAC;
+        ptTry(argument);
+        };
+    ptRuleBoth code={
+        for ptR in KantGrammar;
+            if *ptR.taG == argument;    ptBoundRule(*ptR);
+        for ptR in KantGrammar;
+            if *ptR.taG == argument;    ptFreshRule(*ptR);
+        };
+    ptActBoth code={
+        ptBound(argument);
+        ptFresh(argument);
+        };
+    ptAll code={
+        ptRuleBoth("XPRESs");
+        ptRuleBoth("LOOPRESTRICt");
+        ptRuleBoth("FORWORd");
+        ptRuleBoth("PRINt");
+        ptRuleBoth("CERr");
+        ptRuleBoth("COUt");
+        ptRuleBoth("SHORTCUt");
+        ptRuleBoth("STRINGXp");
+        ptRuleBoth("SEARCh");
+        ptRuleBoth("DEBUg");
+        ptRuleBoth("SCOPEXp");
+        ptRuleBoth("SCOPEVALUe");
+        ptRuleBoth("BLOCk");
+        ptRuleBoth("STARt");
+        ptRuleBoth("TOPSTATEMENt");
+        ptRuleBoth("INVOKEr");
+        ptRuleBoth("OPERATOr");
+        ptActBoth(kgBindAll);
+        ptActBoth(kgBindAction);
+        ptActBoth(kgBindOne);
+        ptActBoth(makePrint);
+        ptActBoth(makeInstruct);
+        ptRuleBoth("EXPRESSIOn");
+        };
+    ptWork newRoad code={
+        ptW = 3;
+        ptV = ptW * 4 + 1;
+        if ptV > 12;    cerr "PT work" ptV:;
+        };
+    ;
+search KgPassTwoT KantGrammar Grokking Utilities UnitTests;
+cerr "PT loaded" loadedFiles["kantPassTwo"].taG:;
+ptRound = 1;
+ptAll();
+cerr "PT ROUND 1 seen" ptSeen "built" ptBuilt:;
+kpAll();
+ptRound = 2;
+ptSeen = 0;
+ptBuilt = 0;
+ptAll();
+cerr "PT ROUND 2 seen" ptSeen "built" ptBuilt:;
+ptWork();
+cerr "PT SENTINEL reached the foot":;
+stop();

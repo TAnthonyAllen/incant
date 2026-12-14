@@ -1089,6 +1089,64 @@ _ofeq "kgSwapT KS-6 every return landed: lines saying a rule 'ran off its end' i
 _ksFire () { awk '/^FIRE BEGIN/,/^FIRE END/' "$1" > "$T/ksF.t"; echo "$(grep -c '^REFUSED FOr a trailing attributes' "$T/ksF.t") $(grep -c '^REFUSED FOr bogus' "$T/ksF.t") $(grep -c '^FIRE top level 5' "$T/ksF.t") $(grep -c '^FIRE swFq after FILe 5' "$T/ksF.t") $(grep '^FIRE bound block of rule SWTWIn' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n') $(grep '^FIRE bound block of swDummy' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n')"; }
 _ofeq "kgSwapT KS-7 the fired bodies did their work, swapped run: the two FOr refusals / the top level ran and wrote / kgBindOne bound the scratch rule (0 then 1) / kgBindAction bound the scratch action (0 then 1)" "$(_ksFire "$T/ksB.e")" "1 1 1 1 01 01"
 _ofeq "kgSwapT KS-8 the same in the plain run (the sibling: the firing section is real on both)" "$(_ksFire "$T/ksA.e")" "1 1 1 1 01 01"
+
+#  ⚑ kgPassTwoT -- SEQ 883 (2026-12-14; Clay's GO 1 of 09:55; Tony's three rulings of 09:52; docs/kantGrammarOwnRecon.md step 4): PASS TWO ON
+#  TRUNK BEHIND A SWITCH. pROPERTIEs' kgPassTwo, 0 as shipped; 1, kantGrammar's foot includes incant/kantPassTwo, which builds each of the 23
+#  bodies on kantGrammar and puts the chain in the warm-up's place. These rows are all runs with the switch ON; KS-1 and KS-4 above are the
+#  switch-off siblings (the plain run: no body runs from a new-road chain).
+#  H7 (run SEQ 883, on a scratch copy of incant/kantPassTwo with its kpAll(); line out): P2-4 reads 0 witness lines in round 1, and P2-5
+#  reads 0 of the 23 by name with 82 of 82 still built. So both rows read the swap, not the builds.
+#  The controls' captures go under $T/p2 (newRoadRefusedFoot reads every capture in $T itself).
+_p2F=$(ip kgPassTwoT); _p2K=incant/kantGrammar; _p2P=incant/kantPassTwo
+mkdir -p "$T/p2/sec" "$T/p2/brk/incant" "$T/p2/miss/incant"
+_p2Own=$(awk '/^bail\(\);/{exit} {print}' $_p2K | sed -n 's/^    \([A-Za-z]*\) code={.*/\1/p' | sort | xargs)
+_p2Named=$(sed -n 's/^        kpGo("\([A-Za-z]*\)");/\1/p; s/^        kpAct(\([A-Za-z]*\));/\1/p' $_p2P | sort | xargs)
+_ofeq "kgPassTwoT P2-0 COMPLETE: incant/kantPassTwo names every body kantGrammar writes with code={ (a body added there is pass one only until it is named) / how many" "$_p2Named / $(echo $_p2Named | wc -w | tr -d ' ')" "$_p2Own / 23"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$_p2F" > "$T/p2/pt.o" 2> "$T/p2/pt.e"; _p2x=$?
+_ofeq "kgPassTwoT P2-1 from a clean start with the switch on: exit / sentinel / the file's mark / round 1 seen, built / round 2 (after a second swap) seen, built / lines that refuse" "$_p2x $(grep -c '^PT SENTINEL reached the foot' "$T/p2/pt.e") $(grep -c '^PT loaded kantPassTwo' "$T/p2/pt.e") / $(sed -n 's/^PT ROUND 1 seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$T/p2/pt.e") / $(sed -n 's/^PT ROUND 2 seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$T/p2/pt.e") / $(grep -c '^REFUSED' "$T/p2/pt.e")" "0 1 1 / 23 23 / 23 23 / 0"
+#  each body's chain is printed four times: the BlocK the foot's swap bound (bound 1), a fresh build by that grammar (fresh 1), the BlocK
+#  after a second swap, every body now built by pass-two bodies only (bound 2), and a fresh build by that (fresh 2)
+awk -v d="$T/p2/sec" '/^PT (bound|fresh) /{f=d"/"$2"."$3"."$4; printf "" > f; next} /^PT end/{f=""; next} f!="" && /^CHAIN /{print >> f}' "$T/p2/pt.e"
+awk -v d="$T/p2/sec" '/^KO body [A-Za-z]* compileIn 1/{f=d"/step3."$3; printf "" > f; next} /^KO end/{f=""; next} f!="" && /^CHAIN /{print >> f}' "$T/ksB.e"
+_p2same=0; _p2three=0
+for _pb in $_p2Named; do
+    [ -s "$T/p2/sec/bound.1.$_pb" ] && cmp -s "$T/p2/sec/bound.1.$_pb" "$T/p2/sec/fresh.1.$_pb" && cmp -s "$T/p2/sec/bound.1.$_pb" "$T/p2/sec/bound.2.$_pb" && cmp -s "$T/p2/sec/bound.1.$_pb" "$T/p2/sec/fresh.2.$_pb" && _p2same=$((_p2same+1))
+    [ -s "$T/p2/sec/step3.$_pb" ] && grep -v ' SWTWIn (entry)$' "$T/p2/sec/step3.$_pb" | cmp -s - "$T/p2/sec/fresh.2.$_pb" && _p2three=$((_p2three+1))
+done
+_ofeq "kgPassTwoT P2-2 STEP 4, PASS TWO READ BY PASS TWO: of the 23 bodies, those whose four prints (bound and fresh, before and after the second swap) are the same bytes and not empty / chain lines printed, over 15,000" "$_p2same $([ "$(grep -c '^CHAIN ' "$T/p2/pt.e")" -gt 15000 ] && echo over15000)" "23 over15000"
+_ofeq "kgPassTwoT P2-3 THE SAME AS STEP 3's LAST STAGE: of the 23, those whose print is kgSwapT's swapped run's, byte for byte (kgSwapT's scratch rule SWTWIn, a KantGrammar entry kgBindAll's chain lists, taken out of its side)" "$_p2three" "23"
+_ofeq "kgPassTwoT P2-4 the swap was made at the foot: witness lines before round 1 ends, more than 1,000 / a newRoad body built after the second swap ran and computed (3 * 4 + 1)" "$([ "$(awk '/^PT ROUND 1/{exit} /^NEWROADCALL/{n++} END{print n+0}' "$T/p2/pt.e")" -gt 1000 ] && echo over1000) / $(grep -c '^NEWROADCALL ptWork$' "$T/p2/pt.e") $(grep -c '^PT work 13' "$T/p2/pt.e")" "over1000 / 1 1"
+#  step 3's whole comparison again, the swap made by the foot instead of by the file: kgSwapT's plain file with the switch line put in
+sed '1a\
+kgPassTwo = 1;
+' "$T/ksA.k" > "$T/p2/ksC.k"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/p2/ksC.k" > "$T/p2/ksC.o" 2> "$T/p2/ksC.e"; _p2cx=$?
+_p2n=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
+    [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/p2/ksC.e")" -gt 0 ] && _p2n=$((_p2n+1)); done
+_ofeq "kgPassTwoT P2-5 NONE PASSES WITHOUT HAVING RUN, the swap made by the foot (kgSwapT's plain file, the switch on): exit (its two fired refusals) / sentinel, seen, built / of the 23, by name, those that ran / the fired bodies did their work" "$(_ksRun $_p2cx "$T/p2/ksC.e") / $_p2n / $(_ksFire "$T/p2/ksC.e")" "4 1 82 82 / 23 / 1 1 1 1 01 01"
+#  the print differs from the plain run's only where a chain lists the Utilities registry's entries: the pass-two file's own five names are there
+grep -v '^NEWROADCALL' "$T/p2/ksC.e" > "$T/p2/ksC.c"
+_ofeq "kgPassTwoT P2-6 THE 82 BODIES BUILD THE SAME CHAINS with the swap made by the foot: the print against the plain run's, the pass-two file's own five Utilities entries taken out / lines that were taken out, all of them those five / stdout the same but for one more included file ending" "$(grep -vE '^CHAIN [0-9]+ kp(Act|All|Go|Req|Rule) \(entry\)$' "$T/p2/ksC.c" | cmp -s - "$T/ksA.c" && echo same) / $(diff "$T/ksA.c" "$T/p2/ksC.c" | grep -c '^>') $(diff "$T/ksA.c" "$T/p2/ksC.c" | grep '^[<>]' | grep -vcE '^> CHAIN [0-9]+ kp(Act|All|Go|Req|Rule) \(entry\)$') / $(diff "$T/ksA.o" "$T/p2/ksC.o" | grep '^[<>]' | sort -u | tr '\n' '|')" "same / 105 0 / > |> stop: ending input divert|"
+#  RULING 3: a body that does not build in pass two. DEBUg's two respelled lines put back as the one list line, on a scratch copy
+python3 - "$_p2K" "$T/p2/brk/incant/kantGrammar" <<'P2EOF'
+import sys
+s=open(sys.argv[1]).read()
+i=s.index('    DEBUg code={'); j=s.index('};',i)
+old='        miArgs      +% *op;\n        miArgs      +% *lMint;\n'
+body=s[i:j]
+if body.count(old)==1: s=s[:i]+body.replace(old,'        miArgs      +% op lMint;\n')+s[j:]
+open(sys.argv[2],'w').write(s)
+P2EOF
+sed "s#kantPassTwo File='incant/kantPassTwo';#kantPassTwo File='incant/kantPassTwoGONE';#" incant/setup > "$T/p2/miss/incant/setup"
+_p2Root=$(pwd); _p2BF="$_p2Root/$(ip kgPassTwoBrokeT)"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$_p2BF" > "$T/p2/ok.o" 2> "$T/p2/ok.e"; _p2ox=$?
+( cd "$T/p2/brk" && INCANT_ROOT="$_p2Root" INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$_p2BF" > b.o 2> b.e; echo $? > b.x )
+( cd "$T/p2/miss" && INCANT_ROOT="$_p2Root" INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$_p2BF" > m.o 2> m.e; echo $? > m.x )
+_p2B () { echo "$(grep -c '^BK SENTINEL' "$1") / $(grep -c '^REFUSED' "$1") $(grep -c '^REFUSED DEBUg -- its body did not build on kantGrammar in pass two; it keeps the chain pass one built' "$1") / $(grep -c '^NEWROADCALL DEBUg$' "$1") $(grep -c '^NEWROADCALL EXPRESSIOn$' "$1" | sed 's/^[1-9][0-9]*$/some/') / $(grep -c '^BK debug body ran' "$1") $(grep -c '^BK good body 5' "$1")"; }
+_ofeq "kgPassTwoBrokeT the scratch kantGrammar differs from the tree's by DEBUg's lines only (lines out / lines in)" "$(diff $_p2K "$T/p2/brk/incant/kantGrammar" | grep -c '^<') $(diff $_p2K "$T/p2/brk/incant/kantGrammar" | grep -c '^>')" "2 1"
+_ofeq "kgPassTwoBrokeT P2-7 as written (the sibling): exit / sentinel / refusals, DEBUg's / DEBUg ran from its pass-two chain, EXPRESSIOn too / the body with a debug statement ran, the good body computed" "$_p2ox $(_p2B "$T/p2/ok.e")" "0 1 / 0 0 / 1 some / 1 1"
+_ofeq "kgPassTwoBrokeT P2-8 RULING 3, A BODY THAT DOES NOT BUILD IN PASS TWO: exit 4 / the run reached its foot / two refusals, the second naming DEBUg / DEBUg never ran from a new-road chain, the other bodies did / DEBUg's pass-one chain still built the debug statement, the good body computed" "$(cat "$T/p2/brk/b.x") $(_p2B "$T/p2/brk/b.e")" "4 1 / 2 1 / 0 some / 1 1"
+_ofeq "kgPassTwoBrokeT P2-9 THE SWITCH ON AND THE FILE MISSING: exit 2 / the engine's could-not-open line names the file / the run did not go on / no body ran from a new-road chain" "$(cat "$T/p2/miss/m.x") / $(grep -c 'getFile: could not open file: incant/kantPassTwoGONE' "$T/p2/miss/m.e") / $(grep -c '^BK SENTINEL' "$T/p2/miss/m.e") / $(grep -c '^NEWROADCALL' "$T/p2/miss/m.e")" "2 / 1 / 0 / 0"
 fi
 
 #  ============================================================================
