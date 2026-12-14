@@ -9533,8 +9533,8 @@ kindRow "defineNotEndedF6 H7 (DEFINE_MARK_OFF): the plain ABANDONED line, no wor
 #  built): both spellings refuse on both roads, the field the define names first leading, then the action; the body does not build, none of
 #  its statements run, nothing is defined, and each call refuses again. A text handed to the define rule by an action still defines.
 #  H7 (BODY_DEFINE_OFF, the control switch: the define begins as before): the _off rows pin what the same fixture reads with it set.
-#  NOT PINNED, not built: a REDEFINE whose new code holds a define keeping the old code. A body is read at its first call, so the redefine is
-#  taken at the define; DB-10 pins what holds without it (refused at the call, nothing defined).
+#  A REDEFINE whose new code holds a define (Tony, 2026-12-14, at the buy: "a redefine whose new body won't build refuses at its call, like any
+#  other"): a body is read at its first call, so the redefine is taken at the define and the old code replaced; DB-10 pins the refusal at the call.
 _dbB () { sed 's/^ *//; s/ *$//' "$1" | awk -v a="DB BLOCK $2" -v b="DB BLOCK $(($2 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$3" | tr -d ' '; }
 _dbW='; an action makes locals, not global fields'
 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineBodyT)" > "$T/db" 2> "$T/db.e"; _dbx=$?

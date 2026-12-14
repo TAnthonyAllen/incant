@@ -107,8 +107,9 @@ BLOCK 1 old road, one line.  BLOCK 2 new road, one line.  BLOCK 3 old road, inde
 BLOCK 5 a second call of each one-line action refuses again.  BLOCK 6 the control: bodies with no define run.
 BLOCK 7 and 8 stay lawful: an action that hands a text holding a define to the define rule still defines the field.
 BLOCK 7 is the old road's spelling, a push and a bare StatemenT(). BLOCK 8 is a new-road body, which drives the text,
-StatemenT(argument): a bare StatemenT() is refused by name in a new-road body (a rule called with no argument).  BLOCK 9 a define at the top level, unmoved.  BLOCK 10 a redefine whose new code holds a define: read the
-pop.sh rows for what is pinned of it.
+StatemenT(argument): a bare StatemenT() is refused by name in a new-road body (a rule called with no argument).  BLOCK 9 a define at the top level, unmoved.  BLOCK 10 a redefine whose new code holds a define: it is
+taken at the define, the old code is replaced, and the new body refuses at its call, like any other body that does not
+build (Tony, 2026-12-14, at the buy).
 
 The practice registry DbPractice is current from the second registry line on, so anything defined lands there and
 dbSay lists it after each block.

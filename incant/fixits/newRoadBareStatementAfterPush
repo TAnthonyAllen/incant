@@ -1,0 +1,51 @@
+Start();
+include(utilities);
+registry(NewRoadBareStatementAfterPush);
+define
+    bsText=(define
+    bsMade = "defined by the pushed text";
+    ;
+#);
+    bsOld code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "PIN the old-road body came back from its push and run":;
+        };
+    bsNew newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "PIN the new-road body came back from its push and run":;
+        };
+    ;
+registry(BsPractice);
+search NewRoadBareStatementAfterPush BsPractice Utilities;
+cerr "ANCHOR newRoadBareStatementAfterPush -- a bare StatemenT() after a push, in a new-road body, is refused and the push is left standing":;
+bsOld(bsText);
+fixNewRoadBareStatementAfterPushHere = 0;
+cerr "PIN the file's next line after the old-road call is read":;
+bsNew(bsText);
+cerr "PIN the file's next line after the new-road call is read":;
+cerr "SENTINEL newRoadBareStatementAfterPush reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Tony, 2026-12-14, at the buy of define-in-body: "file the bare StatemenT() one in your lane")
+
+newRoadBareStatementAfterPush -- an action that pushes a text and then calls a rule with no argument, StatemenT();,
+reads the pushed text on the old road (the lesson's runner, utilities' runPushed, is spelled so). In a body marked
+newRoad the bare call is refused by name: REFUSED StatemenT -- a rule called with no argument -- it runs on its
+argument's text. A refusal ends the action, so popInputField() never runs and the push is left standing: the rest of
+this file is not read, there is no ABANDONED line, and the run exits 4 with no sentinel.
+Found building defineBodyT (SEQ 885); its DB-8 drives the text instead, StatemenT(argument), which works.
+Nothing meets it today: runPushed is an old-road body. It will be met when runPushed is marked newRoad.
+Two things are in it, not separated: whether the new road should read the pushed input on a bare rule call as the
+old road does, and that a refusal between a push and its pop leaves the push standing (on either road).
+
+NEXT: OPEN
+  Taken: all four PIN lines and the SENTINEL print, and bsMade is defined twice over without a refusal.
+  Not taken (today): the run stops after the REFUSED StatemenT line; the last two PIN lines and the SENTINEL are absent.
+  What would generate a cure: a ruling on the first question above; for the second, a count of the bodies that
+  push and pop in one action.

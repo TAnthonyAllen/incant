@@ -115,9 +115,9 @@ None of the five is built. Filed after the first stroke (2026-12-10): fixit `def
 
 **The first stroke I would build:** orders 1 and 2 together on one branch (the emptied text and the unclosed quote, both in `aCTionDefinE`, both free), with a fixture that runs each on push, on drive and in a file, and reads the refusal's line and that nothing was defined.
 
-## A define in an action body is refused by name (SEQ 885, 2026-12-14; ruling 5; branch define-in-body, not bought)
+## A define in an action body is refused by name (SEQ 885, 2026-12-14; ruling 5; bought and merged, seal 609)
 
-**One plain line:** `define` written in an action body now refuses by name on both roads, the field first, then the action; the redefine clause is not built.
+**One plain line:** `define` written in an action body now refuses by name on both roads, the field first, then the action; the redefine clause is dropped by ruling.
 
 **What it read before (measured, kant, both roads).** The census above said no define works in a body. That was the indented spelling only. A define on ONE LINE in a body (`define zA = "x"; ;`) worked on both roads: it made a global field when the body was first built, at the action's first call. A define over indented lines did not parse: the define began, no entry was finished, the body's text ran out with the define open, and the drive's foot said `REFUSED CodE -- a define in it did not end`. Likely cause, not proven: in a body checkSkip turns an indent into `{` and a dedent into `}`, where a define wants `:` and `>`. The action afterwards was not callable; each call tried the build again and printed the same lines. With the define let through, a later new-road body in the same run also failed to build (the H7 run shows it).
 
@@ -127,6 +127,6 @@ None of the five is built. Filed after the first stroke (2026-12-10): fixit `def
 
 **Found on the way.** jitProbeDrive's floor never set its name owner, so it read whatever was on the stack; driveLeakT then met the new refusal by accident. One line sets it to nothing (jitEmitters.rtn). A bare `StatemenT();` in a new-road body is refused by name (a rule called with no argument), and when it follows a push the push is left standing and the rest of the file is not read; a new-road body drives the text instead, `StatemenT(argument)`. Not chased.
 
-**NOT BUILT: a redefine whose new code holds a define keeps the old entry.** A body is read at its first call, so the redefine is accepted at the define and the old code is replaced; the new body then refuses at each call and nothing is defined. Keeping the old code needs the define line itself to look inside the new code's text for a define, in aCTionDefinE or replaceActionCode. The order names aCTionDefinE as a stop, so it waits for a word.
+**THE REDEFINE CLAUSE, DROPPED (Tony, 2026-12-14, at the buy):** "a redefine whose new body won't build refuses at its call, like any other". A body is read at its first call, so a redefine whose new code holds a define is accepted at the define and the old code is replaced; the new body then refuses at each call and nothing is defined. No look inside the code's text at the define line. DB-10 pins it. The bare `StatemenT();` case is filed: fixit `newRoadBareStatementAfterPush`, Clod's lane.
 
 **Rows.** pop.sh defineBodyT, 15: DB-1 to DB-4 (each road, each spelling), DB-5 a second call, DB-6 the control, DB-7 and DB-8 the lawful text on each road, DB-9 the top level, DB-10 the redefine as it reads, the whole run, and two H7 rows by BODY_DEFINE_OFF.
