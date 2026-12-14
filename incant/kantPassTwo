@@ -6,34 +6,38 @@ define
         kpH := argument =< "builtinActoR";
         kpC := *kpH =< "CodE";
         kpOld := *kpH =< "BlocK";
-        kpReq.owner  := *kpC;
-        kpReq.source := *kpC;
-        kpReq.rule   := KantGrammar["STARt"];
-        kpOk = 0;
-        bodyRefused = 0;
-        if compileIn(kpReq);    kpOk = 1;
-        if bodyRefused == 1;    kpOk = 0;
-        if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
-        if kpOk == 1;
-            kpNew = kpReq.result;
-            *kpOld = *kpNew;
-            *kpOld.methoD = "testOP";
+        if kpOld.isGrouP == 0;  cerr "REFUSED" argument.taG "-- pass one bound no chain for it, so pass two has nothing to replace":;
+        if kpOld.isGrouP == 1;
+            kpReq.owner  := *kpC;
+            kpReq.source := *kpC;
+            kpReq.rule   := KantGrammar["STARt"];
+            kpOk = 0;
+            bodyRefused = 0;
+            if compileIn(kpReq);    kpOk = 1;
+            if bodyRefused == 1;    kpOk = 0;
+            if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
+            if kpOk == 1;
+                kpNew = kpReq.result;
+                *kpOld = *kpNew;
+                *kpOld.methoD = "testOP";
         };
     kpAct code={
         kpC := argument =< "CodE";
         kpOld := argument =< "BlocK";
-        kpReq.owner  := argument;
-        kpReq.source := *kpC;
-        kpReq.rule   := KantGrammar["STARt"];
-        kpOk = 0;
-        bodyRefused = 0;
-        if compileIn(kpReq);    kpOk = 1;
-        if bodyRefused == 1;    kpOk = 0;
-        if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
-        if kpOk == 1;
-            kpNew = kpReq.result;
-            *kpOld = *kpNew;
-            *kpOld.methoD = "testOP";
+        if kpOld.isGrouP == 0;  cerr "REFUSED" argument.taG "-- pass one bound no chain for it, so pass two has nothing to replace":;
+        if kpOld.isGrouP == 1;
+            kpReq.owner  := argument;
+            kpReq.source := *kpC;
+            kpReq.rule   := KantGrammar["STARt"];
+            kpOk = 0;
+            bodyRefused = 0;
+            if compileIn(kpReq);    kpOk = 1;
+            if bodyRefused == 1;    kpOk = 0;
+            if kpOk == 0;   cerr "REFUSED" argument.taG "-- its body did not build on kantGrammar in pass two; it keeps the chain pass one built":;
+            if kpOk == 1;
+                kpNew = kpReq.result;
+                *kpOld = *kpNew;
+                *kpOld.methoD = "testOP";
         };
     kpGo code={
         for kpR in KantGrammar;
@@ -83,6 +87,7 @@ kantPassTwo Usage Guide
     On, with this file missing, the include at kantGrammar's foot ends the run: getFile: could not open file, exit 2.
     Set after kantGrammar has loaded, the switch does nothing and nothing says so: it is read once, at that foot.
     A body that does not build in pass two is refused by name, here, and keeps its pass-one chain; the run goes on.
+    A body pass one bound no chain for (the warm-up did not run) is refused by name too; nothing is put in.
     The swap runs once: this file guards itself by its mark in loadedFiles, and kantGrammar guards itself the same way.
     The order is step 3's, the one measured at 23 stages: XPRESs first, the builder's own three (makePrint,
     makeInstruct, EXPRESSIOn) last. A later body is built by the bodies already swapped.
