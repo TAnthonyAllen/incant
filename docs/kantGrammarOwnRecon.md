@@ -466,3 +466,27 @@ what the rule door does with a swapped body beyond its missing walk line.
 
 The star-on-nothing crash (10 rows; proposed cure in the fixit, one refusal in testOP, C++); the rule door on swapped
 bodies (44 rows); opRem's scratch-field refusal (3 rows); then the rows that are the switch's own siblings get re-pinned.
+
+## After step 4: the star on nothing refuses on the new road (SEQ 884, assigned by Clod, 2026-12-14), on branch star-nothing, not bought
+
+Clay's GO 1 of 2026-12-14 10:38. The first of the three things that stand before kgPassTwo can be on by default.
+
+**The cure:** two lines of tok in testOP (GroupActions.rtn, `nullDeref`), after the two followArgument lines: a unary
+deref with neither operand returns the old road's refusal, word for word ("REFUSED deref -- a star on an operand that
+is nothing -- the inner read yielded null (the accumulator candidate, SEQ 327 D3)"). The words fit: the refusal names
+the operator, as the old road's does. Canary 504, no extern added.
+
+**Rows:** the fixit newRoadStarOnNothingCrash came into the fleet as `incant/pop/starNothingT`, SN-1 (the old road),
+SN-2 (a plain newRoad body, the switch off: the refusal, exit 4, the sentinel, neither body went on), SN-3 (the control:
+a star on a holder that holds something still reads 7; two refusals in the run).
+**H7** (the two lines out, retokked, rebuilt): after PIN 2 nothing, exit 139. Put back from git; the .mm read the
+committed md5 and the fixture exit 4 again.
+
+**Switch off:** pop.sh 4526 green (4523 and SN-1 to SN-3), the bank's 63 red by name; ladder passed; formsPop 825,
+F-149; printPop passed; ddPop and frontier as their captures; decodePop as its capture but for the binary's date.
+
+**Switch on, one run, a report:** 4472 green (it was 4459). The ten read as banked: iterOpT IO-8 `[4 |4 |4 |9 |] r1 ...
+x4 s1`, defineNotEndedT exit 4 with its sentinel and all of NE-10 to NE-15 and both H7 rows green. 54 rows still move,
+the same as before less the ten: the rule door's walk line 44; sentinelT ST-2 2 and warmupT's ST-2 row 1 (opRem's
+scratch field); warmupT WU-4 and WU-H7 2; kgSwapT KS-4 and kgPassTwoT P2-6 2 (the switch's own siblings); termCountT's
+banked-red md5 1; baselineTestsNew 2 (runs at exit 0, the refused-bodies foot row), with BN-4 reading green.
