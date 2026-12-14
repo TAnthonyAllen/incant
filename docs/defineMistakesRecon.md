@@ -131,7 +131,7 @@ None of the five is built. Filed after the first stroke (2026-12-10): fixit `def
 
 **Rows.** pop.sh defineBodyT, 15: DB-1 to DB-4 (each road, each spelling), DB-5 a second call, DB-6 the control, DB-7 and DB-8 the lawful text on each road, DB-9 the top level, DB-10 the redefine as it reads, the whole run, and two H7 rows by BODY_DEFINE_OFF.
 
-## An attribute's emptied text refuses the field by name (SEQ 886, 2026-12-14; branch attr-emptied, not bought)
+## An attribute's emptied text refuses the field by name (SEQ 886, 2026-12-14; bought and merged, seal 610)
 
 **One plain line:** `box label="";` now refuses box by name and defines nothing of that line, where it defined box with a label reading `quoteBody`.
 
