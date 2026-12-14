@@ -408,7 +408,7 @@ again by that grammar they print the same chains, byte for byte, as before and a
 
 ### What was built
 
-- **`incant/kantPassTwo`** (66 live lines): `kpRule` and `kpAct` are step 3's swap (the body's own CodE built on STARt,
+- **`incant/kantPassTwo`** (73 live lines): `kpRule` and `kpAct` are step 3's swap (the body's own CodE built on STARt,
   the chain's content put into the BlocK the warm-up bound, then the method testOP); `kpAll` names the 23 in step 3's
   order. It guards itself by its mark in `loadedFiles`. Its actions live in Utilities and are read on incant/grammar.
 - **The switch:** pROPERTIEs' `kgPassTwo`, 0 as shipped (incant/setup). Set `kgPassTwo = 1;` before utilities loads, as
