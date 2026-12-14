@@ -2369,6 +2369,52 @@ extern GroupItem defineStopped(GroupItem entry, int what)
     %-
 }
 
+/*  bodyDefineNote -- which body is being built, and whether a define was refused in it (SEQ 885). what 1 a build
+    begins for entry and the one before is handed back   2 the build ends, entry is the one before, put back
+    3 the body being built   4 a define was refused in entry's body   5 was one refused in entry's body? taken
+    6 the same, left standing.  */
+extern GroupItem bodyDefineNote(GroupItem entry, int what)
+{
+    -%
+    static GroupItem *building = 0, *saidFor = 0;
+    if ( what == 1 ) { GroupItem *was = building; building = entry; if ( saidFor == entry ) saidFor = 0; return was; }
+    if ( what == 2 ) { building = entry; return entry; }
+    if ( what == 3 ) return building;
+    if ( what == 4 ) { saidFor = entry; return entry; }
+    if ( what == 5 || what == 6 ) {
+        if ( !entry || saidFor != entry ) return 0;
+        if ( what == 5 ) saidFor = 0;
+        return entry; }
+    return 0;
+    %-
+}
+
+// bodyDefineRefuse A DEFINE IN AN ACTION BODY IS REFUSED BY NAME (Tony's ruling 5 of 2026-12-09 16:22: an action makes locals, not global fields); 1 = refused, and the define's opening command fails. Asked where a define begins: the nearest floor carries a name owner only while a body is built, so a define at the top level, in a pushed text or in a driven one is not met. The field the define names first leads (Tony, 2026-12-10 16:23); a second try at the same define in the same build says nothing more
+extern int bodyDefineRefuse()
+{
+    -%
+    GroupRules *ruler = GroupControl::groupController->groupRules;
+    GroupItem *owner = ruler->floorNameOwner();
+    if ( !owner ) return 0;
+    //  theControl BODY_DEFINE_OFF, inert when unset: the define begins as it did before (the rows' H7)
+    if ( ::getenv("BODY_DEFINE_OFF") ) return 0;
+    GroupItem *body = ::bodyDefineNote(0,3);
+    if ( !body ) body = owner;
+    if ( ::bodyDefineNote(body,6) ) return 1;
+    const char *at = ruler->atRuleMark;
+    while ( at && (*at == ' ' || *at == '\t' || *at == '\n' || *at == '\r' || *at == '{' || *at == ':') ) at++;
+    char name[200];
+    int n = 0;
+    while ( at && n < 199 && ((*at >= 'a' && *at <= 'z') || (*at >= 'A' && *at <= 'Z') || (*at >= '0' && *at <= '9') || *at == '_') ) name[n++] = *at++;
+    name[n] = 0;
+    char why[500];
+    ::snprintf(why,sizeof(why),"a define in the body of %s %s; an action makes locals, not global fields",body->groupBody->flags.isRule ? "rule" : "action",body->groupBody->tag);
+    ::refuse(new GroupItem(::strdup(n ? name : "(no name)")),why);
+    ::bodyDefineNote(body,4);
+    return 1;
+    %-
+}
+
 extern int defineMark(GroupItem source, int what, String whichFile)
 {
     -%

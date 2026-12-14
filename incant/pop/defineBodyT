@@ -1,0 +1,117 @@
+Start();
+include(utilities);
+registry(DefineBodyT);
+define
+    dbOne code={ cerr "DB the old-road one-line body ran (it should not)":; define dbMadeOne = "made by the old road"; ; };
+    dbOneN newRoad code={ cerr "DB the new-road one-line body ran (it should not)":; define dbMadeOneN = "made by the new road"; ; };
+    dbIn code={
+        cerr "DB the old-road indented body ran (it should not)":;
+        define
+            dbMadeIn = "made by the old road, indented";
+            ;
+        };
+    dbInN newRoad code={
+        cerr "DB the new-road indented body ran (it should not)":;
+        define
+            dbMadeInN = "made by the new road, indented";
+            ;
+        };
+    dbText=(define
+    dbPushed = "defined by a pushed text, old road";
+    ;
+#);
+    dbTextN=(define
+    dbPushedN = "defined by a pushed text, new road";
+    ;
+#);
+    dbPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "DB dbPush came back":;
+        };
+    dbPushN newRoad code={
+        StatemenT(argument);
+        cerr "DB dbPushN came back":;
+        };
+    dbGood code={ cerr "DB dbGood, an old-road body with no define, ran":; };
+    dbGoodN newRoad code={ cerr "DB dbGoodN, a new-road body with no define, ran":; };
+    dbRedo=(define
+    dbKeep code={ cerr "DB dbKeep, the NEW body, ran (it should not)":; define dbMadeRedo = "made by a redefine"; ; };
+    ;
+#);
+    dbSay code={
+        cerr "DB-HOLDS" argument.listLengtH:;
+        for dsE in argument;
+            dsT := *dsE.taG;
+            cerr "DB-FIELD" dsT:;
+        };
+    ;
+registry(DbPractice);
+define
+    dbKeep code={ cerr "DB dbKeep, the OLD body, ran":; };
+    ;
+search DefineBodyT DbPractice Utilities;
+cerr "DB BLOCK 1":;
+dbOne();
+dbSay(DbPractice);
+cerr "DB BLOCK 2":;
+dbOneN();
+dbSay(DbPractice);
+cerr "DB BLOCK 3":;
+dbIn();
+dbSay(DbPractice);
+cerr "DB BLOCK 4":;
+dbInN();
+dbSay(DbPractice);
+cerr "DB BLOCK 5":;
+dbOne();
+dbOneN();
+dbSay(DbPractice);
+cerr "DB BLOCK 6":;
+dbGood();
+dbGoodN();
+cerr "DB BLOCK 7":;
+dbPush(dbText);
+dbSay(DbPractice);
+cerr "DB BLOCK 8":;
+dbPushN(dbTextN);
+dbSay(DbPractice);
+cerr "DB BLOCK 9":;
+define
+    dbTop = "defined at the top level";
+    ;
+dbSay(DbPractice);
+cerr "DB BLOCK 10":;
+dbKeep();
+dbPush(dbRedo);
+dbKeep();
+dbSay(DbPractice);
+cerr "DB BLOCK 11":;
+cerr "DEFINEBODYT SENTINEL":;
+stop();
+
+What this fixture is
+
+defineBodyT -- a define written in an action body is refused by name (SEQ 885, 2026-12-14; Clay's GO 1 of 15:40;
+Tony's ruling 5 of 2026-12-09 16:22: an action uses local fields and does not introduce new global fields as a side
+effect).
+
+Before it, a define on one line in a body WORKED: it made a global field at the action's first call, on both roads.
+A define written over indented lines did not parse and read REFUSED CodE -- a define in it did not end, which sends
+the reader looking for a ; that is not missing. Now both spellings refuse the same way on both roads: the field the
+define names first leads, then the action, then why. The body does not build, so none of its statements run, nothing
+is defined, and the action refuses again at each call.
+
+BLOCK 1 old road, one line.  BLOCK 2 new road, one line.  BLOCK 3 old road, indented.  BLOCK 4 new road, indented.
+BLOCK 5 a second call of each one-line action refuses again.  BLOCK 6 the control: bodies with no define run.
+BLOCK 7 and 8 stay lawful: an action that hands a text holding a define to the define rule still defines the field.
+BLOCK 7 is the old road's spelling, a push and a bare StatemenT(). BLOCK 8 is a new-road body, which drives the text,
+StatemenT(argument): a bare StatemenT() is refused by name in a new-road body (a rule called with no argument).  BLOCK 9 a define at the top level, unmoved.  BLOCK 10 a redefine whose new code holds a define: read the
+pop.sh rows for what is pinned of it.
+
+The practice registry DbPractice is current from the second registry line on, so anything defined lands there and
+dbSay lists it after each block.
+
+H7 (BODY_DEFINE_OFF set): the one-line bodies run and define their fields, and the indented ones read the old
+did-not-end line again.

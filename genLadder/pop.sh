@@ -9527,6 +9527,33 @@ kindRow "defineNotEndedI line 3 of the included file is its define" "$(sed -n 3p
 kindRow "abandonPlainT NO DEFINE OPEN: the plain ABANDONED line, as before (truncT and truncLitT pinned it until SEQ 865)" "$(grep -c '^AP-1 ' "$T/abandonPlainT.e") $(grep -c '^AP-2 ' "$T/abandonPlainT.e") $(grep -c '^ABANDONED incant/pop/abandonPlainT -- the parse STOPPED with input left over' "$T/abandonPlainT.e") $(grep -c 'A DEFINE WAS LEFT OPEN' "$T/abandonPlainT.e")" "1 0 1 0"
 DEFINE_MARK_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineNotEndedF6)" > "$T/nfo.o" 2> "$T/nfo.e"
 kindRow "defineNotEndedF6 H7 (DEFINE_MARK_OFF): the plain ABANDONED line, no word of a define, nothing KEPT" "$(grep -c '^ABANDONED incant/pop/defineNotEndedF6 -- the parse STOPPED' "$T/nfo.e") $(grep -c 'A DEFINE WAS LEFT OPEN\|^KEPT\|did not end' "$T/nfo.e")" "1 0"
+#  ---- defineBodyT: A DEFINE IN AN ACTION BODY IS REFUSED BY NAME (Tony's ruling 5 of 2026-12-09 16:22; Clay's GO 1 of 2026-12-14 15:40; SEQ 885) ----
+#  Before: a define on ONE LINE in a body worked and made a global field at the action's first call, on both roads; a define over indented
+#  lines read "REFUSED CodE -- a define in it did not end". Now (ruleActions bodyDefineRefuse, asked where a define begins while a body is
+#  built): both spellings refuse on both roads, the field the define names first leading, then the action; the body does not build, none of
+#  its statements run, nothing is defined, and each call refuses again. A text handed to the define rule by an action still defines.
+#  H7 (BODY_DEFINE_OFF, the control switch: the define begins as before): the _off rows pin what the same fixture reads with it set.
+#  NOT PINNED, not built: a REDEFINE whose new code holds a define keeping the old code. A body is read at its first call, so the redefine is
+#  taken at the define; DB-10 pins what holds without it (refused at the call, nothing defined).
+_dbB () { sed 's/^ *//; s/ *$//' "$1" | awk -v a="DB BLOCK $2" -v b="DB BLOCK $(($2 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$3" | tr -d ' '; }
+_dbW='; an action makes locals, not global fields'
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineBodyT)" > "$T/db" 2> "$T/db.e"; _dbx=$?
+kindRow "defineBodyT runs" "$_dbx" "4"
+sentinel "defineBodyT sentinel" "$T/db.e" "DEFINEBODYT SENTINEL"
+kindRow "defineBodyT DB-1 OLD ROAD, a define on one line in a body: refused, the field first, then the action / the body did not run / nothing defined" "$(_dbB "$T/db.e" 1 "^REFUSED dbMadeOne -- a define in the body of action dbOne$_dbW") $(_dbB "$T/db.e" 1 'it should not') $(_dbB "$T/db.e" 1 '^DB-FIELD dbMade')" "1 0 0"
+kindRow "defineBodyT DB-2 NEW ROAD, the same: refused in the same words / the body did not run / nothing defined" "$(_dbB "$T/db.e" 2 "^REFUSED dbMadeOneN -- a define in the body of action dbOneN$_dbW") $(_dbB "$T/db.e" 2 'it should not') $(_dbB "$T/db.e" 2 '^DB-FIELD dbMade')" "1 0 0"
+kindRow "defineBodyT DB-3 OLD ROAD, a define over indented lines: the same refusal, and no word of a define that did not end" "$(_dbB "$T/db.e" 3 "^REFUSED dbMadeIn -- a define in the body of action dbIn$_dbW") $(_dbB "$T/db.e" 3 'it should not') $(_dbB "$T/db.e" 3 '^DB-FIELD dbMade') $(_dbB "$T/db.e" 3 'did not end')" "1 0 0 0"
+kindRow "defineBodyT DB-4 NEW ROAD, a define over indented lines: the same refusal, one REFUSED line only" "$(_dbB "$T/db.e" 4 "^REFUSED dbMadeInN -- a define in the body of action dbInN$_dbW") $(_dbB "$T/db.e" 4 'it should not') $(_dbB "$T/db.e" 4 '^DB-FIELD dbMade') $(_dbB "$T/db.e" 4 '^REFUSED')" "1 0 0 1"
+kindRow "defineBodyT DB-5 a second call of each: the action refuses again by name, still nothing defined" "$(_dbB "$T/db.e" 5 "^REFUSED dbMadeOne -- a define in the body of action dbOne$_dbW") $(_dbB "$T/db.e" 5 "^REFUSED dbMadeOneN -- a define in the body of action dbOneN$_dbW") $(_dbB "$T/db.e" 5 '^DB-FIELD dbMade')" "1 1 0"
+kindRow "defineBodyT DB-6 the control: a body with no define runs on each road, nothing refused" "$(_dbB "$T/db.e" 6 '^DB dbGood, an old-road body with no define, ran') $(_dbB "$T/db.e" 6 '^DB dbGoodN, a new-road body with no define, ran') $(_dbB "$T/db.e" 6 '^REFUSED')" "1 1 0"
+kindRow "defineBodyT DB-7 STAYS LAWFUL, old road: an action pushes a text holding a define and runs StatemenT(): the field is defined, nothing refused" "$(_dbB "$T/db.e" 7 '^DB-FIELD dbPushed$') $(_dbB "$T/db.e" 7 '^DB dbPush came back') $(_dbB "$T/db.e" 7 '^REFUSED')" "1 1 0"
+kindRow "defineBodyT DB-8 STAYS LAWFUL, new road: a new-road body drives the text, StatemenT(argument): the field is defined, nothing refused" "$(_dbB "$T/db.e" 8 '^DB-FIELD dbPushedN$') $(_dbB "$T/db.e" 8 '^DB dbPushN came back') $(_dbB "$T/db.e" 8 '^REFUSED')" "1 1 0"
+kindRow "defineBodyT DB-9 a define at the top level, after all of it: unmoved, it defines" "$(_dbB "$T/db.e" 9 '^DB-FIELD dbTop$') $(_dbB "$T/db.e" 9 '^REFUSED')" "1 0"
+kindRow "defineBodyT DB-10 a redefine whose new code holds a define: refused by name at the call, nothing defined as a side effect" "$(_dbB "$T/db.e" 10 "^REFUSED dbMadeRedo -- a define in the body of action dbKeep$_dbW") $(_dbB "$T/db.e" 10 'it should not') $(_dbB "$T/db.e" 10 '^DB-FIELD dbMade')" "1 0 0"
+kindRow "defineBodyT the whole run: no define that did not end, no line about kantGrammar, never ABANDONED" "$(grep -c 'did not end' "$T/db.e" | tr -d ' ') $(grep -c 'does not build on kantGrammar' "$T/db.e" | tr -d ' ') $(grep -c '^ *ABANDONED' "$T/db.e" | tr -d ' ')" "0 0 0"
+BODY_DEFINE_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineBodyT)" > "$T/dbo" 2> "$T/dbo.e"
+kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the one-line body RUNS and its field is a global, as before the stroke" "$(_dbB "$T/dbo.e" 1 '^REFUSED') $(_dbB "$T/dbo.e" 1 'it should not') $(_dbB "$T/dbo.e" 1 '^DB-FIELD dbMadeOne$')" "0 1 1"
+kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the indented define reads the did-not-end line again" "$(_dbB "$T/dbo.e" 3 '^REFUSED CodE -- a define in it did not end') $(_dbB "$T/dbo.e" 3 'a define in the body of')" "1 0"
 #  ---- compoundT: += -= *= /= IN A NEW-ROAD BODY DO WHAT THE OLD ROAD DOES (GO 4, SEQ 805, 2026-11-28; Tony's ruling on SEQ 804).
 #  The cause: testOP, the new road's runner, never picked the per-kind member of an operator that has members ('+=isCOUNT' and its kin),
 #  so += reached opPlusEQ, which is only the named refusal ("ERROR Operator += failed on x and TOKEn") and left the target as it was; a
