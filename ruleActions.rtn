@@ -943,9 +943,9 @@ GroupItem   argument,
                 if argument     input.method(argument);
                 else            input.method(rule);
             else {
-                // beforeStartRefuses the name was said and the run exited 0; it is noted now, so the run exits 4 (Tony, 2026-12-15, SEQ 890 ruling 3)
+                // beforeStartRefuses an UNKNOWN name here was said and the run exited 0; it is noted now, so the run exits 4 (Tony, 2026-12-15, SEQ 890 ruling 3); a known name that is no method reads as before
                 cerr "RunRulE: expected a method not", rule.tag:;
-                refusalNote("RunRulE: expected a method not ",rule.tag,null); }
+                -% if ( !GroupControl::groupController->locate(rule->groupBody->tag) && !::getenv("TOP_UNKNOWN_OFF") ) ::refusalNote((char*)"RunRulE: expected a method not ",rule->groupBody->tag,0); %- }
             }
         else rule   = runRule(argument,rule);
         }

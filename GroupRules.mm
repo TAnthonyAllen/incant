@@ -1174,9 +1174,9 @@ GroupItem 	*rule = input->get(1);
 					input->groupBody->gMethod(argument);
 				else	input->groupBody->gMethod(rule);
 			else {
-				// beforeStartRefuses the name was said and the run exited 0; it is noted now, so the run exits 4 (Tony, 2026-12-15, SEQ 890 ruling 3)
+				// beforeStartRefuses an UNKNOWN name here was said and the run exited 0; it is noted now, so the run exits 4 (Tony, 2026-12-15, SEQ 890 ruling 3); a known name that is no method reads as before
 				::fprintf(stderr,"RunRulE: expected a method not %s\n",rule->groupBody->tag);
-				::refusalNote("RunRulE: expected a method not ",rule->groupBody->tag,0);
+				 if ( !GroupControl::groupController->locate(rule->groupBody->tag) && !::getenv("TOP_UNKNOWN_OFF") ) ::refusalNote((char*)"RunRulE: expected a method not ",rule->groupBody->tag,0); 
 				}
 			}
 		else	rule = ::runRule(argument,rule);

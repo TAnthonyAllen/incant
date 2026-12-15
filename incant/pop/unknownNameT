@@ -1,0 +1,95 @@
+Start();
+include(utilities);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+registry(UnknownNameT);
+define
+    unKnown = "a known value";
+    unHeld = "old";
+    unAct code={
+        unLocal;
+        unLocal = 3;
+        cerr "UN unAct, an old-road body, ran, its local" unLocal:;
+        };
+    unActN newRoad code={
+        unLocalN;
+        unLocalN = 4;
+        cerr "UN unActN, a new-road body, ran, its local" unLocalN:;
+        };
+    unLone=(unNever;#);
+    unNoSemi=(unNever#);
+    unDefne=(defne unGreeting = "Hello";#);
+    unNext=(unNever; cerr "UN the statement after it ran":;#);
+    unSwallow=(unNever
+        unHeld = "by the driven text";#);
+    unCall=(unNever();#);
+    unWrite=(unWritten = 4;#);
+    unFine=(unKnown;#);
+    unPush code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "UN pushed":;
+        };
+    unDrive code={
+        FILe(argument);
+        cerr "UN driven":;
+        };
+    unSay code={ cerr "UN unHeld reads" unHeld:; };
+    ;
+search UnknownNameT Utilities;
+cerr "UN BLOCK 1":;
+unNever;
+cerr "UN the next statement ran":;
+cerr "UN BLOCK 2":;
+unNever
+unHeld = "new";
+unSay();
+cerr "UN BLOCK 3":;
+defne
+    unGreeting = "Hello";
+    ;
+cerr "UN the next statement ran":;
+cerr "UN BLOCK 4":;
+defne unGreeting = "Hello";
+cerr "UN the next statement ran":;
+cerr "UN BLOCK 5":;
+unNever unKnown;
+unNever.taG;
+unNever["a"];
+cerr "UN BLOCK 6":;
+unNever();
+cerr "UN BLOCK 7":;
+unWritten = 4;
+unBound := unKnown;
+unBound +% unKnown;
+unKnown;
+cerr "UN unWritten reads" unWritten:;
+cerr "UN BLOCK 8":;
+unAct();
+unActN();
+cerr "UN BLOCK 9":;
+unPush(unLone);
+unPush(unNoSemi);
+unPush(unDefne);
+unPush(unCall);
+unPush(unFine);
+unPush(unWrite);
+cerr "UN BLOCK 10":;
+unDrive(unLone);
+unDrive(unNoSemi);
+unDrive(unDefne);
+unDrive(unNext);
+unDrive(unSwallow);
+unSay();
+cerr "UN BLOCK 11":;
+unDrive(unCall);
+unDrive(unFine);
+unDrive(unWrite);
+cerr "UN BLOCK 12":;
+cerr "UNKNOWNNAMET SENTINEL":;
+stop();

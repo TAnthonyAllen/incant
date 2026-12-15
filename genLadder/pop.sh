@@ -8684,7 +8684,7 @@ kindRow "seedScopeBT witness: sbDrive built 1 called 1 (compiled, no -5: the reu
 #  ITS HANDED-OVER STATEMENTS. BORN RED, silent (built 1 called 1): AP-1 reads `argument 0`. # intended: the twin's `nine 9`.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip inlineConstArgT)" > "$T/ica" 2>&1; check "inlineConstArgT runs" 0 $?
 sentinel "inlineConstArgT sentinel" "$T/ica" "INLINECONSTARG SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip inlineConstArgT)" > "$T/icaI.src"; "$CB" "$T/icaI.src" > "$T/icaI" 2>&1; check "inlineConstArgT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip inlineConstArgT)" > "$T/icaI.src"; "$CB" "$T/icaI.src" > "$T/icaI" 2>&1; check "inlineConstArgT interpreted twin runs" 0 $?
 sentinel "inlineConstArgT interpreted twin sentinel" "$T/icaI" "INLINECONSTARG SENTINEL"
 _ica () { sed -n 's/^AP-1 name \[ *\([^ ]*\) *\] value \[ *\([^ ]*\) *\].*/\1 \2/p' "$1"; }
 kindRow "inlineConstArgT the interpreted twin: AP-1 name value (the intended values)" "$(_ica "$T/icaI")" "nine 9"
@@ -8696,7 +8696,7 @@ kindRow "inlineConstArgT witness: apDrive built 1 called 1 (compiled, no -5: sil
 #  boxes the count -- FD-1 reads `argument 7` (the box's tag). # intended: the twin's `fdX 7`; FD-2 the twin's 7.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip inlineFieldArgT)" > "$T/ifa" 2>&1; check "inlineFieldArgT runs" 0 $?
 sentinel "inlineFieldArgT sentinel" "$T/ifa" "INLINEFIELDARG SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip inlineFieldArgT)" > "$T/ifaI.src"; "$CB" "$T/ifaI.src" > "$T/ifaI" 2>&1; check "inlineFieldArgT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip inlineFieldArgT)" > "$T/ifaI.src"; "$CB" "$T/ifaI.src" > "$T/ifaI" 2>&1; check "inlineFieldArgT interpreted twin runs" 0 $?
 sentinel "inlineFieldArgT interpreted twin sentinel" "$T/ifaI" "INLINEFIELDARG SENTINEL"
 _ifa () { sed -n 's/^FD-1 name \[ *\([^ ]*\) *\] value \[ *\([^ ]*\) *\].*/\1 \2/p' "$1"; }
 _ifb () { sed -n 's/^FD-2 .*\[ *\([^ ]*\) *\].*/\1/p' "$1"; }
@@ -8711,7 +8711,7 @@ kindRow "inlineFieldArgT witness: fdDrive built 1 called 1 (compiled, no -5: sil
 #  CURED SEQ 421 (d84fc89a): the write-through at the cast arm, the += fire and the unary store -- AW-1..4 = the twin.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip inlineArgWriteT)" > "$T/iawt" 2>&1; check "inlineArgWriteT runs" 0 $?
 sentinel "inlineArgWriteT sentinel" "$T/iawt" "INLINEARGWRITE SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip inlineArgWriteT)" > "$T/iawtI.src"; "$CB" "$T/iawtI.src" > "$T/iawtI" 2>&1; check "inlineArgWriteT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip inlineArgWriteT)" > "$T/iawtI.src"; "$CB" "$T/iawtI.src" > "$T/iawtI" 2>&1; check "inlineArgWriteT interpreted twin runs" 0 $?
 sentinel "inlineArgWriteT interpreted twin sentinel" "$T/iawtI" "INLINEARGWRITE SENTINEL"
 _iaw () { sed -n "s/^$2 .*\[ *\([0-9]*\) *\].*/\1/p" "$1"; }
 _iawc () { sed -n 's/^AW-C .*kid \[ *\([0-9]*\) *\] local \[ *\([0-9]*\) *\].*/\1 \2/p' "$1"; }
@@ -8731,7 +8731,7 @@ kindRow "inlineArgWriteT witness: awAssign built 1 called 1 (compiled, no -5: si
 #  CURED SEQ 421 (d84fc89a): SW-1 srX 1, SW-4 cfOut 14 = the twins.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip argSlotWriteT)" > "$T/aswt" 2>&1; check "argSlotWriteT runs" 0 $?
 sentinel "argSlotWriteT sentinel" "$T/aswt" "ARGSLOTWRITE SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip argSlotWriteT)" > "$T/aswtI.src"; "$CB" "$T/aswtI.src" > "$T/aswtI" 2>&1; check "argSlotWriteT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip argSlotWriteT)" > "$T/aswtI.src"; "$CB" "$T/aswtI.src" > "$T/aswtI" 2>&1; check "argSlotWriteT interpreted twin runs" 0 $?
 sentinel "argSlotWriteT interpreted twin sentinel" "$T/aswtI" "ARGSLOTWRITE SENTINEL"
 _asw () { sed -n "s/^$2 .*$3 \[ *\([0-9]*\) *\].*/\1/p" "$1"; }
 kindRow "argSlotWriteT the interpreted twin: SW-1 srX srSum, SW-2 SW-3 lfOut, SW-4 cfOut cfN (the intended values)" "$(_asw "$T/aswtI" SW-1 srX) $(_asw "$T/aswtI" SW-1 srSum) $(_asw "$T/aswtI" SW-2 lfOut) $(_asw "$T/aswtI" SW-3 lfOut) $(_asw "$T/aswtI" SW-4 cfOut) $(_asw "$T/aswtI" SW-4 cfN)" "1 10 5 5 14 5"
@@ -8748,7 +8748,7 @@ kindRow "argSlotWriteT witness: srF / lfF / cfF built alone" "$(grep -cE '^=== j
 #  nothing), SN-2 (a star in a condition leaks its node into the arm's assignment). # intended: the twin on every row.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip ifSeedT)" > "$T/ist" 2>&1; check "ifSeedT runs" 0 $?
 sentinel "ifSeedT sentinel" "$T/ist" "IFSEED SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip ifSeedT)" > "$T/istI.src"; "$CB" "$T/istI.src" > "$T/istI" 2>&1; check "ifSeedT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip ifSeedT)" > "$T/istI.src"; "$CB" "$T/istI.src" > "$T/istI" 2>&1; check "ifSeedT interpreted twin runs" 0 $?
 sentinel "ifSeedT interpreted twin sentinel" "$T/istI" "IFSEED SENTINEL"
 _isv () { sed -n "s/^$2 .*$3 \[ *\([0-9]*\) *\].*/\1/p" "$1"; }
 _isj () { if grep -q "^=== jitter: $2 NOT JITTABLE (compile returned -5)" "$1"; then echo "-5"; elif grep -q "^=== jitter: $2 built 1 called 1 ===" "$1"; then echo "built"; else echo "other"; fi; }
@@ -9017,7 +9017,7 @@ fi
 #  `return`). BORN RED, silent: PC-1 3. # intended: the twin's 2.
 perl -e 'alarm 10; exec @ARGV' "$B" "$(ip jitContinueRT)" > "$T/jcr" 2>&1; check "jitContinueRT runs" 0 $?
 sentinel "jitContinueRT sentinel" "$T/jcr" "JITCONTINUERT SENTINEL"
-sed 's/^jitter;$/jitterOff;/' "$(ip jitContinueRT)" > "$T/jcrI.src"; "$CB" "$T/jcrI.src" > "$T/jcrI" 2>&1; check "jitContinueRT interpreted twin runs" 0 $?
+sed '/^jitter;$/d' "$(ip jitContinueRT)" > "$T/jcrI.src"; "$CB" "$T/jcrI.src" > "$T/jcrI" 2>&1; check "jitContinueRT interpreted twin runs" 0 $?
 _jcr () { sed -n 's/^PC-1 .*\[ *\([0-9]*\) *\].*/\1/p' "$1"; }
 kindRow "jitContinueRT the interpreted twin: PC-1 (the intended value)" "$(_jcr "$T/jcrI")" "2"
 fdRow "jitContinueRT PC-1 jitted: members walked past a handed-over continue" "$(_jcr "$T/jcr")" "3" "2"
@@ -9030,7 +9030,7 @@ kindRow "jitContinueRT witness: pcWalk built 1 called 1 (compiled, no -5: silent
 _rt () { sed -n "s/^$2 .*\[ *\([0-9]*\) *\].*/\1/p" "$1"; }
 for _rf in jitBreakRT jitInlineContRT jitInlineBreakRT; do
     perl -e 'alarm 10; exec @ARGV' "$B" "$(ip $_rf)" > "$T/$_rf" 2>&1; check "$_rf runs" 0 $?
-    sed 's/^jitter;$/jitterOff;/' "$(ip $_rf)" > "$T/$_rf.I.src"; "$CB" "$T/$_rf.I.src" > "$T/$_rf.I" 2>&1; check "$_rf interpreted twin runs" 0 $?
+    sed '/^jitter;$/d' "$(ip $_rf)" > "$T/$_rf.I.src"; "$CB" "$T/$_rf.I.src" > "$T/$_rf.I" 2>&1; check "$_rf interpreted twin runs" 0 $?
 done
 sentinel "jitBreakRT sentinel" "$T/jitBreakRT" "JITBREAKRT SENTINEL"
 sentinel "jitInlineContRT sentinel" "$T/jitInlineContRT" "JITINLINECONTRT SENTINEL"
@@ -9632,6 +9632,36 @@ kindRow "defineBodyT the whole run: no define that did not end, no line about ka
 BODY_DEFINE_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip defineBodyT)" > "$T/dbo" 2> "$T/dbo.e"
 kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the one-line body RUNS and its field is a global, as before the stroke" "$(_dbB "$T/dbo.e" 1 '^REFUSED') $(_dbB "$T/dbo.e" 1 'it should not') $(_dbB "$T/dbo.e" 1 '^DB-FIELD dbMadeOne$')" "0 1 1"
 kindRow "defineBodyT H7 (BODY_DEFINE_OFF): the indented define reads the did-not-end line again" "$(_dbB "$T/dbo.e" 3 '^REFUSED CodE -- a define in it did not end') $(_dbB "$T/dbo.e" 3 'a define in the body of')" "1 0"
+#  ---- unknownNameT, unknownNameBST: AN UNKNOWN FIRST WORD AT THE TOP LEVEL REFUSES BY NAME (Tony's rulings on SEQ 890, 2026-12-15; Clay's GO 1 of 15:59; SEQ 891) ----
+#  Before: unNever; alone did nothing and said nothing, a missing ; or a misspelled define swallowed the line after it (UN-2 reads `old` on
+#  trunk), and an unknown name before Start() was named at exit 0. Now (ruleActions topUnknown, asked by parse() and parseRule where a
+#  StatemenT or a TOPSTATEMENt starts): the name leads a REFUSED line, the statement is not run, and the run goes on with the next one, exit 4.
+#  Silent as before: a name being WRITTEN (UN-7), a local in a body (UN-8); a name with ( ) keeps the call's own words (UN-6).
+#  H7 (TOP_UNKNOWN_OFF, the control switch): the _off rows pin what the same fixtures read on trunk.
+_unB () { sed 's/^ *//; s/ *$//' "$1" | awk -v a="UN BLOCK $2" -v b="UN BLOCK $(($2 + 1))" '$0==a {p=1; next} $0==b {p=0} p' | grep -c "$3" | tr -d ' '; }
+_unW=' -- an unknown name at the top level: nothing of that name is defined, and this statement does not write it; the statement is not run \[line'
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip unknownNameT)" > "$T/un" 2> "$T/un.e"; _unx=$?
+kindRow "unknownNameT runs to its foot, exit 4" "$_unx" "4"
+sentinel "unknownNameT sentinel" "$T/un.e" "UNKNOWNNAMET SENTINEL"
+kindRow "unknownNameT UN-1 the lone name: refused by name at its own line (46), and the next statement runs" "$(_unB "$T/un.e" 1 "^REFUSED unNever$_unW 46\]") $(_unB "$T/un.e" 1 '^UN the next statement ran')" "1 1"
+kindRow "unknownNameT UN-2 its ; left off: refused at its line (49), and the next line is NOT swallowed, unHeld is written" "$(_unB "$T/un.e" 2 "^REFUSED unNever$_unW 49\]") $(_unB "$T/un.e" 2 '^UN unHeld reads new$')" "1 1"
+kindRow "unknownNameT UN-3 defne alone on its line, an entry under it: refused once, at its line (53), and the run goes on" "$(_unB "$T/un.e" 3 "^REFUSED defne$_unW 53\]") $(_unB "$T/un.e" 3 '^REFUSED') $(_unB "$T/un.e" 3 '^UN the next statement ran')" "1 1 1"
+kindRow "unknownNameT UN-4 defne on one line: refused whole, once, and the run goes on" "$(_unB "$T/un.e" 4 "^REFUSED defne$_unW 58\]") $(_unB "$T/un.e" 4 '^REFUSED') $(_unB "$T/un.e" 4 '^UN the next statement ran')" "1 1 1"
+kindRow "unknownNameT UN-5 the unknown name first of two words, before a dot, before a subscript: each refused" "$(_unB "$T/un.e" 5 "^REFUSED unNever$_unW 6[123]\]") $(_unB "$T/un.e" 5 '^REFUSED')" "3 3"
+kindRow "unknownNameT UN-6 a name with ( ): the call's own words, as before, and not the new ones" "$(_unB "$T/un.e" 6 '^REFUSED unNever -- a call to a name with nothing to call') $(_unB "$T/un.e" 6 '^REFUSED')" "1 1"
+kindRow "unknownNameT UN-7 a name being written by = and :=, and a known name alone: silent, the block runs to its foot" "$(_unB "$T/un.e" 7 '^REFUSED') $(_unB "$T/un.e" 7 '^UN unWritten reads')" "0 1"
+kindRow "unknownNameT UN-8 in an action body it is a local, on each road: nothing refused, both bodies run" "$(_unB "$T/un.e" 8 '^REFUSED') $(_unB "$T/un.e" 8 '^UN unAct, an old-road body, ran, its local 3$') $(_unB "$T/un.e" 8 '^UN unActN, a new-road body, ran, its local 4$')" "0 1 1"
+kindRow "unknownNameT UN-9 a PUSHED text, StatemenT(): lone, no ;, defne refused; a known name and a write silent; every push comes back" "$(_unB "$T/un.e" 9 "^REFUSED unNever$_unW") $(_unB "$T/un.e" 9 "^REFUSED defne$_unW") $(_unB "$T/un.e" 9 '^REFUSED') $(_unB "$T/un.e" 9 '^UN pushed$')" "2 1 3 6"
+kindRow "unknownNameT UN-10 kantGrammar, FILe(text): lone, no ;, defne refused and nothing else said; the next statement runs, the next line is written" "$(_unB "$T/un.e" 10 "^REFUSED unNever$_unW") $(_unB "$T/un.e" 10 "^REFUSED defne$_unW") $(_unB "$T/un.e" 10 '^REFUSED') $(_unB "$T/un.e" 10 '^UN driven$') $(_unB "$T/un.e" 10 '^UN the statement after it ran$') $(_unB "$T/un.e" 10 '^UN unHeld reads by the driven text$')" "4 1 5 5 1 1"
+kindRow "unknownNameT UN-11 kantGrammar, a call keeps its own words; a known name and a write are silent" "$(_unB "$T/un.e" 11 '^REFUSED unNever -- a call to a name with nothing to call') $(_unB "$T/un.e" 11 '^REFUSED')" "1 1"
+perl -e 'alarm 30; exec @ARGV' "$B" "$(ip unknownNameBST)" > "$T/ub" 2> "$T/ub.e"; _ubx=$?
+kindRow "unknownNameBST an unknown name BEFORE Start(): named as before, the run goes on, and it exits 4" "$(grep -c '^RunRulE: expected a method not unBefore' "$T/ub.e") $(grep -c '^UB Start ran' "$T/ub.e") $_ubx" "1 1 4"
+sentinel "unknownNameBST sentinel" "$T/ub.e" "UNKNOWNNAMEBST SENTINEL"
+TOP_UNKNOWN_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip unknownNameT)" > "$T/uno" 2> "$T/uno.e"
+kindRow "unknownNameT H7 (TOP_UNKNOWN_OFF): the lone name is silent, the missing ; swallows the next line, defne is silent" "$(_unB "$T/uno.e" 1 '^REFUSED') $(_unB "$T/uno.e" 2 '^UN unHeld reads old$') $(_unB "$T/uno.e" 3 '^REFUSED')$(_unB "$T/uno.e" 4 '^REFUSED')" "0 1 00"
+kindRow "unknownNameT H7 (TOP_UNKNOWN_OFF): kantGrammar, the next line swallowed too" "$(_unB "$T/uno.e" 10 "^REFUSED unNever$_unW") $(_unB "$T/uno.e" 10 '^UN unHeld reads old$')" "0 1"
+TOP_UNKNOWN_OFF=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip unknownNameBST)" > "$T/ubo" 2> "$T/ubo.e"; _ubo=$?
+kindRow "unknownNameBST H7 (TOP_UNKNOWN_OFF): named, exit 0" "$(grep -c '^RunRulE: expected a method not unBefore' "$T/ubo.e") $_ubo" "1 0"
 #  ---- attrEmptiedT: AN ATTRIBUTE'S EMPTIED TEXT REFUSES THE FIELD BY NAME (Clay's GO 1 of 2026-12-14 16:04; Tony's ruling of 2026-12-01; SEQ 886) ----
 #  Before: box label=""; defined box, and its label read quoteBody, silently (defineRefuseT DR-8 pinned it as read). Now the attribute is
 #  marked where its value is read (ruleActions emptiedAttrMark, in aCTionTraiT) and the FIELD is refused in aCTionDefinE, where it is known
