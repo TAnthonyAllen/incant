@@ -59,6 +59,6 @@ There are unexplained commands buried in the treeExample
     expander
     expandTree
     indentIncrement (probably needs renaming); presumably used in expander
-    indent
+    indent; we may be able to use the indent shortcut that PrinT uses???
     label (it may have been used to treat forest tags as data; not needed)
     tree and leaf are attributes that were defined in the templates file in the old XML directory replaced by IncantForms
