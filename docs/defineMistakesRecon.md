@@ -146,3 +146,71 @@ None of the five is built. Filed after the first stroke (2026-12-10): fixit `def
 **Found on the way, cured.** Seal 592's own-value refusal did not see `greeting = "" label="x";`: with an attribute after the value the parse mark stands past the space, and the test looked one character back. Both tests now step back over the space. attrEmptiedT AE-6.
 
 **Rows.** pop.sh attrEmptiedT and attrEmptiedKT, 12: AE-1 pushed, AE-2 driven, AE-3 in the file, AE-4 a redefine KEPT, AE-5 a member, AE-6 the own value with an attribute after it, AE-7 the controls, the whole run, the kantGrammar twin, H7 by ATTR_EMPTIED_OFF. Re-pinned by sentence: defineRefuseT DR-8, DR-9 and its REFUSED count (eight to nine), which had pinned the attribute as read.
+
+## An unknown bare name at the top level: the count (SEQ 890, 2026-12-15; read-only, nothing built)
+
+**One plain line:** an unknown name alone on a line at the top level vanishes in silence on every road today; refusing it would move nine fleet rows, all for one test word (`jitterOff;`), and no incantation has one by slip. But `defne` is not that mistake: it is an unknown first word with more after it, so the ruling needs one more word from Tony.
+
+**How it was counted.** A throwaway clone outside Dropbox, its generated GroupRules.mm given log lines that print nothing on either stream: one where a name resolves to nothing at the top level, one where a statement's value is such a name, one where a body mints a local. Every instrument ran in it and read as trunk does (pop.sh 4565 green and the same 62 red by name; formsPop 825 and F-149; the ladder, printPop, decodePop, ddPop and frontier as banked). Trunk has no line of it and there is no branch.
+
+### a. What it does today (road: kant, the live binary)
+
+| the line, `zz...` unknown | file | pushed | driven | kantGrammar (pushed, driven, `FILe(text)`) |
+|---|---|---|---|---|
+| `zzNever;` | silent, defines nothing, the next line runs | the same | the same | the same |
+| the control, a known name alone | silent too, and the witness does not list it | the same | the same | the same |
+
+More shapes, in a file on the old road:
+
+| the line | today |
+|---|---|
+| `zzNever();` `zzNever(x);` | REFUSED by name already: a call to a name with nothing to call |
+| `zzInc++` | refused |
+| `zzNever.taG;` `*zzNever;` `$$zzNever;` `zzSub["a"];` `zzWord zzWord2;` | silent |
+| `zzEq = 4;` (also `:=`, `+=`) | silent; the value goes into a loose field nothing can find again |
+| `if zzCond;` | reads TRUE and runs its arm, silent |
+| an unknown name as a call's argument | silent |
+| `zzNoSemi` with no `;`, then `wA = "new a";` | **the next line is swallowed**: wA keeps its old value, nothing said, exit 0. With the `;` it writes |
+| `defne`, then `wC = "new c";` | the same: wC keeps its old value, silent |
+| no `;`, then a line opening with `cerr` | the file is ABANDONED, exit 3 (a known name does the same) |
+| an unknown name before `Start()` | named on stderr (`expected a method not zzBeforeStart`), but exit 0 |
+
+kantGrammar driven with `defne ...` prints two stray refusals, neither naming `defne`. A pushed or driven text runs its first statement only on the old road; `FILe` runs them all.
+
+### b. Who writes one
+
+**Searched:** every tracked file under incant and IncantForms but incant/attic (44 files, retired) was run, each at least as far as it gets alone, plus every text the instruments write for themselves, plus the 18 probe and list files of genLadder and jitLadder. 745 files without an extension were also scanned as text. **Not searched:** untracked files, incant/attic, and lines a run never reaches (below an abandon or a 4-second cap), which only the text scan saw.
+
+| who | places | on purpose? | if it refused |
+|---|---|---|---|
+| `jitterOff;` | 9 runs | yes: pop.sh makes the interpreted twin with `sed 's/^jitter;$/jitterOff;/'` | **9 rows move, exit 0 to 4**: the "interpreted twin runs" rows of inlineConstArgT, inlineFieldArgT, inlineArgWriteT, argSlotWriteT, ifSeedT, jitContinueRT, jitBreakRT, jitInlineBreakRT, jitInlineContRT |
+| `DFDRIVE;` `NNDRIVE;` `QNDRIVE;` `UNDRIVE;` | 4 templates (deferNatT, nestNatT, quoteNatT, unaryNatT) | yes: a placeholder pop.sh replaces | none: only flagNearT's corpus row runs them as they stand, and it reads one warning's text |
+| the text `cerr ;` | sweepT, and the old-road column's three runs | yes, as a test input | those runs exit 4 already; they would print more lines, and whether a verdict moves was not tested |
+| anything by slip | 0 | | |
+
+The cure for the nine is in pop.sh: delete the `jitter;` line instead of renaming it.
+No form under IncantForms/Windows has one. A name used before its define lower in the file: none found.
+An unknown name WRITTEN at the top level is a different and common thing: 80 places, most of them the fixits' anchor line (`fix...Here = 0;`). Refusing a write would break them; the ruling does not ask for it.
+
+### c. The misspelled-name warning
+
+5303 different locals are minted by 1626 action names over 1829 runs (677,179 mints). "Near" is nameLint's own rule: one letter doubled, dropped, added, changed, or two swapped, in names of four letters or more.
+
+| the warning compares a new local with | near names | in actions | runs that would print |
+|---|---|---|---|
+| the action's own names | 21 | 17 | 1810 of 1829 |
+| the fields a search finds | 56 | 41 | 1810 of 1829 |
+
+**All 76 were read and none is a slip.** They are prefix pairs (`tyPiece` beside `tsPiece`) and deliberate siblings (`placeX`, `placeY`). Almost every run prints because kantGrammar's own bodies hold three and utilities warms them up: `mpArgs` beside `miArgs`, `lizted` beside `listed`, `INVOKEd` beside `INVOKEr`.
+
+**Rows that would move, by reading pop.sh and formsPop, not by a run:** those that compare stderr whole or count its lines. Merged captures: oneTest's and displayFormT's baselines, baselineTests, parserCoverage. Line counts: postfixT, warmupT WU-4, kindTableT R1, colorListT CL-0, ibStashT IS-2, jitWarmT. Rows that compare a run with its twin mostly would not, since both print. This list is a floor.
+
+**The cost is not the objection.** A compare took 4.2 ns in a small C program of its own, not in the engine. The median run would make 20,347 of them, 0.09 ms; the worst, montyNewT, 3.7 million, 16 ms.
+
+### What Tony must rule
+
+1. **Which sign refuses?** (i) Only an unknown name alone on its line: nine rows, the cure above. (ii) Any top-level statement whose FIRST word is an unknown name that isn't being written: this is the one that should catch `defne`, and the swallowed next line with it. Clod's lean is (ii). It was not counted where statements run, only where names resolve, so the try and buy must run the fleet first.
+2. **An unknown name written at the top level** (`zzEq = 4;`): leave it silent? Clod's lean: yes.
+3. **Before `Start()`**: it is named already but exits 0. Should it exit 4 like other refusals?
+
+**For Clay, the warning:** Clod's lean is no automatic warning. It would cry wolf 76 times and catch nothing in today's tree; nameLint by hand stays the tool. It can't show what the warning would catch while someone is typing, which is where `currrentField` happened.
