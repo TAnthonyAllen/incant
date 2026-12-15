@@ -647,3 +647,41 @@ the binary's date; frontier as its capture; output.pdf unchanged.
 walk-line rows (they read `native 3 handed 7`; re-pinned at the flip, by ruling), and the seven that are the switch's
 bookkeeping (warmupT WU-4 and WU-H7, kgSwapT KS-4, kgPassTwoT P2-6, termCountT's banked-red md5, baselineTestsNew's exit
 and the refused-bodies foot row). BN-4 reads green. The 36 door rows and the three ST-2 rows read as pinned.
+
+## The flip: kgPassTwo on by default (SEQ 889, assigned by Clod, 2026-12-15), on branch kg-flip, not bought
+
+Clay's GO 1 of 2026-12-15 10:00 (Tony's four rulings) and Tony's rulings a to d of 10:19 on the first report.
+
+**What changed.** `incant/setup` ships `kgPassTwo=1`. No engine code: no retok, no rebuild, canary 508, no directive
+anchor touched. `kgPassTwo = 0;` before utilities loads is the way back.
+
+**The way back is kept running (ruling 2, ruling d).** kgSwapT's two runs carry `kgPassTwo = 0;` in their text, so
+KS-1 to KS-5 and kgPassTwoT P2-6 read the off road with their pins unchanged. Two new rows say it as a pair: OFF, the
+82 bodies build and none of the 23 ran from a new-road chain (0 witness lines); DEFAULT, the same file with no switch
+line, all 23 by name ran from chains.
+
+**Re-pinned by sentence (pop.sh).** ruleExprT's eight walk lines, native 8 handed 2 to native 3 handed 7.
+baselineTestsNew's exit 4 to 0, and its two setFrame lines out of the refused-bodies bank (10 lines to 9). warmupT WU-4
+runs with the switch off in its text (it asks about the warm-up); WU-H7's makeInstruct refusals 7 to 8, the eighth pass
+two's own, with pass two's 23 by-name refusals counted beside it.
+
+**termCountT, not bookkeeping (ruling a).** I had called its row a banked-red md5 at seal 608 and in SEQ 887; it was
+green. With the old whole-program `jitter;` ahead of utilities, pass two does not build: 22 of the 23 bodies fail and
+stay on pass one. The row is pinned as read (the extra refusals by name: BlocK 23, XPRESs 22, kgInst 8, miArgs 1; 22
+CodE parse failed), the intended reading beside it. Fixit jitterFirstStopsPassTwo, Clod's lane. With the switch off
+the same shape already refuses a newRoad body, so it is older than the flip and wider with it.
+
+**newRoadAfterParserStart (ruling 3, ruling b): pass two hides it, it does not cure it.** With the switch on, an
+old-road action reading `Operators.listLengtH` reads 79 before parser(Start) and nothing after it. kantGrammar's own
+bodies no longer hit it, because their chains were built before parser(Start). BN-4 is green and left the bank (63 to
+62); the fixit stays open, narrowed to kant code other than kantGrammar's own.
+
+**formsPop (ruling c).** envT EN-1 and EN-6: the loaded list holds kantPassTwo. montyNewT is the default now, so its
+witness names kantGrammar's own bodies. The three montyJit rows pin "no witness line names a compiled body" and
+"witness lines, more than 0". With kantJit on, firstLight's PDF is the same bytes in all three.
+**frontier:** one more `stop: ending input divert` line, the one more included file; its capture is re-banked.
+
+**The checks, all with the switch on by default, on the branch:** pop.sh 4565 green, 62 red (trunk's 63 less BN-4, by
+name); jit ladder passed; formsPop 825, F-149 as banked, output.pdf unchanged; printPop passed; decodePop as its
+capture; ddPop 5 green 1 red; frontier as its new capture. The count: 4562 + BN-4 + the two way-back rows = 4565; the
+15 re-pinned rows and termCountT's read green.

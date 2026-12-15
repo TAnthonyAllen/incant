@@ -1,0 +1,46 @@
+Start();
+jitter;
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(JitterFirstStopsPassTwo);
+define
+    jfX;
+    jfA newRoad code={
+        jfX = 3 * 4 + 1;
+        cerr "body ran, reads" jfX:;
+        };
+    ;
+cerr "ANCHOR jitterFirstStopsPassTwo -- the old whole-program jitter; ahead of utilities, then a newRoad body":;
+fixJitterFirstStopsPassTwoHere = 0;
+jfA();
+cerr "PIN the lines above (today): pass two's bodies do not build (CodE parse failed, XPRESs ran off its end, BlocK not an instruct) and jfA is refused. Want: no refusal, and: body ran, reads 13 (take the jitter; line out to see it)":;
+cerr "SENTINEL jitterFirstStopsPassTwo reached the foot":;
+stop();
+
+LANE:  jit
+BLAST: DISJOINT
+OWNER: Clod     (Tony's ruling a of 2026-12-15 10:19, on SEQ 889: it does not hold the flip; pinned as read and filed)
+SEVERITY: the old whole-program JIT and the new road do not mix at load. The old JIT is the retiring path.
+
+jitterFirstStopsPassTwo -- with `jitter;` (the old C++ JIT, every action compiled at its first call) ahead of
+include(utilities), kantGrammar's foot does not come up whole.
+  kgPassTwo on (the default since the flip, SEQ 889): PASS TWO DOES NOT BUILD. 22 of the 23 bodies fail to build
+  ("ERROR processCode: CodE parse failed", "REFUSED XPRESs -- the rule ran off its end", "REFUSED BlocK -- not an
+  instruct") and stay on pass one, by step 4's ruling 3. A newRoad body after it is refused.
+  kgPassTwo = 0; (the way back): older than the flip. The warm-up itself already says "REFUSED kgInst -- Operator +%
+  -- an operand that is nothing", and the newRoad body is refused ("REFUSED BlocK -- not an instruct").
+Without the jitter; line the body runs and reads 13, switch on or off.
+
+Found at the flip: the fleet row that sees it is pop.sh's "termCountT jitted: refusals the plain run does not have",
+pinned as read (BlocK 23, XPRESs 22, kgInst 8, miArgs 1; 22 CodE parse failed). termCountT's own TCR / TCC rows and its
+stdout are the plain run's: the bodies that did not build stayed on pass one and did their work.
+Beside it in this lane: jitterCrashTester, oldJitFallOffZero, oldJitArgumentFirstCall, jitRemRefusedStoresZero.
+
+NEXT: OPEN -- no candidate has been run.
+  What would make one: the first refusal's seat. Run this file with INCANT_JITTER_ERR set and read which kantGrammar
+  action the old JIT compiled just before the first "REFUSED kgInst" (kgBindOne is reported NOT JITTABLE, -8, and
+  runs interpreted; makeInstruct and makePrint are built). One variable at a time: jitter; after include(utilities)
+  instead of before it says whether it is the load or the later calls.
+  Taken: no refusal; "body ran, reads 13"; pop.sh's termCountT row reads its intended "; / 0 / 0".
+  Not taken (today): the PIN line.

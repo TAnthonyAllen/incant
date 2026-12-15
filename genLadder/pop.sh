@@ -385,7 +385,10 @@ fi
 #  inside a stdout buffer boundary ("outer-then, inner-then BASELINENEW SENTINEL"), and filtering
 #  the sentinel line deleted a real output line -- BN-3 went red on an artifact of the capture.
 #  The sentinel is checked on stderr; the comparisons read stdout only.
-run2 baselineTestsNew "$T/baseN" "$T/baseN.err"; check "baselineTestsNew runs" 4 $?
+#  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; Tony's ruling b of 2026-12-15 10:19): 4 -> 0. With kgPassTwo on, kantGrammar's own bodies run from
+#  chains built before parser(Start), so setFrame builds after it, nothing is refused and BN-4 agrees (it leaves the bank, 63 to 62). The cause
+#  is NOT cured (fixit newRoadAfterParserStart stays open, narrowed: other kant code naming Operators after parser(Start) still reads nothing).
+run2 baselineTestsNew "$T/baseN" "$T/baseN.err"; check "baselineTestsNew runs" 0 $?
 sentinel "baselineTestsNew reached its end (BASELINENEW SENTINEL)" "$T/baseN.err" "BASELINENEW SENTINEL"
 #  exposedA SEQ 329 R0 (Tony), bucket (a), switch on: green on trunk by luck -- bodies built from bare reads of 1; with D1 the real body is generated and the candidate refuses it at compile.
 if grep -q "^setParse ended and that ends compileRules" "$T/baseN"; then
@@ -1095,9 +1098,19 @@ fi
 #  Run once at SEQ 881, not pinned (23 runs): one more body per stage, every stage's print the same bytes as the plain run's.
 _ksF=$(ip kgSwapT)
 if [ -f "$_ksF" ]; then
-grep -v -E '^(swGo[A-Za-z]*\(\)|swAct\([A-Za-z]*\));$' "$_ksF" > "$T/ksA.k"
+#  ⚑ THE WAY BACK (SEQ 889, 2026-12-15; Tony's rulings 2 of 10:00 and d of 10:19): kgPassTwo ships as 1, and `kgPassTwo = 0;` before utilities
+#  loads is the way back. BOTH kgSwapT runs carry that line in their text, so every KS row and P2-6 below reads the OFF road as it did before
+#  the flip, pins unchanged: these rows are what keeps the off road running. The OFF and DEFAULT rows after KS-5 are the pair that says so.
+grep -v -E '^(swGo[A-Za-z]*\(\)|swAct\([A-Za-z]*\));$' "$_ksF" > "$T/ksBase.k"
+sed '1a\
+kgPassTwo = 0;
+' "$T/ksBase.k" > "$T/ksA.k"
+sed '1a\
+kgPassTwo = 0;
+' "$_ksF" > "$T/ksB.k"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/ksA.k" > "$T/ksA.o" 2> "$T/ksA.e"; _ksax=$?
-INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$_ksF" > "$T/ksB.o" 2> "$T/ksB.e"; _ksbx=$?
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/ksB.k" > "$T/ksB.o" 2> "$T/ksB.e"; _ksbx=$?
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/ksBase.k" > "$T/ksD.o" 2> "$T/ksD.e"; _ksdx=$?
 grep -v '^NEWROADCALL' "$T/ksA.e" > "$T/ksA.c"
 awk '/^SW before/{s=1} /^SW end/{s=0; next} !s' "$T/ksB.e" | grep -v '^NEWROADCALL' > "$T/ksB.c"
 _ksRun () { echo "$1 $(grep -c '^KO SENTINEL reached the foot' "$2") $(sed -n 's/^KO TOTAL seen \([0-9]*\) built \([0-9]*\).*/\1 \2/p' "$2")"; }
@@ -1108,13 +1121,17 @@ _ksn=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp
     [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/ksB.e")" -gt 0 ] && _ksn=$((_ksn+1)); done
 _ofeq "kgSwapT KS-4 NONE PASSES WITHOUT HAVING RUN, by the new-road call witness: the plain run's lines / of the 23 swapped bodies, by name, those that ran (OPERATOr's as If)" "$(grep -c '^NEWROADCALL' "$T/ksA.e") $_ksn" "0 23"
 _ofeq "kgSwapT KS-5 THE SAME CHAINS: the two prints, whole, are the same bytes / stdout too / and not empty (over 30,000 chain lines)" "$(cmp -s "$T/ksA.c" "$T/ksB.c" && echo same) $(cmp -s "$T/ksA.o" "$T/ksB.o" && echo same) $([ "$(grep -c '^CHAIN ' "$T/ksA.c")" -gt 30000 ] && echo over30000)" "same same over30000"
+_ksOwn () { _kso=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
+    [ "$(grep -c "^NEWROADCALL $_kb\$" "$1")" -gt 0 ] && _kso=$((_kso+1)); done; echo $_kso; }
+_ofeq "kgSwapT OFF, THE WAY BACK: kgPassTwo = 0; before utilities loads -- the line is in the file / exit, sentinel, seen, built / kantPassTwo not loaded: of the 23 bodies, those that ran from a new-road chain / new-road call lines at all" "$(sed -n 2p "$T/ksA.k") / $(_ksRun $_ksax "$T/ksA.e") / $(_ksOwn "$T/ksA.e") / $(grep -c '^NEWROADCALL' "$T/ksA.e")" "kgPassTwo = 0; / 4 1 82 82 / 0 / 0"
+_ofeq "kgSwapT DEFAULT, THE FLIP (the sibling: the same file with no switch line): pROPERTIEs ships kgPassTwo=1 / exit, sentinel, seen, built / of the 23 bodies, by name, those that ran from a new-road chain / lines naming the switch in the file" "$(grep -c '^    kgPassTwo=1;' incant/setup) / $(_ksRun $_ksdx "$T/ksD.e") / $(_ksOwn "$T/ksD.e") / $(grep -c 'kgPassTwo' "$T/ksBase.k")" "1 / 4 1 82 82 / 23 / 0"
 _ofeq "kgSwapT KS-6 every return landed: lines saying a rule 'ran off its end' in the swapped run" "$(grep -c 'ran off its end' "$T/ksB.e")" "0"
 _ksFire () { awk '/^FIRE BEGIN/,/^FIRE END/' "$1" > "$T/ksF.t"; echo "$(grep -c '^REFUSED FOr a trailing attributes' "$T/ksF.t") $(grep -c '^REFUSED FOr bogus' "$T/ksF.t") $(grep -c '^FIRE top level 5' "$T/ksF.t") $(grep -c '^FIRE swFq after FILe 5' "$T/ksF.t") $(grep '^FIRE bound block of rule SWTWIn' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n') $(grep '^FIRE bound block of swDummy' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n')"; }
 _ofeq "kgSwapT KS-7 the fired bodies did their work, swapped run: the two FOr refusals / the top level ran and wrote / kgBindOne bound the scratch rule (0 then 1) / kgBindAction bound the scratch action (0 then 1)" "$(_ksFire "$T/ksB.e")" "1 1 1 1 01 01"
 _ofeq "kgSwapT KS-8 the same in the plain run (the sibling: the firing section is real on both)" "$(_ksFire "$T/ksA.e")" "1 1 1 1 01 01"
 
 #  ⚑ kgPassTwoT -- SEQ 883 (2026-12-14; Clay's GO 1 of 09:55; Tony's three rulings of 09:52; docs/kantGrammarOwnRecon.md step 4): PASS TWO ON
-#  TRUNK BEHIND A SWITCH. pROPERTIEs' kgPassTwo, 0 as shipped; 1, kantGrammar's foot includes incant/kantPassTwo, which builds each of the 23
+#  TRUNK BEHIND A SWITCH. pROPERTIEs' kgPassTwo, 0 as shipped until THE FLIP (SEQ 889, 2026-12-15: it ships as 1; 0 before utilities loads is the way back); 1, kantGrammar's foot includes incant/kantPassTwo, which builds each of the 23
 #  bodies on kantGrammar and puts the chain in the warm-up's place. These rows are all runs with the switch ON; KS-1 and KS-4 above are the
 #  switch-off siblings (the plain run: no body runs from a new-road chain).
 #  H7 (run SEQ 883, on a scratch copy of incant/kantPassTwo with its kpAll(); line out): P2-4 reads 0 witness lines in round 1, and P2-5
@@ -1142,7 +1159,7 @@ _ofeq "kgPassTwoT P2-4 the swap was made at the foot: witness lines before round
 #  step 3's whole comparison again, the swap made by the foot instead of by the file: kgSwapT's plain file with the switch line put in
 sed '1a\
 kgPassTwo = 1;
-' "$T/ksA.k" > "$T/p2/ksC.k"
+' "$T/ksBase.k" > "$T/p2/ksC.k"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 120; exec @ARGV' "$B" "$T/p2/ksC.k" > "$T/p2/ksC.o" 2> "$T/p2/ksC.e"; _p2cx=$?
 _p2n=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
     [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/p2/ksC.e")" -gt 0 ] && _p2n=$((_p2n+1)); done
@@ -1716,7 +1733,9 @@ while IFS='^' read -r _id _f _st _iv _rf; do
     fdRow "ruleExprT $_id compiled-only refusal lines (+% on nothing)" "$(grep -c '^REFUSED instruct -- Operator +% -- an operand that is nothing' "$T/re.$_id.c.e")" "$_rf" "0"
     _ofeq "ruleExprT $_id compiled = interpreted, stderr" "$(_ree "$T/re.$_id.c.e")" "$(_ree "$T/re.$_id.i.e")"
     _ofeq "ruleExprT $_id through the door: built 1 fired $_f" "$(grep -c "^=== jitter rule: EXPRESSIOn built 1 fired $_f ===" "$T/re.$_id.c.e")" "1"
-    _ofeq "ruleExprT $_id walk line: native 8 handed 2" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 8 handed 2 ===' "$T/re.$_id.c.e")" "1"
+    #  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889, 2026-12-15; Tony's ruling of 10:00): kgPassTwo ships on, so EXPRESSIOn's body is a new-road chain and
+    #  the door's line carries the chain walk's counts (door-walk-oprem, seal 611): native 3 handed 7, where the old walk read native 8 handed 2.
+    _ofeq "ruleExprT $_id walk line: native 3 handed 7 (the new-road walk's counts; native 8 handed 2 before the flip)" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 3 handed 7 ===' "$T/re.$_id.c.e")" "1"
 done < "$T/re.list"
 _ofeq "ruleExprT rows ran (8 of 8)" "$_ren" "8"
 else echo "  FAIL  ruleExprT MISSING"; fail=1; fi
@@ -9153,7 +9172,13 @@ kindRow "termCountT jitted: REFUSED argument lines -- an unbound inlined argumen
 kindRow "termCountT jitted: TCR / TCC lines = the plain run's (born red SEQ 396: 170)" "$(grep -c '^TCR\|^TCC' "$T/tcJ.e")" "$(grep -c '^TCR\|^TCC' "$T/tc.e")"
 #  noLineNumbers the jitted source carries one more line (`jitter;`), so every [line N] is one higher: compare the names
 #  with the line numbers stripped. Until SEQ 402 this row compared them raw and could not go green (instrument defect).
-kindRow "termCountT jitted: the refusals, by name, = the plain run's (born red SEQ 396)" "$(grep '^REFUSED' "$T/tcJ.e" | sed 's/ \[line [0-9]*\]//' | sort | md5 -q)" "$(grep '^REFUSED' "$T/tc.e" | sed 's/ \[line [0-9]*\]//' | sort | md5 -q)"
+#  PINNED AS READ, THE FLIP (SEQ 889; Tony's ruling a of 2026-12-15 10:19; fixit jitterFirstStopsPassTwo, Clod's lane). Until the flip this row asked
+#  that the jitted run's refusals be the plain run's, and they were. With kgPassTwo on and the old whole-program `jitter;` ahead of utilities, PASS
+#  TWO DOES NOT BUILD: 22 of the 23 bodies fail and stay on pass one, and the jitted run says so in refusals the plain run does not have. They
+#  are pinned by name and count; nothing else may differ. Intended: no extra refusals (the row as it was). The old JIT is the retiring path.
+grep '^REFUSED' "$T/tc.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tc.rf"; grep '^REFUSED' "$T/tcJ.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tcJ.rf"
+_tcX="$(diff "$T/tc.rf" "$T/tcJ.rf")"
+_ofeq "termCountT jitted, PINNED AS READ (intended: none, 0 CodE lines): refusals the plain run does not have, by name and count / CodE parse failed lines / refusals only the plain run has" "$(printf '%s\n' "$_tcX" | sed -n 's/^> REFUSED \([A-Za-z]*\) -- .*/\1/p' | LC_ALL=C sort | uniq -c | awk '{printf "%s %s;", $2, $1}') / $(grep -c '^ERROR processCode: CodE parse failed' "$T/tcJ.e") / $(printf '%s\n' "$_tcX" | grep -c '^<')" "BlocK 23;XPRESs 22;kgInst 8;miArgs 1; / 22 / 0"
 
 #  ⚑ jitHoistT -- SEQ 390 R0 (b) (Tony, 2026-10-21): A `:x a b` SCOPE HOIST CRASHES THE JITTER'S BUILD -- aCTionBlocK
 #  (ruleActions.rtn:67) reads result = 0x1 inside jitBuildFunction's walk. Pinned at 139 under a 10 s alarm, BORN RED
@@ -11527,7 +11552,9 @@ _ofeq "warmupT WU-3 the warm-up names every plain action of kantGrammar's first 
 #  WU-4 and WU-H7 run on a scratch copy of kantGrammar with the call line out (the cwd's file shadows the tree's).
 mkdir -p "$T/wuNo/incant"
 grep -vxF -e 'kgBindAll();' $_wuK > "$T/wuNo/incant/kantGrammar"
-printf 'Start();\ninclude(utilities);\ncerr "WQ SENTINEL":;\nstop();\n' > "$T/wuQuiet"
+#  THE FLIP (SEQ 889; Tony's ruling d of 2026-12-15 10:19): WU-4 runs with the switch OFF in its text. It asks whether the WARM-UP prints anything, and
+#  with pass two on a kantGrammar without the warm-up refuses all 23 swaps by name ("pass one bound no chain for it"), which is pass two's line, not the warm-up's.
+printf 'Start();\nkgPassTwo = 0;\ninclude(utilities);\ncerr "WQ SENTINEL":;\nstop();\n' > "$T/wuQuiet"
 _wuRoot=$(pwd); _wuF="$_wuRoot/$(ip warmupT)"; _wuSF="$_wuRoot/$(ip sentinelT)"
 #  the control captures go under $T/wuNo, not $T: newRoadRefusedFoot reads every capture in $T, and these refusals are the control's
 perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=$?
@@ -11536,7 +11563,9 @@ perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuSF" > wsn.o 2>&1; echo $? > wsn.x )
 _ofeq "warmupT the scratch copy differs from kantGrammar by the call line only (one line since SEQ 863: the kgKeep pair around it went with the put-back)" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "1 0"
 _ofeq "warmupT WU-4 THE WARM-UP PRINTS NOTHING: Start(); include(utilities); reads the same on both streams with the call and without (exits / stderr lines / same)" "$_wqx $(cat "$T/wuNo/wqn.x") / $(grep -c . "$T/wq.e") / $(cmp -s "$T/wq.o" "$T/wuNo/wqn.o" && cmp -s "$T/wq.e" "$T/wuNo/wqn.e" && echo same)" "0 0 / 1 / same"
-_ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals / bodies run)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}')" "4 1 / 0 00 / 7 7 / 0"
+#  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; ruling d): lines beginning REFUSED makeInstruct 7 -> 8. The eighth is pass two's own: with no warm-up
+#  it refuses each of the 23 swaps by name, makeInstruct among them (the last field counts all 23). The seven bodies refuse as before.
+_ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and all seven bodies refuse on makeInstruct (exit / sentinel / built / refusals, pass two's own makeInstruct line the eighth / bodies run / pass two's 23 refusals by name)" "$(cat "$T/wuNo/wun.x") $(grep -c '^WARMUPT SENTINEL' "$T/wuNo/wun.e") / $(grep '^WU-3 coded' "$T/wuNo/wun.e" | awk '{print $5}') $(grep '^WU-3 plain' "$T/wuNo/wun.e" | awk '{printf "%s", $5}') / $(grep -c '^REFUSED makeInstruct' "$T/wuNo/wun.e") $(grep -c '^REFUSED wu.* -- is marked newRoad' "$T/wuNo/wun.e") / $(grep -c '^WU-[12] ' "$T/wuNo/wun.e" "$T/wuNo/wun.o" | awk -F: '{n+=$2} END{print n}') / $(grep -c -- '-- pass one bound no chain for it, so pass two has nothing to replace' "$T/wuNo/wun.e")" "4 1 / 0 00 / 8 7 / 0 / 23"
 #  sentinelT's two ST-2 rows (above) are read with the warm-up, since sentinelT includes utilities. This row says they read the
 #  same without it: a first draft of the warm-up counted with n = n + 1, left a value in the shared scratch field, and turned
 #  both red (SEQ 816). The warm-up does no arithmetic.
@@ -11648,9 +11677,9 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  THE BANK, by fixture: baseN.err is baselineTestsNew's stderr (setFrame, twice: testSetFrame calls it twice; the fault is fixit
 #  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it);
 #  wu.e is warmupT's (wuBadFor, once, refused on purpose: WU-2 reads it; SEQ 818); tt.e is takesTwoT's (five, refused on purpose: its own rows read them; SEQ 844).
+#  THE FLIP (SEQ 889, 2026-12-15): baseN.err's setFrame, twice, LEFT the bank (10 lines to 9): with kgPassTwo on setFrame builds after parser(Start).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
-_nrBank='baseN.err setFrame 2
-dbo.e dbGoodN 1
+_nrBank='dbo.e dbGoodN 1
 dbo.e dbInN 1
 nm.e nmBad 2
 tt.e ttN1 1

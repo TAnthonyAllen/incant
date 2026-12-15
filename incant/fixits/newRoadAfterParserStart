@@ -89,6 +89,14 @@ relatively simple fix in the parser incantation. Maybe not so simple to figure o
 once figured." So the seat he names is the parser incantation (IncantForms/WorkingOn/parser), not C++ and not
 kantGrammar: a third candidate beside A and B below.
 
+NARROWED AT THE FLIP (SEQ 889, 2026-12-15; Tony's ruling b of 10:19): STAYS OPEN. kgPassTwo ships on, so kantGrammar's
+own bodies run from chains built before parser(Start) and no longer name Operators after it: this file's third line
+now prints "NR ran, x is 6", baselineTestsNew builds setFrame, exits 0, and BN-4 agrees and left the bank (63 to 62).
+Pass two HIDES the cause for kantGrammar's own bodies; it does not cure it. Measured with the switch on: an old-road
+action reading Operators.listLengtH reads 79 before parser(Start) and nothing after it, exactly as with the switch off.
+WHAT IS LEFT: any kant code naming Operators (or UnaryOPS) after parser(Start), other than kantGrammar's own. With
+kgPassTwo = 0; (the way back) the whole of the text above stands as written. Cause 2 was not looked at again.
+
 NEXT: BEST GUESS  (not a recommendation; a ruling comes first: cure, or keep parser() and the mark apart)
   Candidate A, kantGrammar only: read Operators through a holder taken at load. Measured to cure cause 1; does
     nothing for cause 2, so by itself it does not turn BN-4 green. Grade: measured, partial.
