@@ -9608,6 +9608,8 @@ extern "C" int jitWalkChain(GroupItem *action, GroupItem *blk)
 	GroupItem *stmt  = nullptr;
 	if (stmts)
 	while ((stmt = stmts->next(stmt))) ::jitWalkStmt(stmt);
+	//  doorCounts the rule door's walk line prints these two; this walk hands it its own counts, or a body it compiled reads native 0 handed 0 (SEQ 888)
+	gJitOldNative = gJitWalkNative; gJitOldHanded = gJitWalkHanded;
 	//  witnessFinal the witness speaks for the build that stands, never one about to restart (SEQ 524, Tony)
 	if ( !gJitRestartNeeded ) {
 	::fprintf(stderr, "=== jitter walk: %s walked %d handed %d native %d ===\n", action->groupBody->tag, gJitWalkWalked, gJitWalkHanded, gJitWalkNative);
