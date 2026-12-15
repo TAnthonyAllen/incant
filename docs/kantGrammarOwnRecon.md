@@ -610,3 +610,38 @@ Both can be built and bought with the switch off: neither changes a row there.
 - **A body added to kantGrammar** must be named in kpAll (P2-0 fails until it is); that stays true.
 - **What "on by default" does to the off road:** whether the switch stays as a way back, and whether a row keeps the
   off road pinned, is not ruled.
+
+## The two cures: the door's walk line and opRem's own write (SEQ 888, assigned by Clod, 2026-12-15), on branch door-walk-oprem, not bought
+
+Clay's GO 1 of 2026-12-15 09:38; Tony's rulings on SEQ 887 (yes to both; one branch, one commit per cure, one buy).
+
+**Cure 1, the walk line** (32330c38; jitEmitters.rtn, `doorCounts`, one line of C++): jitWalkChain copies its two counts
+into the two the rule door's line prints. With pass two on, ITERBOTh, FORWARd and If read `native 4 handed 8` again and
+EXPRESSIOn reads `native 3 handed 7`; with it off every line reads as before.
+**Cure 2, opRem** (93b90a7c; Instruct.rtn, `ownWrite`, four lines of tok): a local flag set at opRem's own write decides;
+the refusal no longer asks tempField. Canary 508 for both, no extern added, the .h the same bytes; each retok changed
+only its own lines in the .mm. Directive anchors: none on jitWalkChain, jitterReady or opRem.
+
+**Rows (pop.sh, 9):**
+- ruleDoorT PW-0 to PW-3, the switch set in the fixture's text: RD-1's statement interpreted and compiled reads 1 2 3;
+  the door's line reads `ITERBOTh native 4 handed 8` and no line reads `native 0 handed 0`; the silenced compile's own
+  witness says the new-road walk built it (the anti-vacuity row: there is no such line with the switch off);
+  EXPRESSIOn's own body reads `native 3 handed 7`.
+- sentinelT RM-1 to RM-5, sentinelT with one line added before its run: after an old-road `3 + 4`, a newRoad `3 + 4`
+  and a top-level `3 + 4`, ST-2 reads 222, the statement after 0, one refusal; RM-4, a `%` it can apply still computes
+  (`9 % 4` is 1); RM-5, the old compiled road (`jitter;`), pinned as read.
+- **The compiled road, as asked:** a row reaches it, and it reads something of its own. Under `jitter;` the refusal is
+  said, the store reads 0 and the statement after runs, with or without arithmetic before it. It does not read the
+  earlier answer. Not this stroke's; pinned as read in RM-5 with the intended reading (222, 0) beside it.
+
+**H7.** Cure 2: at the branch's first commit (cure 1 only, built), the three read 7 and the statement after ran.
+Cure 1: trunk before the stroke, pass two on, reads `native 0 handed 0` (SEQ 887, and again on the trunk rebuild).
+
+**Switch off, the checklist on the branch:** pop.sh 4562 green (4553 and the 9), the 63 red identical by name to
+trunk's; ladder passed; formsPop 825, F-149; printPop passed; ddPop 5 green and 1 red; decodePop as its capture but for
+the binary's date; frontier as its capture; output.pdf unchanged.
+
+**Switch on, one run in a clone of the branch, a report:** 4548 green. 15 rows move where 54 did: ruleExprT's eight
+walk-line rows (they read `native 3 handed 7`; re-pinned at the flip, by ruling), and the seven that are the switch's
+bookkeeping (warmupT WU-4 and WU-H7, kgSwapT KS-4, kgPassTwoT P2-6, termCountT's banked-red md5, baselineTestsNew's exit
+and the refused-bodies foot row). BN-4 reads green. The 36 door rows and the three ST-2 rows read as pinned.
