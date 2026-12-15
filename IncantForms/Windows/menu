@@ -19,11 +19,15 @@ glen
         blueberry;
 register(GUI);
 define
+formTemplate height=30 across pad=5 border=off content=default
+	Label=$name font=header fill=off align=right label;
+	space width=5;
+	Body=$content cell font=normal rounded fill=white align=left;
 menuExample window closable resize x=400 y=400 width=360 height=400 fill=wall font=normal title="Menu Options"
     top popup=dialog rounded;
     bottom rounded
-        segundo name=$tercio content=$pull form;
-        tercio=$Body name="Another Label" content="Some Stuff" register form;
+        segundo name=$tercio content=$pull formTemplate;
+        tercio=$Body name="Another Label" content="Some Stuff" register formTemplate;
         menuK=$pull font=header pullDown=pull rounded height=16 align=left;
         quatro fill=white pad=3 border=green rounded
             cinco="Even more text here" text font=normal italic pad=5 border=off;
@@ -48,20 +52,14 @@ pull="Select something" panel target=pullText rounded fill=paleGray fit=text fon
 In the pull down, the action for each menu item is contained in the menuItem attribute, which copies its value to its parent. That is, if you select block two from the pull down, its value "Second item" is copied into block pull so "Select something" is replaced by "Second item". The value of pull is then displayed as the value of the menuK block in the outer window (via macro $pull).  # TODO: review
 How the content of the form entry in the tercio block gets set is confusing but simple. If you look at the form template used in the tercio block, its Body cell is filled with the value of the content attribute. The form content attribute, initialized to default, is overridden by the content attribute in block tercio (template attributes get overridden by existing attributes in the block invoking the template) so form content gets initialized to "Some Stuff".  # TODO: review
 
-Here is the form template (commented out so it does not mess things up)  # TODO: review
-!form height=30 across pad=5 border=off content=default
-	Label=$name font=header fill=off align=right label;
-	space width=5;
-	Body=$content cell font=normal rounded fill=white align=left/></form!
-
-        Here is the sequence  # TODO: review
-            The segundo block and the tercio block in the pull down both invoke the form template.  # TODO: review
-            When the form template is processed, the form attributes and blocks, including Body are added to the segundo and tercio block  # TODO: review
-            The content attribute of form is overridden by the segundo content attribute, which gets its value from the pull down text (ie. Select Something).  # TODO: review
-            The content attribute of form is  overridden by the tercio content attribute value (Some Stuff).  # TODO: review
-            The pull block value is set when you select an item from the pull down menu.  # TODO: review
-                This sets the value of segundo content to the selected value from the pull down.  # TODO: review
-            Body is a cell. A cells value is taken from the value of its block. The Body block value (see form) is set as a macro to the value of the content attribute. The text of the tercio block gets set to its Body value, which equals the content value which initially is "Some Stuff", which in turn is copied into the name of the segundo block. So if you edit the content of tercio (thus changing Body), the edited content becomes the name of segundo because the segundo name value is a macro pointing at tercio.  # TODO: review
-            The value of tercio is set to the value of Body via macro. Thus data is moved via macro from pull to Body to tercio.  # TODO: review
+Here is how the formTemplate works in the menuExample
+    The segundo block and the tercio block in the pull down both invoke the formTemplate
+    When the formTemplate is processed, the form attributes and blocks, including Body are added to the segundo and tercio block
+    The content attribute of form is overridden by the segundo content attribute, which gets its value from the pull down text (ie. Select Something).  # TODO: review
+    The content attribute of form is  overridden by the tercio content attribute value (Some Stuff).  # TODO: review
+    The pull block value is set when you select an item from the pull down menu.  # TODO: review
+        This sets the value of segundo content to the selected value from the pull down.  # TODO: review
+    Body is a cell. A cells value is taken from the value of its block. The Body block value (see form) is set as a macro to the value of the content attribute. The text of the tercio block gets set to its Body value, which equals the content value which initially is "Some Stuff", which in turn is copied into the name of the segundo block. So if you edit the content of tercio (thus changing Body), the edited content becomes the name of segundo because the segundo name value is a macro pointing at tercio.  # TODO: review
+    The value of tercio is set to the value of Body via macro. Thus data is moved via macro from pull to Body to tercio.  # TODO: review
 
 Need to add a menu action to illustrate how they work. A jit action would be nice.  # TODO: review
