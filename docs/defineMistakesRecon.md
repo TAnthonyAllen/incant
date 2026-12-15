@@ -215,7 +215,7 @@ An unknown name WRITTEN at the top level is a different and common thing: 80 pla
 
 **For Clay, the warning:** Clod's lean is no automatic warning. It would cry wolf 76 times and catch nothing in today's tree; nameLint by hand stays the tool. It can't show what the warning would catch while someone is typing, which is where `currrentField` happened.
 
-## The unknown name refuses: built on a branch (SEQ 891, 2026-12-15; `unknown-name`, not bought)
+## The unknown name refuses: BUILT AND BOUGHT (SEQ 891, seal 613, 2026-12-15)
 
 Tony ruled all three as Clod leaned (2026-12-15 15:59), and Clay closed the warning: none. The seat is `topUnknown` (ruleActions.rtn), asked by `parse()` and `parseRule` where a StatemenT or a TOPSTATEMENt starts, before anything is matched or run. The words: `REFUSED zzNever -- an unknown name at the top level: nothing of that name is defined, and this statement does not write it; the statement is not run [line N]`.
 

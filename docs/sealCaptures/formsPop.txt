@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2440672 bytes  Dec 15 09:59
+  bin   2441040 bytes  Dec 15 16:39
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
