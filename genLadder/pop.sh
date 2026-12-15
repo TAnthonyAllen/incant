@@ -1027,6 +1027,29 @@ _rdrun kI "" 'it1 = "untouched"; it1 = KEEPs("abc"); dumpContents(it1);'
 _rdrun kC "jitterRule(KEEPs);" 'it1 = "untouched"; it1 = KEEPs("abc"); dumpContents(it1);'
 _ofeq "ruleDoorT KEEPs' label carries its term, interpreted" "$(grep -c 'word=abc' "$T/rd.kI.o")" "1"
 _ofeq "ruleDoorT KEEPs' label carries its term, compiled" "$(grep -c 'word=abc' "$T/rd.kC.o")" "1"
+#  ⚑ THE DOOR'S WALK LINE ON A BODY THE NEW-ROAD WALK COMPILED -- SEQ 888 (2026-12-15; Clay's GO 1 of 09:38; Tony's rulings on SEQ 887;
+#  docs/kantGrammarOwnRecon.md, last sections). With pROPERTIEs' kgPassTwo on, kantGrammar's own bodies are new-road chains, and the door
+#  compiles them with jitWalkChain, which kept its counts to itself: the door's line read native 0 handed 0. It hands them over now.
+#  The switch is set in the fixture's text, so these rows read the cure with the default off. PW-2 is the anti-vacuity row: the
+#  silenced compile's own witness (INCANT_JITTER_ERR) says the new-road walk built it -- with the switch off there is no such line.
+#  H7 (the line out: trunk before this stroke, measured SEQ 887): PW-1 reads native 0 handed 0, PW-3 the same.
+#  ruleExprT's eight switch-off rows are untouched: they are re-pinned at the flip, not here.
+_pwrun () {  # name  fixture-pre  arm-line  statements
+    { awk '/^include\(utilities\);/{print "kgPassTwo = 1;"} {print}' "$2"; printf '%s\n' "$3"; printf '%s\ncerr "PW SENTINEL":;\nstop();\n' "$4"; } > "$T/pw.$1.k"
+    rm -f "$T/pw.$1.w"; INCANT_JITTER_ERR="$T/pw.$1.w" perl -e 'alarm 30; exec @ARGV' "$B" "$T/pw.$1.k" > "$T/pw.$1.o" 2> "$T/pw.$1.e"; echo $? > "$T/pw.$1.x"
+}
+_pwSt='it1 = STARt("iterate ic on fsrc; while ++ic; print *ic:;"); testOP(it1);'
+_pwrun i "$T/rd.pre" "" "$_pwSt"
+_pwrun c "$T/rd.pre" "jitterRule(ITERATe);" "$_pwSt"
+_ofeq "ruleDoorT PW-0 pass two on, RD-1's statement: interpreted and compiled, exit sentinel value each / the switch line is in the fixture" "$(cat "$T/pw.i.x") $(grep -c '^PW SENTINEL' "$T/pw.i.e") $(_rdv "$T/pw.i.o") / $(cat "$T/pw.c.x") $(grep -c '^PW SENTINEL' "$T/pw.c.e") $(_rdv "$T/pw.c.o") / $(grep -c '^kgPassTwo = 1;' "$T/pw.c.k")" "0 1 1 |2 |3 | / 0 1 1 |2 |3 | / 1"
+_ofeq "ruleDoorT PW-1 THE DOOR'S LINE CARRIES THE NEW-ROAD WALK'S COUNTS: ITERBOTh native 4 handed 8 / lines reading native 0 handed 0 / built 1 fired 1" "$(grep -c '^=== jitter rule walk: ITERBOTh native 4 handed 8 ===' "$T/pw.c.e") / $(grep -c '^=== jitter rule walk: .* native 0 handed 0 ===' "$T/pw.c.e") / $(grep -c '^=== jitter rule: ITERBOTh built 1 fired 1 ===' "$T/pw.c.e")" "1 / 0 / 1"
+_ofeq "ruleDoorT PW-2 IT WAS THE NEW-ROAD WALK THAT BUILT IT (the silenced compile's own witness; none with the switch off)" "$(grep -c '^=== jitter walk: ITERBOTh walked 12 handed 8 native 4 ===' "$T/pw.c.w" 2>/dev/null)" "1"
+_pwRE=$(ip ruleExprT)
+if [ -f "$_pwRE" ]; then
+sed '/^stop();/,$d' "$_pwRE" > "$T/pw.re.pre"
+_pwrun e "$T/pw.re.pre" "jitterRule(EXPRESSIOn);" 'qr = "pre"; it1 = STARt("qr = qb;"); testOP(it1); print "QR" qr:;'
+_ofeq "ruleDoorT PW-3 pass two on, EXPRESSIOn's own body through the door: exit sentinel value / its line reads the new-road walk's native 3 handed 7 / lines reading native 0 handed 0" "$(cat "$T/pw.e.x") $(grep -c '^PW SENTINEL' "$T/pw.e.e") $(_rdv "$T/pw.e.o") / $(grep -c '^=== jitter rule walk: EXPRESSIOn native 3 handed 7 ===' "$T/pw.e.e") / $(grep -c '^=== jitter rule walk: .* native 0 handed 0 ===' "$T/pw.e.e")" "0 1 QR 3 | / 1 / 0"
+else echo "  FAIL  ruleDoorT PW-3 ruleExprT MISSING"; fail=1; fi
 fi
 
 #  ============================================================================
@@ -6697,6 +6720,34 @@ if grep -qF "ST-3 statement after   = 1" "$T/snt"; then
 else
     echo "  FAIL  sentinelT ST-3 a star ENDED the activation -- the star ruling regressed"; fail=1
 fi
+
+#  ⚑ opRem's OWN WRITE -- SEQ 888 (2026-12-15; Clay's GO 1 of 09:38; Tony's rulings on SEQ 887). opRem asked the shared tempField whether
+#  it held data to decide if it had produced a value, so after ANY arithmetic in the run a % it cannot apply handed back the last
+#  computation's answer and did not refuse: sentinelT's ST-2 was green only because nothing computed before it. Its own write decides
+#  now, as opDiv's does (F-144, SEQ 432). Each row is sentinelT with one line added before stRun(); the fixture file is not changed.
+#  H7 (the four lines out: the binary at this branch's first commit, 32330c38): RM-1, RM-2 and RM-3 each read [7 1 0].
+#  RM-4 is the anti-vacuity row: a % it CAN apply still computes. RM-5 is the old compiled road (jitter;), pinned as it reads: the
+#  refusal is said, the store reads 0 and the statement after runs -- the compiled road's own reading, the same with no arithmetic
+#  before it. Before the cure it read the earlier answer's 12 with no refusal (measured on trunk). Intended: 222 0, as interpreted.
+_roF=$(ip sentinelT)
+_rorun () {  # name  a define line (or empty)  a line before stRun();
+    awk -v ex="$2" -v pc="$3" '/^    stRun code=\{/{ if (ex != "") print ex } /^stRun\(\);/{ if (pc != "") print pc } {print}' "$_roF" > "$T/ro.$1.k"
+    perl -e 'alarm 30; exec @ARGV' "$B" "$T/ro.$1.k" > "$T/ro.$1.o" 2> "$T/ro.$1.e"; echo $? > "$T/ro.$1.x"
+}
+_rov () { echo "$(sed -n 's/^ST-2 caller read       = \([^ ]*\).*/\1/p' "$T/ro.$1.o") $(sed -n 's/^ST-2 statement after   = \([^ ]*\).*/\1/p' "$T/ro.$1.o") $(grep -c 'Operator % -- cannot apply to these operands' "$T/ro.$1.e") x$(cat "$T/ro.$1.x") s$(grep -c '^SENTINELT SENTINEL' "$T/ro.$1.o")"; }
+if [ -f "$_roF" ]; then
+_rorun old '    stOld code={ stK = 3 + 4; };' 'stOld();'
+_rorun new '    stNew newRoad code={ stK = 3 + 4; };' 'stNew();'
+_rorun top '' 'stRead = 3 + 4;'
+_rorun law '    stOld code={ stK = 9 % 4; print "RO lawful" stK:; };' 'stOld();'
+_rorun jit '    stOld code={ stK = 3 * 4; };' 'stOld(); jitter;'
+_rorun jpl '' 'jitter;'
+_ofeq "sentinelT RM-1 opRem after an OLD-ROAD action computed 3 + 4: caller read (222, never 7) / statement after / % refusals / exit / sentinel" "$(_rov old)" "222 0 1 x4 s1"
+_ofeq "sentinelT RM-2 opRem after a NEWROAD action computed 3 + 4: the same" "$(_rov new)" "222 0 1 x4 s1"
+_ofeq "sentinelT RM-3 opRem after a TOP-LEVEL 3 + 4: the same (the caller field it wrote is ST-1's, which the refused +* leaves at 7)" "$(_rov top) $(sed -n 's/^ST-1 caller read       = \([^ ]*\).*/\1/p' "$T/ro.top.o")" "222 0 1 x4 s1 7"
+_ofeq "sentinelT RM-4 a % it CAN apply still computes (9 % 4), and the one it cannot still refuses after it" "$(grep -c '^RO lawful 1 *$' "$T/ro.law.o") / $(_rov law)" "1 / 222 0 1 x4 s1"
+_ofeq "sentinelT RM-5 THE OLD COMPILED ROAD (jitter;) after a 3 * 4, PINNED AS READ (intended 222 0): caller read / after / % refusals / exit / sentinel -- and the same with no arithmetic before it" "$(_rov jit) | $(_rov jpl)" "0 1 1 x4 s1 | 0 1 1 x4 s1"
+else echo "  FAIL  sentinelT RM rows: fixture MISSING"; fail=1; fi
 
 #  ============================================================================
 #  ⚠ THE `ERROR` CENSUS -- Tony's ruling 2026-09-05, part of B.

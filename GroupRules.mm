@@ -9608,6 +9608,8 @@ extern "C" int jitWalkChain(GroupItem *action, GroupItem *blk)
 	GroupItem *stmt  = nullptr;
 	if (stmts)
 	while ((stmt = stmts->next(stmt))) ::jitWalkStmt(stmt);
+	//  doorCounts the rule door's walk line prints these two; this walk hands it its own counts, or a body it compiled reads native 0 handed 0 (SEQ 888)
+	gJitOldNative = gJitWalkNative; gJitOldHanded = gJitWalkHanded;
 	//  witnessFinal the witness speaks for the build that stands, never one about to restart (SEQ 524, Tony)
 	if ( !gJitRestartNeeded ) {
 	::fprintf(stderr, "=== jitter walk: %s walked %d handed %d native %d ===\n", action->groupBody->tag, gJitWalkWalked, gJitWalkHanded, gJitWalkNative);
@@ -12175,6 +12177,7 @@ Buffer 	*buffer = (Buffer*)GroupControl::groupController->groupRules->bufferSTAK
 // opRem the % operator: integer remainder
 extern "C" GroupItem *opRem(GroupItem *argument, GroupItem *target)
 {
+int 		wrote = 0;
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	// jitEmitRem emits a CALL to this very function and unboxes its result, the shape every non-scalar op uses
 	if ( ruler->jitting )
@@ -12182,10 +12185,15 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 		 return jitEmitRem(argument, target, ruler->tempField); 
 		}
 	if ( (isCOUNT(target->groupBody->flags.data) || isNUMBER(target->groupBody->flags.data)) && (isCOUNT(argument->groupBody->flags.data) || isNUMBER(argument->groupBody->flags.data) || isSTRING(argument->groupBody->flags.data) || isTOKEN(argument->groupBody->flags.data)) )
+		{
 		ruler->tempField->setCount(target->getCount() % argument->getCount());
-	// a refusal, never a data-less tempField that reads back as its own tag (promoted from sentinel-as-data, 2026-09-05)
-	if ( !ruler->tempField->groupBody->flags.data )
+		wrote = 1;
+		}
+	// ownWrite the operator decides it produced a value by its own write THIS call, never by the shared tempField, which holds the last computation's (see opDiv; SEQ 888)
+	if ( !wrote )
+		{
 		return ::refuse(target,"Operator % -- cannot apply to these operands");
+		}
 	return ruler->tempField;
 }
 
