@@ -289,6 +289,8 @@ use ruleStuff
     // ownVerdict this call's verdict is the local callOK, handed to the exit -- sukcess left RuleStuff (1.2d, SEQ 302)
     // callHereLocal this call's start mark is the local callHere, handed to checkInput and the exit -- hereAt left RuleStuff (1.2e, SEQ 303)
     callHere    = ruleStuff.inputAt();
+    // topUnknownFirst a statement at the top level that starts with an unknown name refuses here, before its match (ruleActions topUnknown, SEQ 891); the first letter keeps every other rule's parse at one compare
+    -% if ( *field->groupBody->tag == 'S' || *field->groupBody->tag == 'T' ) callHere = ::topUnknown(field,callHere); %-
     if checkInput(field,0,callHere) {
         // ownRecord this call's label is minted into its own record (1.2f, SEQ 306)
         callActive.label    = ruleStuff.mintLabel(field);

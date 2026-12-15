@@ -942,7 +942,10 @@ GroupItem   argument,
             if input.isMethod
                 if argument     input.method(argument);
                 else            input.method(rule);
-            else    cerr "RunRulE: expected a method not", rule.tag:;
+            else {
+                // beforeStartRefuses the name was said and the run exited 0; it is noted now, so the run exits 4 (Tony, 2026-12-15, SEQ 890 ruling 3)
+                cerr "RunRulE: expected a method not", rule.tag:;
+                refusalNote("RunRulE: expected a method not ",rule.tag,null); }
             }
         else rule   = runRule(argument,rule);
         }
@@ -2746,6 +2749,95 @@ extern GroupItem resolveName(String arg, GroupItem owner)
     return result;
     %-
 }
+
+// topUnknownWritten 1 when an assign-tier operator (or ++ / --) stands right after a top-level statement's first word: the name is being WRITTEN, which stays silent (Tony, 2026-12-15, SEQ 890 ruling 2); the operators are asked of incant/setup's assignTier, so there is no list here
+extern int topUnknownWritten(String at)
+{
+    -%
+    GroupItem *ops = GroupControl::groupController->groupRules->opFields;
+    char op[3];
+    for ( int n = 2; n; n-- ) {
+        ::strncpy(op,at,n); op[n] = 0;
+        if ( (int)::strlen(op) < n ) continue;
+        GroupItem *entry = ops->get(op);
+        if ( entry ) return entry->get((char*)"assignTier") || entry->get((char*)"postfixToo") ? 1 : 0; }
+    return 0;
+    %-
+}
+
+
+// topUnknownEnd where a refused top-level statement ends: alone on its line, the line's end, so the next line is read as its own statement; else its `;`. Null when the text up to the `;` could not be an expression (a brace, a comma, no end): the match then fails and the file is ABANDONED by name, as before (SEQ 891)
+extern String topUnknownEnd(String at)
+{
+    -%
+    char *c = at;
+    int depth = 0;
+    while ( *c == ' ' || *c == '\t' || *c == '\r' ) c++;
+    if ( !*c || *c == '\n' || *c == ';' || (*c == '/' && c[1] == '/') ) return c;
+    for ( ; *c; c++ ) {
+        if ( *c == ';' )                        return depth ? 0 : c;
+        if ( *c == '(' || *c == '[' )           depth++;
+        if ( *c == ')' || *c == ']' )           if ( --depth < 0 ) return 0;
+        if ( ::strchr("{},^`",*c) )             return 0;
+        if ( *c == ':' && (!c[1] || !::strchr("=.+%",c[1])) ) return 0;
+        if ( *c == '/' && c[1] == '/' ) { while ( c[1] && c[1] != '\n' ) c++; continue; }
+        if ( *c == '"' || *c == '\'' ) {
+            c = ::strchr(c + 1,*c);
+            if ( !c ) return 0; } }
+    return 0;
+    %-
+}
+
+
+/*  topUnknown -- AN UNKNOWN FIRST WORD AT THE TOP LEVEL REFUSES BY NAME (Tony, 2026-12-09 ruling 3, 2026-12-15
+    sign (ii); SEQ 891). Asked by parse() and parseRule where a StatemenT or a TOPSTATEMENt starts, before anything is
+    matched or run, so nothing of a refused statement happens. Hands back where the statement now starts.
+    Not asked: in a body (the floor has a name owner, an undeclared name is a local there), in a define, or of a
+    statement held by another one (a top-level if's arm reads as before).  */
+extern String topUnknown(GroupItem field, String at)
+{
+    -%
+    GroupRules *ruler = GroupControl::groupController->groupRules;
+    char *tag = field->groupBody->tag;
+    int top = !::strcmp(tag,"TOPSTATEMENt");
+    if ( !top && ::strcmp(tag,"StatemenT") )    return at;
+    if ( !at || ruler->defining || ruler->floorNameOwner() || ruler->inCompile() || ::getenv("TOP_UNKNOWN_OFF") ) return at;
+    //  heldByAnother the nearest record that is not this statement's own says who reads it: Start or FILe, a floor (a drive), or the Xpress whose call pushed a text; anything else is a block or an arm holding it
+    ParseActivation *rec = ruler->gParseActive;
+    while ( rec && !rec->isFloor && rec->instance && !::strcmp(rec->instance->groupBody->tag,tag) ) rec = rec->prev;
+    if ( rec && !rec->isFloor && rec->instance ) {
+        char *by = rec->instance->groupBody->tag;
+        if ( ::strcmp(by,"Start") && ::strcmp(by,"FILe") && ::strcmp(by,"Xpress") && ::strcmp(by,"RunRulE") ) return at; }
+    while ( ruler->alphaSet->contains(*at) ) {
+        char word[256];
+        int n = 0;
+        while ( n < 255 && ruler->nameSet->contains(at[n]) ) { word[n] = at[n]; n++; }
+        word[n] = 0;
+        if ( n == 255 || GroupControl::groupController->locate(word) ) return at;
+        //  opensAStatement these four open a statement and are not in the Keywords registry, so locate cannot say so
+        if ( !::strcmp(word,"cerr") || !::strcmp(word,"cout") || !::strcmp(word,"iterate") || !::strcmp(word,"string") ) return at;
+        char *next = at + n;
+        while ( *next && ::strchr(" \t\r\n",*next) ) next++;
+        //  callKeepsItsOwn a name with ( ) is refused by the call's own words, as before
+        if ( *next == '(' || ::topUnknownWritten(next) ) return at;
+        char *end = ::topUnknownEnd(at + n);
+        if ( !end ) return at;
+        int held = ruler->refused;
+        GroupItem *named = new GroupItem(::copyString(word));
+        ::refuse(named,(char*)"an unknown name at the top level: nothing of that name is defined, and this statement does not write it; the statement is not run");
+        ruler->refused = held;
+        for ( char *nl = at; nl < end; nl++ ) if ( *nl == '\n' ) ruler->sourceLINE++;
+        ruler->atRuleMark = end;
+        //  endsAtSemi its ; is left to be the statement, an empty one, so a pushed or driven text still runs one statement and no more; FILe runs every statement and has no empty one, so there the ; goes too
+        if ( *end == ';' ) {
+            if ( !top ) return end;
+            ruler->atRuleMark = ++end; }
+        at = field->rStuff ? field->rStuff->inputAt() : end;
+        if ( !at ) return end; }
+    return at;
+    %-
+}
+
 
 /*  unaryIsAccess -- THE UNARY CLASS PREDICATE, one question asked by two arms. ACCESS
     class binds to the PRIMARY, before the postfix chain; VALUE class binds to the
