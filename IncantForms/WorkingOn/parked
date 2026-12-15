@@ -1004,6 +1004,17 @@ THE LOOK, read-only first: every caller of copyDeep; which can meet a loop; whic
    memo table (original to copy, a field met again reuses its copy) on popupOffscreenStall.
 WHAT IS OPEN: what a copy shares and what it gets its own of (parents, listeners). Avoiding copyDeep is the harder road
    (setFrame lays out a copy because a definition is never written).
+MERGED, 2026-12-15 09:24 (Tony: "yes that works"; theBar, Haps 12-15 and Clay's answer). The copyDeep item above and
+   Tony's setFrame review are ONE DOCKETED ITEM, moved from the kant plan to Topics/forms' plan (a forms afternoon gap
+   filler; not ruled, not built, does not jump the queue). TONY'S WORDS: "Can we leave the original form definition in
+   place and build a display instance in setFrame as it processes w/o resorting to copyDeep? Thus setFrame would read a
+   form spec and write a fleshed out form as output." THE LOOK, read-only, one pass: every setFrame caller and what
+   triggers it; every write setFrame makes on the copy, sorted geometry / resolved style / picks / stamps / repeats;
+   every reader of the laid copy; every copyDeep and what it can reach (the popup loop's closing link among them). THEN a
+   design for spec in, instance out (each display field holds what layout decided plus one link to its spec field; the
+   walk follows members only), before anything is built. OPEN: readers ask field then spec; which writes belong to the
+   instance and which to the data (selection vs typed text); re-layout triggers (size, look, data). Clod: move the
+   DOCKETED line from Topics/kant to Topics/forms and the shared page at your next commit (bookkeeping).
 
 DOCKETED, 2026-12-05 08:39 (no SEQ, no branch: nothing built, nothing measured). A GAP FILLER: SAVING WHAT THE JITTER MAKES.
 TONY'S WORDS (2026-12-05 08:31): "Clods speed estimates on jitting: does it take into account saving the LLVM IR code

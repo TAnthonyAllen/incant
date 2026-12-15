@@ -490,3 +490,123 @@ x4 s1`, defineNotEndedT exit 4 with its sentinel and all of NE-10 to NE-15 and b
 the same as before less the ten: the rule door's walk line 44; sentinelT ST-2 2 and warmupT's ST-2 row 1 (opRem's
 scratch field); warmupT WU-4 and WU-H7 2; kgSwapT KS-4 and kgPassTwoT P2-6 2 (the switch's own siblings); termCountT's
 banked-red md5 1; baselineTestsNew 2 (runs at exit 0, the refused-bodies foot row), with BN-4 reading green.
+
+## What stands before kgPassTwo can be on by default: read-only (SEQ 887, assigned by Clod, 2026-12-15)
+
+Clay's GO 1 of 2026-12-15 09:19 (Tony: "yes"). Nothing built, no branch. Measured in kant on trunk at seal 610 with the
+fleet binary (a bare build, Dec 14 16:23); the fleet run in a clone outside Dropbox, the switch off and then flipped in
+the clone's incant/setup: 4553 green off (trunk's number), 4500 on. 54 rows read red with it on that are green or
+differently red with it off, the same 54 as seal 608, and BN-4 reads green.
+
+**In one line:** neither group is pass two's fault. The rule door does compile the swapped chain and only its witness
+line reads the wrong counters (one line of C++); opRem hands back the last arithmetic's answer on either road, with the
+switch off too (four lines of C++).
+
+### 1. The rule door's walk line on swapped bodies (44 rows)
+
+**It is not (c).** With the switch on the door sees the swapped chain and compiles it. Read by keeping the door's
+silenced compile output (INCANT_JITTER_ERR), ruleDoorT RD-1, `jitterRule(ITERATe);`:
+
+| | switch off | switch on |
+|---|---|---|
+| what the rule answers | `1 2 3` | `1 2 3` |
+| the exit report | `ITERBOTh built 1 fired 1` | `ITERBOTh built 1 fired 1` |
+| the door's line | `jitter rule walk: ITERBOTh native 4 handed 8` | `jitter rule walk: ITERBOTh native 0 handed 0` |
+| the walk that built it | the old road's (aCTionBlocK under jitting) | the new road's: `jitter walk: ITERBOTh walked 12 handed 8 native 4` |
+
+So the line IS printed; the rows count lines carrying the pinned numbers and find none. Seal 608's "prints none" was
+loose.
+
+**Why.** A swapped body's BlocK is a chain bound to testOP. jitBuildFunction sees that (`chainWalk`,
+jitEmitters.rtn:368) and builds it with jitWalkChain, the frozen C++ new-road walk, as it does a marked newRoad action
+under `jitter;`. That walk keeps its own counters (gJitWalkNative, gJitWalkHanded) and its own witness line. The door's
+line (jitterReady, jitEmitters.rtn:4701) prints the OLD walk's two counters (gJitOldNative, gJitOldHanded), which only
+aCTionBlocK writes, so for a chain-walked body they stay at the 0 the build set. The chain walk's own witness goes to
+the silenced stream and is lost.
+
+**Which it is: (a), a small fault in the door's witness, and for one rule a re-pin on top.** A line reading
+`native 0 handed 0` for a body that was compiled says something false, so re-pinning to it would pin a wrong reading:
+the rows exist to show the compiled road did work (their own comment: compiled = interpreted alone would pass with the
+interpreted road doing everything).
+
+What the new road's walk counts for each body, switch on:
+
+| rule (rows) | body | old walk, switch off | new-road walk, switch on |
+|---|---|---|---|
+| ITERATe's shapes (ruleDoorT 9), FORBACk / FORWARd (ruleForT 12), If (ruleIfT 15) | OPERATOr's | native 4 handed 8 | native 4 handed 8 |
+| EXPRESSIOn (ruleExprT 8) | its own | native 8 handed 2 | native 3 handed 7 |
+
+All 44 are walk-line rows. No value row, no stdout or stderr compare, no built / fired row moved in the four fixtures
+(88 compiled-against-interpreted rows green with the switch on).
+
+**Proposed cure, C++, 1 line:** at jitWalkChain's foot, beside its witness, copy its two counters into the two the door
+prints (`gJitOldNative = gJitWalkNative; gJitOldHanded = gJitWalkHanded;`). Switch off nothing is expected to move: the
+door's line is printed for opted rules only, and no row in pop.sh or the jit ladder pins a walk line at 0 (grepped). Switch on: the 36 OPERATOr rows read
+as pinned again; the 8 ruleExprT rows read `native 3 handed 7` and are re-pinned by sentence in the stroke that flips
+the default ("the count is the new road's walk of EXPRESSIOn's own body, which hands over more of it"). The option
+with no C++ is to re-pin all 44 to `native 0 handed 0`; not proposed, for the reason above.
+Directive anchors: none on jitWalkChain or jitterReady (grepped Directives/ and groupDirectives; processCode found
+there as the control).
+
+**Seen on the way, not chased:** the silenced compile of a swapped body prints `nextGroup: ERROR <name> does not contain
+a list` lines (21 for OPERATOr's body, 158 for EXPRESSIOn's) and one JIT DEGRADE line ("a condition with no boolean
+value"); the old walk printed 28 and 7 degrade lines and no nextGroup line. Nobody sees the stream. EXPRESSIOn through
+the door goes from 8 native statements to 3; no speed was measured.
+
+### 2. sentinelT ST-2 (3 rows): opRem's scratch field
+
+**The field** is GroupRules' `tempField`, the one node every arithmetic operator answers in.
+**The fault is a value left behind, and it is not about roads.** opRem (Instruct.rtn:1509) writes tempField only when
+both operands are lawful, then decides whether it produced a value by asking `tempField.data`. Once any arithmetic
+anywhere in the run has written a count or a number there, that test is true for good, and a `%` on operands it cannot
+apply hands back the LAST computation's answer with no refusal, and the statement after it runs. Measured on sentinelT
+with one line added before `stRun();`, the switch off:
+
+| run before `stRead2 = 7 % stBag;` | ST-2 caller read (pinned 222) | statement after (pinned 0) | refused |
+|---|---|---|---|
+| nothing (the fixture as it is) | 222 | 0 | yes |
+| an old-road action: `stK = 3 + 4;` | 7 | 1 | no |
+| an old-road action: `stK = 3 * 4;` | 12 | 1 | no |
+| a newRoad action: `stK = 3 + 4;` | 7 | 1 | no |
+| a newRoad action: `stK = 3 * 4;` | 12 | 1 | no |
+| a top-level statement: `stRead = 3 + 4;` | 7 | 1 | no |
+| an old-road action: `stK = 9 % 4;` | 1 | 1 | no |
+
+So "once any new-road body has done arithmetic" (step 4) was too narrow: any arithmetic does it. The fixture is green
+today because nothing computes before it; pass two's bodies compute, and the warm-up's rule (no arithmetic) was a
+caution around this, not a cure. opDiv, the minus, times and plus operators and the unary minus were cured of the same
+thing at F-144 (SEQ 432, `ownWrite`: a local flag set by the operator's own write this call). opRem was not.
+
+**Proposed cure, C++, 4 lines in opRem:** opDiv's shape. `int wrote = 0;`, braces around the write with `wrote = 1;`,
+and the refusal asks `!wrote`. The compiled road calls this same function (jitEmitRem), so it is cured with it. No
+kant cure exists: the operator is C++. Rows: with the switch on it moves back sentinelT's two ST-2 rows and warmupT's
+ST-2 row; with it off nothing is expected to move (the fleet says at the build). No re-pin expected. A silent one
+closes: `%` on operands it cannot take refuses every time. Directive anchors: none on opRem (same grep).
+
+### 3. The cures side by side
+
+| group | cure | size | moves back | re-pinned by sentence | anchors |
+|---|---|---|---|---|---|
+| the door's walk line | jitWalkChain hands its counts to the door's line | C++, 1 line | 36 (ruleDoorT 9, ruleForT 12, ruleIfT 15) | ruleExprT's 8, at the flip (native 3 handed 7) | none |
+| opRem | its own write decides, as opDiv | C++, 4 lines | 3 (sentinelT ST-2 two, warmupT's ST-2 row) | none | none |
+
+Both can be built and bought with the switch off: neither changes a row there.
+
+### 4. What else must be true to turn it on by default (said, not chased)
+
+- **The seven rows left are the switch's own bookkeeping**, re-pinned in the stroke that flips it: warmupT WU-4 and
+  WU-H7 (their control takes the warm-up out, and pass two then refuses the 23 by name); kgSwapT KS-4 and kgPassTwoT
+  P2-6 (the switch-off siblings: their plain run is no longer plain); termCountT's banked-red md5; baselineTestsNew's
+  exit (0 where 4 is pinned) and the newRoad-refused foot row (9 lines where the bank has 10). BN-4 turns green and
+  leaves the bank (63 becomes 62).
+- **Start-up:** 61 ms off, 89 ms on (`Start(); include(utilities); stop();`, best of 9, step 4). Every run that loads
+  utilities pays the 28 ms.
+- **kantJit with the switch on:** not measured. The kant jitter would be handed chains built by pass-two bodies;
+  step 4 showed those chains are the same bytes, which is likely enough and is not a run.
+- **formsPop, the jit ladder, printPop, decodePop, ddPop and frontier with the switch on:** not run. Step 4 ran only
+  formsPop's two pass-two rows (firstLight's PDF the same bytes).
+- **The fixits that name pass one:** newRoadAfterParserStart is the fault BN-4 pins; with the switch on it reads cured.
+  Whether the fixit retires is a ruling.
+- **A body added to kantGrammar** must be named in kpAll (P2-0 fails until it is); that stays true.
+- **What "on by default" does to the off road:** whether the switch stays as a way back, and whether a row keeps the
+  off road pinned, is not ruled.
