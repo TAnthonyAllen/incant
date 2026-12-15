@@ -6728,7 +6728,7 @@ fi
 #  H7 (the four lines out: the binary at this branch's first commit, 32330c38): RM-1, RM-2 and RM-3 each read [7 1 0].
 #  RM-4 is the anti-vacuity row: a % it CAN apply still computes. RM-5 is the old compiled road (jitter;), pinned as it reads: the
 #  refusal is said, the store reads 0 and the statement after runs -- the compiled road's own reading, the same with no arithmetic
-#  before it; it never read the earlier answer's 12. Intended: 222 0, as interpreted.
+#  before it. Before the cure it read the earlier answer's 12 with no refusal (measured on trunk). Intended: 222 0, as interpreted.
 _roF=$(ip sentinelT)
 _rorun () {  # name  a define line (or empty)  a line before stRun();
     awk -v ex="$2" -v pc="$3" '/^    stRun code=\{/{ if (ex != "") print ex } /^stRun\(\);/{ if (pc != "") print pc } {print}' "$_roF" > "$T/ro.$1.k"

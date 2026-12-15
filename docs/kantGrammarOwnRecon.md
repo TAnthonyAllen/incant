@@ -631,8 +631,10 @@ only its own lines in the .mm. Directive anchors: none on jitWalkChain, jitterRe
   and a top-level `3 + 4`, ST-2 reads 222, the statement after 0, one refusal; RM-4, a `%` it can apply still computes
   (`9 % 4` is 1); RM-5, the old compiled road (`jitter;`), pinned as read.
 - **The compiled road, as asked:** a row reaches it, and it reads something of its own. Under `jitter;` the refusal is
-  said, the store reads 0 and the statement after runs, with or without arithmetic before it. It does not read the
-  earlier answer. Not this stroke's; pinned as read in RM-5 with the intended reading (222, 0) beside it.
+  said, the store reads 0 and the statement after runs, with or without arithmetic before it. The cure reached it: on
+  trunk the same run after a `3 * 4` reads 12 with no refusal, and with nothing before it reads the 0 it reads now.
+  What is left (0 where the interpreter keeps 222, and the statement after running) is the compiled road's own and not
+  this stroke's; pinned as read in RM-5 with the intended reading (222, 0) beside it.
 
 **H7.** Cure 2: at the branch's first commit (cure 1 only, built), the three read 7 and the statement after ran.
 Cure 1: trunk before the stroke, pass two on, reads `native 0 handed 0` (SEQ 887, and again on the trunk rebuild).
