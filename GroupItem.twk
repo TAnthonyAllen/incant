@@ -1342,6 +1342,8 @@ continueHere:
         // guardVerdict checkInput RETURNS the guard's verdict and stores none; a rule with no test below succeeds on it alone (1.2d, SEQ 302)
         // callHereLocal this call's start mark is a local, handed to checkInput, the fire and the failure rewind (1.2e, SEQ 303)
         callHere    = ruleStuff.inputAt();
+        // topUnknownFirst a statement at the top level that starts with an unknown name refuses here, before its match (ruleActions topUnknown, SEQ 891); the first letter keeps every other rule's parse at one compare
+        -% if ( *groupBody->tag == 'S' || *groupBody->tag == 'T' ) callHere = ::topUnknown(this,callHere); %-
         callOK      = checkInput(this,guardPassed,callHere);
         // ownRecord this call's label is minted into its own record -- RuleStuff.label retired in 1.2f (SEQ 306)
         if callOK   oldActive.label = ruleStuff.mintLabel(this);
