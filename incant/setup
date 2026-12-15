@@ -257,7 +257,7 @@ define
     notInNameSet=[^a-zA-Z0-9];
     selection;      // its group contains the current selection
     kantJit=0;      // full monty step 4 (Tony, 2026-12-03): 1, a body marked newRoad is compiled by the kant jitter (incant/kantJitter) when it is first read; 0 as shipped. Set it before utilities loads: utilities includes kantJitter when it is 1
-    kgPassTwo=0;    // kantGrammar on its own grammar, step 4 (Tony, 2026-12-14): 1, kantGrammar's foot includes incant/kantPassTwo, which reads kantGrammar's 23 action bodies again on kantGrammar and puts those chains in the warm-up's place; 0 as shipped. Set it before utilities loads
+    kgPassTwo=1;    // kantGrammar on its own grammar, step 4 (Tony, 2026-12-14): 1, kantGrammar's foot includes incant/kantPassTwo, which reads kantGrammar's 23 action bodies again on kantGrammar and puts those chains in the warm-up's place; 0 as shipped. Set it before utilities loads
     viewer=1;       // show opens what it writes to output.pdf when 1 (SEQ 686); viewer = 0; turns it off
     windows=1;      // 1 by default since 2026-11-23 (Tony; it was 0); INCANT_NOVIEW still sends every form to its PDF, and the fleet sets 2. show decides (Tony, 2026-11-22): 1, a form written window opens in a window, not a PDF; 0, every form goes to its PDF; 2, the window is made and not shown (the fleet)
     stringBUFFER;
