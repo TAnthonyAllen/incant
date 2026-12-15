@@ -1,0 +1,46 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(JitRemRefusedStoresZero);
+define
+    jrBag;
+    jrRead=222;
+    jrAfter=0;
+    jrRem code={
+        jrRead = 7 % jrBag;
+        jrAfter = 1;
+        };
+    jrRun code={
+        jrRem();
+        print "caller read     =" jrRead:;
+        print "statement after =" jrAfter:;
+        };
+    ;
+cerr "ANCHOR jitRemRefusedStoresZero -- a % that opRem refuses, in an action compiled by the old road (jitter;)":;
+fixJitRemRefusedStoresZeroHere = 0;
+jitter;
+jrRun();
+cerr "PIN the lines above (today): the refusal is said; caller read = 0; statement after = 1. Want, as interpreted (take out the jitter; line): caller read = 222; statement after = 0":;
+cerr "SENTINEL jitRemRefusedStoresZero reached the foot":;
+stop();
+
+LANE:  jit
+BLAST: DISJOINT
+OWNER: Clod     (Tony, 2026-12-15: "file the compiled road's % gap (stores 0, next statement runs) as a fixit in your lane")
+SEVERITY: divergence -- the two engines disagree after a refused %; the refusal itself is said and the run exits 4 on both.
+
+jitRemRefusedStoresZero -- interpreted, a % that opRem cannot apply refuses: the caller's field keeps its value (222)
+and the statement after does not run. Compiled by the old road (jitter;), the same refusal is said, but 0 is stored
+into the caller's field and the statement after runs. Found at SEQ 888 (the opRem own-write cure), which cured the
+other half on both roads: before it, a compiled % after earlier arithmetic stored that arithmetic's answer and said no
+refusal. Pinned in the fleet as read: pop.sh, sentinelT RM-5.
+
+NEXT: BEST GUESS -- not a recommendation; nothing below was run.
+  Candidate (read, not measured): jitEmitRem emits a CALL to opRem and unboxes its result. A refusal hands back
+  nothing, the unbox of nothing reads 0, and the emitted body has no test that ends the activation the way the
+  interpreter's statement loop does. Promote it: the IR of jrRem shows the unbox of the call's result with no branch
+  on a null result. Kill it: the IR does branch, and the 0 comes from somewhere else.
+  Open beside it: whether the other operators that emit a call to themselves (the non-scalar ones) read the same
+  after a refusal. One row each would say.
+  Taken: with the jitter; line, caller read = 222 and statement after = 0. Not taken (today): the PIN line.
