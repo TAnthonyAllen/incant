@@ -80,10 +80,11 @@ What Is kantPassTwo Doing
     Pass one is kantGrammar as it loads: its 23 action bodies are read on incant/grammar (the warm-up at its foot builds
     them). Pass two is this file: the working kantGrammar reads each of those 23 bodies again, on itself, and the chain it
     builds is put in the warm-up's place (the bound BlocK takes the new chain's content, then the method testOP).
-    kantGrammar's foot includes this file after the warm-up, when pROPERTIEs' kgPassTwo is 1. It is 0 as shipped.
+    kantGrammar's foot includes this file after the warm-up, when pROPERTIEs' kgPassTwo is 1. It is 1 as shipped (the flip, Tony, 2026-12-15).
 
 kantPassTwo Usage Guide
-    Set kgPassTwo = 1; before utilities loads (utilities includes kantGrammar), as kantJit is set.
+    Pass two is on by default. The way back: kgPassTwo = 0; before utilities loads (utilities includes kantGrammar).
+    pop.sh keeps the off road running: kgSwapT's rows carry that line (OFF, THE WAY BACK).
     On, with this file missing, the include at kantGrammar's foot ends the run: getFile: could not open file, exit 2.
     Set after kantGrammar has loaded, the switch does nothing and nothing says so: it is read once, at that foot.
     A body that does not build in pass two is refused by name, here, and keeps its pass-one chain; the run goes on.

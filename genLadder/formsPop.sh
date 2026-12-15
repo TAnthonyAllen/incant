@@ -1658,14 +1658,16 @@ rm -f "$_enOut"; [ -f "$T/en.keep" ] && mv "$T/en.keep" "$_enOut"
 _enb () { awk -v pg="$1" '/^EN PAGE/{b=$3; next} b==pg' "$T/en.o"; }
 _ens () { _enb "$1" | grep -E '^=== show firstLight (deferred|to)' | sed 's/ *$//; s/=== show firstLight //; s/ ===$//; s/:.*//' | tr '\n' '|'; }
 _ofeq "envT exit / sentinel" "$_enx $(grep -c '^ENVT SENTINEL' "$T/en.e")" "4 1"
+#  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; Tony's ruling c of 2026-12-15 10:19): kgPassTwo ships on, so kantGrammar's foot loads kantPassTwo and the
+#  loaded list holds it, once, in EN-1 and EN-6.
 #  LOOSENED SEQ 726 (Tony, 2026-11-21): EN-1 and EN-6 check MEMBERSHIP, not load order -- each list is sorted before the compare.
 #  The order is the order the files finish loading (only a file's foot writes loadedFiles), which is not the claim; each once is.
-_ofeq "envT EN-1 fileNames:= IN PLACE OF environment's: firstLight from the stash, styles and utilities loaded once each though styles is named twice, unitTests not at all; drawn" "$(_ens files) / $(_enb loaded | awk '/^loaded/{print $2}' | sort | xargs)" "deferred|to IncantForms/PDF/output.pdf| / kantGrammar styles utilities"
+_ofeq "envT EN-1 fileNames:= IN PLACE OF environment's: firstLight from the stash, styles and utilities loaded once each though styles is named twice, unitTests not at all; drawn" "$(_ens files) / $(_enb loaded | awk '/^loaded/{print $2}' | sort | xargs)" "deferred|to IncantForms/PDF/output.pdf| / kantGrammar kantPassTwo styles utilities"
 _ofeq "envT EN-2 showPath derives from environment.root: root . gives the relative path" "$(_enb path | grep '^showPath' | awk '{print $2}')" "IncantForms/PDF/output.pdf"
 _ofeq "envT EN-3 searchNames:= FORMs Utilities: drawn; fileNames not named, so environment's stand and unitTests loads first (deferred)" "$(_ens short)" "deferred|to IncantForms/PDF/output.pdf|"
 _ofeq "envT EN-4 searchNames:= naming noSuchRegistry: refused by name, once, and nothing drawn" "$(grep -c '^REFUSED show -- its search list names noSuchRegistry -- not a registry; nothing drawn' "$T/en.e") $(_enb noreg | grep -c '^=== show firstLight')" "1 0"
 _ofeq "envT EN-5 a request naming only form:= keeps every default: drawn with nothing to load" "$(_ens plain)" "to IncantForms/PDF/output.pdf|"
-_ofeq "envT EN-6 EACH FILE ONCE: after four shows the loaded list holds styles, unitTests and utilities, once each (sorted)" "$(_enb again | awk '/^loaded/{print $2}' | sort | xargs)" "kantGrammar styles unitTests utilities"
+_ofeq "envT EN-6 EACH FILE ONCE: after four shows the loaded list holds styles, unitTests and utilities, once each (sorted)" "$(_enb again | awk '/^loaded/{print $2}' | sort | xargs)" "kantGrammar kantPassTwo styles unitTests utilities"
 _ofeq "envT EN-7 THE DERIVATION IS REAL: root elsewhere gives elsewhere/IncantForms/PDF/output.pdf; root . back gives the relative path" "$(_enb root | awk '/^showPath/{print $2}' | xargs)" "elsewhere/IncantForms/PDF/output.pdf IncantForms/PDF/output.pdf"
 
 echo "-- the search list holds each registry once (searchOnceT, cheatShow)."
@@ -2373,7 +2375,9 @@ echo "-- kantGrammar on its own grammar, step 4: a show with pass two switched o
 #  none: its 39 names are all form bodies), so "own" below cannot pass on a run that measured pass one.
 _p2Own () { grep -cE '^NEWROADCALL (EXPRESSIOn|makeInstruct|makePrint|XPRESs|INVOKEr|BLOCk|STARt)$' "$1" | sed 's/^[1-9][0-9]*$/some/'; }
 _mgRun montyNewT
-_ofeq "montyPassTwoT the switch-off sibling, montyNewT: kantGrammar's own bodies named by the witness" "$(_p2Own "$T/mg.e")" "0"
+#  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; ruling c): kgPassTwo ships on, so montyNewT is no longer a switch-off sibling and its witness names
+#  kantGrammar's own bodies too: 0 -> some. The switch-off reading lives in pop.sh (kgSwapT OFF, THE WAY BACK: 0 of the 23).
+_ofeq "montyPassTwoT montyNewT, the default (pass two on since the flip): kantGrammar's own bodies named by the witness" "$(_p2Own "$T/mg.e")" "some"
 _mgRun montyPassTwoT
 _ofeq "montyPassTwoT show(firstLight) with pass two on: exit / sentinel / stderr noise / drawFill, drawBorder, drawImage calls / kantGrammar's own bodies ran from new-road chains / the PDF = montyNewT's, byte for byte" "$_mgx $_mgSent $_mgNoise / $_mgCounts / $(_p2Own "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "0 1 0 / 16 16 16 / some / same"
 _mgRun montyPassTwoStartT
@@ -2410,20 +2414,25 @@ else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exact
 _ofeq "montyJitT each of the thirty-nine carries the KanT mark after the show / bodies whose compiled function ran no statement" "$(grep -c '^MJ BODY [A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') / $(grep '^MJ BODY ' "$T/mj.e" | awk '$7 + 0 < 1' | wc -l | tr -d ' ')" "39 / 0"
 #  re-pinned by sentence, group 11 (SEQ 853): showPathRoot is marked, compiled, and its name begins with show, so the count this row reads is nine
 _ofeq "montyJitT the nine show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none)" "$(grep -c '^MJ BODY show[A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') $(grep -c 'does not contain a list\|nothing to call' "$T/mj.e" | tr -d ' ')" "9 0"
-_ofeq "montyJitT no compiled body went through the chain walk (new-road reader calls witnessed)" "$(grep -c '^NEWROADCALL ' "$T/mj.e" | tr -d ' ')" "0"
+#  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; Tony's ruling c of 2026-12-15 10:19): the witness line is printed by the new-road reader, and with
+#  kgPassTwo on kantGrammar's own bodies go through it. So the pin is "more than 0" (chanT's shape), not an exact count -- and, beside it, the
+#  claim the row was written for, sharper: no line names a body the kant jitter compiled.
+_mjOwn () { _mjo=$(grep -c '^NEWROADCALL ' "$1" | tr -d ' '); [ "$_mjo" -gt 0 ] && echo "more than 0" || echo 0; }
+_mjForm () { grep '^NEWROADCALL ' "$1" | awk '{print $2}' | sort -u | grep -c -x -F "$(echo $2 | tr ' ' '\n')" | tr -d ' '; }
+_ofeq "montyJitT no compiled body went through the chain walk: witness lines naming one of the thirty-nine / witness lines at all (kantGrammar's own bodies)" "$(_mjForm "$T/mj.e" "$_mjWant") / $(_mjOwn "$T/mj.e")" "0 / more than 0"
 _mgRun montyJitStartT; cp "$T/mg.e" "$T/mjs.e"
 cp "$T/mg.o" "$T/mjs.o"
 _ofeq "montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on" "$_mgx $_mgSent $(grep -vc '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0 1 0"
 _ofeq "montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
 _ofeq "montyJitStartT thirty-six carry the KanT mark after the show: the thirty-nine less the bootstrap three" "$(grep '^MJS [A-Za-z]* compiled 1' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
 _ofeq "montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape)" "$(grep '^MJS [A-Za-z]* compiled 0' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "show showCheckFiles showLoadFiles"
-_ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk (witness lines)" "$(grep -c '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0"
+_ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the thirty-nine / witness lines at all" "$(_mjForm "$T/mjs.e" "$_mjWant") / $(_mjOwn "$T/mjs.e")" "0 / more than 0"
 #  group 7c with the door on: a show done twice, so showNow is built and handed to the jitter too. All twenty-six compile.
 _mgRun montyJitTwiceT; cp "$T/mg.e" "$T/mj2.e"
 _ofeq "montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte" "$_mgx $_mgSent $(grep -vc '^MJ \|^=== compileIR: kw_[A-Za-z]* COMPILED\|^NEWROADCALL ' "$T/mj2.e" | tr -d ' ') / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "0 1 0 / same"
 if [ "$(grep -c '^=== compileIR: kw_showNow COMPILED' "$T/mj2.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitTwiceT showNow WAS NOT COMPILED (no compileIR line for it): this run measured the door switched off, or a show that never reached showNow"; fail=1
 else _ofeq "montyJitTwiceT all forty marked bodies compile, by name: montyJitT's thirty-nine and showNow / none refused by the door" "$(_mjNames "$T/mj2.e")" "$(echo $_mjWant showNow | tr ' ' '\n' | sort | xargs)"; fi
-_ofeq "montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / no compiled body went through the chain walk (witness lines) / compiles refused" "$(grep '^MJ BODY showFinish \|^MJ BODY showNow ' "$T/mj2.e" | awk '{printf "%s %s %s ", $3, $5, ($7 + 0 > 0) ? "ran" : "NEVER"}')/ $(grep -c '^NEWROADCALL ' "$T/mj2.e" | tr -d ' ') / $(grep -c 'REFUSED' "$T/mj2.e" | tr -d ' ')" "showFinish 1 ran showNow 1 ran / 0 / 0"
+_ofeq "montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / witness lines naming a compiled body, witness lines at all / compiles refused" "$(grep '^MJ BODY showFinish \|^MJ BODY showNow ' "$T/mj2.e" | awk '{printf "%s %s %s ", $3, $5, ($7 + 0 > 0) ? "ran" : "NEVER"}')/ $(_mjForm "$T/mj2.e" "$_mjWant showNow") $(_mjOwn "$T/mj2.e") / $(grep -c 'REFUSED' "$T/mj2.e" | tr -d ' ')" "showFinish 1 ran showNow 1 ran / 0 more than 0 / 0"
 _mgRun jitDoorNoJitterT
 _ofeq "jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written" "$_mgx $(grep -c '^MONTY SENTINEL' "$T/mg.o" | tr -d ' ') / $(grep -c '^REFUSED show -- is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled' "$T/mg.e" | tr -d ' ') / $(grep -c 'compileIR' "$T/mg.e" | tr -d ' ') / $_mgPdf" "4 1 / 1 / 0 / none"
 INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip jitDoorPrintT)" > "$T/jp.o" 2> "$T/jp.e"; _jpx=$?

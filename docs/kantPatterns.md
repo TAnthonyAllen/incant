@@ -189,11 +189,13 @@ defined cannot be found, look for a missing `;` on the line above it. Measured: 
 nothing says so.** A silent one (Tony, 2026-12-14).
 
     Start();
-    kgPassTwo = 1;          the switch first
+    kgPassTwo = 0;          the switch first
     include(utilities);     utilities includes kantGrammar, whose foot reads the switch
 
-`kgPassTwo` (pass two of kantGrammar on its own grammar) is read once, by one line at `incant/kantGrammar`'s foot. Written
-after `include(utilities);` it is 1 and pass two never ran: no refusal, no word, exit 0. `kantJit` loads its jitter the
+`kgPassTwo` (pass two of kantGrammar on its own grammar) is read once, by one line at `incant/kantGrammar`'s foot. It ships
+as 1 since the flip (Tony, 2026-12-15), so pass two runs unless you say otherwise, and `kgPassTwo = 0;` is the way back.
+Written after `include(utilities);` the 0 is too late: the field reads 0 and pass two has already run: no refusal, no
+word, exit 0. `kantJit` loads its jitter the
 same way, from one line in `incant/utilities`, but a marked body read later with the jitter not loaded refuses by name;
 `kgPassTwo` has no such later door. To see which you got: `loadedFiles["kantPassTwo"]` holds the file's mark when it ran.
 With the switch on and the file missing, the include ends the run at exit 2 by the engine's could-not-open line (ruled as
