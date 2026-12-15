@@ -214,3 +214,14 @@ An unknown name WRITTEN at the top level is a different and common thing: 80 pla
 3. **Before `Start()`**: it is named already but exits 0. Should it exit 4 like other refusals?
 
 **For Clay, the warning:** Clod's lean is no automatic warning. It would cry wolf 76 times and catch nothing in today's tree; nameLint by hand stays the tool. It can't show what the warning would catch while someone is typing, which is where `currrentField` happened.
+
+## The unknown name refuses: built on a branch (SEQ 891, 2026-12-15; `unknown-name`, not bought)
+
+Tony ruled all three as Clod leaned (2026-12-15 15:59), and Clay closed the warning: none. The seat is `topUnknown` (ruleActions.rtn), asked by `parse()` and `parseRule` where a StatemenT or a TOPSTATEMENt starts, before anything is matched or run. The words: `REFUSED zzNever -- an unknown name at the top level: nothing of that name is defined, and this statement does not write it; the statement is not run [line N]`.
+
+- **Alone on its line**, the statement ends at the line's end, so the next line is read as its own: that is what stops the swallowing. **With more on its line**, it is refused whole, through its `;`.
+- **A write** is an operator `incant/setup` marks `assignTier`, or `++` / `--`, right after the name. **A name with `( )`** keeps the call's own words.
+- **Not asked** of a statement a block or a top-level `if` holds: `if kn; zzArm;` is silent, as before.
+- **A misspelled define over an ACTION still ends ABANDONED, exit 3**, as before: `defne` is now refused by name first, then `foo code={` cannot be read as a statement.
+- **The fleet, run before any row was touched:** exactly the nine jitterOff rows moved. 720 tracked files run on both binaries: four placeholder templates go from exit 0 to 4 or print the refusal, and four files with no `Start()` go from 0 to 4 (showFinish, showStage, dirHeadSample, WorkingOn/docs).
+- **Seen, as on trunk, not touched:** a PUSHED `zzNever();` says nothing (typed or driven it refuses); a KNOWN name that is no method, before `Start()`, is still named at exit 0.
