@@ -6,7 +6,7 @@
 register(dESCRIPTIONs);
 define
     treeExample="An example of two trees. A tree is defined by the tree attribute that sets its source. A tree must have one member that defines a branch that serves as template for its branches. The branch template must hava a leaf attribute that marks the branch as expandable. Some component of the branch template must have an expandTree attribute which provides the method to expand or contract the branch. Each branch should have an indent with an initial width as its first member and may have an expander member that works as described in the description of the left tree below. If there is an expander, it should have the expandTree attribute. Finally, a branch must have a member named entry to display the contents of the branch.";
-    leftTree="Note the expander block in the left tree. It gets its value set whenever its branch is created, expanded or contracted. Two entries in the templates registry, expandable and expanded, contain the values that get displayed in the expander. In this example, the values are + and - but they could just as easily be icons or images.";
+    leftTree="Note the expander block in the left tree. It gets its value set whenever its branch is created, expanded or contracted. Two fields, expand and collapse, contain the values that get displayed in the expander. In this example, the values are + and - but they could just as easily be icons or images.";
     rightTree="The right tree does not have an expander and there is no indication that a branch is expandable. Collapsibility is obvious from indentation, however, you only find out if a branch is expandable by clicking on it. Because the expandTree action is associated with the entry rather than an expander, you cannot specify another action on the entry (only the first action specified will be found). Is this true? Attribute actions fire left to right";
     ;
 register(forest);
@@ -30,8 +30,8 @@ define
     ;
 register(pROPERTIEs);
 define
-    expandable="+";
-    expanded="-";
+    expand="+";
+    collapse="-";
     ;
 register(FORMs);
 define
@@ -44,21 +44,261 @@ define
             left tree=glen font=normal fontSize=14 rounded
                 leftBranch border=off across height=18 leaf
                     indent width=1;
-                    expander label width=10 expandTree;
-                    entry label showTag;
+                    expander width=10 expandTree;
+                    entry showTag;
             right tree=glen rounded
                 rightBranch border=off across height=18 leaf
                     indent width=1;
-                    entry label expandTree;
+                    entry expandTree;
         help describe=treeExample rounded height=100 pad font=normal fill=lightGreen;
     ;
+
+/********************************************************************************
+    Command-line tree trial (Chati, 2026-12-15). The window above is still
+    the old example. Each print rebuilds an ordinary list for a future pour.
+    A row's value is its label. Its tag names the view and the path of member
+    positions from glen. For example leftRows_1_1 is hard's first child, oaks.
+    These keys assume the order of glen itself stays fixed.
+
+    treeOpen holds one attribute per open branch. Only the visible rows are
+    cleared on a new walk, so closing hard remembers whether oaks was open.
+    Give the commands a row from the latest print, as a click would do.
+    The dot marks a terminal row in this trace.
+********************************************************************************/
+define
+    leftRows;
+    rightRows;
+    treeOpen;
+    treeRows;
+    treeKey;
+    treeDepth=0;
+    expandBranch code={
+        if argument["terminal"];    return;
+        ebKey = string $argument.taG$;
+        if treeOpen[ebKey];    return;
+        ebMark := new(ebKey);
+        treeOpen +% *ebMark;
+        };
+    collapseBranch code={
+        cbKey = string $argument.taG$;
+        cbMark := new(cbKey);
+        treeOpen -% *cbMark;
+        };
+    // Save the path and child count locally at each level of the walk.
+    treeWalk code={
+        twKey = string $treeKey$;
+        twRow := new(twKey);
+        *twRow = string $argument.taG$;
+        twDepth := new("depth");
+        *twDepth = treeDepth;
+        *twRow +% *twDepth;
+        twKids = argument.hasMemberS;
+        twMark := new("mark");
+        *twMark = ".";
+        twOpen = 0;
+        if twKids == 0;    *twRow +% new("terminal");
+        if twKids == 1;
+            *twMark = "+";
+            if treeOpen[twKey];
+                twOpen = 1;
+                *twMark = "-";
+        *twRow +% *twMark;
+        *treeRows +/ *twRow;
+        if twOpen == 0;    return;
+        treeDepth += 1;
+        twIndex = 0;
+        for grup in argument; members
+            twIndex += 1;
+            treeKey = string $twKey "_" twIndex$;
+            treeWalk(*grup);
+        treeDepth -= 1;
+        };
+    // Rebuild just the requested list. Leave forest.glen untouched.
+    treeSource code={
+        treeRows := argument;
+        clear(argument);
+        treeDepth = 0;
+        treeKey = string $argument.taG$;
+        treeWalk(forest.glen);
+        };
+    printTree code={
+        treeSource(argument);
+        cout argument.taG:;
+        for grup in argument; members
+            ptIndent = string $"|"$;
+            ptDepth = *grup["depth"];
+            while ptDepth > 0;
+                ptIndent = string $ptIndent "---"$;
+                ptDepth -= 1;
+            ptMark = string $*grup["mark"]$;
+            ptName = string $*grup$;
+            cout ptIndent ptMark ptName:;
+        };
+    ;
+
+// Open glen and hard. The other view should still show just glen.
+printTree(leftRows);
+expandBranch(leftRows["leftRows"]);
+printTree(leftRows);
+expandBranch(leftRows["leftRows_1"]);
+printTree(leftRows);
+printTree(rightRows);
+
+// Close and reopen hard. Both pin and broad leaf should reappear.
+expandBranch(leftRows["leftRows_1_1"]);
+printTree(leftRows);
+collapseBranch(leftRows["leftRows_1"]);
+printTree(leftRows);
+expandBranch(leftRows["leftRows_1"]);
+printTree(leftRows);
+printTree(rightRows);
+
+// Open soft on the right. Trying to open pine should change nothing.
+expandBranch(rightRows["rightRows"]);
+printTree(rightRows);
+expandBranch(rightRows["rightRows_2"]);
+printTree(rightRows);
+expandBranch(rightRows["rightRows_2_1"]);
+printTree(rightRows);
+
+// Close the left root. The right should still show seven rows.
+collapseBranch(leftRows["leftRows"]);
+printTree(leftRows);
+printTree(rightRows);
+cout "End of treeExample commands":;
 
 bail();
 
 There are unexplained commands buried in the treeExample
-    expander
-    expandTree
-    indentIncrement (probably needs renaming); presumably used in expander
-    indent; we may be able to use the indent shortcut that PrinT uses???
-    label (it may have been used to treat forest tags as data; not needed)
-    tree and leaf are attributes that were defined in the templates file in the old XML directory replaced by IncantForms
+    expander (intended to be either expand or collapse, which should have actions that do what they say they do)
+    expandTree intended to trigger call to expand or collapse
+    indent gets incremented on expand and decremented on collapse and how that works needs to be figured out; we may be able to use space=indent instead of the indent members under leftBranch and rightBranch
+    tree and leaf were actions triggered in C++ by old GUI. We need to figure out if we need them and what they do if we do
+
+
+CHATI, 2026-12-16
+TWO TREES, ONE GLEN. Can ordinary kant and pour do the job?
+
+1. Source -> query -> pour. The command-line part works.
+
+   forest.glen is the source. The action still called treeSource above is
+   our first query. It emits the root and descends only through open nodes.
+   A closed branch stays visible so you can open it. printTree reads the
+   resulting list. Next, let pour read that very same list.
+
+   leftRows and rightRows share glen. Their keys start with the view name
+   and continue with member positions, so opening hard on the left leaves
+   the right alone. Positions assume glen keeps its order. treeOpen keeps
+   the keys even when rows disappear. Reopen hard and oaks is still open.
+   Where should that state live if we open two copies of the window?
+
+   HOW MUCH OF SOURCE -> QUERY -> POUR DO WE HAVE?
+
+   There is already a query in kant. See incant/query, incant/pop/queryT
+   and IncantForms/WorkingOn/queryFirst. A request holds query:= and
+   source:= separately. For example, adapting the names in queryT:
+
+       blue isQuery kind="blue";
+       request query:=blue source:=QuerySrc;
+
+   runQuery checks the source's immediate members. A bare term asks for
+   a child of that name, a valued term for an equal value. All terms must
+   match. Each result member shares the matching field's body. That gives
+   us whole matches. Asking for kind does not ask for just the kind column.
+
+   treeSource is an action we wrote, not a call to runQuery. It knows when
+   to descend, and supplies depth, mark and a key for each visible row.
+   A flat test for "open" would lose the closed branches we need to click.
+   Can this walk and runQuery both hand their results to the same pour?
+
+   Try the join between the pieces first. Give a written row template a
+   runQuery result. Check several matches, then none. pourCount counts
+   members and pourStamp visits them again. Today's pour rejects an empty
+   registry and leaves the template. What should a valid query returning
+   no rows display? Can a result also be the source of a second query?
+
+   WHY DANCE IS NEXT (after tree)
+
+   Suppose I want Name, Artist and Plays, in that order, for one artist.
+   Which tracks qualify and which fields come back are separate questions.
+   IncantForms/WorkingOn/delimitedData still makes the reader decide which
+   columns to keep with SKIp. Could we ask for column names once and let
+   the reader work out their positions from the header of Tests/Dance.txt?
+   It still has to scan separators. It need only build the values we use.
+   Check empty cells and the missing final Location column.
+
+   If the same playlist lived in MongoDB, the database could select tracks
+   and return those columns. Could the customer make the same request and
+   use the same row template either way? Who decides which parts the source
+   can do and which parts kant must finish? The November notes below stop()
+   in delimitedData and docs/sourcePourRecon.md put some of that work in
+   pour. Does naming the query separately help us decide where it belongs?
+
+   For a large source, can we ask for the next result without first building
+   the lot? A reader reusing one record and a result sharing its body raise
+   a lifetime question. What keeps the previous row intact when the next
+   record is read? How do we resize without advancing the reader? These are
+   questions for the design. For tree we already have two concrete lists.
+
+2. Try Haps's shorthand before tackling layout.
+
+   Sketch with the merge settings left out:
+
+       leaf border=off across height=18;
+
+       leftBranch leaf
+           indent;
+           expander;
+           entry;
+       rightBranch leaf
+           indent;
+           entry;
+
+   Set mergeOn on leaf and on each receiving branch before adding leaf.
+   Kant's merge contributes the attributes inside leaf and leaves leaf
+   itself out. Dump both definitions BEFORE setFrame. Do we see border,
+   across and height directly on each branch? What is the shortest way
+   to arrange that in a define? Try an explicit height=20 as well. Does
+   the order matter? With no leaf left, the click must find its row
+   through the pour. It cannot rely on the old GUI's leaf marker.
+
+3. Pour into two fixed holders, one embedded form apiece.
+
+   Give each form a down="*" field with one written branch template and
+   pour its own query result into it. Start with entry alone. Does {each}
+   give the label, including "broad leaf"? Can a cell read the row's mark
+   and can its indent width vary with depth? Try depth times 10. Reserve
+   the left expander's width even when a terminal row has a blank mark.
+   The dot in printTree is only for the trace. The right has no expander.
+
+   Compare the display with printTree. With no gaps, opening glen gives
+   four rows needing 72 units. Opening hard gives six needing 108. The
+   holder stays put. Check the branch height seen by pourPlan against
+   the height actually laid out. If the merge worked at definition time,
+   pourPlan should already see 18. A height supplied by style:= is a
+   separate timing question since mergeStyles currently follows fitHeight.
+
+4. Wire the clicks to the commands already tried above.
+
+   First trace the hit cell, the row's each and its key. Open hard, then
+   click soft after it has moved. Do we still get the right branch?
+
+       Left expander   Call expandBranch or collapseBranch on that row.
+       Left entry      Show the source member and leave the tree alone.
+       Right entry     Same toggle as the left expander, for this view.
+
+   A terminal row has nothing to toggle. After a change, rerun just that
+   query. When is it safe to replace the old rows and request layout once
+   the click has finished? Resizing alone should leave both queries alone.
+
+5. How much needs laying out again?
+
+   First run setFrame on treeExample as a whole. Then try laying out only
+   the changed form in its existing holder. Can we replace the old instance
+   while keeping its frame, inherited look and route back to the host?
+   Compare the picture and the next click with the whole-window run.
+   Check the other tree and resize the window with both trees open.
+
+   Leave scrolling for IncantForms/Windows/scroll. If we hit a limit in
+   source, pour or layout, keep the smallest failing example for Clay
+   and Clod. No new tree machinery assumed.

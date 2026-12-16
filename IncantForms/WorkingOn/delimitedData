@@ -24,7 +24,7 @@ registry(TESTing);
 define
     comma=",";
     currentField;
-    dataDelimiter=[,\n];
+    dataDelimiter=[\t \n];
     dataFile;
     fieldList one two SKIp some SKIp SKIp more;
     fieldCount=4;
