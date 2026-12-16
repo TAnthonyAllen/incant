@@ -1,0 +1,53 @@
+Start();
+windows = 2;
+include(styles);
+include(utilities);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs;
+define
+    slForm window x=10 y=10 width=300 height=200 down
+        zqA="one" height=50;
+        zqB="two" height=50;
+    ;
+register(FormNamedLikeEngineField);
+define
+    feAt form:=slForm px=100 py=70;
+    ;
+search FormNamedLikeEngineField FORMs cOLOr fONTs sTYLEs Utilities;
+cerr "ANCHOR formNamedLikeEngineField -- a form named slForm, shown and clicked once":;
+show(slForm);
+cerr "PIN slForm was shown; now the click":;
+fixFormNamedLikeEngineFieldHere = 0;
+windowClick(feAt);
+cerr "PIN the click returned (wanted; read 2026-12-16: the run hangs before this, no message)":;
+cerr "SENTINEL formNamedLikeEngineField reached the foot":;
+stop();
+
+ALARM: 5
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (filed by Tony's word, 2026-12-16; found at SEQ 896)
+SEVERITY: wrong -- a form with an unlucky name hangs its window at the first click, and nothing says why.
+
+formNamedLikeEngineField -- setFrame's helpers keep working fields in Utilities, and one in setLook is called slForm
+(slForm := *slReq["form"]; incant/utilities). A form of that name, shown in a window and clicked, never comes back.
+CONTROL (measured 2026-12-16): the same file with slForm respelled zqForm selects zqB and reaches the sentinel.
+CORRECTED: it was first reported as ending the run at exit 0. That was the probe's mistake (it printed another command's
+status). The run hangs: killed by an alarm three times out of three, one processor busy, memory not growing.
+MEASURED, by sampling the hang: the click's new layout (windowClickAt, windowRelay, windowLayout) is in a for, in forWalk's
+loop that follows a holder to what it holds (Instruct.rtn, GroupRules.mm:3752), going round and round. So some field
+there holds itself, directly or in a ring.
+READ, NOT MEASURED: that field is the form. setLook's := lands on the form instead of on a working field of its own, and
+the form it is handed is that same form.
+A SECOND FACE (measured once): shown after another form, slForm puts that other form in the window, and the click refuses
+because no window holds slForm.
+Kin: popupAttrBindsAction, where a define's name finds an entry of Utilities. Other working names are likely the same; only
+slForm was run.
+
+NEXT: BEST GUESS -- not a recommendation.
+  (a) the working names in an action resolve to the action's own fields before any registry on the search list (grade: not
+      tried; it is wider than forms; killed if an action is meant to write a searched field by its bare name, which many do).
+  (b) define refuses a form whose name is one of the engine's working names (grade: not tried; needs the list of names).
+  Beside either: forWalk could refuse a holder that leads back to itself, by name, instead of going round (grade: likely,
+  it cures the hang and not the wrong form).
+  Taken: both PIN lines and the SENTINEL print. Not taken (today): a hang after the first PIN; run it under an alarm.

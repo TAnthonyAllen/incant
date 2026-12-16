@@ -53,6 +53,10 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
     Instructions parked
 *******************************************************************************/
 MOVED TO GO ORDERS (incant++) 2026-12-16 15:02, Tony approved 15:02: GO 1, SETFRAME SPEC IN / INSTANCE OUT, READ-ONLY.
+FOR THE SILENT ONES CENSUS LINE (Clay, 2026-12-16 16:00; Chati's find, measured in SEQ 896): matching = runQuery(...)
+   with an empty result keeps the old members (79 stays 79). Clay's lean: a defect; zero rows is an answer. For a kant
+   morning: Clod measures which assignments treat an empty list as nothing (=, :=, the per-kind ones) and what moves if
+   an empty list empties the receiver; Tony rules after. Not ruled, not built.
 
 MOVED TO GO ORDERS (incant++) 2026-12-12 11:10, Tony approved 11:09: THE COLLECTOR (KE-5), A READ-ONLY RE-LOOK.
    Tony, 11:07: kant's morning items (the non-zero exit's stroke 2, kantGrammar's step 2, lastREF's step 2) move

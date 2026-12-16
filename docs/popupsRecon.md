@@ -232,6 +232,9 @@ the whole form redraws; (c) a description cell whose entry does not exist yet: B
 line ("made dESCRIPTIONs entry <name>"); (d) finding 4's read-only list stands, a pour inside a poured row is read-only
 until measured, and a rename is not a write-back (a separate operation, later); (e) split into B1 and B2.
 
+**REVERSED IN PART (Tony, 2026-12-16, not built yet): a poured row is known by its RECORD.** Selection and the return address will
+hold the record; names stay for messages (docs/setFrameInstanceRecon.md section 9). What follows is as built, with names.
+
 **B1 BUILT (SEQ 773, 2026-11-24): the return address.** At every layout a poured row and each cell that shows something
 carry `pourSource`, `pourEntry` (names) and `pourMember`, or `pourReadOnly` and why, on the copy. A written row's cells are
 read by their text as written; a derived row is told as it is built and now carries `each`, as a written row does.

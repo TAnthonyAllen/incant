@@ -1,11 +1,11 @@
 # setFrame: spec in, instance out (the look, and a design to rule on)
 
-SEQ 896, topic forms, 2026-12-16. Read-only: nothing is built. Trunk at seal 615 (f27bf30e). Language: kant unless a line
+SEQ 896, topic forms, 2026-12-16. **RULED the same day (Tony): all five points as leaned; see section 9.** Read-only: nothing is built. Trunk at seal 615 (f27bf30e). Language: kant unless a line
 says tok or C++. "Measured" means run today on that binary; "read" means read in the source only.
 
 **In short.** The design holds up, and it removes the popup crash by construction. The whole change is smaller than it
-sounds: most of setFrame stays. Three faults found on the way are cured by the ORDER, not by the link. Five points need
-Tony (the last section).
+sounds: most of setFrame stays. Three faults found on the way are cured by the ORDER, not by the link. The five points
+Tony ruled are in the last section.
 
 ## 1. Who calls setFrame, and when
 
@@ -78,7 +78,7 @@ popup would still open the last form written.
 1. **A click on one poured row outlines every row.** Four rows, a click on the third: all four outlined; with no click, none. The selection is put on the template BEFORE frameMembers repeats it. No fleet row pins it.
 2. **height=fit does not see a height that comes from a style.** Four rows of 18: written on the row, the form takes 72; by `style:=`, it takes the cap, 792, and says the member names no height. The rows themselves come out 18 either way. Chati predicted this.
 3. **A hidden field still takes a click.** A field with `isHiddeN` and a written width and height was selected by a click meant for the field drawn there.
-4. **A form named like one of the engine's working fields ends the run at its first click**, exit 0, no message. `slForm` does it; the same form under another name is fine. Same family as the popup binding; not traced further.
+4. **A form named like one of the engine's working fields hangs at its first click**, no message. `slForm` does it; the same form under another name is fine. Same family as the popup binding. Fixit formNamedLikeEngineField. (Corrected the same day: first written as "ends the run, exit 0", a probe's mistake.)
 5. **An empty pour refuses and leaves the template row showing.** The playlist: 155 rows built, 116 of them past a 700-point form; emptied, 1 row.
 
 1 and 2 are cured by the order in section 6b. 3, 4 and 5 are not.
@@ -161,9 +161,9 @@ Add two: a click on row 3 outlines row 3 only; popupOffscreenStall reaches its e
 
 Each stands alone and can stop there.
 
-## 9. For Tony
-1. **The instance as in 6a?** My lean: yes.
-2. **An empty pour: zero rows, or the refusal it gives now?** My lean, and Clay's: zero rows, quietly. A pour that holds no registry still refuses.
-3. **A row known by its record, not its name?** It changes the 2026-11-24 ruling that a return address holds names. My lean: yes; without it playlist rows cannot be told apart.
-4. **View state on the window's request?** My lean: yes.
-5. **Should a hidden field take a click?** My lean: no. One line in the hit test; it could go as a gap filler.
+## 9. RULED (Tony, 2026-12-16: "Setframe design ruled, all five your way")
+1. **The instance as in 6a:** yes.
+2. **An empty pour is zero rows, quietly.** A pour that holds no registry still refuses.
+3. **A poured row is known by its record.** Selection and the return address hold the record; names stay for messages. This reverses the 2026-11-24 ruling that a return address holds names.
+4. **viewState goes on the window's request.**
+5. **A hidden field takes no click.** A gap filler: the hit test. Not built.
