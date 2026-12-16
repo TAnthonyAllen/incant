@@ -1,0 +1,160 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(BareAccessorT);
+define
+    baReq owner source result rule;
+    baList="x" red=4
+        kaOne=1
+            kaDeep=7;
+        kbTwo=2;
+    baEcho code={ return argument; };
+    baRule isRule NumbeR code={ print "rule's action" taG listLengtH:; return *actionLabel; };
+    baBind code={
+        baH := argument =< "builtinActoR";
+        baC := *baH =< "CodE";
+        baB := *baH =< "BlocK";
+        baReq.owner  := *baC;
+        baReq.source := *baC;
+        baReq.rule   := KantGrammar["STARt"];
+        baOk = 0;
+        if compileIn(baReq);
+            baOk = 1;
+            baNew = baReq.result;
+            *baB = *baNew;
+            *baB.methoD = "testOP";
+        cerr "BA RULE REBUILT" baOk:;
+        };
+    baFireO code={ baRule("42"); print "after the rule" taG:; };
+    baFireN newRoad code={ baRule("42"); print "after the rule" taG:; };
+    baReadO code={
+        print "reads" taG texT listLengtH datA isMembeR noPrinT:;
+        baX = listLengtH;
+        baY = listLengtH + 1;
+        baZ = hasTraitS + hasMemberS;
+        print "stored" baX "plus" baY "summed" baZ:;
+        if hasTraitS;       print "hasTraitS is true":;
+        if datA != 0;       print "datA is not 0":;
+        print "as an argument" baEcho(taG) "as a subscript" argument[listLengtH]:;
+        print "after a call" baEcho(baX) taG:;
+        noPrinT = 1;
+        print "written" argument.noPrinT:;
+        noPrinT = 0;
+        baW = -listLengtH;
+        print "after a prefix" baW:;
+        };
+    baReadN newRoad code={
+        print "reads" taG texT listLengtH datA isMembeR noPrinT:;
+        baX = listLengtH;
+        baY = listLengtH + 1;
+        baZ = hasTraitS + hasMemberS;
+        print "stored" baX "plus" baY "summed" baZ:;
+        if hasTraitS;       print "hasTraitS is true":;
+        if datA != 0;       print "datA is not 0":;
+        print "as an argument" baEcho(taG) "as a subscript" argument[listLengtH]:;
+        print "after a call" baEcho(baX) taG:;
+        noPrinT = 1;
+        print "written" argument.noPrinT:;
+        noPrinT = 0;
+        baW = -listLengtH;
+        print "after a prefix" baW:;
+        };
+    baWalkO code={
+        for g in argument;
+            print "all" taG:;
+        for g in argument; members
+            print "members" taG:;
+        for g in argument; attributes
+            print "attributes" taG:;
+        for g in <- argument;
+            print "back" taG:;
+        print "after the loops" taG:;
+        for g in argument;
+            for gg in g;
+                print "inner" taG:;
+            print "outer" taG:;
+        for g in argument;
+            if taG == "kaOne";  break;
+        print "after a break" taG:;
+        for g in argument;
+            baEcho(baList);
+            print "after a call in a loop" taG:;
+        iterate c on argument;
+        while ++c;
+            print "iterate" taG:;
+        };
+    baWalkN newRoad code={
+        for g in argument;
+            print "all" taG:;
+        for members g in argument;
+            print "members" taG:;
+        for attributes g in argument;
+            print "attributes" taG:;
+        for g in <- argument;
+            print "back" taG:;
+        print "after the loops" taG:;
+        for g in argument;
+            for gg in g;
+                print "inner" taG:;
+            print "outer" taG:;
+        for g in argument;
+            if taG == "kaOne";  break;
+        print "after a break" taG:;
+        for g in argument;
+            baEcho(baList);
+            print "after a call in a loop" taG:;
+        iterate c on argument;
+        while ++c;
+            print "iterate" taG:;
+        };
+    ;
+search BareAccessorT;
+print "BA OLD":;
+baReadO(baList);
+baWalkO(baList);
+baFireO(baList);
+print "BA NEW":;
+baReadN(baList);
+baWalkN(baList);
+baBind(baRule);
+baFireN(baList);
+print "BA COMPILED":;
+kwCompile(baReadN);
+kwCompile(baWalkN);
+kwCompile(baFireN);
+baReadN(baList);
+baWalkN(baList);
+baFireN(baList);
+print "BA END":;
+lastRefOf("foot");
+cerr "BAREACCESSORT SENTINEL":;
+stop();
+
+bareAccessorT -- lastREF step 2 (Tony's rulings of 2026-12-10; Clay's GO 1 of 2026-12-16 09:01; SEQ 892): ON THE NEW ROAD A
+BARE ACCESSOR READS lastREF'S FIELD, as on the old road. Before, taG read 1 and listLengtH 5: the accessor's own number.
+The same body is written twice, O on the old road and N marked newRoad; the rule's body is built a second time on kantGrammar
+by baBind. pop.sh compares the three blocks line by line (BA OLD, BA NEW, BA COMPILED) and reads the lines named below by value.
+
+  reads, stored, plus, summed, true   in an action called with baList: the argument's
+  as an argument, as a subscript      inside another expression
+  after a call                        a call puts lastREF back (step 1), so the action's own argument again
+  written                             noPrinT = 1 writes the argument's flag
+  all, members, attributes, back      in a for: the walked member. The old road writes the filter after the ; (for g in x; members)
+  inner, outer                        a loop in a loop: the inner's member, then the outer's again
+  after the loops, after a break      the argument again
+  iterate                             the member stepped to
+  rule's action, after the rule       the label the rule fired on (ruling b), then the caller's argument
+
+AS READ, NOT RULED: after a prefix. -listLengtH is -5 on both roads: after a prefix the name is not a bare accessor on either,
+and reads its own number. The arm keeps the old road's answer.
+
+Where: incant/kantGrammar EXPRESSIOn (bareAccessor); Instruct.rtn forWalk (walkedIsLastREF): the new road's for never wrote lastREF.

@@ -1312,9 +1312,12 @@ GroupItem   cursor = arms[1],
     //  quietOnNoList a source with no list is not walked and nothing is said, as aCTionFOR (Tony, 2026-12-04)
     if ( !loopOn->groupBody->groupList ) return 0;
     GroupItem *member = 0, *bodyResult = 0;
+    //  walkedIsLastREF each member walked is lastREF while its body runs, as aCTionFOR has it, so a bare accessor in the body reads the member; what lastREF held is written back when the walk ends, by any exit (Tony, 2026-12-07; lastREF step 2)
+    GroupBody *fwRef = forRuler->lastREF->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
     while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
         if ( only && member->options.affiliation != only ) continue;
         cursor->setGroup(member);
+        forRuler->lastREF->setGroup(member);
         forRuler->branchKind = 0;
         bodyResult = 0;
         if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -1324,6 +1327,7 @@ GroupItem   cursor = arms[1],
         if ( forKind == 2 ) { forRuler->branchKind = 0; continue; }
         if ( forKind ) break;
     }
+    fwRef->gGroup = fwGroup; fwRef->flags.data = fwData;
     if ( forRuler->branchKind == 3 ) return bodyResult;
     %-
     return null;
