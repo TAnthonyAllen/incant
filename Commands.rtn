@@ -125,8 +125,9 @@ GroupItem block = new;
     setFrame on a copyOf of a form wrote frames into the form's own fields
     three levels down). A holder is copied as a holder: what it holds is not
     copied, so fill:=wall still holds wall. A field's properties (CodE, BlocK)
-    are shared, on a property list of the copy's own. setFrame lays out a
-    copyDeep of the form (forms step 6, SEQ 626).
+    are shared, on a property list of the copy's own. It walks whatever an
+    attribute lists, so it is for small closed things: a style, a template.
+    setFrame lays out a layInstance of the form instead (SEQ 899).
 *******************************************************************************/
 extern GroupItem copyDeep(GroupItem grup)
 {
@@ -152,6 +153,63 @@ GroupItem   block = new;
             entry = entry.nextInParent; } }
     // noListeners as copyOf: the copy of the listener list goes, and every level of the copy passes here
     if grup.hasListeners    block.takeListeners();
+    return block;
+}
+
+
+/*******************************************************************************
+    ownBody() copies one field and nothing under it: the tag, the value and the
+    flags in a body of its own, and the properties on a property list of its
+    own. What the field lists is the same list, by pointer, so the caller
+    either leaves it shared and unwalked, or gives the copy a list of its own.
+*******************************************************************************/
+GroupItem ownBody(GroupItem from)
+{
+GroupItem   entry;
+GroupItem   block = new;
+    *block.groupBody    = *from.groupBody;
+    block.isLocal       = false;
+    block.isVirtual     = false;
+    block.hasListeners  = false;
+    if from.propertyList {
+        block.propertyList = null;
+        entry = from.propertyList.firstInList;
+        while entry {
+            block.addProperty(entry);
+            entry = entry.nextInParent; } }
+    return block;
+}
+
+
+/*******************************************************************************
+    layInstance() makes the field setFrame lays out (SEQ 899; the design is
+    docs/setFrameInstanceRecon.md section 6a). The argument is the form's
+    definition, or a row to repeat. Each field has a body of its own, each
+    attribute has a body of its own, and the members are made the same way.
+    Every field keeps a `spec` property holding the field it was made from in
+    the definition. An instance of an instance keeps the first one's spec, so
+    a repeated row leads to the template in the definition.
+*******************************************************************************/
+extern GroupItem layInstance(GroupItem from)
+{
+GroupItem   entry,
+            link,
+            block;
+    if !from    return null;
+    block = ownBody(from);
+    if from.groupList {
+        block.groupList = new();
+        while entry = from.next(entry) {
+            // membersOnly an attribute's own list is shared and never walked: through a popup attribute it leads to the grammar, whose rules hold each other
+            if entry.isAttribute {
+                // listenersStay the definition keeps its listeners; the instance has none
+                if entry.tag ne "notifyLIST"    block.addAttribute(ownBody(entry)); }
+            else    block.addMember(layInstance(entry)); } }
+    link = block.getProperty("spec");
+    if !link {
+        link = new GroupItem("spec");
+        link.setGroup(from);
+        block.addProperty(link); }
     return block;
 }
 

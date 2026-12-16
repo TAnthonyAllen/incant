@@ -1,5 +1,5 @@
 /*
-    popupOffscreenStall, the second case: Chati's own shape as she described it at the bar (2026-12-12).
+    popupStallWindowT, once the second case of fixit popupOffscreenStall: Chati's own shape as she described it at the bar (2026-12-12).
     The menu is a separate window, width=255 height=184, held by the picker's popup:=. There is no
     page holder and no field holding the page. Clod's rebuild from her words, not her file.
 */

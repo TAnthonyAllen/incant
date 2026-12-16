@@ -27,7 +27,7 @@ stop();
 LANE:  forms
 BLAST: DISJOINT
 OWNER: Clod     (minted by Tony's ruling via Clay, 2026-11-25)
-SEVERITY: wrong -- every popup:= opens the last form written, and the run can crash.
+SEVERITY: wrong -- every popup:= opens the last form written.
 
 popupAttrBindsAction -- popup:=aForm binds to utilities' own popup action when Utilities is on the search list while the
 form is defined. One name, one field: each popup:= re-points that one field, so every popup then opens the LAST form
@@ -44,6 +44,6 @@ it never reaches its sentinel (measured 2026-11-25: killed by an alarm at 30 sec
 NEXT: OPEN
   What would generate a fix: read how a define resolves an attribute's NAME (not its value) against the search list, and
   whether an attribute name should ever be looked up there; seal 527's finding and F-169 are the nearest kin.
-  Taken: the click line reads "opened popup pbFirst". Not taken (today): "opened popup pbLast", then a hang or a crash.
-  THE CRASH HALF IS popupOffscreenStall's (measured 2026-12-16, SEQ 896): the layout after the click copies the action's own list,
-  which leads to the grammar, which loops. The setFrame design (docs/setFrameInstanceRecon.md) would end the crash, not the binding.
+  Taken: the click line reads "opened popup pbFirst". Not taken (today): "opened popup pbLast" (the crash after it is cured, SEQ 899).
+  THE CRASH HALF IS CURED (SEQ 899, 2026-12-16): the layout after the click copied the action's own list, which leads to the
+  grammar, which loops. setFrame's instance never walks an attribute's list (incant/pop/popupStallT). The wrong binding stands.

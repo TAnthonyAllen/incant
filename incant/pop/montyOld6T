@@ -216,12 +216,12 @@ define
             if fdCounts == 1;
                 if direct > 0;
                     valueCount = direct - 1;
-        // repeatInPlace the repeats are deep copies added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
+        // repeatInPlace the repeats are instances added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
         while valueCount > 0;
             --valueCount;
             fdSeen = 0;
             for grup in argument; members
-                if fdSeen < memberCount;    argument +/ copyDeep(*grup);
+                if fdSeen < memberCount;    argument +/ layInstance(*grup);
                 ++fdSeen;
         if fdPour == 1;
             psField := argument;

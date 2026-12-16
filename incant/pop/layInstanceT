@@ -1,0 +1,68 @@
+Start();
+include(styles);
+include(utilities);
+include(unitTests);
+register(FORMs);
+define
+    ligForm x=0 y=0 width=200 height=100 down space=3
+        ligRow height=20
+            ligCell="cell" width=50;
+        ligLast="last" height=30;
+    ligTwo x=0 y=0 width=200 height=100 down=3
+        ligRep height=20
+            ligIn="in" width=50;
+    ;
+search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+register(LayInstanceT);
+define
+    liTwoReq form:=ligTwo;
+    liDeepA="a";
+    liDeepB="b";
+    ;
+search LayInstanceT FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
+define
+    liSay newRoad code={
+        liF := argument;
+        liP := *liF["spec"];
+        liN = *liF.taG;
+        liQ = **liP.taG;
+        cerr "LI" liN "comes from" liQ:;
+        };
+    ;
+define
+    liGo newRoad code={
+        liOne := layInstance(ligForm);
+        liSay(*liOne);
+        liRow := *liOne["ligRow"];
+        liSay(*liRow);
+        liCell := *liRow["ligCell"];
+        liSay(*liCell);
+        liH := *liRow["height"];
+        *liH = 77;
+        liOwn := ligForm["ligRow"];
+        liOwnH := *liOwn["height"];
+        liA = *liRow["height"];
+        liB = *liOwnH;
+        cerr "LI height written on the instance" liA "the definition" liB:;
+        liLaid := setFrame(liTwoReq);
+        for members grup in *liLaid;
+            liSay(*grup);
+        liA = *liLaid.listLengtH;
+        liB = ligTwo.listLengtH;
+        cerr "LI the laid copy lists" liA "the definition" liB:;
+        liTpl := ligTwo["ligRep"];
+        liTplH := *liTpl["height"];
+        *liTplH = 55;
+        for members grup in *liLaid;
+            liP := *grup["spec"];
+            liH := **liP["height"];
+            liA = *grup["height"];
+            liB = *liH;
+            cerr "LI a laid row's own height" liA "its spec's, the definition now at 55" liB:;
+        liAgain := layInstance(*liOne);
+        liSay(*liAgain);
+        };
+    ;
+liGo();
+cerr "LAYINSTANCE SENTINEL":;
+stop();
