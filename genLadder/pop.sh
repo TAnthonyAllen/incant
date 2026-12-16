@@ -10726,14 +10726,15 @@ _ofeq "lastRefTopT the new road's top level, a FILe text: printed, read, and the
 _ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling (a)'s words" "$(_ltB 9 | grep -c "^REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG") $(_ltB 9 | grep -c '^REFUSED') $(_ltB 9 | grep -c '^LT ran on')" "1 1 1"
 
 #  topForRefT SEQ 895 (a gap filler, 2026-12-16): the old road's for puts back what lastREF held, nothing included. Fixit topForLeavesLastREF retired here by
-#  mapping: after-for and the bare accessor are TF-1, lastREF; after a loop is TF-2. H7: NEGCTL
+#  mapping: after-for and the bare accessor are TF-1, lastREF; after a loop is TF-2. H7 (run SEQ 895, the fix committed first): with the cure out, after-for, after-break, after-nested, after-back and after-call
+#  all read tfB, the bare accessor reads tfB, and nothing refuses (exit 0).
 run2 topForRefT "$T/tf.o" "$T/tf.e"; check "topForRefT runs, refusals in it" 4 $?
 sentinel "topForRefT sentinel" "$T/tf.e" "TOPFORREFT SENTINEL"
 _tfL () { sed -n "s/^LASTREF $1 *//p" "$T/tf.e" | sed 's/ *$//' | tr '\n' '|'; }
 _ofeq "topForRefT TF-1 a for at the top level: the members walked / before, after / the bare accessor after it refuses by name" "$(sed -n 's/^TF member *//p' "$T/tf.e" | sed 's/ *$//' | tr '\n' '|')/$(_tfL before)$(_tfL after-for)/$(grep -c "^REFUSED taG -- a bare accessor at a file's top level" "$T/tf.e")" "tfA|tfB|/(null)|(null)|/1"
 _ofeq "topForRefT TF-2 naming lastREF after a for refuses by name / the next statement runs" "$(grep -c "^REFUSED lastREF -- named at a file's top level" "$T/tf.e") $(grep -c '^TF ran on' "$T/tf.e")" "1 1"
-_ofeq "topForRefT TF-3 after a break / the outer's member after an inner for / after both / after a backwards for" "$(_tfL after-break)/$(_tfL outer)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/tfA|tfB|/(null)|/(null)|"
-_ofeq "topForRefT TF-4 in an action the argument is put back / after the call, nothing" "$(_tfL in-action)/$(_tfL after-call)" "tfL|/(null)|"
+_ofeq "topForRefT TF-3 after a break / after a for in a for / after a backwards for" "$(_tfL after-break)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/(null)|/(null)|"
+_ofeq "topForRefT TF-4 in an action: the outer's member after an inner for / the argument put back / after the call, nothing" "$(_tfL outer)/$(_tfL in-action)/$(_tfL after-call)" "tfA|tfB|/tfL|/(null)|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
