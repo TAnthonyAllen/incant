@@ -685,3 +685,48 @@ witness names kantGrammar's own bodies. The three montyJit rows pin "no witness 
 name); jit ladder passed; formsPop 825, F-149 as banked, output.pdf unchanged; printPop passed; decodePop as its
 capture; ddPop 5 green 1 red; frontier as its new capture. The count: 4562 + BN-4 + the two way-back rows = 4565; the
 15 re-pinned rows and termCountT's read green.
+
+## Can the warm-up retire now that pass two is the default? Read-only (SEQ 894, assigned by Clod, 2026-12-16; Clay's GO 2 of 09:48)
+
+**It can for the default road, with a small change to pass two, and it would save about 1 ms of 95. It cannot for the way back.** Nothing is built. Measured in scratch clones outside Dropbox, proven first (the clone's pop.sh equals the live one, row for row), the fleet binary.
+
+### What the warm-up still does that pass two needs
+
+One thing by design: pass two puts its chain in the place of the one the warm-up bound (kpRule and kpAct refuse a body with no BlocK: "pass one bound no chain for it"). It does not need the warm-up's chains to build with. A kantGrammar rule whose body is not built is read on incant/grammar at its first use, and kantPassTwo runs with Utilities the current registry, so makeInstruct, makePrint and the rest bind there as they do in the warm-up.
+
+### What breaks
+
+| the shape | pop.sh | what |
+|---|---|---|
+| the call line out, pass two as it is | 1,160 more red | all 23 swaps refuse by name, nothing is built, and every file that searches only its own registry is back to fixit newRoadBodyNeedsUtilities |
+| the call out, pass two attaches its chain where none is bound | 9 more red | six are kgSwapT and kgPassTwoT P2-3: they run on the way back (`kgPassTwo = 0`), which has no bound bodies then. A newRoad body there refuses on makeInstruct when only its own registry is searched |
+| the same, with `if kgPassTwo == 0;   kgBindAll();` at the foot | 4 more red; formsPop's rows and the jit ladder unmoved | kgOwnT KO-4 and two warmupT rows look for the line `kgBindAll();` and would be re-pinned; termCountT jitted, below |
+
+In the last two shapes all 23 chains are built: 11 are read on incant/grammar first, because pass two's own reading fires them (XPRESs, CERr, SHORTCUt, SCOPEXp, BLOCk, STARt, INVOKEr, OPERATOr, makePrint, makeInstruct, EXPRESSIOn), and 12 never are. In the third, kgPassTwoT P2-3 says the chains are the same bytes as today's. One mark moves: two rules sharing an action (BREAk, RETURNVALUe) swap which of them carries isActioN; no row reads it.
+
+The old whole-program jitter ahead of utilities (fixit jitterFirstStopsPassTwo) gets worse: 134 refusals where there are 57, and the newRoad body does not run and is not named, where today it is refused by name.
+
+### What the way back needs
+
+The warm-up, whole. So the line can become conditional, not go, for as long as `kgPassTwo = 0` is kept. If the way back retires, the warm-up goes with it, and so do kgBindAll, kgBindAction and kgBindOne (three of the 23), and kgSwapT's and warmupT's off-road rows.
+One more thing the warm-up gives: a body that does not build in pass two keeps its pass-one chain (Tony's ruling 3 of step 4). Without it such a body is left unbound, and is read at its first use under whatever the caller searches. A cure is one line: kgBindOne or kgBindAction for that body, there.
+
+### Where the start-up goes (median of 60 runs each, in ms, `Start(); include(utilities); stop();`)
+
+| part | ms |
+|---|---|
+| Start() alone | 28 |
+| utilities without kantGrammar | 13 |
+| kantGrammar's text read | 14 |
+| the warm-up | 8 |
+| pass two | 32, of which EXPRESSIOn alone is 16 (325 of kantGrammar's 831 live lines) |
+| today | 95 |
+| the third shape above | 94 |
+
+Dropping the warm-up saves 1 ms, not 8: pass two then reads the 11 bodies it needs itself, and they are the long ones.
+
+### Proposed, not ruled
+
+1. **Leave the warm-up in.** It costs about 1 ms, it is what the way back runs on, and it is the fallback when a body fails pass two.
+2. **The time is in pass two**, and half of that in EXPRESSIOn. Saving the built chains (the docketed jitter-save gap filler is the same idea) is what would take off most of the 40 ms the two passes cost together.
+3. **Retire the warm-up when the way back retires,** in one stroke, with pass two attaching as in the second shape and the one-line fallback.
