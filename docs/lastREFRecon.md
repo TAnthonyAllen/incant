@@ -101,14 +101,14 @@ Each step is its own buy. Steps 1 and 2 do not depend on each other; 1 is the en
 - (d) Naming lastREF stays lawful inside an action, as the local's name (as argument is); at a file's top level the name refuses by name, as (a). The foot pairs (kgKeep, kjKeep) and the door's saves go in step 1.
 - (e) Step 1 (a call puts lastREF back, the engine) before step 2 (the new road's bare accessor reads lastREF, kant).
 
-Step 1 is built and bought (seal 593, SEQ 863). Step 2 is built on branch lastref-step2, NOT BOUGHT:
+Step 1 is built and bought (seal 593, SEQ 863). Step 2 is built and bought (seal 614, SEQ 892):
 
 ## Step 2, as built (SEQ 892, 2026-12-16; Clay's GO 1 of 09:01)
 
 - **The arm:** incant/kantGrammar, EXPRESSIOn (`bareAccessor`): a name out of GroupFields standing alone becomes the instruct `. name`, the dot with no left operand, which opDot already reads through lastREF. Kant only. EXPRESSIOn is a body pass two rebuilds; the arm is in its one source, so pass one and pass two both carry it, and the fixture reads the same with kgPassTwo off.
 - **C++ it did need:** the new road's `for` never wrote lastREF, so a bare taG in a loop read the action's argument. Instruct.rtn forWalk now sets it to each member walked and writes back what it held at the walk's end (`walkedIsLastREF`). This is part of step 3 above; iterate already did it.
 - **The rider (ruling d):** ruleActions.rtn aCTionNamE (`lastRefAtTop`) and the new extern atFileTop.
-- **The fleet, run before any pin was touched:** four rows moved, all in pop.sh: scopeValueNewT SV-9 and emptyCallT b and c (named in the order, re-pinned), and emptyCallT g, which the order does not name: it holds b's value twice, compiled and interpreted. g is left red for Tony.
+- **The fleet, run before any pin was touched:** four rows moved, all in pop.sh: scopeValueNewT SV-9 and emptyCallT b and c (named in the order, re-pinned), and emptyCallT g, which the order does not name: it holds b's value twice, compiled and interpreted. g was left red for Tony, who had it re-pinned with b at the buy.
 - **After a prefix** (`-listLengtH`, `!noPrinT`) the name reads its own number on BOTH roads: the old road's accBare is not asked after a prefix. The arm keeps the old road's answer; as read, not ruled.
-- **Known gaps:** on the old road a `for` at a file's own top level leaves lastREF on the last member, so after one a bare taG reads that member, and naming lastREF is not refused (aCTionFOR writes back only what it found, and it found nothing). `if lastREF;` at the top level refuses by name and its arm still runs, as after any refusal raised while a condition is read (`if .5;` does the same).
+- **Known gaps** (filed as fixits topForLeavesLastREF and ifLastREFArmRuns at the buy): on the old road a `for` at a file's own top level leaves lastREF on the last member, so after one a bare taG reads that member, and naming lastREF is not refused (aCTionFOR writes back only what it found, and it found nothing). `if lastREF;` at the top level refuses by name and its arm still runs, as after any refusal raised while a condition is read (`if .5;` does the same).
 - **The specimens:** kantClearWalked's `hasTraitS + hasMemberS` read 50 for every field on the new road and now reads as the old road does; kantSetTargetFlag's bare reads are right on both roads, but it always answers 0 for a member: `ktfUp.datA` is the holder's own kind, 6, not the parent's. fillDownAcross's line 133 reads right with a bare taG again. None is respelled.

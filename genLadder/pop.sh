@@ -10086,6 +10086,7 @@ _ofeq "kantSlotT row 13: statements run / testOP calls, each called twice; marks
 #  runs on it. So the first row's E1 (every njNew built) is what certifies that the NEW rows ran on the new road, not their values.
 #  RE-PINNED SEQ 892 (2026-12-16, lastREF step 2; Clay's GO 1 names rows b and c): the new-road callee's bare taG read 1, the accessor's own
 #  number; it now reads lastREF's field, the callee itself under f() and x under f(x), as the old road's rows beside it do.
+#  Row g RE-PINNED with b (Tony's word, 2026-12-16): it is b's reading twice, compiled and interpreted, so its bare taG's 1 became fbN in both.
 _ecF=$(ip emptyCallT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_ecF" > "$T/ec.o" 2> "$T/ec.e"; _ecx=$?
 sed '/^kwCompile(/d' "$_ecF" > "$T/ec.twin"
@@ -10100,7 +10101,7 @@ _ofeq "emptyCallT b: a new-road callee called as f(): argument is nothing and it
 _ofeq "emptyCallT c: f(x), argument is x, on the old road, from a new-road action, and into a new-road callee (its bare taG reads x there too)" "$(_ecr 'c OLD' 'c NEW')/$(_ecr 'c NEW' 'c NEW callee new')/$(_ecr 'c NEW callee new' 'd OLD')" "5 |5 |ex |ex |/5 |5 |ex |ex |/5 |5 |ex |ex |"
 _ofeq "emptyCallT d: a C++ command called as m() receives itself, old road and new" "$(_ecr 'd OLD' 'd NEW' | cat -t)/$(_ecr 'd NEW' 'h OLD' | cat -t)" "dumpField|^I^I(no list) |/dumpField|^I^I(no list) |"
 _ofeq "emptyCallT h: f's own name reads f's attribute, called as f() and as f(x): old road, new-road caller, new-road callee" "$(_ecr 'h OLD' 'h NEW')/$(_ecr 'h NEW' 'h NEW callee new')/$(_ecr 'h NEW callee new' 'g')" "red |red |/red |red |/red |red |"
-_ofeq "emptyCallT g: f() in an action compiled through the door, callee compiled too = its interpreted twin, row b included (compiled / twin / compiles)" "$(_ecr 'g' 'END')/$(_kjv "$T/ect.o" 'EC g' 'EC END' | sed 's/^EC g |//; s/EC END |$//')/c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ec.e")" "0 |argument |1 |fbN |g went on |/0 |argument |1 |fbN |g went on |/c2"
+_ofeq "emptyCallT g: f() in an action compiled through the door, callee compiled too = its interpreted twin, row b included (compiled / twin / compiles)" "$(_ecr 'g' 'END')/$(_kjv "$T/ect.o" 'EC g' 'EC END' | sed 's/^EC g |//; s/EC END |$//')/c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ec.e")" "0 |argument |fbN |fbN |g went on |/0 |argument |fbN |fbN |g went on |/c2"
 
 echo "-- holdCallT / holdCallJitT: a call through a holder, both roads side by side (GO 1 of 2026-12-03, SEQ 832)."
 #  RULED (Tony, 2026-11-30): on the new road *h(x) calls what h holds NOW; a bare h(x) refuses by name, as the old road does; no spelling
