@@ -10698,7 +10698,8 @@ kindRow "lastRefT O bare taG outside a walk"               "$(_lb O)"           
 #  bareAccessorT SEQ 892 (lastREF step 2; Tony's rulings of 2026-12-10): THE NEW ROAD'S BARE ACCESSOR READS lastREF'S FIELD. The same body on the
 #  old road, on the new and compiled by the kant jitter, compared line by line. lastRefTopT: naming lastREF at a file's top level refuses (ruling d).
 #  Fixit newRoadBareTagInFor retired here by mapping: its NEW bare and NEW scope lines are the members / all rows and scopeValueNewT SV-9.
-#  H7 (run SEQ 892, the fix committed first): H7NOTE
+#  H7 (run SEQ 892, the fix committed first): with kantGrammar's arm out, 28 of the 31 lines differ from the old road's (reads 1 4 5 6 35 29, all 1 1 1);
+#  with the C++ out and the arm in, 16 differ (every for reads the action's argument, baList, where it wants the member) and lastRefTopT refuses 0, not 7
 run2 bareAccessorT "$T/ba.o" "$T/ba.e"; check "bareAccessorT runs" 0 $?
 sentinel "bareAccessorT sentinel" "$T/ba.e" "BAREACCESSORT SENTINEL"
 _baB () { sed -n "/^BA $1 *\$/,/^BA $2 *\$/p" "$T/ba.o" | sed '1d;$d'; }
