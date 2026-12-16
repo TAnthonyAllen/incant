@@ -1,0 +1,316 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(LoopAccessorT);
+define
+    laList="x" red=4
+        laOne=1
+            laIn=7;
+        laTwo=2;
+    laDeep="y"
+        laLow=3;
+    laTwo=2;
+    laTree
+        laA
+            laA1=1;
+            laA2=2;
+        laB
+            laB1=3;
+    laPair=10
+        laP=1;
+    laEcho code={ return argument; };
+    laLoopO code={
+        laN = 0;
+        while laN < 2;
+            laN = laN + 1;
+            print "while, count" laN taG:;
+        print "after while" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            print "do, count" laN taG:;
+        while laN < 2;
+        print "after do" taG:;
+        iterate c on argument;
+        while ++c;
+            print "while, cursor" taG:;
+        print "after while cursor" taG:;
+        iterate e on argument;
+        ++e;
+        do  print "do, cursor" taG:;
+        while ++e;
+        print "after do cursor" taG:;
+        iterate d on argument;
+        while --d;
+            print "while, back" taG:;
+        lastRefOf("after while back");
+        };
+    laLoopN newRoad code={
+        laN = 0;
+        while laN < 2;
+            laN = laN + 1;
+            print "while, count" laN taG:;
+        print "after while" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            print "do, count" laN taG:;
+        while laN < 2;
+        print "after do" taG:;
+        iterate c on argument;
+        while ++c;
+            print "while, cursor" taG:;
+        print "after while cursor" taG:;
+        iterate e on argument;
+        ++e;
+        do  print "do, cursor" taG:;
+        while ++e;
+        print "after do cursor" taG:;
+        iterate d on argument;
+        while --d;
+            print "while, back" taG:;
+        lastRefOf("after while back");
+        };
+    laNestO code={
+        iterate c on argument;
+        while ++c;
+            laK = *c;
+            laM = 0;
+            while laM < 1;
+                laM = laM + 1;
+                print "while in cursor" taG:;
+            print "outer after count" taG:;
+        iterate f on laTree;
+        while ++f;
+            iterate h on *f;
+            while ++h;
+                print "cursor in cursor" taG:;
+            print "outer after cursor" taG:;
+        iterate i on argument;
+        while ++i;
+            for g in laDeep;
+                print "for in cursor" taG:;
+            print "outer after for" taG:;
+        for j in argument;
+            laM = 0;
+            while laM < 1;
+                laM = laM + 1;
+                print "while in for" taG:;
+            print "for after while" taG:;
+        iterate k on argument;
+        while ++k;
+            laEcho(laDeep);
+            print "cursor after a call" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            laEcho(laDeep);
+            print "do after a call" taG:;
+        while laN < 1;
+        iterate m on argument;
+        while ++m;
+            if taG == "laOne";  break;
+        print "after a break" taG:;
+        iterate n on argument;
+        while ++n;
+            if taG == "laOne";  continue;
+            print "past a continue" taG:;
+        };
+    laNestN newRoad code={
+        iterate c on argument;
+        while ++c;
+            laK = *c;
+            laM = 0;
+            while laM < 1;
+                laM = laM + 1;
+                print "while in cursor" taG:;
+            print "outer after count" taG:;
+        iterate f on laTree;
+        while ++f;
+            iterate h on *f;
+            while ++h;
+                print "cursor in cursor" taG:;
+            print "outer after cursor" taG:;
+        iterate i on argument;
+        while ++i;
+            for g in laDeep;
+                print "for in cursor" taG:;
+            print "outer after for" taG:;
+        for j in argument;
+            laM = 0;
+            while laM < 1;
+                laM = laM + 1;
+                print "while in for" taG:;
+            print "for after while" taG:;
+        iterate k on argument;
+        while ++k;
+            laEcho(laDeep);
+            print "cursor after a call" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            laEcho(laDeep);
+            print "do after a call" taG:;
+        while laN < 1;
+        iterate m on argument;
+        while ++m;
+            if taG == "laOne";  break;
+        print "after a break" taG:;
+        iterate n on argument;
+        while ++n;
+            if taG == "laOne";  continue;
+            print "past a continue" taG:;
+        };
+    laAtO code={
+        print "at before" taG:;
+        @laDeep;
+        print "at alone" taG listLengtH:;
+        laEcho(laList);
+        print "at after a call" taG:;
+        laR = @laTwo;
+        print "at stored" laR taG:;
+        laS = @laTwo + 1;
+        print "at in a sum" laS taG:;
+        @argument;
+        print "at the argument" taG:;
+        @argument["laOne"];
+        print "at a subscript" taG:;
+        if @laTwo;  print "at in a condition" taG:;
+        print @laDeep:;
+        print "at printed" taG:;
+        print "at passed" laEcho(@laTwo) taG:;
+        laR = @laEcho(laDeep);
+        print "at a call" taG:;
+        for g in argument;
+            @laDeep;
+            print "at in a for" taG:;
+        print "at after the for" taG:;
+        laN = 0;
+        while laN < 2;
+            laN = laN + 1;
+            print "at in a while, top" taG:;
+            @laTwo;
+            print "at in a while" taG:;
+        print "at after the while" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            @laDeep;
+            print "at in a do" taG:;
+        while laN < 1;
+        print "at after the do" taG:;
+        };
+    laAtN newRoad code={
+        print "at before" taG:;
+        @laDeep;
+        print "at alone" taG listLengtH:;
+        laEcho(laList);
+        print "at after a call" taG:;
+        laR = @laTwo;
+        print "at stored" laR taG:;
+        laS = @laTwo + 1;
+        print "at in a sum" laS taG:;
+        @argument;
+        print "at the argument" taG:;
+        @argument["laOne"];
+        print "at a subscript" taG:;
+        if @laTwo;  print "at in a condition" taG:;
+        print @laDeep:;
+        print "at printed" taG:;
+        print "at passed" laEcho(@laTwo) taG:;
+        laR = @laEcho(laDeep);
+        print "at a call" taG:;
+        for g in argument;
+            @laDeep;
+            print "at in a for" taG:;
+        print "at after the for" taG:;
+        laN = 0;
+        while laN < 2;
+            laN = laN + 1;
+            print "at in a while, top" taG:;
+            @laTwo;
+            print "at in a while" taG:;
+        print "at after the while" taG:;
+        laN = 0;
+        do
+            laN = laN + 1;
+            @laDeep;
+            print "at in a do" taG:;
+        while laN < 1;
+        print "at after the do" taG:;
+        };
+    laDotO code={
+        laR = @argument.laTwo;
+        print "dot" laR taG:;
+        ++laPair.laP;
+        print "bumped" laPair laPair.laP:;
+        };
+    laDotN newRoad code={
+        laR = @argument.laTwo;
+        print "dot" laR taG:;
+        ++laPair.laP;
+        print "bumped" laPair laPair.laP:;
+        };
+    laItemO code={
+        print "item" @laTwo:;
+        lastRefOf("item");
+        };
+    laItemN newRoad code={
+        print "item" @laTwo:;
+        lastRefOf("item");
+        };
+    ;
+search LoopAccessorT;
+print "LA OLD":;
+laLoopO(laList);
+laNestO(laList);
+laAtO(laList);
+print "LA NEW":;
+laLoopN(laList);
+laNestN(laList);
+laAtN(laList);
+print "LA COMPILED":;
+kwCompile(laLoopN);
+kwCompile(laNestN);
+kwCompile(laAtN);
+laLoopN(laList);
+laNestN(laList);
+laAtN(laList);
+print "LA AS READ":;
+laDotO(laList);
+laItemO(laList);
+print "LA AS READ NEW":;
+laDotN(laList);
+laItemN(laList);
+print "LA END":;
+lastRefOf("foot");
+cerr "LOOPACCESSORT SENTINEL":;
+stop();
+
+loopAccessorT -- lastREF step 3 (docs/lastREFRecon.md; Clay's GO 1 of 2026-12-16 09:48; SEQ 893): do, while AND @ SET lastREF ON
+THE NEW ROAD AS ON THE OLD. Measured, nothing to cure: 70 lines, the same on the old road, the new road and compiled. Each body
+is written twice, O on the old road and N marked newRoad; pop.sh compares the blocks and reads the lines named below by value.
+for and iterate by themselves are bareAccessorT's.
+
+  while, count / do, count     a plain loop writes nothing: the argument's, in it and after
+  while, cursor / do, cursor   the member ++ stepped to. After the loop the LAST member stays (++ with nothing left writes nothing)
+  while, back                  -- steps back. After it lastREF holds NOTHING (-- with nothing left writes that): LASTREF after while back
+  nested                       a counted loop in a cursor loop, a cursor in a cursor, a for in a cursor loop, a counted loop in a for.
+                               After an inner cursor loop the outer reads the inner's last member; after an inner for, its own member
+  after a call / a break / a continue
+  at ...                       @ alone, stored, in a sum, on a subscript, on a call, in a condition, printed, passed, in each loop; a call
+                               after it leaves it; a for after it puts it back
+
+LA AS READ, NOT RULED (the roads differ, and not over lastREF alone):
+  dot     @x.y: the old road takes @ of y (lastREF is y), the new road binds @ to x and then takes the dot (lastREF is x). It is every
+          prefix but *: ++x.y bumps y on the old road and x on the new, with no refusal (bumped: laPair, then laP).
+  item    print "item" @x:; the old road prints item and drops x; the new road prints x and drops item.
