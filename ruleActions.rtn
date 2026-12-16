@@ -602,7 +602,8 @@ int         restrict;
     if !LoopOn.groupList
         if result   LoopOn = result;
         else        return falseResult;
-    LoopRestrict = lastREF.group;
+    // forPutsBack what lastREF held before the loop is written back when it ends, nothing included: at a file's top level it held nothing, and the last member stayed in it (fixit topForLeavesLastREF); as forWalk has it on the new road
+    -% GroupBody *forRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; %-
     while grup = reversE ? LoopOn.prior(grup) : LoopOn.next(grup) {
         result = 0;
         Looper.group = grup;
@@ -629,11 +630,7 @@ int         restrict;
     // labelNO, not falseResult: this construct executed NO statement, so it has no
     // labelNoNotFalse value -- and 0 is a value
     if !result  result = labelNO;
-    if LoopRestrict
-        if !LoopRestrict.byRef {
-            lastREF.gGroup  = LoopRestrict;
-            lastREF.isGROUP = true; }
-        else                    lastREF.clear();
+    -% forRef->gGroup = forGroup; forRef->flags.data = forData; %-
     // yieldOrValue ONE RETURN, TWO MEANINGS, TOLD APART BY deferred: direct fire = YIELD (own label -- fireLabelMethod adopts it, and a body's value can be a live field); owner-run = VALUE, as before. The clean split waits for the crossover (Tony, 2026-09-24, F-122)
     if input.deferred   return result;
     return input;

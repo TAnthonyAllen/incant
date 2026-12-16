@@ -752,7 +752,8 @@ int 		restrict = 0;
 		if ( result )
 			LoopOn = result;
 		else	return ruler->falseResult;
-	LoopRestrict = ruler->lastREF->getGroup();
+	// forPutsBack what lastREF held before the loop is written back when it ends, nothing included: at a file's top level it held nothing, and the last member stayed in it (fixit topForLeavesLastREF); as forWalk has it on the new road
+	 GroupBody *forRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; 
 	while ( grup = reversE ? LoopOn->prior(grup) : LoopOn->next(grup) )
 		{
 		result = 0;
@@ -792,13 +793,7 @@ int 		restrict = 0;
 	// labelNoNotFalse value -- and 0 is a value
 	if ( !result )
 		result = ruler->labelNO;
-	if ( LoopRestrict )
-		if ( !LoopRestrict->groupBody->flags.byRef )
-			{
-			ruler->lastREF->groupBody->gGroup = LoopRestrict;
-			ruler->lastREF->groupBody->flags.data = 6;
-			}
-		else	ruler->lastREF->clear();
+	 forRef->gGroup = forGroup; forRef->flags.data = forData; 
 	// yieldOrValue ONE RETURN, TWO MEANINGS, TOLD APART BY deferred: direct fire = YIELD (own label -- fireLabelMethod adopts it, and a body's value can be a live field); owner-run = VALUE, as before. The clean split waits for the crossover (Tony, 2026-09-24, F-122)
 	if ( input->groupBody->flags.deferred )
 		return result;

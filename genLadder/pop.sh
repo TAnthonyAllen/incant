@@ -10727,7 +10727,8 @@ _ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling
 
 #  loopAccessorT SEQ 893 (lastREF step 3; Clay's GO 1 of 2026-12-16 09:48): do, while AND @ SET lastREF ON THE NEW ROAD AS ON THE OLD. Rows only:
 #  the roads agreed, nothing was cured. CONTROL (run SEQ 893, in a scratch tree): with step 2's arm out of kantGrammar all 70 lines differ (each reads 1).
-#  The two AS READ rows hold where the roads differ: a prefix other than * before a dot, and a prefix after another print item. Not ruled.
+#  The AS READ row holds where the roads differ. A prefix before a dot is RULED (Tony, 2026-12-16): only * binds its name first, so ++x.y bumps y, the old road's
+#  reading; the new road's cure is DOCKETED (Topics/kant) and moves this row when it lands. A prefix after another print item is not ruled.
 run2 loopAccessorT "$T/la.o" "$T/la.e"; check "loopAccessorT runs" 0 $?
 sentinel "loopAccessorT sentinel" "$T/la.e" "LOOPACCESSORT SENTINEL"
 _laB () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d'; }
@@ -10742,7 +10743,18 @@ _ofeq "loopAccessorT new road, in a loop after a call; after a break; past a con
 _ofeq "loopAccessorT new road, @ alone, after a call, stored, in a sum, on a subscript, in a condition, printed, passed, on a call" "$(for _k in alone 'after a call' stored 'in a sum' 'a subscript' 'in a condition' printed passed 'a call'; do _laV "at $_k"; done | tr -d '\n')" "laDeep 1|laDeep|2 laTwo|3 laTwo|laOne|laTwo|laDeep|2 laTwo|laDeep|"
 _ofeq "loopAccessorT new road, @ in a for, a while, a do, and after each (a for puts back what it found)" "$(_laV 'at in a for')$(_laV 'at after the for')/$(_laV 'at in a while')$(_laV 'at after the while')/$(_laV 'at in a do')$(_laV 'at after the do')" "laDeep|laDeep|laDeep|laDeep|/laTwo|laTwo|laTwo|/laDeep|laDeep|"
 _laD () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d; s/ *$//' | tr '\n' '|'; }
-_ofeq "loopAccessorT AS READ, NOT RULED: @x.y and ++x.y take y on the old road, x on the new; print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laList|bumped 11 2|2|"
+_ofeq "loopAccessorT AS READ: @x.y and ++x.y take y on the old road (ruled right, 2026-12-16), x on the new (cure docketed); not ruled: print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laList|bumped 11 2|2|"
+
+#  topForRefT SEQ 895 (a gap filler, 2026-12-16): the old road's for puts back what lastREF held, nothing included. Fixit topForLeavesLastREF retired here by
+#  mapping: after-for and the bare accessor are TF-1, lastREF; after a loop is TF-2. H7 (run SEQ 895, the fix committed first): with the cure out, after-for, after-break, after-nested, after-back and after-call
+#  all read tfB, the bare accessor reads tfB, and nothing refuses (exit 0).
+run2 topForRefT "$T/tf.o" "$T/tf.e"; check "topForRefT runs, refusals in it" 4 $?
+sentinel "topForRefT sentinel" "$T/tf.e" "TOPFORREFT SENTINEL"
+_tfL () { sed -n "s/^LASTREF $1 *//p" "$T/tf.e" | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "topForRefT TF-1 a for at the top level: the members walked / before, after / the bare accessor after it refuses by name" "$(sed -n 's/^TF member *//p' "$T/tf.e" | sed 's/ *$//' | tr '\n' '|')/$(_tfL before)$(_tfL after-for)/$(grep -c "^REFUSED taG -- a bare accessor at a file's top level" "$T/tf.e")" "tfA|tfB|/(null)|(null)|/1"
+_ofeq "topForRefT TF-2 naming lastREF after a for refuses by name / the next statement runs" "$(grep -c "^REFUSED lastREF -- named at a file's top level" "$T/tf.e") $(grep -c '^TF ran on' "$T/tf.e")" "1 1"
+_ofeq "topForRefT TF-3 after a break / after a for in a for / after a backwards for" "$(_tfL after-break)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/(null)|/(null)|"
+_ofeq "topForRefT TF-4 in an action: the outer's member after an inner for / the argument put back / after the call, nothing" "$(_tfL outer)/$(_tfL in-action)/$(_tfL after-call)" "tfA|tfB|/tfL|/(null)|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

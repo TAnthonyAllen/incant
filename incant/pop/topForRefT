@@ -1,0 +1,49 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(TopForRefT);
+define
+    tfL="x"
+        tfA=1;
+        tfB=2;
+    tfM="y"
+        tfC=3;
+    tfAct code={
+        for g in argument;
+            for gg in tfM;  tfN = 1;
+            lastRefOf("outer");
+        lastRefOf("in-action");
+        };
+    ;
+cerr "TF BLOCK 1":;
+lastRefOf("before");
+for g in tfL;   cerr "TF member" taG:;
+lastRefOf("after-for");
+cerr "TF reads" taG:;
+cerr "TF BLOCK 2":;
+for g in tfL;   tfN = 1;
+lastREF;
+cerr "TF ran on":;
+cerr "TF BLOCK 3":;
+for g in tfL;   break;
+lastRefOf("after-break");
+for g in tfL;   for gg in tfM;  tfN = 1;
+lastRefOf("after-nested");
+for g in <- tfL;    tfN = 1;
+lastRefOf("after-back");
+cerr "TF BLOCK 4":;
+tfAct(tfL);
+lastRefOf("after-call");
+cerr "TOPFORREFT SENTINEL":;
+stop();
+
+topForRefT -- SEQ 895 (a gap filler, 2026-12-16; fixit topForLeavesLastREF, retired here): ON THE OLD ROAD A for PUTS BACK WHAT
+lastREF HELD, NOTHING INCLUDED. At a file's top level it held nothing, aCTionFOR wrote back only something, and the last member
+stayed: a bare accessor after the loop read that member instead of refusing, and naming lastREF said nothing.
+
+  1  the member inside the loop, nothing after it, and the bare accessor refuses (Tony's ruling a of 2026-12-10)
+  2  naming lastREF after a for refuses (ruling d), and the next statement runs
+  3  after a break, a loop in a loop, and a backwards for: nothing left
+  4  in an action: the outer's own member after an inner for, then the argument, as before; after the call, nothing
+Exit 4: two refusals, on purpose. Where: ruleActions.rtn aCTionFOR (forPutsBack); the new road's for is forWalk, the same since SEQ 892.
