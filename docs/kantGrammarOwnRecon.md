@@ -725,7 +725,7 @@ One more thing the warm-up gives: a body that does not build in pass two keeps i
 
 Dropping the warm-up saves 1 ms, not 8: pass two then reads the 11 bodies it needs itself, and they are the long ones.
 
-### Proposed, not ruled
+### Proposed; 1 is RULED (Tony, 2026-12-16: "leave the warm-up in")
 
 1. **Leave the warm-up in.** It costs about 1 ms, it is what the way back runs on, and it is the fallback when a body fails pass two.
 2. **The time is in pass two**, and half of that in EXPRESSIOn. Saving the built chains (the docketed jitter-save gap filler is the same idea) is what would take off most of the 40 ms the two passes cost together.

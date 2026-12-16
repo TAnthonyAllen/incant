@@ -2258,6 +2258,8 @@ Hard-won lessons. Each one has cost real debugging time.
     S4b); Token takes ANYorNum and InvokeArg directly, so neither "one TokenXP" nor a `.b` term exists. Both halves are
     now one fact about pass 1 of interpretXPaccum, which reads the flat Token run BY POSITION: an access prefix binds to
     its name, then the postfixes (`.`, call, subscript) apply in order. Neither mechanism above is live; R1 of 2026-10-06 stands.
+    ⚠⚠ **R1 NARROWED BY TONY, 2026-12-16 (seal 615): ONLY `*` BINDS ITS NAME FIRST. Every other prefix takes the whole operand, postfixes included: `++x.y` bumps y, `-x.y` is -(x.y), `@x.y` is @ of y.** The new road
+    still binds every prefix first before a dot, with no refusal from `++`: cure docketed, `Topics/kant`.
 
 35. **A CHAINED-SUBSCRIPT READ IN PRINT POSITION IS UNRELIABLE — `opDot` UNWRAPS ONCE.** Second
     confirmed instance of the same single-unwrap poisoning (Tony named the first on 2026-08-22

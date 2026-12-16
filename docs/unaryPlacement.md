@@ -30,6 +30,7 @@ takes `.b` into `a`'s own TokenXP (`dot-COMPOSED`, `unary=*`), and handleDot's s
 `docs/expressionRecon.md` section 4. **Tony's ruling, 2026-10-06 (R1): the 10-05 ruling `*a.b = (*a).b` stands, made
 uniform: a prefix unary binds to its name first, then postfixes (`.`, call, subscript) apply in order -- so `*block(code)`
 is `(*block)(code)`.** The two-terms reading above is the 2026-09-04 measurement, kept as the record.
+⚠⚠ **NARROWED BY TONY, 2026-12-16 (seal 615): ONLY `*` BINDS ITS NAME FIRST. Every other prefix takes the whole operand, postfixes included: `++x.y` bumps y, `-x.y` is -(x.y), `@x.y` is @ of y.**
 
 ⚠ **`.` BEING IN BOTH PLACES IS THE LOAD-BEARING FACT AND IT IS EASY TO MISS.** It is the only
 token that is both an operator and a unary, which is exactly what makes the bare accessor work —

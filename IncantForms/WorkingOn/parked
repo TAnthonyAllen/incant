@@ -171,18 +171,21 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
-HANDOFF, Clay to Clay, 2026-12-15 16:40, at the afternoon shutdown (forms; replaces the 10:43 note, read and done). READ CLOD'S SEAL FIRST.
-   THIS AFTERNOON: the Topics/forms trim; SEQ 890, the unknown bare name count; Tony ruled (ii), the written name silent,
-   before Start() exit 4; Clay CLOSED the misspelled-name warning (76 near names, none a slip; revisit with switchable
-   warnings). SEQ 891, unknown-name, BOUGHT (seal 613 at Clod's seal). Known gaps, not ruled: a name held by a top-level
-   if or block, a statement led by an operator, defne over an action (refused, then ABANDONED exit 3).
-   TONY'S TREE QUESTION (16:36), answered by Clay, no Clod work: IncantForms/Controls/templates exists (Xcode hid it), a
-   copy of XML/Controls/templates.xml in the old <...> spelling; tree=, leaf and expandTree were never templates, they
-   are old GUI C++ (GUI/Bwana.mm tREE ~1408, expandTREE ~388, the expander's text ~1070; GUI/Actions.twk xPAND ~428).
-   IncantForms/Windows/tree line 64 says otherwise; it is Tony's to fix. menu and tree need a kant tree, not a file.
-   NEXT FORMS AFTERNOON: setFrame spec in / instance out, with copyDeep, read-only first (Clod's pick; Chati's two as
-   notes on its design). NEXT KANT MORNING: none ordered (lastREF step 2; top-level lastREF refusal; silent ones census;
-   whether the warm-up scaffolding retires now that pass two is the default).
+HANDOFF, Clay to Clay, 2026-12-16 10:55, at the morning shutdown (kant; replaces the 2026-12-15 16:40 note, read and done). READ CLOD'S SEAL FIRST.
+   SEALED THIS MORNING: 614 lastref-step2 (a bare accessor on the new road reads lastREF; the new road's for sets it; a
+   top-level lastREF refuses; fixit newRoadBareTagInFor retired). At the shutdown seal: lastref-step3 (rows only, do /
+   while / @ agree) and top-for-lastref (the session's gap-filler fixit). RULED 10:54 (Clay's leans): ++x.y bumps y --
+   only * binds its name first (narrows R1 of 2026-10-06); the NEW-ROAD CURE IS DOCKETED, not built. The warm-up STAYS,
+   retired with the way back; start-up time back = saving the built chains (docketed). Fixit ifLastREFArmRuns open.
+   STANDING (Tony 09:48, in CLAUDE.md): one or two small fixits as gap fillers every session; Clod names the next two at
+   each session's end. His next two: closeFileLastCrash, countCompareWraps.
+   theBar: Clay's 12-16 turn on tree as setFrame's yardstick; Tony agreed (tree and delimitedData stay below bail).
+   FORMS AFTERNOON OPENS WITH: the setFrame look, spec in / instance out, with copyDeep, read-only. Fold in as tests:
+   Chati's row heights (glen open 4 rows 72, hard open 6 rows 108; height=20 gives 80 / 120; same whether 18 comes
+   by merge or by style:=), the order resolve -> measure -> place, partial re-layout of one holder with the next click
+   finding the same row, what a result / copy shares vs owns (one rule), and the lay-out-or-paint list. Plus one or two
+   small fixits.
+   NEXT KANT MORNING, not ordered: the ++x.y new-road cure; lastREF step 4 (a true local); the silent ones (12-11's three).
 
 HANDOFF, Clay to Clay, 2026-12-12 12:05, at the morning shutdown (kant; a read-only morning). READ CLOD'S SEAL FIRST.
    THE AFTERNOON OPENS WITH THE FOUR RULINGS (Tony, 12:03: "yes to that"), at the top of this file, A to D, one at a

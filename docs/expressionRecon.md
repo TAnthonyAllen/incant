@@ -16,7 +16,7 @@ executor kinds and the instruction layout are not -- they are designed on a try-
 - **D3. Tiers by split, loosest first: assignment, then `&&`/`||`, then comparison, then the arithmetic fold; left to right
   within a tier.** Tiers are expected to live in grammar rules, with each operator's tier as data in incant/setup.
 - **D4. An operand is prefix, name, postfixes; prefixes bind to the name first.** `*block(code)` is `(*block)(code)`
-  (the uniform form of the 10-05 `*a.b = (*a).b` ruling; R1 of 2026-10-06).
+  (the uniform form of the 10-05 `*a.b = (*a).b` ruling; R1 of 2026-10-06; narrowed 2026-12-16, only `*` binds first: section 4).
 - **D5. Structural dispatch is fixed at instruction build, one executor per kind; run-time choices live inside the
   executor.** Executor kinds and instruction layout are designed on a try-and-buy branch, whose first measurement is P1's
   open question -- does one instruction ever switch arm -- answered with a code tap on the instruction node itself.
@@ -2493,6 +2493,7 @@ docs/unaryPlacement.md said it was two terms associating to `*(a.b)`; both carry
 to its NAME first, then the postfixes (`.`, call, subscript) apply in order. So `*block(code)` is `(*block)(code)`.** This
 supersedes SEQ 218's kibitz that "postfix binds tighter than prefix". Today the subscript and dot rotations already give
 `(*a)[i]` and `(*a).b`; the call arm is the one that does not (section 3).
+⚠⚠ **NARROWED BY TONY, 2026-12-16 (seal 615): ONLY `*` BINDS ITS NAME FIRST. Every other prefix takes the whole operand, postfixes included: `++x.y` bumps y, `-x.y` is -(x.y), `@x.y` is @ of y.** The old road reads so today; the new road does before a subscript or a call, not before a dot (DOCKETED, Topics/kant).
 
 ### 5. The jit emit path
 
