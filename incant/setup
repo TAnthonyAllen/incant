@@ -39,6 +39,7 @@ define
     condition immediateAction=processFlags noPrint;
     copyOf immediateAction;
     copyDeep immediateAction;
+    layInstance immediateAction;
     defer immediateAction=processFlags noPrint;
     definersOf immediateAction;
     closePDF immediateAction=closePDF;

@@ -31,8 +31,8 @@ define
         if sfDeep == 0;     slTop = string $*sfName$;
         sfMark := new(*sfName);
         sfChain +% *sfMark;
-        // deepCopy copyOf shares bodies below the second level, so a deep form would be written (measured, SEQ 626)
-        sfLaid := copyDeep(**sfForm);
+        // instance every field laid out has a body of its own and a spec property holding the definition it came from, which is never written (SEQ 899)
+        sfLaid := layInstance(**sfForm);
         if sfUse == 1;
             *sfLaid :% copyOf(**sfFrame["x"]);
             *sfLaid :% copyOf(**sfFrame["y"]);

@@ -2443,6 +2443,22 @@ _ofeq "jitWarmT JW-1 lastREF is as the foot found it: before the include / after
 _jwCoded=$(sed -n '/^define$/,/^bail();$/p' incant/kantJitter | grep -c '^    [A-Za-z0-9]* code={')
 _ofeq "jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, $_jwCoded / built)" "$(grep '^JW-2 ' "$T/jw.e" | xargs)" "JW-2 coded $_jwCoded built $_jwCoded"
 _ofeq "the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it" "$(grep -c '^    kantJit=0;' incant/setup | tr -d ' ') / $(grep -c '^if kantJit == 1;    include(kantJitter);$' incant/utilities | tr -d ' ') $(grep -c '^include(kantJitter);' incant/utilities | tr -d ' ')" "1 / 1 0"
+#  layInstanceT SEQ 899 (setFrame stroke 1, 2026-12-16): setFrame lays out an instance, not a deep copy. Every field keeps a spec property holding the field of
+#  the definition it came from; the definition is not written. The 55 is put on the definition's template AFTER the layout, so a spec that led to the laid row, or to a copy, reads 20.
+run2 layInstanceT "$T/li.o" "$T/li.e"; check "layInstanceT runs" 0 $?
+sentinel "layInstanceT sentinel" "$T/li.e" "LAYINSTANCE SENTINEL"
+_liL () { grep "^LI $1" "$T/li.e" | sed 's/^LI //; s/ *$//' | tr '\n' '|'; }
+_ofeq "layInstanceT spec: the top, its member, the member's member, three repeated rows, an instance of an instance" "$(_liL '[A-Za-z]* comes from')" "ligForm comes from ligForm|ligRow comes from ligRow|ligCell comes from ligCell|ligRep comes from ligRep|ligRep comes from ligRep|ligRep comes from ligRep|ligForm comes from ligForm|"
+_ofeq "layInstanceT the definition is not written: a height on the instance / what setFrame's copy and the definition list" "$(_liL height)$(_liL 'the laid')" "height written on the instance 77 the definition 20|the laid copy lists 10 the definition 6|"
+_ofeq "layInstanceT a laid row's spec is the definition's own template, not a copy of it" "$(_liL 'a laid row')" "$(for _i in 1 2 3; do printf "a laid row's own height 20 its spec's, the definition now at 55 55|"; done)"
+#  popupStallT, popupStallWindowT SEQ 899: fixit popupOffscreenStall retired here by mapping: PS-2, PS-3 and its sentinel; PW-2, PW-3 and its sentinel.
+#  H7 (copyDeep back in setFrame's one line): both end at exit 139 after the first click.
+run2 popupStallWindowT "$T/pw.o" "$T/pw.e"; check "popupStallWindowT runs" 0 $?
+sentinel "popupStallWindowT sentinel" "$T/pw.e" "SENTINEL popupStallWindow reached the foot"
+_ofeq "popupStallWindowT a popup:= with Utilities searched: the popup opens from the click, then its option fires" "$(grep -c '^=== click tutorialTests tutorialTestPicker opened popup tutorialTestMenu ===' "$T/pw.o" | tr -d ' ') $(grep -c '^=== click tutorialTestMenu openIfTest fired onClick tutorialChooseTest ===' "$T/pw.o" | tr -d ' ')" "1 1"
+run2 popupStallT "$T/ps.o" "$T/ps.e"; check "popupStallT runs (its menu has no size, refused by name)" 4 $?
+sentinel "popupStallT sentinel" "$T/ps.e" "SENTINEL popupStall reached the foot"
+_ofeq "popupStallT both clicks return" "$(grep -c '^PS-[23] ' "$T/ps.e" | tr -d ' ')" "2"
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

@@ -5,7 +5,7 @@ include(utilities);
 include(unitTests);
 registry(fILEs);
 define
-    tutorialFile File='incant/fixitParts/popupStallTutorial';
+    tutorialFile File='incant/pop/popupStallTutorial';
     ;
 search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
 include(tutorialFile);
@@ -16,7 +16,7 @@ define
     ;
 search PopupStall FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
 show(tutorialTests);
-cerr "ANCHOR popupOffscreenStall -- the tutorial's picker carries popup:=tutorialTestMenu; one offscreen click on it":;
+cerr "ANCHOR popupStallT -- the tutorial's picker carries popup:=tutorialTestMenu; one offscreen click on it":;
 fixPopupOffscreenStallHere = 0;
 cerr "PS-1 the window is shown; clicking the picker":;
 windowClick(psOnPicker);
@@ -25,6 +25,11 @@ windowClick(psInOption);
 cerr "PS-3 the click on an option returned":;
 cerr "SENTINEL popupStall reached the foot":;
 stop();
+
+CURED 2026-12-16 (SEQ 899), and retired here from incant/fixits/popupOffscreenStall; formsPop.sh runs this file and popupStallWindowT.
+setFrame lays out an instance (layInstance, Commands.rtn), which never walks an attribute's own list, so it no longer follows
+the picker's popup attribute into the grammar. Still open: popup:= bound to our popup action (fixit popupAttrBindsAction).
+The text below is the fixit's record, as it was measured before the cure.
 
 LANE:  forms
 BLAST: SHARED
@@ -35,7 +40,7 @@ popupOffscreenStall -- road: kant form, tok engine. Chati's report: with popup:=
 picker, an offscreen run (windows = 2) reaches the popup's windowOffscreen line on the click and never reaches the
 next statement; incant/pop/popupAttrT reaches its sentinel on the same binary.
 
-THIS FILE IS CLOD'S RECONSTRUCTION, NOT CHATI'S OWN TEST (I do not have hers). incant/fixitParts/popupStallTutorial
+THIS FILE IS CLOD'S RECONSTRUCTION, NOT CHATI'S OWN TEST (I do not have hers). incant/pop/popupStallTutorial
 is the tutorial as of 2026-12-12 with one change: the picker's onClick:=tutorialToggleMenu became
 popup:=tutorialTestMenu. Measured 2026-12-12 on trunk after the merge of collector-step1:
   - PS-1 prints, then the click prints two refusals:
@@ -54,8 +59,8 @@ the picker now holds the menu by popup:=; popupAttrT's pqPop is not reachable fr
 Whether copyDeep should refuse a loop by name is a design question, not answered here.
 
 THE SECOND CASE, CHATI'S OWN SHAPE (added 2026-12-13, GO 4; her bar notes of 2026-12-12 and 2026-12-13).
-Run it by itself, since the first case never returns:   incant incant/fixitParts/popupStallWindowCase
-Its form is incant/fixitParts/popupStallWindow: the menu is a separate window, width=255 height=184, modal=1, held by
+Run it by itself, since the first case never returns:   incant incant/pop/popupStallWindowT
+Its form is incant/pop/popupStallWindow: the menu is a separate window, width=255 height=184, modal=1, held by
 the picker's popup:=; no tutorialTestPage holder and no field holding the page (the details form is held directly);
 the driver runs tutorialOpenTests() before the click, and clicks the picker at (100,95). Clod's rebuild from her
 words, not her file (her snapshot was overwritten). Measured 2026-12-13 on trunk at seal 605:
@@ -74,10 +79,4 @@ THE LINK, MEASURED 2026-12-16 (SEQ 896, debugger on the crash; docs/setFrameInst
 popupAttrBindsAction take the same path: the picker's popup attribute, popForm, registries, and on to the grammar, where the
 rule DefinE holds MemberS and MemberS holds DefinE. That is the loop; no form holds itself. The way in is that popup:= was
 bound to utilities' popup ACTION, because Utilities was on the search list at the form's define: fixit popupAttrBindsAction.
-CONTROL: popupStallWindowCase with Utilities off that one search line reaches its sentinel, exit 0.
-
-NEXT: BEST GUESS -- not a recommendation; waits for Tony's ruling on the setFrame design.
-  (a) the instance of docs/setFrameInstanceRecon.md 6a: an attribute's own list is shared, never walked, so the copy never
-      enters the action (grade: likely; killed if another path reaches the grammar through members).
-  The wrong binding is popupAttrBindsAction's, and (a) does not cure it: every popup would still open the last form written.
-  Taken: PS-2 and PS-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PS-1.
+CONTROL: popupStallWindowT with Utilities off that one search line reaches its sentinel, exit 0.

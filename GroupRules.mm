@@ -2680,8 +2680,9 @@ extern "C" char *concatText(char *left, char *right)
     setFrame on a copyOf of a form wrote frames into the form's own fields
     three levels down). A holder is copied as a holder: what it holds is not
     copied, so fill:=wall still holds wall. A field's properties (CodE, BlocK)
-    are shared, on a property list of the copy's own. setFrame lays out a
-    copyDeep of the form (forms step 6, SEQ 626).
+    are shared, on a property list of the copy's own. It walks whatever an
+    attribute lists, so it is for small closed things: a style, a template.
+    setFrame lays out a layInstance of the form instead (SEQ 899).
 *******************************************************************************/
 extern "C" GroupItem *copyDeep(GroupItem *grup)
 {
@@ -10109,6 +10110,48 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	return ruler->trueResult;
 }
 
+/*******************************************************************************
+    layInstance() makes the field setFrame lays out (SEQ 899; the design is
+    docs/setFrameInstanceRecon.md section 6a). The argument is the form's
+    definition, or a row to repeat. Each field has a body of its own, each
+    attribute has a body of its own, and the members are made the same way.
+    Every field keeps a `spec` property holding the field it was made from in
+    the definition. An instance of an instance keeps the first one's spec, so
+    a repeated row leads to the template in the definition.
+*******************************************************************************/
+extern "C" GroupItem *layInstance(GroupItem *from)
+{
+GroupItem 	*entry = 0;
+GroupItem 	*link = 0;
+GroupItem 	*block = 0;
+	if ( !from )
+		return 0;
+	block = ::ownBody(from);
+	if ( from->groupBody->groupList )
+		{
+		block->groupBody->groupList = new GroupList();
+		while ( entry = from->next(entry) )
+			{
+			// membersOnly an attribute's own list is shared and never walked: through a popup attribute it leads to the grammar, whose rules hold each other
+			if ( isAttribute(entry->options.affiliation) )
+				{
+				// listenersStay the definition keeps its listeners; the instance has none
+				if ( ::compare(entry->groupBody->tag,"notifyLIST") != 0 )
+					block->addAttribute(::ownBody(entry));
+				}
+			else	block->addMember(::layInstance(entry));
+			}
+		}
+	link = block->getProperty("spec");
+	if ( !link )
+		{
+		link = new GroupItem("spec");
+		link->setGroup(from);
+		block->addProperty(link);
+		}
+	return block;
+}
+
 // limitWriteCheck after the write: a bad maxLimit or repeatLimit is refused and the prior count put back (F-27)
 extern "C" void limitWriteCheck(GroupItem *target, int priorLimit)
 {
@@ -12482,6 +12525,33 @@ GroupItem 	*body = arms->get(2);
 	if ( whileRuler->branchKind == 3 ) return bodyResult;
 	
 	return 0;
+}
+
+/*******************************************************************************
+    ownBody() copies one field and nothing under it: the tag, the value and the
+    flags in a body of its own, and the properties on a property list of its
+    own. What the field lists is the same list, by pointer, so the caller
+    either leaves it shared and unwalked, or gives the copy a list of its own.
+*******************************************************************************/
+GroupItem *ownBody(GroupItem *from)
+{
+GroupItem 	*entry = 0;
+GroupItem 	*block = new GroupItem();
+	*block->groupBody = *from->groupBody;
+	block->groupBody->flags.isLocal = 0;
+	block->groupBody->flags.isVirtual = 0;
+	block->groupBody->flags.hasListeners = 0;
+	if ( from->groupBody->propertyList )
+		{
+		block->groupBody->propertyList = 0;
+		entry = from->groupBody->propertyList->firstInList;
+		while ( entry )
+			{
+			block->addProperty(entry);
+			entry = entry->nextInParent;
+			}
+		}
+	return block;
 }
 
 // ownStatement one statement under a loop (SEQ 516): a seq becomes bodySeq and its statements are walked; an if's arms are walked; anything else -- a nested loop included -- is left alone

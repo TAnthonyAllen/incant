@@ -5,7 +5,7 @@ include(utilities);
 include(unitTests);
 registry(fILEs);
 define
-    tutorialWindowFile File='incant/fixitParts/popupStallWindow';
+    tutorialWindowFile File='incant/pop/popupStallWindow';
     ;
 search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
 include(tutorialWindowFile);

@@ -152,12 +152,12 @@ define
             if fdCounts == 1;
                 if direct > 0;
                     valueCount = direct - 1;
-        // repeatInPlace the repeats are deep copies added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
+        // repeatInPlace the repeats are instances added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
         while valueCount > 0;
             --valueCount;
             fdSeen = 0;
             for members grup in argument;
-                if fdSeen < memberCount;    argument +/ copyDeep(*grup);
+                if fdSeen < memberCount;    argument +/ layInstance(*grup);
                 ++fdSeen;
         if fdPour == 1;
             psField := argument;
@@ -1132,7 +1132,8 @@ define
         setFrame -- forms step 6 (Tony's design of 2026-11-07; SEQ 626).
         ONE argument, a request holding form:= the form and, optionally,
         frame:= a field of its own, outside the form, holding x y width height.
-        setFrame copies the form, lays out the copy and returns it. The form's
+        setFrame makes an instance of the form (layInstance: each field keeps
+        a spec property, the field it came from), lays it out and returns it. The form's
         definition is never written, so a declared percent, a down=3 and the
         member set are all still there for the next run, and every run is a
         fresh run. With a frame the copy's top takes the frame's four values;
@@ -1176,8 +1177,8 @@ define
         if sfDeep == 0;     slTop = string $*sfName$;
         sfMark := new(*sfName);
         sfChain +% *sfMark;
-        // deepCopy copyOf shares bodies below the second level, so a deep form would be written (measured, SEQ 626)
-        sfLaid := copyDeep(**sfForm);
+        // instance every field laid out has a body of its own and a spec property holding the definition it came from, which is never written (SEQ 899)
+        sfLaid := layInstance(**sfForm);
         if sfUse == 1;
             *sfLaid :% copyOf(**sfFrame["x"]);
             *sfLaid :% copyOf(**sfFrame["y"]);
