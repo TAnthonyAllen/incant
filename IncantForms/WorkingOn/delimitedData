@@ -1,82 +1,322 @@
 /*****************************************************************************
-	This is the delimitedData incantation.
+    delimitedData -- the first row supplies names, later rows supply values.
+    The two selections below stand in for a selector popup. The resulting
+    sources are ordinary records that runQuery can use without the input file.
 *****************************************************************************/
 Start();
 include(utilities);
+include(queryFile);
 search Utilities list;
-
 registry(TESTing);
-/*****************************************************************************
-	The following is a first draft of fields that process a comma delimited file.
-    The file is assumed to contain records where every record is a row of
-    plain text fields separated by a comma, the the row ending in a new line.
-
-    The process: source is a field loaded initially via getFile so it contains
-    a buffer with the file contents. Records are read in via loadRecords() which
-    calls getRecord repeatedly to read in one record, iterating thru the fieldList
-    provided by the user which has a list of fields to go into a record. For
-    each of those fields, getRecord runs the DataInputField rule to extract the
-    next input field from the source and stick it in the record it returns.
-    The contents of a record is a list of every input field read in from a row
-    of the source, not includeing skipped fields. A row is a line in the source
-    terminated by a \n character.
-*****************************************************************************/
 define
-    comma=",";
-    currentField;
-    dataDelimiter=[\t \n];
-    dataFile;
-    fieldList one two SKIp some SKIp SKIp more;
-    fieldCount=4;
-    fieldsRead=0;
-    lastField;
-    newLine="\n";
-    SKIp;
-    source File="Tests/delimitTest";
+    // The request chooses a reader. Both accept CR, LF and CRLF.
+    showDetails=0;
+    tabs=[\t\r\n];
+    commas=[,\r\n];
+    cellEnd;
+    cr="\r";
+    lf="\n";
+    // The reader reuses this workspace. Each completed record belongs to
+    // the destination of the current request.
+    header;
+    fieldList;
+    fieldCount=0;
+    column=0;
+    headerDone=0;
+    wasCR=0;
+    chosen;
+    outputRows;
     record;
     recordCount=0;
-    DataInputField isRule inputField=dataDelimiter{ newLine?^ comma? guard='n' code={
-        if newLine.datA != 0;   lastField = 1;
-        if currentField.isGrouP;
-            *currentField = *inputField;
-            record      +/ *currentField;
-            ++fieldsRead;
-        return  inputField;
+    shortRows=0;
+    extraRows=0;
+
+    // Walk the header in file order. One position in fieldList for every
+    // column, including the ones the customer did not select.
+    makeFieldList code={
+        clear(fieldList);
+        fieldCount = 0;
+        for grup in header; members
+            hName = string $*grup.taG$;
+            if argument[hName];
+                fieldList +/ new(hName);
+                ++fieldCount;
+            else    fieldList +/ new("SKIp");
+        if fieldCount != argument.listLengtH;
+            cerr "Check selection against header. Names requested" argument.listLengtH "found" fieldCount:;
+        if showDetails == 0;    return;
+        cout "SELECTED" fieldCount "of" header.listLengtH:;
+        dumpField(fieldList);
         };
+
+    // Empty selected cells still have a name. Only create attributes for
+    // the selected positions. A long row is consumed to its own end.
+    keepCell code={
+        if column > fieldList.listLengtH;    return;
+        kcSlot := fieldList[column];
+        kcName = string $*kcSlot.taG$;
+        if kcName == "SKIp";    return;
+        kcField := new(kcName);
+        if argument.datA != 0;    *kcField = argument;
+        *record +% *kcField;
+        };
+    emptyCell;
+
+    // Finish one record at its own boundary. A missing trailing column
+    // supplies an empty attribute if selected. Never borrow from the next row.
     getRecord code={
-        iterate grup on fieldList;
-        while ++grup;
-            fieldName = *grup.taG;
-            if fieldName != "SKIp"; currentField := new(fieldName);
-            else    clear(currentField);
-            if DataInputField();
-                if lastField == 1;
-                    lastField = 0;
-                    if fieldsRead < fieldCount; return 0;
-                    else
-                        fieldsRead = 0;
-                        dataFile +/ copyOf(record);
-                        clear(record);
-                        ++recordCount;
-                        // the following two lines are there as a probe to verify record contents, not needed otherwise
-                        recordField := dataFile.lasT;
-                        dumpField(*recordField);
-                        return recordCount;
-            else
-                cerr "getRecord ran out of input":;
-                return 0;
+        if column < fieldList.listLengtH;    ++shortRows;
+        if column > fieldList.listLengtH;    ++extraRows;
+        while column < fieldList.listLengtH;
+            ++column;
+            keepCell(emptyCell);
+        *outputRows +/ *record;
+        ++recordCount;
+        column = 0;
         };
-    loadRecords code={
-        pushInputField(argument);
-        while getRecord(); continue;
-        popInputField();
-        if recordCount > 0;    dumpField(dataFile);
-        else    cerr "No records loaded":;
+
+    // Repeat inside the grammar. The ^ on the repeated call matters:
+    // ordinary whitespace skipping would swallow adjacent tabs.
+    takeCell code={
+        // A CR followed immediately by LF ends one row.
+        priorCR = wasCR;
+        wasCR = 0;
+        if cellEnd == cr;    wasCR = 1;
+        if priorCR == 1;
+            if cellEnd == lf;
+                if argument.datA == 0;    return 1;
+        ++column;
+        lastCell = 0;
+        if cellEnd == cr;    lastCell = 1;
+        if cellEnd == lf;    lastCell = 1;
+        if headerDone == 0;
+            header +/ new(argument);
+            if lastCell == 1;
+                if showDetails == 1;    dumpField(header);
+                makeFieldList(*chosen);
+                headerDone = 1;
+                column = 0;
+            return 1;
+        if fieldCount == 0;
+            if lastCell == 1;    column = 0;
+            return 1;
+        if column == 1;    record := new("record");
+        keepCell(argument);
+        if lastCell == 1;    getRecord();
+        return 1;
+        };
+
+    tabCell isRule inputField^{=tabs ending^=tabs guard='n' code={
+        cellEnd = *ending;
+        return takeCell(*inputField);
+        };
+    commaCell isRule inputField^{=commas ending^=commas guard='n' code={
+        cellEnd = *ending;
+        return takeCell(*inputField);
+        };
+    // The up-to-set rule needs a delimiter. Take a final value without a
+    // line ending separately, subject to kant's limit on a repeated set.
+    tailCell isRule tailValue+^=[^\r\n] guard='n' code={
+        if fieldCount == 0;    return 1;
+        ++column;
+        if column == 1;    record := new("record");
+        keepCell(*tailValue);
+        getRecord();
+        return 1;
+        };
+    // Consume the optional last value before the rule releases its input.
+    tabRows isRule tabCell+^ tailCell?^ guard='n';
+    commaRows isRule commaCell+^ tailCell?^ guard='n';
+    runDelimit code={
+        if argument["File"];    lrReader := argument["reader"];
+        else
+            cerr "runDelimit needs File":;
+            return;
+        lrWanted := argument["wanted"];
+        lrInto := argument["into"];
+        if lrReader.isGrouP == 0;
+            cerr "runDelimit needs reader:=tabRows or reader:=commaRows":;
+            return;
+        if lrWanted.isGrouP == 0;
+            cerr "runDelimit needs wanted:=aSelection":;
+            return;
+        if lrInto.isGrouP == 0;
+            cerr "runDelimit needs into:=aDestination":;
+            return;
+        showDetails = 0;
+        if argument["showSteps"];    showDetails = 1;
+        getFile(argument);
+        chosen := **lrWanted;
+        outputRows := **lrInto;
+        wasCR = 0;
+        clear(header);
+        clear(fieldList);
+        fieldCount = 0;
+        clear(*outputRows);
+        column = 0;
+        headerDone = 0;
+        recordCount = 0;
+        shortRows = 0;
+        extraRows = 0;
+        **lrReader(argument);
+        if fieldCount > 0;
+            // The last byte may itself have been a field separator.
+            if column > 0;
+                ++column;
+                keepCell(emptyCell);
+                getRecord();
+        if showDetails == 0;    return;
+        cout "LOADED" recordCount "short" shortRows "long" extraRows:;
+        if recordCount == 0;    return;
+        firstRow := *outputRows.firsT;
+        dumpField(*firstRow);
+        lastRow := *outputRows.lasT;
+        dumpField(*lastRow);
+        };
+
+    // The caller supplies the file, grammar, wanted names and destination.
+    // Add showSteps to see the header, generated fieldList and sample records.
+    selection Name Artist Album Genre Time Plays;
+    selectionB Name Location;
+    danceSource;
+    otherSource;
+    mainLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selection into:=danceSource showSteps;
+    otherLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selectionB into:=otherSource;
+
+    // Query the first source AFTER the second load.
+    byArtist isQuery Artist="A.R. Rahman";
+    artistRequest query:=byArtist source:=danceSource;
+    country isQuery Genre="Country";
+    countryRequest query:=country source:=danceSource;
+    noSuchArtist isQuery Artist="No such playlist artist";
+    emptyRequest query:=noSuchArtist source:=danceSource;
+    showMatches code={
+        hits := runQuery(argument);
+        hitCount = *hits.listLengtH;
+        cout argument.taG "matches" hitCount:;
+        if *hits.listLengtH;
+            sample := *hits.firsT;
+            dumpField(*sample);
         };
     ;
-getFile(source);
-loadRecords(source);
+
+runDelimit(mainLoad);
+selectionB +/ new("Last Played");
+selectionB +/ new("My Rating");
+runDelimit(otherLoad);
+showMatches(artistRequest);
+showMatches(countryRequest);
+showMatches(emptyRequest);
 stop();
+
+USING runDelimit                                           2026-12-16
+
+The first row supplies the names. Each subsequent row supplies the values.
+Choose the columns you want to keep and runDelimit builds a source you can
+query as often as you like.
+
+TRY THE PLAYLIST
+
+Run this incantation as it stands. The first call reads Tests/Dance.txt.
+Here are the four lines to look for above stop().
+
+    selection Name Artist Album Genre Time Plays;
+    danceSource;
+    mainLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selection into:=danceSource showSteps;
+
+    runDelimit(mainLoad);
+
+The first three lines belong inside the define. The call goes after it.
+runDelimit is defined in this incantation. The examples below stop() are
+for reading. Put your own example above stop() to run it.
+
+The first member of danceSource should look like this.
+
+    record
+        Name=Kabhi Kabhi Aditi Zindagi
+        Artist=A.R. Rahman
+        Album=Jaane Tu Ya Jaane Na
+        Genre=International
+        Time=220
+        Plays=165
+
+READ YOUR OWN FILE
+
+For a comma-delimited file with columns City, Name and Phone, suppose you
+want just the names and phone numbers. Add these lines to the define.
+
+    contactFields Name Phone;
+    contacts;
+    contactLoad File="Tests/contacts.txt" reader:=commaRows wanted:=contactFields into:=contacts;
+
+Then add this call before stop().
+
+    runDelimit(contactLoad);
+
+    File        Give the path of your file in place of the example path.
+    reader      Use tabRows for tabs or commaRows for commas.
+    wanted      Give a list of names spelled as they appear in the header.
+    into        Name the field that will receive the records. Running again
+                replaces its contents. Use a second field to keep both loads.
+    showSteps   Optional. Show the header, fieldList, counts and first and
+                last records. Leave it off for a quiet load.
+
+For a name containing spaces, add a named member before you run the load.
+
+    selectionB +/ new("Last Played");
+
+The second playlist example does this for Last Played and My Rating.
+These lists stand in for the proposed selector popup. You can choose
+columns by name today. You never have to count intervening columns or
+write SKIp. The reader generates fieldList in the order of the file.
+
+QUERY THE RESULT
+
+The selection chooses columns. A query can then choose records. For
+example, these two definitions ask for the tracks whose Genre is Country.
+
+    country isQuery Genre="Country";
+    countryRequest query:=country source:=danceSource;
+
+    showMatches(countryRequest);
+
+showMatches calls runQuery and prints the count and first match. The
+example runs all three queries on danceSource after loading otherSource.
+With this playlist, expect 1 match for A.R. Rahman, 79 for Country and
+0 for the deliberately absent artist. Changing the query alone requires
+no new load. To query another column, include it in wanted and reload.
+
+READING THE COUNTS
+
+Both loads produce 155 records. Why does showSteps also say 155 short?
+The header names 31 columns but every track ends at column 30. Location,
+the last column, is missing. The reader counts the full width of each
+input row before considering which columns you kept.
+
+An empty cell or a missing trailing value leaves the selected attribute
+present with no value. A presence query can still find it. Extra columns
+past the header are counted as a long row and ignored.
+
+Use distinct, nonempty column names and reserve SKIp. The readers accept
+CR, LF and CRLF line endings and plain delimited text. Quotes do not
+protect embedded commas, tabs or line breaks. Run one load at a time.
+
+---------------------------------------------------------------------------
+IMPLEMENTATION NOTE
+A question for Clay and Clod. Does assignment from an empty result leave
+the receiver's old members by design? To reproduce, declare a field named
+matching in the define above and put these commands before stop():
+
+    matching = runQuery(countryRequest);
+    cout matching.listLengtH:;
+    matching = runQuery(emptyRequest);
+    cout matching.listLengtH:;
+
+I got 79 then 79. Clearing matching before the second assignment gave 0.
+Passing the result directly to a counting action also gave 0. showMatches
+uses a fresh local holder each time. No change to runQuery.
+
+---------------------------------------------------------------------------
 
 The following is the transcript of a discussion I had w/ChatGPT on our source pour form design
 

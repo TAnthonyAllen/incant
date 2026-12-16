@@ -45,3 +45,5 @@ NEXT: OPEN
   What would generate a fix: read how a define resolves an attribute's NAME (not its value) against the search list, and
   whether an attribute name should ever be looked up there; seal 527's finding and F-169 are the nearest kin.
   Taken: the click line reads "opened popup pbFirst". Not taken (today): "opened popup pbLast", then a hang or a crash.
+  THE CRASH HALF IS popupOffscreenStall's (measured 2026-12-16, SEQ 896): the layout after the click copies the action's own list,
+  which leads to the grammar, which loops. The setFrame design (docs/setFrameInstanceRecon.md) would end the crash, not the binding.

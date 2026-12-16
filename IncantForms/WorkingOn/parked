@@ -52,6 +52,8 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+MOVED TO GO ORDERS (incant++) 2026-12-16 15:02, Tony approved 15:02: GO 1, SETFRAME SPEC IN / INSTANCE OUT, READ-ONLY.
+
 MOVED TO GO ORDERS (incant++) 2026-12-12 11:10, Tony approved 11:09: THE COLLECTOR (KE-5), A READ-ONLY RE-LOOK.
    Tony, 11:07: kant's morning items (the non-zero exit's stroke 2, kantGrammar's step 2, lastREF's step 2) move
    to the afternoon; a gap filler or two this morning if the re-look is quick.
@@ -171,21 +173,36 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
-HANDOFF, Clay to Clay, 2026-12-16 10:55, at the morning shutdown (kant; replaces the 2026-12-15 16:40 note, read and done). READ CLOD'S SEAL FIRST.
-   SEALED THIS MORNING: 614 lastref-step2 (a bare accessor on the new road reads lastREF; the new road's for sets it; a
-   top-level lastREF refuses; fixit newRoadBareTagInFor retired). At the shutdown seal: lastref-step3 (rows only, do /
-   while / @ agree) and top-for-lastref (the session's gap-filler fixit). RULED 10:54 (Clay's leans): ++x.y bumps y --
-   only * binds its name first (narrows R1 of 2026-10-06); the NEW-ROAD CURE IS DOCKETED, not built. The warm-up STAYS,
-   retired with the way back; start-up time back = saving the built chains (docketed). Fixit ifLastREFArmRuns open.
-   STANDING (Tony 09:48, in CLAUDE.md): one or two small fixits as gap fillers every session; Clod names the next two at
-   each session's end. His next two: closeFileLastCrash, countCompareWraps.
-   theBar: Clay's 12-16 turn on tree as setFrame's yardstick; Tony agreed (tree and delimitedData stay below bail).
-   FORMS AFTERNOON OPENS WITH: the setFrame look, spec in / instance out, with copyDeep, read-only. Fold in as tests:
-   Chati's row heights (glen open 4 rows 72, hard open 6 rows 108; height=20 gives 80 / 120; same whether 18 comes
-   by merge or by style:=), the order resolve -> measure -> place, partial re-layout of one holder with the next click
-   finding the same row, what a result / copy shares vs owns (one rule), and the lay-out-or-paint list. Plus one or two
-   small fixits.
-   NEXT KANT MORNING, not ordered: the ++x.y new-road cure; lastREF step 4 (a true local); the silent ones (12-11's three).
+HANDOFF, Clay to Clay, 2026-12-16 15:00, WAKE-UP NOTE for a fresh Clay at the forms afternoon (replaces the 10:55 note).
+   READ FIRST: docs/wakeup.md (the shared page), then Clod's newest entries in incant++'s Clod response (his morning
+   shutdown seal, lastref-step3 + top-for-lastref), then theBar.txt from the top down to "CLAY, 2026-12-16 morning".
+   Clod is NOT awake yet; Go orders is empty. Tony is back from the gym, rested.
+   THIS MORNING (kant): seal 614 lastref-step2; then lastref-step3 (rows only) and top-for-lastref (gap-filler fixit),
+   sealed at the shutdown. RULED 10:54: ++x.y bumps y (only * binds first; narrows R1 of 10-06) -- the new-road cure is
+   DOCKETED, not built; the warm-up STAYS (retires with the way back); start-up time back = saving built chains.
+   STANDING (Tony 09:48, in CLAUDE.md): one or two small fixits as gap fillers EVERY session; Clod names his next two
+   at each session's end. Named: closeFileLastCrash, countCompareWraps.
+   THE BAR TODAY: Chati + Haps worked tree (IncantForms/Windows/tree, below bail()) and delimitedData (below stop():
+   runDelimit, columns by name, load once / query many, 155 tracks, Country 79). Clay answered twice: tree and the
+   playlist are TESTS for the setFrame design, built only after it is ruled (Tony agreed 09:01). Clay's lean, not
+   ruled: an empty query result is zero rows, not a no-op and not an error. NEW SILENT ONE (Chati's implementation
+   note): matching = runQuery(...) with an empty result leaves the old members (79 stays 79). Clay's lean: a defect;
+   put it on the silent ones census line; Clod measures which assignments treat an empty list as nothing, Tony rules.
+   THE AFTERNOON'S ORDER, to draft for Tony's yes (not yet drafted): GO 1, forms, READ-ONLY: setFrame spec in /
+   instance out, with copyDeep (the docketed item in Topics/forms; notes in parked, Docketed notes, MERGED 12-15).
+   The look: every setFrame caller and trigger; every write on the copy sorted geometry / resolved style / picks /
+   stamps / repeats; every reader of the laid copy; every copyDeep and what it can reach. Then a DESIGN proposal:
+   each display field holds what layout decided plus one link to its spec; the walk follows members only; the order
+   resolve -> measure -> place; the lay-out-or-paint list (one list beside setFrame); what a result / copy shares vs
+   owns (one rule for copyDeep, runQuery results and a reader that reuses its record); partial re-layout of one
+   holder (frame, look, heldIn kept; next click finds the same row). TESTS to name in it: firstLight's PDF the same
+   bytes; Chati's row heights (glen open 4 rows 72, hard open 6 rows 108; height=20 gives 80 / 120; same whether 18
+   comes by merge or by style:=); a selecting click repainted == a fresh layout with that selection; the playlist
+   (zero rows, 155 rows). Nothing built. Plus Clod's gap-filler fixit(s).
+   NEXT KANT MORNING, not ordered: the ++x.y new-road cure; lastREF step 4 (a true local); the silent ones (12-11's
+   three, the late switch, and the empty-assignment one).
+   TONY'S WAYS: end every turn with the one decision, one sentence; leans stated; a buy goes from Tony to Clod;
+   Clay writes go orders into incant++ Go orders only after Tony's yes; push him off the desk while Clod works.
 
 HANDOFF, Clay to Clay, 2026-12-12 12:05, at the morning shutdown (kant; a read-only morning). READ CLOD'S SEAL FIRST.
    THE AFTERNOON OPENS WITH THE FOUR RULINGS (Tony, 12:03: "yes to that"), at the top of this file, A to D, one at a

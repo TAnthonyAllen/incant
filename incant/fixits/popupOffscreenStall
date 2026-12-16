@@ -70,6 +70,14 @@ stall, which fits her report; that hers and this one are the same fault is likel
 NOT measured: the case with modal taken off (she says it stalled the same); which link closes the loop.
   Taken: PW-2 and PW-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PW-1.
 
-NEXT: OPEN. What would generate an answer: stop in copyDeep at depth 50 and print the tags of the last eight
-fields on the stack; the repeating run of names is the loop.
+THE LINK, MEASURED 2026-12-16 (SEQ 896, debugger on the crash; docs/setFrameInstanceRecon.md section 4). Both cases here and
+popupAttrBindsAction take the same path: the picker's popup attribute, popForm, registries, and on to the grammar, where the
+rule DefinE holds MemberS and MemberS holds DefinE. That is the loop; no form holds itself. The way in is that popup:= was
+bound to utilities' popup ACTION, because Utilities was on the search list at the form's define: fixit popupAttrBindsAction.
+CONTROL: popupStallWindowCase with Utilities off that one search line reaches its sentinel, exit 0.
+
+NEXT: BEST GUESS -- not a recommendation; waits for Tony's ruling on the setFrame design.
+  (a) the instance of docs/setFrameInstanceRecon.md 6a: an attribute's own list is shared, never walked, so the copy never
+      enters the action (grade: likely; killed if another path reaches the grammar through members).
+  The wrong binding is popupAttrBindsAction's, and (a) does not cure it: every popup would still open the last form written.
   Taken: PS-2 and PS-3 print and the run reaches its sentinel. Not taken (today): exit 139 after PS-1.
