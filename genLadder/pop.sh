@@ -10709,7 +10709,7 @@ _ofeq "bareAccessorT the new road = the old road, line by line (vacuity: 31 line
 _ofeq "bareAccessorT the three bodies compiled = interpreted on the new road (compiles / lines)" "$(cmp -s "$T/ba.2" "$T/ba.3" && echo same || echo differs) $(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ba.e") $(wc -l < "$T/ba.3" | tr -d ' ')" "same 3 31"
 _ofeq "bareAccessorT new road, in an action: tag, text, length, kind, member, noPrint are the argument's" "$(_baV reads)" "baList x 3 13 0 0|"
 _ofeq "bareAccessorT new road, stored / plus one / two summed; as a call's argument and a subscript" "$(_baV stored)$(_baV 'as an argument')" "3 plus 4 summed 2|baList as a subscript 2|"
-_ofeq "bareAccessorT new road, after a call returns it is the action's own argument again (step 1); a write lands on the argument" "$(_baV 'after a call')$(_baV written)" "3 baList|1|red|kaOne|kbTwo|"
+_ofeq "bareAccessorT new road, after a call returns it is the action's own argument again (step 1); a write lands on the argument" "$(_baV 'after a call')$(_baV written)" "3 baList|in a loop red|in a loop kaOne|in a loop kbTwo|1|"
 _ofeq "bareAccessorT new road, in a for: the member walked -- all / members / attributes / back" "$(_baV all)/$(_baV members)/$(_baV attributes)/$(_baV back)" "red|kaOne|kbTwo|/kaOne|kbTwo|/red|/kbTwo|kaOne|red|"
 _ofeq "bareAccessorT new road, a for in a for: the inner's member, then the outer's again" "$(_baV inner)/$(_baV outer)" "kaDeep|/red|kaOne|kbTwo|"
 _ofeq "bareAccessorT new road, after the loops and after a break: the argument again; iterate: the member stepped to" "$(_baV 'after the loops')$(_baV 'after a break')/$(_baV iterate)" "baList|baList|/red|kaOne|kbTwo|"
