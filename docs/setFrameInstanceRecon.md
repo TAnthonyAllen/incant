@@ -70,7 +70,7 @@ None loops, and no attribute in them had a list of its own. So copyDeep is not a
 - **Control, measured:** the same case with Utilities off that one search line runs to its end, exit 0.
 - Why the first layout passes and the one after the click dies: inferred, not measured. The action's list is filled when it first runs.
 
-So the two fixits are one fault with two faces. The design below ends the crash. It does not cure the wrong binding: every
+CURED by stroke 1 (SEQ 899): popupOffscreenStall is retired. So the two fixits are one fault with two faces. The design below ends the crash. It does not cure the wrong binding: every
 popup would still open the last form written.
 
 ## 5. Faults found on the way (measured)
@@ -85,7 +85,10 @@ popup would still open the last form written.
 
 ## 6. The design
 
-### a. The instance
+### a. The instance -- BUILT, stroke 1 (SEQ 899, bought 2026-12-16, seal 617)
+As built: `layInstance` in Commands.rtn. An instance of an instance keeps the first one's spec, so a repeated row's spec is the
+template in the DEFINITION, not the laid template row. Attributes carry no spec. A listener list is not carried over.
+
 One new C++ command, about the size of copyDeep, builds it: `layInstance(specField)`.
 - A new field with the spec's tag, value and flags.
 - Its attributes, each with a body of its OWN (passes re-point them), but an attribute's own list is **shared, never walked**.
@@ -151,7 +154,7 @@ move there later; it is kept by form name today.
 | A selecting click repainted == a fresh layout with that selection | nothing to compare yet: every click is a fresh layout. Must include a poured row |
 | The playlist: 155 rows, and zero | 155 right; zero shows the template row |
 
-Add two: a click on row 3 outlines row 3 only; popupOffscreenStall reaches its end.
+Add two: a click on row 3 outlines row 3 only; popupOffscreenStall reaches its end (DONE, stroke 1: popupStallT and popupStallWindowT in formsPop.sh).
 
 ## 8. Strokes, if ruled
 1. The instance (6a), with the passes untouched. firstLight the same; the popup crash gone.

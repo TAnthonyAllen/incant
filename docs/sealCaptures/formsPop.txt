@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2441168 bytes  Dec 16 15:59
+  bin   2441488 bytes  Dec 16 16:36
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -924,5 +924,16 @@
   ok    jitWarmT JW-1 lastREF is as the foot found it: before the include / after / after a second include = [(null) (null) (null)]
   ok    jitWarmT JW-2 every KantJitter action that carries code is built once the file is loaded (coded = the file's own count, 36 / built) = [JW-2 coded 36 built 36]
   ok    the switch ships off: pROPERTIEs' kantJit=0 in incant/setup / utilities includes kantJitter only under it = [1 / 1 0]
+  ok    layInstanceT runs
+  ok    layInstanceT sentinel
+  ok    layInstanceT spec: the top, its member, the member's member, three repeated rows, an instance of an instance = [ligForm comes from ligForm|ligRow comes from ligRow|ligCell comes from ligCell|ligRep comes from ligRep|ligRep comes from ligRep|ligRep comes from ligRep|ligForm comes from ligForm|]
+  ok    layInstanceT the definition is not written: a height on the instance / what setFrame's copy and the definition list = [height written on the instance 77 the definition 20|the laid copy lists 10 the definition 6|]
+  ok    layInstanceT a laid row's spec is the definition's own template, not a copy of it = [a laid row's own height 20 its spec's, the definition now at 55 55|a laid row's own height 20 its spec's, the definition now at 55 55|a laid row's own height 20 its spec's, the definition now at 55 55|]
+  ok    popupStallWindowT runs
+  ok    popupStallWindowT sentinel
+  ok    popupStallWindowT a popup:= with Utilities searched: the popup opens from the click, then its option fires = [1 1]
+  ok    popupStallT runs (its menu has no size, refused by name)
+  ok    popupStallT sentinel
+  ok    popupStallT both clicks return = [2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 825 green, see above
+FORMS POP FAILED -- 836 green, see above
