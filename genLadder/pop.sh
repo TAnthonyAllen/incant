@@ -10755,6 +10755,13 @@ _ofeq "topForRefT TF-1 a for at the top level: the members walked / before, afte
 _ofeq "topForRefT TF-2 naming lastREF after a for refuses by name / the next statement runs" "$(grep -c "^REFUSED lastREF -- named at a file's top level" "$T/tf.e") $(grep -c '^TF ran on' "$T/tf.e")" "1 1"
 _ofeq "topForRefT TF-3 after a break / after a for in a for / after a backwards for" "$(_tfL after-break)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/(null)|/(null)|"
 _ofeq "topForRefT TF-4 in an action: the outer's member after an inner for / the argument put back / after the call, nothing" "$(_tfL outer)/$(_tfL in-action)/$(_tfL after-call)" "tfA|tfB|/tfL|/(null)|"
+#  countCompareT SEQ 898 (a gap filler, 2026-12-16): two counts compare by value however far apart. Fixit countCompareWraps retired here by mapping: its
+#  control is near, its interpreted PIN is far and literals, its native PIN is literalsCompiled. H7 (seal 615's binary): far 0 0 0 0 1 1, noorder 0 0 1 1 0 0, farInterpreted and farCompiled 0 0 1, literals 0.
+run2 countCompareT "$T/cw.o" "$T/cw.e"; check "countCompareT runs" 0 $?
+sentinel "countCompareT sentinel" "$T/cw.e" "COUNTCOMPARE SENTINEL"
+_cwL () { sed -n "/^CCAT $1 *\$/{n;p;}" "$T/cw.o" | sed 's/^CC //; s/ *$//'; }
+_ofeq "countCompareT > >= < <= right way, > < wrong way: 2^31 not crossed / crossed / exactly 2147483647 apart / equal" "$(_cwL near)/$(_cwL far)/$(_cwL noorder)/$(_cwL equal)" "1 1 1 1 0 0/1 1 1 1 0 0/1 1 1 1 0 0/0 1 0 1 0 0"
+_ofeq "countCompareT crossed, > < right way, > wrong way: interpreted / compiled; literals interpreted / compiled; compiles" "$(_cwL farInterpreted)/$(_cwL farCompiled)/$(_cwL literals)/$(_cwL literalsCompiled)/$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/cw.e")" "1 1 0/1 1 0/1/1/2"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
