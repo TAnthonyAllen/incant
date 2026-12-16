@@ -1,0 +1,102 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(CountCompareT);
+define
+    njReq owner source result rule;
+    njNew code={
+        njSrc := argument.CodE;
+        njReq.owner  := argument;
+        njReq.source := njSrc;
+        njReq.rule   := KantGrammar["STARt"];
+        if compileIn(njReq);
+            njBlock = njReq.result;
+            *njBlock :. noPrinT;
+            argument :. isActioN;
+            argument +< *njBlock;
+        };
+    cwLow;
+    cwHigh;
+    cwSix code={
+        big = cwHigh;
+        low = cwLow;
+        r1 = 0;
+        if big > low;   r1 = 1;
+        r2 = 0;
+        if big >= low;  r2 = 1;
+        r3 = 0;
+        if low < big;   r3 = 1;
+        r4 = 0;
+        if low <= big;  r4 = 1;
+        r5 = 0;
+        if low > big;   r5 = 1;
+        r6 = 0;
+        if big < low;   r6 = 1;
+        print "CC" r1 r2 r3 r4 r5 r6:;
+        };
+    cwNew code={
+        big = cwHigh;
+        low = cwLow;
+        r1 = 0;
+        if big > low;   r1 = 1;
+        r2 = 0;
+        if low < big;   r2 = 1;
+        r3 = 0;
+        if low > big;   r3 = 1;
+        print "CC" r1 r2 r3:;
+        };
+    cwLit code={ big = 2000000000; low = 0 - 2000000000; r = 0; if big > low; r = 1; print "CC" r:; };
+    ;
+search CountCompareT;
+njNew(cwLit);
+njNew(cwSix);
+njNew(cwNew);
+cwHigh = 1000000000;
+cwLow = 0 - 1000000000;
+print "CCAT near":;
+cwSix();
+cwHigh = 2000000000;
+cwLow = 0 - 2000000000;
+print "CCAT far":;
+cwSix();
+cwHigh = 2147483647;
+cwLow = 0;
+print "CCAT noorder":;
+cwSix();
+cwHigh = 5;
+cwLow = 5;
+print "CCAT equal":;
+cwSix();
+cwHigh = 2000000000;
+cwLow = 0 - 2000000000;
+print "CCAT farInterpreted":;
+cwNew();
+krResolve(cwNew);
+kwCompile(cwNew);
+print "CCAT farCompiled":;
+cwNew();
+print "CCAT literals":;
+cwLit();
+krResolve(cwLit);
+kwCompile(cwLit);
+print "CCAT literalsCompiled":;
+cwLit();
+cerr "COUNTCOMPARE SENTINEL":;
+stop();
+
+countCompareT -- two counts compare by value however far apart (SEQ 898, 2026-12-16; it was fixit countCompareWraps, SEQ 676).
+compareValues subtracted one count from the other as ints, so a pair more than 2^31 apart took the wrong sign, and a pair
+exactly 2147483647 apart read as compareValues' own answer for "no order".
+Each CC line: > >= < <= the right way round (want 1 1 1 1), then > and < the wrong way round (want 0 0).
+equal       5 against 5: 0 1 0 1 0 0.
+farCompiled the same compare compiled: > < the right way round, > the wrong way round (want 1 1 0), as interpreted.
+literals    the fixit's own pair, written in the body: > interpreted, then compiled (want 1, 1).

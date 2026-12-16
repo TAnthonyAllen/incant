@@ -2245,12 +2245,12 @@ use group1
                     }
                 else    result = compareMixed(group1,group2,1);
             case isCOUNT:
-                if group2.isNUMBER
+                // countsToo two counts compare as numbers: their int difference wraps past 2^31 and takes the wrong sign
+                if group2.isCOUNT || group2.isNUMBER
                     {
                     numeric = 1;
                     diff = number - group2.number;
                     }
-                or group2.isCOUNT   result = count - group2.count;
                 else    result = compareMixed(group1,group2,1);
             case isBUFFER:
             case isSTRING:

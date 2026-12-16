@@ -170,14 +170,12 @@ char 	*text2 = 0;
 				else	result = ::compareMixed(group1,group2,1);
 				break;
 			case 5:
-				if ( isNUMBER(group2->groupBody->flags.data) )
+				// countsToo two counts compare as numbers: their int difference wraps past 2^31 and takes the wrong sign
+				if ( isCOUNT(group2->groupBody->flags.data) || isNUMBER(group2->groupBody->flags.data) )
 					{
 					numeric = 1;
 					diff = group1->getNumber() - group2->getNumber();
 					}
-				else
-				if ( isCOUNT(group2->groupBody->flags.data) )
-					result = group1->getCount() - group2->getCount();
 				else	result = ::compareMixed(group1,group2,1);
 				break;
 			case 4:
