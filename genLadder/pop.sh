@@ -9233,8 +9233,9 @@ kindRow "scopeValueT SV-11 its neighbour still reads (non-zero sibling)" "$(_sv 
 kindRow "scopeValueT the warning names the field and the form, once" "$(grep -c '^WARNING =: height in svHeld holds a group' "$T/sv.e")" "1"
 #  ---- scopeValueNewT: =: ON kantGrammar (full monty step 1, stroke 2; fixit newRoadScopeStatement retired into it by mapping).
 #  scopeValueT's actions moved to the new road; every SV line must equal scopeValueT's (the old road, run just above as $T/sv),
-#  but SV-9: since stroke 3 (2026-11-20) it walks `for members grup in argument;` and its heights equal the old road's; its bare taG
-#  reads 1 on the new road where the old road reads the member's tag -- pinned as read; fixit newRoadBareTagInFor (Clod's lane, Tony 2026-11-20).
+#  but SV-9: since stroke 3 (2026-11-20) it walks `for members grup in argument;` and its heights equal the old road's. RE-PINNED SEQ 892
+#  (2026-12-16, lastREF step 2; Clay's GO 1 names the row): its bare taG read 1 on the new road, the accessor's own number; it now reads the
+#  member walked, as the old road's does, because the new road's bare accessor reads lastREF and its for writes it (bareAccessorT).
 perl -e 'alarm 20; exec @ARGV' "$B" "$(ip scopeValueNewT)" > "$T/svn" 2> "$T/svn.e"; _svnx=$?
 kindRow "scopeValueNewT runs" "$_svnx" "0"
 sentinel "scopeValueNewT sentinel" "$T/svn" "SCOPEVALUE SENTINEL"
@@ -9245,7 +9246,7 @@ kindRow "scopeValueNewT every SV line but SV-9 equals the old road's (vacuity: 1
 #  and frameWhole print three more of the same while they build, below
 _sv9 () { grep '^SV-9 ' "$1" | sed 's/^SV-9 [^ ]* //' | tr '\n' '|'; }
 kindRow "scopeValueNewT SV-9 for members walks the members: its heights = the old road's (vacuity: 2 lines)" "$( [ -n "$(_sv9 "$T/sv")" ] && [ "$(_sv9 "$T/sv")" = "$(_sv9 "$T/svn")" ] && echo same || echo differ) $(grep -c '^SV-9 ' "$T/svn" | tr -d ' ')" "same 2"
-kindRow "scopeValueNewT SV-9 bare taG in the walk reads 1 on the new road, the tag on the old (fixit newRoadBareTagInFor)" "$(grep '^SV-9 ' "$T/svn" | awk '{print $2}' | tr '\n' ' ')/ $(grep '^SV-9 ' "$T/sv" | awk '{print $2}' | tr '\n' ' ')" "1 1 / a b "
+kindRow "scopeValueNewT SV-9 bare taG in the walk reads the member's tag, new road / old road" "$(grep '^SV-9 ' "$T/svn" | awk '{print $2}' | tr '\n' ' ')/ $(grep '^SV-9 ' "$T/sv" | awk '{print $2}' | tr '\n' ' ')" "a b / a b "
 
 #  ---- forMembersT: THE FOR-FILTER ON kantGrammar (full monty step 1, stroke 3; Tony, 2026-11-20: `for members x in y;`, members only).
 #  Fixit newRoadForFilter retired into it by mapping: its control fxCtl (a plain for builds) -> FM-4 and FM-5; its gap fxBad (the trailing
@@ -10083,6 +10084,8 @@ _ofeq "kantSlotT row 13: statements run / testOP calls, each called twice; marks
 #  lines deleted (the twin). H7 (run SEQ 673): with the `?` taken back out the TOP rows are empty and ERROR processCode reads 12,
 #  not 1. ⚠ THE NEW ROWS KEEP THEIR VALUES UNDER THAT CONTROL: an action whose new-road build fails still has its old-road body and
 #  runs on it. So the first row's E1 (every njNew built) is what certifies that the NEW rows ran on the new road, not their values.
+#  RE-PINNED SEQ 892 (2026-12-16, lastREF step 2; Clay's GO 1 names rows b and c): the new-road callee's bare taG read 1, the accessor's own
+#  number; it now reads lastREF's field, the callee itself under f() and x under f(x), as the old road's rows beside it do.
 _ecF=$(ip emptyCallT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_ecF" > "$T/ec.o" 2> "$T/ec.e"; _ecx=$?
 sed '/^kwCompile(/d' "$_ecF" > "$T/ec.twin"
@@ -10093,8 +10096,8 @@ _ofeq "emptyCallT a: f() as a statement and inside an expression, old road (cont
 _ofeq "emptyCallT a: the same in a new-road action, a new-road action calling a new-road callee, and a top-level text" "$(_ecr 'a NEW' 'a NEW callee new')/$(_ecr 'a NEW callee new' 'a TOP')/$(_ecr 'a TOP' 'b OLD')" "fz ran |fz ran |8 |/fz ran |fz ran |8 |/fz ran |fz ran |8 |"
 _ofeq "emptyCallT b: inside f called as f(), old road (control): argument has no data and prints its own name, taG and @.taG read f" "$(_ecr 'b OLD' 'b NEW')" "0 |argument |fb |fb |"
 _ofeq "emptyCallT b: the same called from a new-road action and from a top-level text" "$(_ecr 'b NEW' 'b NEW callee new')/$(_ecr 'b TOP' 'c OLD')" "0 |argument |fb |fb |/0 |argument |fb |fb |"
-_ofeq "emptyCallT b: a new-road callee called as f(): argument is nothing and @.taG reads f (its bare taG reads 1 -- the new road's bare accessor, pinned, not cured)" "$(_ecr 'b NEW callee new' 'b TOP')" "0 |argument |1 |fbN |"
-_ofeq "emptyCallT c: f(x), argument is x, on the old road, from a new-road action, and into a new-road callee (bare taG 1 there too)" "$(_ecr 'c OLD' 'c NEW')/$(_ecr 'c NEW' 'c NEW callee new')/$(_ecr 'c NEW callee new' 'd OLD')" "5 |5 |ex |ex |/5 |5 |ex |ex |/5 |5 |1 |ex |"
+_ofeq "emptyCallT b: a new-road callee called as f(): argument is nothing and its bare taG and @.taG read f" "$(_ecr 'b NEW callee new' 'b TOP')" "0 |argument |fbN |fbN |"
+_ofeq "emptyCallT c: f(x), argument is x, on the old road, from a new-road action, and into a new-road callee (its bare taG reads x there too)" "$(_ecr 'c OLD' 'c NEW')/$(_ecr 'c NEW' 'c NEW callee new')/$(_ecr 'c NEW callee new' 'd OLD')" "5 |5 |ex |ex |/5 |5 |ex |ex |/5 |5 |ex |ex |"
 _ofeq "emptyCallT d: a C++ command called as m() receives itself, old road and new" "$(_ecr 'd OLD' 'd NEW' | cat -t)/$(_ecr 'd NEW' 'h OLD' | cat -t)" "dumpField|^I^I(no list) |/dumpField|^I^I(no list) |"
 _ofeq "emptyCallT h: f's own name reads f's attribute, called as f() and as f(x): old road, new-road caller, new-road callee" "$(_ecr 'h OLD' 'h NEW')/$(_ecr 'h NEW' 'h NEW callee new')/$(_ecr 'h NEW callee new' 'g')" "red |red |/red |red |/red |red |"
 _ofeq "emptyCallT g: f() in an action compiled through the door, callee compiled too = its interpreted twin, row b included (compiled / twin / compiles)" "$(_ecr 'g' 'END')/$(_kjv "$T/ect.o" 'EC g' 'EC END' | sed 's/^EC g |//; s/EC END |$//')/c$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ec.e")" "0 |argument |1 |fbN |g went on |/0 |argument |1 |fbN |g went on |/c2"
@@ -10692,6 +10695,33 @@ _ofeq "putBackT TOP LEVEL, new road: a . with nothing on its left refuses by the
 kindRow "lastRefT O outside: the argument, then the action" "$(_lr O-outside)"     "lrSolo lrOut "      # both roads
 kindRow "lastRefT W bare taG in a walk"                    "$(_lb W)"               "lrAlpha lrBeta "    # intended the same [on: 1 1 -- D1]
 kindRow "lastRefT O bare taG outside a walk"               "$(_lb O)"               "lrSolo lrOut "      # intended the same [on: 1 1 -- D1]
+#  bareAccessorT SEQ 892 (lastREF step 2; Tony's rulings of 2026-12-10): THE NEW ROAD'S BARE ACCESSOR READS lastREF'S FIELD. The same body on the
+#  old road, on the new and compiled by the kant jitter, compared line by line. lastRefTopT: naming lastREF at a file's top level refuses (ruling d).
+#  Fixit newRoadBareTagInFor retired here by mapping: its NEW bare and NEW scope lines are the members / all rows and scopeValueNewT SV-9.
+#  H7 (run SEQ 892, the fix committed first): H7NOTE
+run2 bareAccessorT "$T/ba.o" "$T/ba.e"; check "bareAccessorT runs" 0 $?
+sentinel "bareAccessorT sentinel" "$T/ba.e" "BAREACCESSORT SENTINEL"
+_baB () { sed -n "/^BA $1 *\$/,/^BA $2 *\$/p" "$T/ba.o" | sed '1d;$d'; }
+_baB OLD NEW > "$T/ba.1"; _baB NEW COMPILED > "$T/ba.2"; _baB COMPILED END > "$T/ba.3"
+_baV () { grep "^$1 " "$T/ba.2" | sed "s/^$1 //; s/ *\$//" | tr '\n' '|'; }
+_ofeq "bareAccessorT the new road = the old road, line by line (vacuity: 31 lines)" "$(cmp -s "$T/ba.1" "$T/ba.2" && echo same || echo differs) $(wc -l < "$T/ba.2" | tr -d ' ')" "same 31"
+_ofeq "bareAccessorT the three bodies compiled = interpreted on the new road (compiles / lines)" "$(cmp -s "$T/ba.2" "$T/ba.3" && echo same || echo differs) $(grep -c '^=== compileIR: kw_.* COMPILED' "$T/ba.e") $(wc -l < "$T/ba.3" | tr -d ' ')" "same 3 31"
+_ofeq "bareAccessorT new road, in an action: tag, text, length, kind, member, noPrint are the argument's" "$(_baV reads)" "baList x 3 13 0 0|"
+_ofeq "bareAccessorT new road, stored / plus one / two summed; as a call's argument and a subscript" "$(_baV stored)$(_baV 'as an argument')" "3 plus 4 summed 2|baList as a subscript 2|"
+_ofeq "bareAccessorT new road, after a call returns it is the action's own argument again (step 1); a write lands on the argument" "$(_baV 'after a call')$(_baV written)" "3 baList|1|red|kaOne|kbTwo|"
+_ofeq "bareAccessorT new road, in a for: the member walked -- all / members / attributes / back" "$(_baV all)/$(_baV members)/$(_baV attributes)/$(_baV back)" "red|kaOne|kbTwo|/kaOne|kbTwo|/red|/kbTwo|kaOne|red|"
+_ofeq "bareAccessorT new road, a for in a for: the inner's member, then the outer's again" "$(_baV inner)/$(_baV outer)" "kaDeep|/red|kaOne|kbTwo|"
+_ofeq "bareAccessorT new road, after the loops and after a break: the argument again; iterate: the member stepped to" "$(_baV 'after the loops')$(_baV 'after a break')/$(_baV iterate)" "baList|baList|/red|kaOne|kbTwo|"
+_ofeq "bareAccessorT new road, a rule's action reads its label, and its caller its own argument after (ruling b; the rule's body rebuilt there: 1)" "$(_baV "rule's action")$(_baV 'after the rule')$(sed -n 's/^BA RULE REBUILT *//p' "$T/ba.e" | tr -d ' ')" "baRule 1|baList|1"
+_ofeq "bareAccessorT AS READ, NOT RULED: after a prefix the name reads its own number on both roads (-listLengtH, old / new)" "$(sed -n 's/^after a prefix *//p' "$T/ba.1" | tr -d ' ')/$(sed -n 's/^after a prefix *//p' "$T/ba.2" | tr -d ' ')" "-5/-5"
+run2 lastRefTopT "$T/lt.o" "$T/lt.e"; check "lastRefTopT runs, refusals in it" 4 $?
+sentinel "lastRefTopT sentinel" "$T/lt.e" "LASTREFTOPT SENTINEL"
+_ltB () { sed -n "/^LT BLOCK $1 *\$/,/^LT BLOCK $(($1 + 1)) *\$/p" "$T/lt.e" | sed '1d;$d'; }
+_ltR () { _ltB $1 | grep -c "^REFUSED lastREF -- named at a file's top level, where it has no field to hold; write the field itself"; }
+_ofeq "lastRefTopT in an action it is lawful, each road (refusals / lines)" "$(_ltB 1 | grep -c '^REFUSED') $(_ltB 1 | sed 's/ *$//' | tr '\n' '|')" "0 LT old road reads x|LT new road reads ltF|"
+_ofeq "lastRefTopT this file's top level: alone, printed, read, written -- refused once each, the next statement runs, nothing printed or stored" "$(_ltR 2)$(_ltR 3)$(_ltR 4)$(_ltR 5) $( (_ltB 2; _ltB 3) | grep -c '^LT ran on') $(_ltB 3 | grep -c '^LT prints') $(_ltB 4 | grep -c '^LT ltF reads 5') $(_ltB 5 | grep -c '^LASTREF after-write (null)')" "1111 2 0 1 1"
+_ofeq "lastRefTopT the new road's top level, a FILe text: printed, read, and the text driven by an action -- refused once each, the file goes on" "$(_ltR 6)$(_ltR 7)$(_ltR 8) $(_ltB 6 | grep -c '^LT driven') $(_ltB 7 | grep -c '^LT ltF reads 5') $( (_ltB 6; _ltB 8) | grep -c '^LT ran on')" "111 0 1 2"
+_ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling (a)'s words" "$(_ltB 9 | grep -c "^REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG") $(_ltB 9 | grep -c '^REFUSED') $(_ltB 9 | grep -c '^LT ran on')" "1 1 1"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

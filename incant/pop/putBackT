@@ -47,5 +47,5 @@ Run alone; pop.sh reads the lines by name. lastRefOf("label") is the report verb
   N-afterCall    on the new road, a top-level statement after a call: lastREF holds nothing.
   PB-N           on the new road a `.` with nothing on its left at the top level refuses by the same line; the refusal ends that
                  string's run, and the file's next statement (T-afterFile) runs.
-                 (A bare taG on the new road does not read lastREF yet: that is step 2.)
+                 (A bare taG on the new road reads lastREF since step 2, SEQ 892: lastRefTopT block 9 is its refusal there.)
 H7 (pop.sh's comment carries the run): the put-back out of runAction, and T-afterCall, T-afterRun and N-afterCall name a field again.

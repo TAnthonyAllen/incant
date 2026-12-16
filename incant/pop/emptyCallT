@@ -146,6 +146,6 @@ Callees: fz fb fh fi have old-road bodies; fzN fbN fhN are the same bodies built
         after any refused statement on the new road.
     i   MEASURE ONLY. box +% fi gives box a second field sharing fi's body. Inside fi, @.taG and this.taG, called fi(),
         fi(ex), box.fi(), box.fi(ex). The two fields have the same tag, so the tag cannot say which was called through.
-A bare taG inside a NEW-road body reads 1, not the callee's tag, with f() and with f(x) alike (rows b and c, "callee
-new"): the bare accessor on the new road, not the call. Pinned as it reads, not cured.
+A bare taG inside a NEW-road body read 1 until SEQ 892 (2026-12-16, lastREF step 2); it reads the callee under f() and x under
+f(x) now, as the old road's does (rows b and c, "callee new").
 pop.sh runs this file twice: as written, and with the kwCompile( lines deleted (the twin). Stdout EC a OLD to EC END equal.
