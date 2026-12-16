@@ -10755,6 +10755,11 @@ _ofeq "topForRefT TF-1 a for at the top level: the members walked / before, afte
 _ofeq "topForRefT TF-2 naming lastREF after a for refuses by name / the next statement runs" "$(grep -c "^REFUSED lastREF -- named at a file's top level" "$T/tf.e") $(grep -c '^TF ran on' "$T/tf.e")" "1 1"
 _ofeq "topForRefT TF-3 after a break / after a for in a for / after a backwards for" "$(_tfL after-break)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/(null)|/(null)|"
 _ofeq "topForRefT TF-4 in an action: the outer's member after an inner for / the argument put back / after the call, nothing" "$(_tfL outer)/$(_tfL in-action)/$(_tfL after-call)" "tfA|tfB|/tfL|/(null)|"
+#  closeFileLastT SEQ 897 (a gap filler, 2026-12-16): closeFile returns a field, so an action may end in it. Fixit closeFileLastCrash retired here by mapping:
+#  its control is "control", its PIN is "last ran", its sentinel the sentinel. H7 (seal 615's binary, closeFile returning int): control 1, then exit 139.
+run2 closeFileLastT "$T/cf.o" "$T/cf.e"; check "closeFileLastT runs" 0 $?
+sentinel "closeFileLastT sentinel" "$T/cf.e" "CLOSEFILELAST SENTINEL"
+_ofeq "closeFileLastT the control / closeFile last, twice / answers: closed, not a buffer" "$(sed -n 's/^CF //p' "$T/cf.e" | sed 's/ *$//; s/  */ /g' | tr '\n' '|')" "control 1|last ran|last ran again|answers 1 0|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

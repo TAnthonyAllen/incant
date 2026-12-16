@@ -176,7 +176,7 @@ extern "C" GroupItem *canOpen(GroupItem *filing);
 extern "C" int castStore(GroupItem *argument, GroupItem *target);
 extern "C" int clearRefusal(GroupItem *where);
 extern "C" void clearWalked(GroupItem *field);
-extern "C" int closeFile(GroupItem *bufField);
+extern "C" GroupItem *closeFile(GroupItem *bufField);
 extern "C" GroupItem *compile(GroupItem *field);
 extern "C" GroupItem *compileIR(GroupItem *field);
 extern "C" GroupItem *compileIn(GroupItem *input);
