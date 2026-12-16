@@ -10724,6 +10724,16 @@ _ofeq "lastRefTopT in an action it is lawful, each road (refusals / lines)" "$(_
 _ofeq "lastRefTopT this file's top level: alone, printed, read, written -- refused once each, the next statement runs, nothing printed or stored" "$(_ltR 2)$(_ltR 3)$(_ltR 4)$(_ltR 5) $( (_ltB 2; _ltB 3) | grep -c '^LT ran on') $(_ltB 3 | grep -c '^LT prints') $(_ltB 4 | grep -c '^LT ltF reads 5') $(_ltB 5 | grep -c '^LASTREF after-write (null)')" "1111 2 0 1 1"
 _ofeq "lastRefTopT the new road's top level, a FILe text: printed, read, and the text driven by an action -- refused once each, the file goes on" "$(_ltR 6)$(_ltR 7)$(_ltR 8) $(_ltB 6 | grep -c '^LT driven') $(_ltB 7 | grep -c '^LT ltF reads 5') $( (_ltB 6; _ltB 8) | grep -c '^LT ran on')" "111 0 1 2"
 _ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling (a)'s words" "$(_ltB 9 | grep -c "^REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG") $(_ltB 9 | grep -c '^REFUSED') $(_ltB 9 | grep -c '^LT ran on')" "1 1 1"
+
+#  topForRefT SEQ 895 (a gap filler, 2026-12-16): the old road's for puts back what lastREF held, nothing included. Fixit topForLeavesLastREF retired here by
+#  mapping: after-for and the bare accessor are TF-1, lastREF; after a loop is TF-2. H7: NEGCTL
+run2 topForRefT "$T/tf.o" "$T/tf.e"; check "topForRefT runs, refusals in it" 4 $?
+sentinel "topForRefT sentinel" "$T/tf.e" "TOPFORREFT SENTINEL"
+_tfL () { sed -n "s/^LASTREF $1 *//p" "$T/tf.e" | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "topForRefT TF-1 a for at the top level: the members walked / before, after / the bare accessor after it refuses by name" "$(sed -n 's/^TF member *//p' "$T/tf.e" | sed 's/ *$//' | tr '\n' '|')/$(_tfL before)$(_tfL after-for)/$(grep -c "^REFUSED taG -- a bare accessor at a file's top level" "$T/tf.e")" "tfA|tfB|/(null)|(null)|/1"
+_ofeq "topForRefT TF-2 naming lastREF after a for refuses by name / the next statement runs" "$(grep -c "^REFUSED lastREF -- named at a file's top level" "$T/tf.e") $(grep -c '^TF ran on' "$T/tf.e")" "1 1"
+_ofeq "topForRefT TF-3 after a break / the outer's member after an inner for / after both / after a backwards for" "$(_tfL after-break)/$(_tfL outer)/$(_tfL after-nested)/$(_tfL after-back)" "(null)|/tfA|tfB|/(null)|/(null)|"
+_ofeq "topForRefT TF-4 in an action the argument is put back / after the call, nothing" "$(_tfL in-action)/$(_tfL after-call)" "tfL|/(null)|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
