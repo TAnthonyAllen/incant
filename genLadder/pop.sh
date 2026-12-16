@@ -10724,6 +10724,25 @@ _ofeq "lastRefTopT in an action it is lawful, each road (refusals / lines)" "$(_
 _ofeq "lastRefTopT this file's top level: alone, printed, read, written -- refused once each, the next statement runs, nothing printed or stored" "$(_ltR 2)$(_ltR 3)$(_ltR 4)$(_ltR 5) $( (_ltB 2; _ltB 3) | grep -c '^LT ran on') $(_ltB 3 | grep -c '^LT prints') $(_ltB 4 | grep -c '^LT ltF reads 5') $(_ltB 5 | grep -c '^LASTREF after-write (null)')" "1111 2 0 1 1"
 _ofeq "lastRefTopT the new road's top level, a FILe text: printed, read, and the text driven by an action -- refused once each, the file goes on" "$(_ltR 6)$(_ltR 7)$(_ltR 8) $(_ltB 6 | grep -c '^LT driven') $(_ltB 7 | grep -c '^LT ltF reads 5') $( (_ltB 6; _ltB 8) | grep -c '^LT ran on')" "111 0 1 2"
 _ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling (a)'s words" "$(_ltB 9 | grep -c "^REFUSED taG -- a bare accessor at a file's top level has no field to read; write the field: x.taG") $(_ltB 9 | grep -c '^REFUSED') $(_ltB 9 | grep -c '^LT ran on')" "1 1 1"
+
+#  loopAccessorT SEQ 893 (lastREF step 3; Clay's GO 1 of 2026-12-16 09:48): do, while AND @ SET lastREF ON THE NEW ROAD AS ON THE OLD. Rows only:
+#  the roads agreed, nothing was cured. CONTROL (run SEQ 893, in a scratch tree): with step 2's arm out of kantGrammar all 70 lines differ (each reads 1).
+#  The two AS READ rows hold where the roads differ: a prefix other than * before a dot, and a prefix after another print item. Not ruled.
+run2 loopAccessorT "$T/la.o" "$T/la.e"; check "loopAccessorT runs" 0 $?
+sentinel "loopAccessorT sentinel" "$T/la.e" "LOOPACCESSORT SENTINEL"
+_laB () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d'; }
+_laB OLD NEW > "$T/la.1"; _laB NEW COMPILED > "$T/la.2"; _laB COMPILED "AS READ" > "$T/la.3"
+_laV () { grep "^$1 " "$T/la.2" | sed "s/^$1 //; s/ *\$//" | tr '\n' '|'; }
+_ofeq "loopAccessorT the new road = the old road, line by line (vacuity: 70 lines)" "$(cmp -s "$T/la.1" "$T/la.2" && echo same || echo differs) $(wc -l < "$T/la.2" | tr -d ' ')" "same 70"
+_ofeq "loopAccessorT the three bodies compiled = interpreted on the new road (compiles / lines)" "$(cmp -s "$T/la.2" "$T/la.3" && echo same || echo differs) $(grep -c '^=== compileIR: kw_.* COMPILED' "$T/la.e") $(wc -l < "$T/la.3" | tr -d ' ')" "same 3 70"
+_ofeq "loopAccessorT new road, a counted while and do write nothing: the argument's, in and after" "$(_laV 'while, count')$(_laV 'after while')/$(_laV 'do, count')$(_laV 'after do')" "1 laList|2 laList|laList|cursor laTwo|/1 laList|2 laList|laList|cursor laTwo|"
+_ofeq "loopAccessorT new road, while ++, do ++, while --: the member stepped to; after --, nothing (old / new / compiled)" "$(_laV 'while, cursor')/$(_laV 'do, cursor')/$(_laV 'while, back')/$(sed -n 's/^LASTREF after while back *//p' "$T/la.e" | sed 's/ *$//' | tr '\n' '|')" "red|laOne|laTwo|/red|laOne|laTwo|/laTwo|laOne|red|/(null)|(null)|(null)|"
+_ofeq "loopAccessorT new road, nested: the outer after a counted loop, after an inner cursor, after an inner for; a for after a counted loop" "$(_laV 'outer after count')/$(_laV 'outer after cursor')/$(_laV 'outer after for')/$(_laV 'for after while')" "red|laOne|laTwo|/laA2|laB1|/red|laOne|laTwo|/red|laOne|laTwo|"
+_ofeq "loopAccessorT new road, in a loop after a call; after a break; past a continue" "$(_laV 'cursor after a call')/$(_laV 'after a break')/$(_laV 'past a continue')" "red|laOne|laTwo|/laOne|/red|laTwo|"
+_ofeq "loopAccessorT new road, @ alone, after a call, stored, in a sum, on a subscript, in a condition, printed, passed, on a call" "$(for _k in alone 'after a call' stored 'in a sum' 'a subscript' 'in a condition' printed passed 'a call'; do _laV "at $_k"; done | tr -d '\n')" "laDeep 1|laDeep|2 laTwo|3 laTwo|laOne|laTwo|laDeep|2 laTwo|laDeep|"
+_ofeq "loopAccessorT new road, @ in a for, a while, a do, and after each (a for puts back what it found)" "$(_laV 'at in a for')$(_laV 'at after the for')/$(_laV 'at in a while')$(_laV 'at after the while')/$(_laV 'at in a do')$(_laV 'at after the do')" "laDeep|laDeep|laDeep|laDeep|/laTwo|laTwo|laTwo|/laDeep|laDeep|"
+_laD () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d; s/ *$//' | tr '\n' '|'; }
+_ofeq "loopAccessorT AS READ, NOT RULED: @x.y and ++x.y take y on the old road, x on the new; print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laList|bumped 11 2|2|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
