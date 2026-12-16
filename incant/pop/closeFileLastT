@@ -1,0 +1,51 @@
+Start();
+include(utilities);
+search reset stack Grokking;
+search GroupFields Utilities list;
+register(CloseFileLastT);
+define
+    cfDone = 0;
+    cfBuf buffer;
+    cfBufB buffer;
+    cfPlain = 1;
+    cfFill code={
+        printTO(argument);
+        print "closeFileLastT line":;
+        printTO(0);
+        argument modedOP "/dev/null";
+        };
+    cfLast code={
+        cfFill(cfBuf);
+        closeFile(cfBuf);
+        };
+    cfThen code={
+        cfFill(cfBufB);
+        closeFile(cfBufB);
+        cfDone = 1;
+        };
+    cfAnswer code={
+        cfFill(cfBufB);
+        caYes = 0;
+        if closeFile(cfBufB);   caYes = 1;
+        caNo = 0;
+        if closeFile(cfPlain);  caNo = 1;
+        cerr "CF answers" caYes caNo:;
+        };
+    ;
+cfThen();
+cerr "CF control" cfDone:;
+cfLast();
+cerr "CF last ran":;
+cfLast();
+cerr "CF last ran again":;
+cfAnswer();
+cerr "CLOSEFILELAST SENTINEL":;
+stop();
+
+closeFileLastT -- closeFile as an action's LAST statement (SEQ 897, 2026-12-16; it was fixit closeFileLastCrash, SEQ 847).
+closeFile returned an int where a command returns a field, and an action ending in it died reading that int as a field, at
+exit 139, the file already written. It returns true or false now; null for a field that holds no buffer.
+control     closeFile with a statement after it: always ran.
+last        the fault, reached twice.
+answers     1 when the file closed, 0 for a field with no buffer.
+Writes to /dev/null only.

@@ -2406,13 +2406,16 @@ GroupItem 	*grup = 0;
 }
 
 // closeFile close the buffer's file; with no file set, the field's tag is the filename
-extern "C" int closeFile(GroupItem *bufField)
+// aCommandReturnsAField answers true or false; null for a field that holds no buffer (it returned an int, and an action ending in it died on that int)
+extern "C" GroupItem *closeFile(GroupItem *bufField)
 {
 	if ( isBUFFER(bufField->groupBody->flags.data) )
 		{
 		if ( !bufField->getBuffer()->file )
 			bufField->getBuffer()->setFile(bufField->groupBody->tag);
-		return bufField->getBuffer()->closeFile();
+		if ( bufField->getBuffer()->closeFile() )
+			return GroupControl::groupController->groupRules->trueResult;
+		return GroupControl::groupController->groupRules->falseResult;
 		}
 	return 0;
 }
