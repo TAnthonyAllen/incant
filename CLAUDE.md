@@ -3329,6 +3329,9 @@ decision it asks of Tony, in one sentence.
     nothing and starts no work.
   - **Every report ends with Clod's own call, one line: PAUSE or CONTINUE, and why in a few words (Tony, standing,
     2026-11-30).** Tony and Clay may override it.
+  - **Fixits are to be addressed: Clod fits one or two small ones in as gap fillers EVERY session (Tony, standing,
+    2026-12-16 09:48).** The last report of each session names the one or two smallest in Clod's lane he would take next,
+    each with one line on why it is small.
   - **Before starting any go order, Clod says in chat which one, in one line: its GO number and title (Tony, 2026-11-27,
     GO 5).** No OK is needed; it tells Tony what the commands scrolling by belong to. Clod says it again when moving from
     one numbered item of an order to the next.
