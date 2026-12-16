@@ -34,7 +34,7 @@ field that holds more than one member. firstLight never reaches it and no fixtur
 The line read `print taG "can only have one member when" ...`, a bare taG. On the old road a bare accessor reads the
 last thing referenced (the field, s2Star); in a body marked newRoad it reads 1, silently (fixit newRoadBareTagInFor,
 which covers a bare accessor in a loop or out of one). Group 6 stopped on it (SEQ 812) and Tony ruled the respell:
-argument.taG. The bare read on the new road is not cured.
+argument.taG. CURED 2026-12-16 (SEQ 892, lastREF step 2): a bare taG reads the field there now. The respell stays, Tony's to undo.
 
 S2-1  the warning names the field: "s2Star can only have one member when down=*".
 S2-2  the layout after it, pinned as the old road read it on trunk before the mark: the two members repeated four times.

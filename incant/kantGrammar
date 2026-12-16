@@ -591,6 +591,25 @@ define
                     clear(pre);
                     wrapped = 1;
                 else    opnd = cur;
+                // bareAccessor a GroupFields name standing alone reads lastREF's, as the old road's accBare does: it becomes the dot with no left operand. After a prefix, or before a dot, it stays the name it is, as there (Tony, 2026-12-10, lastREF step 2)
+                baGo = 0;
+                if wrapped == 0 && pfIs == 0;
+                    baReg := *cur.registrY;
+                    if baReg.datA != 0;
+                        if *baReg.taG == "GroupFields";     baGo = 1;
+                if baGo == 1;
+                    baNx := *cur.nexT;
+                    if baNx.datA != 0;
+                        if *baNx.taG == ".";    baGo = 0;
+                if baGo == 1;
+                    baOp := Operators["."];
+                    kgInst      +% *baOp;
+                    kgInst      +% *cur;
+                    opnd        := new("instruct");
+                    *opnd = kgInst;
+                    *opnd.methoD = "testOP";
+                    clear(kgInst);
+                    wrapped = 1;
                 // postfixSkip the postfix instruct stands in for the operand and the cursor steps onto the ++, so the walk goes on from what follows it
                 if pfIs == 1;
                     if wrapped == 0;    opnd := *postI;

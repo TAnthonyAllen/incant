@@ -973,6 +973,9 @@ char *arg = 0;
 		owner = ruler->floorNameOwner();
 	result = resolveName(input->getText(),owner);
 	input->setGroup(result);
+	// lastRefAtTop naming lastREF at a file's top level refuses by name; in an action it is lawful, the action's own (Tony, 2026-12-10, ruling d). Said once a statement: the statement's refusal is already armed
+	 if ( result && result->groupBody == ruler->lastREF->groupBody && !ruler->refused && ::atFileTop() )
+	::refuse(result,(char*)"named at a file's top level, where it has no field to hold; write the field itself"); 
 	return input;
 }
 
@@ -2170,6 +2173,19 @@ GroupItem 	*grup = 0;
 			}
 		else	::appendGroup(grup,FormaT,buffer);
 		}
+}
+
+// atFileTop 1 when the text being read is a file's top level: no body is being built and no define is open, and lastREF holds nothing (a call or a loop puts it back) or the new road's TOPSTATEMENt is reading (its rules' actions hold their labels, its statement runs with nothing)
+extern "C" int atFileTop()
+{
+	
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	if ( ruler->defining || ruler->floorNameOwner() || ruler->inCompile() ) return 0;
+	if ( !ruler->lastREF->getGroup() ) return 1;
+	for ( ParseActivation *rec = ruler->gParseActive; rec && !rec->isFloor; rec = rec->prev )
+	if ( rec->instance && !::strcmp(rec->instance->groupBody->tag,"TOPSTATEMENt") ) return 1;
+	return 0;
+	
 }
 
 /*  bodyDefineNote -- which body is being built, and whether a define was refused in it (SEQ 885). what 1 a build
@@ -3743,9 +3759,12 @@ GroupItem 	*body = arms->get(3);
 	//  quietOnNoList a source with no list is not walked and nothing is said, as aCTionFOR (Tony, 2026-12-04)
 	if ( !loopOn->groupBody->groupList ) return 0;
 	GroupItem *member = 0, *bodyResult = 0;
+	//  walkedIsLastREF each member walked is lastREF while its body runs, as aCTionFOR has it, so a bare accessor in the body reads the member; what lastREF held is written back when the walk ends, by any exit (Tony, 2026-12-07; lastREF step 2)
+	GroupBody *fwRef = forRuler->lastREF->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
 	while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
 	if ( only && member->options.affiliation != only ) continue;
 	cursor->setGroup(member);
+	forRuler->lastREF->setGroup(member);
 	forRuler->branchKind = 0;
 	bodyResult = 0;
 	if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -3755,6 +3774,7 @@ GroupItem 	*body = arms->get(3);
 	if ( forKind == 2 ) { forRuler->branchKind = 0; continue; }
 	if ( forKind ) break;
 	}
+	fwRef->gGroup = fwGroup; fwRef->flags.data = fwData;
 	if ( forRuler->branchKind == 3 ) return bodyResult;
 	
 	return 0;

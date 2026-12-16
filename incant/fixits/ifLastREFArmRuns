@@ -1,0 +1,35 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(IfLastREFArmRuns);
+define
+    iaF=5;
+    ;
+cerr "ANCHOR ifLastREFArmRuns -- a condition that refuses while it is READ; its arm should not run":;
+if lastREF;     cerr "ARM after lastREF ran":;
+fixIfLastREFArmRunsHere = 0;
+if .5;          cerr "ARM after .5 ran":;
+if taG;         cerr "ARM after taG ran":;
+if iaF;         cerr "ARM after iaF ran (the control, it should)":;
+cerr "PIN today: refused twice by lastREF and .5 and BOTH their arms run. Want: each refused, neither arm runs":;
+cerr "SENTINEL ifLastREFArmRuns reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: OVERLAPS
+OWNER: Clod     (Tony's word of 2026-12-16, on SEQ 892's report)
+
+ifLastREFArmRuns -- at a file's top level, `if lastREF;` refuses by name and its arm runs all the same. So does `if .5;`,
+which is older than the lastREF refusal: the fault is any refusal raised while a condition is READ, not lastREF's own.
+`if taG;` refuses when the condition RUNS, hands back nothing, reads false, and its arm does not run. That is the pair.
+By reading, not proved by a run: a refusal's scope is the statement, and aCTionStatemenT clears it (clearRefusal) as each
+statement finishes its match. The arm is itself a StatemenT, read after the condition and before the if runs, so its match
+clears the condition's refusal, and the if then finds a field that answers true.
+Not measured: while and do, an else, a block for an arm, the new road.
+
+NEXT: OPEN -- no candidate has been run.
+  What would make one: confirm the clearing (a breakpoint or a trace at clearRefusal, ruleActions.rtn, on this file), then
+  choose between an inner statement not clearing an outer one's refusal, and a condition refused at the match handing up
+  nothing, as a refused run does. The first touches every nested statement: fleet first.
+  Taken: no ARM line but iaF's. Not taken (today): the PIN line.

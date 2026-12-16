@@ -768,7 +768,23 @@ use input
     if floorNameOwner()     owner = floorNameOwner();
     result  = resolveName(text,owner);
     group   = result;
+    // lastRefAtTop naming lastREF at a file's top level refuses by name; in an action it is lawful, the action's own (Tony, 2026-12-10, ruling d). Said once a statement: the statement's refusal is already armed
+    -% if ( result && result->groupBody == ruler->lastREF->groupBody && !ruler->refused && ::atFileTop() )
+        ::refuse(result,(char*)"named at a file's top level, where it has no field to hold; write the field itself"); %-
     return  input;
+}
+
+// atFileTop 1 when the text being read is a file's top level: no body is being built and no define is open, and lastREF holds nothing (a call or a loop puts it back) or the new road's TOPSTATEMENt is reading (its rules' actions hold their labels, its statement runs with nothing)
+extern int atFileTop()
+{
+    -%
+    GroupRules *ruler = GroupControl::groupController->groupRules;
+    if ( ruler->defining || ruler->floorNameOwner() || ruler->inCompile() ) return 0;
+    if ( !ruler->lastREF->getGroup() ) return 1;
+    for ( ParseActivation *rec = ruler->gParseActive; rec && !rec->isFloor; rec = rec->prev )
+        if ( rec->instance && !::strcmp(rec->instance->groupBody->tag,"TOPSTATEMENt") ) return 1;
+    return 0;
+    %-
 }
 
 /*******************************************************************************

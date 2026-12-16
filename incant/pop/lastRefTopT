@@ -1,0 +1,63 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+registry(LastRefTopT);
+define
+    it1;
+    ltF=5;
+    ltOld code={ x := *lastREF; cerr "LT old road reads" x.taG:; };
+    ltNew newRoad code={ x := *lastREF; cerr "LT new road reads" , *x.taG:; };
+    ltPrint=(cerr "LT driven" lastREF:;#);
+    ltStore=(ltF := *lastREF;#);
+    ltBare=(cerr "LT driven bare" taG:;#);
+    ltDrive code={ FILe(argument); };
+    ;
+search LastRefTopT Utilities UnitTests;
+cerr "LT BLOCK 1":;
+ltOld(ltF);
+ltNew(ltF);
+cerr "LT BLOCK 2":;
+lastREF;
+cerr "LT ran on":;
+cerr "LT BLOCK 3":;
+cerr "LT prints" lastREF:;
+cerr "LT ran on":;
+cerr "LT BLOCK 4":;
+ltF := *lastREF;
+cerr "LT ltF reads" ltF:;
+cerr "LT BLOCK 5":;
+lastREF := ltF;
+lastRefOf("after-write");
+cerr "LT BLOCK 6":;
+it1 = FILe(ltPrint);
+cerr "LT ran on":;
+cerr "LT BLOCK 7":;
+it1 = FILe(ltStore);
+cerr "LT ltF reads" ltF:;
+cerr "LT BLOCK 8":;
+ltDrive(ltPrint);
+cerr "LT ran on":;
+cerr "LT BLOCK 9":;
+it1 = FILe(ltBare);
+cerr "LT ran on":;
+cerr "LT BLOCK 10":;
+cerr "LASTREFTOPT SENTINEL":;
+stop();
+
+lastRefTopT -- lastREF step 2's rider (Tony's ruling d of 2026-12-10; Clay's GO 1 of 2026-12-16 09:01; SEQ 892): NAMING
+lastREF AT A FILE'S TOP LEVEL REFUSES BY NAME; inside an action it stays lawful. Refusals are the subject, so it exits 4.
+
+  1      in an action, on each road: lawful, and it holds the argument
+  2-5    this file's top level: alone, printed, read into a field, written. Refused once each, nothing printed, nothing
+         stored, and the next statement runs
+  6-7    the new road's top level, a text handed to FILe: the same
+  8      the same text handed to FILe by an action: the text is still a top level, so refused
+  9      a bare accessor at the new road's top level refuses in ruling (a)'s words: it reads lastREF since step 2
+On the new road a refusal ends that text's run, as ruling (a)'s does there; the file's next statement runs.
+Where: ruleActions.rtn aCTionNamE (lastRefAtTop) and atFileTop.
