@@ -81,7 +81,7 @@ popup would still open the last form written.
 4. **A form named like one of the engine's working fields hangs at its first click**, no message. `slForm` does it; the same form under another name is fine. Same family as the popup binding. Fixit formNamedLikeEngineField. (Corrected the same day: first written as "ends the run, exit 0", a probe's mistake.)
 5. **An empty pour refuses and leaves the template row showing.** The playlist: 155 rows built, 116 of them past a 700-point form; emptied, 1 row.
 
-1 and 2 are cured by the order in section 6b. 5 is cured on branch pour-empty-across (SEQ 905). 3 and 4 are not.
+1 and 2 are cured by the order in section 6b. 5 is cured by SEQ 905 (bought 2026-12-17, seal 620). 3 and 4 are not.
 
 ## 6. The design
 

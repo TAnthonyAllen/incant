@@ -198,7 +198,7 @@
   ok    pourT PT-4 a member with no entry in the qualified registry shows NOTHING: two third cells drawn (black 11, wall 13 characters), no warning, no tag = [11 13 / 0]
   ok    pourT PT-5 a registry of three in room for two: three rows; black fill white text, wall and red (#ef2b2d, 20.9%) black text = [5 r255;4 r0;5 r0;]
   ok    pourT PT-6 contrast with no pour: a blue fill white, a literal #ffffff black, no fill the text colour in effect (red) = [ptDark r255 g255 b255;ptLight r0 g0 b0;ptBare r239 g43 b45;]
-  ok    pourT PT-7 refused by name: pour on a plain down; an empty registry (one row, not repeated to fit); each outside a poured field, a fill and two inserts = [1 1 1 1 2]
+  ok    pourT PT-7 refused by name: pour on a plain down; an empty registry says nothing and draws no row; each outside a poured field, a fill and two inserts = [1 0 0 1 2]
   ok    pourT PT-8 a registry not on the search list is refused at define, as any := is = [1]
   ok    pourT PT-9 the definition is never written: one row, no each = [PT-9 the definition's ptRows holds 1 row; its each attribute: 0]
   ok    colorListT exit / sentinel / no refusal = [0 1 0]
@@ -936,6 +936,12 @@
   ok    layOrderT fill:=each, on the cell and through a style = [fills loA loA|fills loB loB|fills loC loC|fills loD loD|]
   ok    layOrderT a click outlines the one field clicked: a written row's cell, a counted row's, a nested pour's, a held form's, a derived row's (name x y; every outlined field of the five layouts) = [loCell 0 36|loCell 0 30|loCell 0 20|loCell 0 60|pourWhat 220 48|]
   ok    layOrderT laid out again after the click = a fresh layout with that selection (fields that differ / fields read, more than 40) = [0 many]
+  ok    pourEmptyT runs
+  ok    pourEmptyT sentinel
+  ok    pourEmptyT height=fit: an empty registry, a query with matches, one with none, the matches again = [height 60 rows 0|height 98 rows 2|height 60 rows 0|height 98 rows 2|]
+  ok    pourEmptyT derived rows: an empty registry, then two members = [peDerived height 200 rows 0|peDerived height 200 rows 2|]
+  ok    pourEmptyT across="*" pours: three columns in 300 = [peAcross height 30 rows 3 x at, 0, 100, 200|]
+  ok    pourEmptyT the only words on stderr are the two refusals: across with no template, a pour holding no registry (its template row stays) / the definition keeps its template row = [it pours across and has no template member|its pour holds no registry| rows 1 / the definition holds 1 row|]
   ok    popupStallWindowT runs
   ok    popupStallWindowT sentinel
   ok    popupStallWindowT a popup:= with Utilities searched: the popup opens from the click, then its option fires = [1 1]
@@ -943,4 +949,4 @@
   ok    popupStallT sentinel
   ok    popupStallT both clicks return = [2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 843 green, see above
+FORMS POP FAILED -- 849 green, see above
