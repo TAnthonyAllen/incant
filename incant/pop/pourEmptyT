@@ -1,0 +1,90 @@
+Start();
+include(utilities);
+include(styles);
+include(queryFile);
+registry(PeRows);
+registry(PeThree);
+define
+    peA="a"; peB="b"; peC="c";
+    ;
+registry(PeSource);
+define
+    peOne kind="word";
+    peTwo kind="count";
+    peSix kind="word";
+    ;
+register(FORMs);
+search FORMs PeRows PeThree cOLOr fONTs sTYLEs UnitTests Utilities list;
+define
+    peList x=0 y=0 width=300 height=fit margin=10 gap=4 down
+        peHead height=30;
+        peBody down="*" pour:=PeRows gap=2 margin=3
+            peRow height=18 across
+                peCell="{each.taG}" text;
+    peDerived x=0 y=0 width=300 height=200 down
+        peBody down="*" pour:=PeRows;
+    peAcross x=0 y=0 width=300 height=30 down
+        peBody across="*" pour:=PeThree height=30
+            peCol="{each}" text;
+    peAcrossBare x=0 y=0 width=300 height=30 down
+        peBody across="*" pour:=PeThree height=30;
+    peNoReg x=0 y=0 width=300 height=40 down
+        peBody down="*" pour="nothing held"
+            peRow height=18;
+    ;
+registry(PourEmptyT);
+search PourEmptyT FORMs PeRows PeThree PeSource cOLOr fONTs sTYLEs UnitTests Utilities list;
+define
+    peReq form;
+    peN = 0;
+    peXs = "none";
+    words isQuery kind="word";
+    wordsRequest query:=words source:=PeSource;
+    none isQuery kind="nosuchkind";
+    noneRequest query:=none source:=PeSource;
+    peSay code={
+        peN = 0;
+        peXs = "at";
+        for grup in argument; members
+            peN += 1;
+            psOne = *grup["x"];
+            peXs = string $peXs$ "," $psOne$;
+        };
+    peLay code={
+        peReq.form := argument;
+        plLaid := setFrame(peReq);
+        plH = *plLaid["height"];
+        peSay(*plLaid["peBody"]);
+        cerr "PE" argument.taG "height" plH "rows" peN "x" peXs:;
+        };
+    peFill code={
+        clear(PeRows);
+        for grup in argument; members
+            PeRows +/ copyOf(*grup);
+        };
+    peAsk code={
+        pkHits := runQuery(argument);
+        peFill(*pkHits);
+        peLay(peList);
+        };
+    peDef code={
+        peSay(peList["peBody"]);
+        cerr "PE the definition holds" peN "row":;
+        };
+    ;
+peLay(peList);
+peLay(peDerived);
+peAsk(wordsRequest);
+peLay(peDerived);
+peAsk(noneRequest);
+peAsk(wordsRequest);
+peLay(peAcross);
+peLay(peAcrossBare);
+peLay(peNoReg);
+peDef();
+cerr "POUREMPTY SENTINEL":;
+stop();
+
+pourEmptyT -- an empty pour draws no rows and says nothing; across="*" may pour (Tony, 2026-12-16 and 2026-12-17; SEQ 905).
+The answers, by hand. peList empty: margin 10 twice, the head's 30, a gap of 4, the body's own margin 3 twice: 60. With the two
+words: the body is 6 and two 18s and one gap of 2, 44, so 98. peAcross: three columns in 300, at 0, 100 and 200.
