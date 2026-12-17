@@ -839,11 +839,11 @@
   ok    showFinish and showNow hold no for loop, and each holds its one call through a holder, spelled with the star (loops / star calls: showFinish, showNow) / incant/showFinish is the one line that calls showFinish, show's one line the one that calls showNow = [0 1 / 0 1 / 1 1]
   ok    kantGrammar's foot marks exactly the eight, by name / incant/setup writes no mark itself (newRoad on a definition there) = [8 show showAddRegs showCheckFiles showFinish showLoadFiles showNow showSearch showStage / 0]
 -- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches).
-  ok    montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read = [0 1 0 / 16 16 2 / same]
-  ok    montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's = [16 16 2 / same]
+  ok    montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read = [0 1 0 / 15 16 2 / same]
+  ok    montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's = [15 16 2 / same]
   ok    montyPourPlanOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 0 16 2 / same]
-  ok    montyPourContrastOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 16 0 2 / same]
-  ok    montyFitHeightOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 16 16 0 / same]
+  ok    montyPourContrastOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 15 0 2 / same]
+  ok    montyFitHeightOldT exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's = [0 1 0 / 0 / 15 16 0 / same]
   ok    montyOld8T all three on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame and resolveLook, which call them, still on the new = [0 1 0 / 000 / 0 0 0 / 2 16]
   ok    montyOld8T THE MILESTONE CHECK: firstLight's PDF with group 8's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked) = [same]
   ok    the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (montyPourPlanOldT, montyPourContrastOldT, montyFitHeightOldT, montyOld8T) / none carries a copy of a body = [before before before before / 0]
@@ -852,7 +852,7 @@
   ok    colorListT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
   ok    pourWriteT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused = [0 same same / 0]
   ok    the fixtures reach what firstLight does not (anti-vacuity, each more than 0): firstLight names none of the three / pourT a pour, color:=contrast / pourDeriveT height=fit, the cap said by name / colorListT height=fit / pourWriteT a pour = [0 / pour contrast / fit cap / fit / pour]
-  ok    pourPlan holds one for loop, the plain one with the member guard both roads read; fitHeight and pourContrast hold none; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three) = [1 0 0 / 2 / 0]
+  ok    pourPlan, fitHeight and pourContrast hold no for loop; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three) = [0 0 0 / 0 / 0]
 -- full monty step 3, group 9: setLookByName, lookFirst, tsLookFind on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches).
   ok    montyNewT (group 9) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: setLookByName, lookFirst, tsLookFind / the PDF is the one group 1's rows read = [0 1 0 / 2 1 1 / same]
   ok    montyStartOnlyT (group 9) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (setLookByName, lookFirst, tsLookFind) / the PDF = montyNewT's = [2 1 1 / same]
@@ -929,6 +929,13 @@
   ok    layInstanceT spec: the top, its member, the member's member, three repeated rows, an instance of an instance = [ligForm comes from ligForm|ligRow comes from ligRow|ligCell comes from ligCell|ligRep comes from ligRep|ligRep comes from ligRep|ligRep comes from ligRep|ligForm comes from ligForm|]
   ok    layInstanceT the definition is not written: a height on the instance / what setFrame's copy and the definition list = [height written on the instance 77 the definition 20|the laid copy lists 10 the definition 6|]
   ok    layInstanceT a laid row's spec is the definition's own template, not a copy of it = [a laid row's own height 20 its spec's, the definition now at 55 55|a laid row's own height 20 its spec's, the definition now at 55 55|a laid row's own height 20 its spec's, the definition now at 55 55|]
+  ok    layOrderT runs
+  ok    layOrderT sentinel
+  ok    layOrderT height=fit, four rows of 18: on the row, merged, by style:= / six rows, on the row, by style:= / the row's own 20 over the style's 18, four and six = [72 72 72 108 108 80 120]
+  ok    layOrderT gaps and margins of the poured field count / style:=each, a style an entry / no row height at all takes the cap, said by name = [138 52 792 1]
+  ok    layOrderT fill:=each, on the cell and through a style = [fills loA loA|fills loB loB|fills loC loC|fills loD loD|]
+  ok    layOrderT a click outlines the one field clicked: a written row's cell, a counted row's, a nested pour's, a held form's, a derived row's (name x y; every outlined field of the five layouts) = [loCell 0 36|loCell 0 30|loCell 0 20|loCell 0 60|pourWhat 220 48|]
+  ok    layOrderT laid out again after the click = a fresh layout with that selection (fields that differ / fields read, more than 40) = [0 many]
   ok    popupStallWindowT runs
   ok    popupStallWindowT sentinel
   ok    popupStallWindowT a popup:= with Utilities searched: the popup opens from the click, then its option fires = [1 1]
@@ -936,4 +943,4 @@
   ok    popupStallT sentinel
   ok    popupStallT both clicks return = [2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 836 green, see above
+FORMS POP FAILED -- 843 green, see above

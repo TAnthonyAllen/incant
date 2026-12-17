@@ -99,7 +99,7 @@ The popup loop cannot be built: an attribute's list is never entered. A form ins
 `spec` is a property, as `display` is, so nothing that walks attributes meets it.
 setFrame calls it in place of copyDeep in two places (the form, a repeated row). copyDeep stays for styles.
 
-### b. The order: resolve, measure, place -- BUILT, stroke 2 (SEQ 904, branch lay-order, NOT BOUGHT)
+### b. The order: resolve, measure, place -- BUILT, stroke 2 (SEQ 904, bought 2026-12-17, seal 619)
 As built: `mergeStyles` is the resolve pass. For each field, top down: its styles, its look (`each` is found by climbing to the
 nearest row), then the rows it asks for (`pourPlan`: a pour, or a counted `down=3`), then its members, the new rows among them.
 Then the picks, `fitHeight` (a poured field measured from its real rows, its gaps and margin counted), the stamps, `frameMembers`.
