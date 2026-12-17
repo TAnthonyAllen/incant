@@ -1,0 +1,48 @@
+Start();
+include(utilities);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities list;
+registry(PlusSlashT);
+define
+    psA=1;
+    psH;
+    psE;
+    psTwo
+        psB=2;
+    psOld code={
+        psTwo +/ *psE;
+        cerr "PS old ran on":;
+        };
+    psNew newRoad code={
+        psTwo +/ *psE;
+        cerr "PS new ran on":;
+        };
+    it1;
+    ;
+search PlusSlashT Utilities list;
+psH := psA;
+cerr "PS 1 the right side holds nothing: +/ in a body, old road and new, then the new road's top level":;
+psOld();
+psNew();
+it1 = FILe("psTwo +/ *psE;");
+cerr "PS 2 the left side is nothing: +/ and +%":;
+psTwo.psNone +/ psA;
+psTwo.psNone +% psA;
+cerr "PS 3 the list after the five, then a lawful +/":;
+cerr "PS list" psTwo.listLengtH:;
+psTwo +/ *psH;
+cerr "PS list" psTwo.listLengtH:;
+cerr "PS 4 right after a registry line, the left names no field, the right is a starred holder":;
+registry(PsHome);
+psNoSuch +/ *psH;
+cerr "PLUSSLASHNOTHINGT SENTINEL":;
+stop();
+
+plusSlashNothingT -- A +/ OR +% WITH AN OPERAND THAT IS NOTHING REFUSES BY NAME (SEQ 901, 2026-12-17; a gap filler). Unguarded, +/ with
+nothing on its right, and either one with nothing on its left, ended the run at exit 139. Fixit plusSlashNothingCrash (Clay's dispatch
+of 2026-11-25) retired here: its statement is PS 4, word for word.

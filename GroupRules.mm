@@ -10617,6 +10617,8 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	// nullAttach an operand that is nothing refuses by name and ends its unit; a refused child hands up nothing, and every rule attaching it lands here (F-147)
 	if ( !argument )
 		return ::refuse(target,"Operator +% -- an operand that is nothing");
+	if ( !target )
+		return ::refuse(argument,"Operator +% -- a target that is nothing");
 	// listHolderUnwraps a list entry that is a holder attaches its CONTENT, one level -- a dated exception to the star law (Tony, 2026-10-22, SEQ 399); the list arm only
 	if ( isLIST(argument->groupBody->flags.binType) )
 		while ( grup = argument->next(grup) )
@@ -10635,6 +10637,11 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	// storeRuling an armed statement stores nothing
 	if ( ruler->refused )
 		return 0;
+	// nullAttach as +%: an operand that is nothing refuses by name; unguarded, the isLiteral read below ended the run at exit 139
+	if ( !argument )
+		return ::refuse(target,"Operator +/ -- an operand that is nothing");
+	if ( !target )
+		return ::refuse(argument,"Operator +/ -- a target that is nothing");
 	// literalRightSideRefuses membership attaches a NODE; a literal is a value, refused by presence (isLiteral), never by a classifier
 	if ( argument->groupBody->flags.isLiteral )
 		return ::refuse(target,"Operator +/ -- the right side is a literal; membership attaches a field to a list, and a literal is a value with no node to attach");
