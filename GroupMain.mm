@@ -246,7 +246,8 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	item = strap->addAttribute(grok->getMember("leftBrace"));
 	::modify(item,"-");
 	item = strap->addAttribute(grok->getMember("rightBrace"));
-	::modify(item,"}");
+	// setKeepsLeadingSpace the ^ as DelimText's: without it the skip before the ] scan eats a set's first blanks, and a leading // or /* too
+	::modify(item,"}^");
 	strap->setActions();
 	strap = grok->addMember(new GroupItem("CodeBody"));
 	strap->setRuleStuff();

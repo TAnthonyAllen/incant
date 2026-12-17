@@ -10767,6 +10767,14 @@ sentinel "countCompareT sentinel" "$T/cw.e" "COUNTCOMPARE SENTINEL"
 _cwL () { sed -n "/^CCAT $1 *\$/{n;p;}" "$T/cw.o" | sed 's/^CC //; s/ *$//'; }
 _ofeq "countCompareT > >= < <= right way, > < wrong way: 2^31 not crossed / crossed / exactly 2147483647 apart / equal" "$(_cwL near)/$(_cwL far)/$(_cwL noorder)/$(_cwL equal)" "1 1 1 1 0 0/1 1 1 1 0 0/1 1 1 1 0 0/0 1 0 1 0 0"
 _ofeq "countCompareT crossed, > < right way, > wrong way: interpreted / compiled; literals interpreted / compiled; compiles" "$(_cwL farInterpreted)/$(_cwL farCompiled)/$(_cwL literals)/$(_cwL literalsCompiled)/$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/cw.e")" "1 1 0/1 1 0/1/1/2"
+#  setLeadingSpaceT SEQ 902 (a gap filler, 2026-12-17): a set keeps the blank it is written with first. Fixit setLeadingSpace retired here by mapping: its
+#  slLead PIN is SL-1's "first wide", its slTail PIN "last wide", its sentinel the sentinel. H7 (trunk's SetBrackets, no ^): "first wide", "first tight" and
+#  "blank and x" gone, and SL-2 reads nothing: slAfter was never defined (REFUSED, exit 4).
+run2 setLeadingSpaceT "$T/sl.o" "$T/sl.e"; check "setLeadingSpaceT runs" 0 $?
+sentinel "setLeadingSpaceT sentinel" "$T/sl.e" "SETLEADINGSPACET SENTINEL"
+_slL () { sed -n 's/^SL //p' "$T/sl.e" | sed 's/ *$//' | grep "$@" | tr '\n' '|'; }
+_ofeq "setLeadingSpaceT SL-1 the comma set, space last then first, on three texts; a set of a blank and x, which takes no comma" "$(_slL -e '^last' -e '^first' -e '^blank')" "last wide|last tight|last bare|first wide|first tight|first bare|blank and x|"
+_ofeq "setLeadingSpaceT SL-2 a set written with two slashes first is a set, and the entry after it is defined" "$(_slL -e '^slash' -e '^the next')" "slash set|the next entry|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
