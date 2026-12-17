@@ -10782,6 +10782,15 @@ sentinel "countCompareT sentinel" "$T/cw.e" "COUNTCOMPARE SENTINEL"
 _cwL () { sed -n "/^CCAT $1 *\$/{n;p;}" "$T/cw.o" | sed 's/^CC //; s/ *$//'; }
 _ofeq "countCompareT > >= < <= right way, > < wrong way: 2^31 not crossed / crossed / exactly 2147483647 apart / equal" "$(_cwL near)/$(_cwL far)/$(_cwL noorder)/$(_cwL equal)" "1 1 1 1 0 0/1 1 1 1 0 0/1 1 1 1 0 0/0 1 0 1 0 0"
 _ofeq "countCompareT crossed, > < right way, > wrong way: interpreted / compiled; literals interpreted / compiled; compiles" "$(_cwL farInterpreted)/$(_cwL farCompiled)/$(_cwL literals)/$(_cwL literalsCompiled)/$(grep -c '^=== compileIR: kw_.* COMPILED' "$T/cw.e")" "1 1 0/1 1 0/1/1/2"
+#  plusSlashNothingT SEQ 901 (a gap filler, 2026-12-17): +/ and +% with an operand that is nothing refuse by name. Fixit plusSlashNothingCrash retired here by
+#  mapping: its PIN statement (right after a registry line) is PS-4, its sentinel the sentinel. H7 in the SEQ 901 report.
+run2 plusSlashNothingT "$T/ps.o" "$T/ps.e"; check "plusSlashNothingT runs, refusals in it" 4 $?
+sentinel "plusSlashNothingT sentinel" "$T/ps.e" "PLUSSLASHNOTHINGT SENTINEL"
+_psR () { sed -n "/^PS $1 /,/^PS $2 /p" "$T/ps.e" | grep '^REFUSED\|ran on' | sed 's/ \[line.*//; s/ *$//' | tr '\n' '|'; }
+_ofeq "plusSlashNothingT PS-1 nothing on the right of +/ refuses by name: an old-road body, a new-road body, the new road's top level; no body ran on" "$(_psR 1 2)" "REFUSED psTwo -- Operator +/ -- an operand that is nothing|REFUSED psTwo -- Operator +/ -- an operand that is nothing|REFUSED psTwo -- Operator +/ -- an operand that is nothing|"
+_ofeq "plusSlashNothingT PS-2 nothing on the left refuses by name: +/, +%" "$(_psR 2 3)" "REFUSED psA -- Operator +/ -- a target that is nothing|REFUSED psA -- Operator +% -- a target that is nothing|"
+_ofeq "plusSlashNothingT PS-3 the list's length after the five refusals / after a lawful +/" "$(sed -n 's/^PS list *//p' "$T/ps.e" | sed 's/ *$//' | tr '\n' '|')" "1|2|"
+_ofeq "plusSlashNothingT PS-4 the fixit's statement: psNoSuch +/ *psH after a registry line, psH not findable there" "$(sed -n '/^PS 4 /,/SENTINEL/p' "$T/ps.e" | grep '^REFUSED' | sed 's/ \[line.*//; s/ *$//')" "REFUSED psNoSuch -- Operator +/ -- an operand that is nothing"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
