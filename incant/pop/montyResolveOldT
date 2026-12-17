@@ -16,7 +16,7 @@ define
                 if msData != 0;     msPh = 0;
                 if msList != 0;     msPh = 0;
                 if msVia != 0;      msPh = 0;
-            // eachAndContrast each is resolved per poured copy and contrast from the field's own fill (pour, pourContrast), never through a look; each outside a poured field is refused by name
+            // eachAndContrast each is the row's member and contrast comes from the field's own fill (pour, pourContrast), never through a look; each outside a poured field is refused by name
             if msPh == 1;
                 msPn = string $**grup.taG$;
                 msAn = string $*grup.taG$;
@@ -30,7 +30,14 @@ define
                 if msMark == 0;
                     if msPn == "each";
                         msPh = 0;
-                        if psDepth == 0;
+                        // eachIsTheRows it stands for the member of the nearest row at or above the field. A run's style is a copy on no form, so it has no row
+                        tsEachHit = 0;
+                        if rlSays == "setFrame:";   tsEachFind(argument);
+                        if tsEachHit == 1;          *grup := **tsEach;
+                        msLost = 0;
+                        if tsEachHit == 0;
+                            if psDepth == 0;        msLost = 1;
+                        if msLost == 1;
                             msAttr = *grup.taG;
                             cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
             if msPh == 1;

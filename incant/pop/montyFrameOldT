@@ -57,13 +57,12 @@ define
         if lkRefused == 1;
             sfChain -% *sfMark;
             return;
-        // pourPlan before the styles are merged: derived rows are built, and every poured field with no height takes the height its rows need, so height=fit can add them up (pour stage 2)
-        pourPlan(*sfLaid);
-        fitHeight(*sfLaid);
+        // theOrder resolve, then measure, then place (docs/setFrameInstanceRecon.md 6b). mergeStyles resolves every field top down, its style, its look and the rows it asks for; the picks then meet real rows; fitHeight adds up heights a style may have given; frameMembers, below, places. Nothing after mergeStyles reads the definition
         mergeStyles(*sfLaid);
         cardsPick(*sfLaid);
         selectionPick(*sfLaid);
         describePick(*sfLaid);
+        fitHeight(*sfLaid);
         // lookOnTheCopy the copy's top keeps the look this layout resolved through, as laidLook: a holder to the look, or the word none (popups stroke 0, F-158; Tony, 2026-11-23). typeset reads it at draw (tsLookFind). Written after mergeStyles, which would read an empty look as a placeholder, and before frameMembers, where a held form's layout moves the shared look fields
         sfLk := new("laidLook");
         if lkHas == 1;      *sfLk := *lkLook;

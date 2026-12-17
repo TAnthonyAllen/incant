@@ -99,7 +99,13 @@ The popup loop cannot be built: an attribute's list is never entered. A form ins
 `spec` is a property, as `display` is, so nothing that walks attributes meets it.
 setFrame calls it in place of copyDeep in two places (the form, a repeated row). copyDeep stays for styles.
 
-### b. The order: resolve, measure, place
+### b. The order: resolve, measure, place -- BUILT, stroke 2 (SEQ 904, branch lay-order, NOT BOUGHT)
+As built: `mergeStyles` is the resolve pass. For each field, top down: its styles, its look (`each` is found by climbing to the
+nearest row), then the rows it asks for (`pourPlan`: a pour, or a counted `down=3`), then its members, the new rows among them.
+Then the picks, `fitHeight` (a poured field measured from its real rows, its gaps and margin counted), the stamps, `frameMembers`.
+Rows share their names, so a click also keeps WHICH field of that name it hit (`nthOf`), a count that stands until stroke 3's record:
+if the data changes between the click and the next layout, the outline stays at that place, not with that record.
+
 1. **Build** the instance, and take the frame and the look.
 2. **Resolve**, top down. Build the poured rows first and stamp each with its record; then, for every field, its own attributes, its style, the look, contrast. Then the picks: cards, selection, describe.
 3. **Measure**, bottom up: what rows need, then height=fit.
