@@ -82,7 +82,17 @@ not move. The second half alone moves nothing and does not cure Chati's case.
 The wider change, a plain value (`two = 9;`) also emptying the list, cannot be taken: kantGrammar's own instructs are built
 that way and utilities stops loading.
 
-## Rulings asked, one per item
+## Ruled (Tony, 2026-12-17: "Silent ones ruled, all six your way")
+
+1. A trailing sign on the old road: left as it reads.
+2. "No write case" becomes a refusal, with the three that reach no neighbour.
+3. As 1: left.
+4. A late `kgPassTwo` refuses by name, through a listener in kant.
+5. Cured: an empty answer stays empty, and `=` from an empty field empties the receiver's list. 79 then 0.
+6. **First:** a write to a part that is not there refuses by name, and in the same stroke so do `-x.noKey` and `++x.noKey`.
+
+None is built. The docket line is in `Topics/kant`'s plan, for the next kant morning.
+## As asked
 
 1. A trailing sign on the old road. **Lean: leave it, as ruled on 2026-12-04.** The new road refuses; refusing on the old one abandons the file.
 2. "No write case" becomes a refusal (exit 4). **Lean: yes**, 3 rows. With it, the three that reach no neighbour. And the exit 139: **yes, first**, 1 row.
