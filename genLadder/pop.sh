@@ -10775,6 +10775,7 @@ _psR () { sed -n "/^PS $1 /,/^PS $2 /p" "$T/ps.e" | grep '^REFUSED\|ran on' | se
 _ofeq "plusSlashNothingT PS-1 nothing on the right of +/ refuses by name: an old-road body, a new-road body, the new road's top level; no body ran on" "$(_psR 1 2)" "REFUSED psTwo -- Operator +/ -- an operand that is nothing|REFUSED psTwo -- Operator +/ -- an operand that is nothing|REFUSED psTwo -- Operator +/ -- an operand that is nothing|"
 _ofeq "plusSlashNothingT PS-2 nothing on the left refuses by name: +/, +%" "$(_psR 2 3)" "REFUSED psA -- Operator +/ -- a target that is nothing|REFUSED psA -- Operator +% -- a target that is nothing|"
 _ofeq "plusSlashNothingT PS-3 the list's length after the five refusals / after a lawful +/" "$(sed -n 's/^PS list *//p' "$T/ps.e" | sed 's/ *$//' | tr '\n' '|')" "1|2|"
+_ofeq "plusSlashNothingT PS-4 the fixit's statement: psNoSuch +/ *psH after a registry line, psH not findable there" "$(sed -n '/^PS 4 /,/SENTINEL/p' "$T/ps.e" | grep '^REFUSED' | sed 's/ \[line.*//; s/ *$//')" "REFUSED psNoSuch -- Operator +/ -- an operand that is nothing"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

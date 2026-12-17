@@ -37,7 +37,9 @@ cerr "PS 3 the list after the five, then a lawful +/":;
 cerr "PS list" psTwo.listLengtH:;
 psTwo +/ *psH;
 cerr "PS list" psTwo.listLengtH:;
-cerr "PS 4 right after a registry line, the left names no field, the right is a starred holder":;
+cerr "PS 4 right after a registry line, with this file's registry off the search list: the left names no field, the right is a starred holder":;
+search reset stack KantGrammar Grokking;
+search Utilities list;
 registry(PsHome);
 psNoSuch +/ *psH;
 cerr "PLUSSLASHNOTHINGT SENTINEL":;
@@ -45,4 +47,6 @@ stop();
 
 plusSlashNothingT -- A +/ OR +% WITH AN OPERAND THAT IS NOTHING REFUSES BY NAME (SEQ 901, 2026-12-17; a gap filler). Unguarded, +/ with
 nothing on its right, and either one with nothing on its left, ended the run at exit 139. Fixit plusSlashNothingCrash (Clay's dispatch
-of 2026-11-25) retired here: its statement is PS 4, word for word.
+of 2026-11-25) retired here: its statement is PS 4, word for word. What the
+registry line did: the fixit's own registry was not on the search list, so once PsHome was current psH was not found, and *psH was a star
+on nothing. The plain lines (an unknown name +/ a found one) say nothing on either operator and are not judged here.
