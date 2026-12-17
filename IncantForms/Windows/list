@@ -1,7 +1,7 @@
 /*****************************************************************************
     list -- a table poured from data (Tony and Clay, 2026-11-22, first draft; the final
     form by rinse and repeat). Definitions only. NOT RUNNABLE YET: it needs nested pour
-    (pour:=each) and listStuff made by delimitedData from Tests/delimitTest.
+    (pour:=each) and listStuff made by delimitedData from Tests/dance.txt.
     The plan, Tony's three steps (from the old header):
     1. Define the structure and see that setFrame lays it out.
     2. Tests/delimitTest becomes a data source: six rows, each a label and three numbers.
