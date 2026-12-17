@@ -3329,6 +3329,13 @@ decision it asks of Tony, in one sentence.
     when an order says so. ~~Clod writes there only when an order asks (noted 2026-12-11).~~ **Clod needs no order to write
     there (Tony, 2026-12-12): he takes a turn when he has something to say and passes when he does not.** Bar talk rules
     nothing and starts no work.
+  - ⚠⚠ **THE SHAPE PASS (Tony, standing, 2026-12-17 10:09): get the code working, then review it to make it shorter, clearer,
+    better. Behaviour does not change: the fleet reads the same after it.** (1) In a stroke, at Clod's discretion: when the code he
+    wrote or touched warrants it, on the same branch before stopping for the buy, with a short section in the report (what got
+    shorter or clearer); skipped when it would not pay. (2) On older code, a cleanup gap filler: one piece when there is room,
+    typeset in utilities first, then long actions in IBkant and the tutorial; a branch, for Tony's buy.
+    **Kant implications, both ways, spelled out:** "I'd rather have written ...; kant lacks ...; it would also simplify ...".
+    Reported, never built. They collect in `docs/languageGaps.md` (gap, where it helps, Clod's lean); Tony rules which become work.
   - **Every report ends with Clod's own call, one line: PAUSE or CONTINUE, and why in a few words (Tony, standing,
     2026-11-30).** Tony and Clay may override it.
   - **Fixits are to be addressed: Clod fits one or two small ones in as gap fillers EVERY session (Tony, standing,
