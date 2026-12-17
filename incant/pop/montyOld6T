@@ -43,15 +43,15 @@ define
         if overlay.datA != 0;
             if across.datA == 0;
                 if down.datA == 0;  laysOver = 1;
-        // pourNeedsStar pour repeats a template, and only down="*" has one (P1): anything else is refused by name and laid out as written
+        // pourNeedsStar pour repeats a template down="*" or across="*" (across ruled 2026-12-17, Tony); with neither it is refused by name and laid out as written
         fmPour = 0;
         if argument["pour"];    fmPour = 1;
-        fmStar = 0;
         if fmPour == 1;
             fmDown = string $down$;
-            if fmDown == "*";   fmStar = 1;
-        if fmPour == 1;
-            if fmStar == 0;     cerr "setFrame: REFUSING" argument.taG "-- it names pour and is not down=\"*\"; pour repeats one template row, so write down=\"*\" pour:=aRegistry; laid out as written":;
+            if fmDown == "*";   fmPour = 0;
+            fmDown = string $across$;
+            if fmDown == "*";   fmPour = 0;
+        if fmPour == 1;         cerr "setFrame: REFUSING" argument.taG "-- it names pour and is not down=\"*\" or across=\"*\"; pour repeats one template, so write down=\"*\" pour:=aRegistry; laid out as written":;
         if down.datA != 0;
             tARGET="height";
             dIRECTion="down";
