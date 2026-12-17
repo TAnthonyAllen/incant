@@ -1,0 +1,44 @@
+Start();
+include(utilities);
+registry(SetLeadT);
+define
+    slLast isRule a=[ab]+ c^=[, ]+ d=[ab]+;
+    slFirst isRule a=[ab]+ c^=[ ,]+ d=[ab]+;
+    slMid isRule a=[ab]+ c^=[ x]+ d=[ab]+;
+    slTxt="ab , ab";
+    slTight="ab ,ab";
+    slBare="ab,ab";
+    slMidTxt="ab x ab";
+    slGo code={
+        if slLast(slTxt);       cerr "SL last wide":;
+        if slLast(slTight);     cerr "SL last tight":;
+        if slLast(slBare);      cerr "SL last bare":;
+        if slFirst(slTxt);      cerr "SL first wide":;
+        if slFirst(slTight);    cerr "SL first tight":;
+        if slFirst(slBare);     cerr "SL first bare":;
+        if slMid(slMidTxt);     cerr "SL blank and x":;
+        if slMid(slBare);       cerr "SL blank and x took a comma":;
+        slR = slFirst(slTxt);
+        if slR;     cerr "SL took (" slR.c ")":;
+        };
+    ;
+define
+    slSlash isRule a=[ab]+ c^=[//,]+ d=[ab]+;
+    slAfter isRule a=[ab]+ c^=[,/]+ d=[ab]+;
+    slSlashTxt="ab,/ab";
+    slGoSlash code={
+        if slSlash(slSlashTxt); cerr "SL slash set":;
+        if slAfter(slSlashTxt); cerr "SL the next entry":;
+        };
+    ;
+search SetLeadT Utilities list;
+slGo();
+slGoSlash();
+cerr "SETLEADINGSPACET SENTINEL":;
+stop();
+
+setLeadingSpaceT -- A SET KEEPS THE BLANK IT IS WRITTEN WITH FIRST (SEQ 902, 2026-12-17; a gap filler). The skip before the scan to the
+closing bracket ate a set's leading blanks, so a comma set written space first lost the space; a set written with two slashes first lost
+the rest of its line as a comment, and the entry after it was never defined. Cure: GroupMain.twk, the bootstrap's SetBrackets, its scan
+marked noSkip as DelimText's is. Fixit setLeadingSpace (2026-11-12, found in typeset's grammar) retired here.
+NOT COVERED: a term that matches blanks only (ab, blank, ab) does not match with either spelling, before or after; not looked into.

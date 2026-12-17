@@ -250,7 +250,8 @@ GroupRules  ruler = groupRules;
     item            = strap +% grok/leftBrace;
     modify(item,"-");
     item            = strap +% grok/rightBrace;
-    modify(item,"}");
+    // setKeepsLeadingSpace the ^ as DelimText's: without it the skip before the ] scan eats a set's first blanks, and a leading // or /* too
+    modify(item,"}^");
     strap.setActions();
 
     strap           = grok += new("CodeBody");

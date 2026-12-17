@@ -10791,6 +10791,14 @@ _ofeq "plusSlashNothingT PS-1 nothing on the right of +/ refuses by name: an old
 _ofeq "plusSlashNothingT PS-2 nothing on the left refuses by name: +/, +%" "$(_psR 2 3)" "REFUSED psA -- Operator +/ -- a target that is nothing|REFUSED psA -- Operator +% -- a target that is nothing|"
 _ofeq "plusSlashNothingT PS-3 the list's length after the five refusals / after a lawful +/" "$(sed -n 's/^PS list *//p' "$T/ps.e" | sed 's/ *$//' | tr '\n' '|')" "1|2|"
 _ofeq "plusSlashNothingT PS-4 the fixit's statement: psNoSuch +/ *psH after a registry line, psH not findable there" "$(sed -n '/^PS 4 /,/SENTINEL/p' "$T/ps.e" | grep '^REFUSED' | sed 's/ \[line.*//; s/ *$//')" "REFUSED psNoSuch -- Operator +/ -- an operand that is nothing"
+#  setLeadingSpaceT SEQ 902 (a gap filler, 2026-12-17): a set keeps the blank it is written with first. Fixit setLeadingSpace retired here by mapping: its
+#  slLead PIN is SL-1's "first wide", its slTail PIN "last wide", its sentinel the sentinel. H7 (trunk's SetBrackets, no ^): "first wide", "first tight" and
+#  "blank and x" gone, and SL-2 reads nothing: slAfter was never defined (REFUSED, exit 4).
+run2 setLeadingSpaceT "$T/sl.o" "$T/sl.e"; check "setLeadingSpaceT runs" 0 $?
+sentinel "setLeadingSpaceT sentinel" "$T/sl.e" "SETLEADINGSPACET SENTINEL"
+_slL () { sed -n 's/^SL //p' "$T/sl.e" | sed 's/ *$//' | grep "$@" | tr '\n' '|'; }
+_ofeq "setLeadingSpaceT SL-1 the comma set, space last then first, on three texts; a set of a blank and x, which takes no comma" "$(_slL -e '^last' -e '^first' -e '^blank')" "last wide|last tight|last bare|first wide|first tight|first bare|blank and x|"
+_ofeq "setLeadingSpaceT SL-2 a set written with two slashes first is a set, and the entry after it is defined" "$(_slL -e '^slash' -e '^the next')" "slash set|the next entry|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
