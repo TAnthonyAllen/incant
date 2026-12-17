@@ -98,17 +98,12 @@ define
     sfChain;
     fwOk = 0;
     /***************************************************************************
-        fillDownAcross deals with direction framing. The direction can be either
-        down or across. When the direction passed in has a value. The value can
-        be "*" or a number. The argument passed in has to contain the direction
-        attribute (that is down or across respectively).
-        
-        If the direction value is "*", the argument passed in can have only one
-        member (the member may have members); also the member should have its
-        target (width or height) specified. If direction value is a number
-        (like down=3) the argument can have more than one member, but all members
-        should have no target specified. Also, the argument passed in should
-        have no data (you can add data after setFrame finishes).
+        fillDownAcross fills a field's room with its one member: down="*"
+        repeats it as often as its height fits, across="*" as its width does.
+        It runs when the field is placed, since only then is there a room to
+        count in. Every other repeat, a counted direction (down=3) and a pour,
+        is built earlier, when the field is resolved (pourPlan). The member
+        should name its height (or width); it may have members of its own.
     ***************************************************************************/
     fillDownAcross newRoad code={
         pValue = argument[tARGET];
@@ -129,6 +124,8 @@ define
         fdStar = 0;
         if fdCounts == 0;
             if direct == "*";   fdStar = 1;
+        // builtAlready a counted direction and a pour had their rows built when the field was resolved (pourPlan); only down="*" or across="*" with no pour is counted here, where the room is known
+        if argument["pour"];    fdStar = 0;
         if fdStar == 1;
             if memberCount > 1; print argument.taG "can only have one member when" $dIRECTion "=*":;
             valueCount = 0;
@@ -137,21 +134,6 @@ define
                 if argument["gap"];     fdStep = target + argument["gap"];
             valueCount = pValue / fdStep;
             if valueCount * fdStep > pValue;    --valueCount;
-            // pourCount a poured field repeats its template once per member of its registry, whatever fits (P1); the copies are marked after the repeat
-            fdPour = 0;
-            if argument["pour"];    fdPour = 1;
-            if fdPour == 1;
-                psN = 0;
-                psOk = 0;
-                pourOpen(argument);
-                if psOk == 1;   valueCount = psN - 1;
-                // refusedPour the template row stays single: it is not repeated to fit
-                if psOk == 0;   valueCount = 0;
-                if psOk == 0;   fdPour = 0;
-        else
-            if fdCounts == 1;
-                if direct > 0;
-                    valueCount = direct - 1;
         // repeatInPlace the repeats are instances added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
         while valueCount > 0;
             --valueCount;
@@ -159,19 +141,16 @@ define
             for members grup in argument;
                 if fdSeen < memberCount;    argument +/ layInstance(*grup);
                 ++fdSeen;
-        if fdPour == 1;
-            psField := argument;
-            psI = 0;
-            pourStamp(*psReg);
         };
     /***************************************************************************
         pour -- data poured into a form (Tony's first draft, 2026-11-22; SEQ 741).
         A field written  down="*" pour:=aRegistry  holds ONE template row; on the
-        laid-out copy fillDownAcross repeats the row once per member of the
-        registry, in order (P1), and each copy is marked with the member it is
-        for: an attribute each holding that member. Under a copy, each stands
+        laid-out copy pourPlan builds one row per member of the registry, in
+        order (P1), while the form is being resolved, so styles, sums and the
+        selection all meet real rows. Each row is marked with the member it is
+        for: an attribute each holding that member. Under a row, each stands
         for its member (P2): fill:=each (any attribute holding each) is
-        re-pointed at the member, and typeset's inserts read it -- {each} the
+        re-pointed at the member (resolveLook), and typeset's inserts read it -- {each} the
         member's value, {each.taG} its name, {aRegistry.each} that registry's
         entry of the member's name, nothing when it has none. color:=contrast
         (P3) is pourContrast, below. The definition is never written.
@@ -183,9 +162,12 @@ define
     psField;
     psReg;
     psMember;
+    psTpl;
+    psRow;
+    // ppDir the direction pourPlan found, read by pourRows (declared: two actions touch it); ppTimes is how often a counted direction repeats
+    ppDir = "none";
+    ppTimes = 0;
     psN = 0;
-    psI = 0;
-    psJ = 0;
     psOk = 0;
     psDepth = 0;
     pourOpen code={
@@ -208,33 +190,25 @@ define
         for grup in argument; members
             psN += 1;
         };
-    pourStamp code={
+    // pourRepeat argument is the registry: one row a member. The row as written (psRow, from pourRows) is the first; every other is made from psTpl, its unmarked twin, and joins the field once it has been told its member
+    pourRepeat code={
+        prpN = 0;
         for grup in argument; members
             psMember := *grup;
-            psJ = 0;
-            pourRowAt(*psField);
-            psI += 1;
-        };
-    pourRowAt code={
-        for grup in argument; members
-            if psJ == psI;  pourMark(*grup);
-            psJ += 1;
+            if prpN > 0;        psRow := layInstance(*psTpl);
+            pourMark(*psRow);
+            if prpN > 0;        *psField +/ *psRow;
+            prpN += 1;
         };
     pourMark code={
         pmE := new("each");
         *pmE := *psMember;
         argument :% *pmE;
-        // returnAddress the row and its cells are told where they came from before each is resolved away (pourAddress, below); a pour inside a poured row is read-only until measured (Tony, 2026-11-24): its field was marked so when the outer row was
+        // returnAddress the row and its cells are told where they came from before each is resolved away (pourAddress, below); a pour inside a poured row is read-only until measured (Tony, 2026-11-24): paNest, from pourRows
         paEnt = string $*psMember.taG$;
-        paNest = 0;
-        pmUp := argument.parenT;
-        pmL = *pmUp.listLengtH;
-        if pmL > 0;
-            if *pmUp["pourReadOnly"];   paNest = 1;
         pourRowTag(argument);
         if paNest == 0;     pourAddrWalk(argument);
         if paNest == 1;     pourNestWalk(argument);
-        pourResolve(argument);
         };
     /***************************************************************************
         THE RETURN ADDRESS (popups stroke 4b, B1; Tony's rulings of 2026-11-24,
@@ -329,9 +303,8 @@ define
             pourTag(*grup);
             pourNestWalk(*grup);
         };
-    // holdsEach 1 when an attribute of the field holds each (fill:=each), read before pourResolve re-points it
+    // holdsEach 1 when an attribute of the field, or of a style it names, holds each (fill:=each), read before resolveLook re-points it; pourCellTag clears paHolds first
     pourHoldsEach code={
-        paHolds = 0;
         for grup in argument; attributes
             pheHeld = *grup.isGrouP;
             if pheHeld == 1;
@@ -339,6 +312,9 @@ define
                 pheAt = string $*grup.taG$;
                 if pheTo == "each";
                     if pheAt != "each";     paHolds = 1;
+                pheSt = 0;
+                if pheAt == "style";        pheSt = **grup.listLengtH;
+                if pheSt > 0;               pourHoldsEach(**grup);
         };
     // hasBrace 1 when paText holds an insert's opening brace (123)
     pourBrace code={
@@ -474,28 +450,9 @@ define
             // commasCarryTheSpaces a literal's leading space is dropped when a string is built, so each piece after the first starts with its comma
             pourAtAnswer = string $"source " pourAtSource ", entry " pourAtEntry ", member " pourAtMember$;
         };
-    pourResolve code={
-        // leafHasNoList a field with no attribute and no member has no list to walk
-        prLen = 0;
-        if argument.listLengtH;     prLen = 1;
-        if prLen == 0;      return;
-        for grup in argument; attributes
-            prHeld = *grup.isGrouP;
-            prIs = 0;
-            if prHeld == 1;
-                prTo = string $**grup.taG$;
-                prAt = string $*grup.taG$;
-                if prTo == "each";      prIs = 1;
-                if prAt == "each";      prIs = 0;
-            if prIs == 1;   *grup := *psMember;
-        pourContrast(argument);
-        if hasMemberS;
-            for grup in argument; members
-                pourResolve(*grup);
-        };
     /***************************************************************************
         pour, stage 2 (Tony ruled D1-D6, 2026-11-22; SEQ 742) -- rows derived from
-        what is poured. pourPlan walks the copy before the styles are merged.
+        what is poured. pourPlan builds a field's rows as the field is resolved.
         A down="*" pour:=aRegistry field with NO member has its rows built here,
         one a member, three cells: the member's name; a show-me chosen by what
         the member IS; and dESCRIPTIONs' entry of the member's name (keyed by
@@ -507,14 +464,9 @@ define
         it and shown through the placeholder, so a look switch shows; anything
         else shows its own text. A rule or an action is never read for text:
         reading one would fire it. A written template row is the override: the
-        field keeps it and fillDownAcross repeats it (stage 1). Either way a
-        poured field records what its rows need (pourNeeds: the rows and the
-        gaps between them), which is what height=fit adds up; the field itself
-        still takes its share of the room.
-        A derived field stops being poured on the copy: pour is taken off it
-        and it stacks its rows as a plain down.
+        field keeps it and pourRepeat repeats it (stage 1). What the rows need
+        is measured from the rows themselves, after they are resolved (fitHeight).
     ***************************************************************************/
-    pdField;
     pdM;
     pdTo;
     pdWords;
@@ -523,73 +475,76 @@ define
     pdVia = 0;
     pdRow;
     pdCell;
-    pdRowH = 24;
-    pdTotal = 0;
-    pdCount = 0;
     pdSample = "Sample text 123";
     fitCap = 792;
+    /***************************************************************************
+        pourPlan -- the rows a field asks for, built while the form is being
+        resolved: mergeStyles calls it on each field once that field's own
+        style and look are in, and then resolves the rows it built. A counted
+        direction (down=3) repeats the field's members; "*" with a pour makes
+        a row a member. "*" with no pour fills the room, so it waits until
+        there is a room (fillDownAcross).
+    ***************************************************************************/
     pourPlan newRoad code={
-        ppIs = 0;
-        if argument.listLengtH;
-            if argument["pour"];    ppIs = 1;
-        if ppIs == 1;   pourPlanOne(argument);
-        // ownMembers read off argument: a bare hasMemberS reads what was referenced last
-        ppWalk = argument.hasMemberS;
-        if ppWalk == 1;
-            for grup in argument;
-                ppM := *grup.isMembeR;
-                if *ppM == 0;       continue;
-                pourPlan(*grup);
+        ppDir = "none";
+        ppN = 0;
+        if argument["across"];  ppDir = "across";
+        if argument["across"];  ppN += 1;
+        if argument["down"];    ppDir = "down";
+        if argument["down"];    ppN += 1;
+        // oneDirection both is refused when the field is placed (frameMembers), and nothing is built for it
+        if ppN != 1;        return;
+        ppAt := argument[ppDir];
+        ppKind = *ppAt.datA;
+        ppCounts = 0;
+        if ppKind == 5;     ppCounts = 1;
+        if ppKind == 9;     ppCounts = 1;
+        if ppCounts == 0;
+            ppWord = string $*ppAt$;
+            ppPour = 0;
+            if argument["pour"];    ppPour = 1;
+            if ppWord != "*";       ppPour = 0;
+            if ppPour == 1;         pourRows(argument);
+            return;
+        ppTimes = *ppAt;
+        pourCounted(argument);
         };
-    pourPlanOne code={
-        poA := argument["pour"];
-        poIs = *poA.isGrouP;
-        if poIs == 0;   return;
-        psReg := **poA;
-        psRn = string $**poA.taG$;
+    // pourCounted the field's members, ppTimes times over
+    pourCounted code={
+        pcdHad = 0;
+        for grup in argument; members
+            pcdHad += 1;
+        while ppTimes > 1;
+            ppTimes -= 1;
+            pcdSeen = 0;
+            for grup in argument; members
+                if pcdSeen < pcdHad;    argument +/ layInstance(*grup);
+                pcdSeen += 1;
+        };
+    // pourRows the rows of a poured field. A twin of the template row is kept before any row is marked, and the rows are made from it. A refused pour keeps its template row as written
+    pourRows code={
         psN = 0;
-        poLen = *psReg.listLengtH;
-        if poLen > 0;   pourCount(*psReg);
-        if psN == 0;    return;
-        ppDown = 0;
-        if argument["down"];
-            ppD = string $argument["down"]$;
-            if ppD == "*";  ppDown = 1;
-        if ppDown == 0;     return;
-        ppGap = 0;
-        if argument["gap"];     ppGap = argument["gap"];
-        ppKids = argument.hasMemberS;
-        pdTotal = 0;
-        if ppKids == 1;
-            // templateRow the one row's own height, once a member
-            pdRowH = 0;
-            pourRowHeight(argument);
-            pdTotal = psN * pdRowH;
-        if ppKids == 0;
-            pdField := argument;
+        psOk = 0;
+        pourOpen(argument);
+        if psOk == 0;       return;
+        psField := argument;
+        paNest = 0;
+        if argument["pourReadOnly"];    paNest = 1;
+        prsHad = 0;
+        for grup in argument; members
+            if prsHad == 0;     psRow := *grup;
+            prsHad += 1;
+        if prsHad > 1;      print argument.taG "can only have one member when" ppDir "=*":;
+        if prsHad > 0;
+            psTpl := layInstance(*psRow);
+            pourRepeat(*psReg);
+        if prsHad == 0;
             // describedByName a row's description is dESCRIPTIONs' entry of the member's name (Tony, 2026-11-22: no registry of its own, no attribute); no such registry yet, no descriptions
             pdHasWords = 0;
             if registries["dESCRIPTIONs"];
                 pdWords := registries["dESCRIPTIONs"];
                 pdHasWords = 1;
-            pourDerive(*psReg);
-            argument -% *poA;
-            ppDn := argument["down"];
-            argument -% *ppDn;
-            argument :% new("down");
-        ppGaps = psN - 1;
-        ppGaps = ppGaps * ppGap;
-        pdTotal = pdTotal + ppGaps;
-        // needsNotHeight what the rows need is kept beside the field, not as its height: the field still takes its share of the room, so a row past it is noRoom as any is, and fitHeight adds this up
-        ppH := new("pourNeeds");
-        *ppH = pdTotal;
-        argument :% *ppH;
-        };
-    pourRowHeight code={
-        for grup in argument; members
-            prhHas = 0;
-            if *grup["height"];     prhHas = 1;
-            if prhHas == 1;         pdRowH = *grup["height"];
+            if ppDir == "down";     pourDerive(*psReg);
         };
     pourDerive code={
         for grup in argument; members
@@ -679,14 +634,12 @@ define
         prbH := new("height");
         *prbH = prbRowH;
         *pdRow :% *prbH;
-        pdTotal = pdTotal + prbRowH;
         // returnAddress a derived row carries each, as a written row does, and its three cells their address (popups stroke 4b, B1). Each cell is told after its text is written (valueThenAttributes)
         prbEa := new("each");
         *prbEa := *pdM;
         *pdRow :% *prbEa;
         psMember := *pdM;
         paEnt = string $prbName$;
-        paNest = 0;
         pourRowTag(*pdRow);
         pourCell("pourName");
         *pdCell = prbName;
@@ -764,25 +717,44 @@ define
         pourTag(*pdCell);
         paMake = 0;
         pourCentre();
-        *pdField +/ *pdRow;
+        if paNest == 1;     pourNestWalk(*pdRow);
+        *psField +/ *pdRow;
         };
     /***************************************************************************
         fitHeight -- height=fit on the top field (D5): the form takes the height
         its members need -- their heights, the gaps between them and its margin
         twice -- capped at fitCap (792, a Letter page; a window stroke sets it
-        from the display). A member with no height of its own cannot be added
-        up: the cap is used and that is said by name. Past the cap the rows
-        that do not fit are noRoom, as today.
+        from the display). It runs once the form is resolved, so a height that
+        a style or a look gave is there, and a poured member's rows are. A
+        poured member with no height of its own needs what its rows need, by
+        the same sum (fitNeed, bottom up; kept on it as pourNeeds, beside its
+        height, since it still takes its share of the room). A member with no
+        height at all cannot be added up: the cap is used and that is said by
+        name. Past the cap the rows that do not fit are noRoom, as today.
     ***************************************************************************/
     fhSum = 0;
     fhOpen = 0;
     fhN = 0;
+    fhWant = 0;
     fitHeight newRoad code={
         fhIs = 0;
         if argument["height"];
             fhT = string $argument["height"]$;
             if fhT == "fit";    fhIs = 1;
         if fhIs == 0;       return;
+        fitNeed(argument);
+        if fhOpen > 0;
+            cerr "setFrame:" argument.taG "names height=fit and" fhOpen "of its members name no height of their own; it takes the cap," fitCap:;
+            fhWant = fitCap;
+        if fhWant > fitCap;     fhWant = fitCap;
+        // freshNumber the height is replaced, not written: the old one holds the word fit, and a number written into it stays a string to the arithmetic below
+        fhNew := new("height");
+        *fhNew = fhWant;
+        argument :% *fhNew;
+        };
+    // fitNeed what the members of argument need, in fhWant; fhOpen counts those that name no height. The poured ones are measured first, each by a fitNeed of its own
+    fitNeed code={
+        fitPoured(argument);
         fhSum = 0;
         fhOpen = 0;
         fhN = 0;
@@ -796,14 +768,19 @@ define
         fhM2 = fhM * 2;
         fhWant = fhSum + fhGaps;
         fhWant = fhWant + fhM2;
-        if fhOpen > 0;
-            cerr "setFrame:" argument.taG "names height=fit and" fhOpen "of its members name no height of their own; it takes the cap," fitCap:;
-            fhWant = fitCap;
-        if fhWant > fitCap;     fhWant = fitCap;
-        // freshNumber the height is replaced, not written: the old one holds the word fit, and a number written into it stays a string to the arithmetic below
-        fhNew := new("height");
-        *fhNew = fhWant;
-        argument :% *fhNew;
+        };
+    fitPoured code={
+        for grup in argument; members
+            fqIs = 0;
+            fqL = *grup.listLengtH;
+            if fqL > 0;
+                if *grup["pour"];   fqIs = 1;
+            if fqIs == 1;
+                fitNeed(*grup);
+                if fhOpen == 0;
+                    fqNeed := new("pourNeeds");
+                    *fqNeed = fhWant;
+                    *grup :% *fqNeed;
         };
     fitAdd code={
         for grup in argument; members
@@ -822,7 +799,7 @@ define
                     if faD == 5;    faNum = 1;
                     if faD == 9;    faNum = 1;
                     if faP != 0;    faNum = 0;
-                // pouredNeeds a poured field with no height of its own counts what its rows need (pourPlan)
+                // pouredNeeds a poured field with no height of its own counts what its rows need (fitPoured)
                 faNeeds = 0;
                 if faNum == 0;
                     if faL > 0;
@@ -841,8 +818,8 @@ define
         where black and white text contrast equally). One step a statement:
         kant has no precedence and the sums are near a count's limit. A field
         with no fill, or a fill that is not #rrggbb, loses the color attribute,
-        so it takes the text colour in effect. A fill still holding each waits
-        for its copy to be marked (pourResolve calls this again).
+        so it takes the text colour in effect. A fill still holding each is in
+        the template of a refused pour, and is left as written.
     ***************************************************************************/
     pourContrast newRoad code={
         pcHas = 0;
@@ -1203,13 +1180,12 @@ define
         if lkRefused == 1;
             sfChain -% *sfMark;
             return;
-        // pourPlan before the styles are merged: derived rows are built, and every poured field with no height takes the height its rows need, so height=fit can add them up (pour stage 2)
-        pourPlan(*sfLaid);
-        fitHeight(*sfLaid);
+        // theOrder resolve, then measure, then place (docs/setFrameInstanceRecon.md 6b). mergeStyles resolves every field top down, its style, its look and the rows it asks for; the picks then meet real rows; fitHeight adds up heights a style may have given; frameMembers, below, places. Nothing after mergeStyles reads the definition
         mergeStyles(*sfLaid);
         cardsPick(*sfLaid);
         selectionPick(*sfLaid);
         describePick(*sfLaid);
+        fitHeight(*sfLaid);
         // lookOnTheCopy the copy's top keeps the look this layout resolved through, as laidLook: a holder to the look, or the word none (popups stroke 0, F-158; Tony, 2026-11-23). typeset reads it at draw (tsLookFind). Written after mergeStyles, which would read an empty look as a placeholder, and before frameMembers, where a held form's layout moves the shared look fields
         sfLk := new("laidLook");
         if lkHas == 1;      *sfLk := *lkLook;
@@ -1359,7 +1335,7 @@ define
                 if msData != 0;     msPh = 0;
                 if msList != 0;     msPh = 0;
                 if msVia != 0;      msPh = 0;
-            // eachAndContrast each is resolved per poured copy and contrast from the field's own fill (pour, pourContrast), never through a look; each outside a poured field is refused by name
+            // eachAndContrast each is the row's member and contrast comes from the field's own fill (pour, pourContrast), never through a look; each outside a poured field is refused by name
             if msPh == 1;
                 msPn = string $**grup.taG$;
                 msAn = string $*grup.taG$;
@@ -1373,7 +1349,14 @@ define
                 if msMark == 0;
                     if msPn == "each";
                         msPh = 0;
-                        if psDepth == 0;
+                        // eachIsTheRows it stands for the member of the nearest row at or above the field. A run's style is a copy on no form, so it has no row
+                        tsEachHit = 0;
+                        if rlSays == "setFrame:";   tsEachFind(argument);
+                        if tsEachHit == 1;          *grup := **tsEach;
+                        msLost = 0;
+                        if tsEachHit == 0;
+                            if psDepth == 0;        msLost = 1;
+                        if msLost == 1;
                             msAttr = *grup.taG;
                             cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
             if msPh == 1;
@@ -1396,8 +1379,11 @@ define
         pourContrast(argument);
         };
     /***************************************************************************
-        mergeStyles -- styles by merge at layout (Tony, 2026-11-14, SEQ 652 R1).
-        Run by setFrame on the copy, before frameMembers. Every style:= a field
+        mergeStyles -- THE RESOLVE PASS, top down: a field's styles, then its
+        look (resolveLook), then the rows it asks for (pourPlan), then each
+        member the same way, the new rows among them.
+        Styles by merge at layout (Tony, 2026-11-14, SEQ 652 R1).
+        Run by setFrame on the copy, before anything is measured. Every style:= a field
         holds is merged into that field: a deep copy of the style (R5), by
         GroupItem's merge, which adds an attribute only where the field has
         none of that name. So the field's own attributes always win, wherever
@@ -1420,18 +1406,26 @@ define
                 if msHeld == 0;
                     cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
             if msHeld == 0;         msIs = 0;
+            // styleOfTheRow style:=each is the style the row's member is
             if msIs == 1;
+                msTo = string $**grup.taG$;
+                tsEachHit = 0;
+                if msTo == "each";      tsEachFind(argument);
+                if tsEachHit == 1;      *grup := **tsEach;
                 msOwn := copyDeep(**grup);
                 *msOwn :. mergeON;
                 argument :. mergeON;
                 argument +% *msOwn;
         resolveLook(argument);
-        // pourDepth the fields under a poured field are its template: each is lawful there (resolveLook reads psDepth)
+        // rowsNext the rows the field asks for are built now, and resolved by the member loop below like any other member (pourPlan)
+        pourPlan(argument);
+        // pourDepth under a poured field each is lawful, and is left as written in the template of a refused pour (resolveLook reads psDepth)
         msPoured = 0;
         if argument.listLengtH;
             if argument["pour"];    msPoured = 1;
         if msPoured == 1;   psDepth += 1;
-        if hasMemberS;
+        // ownMembers read off argument: a bare hasMemberS reads what was referenced last, here inside pourPlan
+        if argument.hasMemberS;
             for members grup in argument;
                 mergeStyles(*grup);
         msPoured = 0;
@@ -2250,13 +2244,13 @@ define
         2026-11-22). setFrame calls it on the laid-out copy, after cardsPick.
         SELECTION IS PER FORM (popups stroke 1; Tony, 2026-11-23): selections
         keeps, by the name of the form a click was made in, the name of the
-        field selected there (selectKeep), and a layout reads the entry of the
+        field selected there and which field of that name it is (selectKeep), and a layout reads the entry of the
         form it is laying out (slTop; a form held inside it reads the same
         one). So two open forms each keep their own selection, and a field of
         the same name in another form is not outlined. `selection` itself still
         holds the field clicked last, in any form, for actions that read it.
-        When the form has a selection, the copy's first field of that name
-        (the top, then depth first) is OUTLINED in a selectFill (it was filled
+        When the form has a selection, that field of the copy
+        (the top, then depth first; one poured row's, not every row's) is OUTLINED in a selectFill (it was filled
         with it until 2026-11-23; the placeholder keeps its name): its own, when
         it names one (as a tab does), else the one the look holds (the
         request's look, then defaultLook). No selectFill anywhere: the field
@@ -2278,7 +2272,16 @@ define
         if spTopName == spName;
             spField := argument;
             spHit = 1;
+        // whichOne a poured row's fields share their names with every other row's, so the selection also keeps which field of that name was clicked (nthOf). A name met only once is that one: the rows of a down="*" with no pour are not built yet, and their template stands for them all
+        spNth = 1;
+        if *spEnt["nth"];   spNth = *spEnt["nth"];
+        spSeen = 0;
         if spHit == 0;      spFind(argument);
+        if spHit == 0;
+            if spSeen == 1;
+                spNth = 1;
+                spSeen = 0;
+                spFind(argument);
         if spHit == 0;      return;
         spOwn = 0;
         spHasFill = 0;
@@ -2359,15 +2362,56 @@ define
             if dpHit == 0;
                 if *grup.hasMemberS;    dpFind(*grup);
         };
+    // spFind the spNth field named spName, depth first, counting in spSeen. spNth 0 is nthOf's: stop at the field it marked. A field holding a form is not gone into: on a clicked copy the held form hangs there, on one being resolved it does not yet
+    spNth = 1;
+    spSeen = 0;
     spFind code={
         for grup in argument; members
+            sfHolds = 0;
+            sfAtIt = 0;
+            sfL = *grup.listLengtH;
+            if sfL > 0;
+                if *grup["form"];       sfHolds = 1;
+                if *grup["nthMark"];    sfAtIt = 1;
             if spHit == 0;
                 sfT = string $*grup.taG$;
                 if sfT == spName;
-                    spField := *grup;
-                    spHit = 1;
+                    spSeen += 1;
+                    sfIs = 0;
+                    if spNth == 0;      sfIs = sfAtIt;
+                    if spNth == spSeen; sfIs = 1;
+                    if sfIs == 1;
+                        spField := *grup;
+                        spHit = 1;
             if spHit == 0;
-                if *grup.hasMemberS;    spFind(*grup);
+                if sfHolds == 0;
+                    if *grup.hasMemberS;    spFind(*grup);
+        };
+    // nthOf argument is a field of a laid-out copy; skNth becomes which field of its name it is on that copy, counted by spFind's own walk, so the next layout finds the same one. Stroke 3 is to know a row by its record instead
+    nthOf code={
+        noMark := new("nthMark");
+        *noMark = 1;
+        argument :% *noMark;
+        noTop := argument;
+        noHops = 0;
+        while noHops < 64;
+            // itsOwnForm the count is within the form that was laid out with the field: a held form's top carries laidForm as the window's top does
+            noL = *noTop.listLengtH;
+            if noL > 0;
+                if *noTop["laidForm"];  noHops = 64;
+            noM = *noTop.isMembeR;
+            if noM == 0;        noHops = 64;
+            if noHops < 64;     noTop := *noTop.parenT;
+            noHops += 1;
+        spName = string $argument.taG$;
+        spNth = 0;
+        spSeen = 0;
+        spHit = 0;
+        spFind(*noTop);
+        skNth = 1;
+        if spHit == 1;      skNth = spSeen;
+        noGone := argument["nthMark"];
+        argument -% *noGone;
         };
     // spPaint argument is the attribute holding the selection colour. The selected field is OUTLINED in it, on the copy, and its fill is left alone, so its text is never hidden (Tony, 2026-11-23; it was a fill). The outline is the field's border, two points wide, in that colour: displayBorder draws a border inside the frame and layout reads no border, so nothing moves. A field naming sides (bottomBorder ...) is given all four, since named sides are the only ones drawn; any other field a plain border, which follows rounded corners.
     spPaint code={
@@ -2432,6 +2476,7 @@ define
     slTop = "none";
     skForm = "none";
     skField = "none";
+    skNth = 1;
     /***************************************************************************
         selectable -- which fields a click can select (Tony, 2026-11-23, windows
         TO DO 1; narrows 2026-11-04's "a click always selects first"). ONE
@@ -2517,6 +2562,9 @@ define
         if skHad == 1;      selections -% *skOld;
         skEnt := new(skF);
         *skEnt = string $skField$;
+        skWhich := new("nth");
+        *skWhich = skNth;
+        *skEnt :% *skWhich;
         selections +% *skEnt;
         };
     // windowShut a window's close (guiHost.mm windowClosed calls it): ONE argument, the window's request, form:= and frame:=. The frame is kept for the form's next opening (keepFrame alone is a close, G3), and the form's selection goes: a form reopened starts with nothing selected and its help box with its own text (Tony, 2026-11-23)
@@ -3340,6 +3388,7 @@ define
         selection := *ckField;
         skForm = string $*ckFn$;
         skField = string $*ckNm$;
+        skNth = 1;
         selectKeep();
         ckDone = 1;
         cout "=== click" ckFn ckNm "selected ===":;
@@ -3402,6 +3451,7 @@ define
             selection := *clAt;
             cfName = string $*clAt.taG$;
             skField = string $cfName$;
+            nthOf(*clAt);
             selectKeep();
             cout "=== click" ckFn cfName "selected ===":;
         if cfSel == 0;      cout "=== click" ckFn cfHitName "selected nothing: only room, on the way up through" cfSeen "fields ===":;

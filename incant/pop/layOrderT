@@ -1,0 +1,202 @@
+Start();
+include(styles);
+include(utilities);
+register(sTYLEs);
+define
+    loRowStyle height=18 fill:=white;
+    loFillStyle fill:=each;
+    ;
+register(LoStyles);
+define
+    loTall height=40 fill:=white;
+    loShort height=12 fill:=white;
+    ;
+register(LoFour);
+define
+    loA="#ff0000"; loB="#00ff00"; loC="#0000ff"; loD="#ffff00";
+    ;
+register(LoSix);
+define
+    loE="one"; loF="two"; loG="three"; loH="four"; loI="five"; loJ="six";
+    ;
+register(LoTable);
+define
+    loRecA
+        loPa="#111111"; loPb="#222222";
+    loRecB
+        loPa="#333333"; loPb="#444444";
+    ;
+search LoStyles LoFour LoSix LoTable sTYLEs cOLOr fONTs FORMs Utilities;
+register(FORMs);
+define
+    loOwn x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoFour
+            loRow height=18 across
+                loCell="{each.taG}" text;
+    loStyled x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoFour
+            loRow style:=loRowStyle across
+                loCell="{each.taG}" text;
+    loMerged x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoFour
+            loRow across
+                loCell="{each.taG}" text;
+    loSixOwn x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoSix
+            loRow height=18 across
+                loCell="{each}" text;
+    loSixStyled x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoSix
+            loRow style:=loRowStyle across
+                loCell="{each}" text;
+    loTwenty x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoFour
+            loRow style:=loRowStyle height=20 across
+                loCell="{each.taG}" text;
+    loSixTwenty x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoSix
+            loRow style:=loRowStyle height=20 across
+                loCell="{each}" text;
+    loGaps x=0 y=0 width=200 height=fit down margin=10 gap=4
+        loHead height=30;
+        loBody down="*" pour:=LoFour gap=2 margin=3
+            loRow style:=loRowStyle across
+                loCell="{each.taG}" text;
+    loStyleEach x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoStyles
+            loRow style:=each across
+                loCell="{each.taG}" text;
+    loOpen x=0 y=0 width=200 height=fit down
+        loBody down="*" pour:=LoFour gap=2
+            loRow across
+                loCell="{each.taG}" text;
+    loFillRow x=0 y=0 width=200 height=100 down
+        loBody down="*" pour:=LoFour
+            loRow height=18 across
+                loOwnFill fill:=each;
+                loVia style:=loFillStyle;
+    loDerived x=0 y=0 width=400 height=300 down
+        loBody down="*" pour:=LoFour;
+    loNested x=0 y=0 width=400 height=100 down
+        loBody down="*" pour:=LoTable
+            loRow height=20 down="*" pour:=each
+                loCell="{each}" text height=10 fill:=each;
+    loInner x=0 y=0 width=100 height=60 down
+        loRow height=20;
+        loCell="inner one" text height=20;
+        loCell="inner two" text height=20;
+    loOuterForm x=0 y=0 width=200 height=100 down
+        loTopRow height=20;
+        loHeld form:=loInner;
+    loThree x=0 y=0 width=200 height=90 down=3
+        loRow across
+            loCell="cell" text;
+    ;
+register(LayOrderT);
+define
+    loReq form look;
+    loTag;
+    loDepth = 0;
+    // loDump every field below argument: its name, frame, whether it is outlined, its poured member
+    loDump code={
+        for grup in argument; members
+            ldX = *grup["x"];  ldY = *grup["y"];  ldW = *grup["width"];  ldH = *grup["height"];
+            ldB = 0;
+            if *grup["border"];     ldB = *grup["border"];
+            ldN = string $*grup.taG$;
+            cout "LO" loTag ldN ldX ldY ldW ldH "border" ldB:;
+            if *grup.hasMemberS;    loDump(*grup);
+        };
+    loHeight code={
+        loReq.form := argument;
+        lhLaid := setFrame(loReq);
+        lhH = *lhLaid["height"];
+        cout "LO height" argument.taG lhH:;
+        };
+    loPick;
+    loWant = 0;
+    loSeen = 0;
+    loName = "loCell";
+    loFindNth code={
+        for grup in argument; members
+            lfT = string $*grup.taG$;
+            if lfT == loName;
+                loSeen += 1;
+                if loSeen == loWant;    loPick := *grup;
+            if *grup.hasMemberS;    loFindNth(*grup);
+        };
+    // loClick the loWant'th cell of a laid-out copy is clicked as a window clicks it; the form is laid out again, and again
+    loClick code={
+        loReq.form := argument;
+        lcOne := setFrame(loReq);
+        loSeen = 0;
+        loFindNth(*lcOne);
+        clickField(*loPick);
+        lcTwo := setFrame(loReq);
+        loTag = "clicked";
+        loDump(*lcTwo);
+        lcThree := setFrame(loReq);
+        loTag = "fresh";
+        loDump(*lcThree);
+        unselect(argument);
+        };
+    loFills code={
+        loReq.form := loFillRow;
+        lsLaid := setFrame(loReq);
+        loFillSay(*lsLaid["loBody"]);
+        };
+    loFillSay code={
+        for grup in argument; members
+            lsA := *grup["loOwnFill"];
+            lsB := *grup["loVia"];
+            lsAf := *lsA["fill"];
+            lsBf := *lsB["fill"];
+            lsAt = string $**lsAf.taG$;
+            lsBt = string $**lsBf.taG$;
+            cout "LO fills" lsAt lsBt:;
+        };
+    ;
+search LayOrderT LoStyles LoFour LoSix LoTable sTYLEs cOLOr fONTs FORMs Utilities;
+define
+    loMergeIt code={
+        lmB := loMerged["loBody"];
+        lmR := *lmB["loRow"];
+        lmS := copyDeep(loRowStyle);
+        *lmS :. mergeON;
+        *lmR :. mergeON;
+        *lmR +% *lmS;
+        };
+    ;
+loMergeIt();
+loHeight(loOwn);
+loHeight(loMerged);
+loHeight(loStyled);
+loHeight(loSixOwn);
+loHeight(loSixStyled);
+loHeight(loTwenty);
+loHeight(loSixTwenty);
+loHeight(loGaps);
+loHeight(loStyleEach);
+loHeight(loOpen);
+loFills();
+loWant = 3;
+loClick(loOwn);
+loWant = 2;
+loClick(loThree);
+loWant = 3;
+loClick(loNested);
+loWant = 2;
+loClick(loOuterForm);
+loName = "pourWhat";
+loWant = 3;
+loClick(loDerived);
+cerr "LAYORDER SENTINEL":;
+stop();
+
+layOrderT -- setFrame stroke 2 (2026-12-17, SEQ 904): resolve, then measure, then place (docs/setFrameInstanceRecon.md 6b).
+The answers are worked out by hand, not copied from a run. Four rows of 18 are 72 and six are 108 however the 18 is spelled:
+on the row, merged in, or by style:=. A row's own height=20 beats its style's 18: 80 and 120. loGaps: margin 10 twice, a head
+of 30, a gap of 4, and a poured field of four 18s, three gaps of 2 and its own margin 3 twice: 20 + 30 + 4 + 84 = 138.
+loStyleEach: each row takes the style its entry is, 40 + 12. loOpen names no row height at all, so the cap, said by name.
+The clicks: the third, second, third, second and third field of its name, and that one alone is outlined, in a fresh layout too.
+On the text before this stroke: 792, 792, 60 for loGaps, 6 for loOpen, and every row outlined.

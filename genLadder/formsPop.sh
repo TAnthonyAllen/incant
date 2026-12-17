@@ -625,7 +625,7 @@ _ofeq "tabClickT TK-6 the definition is never written: its thirdCard is not hidd
 
 echo "-- pour: data poured into a form (pourT; SEQ 741)."
 #  ⚑ pourT -- pour:=, each, color:=contrast (Tony's first draft, 2026-11-22; Clay's dispatch). A down="*" pour:=aRegistry field's one template row
-#  is copied once a member on the laid-out copy and each copy is marked with its member (fillDownAcross, pourStamp); under a copy each stands for
+#  is copied once a member on the laid-out copy and each copy is marked with its member (pourPlan, pourRepeat); under a copy each stands for
 #  the member ({each}, {each.taG}, fill:=each, {aRegistry.each}); color:=contrast is black or white from the field's own fill, black at 17.9% or more.
 #  H7 (SEQ 741, committed file, fixture alone, each undone from git with an md5 check): pour's count out -> 31 rows, what fits; the mark out ->
 #  14 rows with no member (no white swatch, 14 third cells, 68 refusals); the threshold out -> every swatch white and ptLight white.
@@ -671,7 +671,7 @@ _ofeq "colorListT CL-5 height=fit: the page is as tall as its rows need, 40 + 15
 
 echo "-- pour stage 2: rows derived from what is poured; margin, gap, height=fit (pourDeriveT; SEQ 742)."
 #  ⚑ pourDeriveT -- Tony ruled D1-D6, 2026-11-22 (Clay's dispatch), and with the build: kind by value; descriptions from dESCRIPTIONs by the
-#  entry's name, no attribute. A down="*" pour:= field with no row has one built a member (pourPlan, before the styles are merged).
+#  entry's name, no attribute. A down="*" pour:= field with no row has one built a member (pourPlan).
 #  H7 (SEQ 742, committed file, fixture alone, each undone from git with an md5 check): the derive out -> no rows, the top 116 high; kind by
 #  value out -> every show is plain text (no white, one font sample); margin out -> the title at x=- 490 wide; gap out -> rows 24 apart;
 #  the fit sum out -> the top 792.
@@ -2193,14 +2193,16 @@ echo "-- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the ne
 #  with them taken off the same text, write the same stdout and stderr, byte for byte.
 #  H7 (pourContrast's mark taken off in utilities, committed file, measured; pourContrast because its text has no respelled loop, so the mark
 #  is the one variable): see the commit message for the rows that fail by name.
+#  RE-PINNED (SEQ 904, setFrame stroke 2): pourPlan 16 -> 15. mergeStyles calls it now, after it has left a field with no list alone, and
+#  firstLight's one such field, its space, asks for no rows. Its loop is gone too: the walk is mergeStyles' own, so the three bodies hold none.
 _m8c () { echo "$(grep -c '^NEWROADCALL pourPlan$' "$1" | tr -d ' ') $(grep -c '^NEWROADCALL pourContrast$' "$1" | tr -d ' ') $(grep -c '^NEWROADCALL fitHeight$' "$1" | tr -d ' ')"; }
 _mgRun montyNewT
 _m8New="$(_m8c "$T/mg.e")"
 case " $_m8New " in *" 0 "*) echo "  FAIL  montyNewT (group 8) A BODY NEVER RAN ON THE NEW ROAD (pourPlan, pourContrast, fitHeight = $_m8New): this run measured the old road"; fail=1;;
-*) _ofeq "montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m8New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 16 16 2 / same";; esac
+*) _ofeq "montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m8New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 15 16 2 / same";; esac
 _mgRun montyStartOnlyT
-_ofeq "montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's" "$(_m8c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "16 16 2 / same"
-for _m8T in "montyPourPlanOldT:0 16 2" "montyPourContrastOldT:16 0 2" "montyFitHeightOldT:16 16 0"; do
+_ofeq "montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's" "$(_m8c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "15 16 2 / same"
+for _m8T in "montyPourPlanOldT:0 16 2" "montyPourContrastOldT:15 0 2" "montyFitHeightOldT:15 16 0"; do
     _mgRun "${_m8T%%:*}"
     _ofeq "${_m8T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m8c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m8T##*:} / same"
 done
@@ -2218,7 +2220,7 @@ for _mgB in "pourT 60" "pourDeriveT 90" "colorListT 60" "pourWriteT 60"; do
     *) _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed / marked bodies refused" "$_m8x $(cmp -s "$T/m8.o" "$T/m8b.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m8.e" | cmp -s - "$T/m8b.e" && echo same || echo differs) / $(grep -c 'is marked newRoad' "$T/m8.e" | tr -d ' ')" "$(_xw "$1" pourT) same same / 0";; esac
 done
 _ofeq "the fixtures reach what firstLight does not (anti-vacuity, each more than 0): firstLight names none of the three / pourT a pour, color:=contrast / pourDeriveT height=fit, the cap said by name / colorListT height=fit / pourWriteT a pour" "$(grep -c 'pour:=\|:=contrast\|height=fit' IncantForms/Windows/firstLight | tr -d ' ') / $([ "$(grep -c 'pour:=' "$(ip pourT)")" -gt 0 ] && echo pour || echo none) $([ "$(grep -c 'color:=contrast' "$(ip pourT)")" -gt 0 ] && echo contrast || echo none) / $([ "$(grep -c 'height=fit' "$(ip pourDeriveT)")" -gt 0 ] && echo fit || echo none) $([ "$(grep -c 'names height=fit and 1 of its members name no height of their own; it takes the cap' "$T/m8.pourDeriveT.e")" -gt 0 ] && echo cap || echo none) / $([ "$(grep -c 'height=fit' IncantForms/Windows/colorList)" -gt 0 ] && echo fit || echo none) / $([ "$(grep -c 'pour:=' "$(ip pourWriteT)")" -gt 0 ] && echo pour || echo none)" "0 / pour contrast / fit cap / fit / pour"
-_ofeq "pourPlan holds one for loop, the plain one with the member guard both roads read; fitHeight and pourContrast hold none; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three)" "$(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b | grep -c '^ *for [A-Za-z]* in [^;]*;$' | tr -d ' '; done | xargs) / $(_mgBody incant/utilities pourPlan | grep -c -E '^ *(ppM := \*grup\.isMembeR;|if \*ppM == 0; +continue;)$' | tr -d ' ') / $(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "1 0 0 / 2 / 0"
+_ofeq "pourPlan, fitHeight and pourContrast hold no for loop; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three)" "$(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b | grep -c '^ *for [A-Za-z]* in [^;]*;$' | tr -d ' '; done | xargs) / $(_mgBody incant/utilities pourPlan | grep -c -E '^ *(ppM := \*grup\.isMembeR;|if \*ppM == 0; +continue;)$' | tr -d ' ') / $(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "0 0 0 / 0 / 0"
 echo "-- full monty step 3, group 9: setLookByName, lookFirst, tsLookFind on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, 2026-12-04, approved by Tony 10:05; SEQ 841, assigned by Clod). The look helpers: setLook calls setLookByName, which calls
 #  lookFirst; typeset calls tsLookFind. All three live in incant/utilities, so each is marked there: a bare newRoad on its definition.
@@ -2451,6 +2453,16 @@ _liL () { grep "^LI $1" "$T/li.e" | sed 's/^LI //; s/ *$//' | tr '\n' '|'; }
 _ofeq "layInstanceT spec: the top, its member, the member's member, three repeated rows, an instance of an instance" "$(_liL '[A-Za-z]* comes from')" "ligForm comes from ligForm|ligRow comes from ligRow|ligCell comes from ligCell|ligRep comes from ligRep|ligRep comes from ligRep|ligRep comes from ligRep|ligForm comes from ligForm|"
 _ofeq "layInstanceT the definition is not written: a height on the instance / what setFrame's copy and the definition list" "$(_liL height)$(_liL 'the laid')" "height written on the instance 77 the definition 20|the laid copy lists 10 the definition 6|"
 _ofeq "layInstanceT a laid row's spec is the definition's own template, not a copy of it" "$(_liL 'a laid row')" "$(for _i in 1 2 3; do printf "a laid row's own height 20 its spec's, the definition now at 55 55|"; done)"
+#  layOrderT SEQ 904 (setFrame stroke 2, 2026-12-17): resolve, then measure, then place. The wanted values are worked out by hand in the fixture's foot.
+#  H7 (the fixture on utilities as it was before the stroke): 792 for both styled forms, loGaps 60, loOpen 6, and every row outlined by one click.
+run2 layOrderT "$T/lo.o" "$T/lo.e"; check "layOrderT runs" 0 $?
+sentinel "layOrderT sentinel" "$T/lo.e" "LAYORDER SENTINEL"
+_loL () { grep "^LO $1" "$T/lo.o" | sed 's/^LO //; s/ *$//' | tr '\n' '|'; }
+_ofeq "layOrderT height=fit, four rows of 18: on the row, merged, by style:= / six rows, on the row, by style:= / the row's own 20 over the style's 18, four and six" "$(_loL height | tr '|' '\n' | sed -n 1,7p | awk '{printf "%s ", $3}' | sed 's/ $//')" "72 72 72 108 108 80 120"
+_ofeq "layOrderT gaps and margins of the poured field count / style:=each, a style an entry / no row height at all takes the cap, said by name" "$(_loL height | tr '|' '\n' | sed -n 8,10p | awk '{printf "%s ", $3}' | sed 's/ $//') $(grep -c 'loOpen names height=fit and 1 of its members name no height' "$T/lo.e" | tr -d ' ')" "138 52 792 1"
+_ofeq "layOrderT fill:=each, on the cell and through a style" "$(_loL fills)" "fills loA loA|fills loB loB|fills loC loC|fills loD loD|"
+_ofeq "layOrderT a click outlines the one field clicked: a written row's cell, a counted row's, a nested pour's, a held form's, a derived row's (name x y; every outlined field of the five layouts)" "$(grep '^LO clicked .* border 2 *$' "$T/lo.o" | awk '{printf "%s %s %s|", $3, $4, $5}')" "loCell 0 36|loCell 0 30|loCell 0 20|loCell 0 60|pourWhat 220 48|"
+_ofeq "layOrderT laid out again after the click = a fresh layout with that selection (fields that differ / fields read, more than 40)" "$(grep '^LO clicked' "$T/lo.o" | sed 's/^LO clicked//' > "$T/lo.c"; grep '^LO fresh' "$T/lo.o" | sed 's/^LO fresh//' | diff "$T/lo.c" - | grep -c '^[<>]' | tr -d ' ') $([ "$(wc -l < "$T/lo.c")" -gt 40 ] && echo many || echo few)" "0 many"
 #  popupStallT, popupStallWindowT SEQ 899: fixit popupOffscreenStall retired here by mapping: PS-2, PS-3 and its sentinel; PW-2, PW-3 and its sentinel.
 #  H7 (copyDeep back in setFrame's one line): both end at exit 139 after the first click.
 run2 popupStallWindowT "$T/pw.o" "$T/pw.e"; check "popupStallWindowT runs" 0 $?

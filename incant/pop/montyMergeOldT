@@ -17,18 +17,26 @@ define
                 if msHeld == 0;
                     cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
             if msHeld == 0;         msIs = 0;
+            // styleOfTheRow style:=each is the style the row's member is
             if msIs == 1;
+                msTo = string $**grup.taG$;
+                tsEachHit = 0;
+                if msTo == "each";      tsEachFind(argument);
+                if tsEachHit == 1;      *grup := **tsEach;
                 msOwn := copyDeep(**grup);
                 *msOwn :. mergeON;
                 argument :. mergeON;
                 argument +% *msOwn;
         resolveLook(argument);
-        // pourDepth the fields under a poured field are its template: each is lawful there (resolveLook reads psDepth)
+        // rowsNext the rows the field asks for are built now, and resolved by the member loop below like any other member (pourPlan)
+        pourPlan(argument);
+        // pourDepth under a poured field each is lawful, and is left as written in the template of a refused pour (resolveLook reads psDepth)
         msPoured = 0;
         if argument.listLengtH;
             if argument["pour"];    msPoured = 1;
         if msPoured == 1;   psDepth += 1;
-        if hasMemberS;
+        // ownMembers read off argument: a bare hasMemberS reads what was referenced last, here inside pourPlan
+        if argument.hasMemberS;
             for grup in argument; members
                 mergeStyles(*grup);
         msPoured = 0;

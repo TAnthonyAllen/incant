@@ -193,6 +193,8 @@ define
         fdStar = 0;
         if fdCounts == 0;
             if direct == "*";   fdStar = 1;
+        // builtAlready a counted direction and a pour had their rows built when the field was resolved (pourPlan); only down="*" or across="*" with no pour is counted here, where the room is known
+        if argument["pour"];    fdStar = 0;
         if fdStar == 1;
             if memberCount > 1; print argument.taG "can only have one member when" $dIRECTion "=*":;
             valueCount = 0;
@@ -201,21 +203,6 @@ define
                 if argument["gap"];     fdStep = target + argument["gap"];
             valueCount = pValue / fdStep;
             if valueCount * fdStep > pValue;    --valueCount;
-            // pourCount a poured field repeats its template once per member of its registry, whatever fits (P1); the copies are marked after the repeat
-            fdPour = 0;
-            if argument["pour"];    fdPour = 1;
-            if fdPour == 1;
-                psN = 0;
-                psOk = 0;
-                pourOpen(argument);
-                if psOk == 1;   valueCount = psN - 1;
-                // refusedPour the template row stays single: it is not repeated to fit
-                if psOk == 0;   valueCount = 0;
-                if psOk == 0;   fdPour = 0;
-        else
-            if fdCounts == 1;
-                if direct > 0;
-                    valueCount = direct - 1;
         // repeatInPlace the repeats are instances added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
         while valueCount > 0;
             --valueCount;
@@ -223,10 +210,6 @@ define
             for grup in argument; members
                 if fdSeen < memberCount;    argument +/ layInstance(*grup);
                 ++fdSeen;
-        if fdPour == 1;
-            psField := argument;
-            psI = 0;
-            pourStamp(*psReg);
         };
     ;
 search MontyOld Utilities list;
