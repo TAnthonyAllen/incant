@@ -10727,8 +10727,8 @@ _ofeq "lastRefTopT a bare accessor at the new road's top level refuses in ruling
 
 #  loopAccessorT SEQ 893 (lastREF step 3; Clay's GO 1 of 2026-12-16 09:48): do, while AND @ SET lastREF ON THE NEW ROAD AS ON THE OLD. Rows only:
 #  the roads agreed, nothing was cured. CONTROL (run SEQ 893, in a scratch tree): with step 2's arm out of kantGrammar all 70 lines differ (each reads 1).
-#  The AS READ row holds where the roads differ. A prefix before a dot is RULED (Tony, 2026-12-16): only * binds its name first, so ++x.y bumps y, the old road's
-#  reading; the new road's cure is DOCKETED (Topics/kant) and moves this row when it lands. A prefix after another print item is not ruled.
+#  The AS READ row: a prefix before a dot is RULED (Tony, 2026-12-16): only * binds its name first, so ++x.y bumps y. RE-PINNED SEQ 900: the new road now reads it so
+#  (prefixDotT), and its two lines moved from "dot 2 laList|bumped 11 2" to "dot 2 laTwo|bumped 10 3" (the old road's body ran first and bumped y to 2). A prefix after another print item is not ruled.
 run2 loopAccessorT "$T/la.o" "$T/la.e"; check "loopAccessorT runs" 0 $?
 sentinel "loopAccessorT sentinel" "$T/la.e" "LOOPACCESSORT SENTINEL"
 _laB () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d'; }
@@ -10743,7 +10743,22 @@ _ofeq "loopAccessorT new road, in a loop after a call; after a break; past a con
 _ofeq "loopAccessorT new road, @ alone, after a call, stored, in a sum, on a subscript, in a condition, printed, passed, on a call" "$(for _k in alone 'after a call' stored 'in a sum' 'a subscript' 'in a condition' printed passed 'a call'; do _laV "at $_k"; done | tr -d '\n')" "laDeep 1|laDeep|2 laTwo|3 laTwo|laOne|laTwo|laDeep|2 laTwo|laDeep|"
 _ofeq "loopAccessorT new road, @ in a for, a while, a do, and after each (a for puts back what it found)" "$(_laV 'at in a for')$(_laV 'at after the for')/$(_laV 'at in a while')$(_laV 'at after the while')/$(_laV 'at in a do')$(_laV 'at after the do')" "laDeep|laDeep|laDeep|laDeep|/laTwo|laTwo|laTwo|/laDeep|laDeep|"
 _laD () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d; s/ *$//' | tr '\n' '|'; }
-_ofeq "loopAccessorT AS READ: @x.y and ++x.y take y on the old road (ruled right, 2026-12-16), x on the new (cure docketed); not ruled: print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laList|bumped 11 2|2|"
+_ofeq "loopAccessorT AS READ: @x.y and ++x.y take y on the old road and on the new (ruled, 2026-12-16); not ruled: print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laTwo|bumped 10 3|2|"
+
+#  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
+#  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
+#  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
+run2 prefixDotT "$T/pd.o" "$T/pd.e"; check "prefixDotT runs" 0 $?
+sentinel "prefixDotT sentinel" "$T/pd.e" "PREFIXDOTT SENTINEL"
+_pdB () { sed -n "/^PD $1 *\$/,/^PD $2 *\$/p" "$T/pd.o" | sed '1d;$d; s/ *$//'; }
+_pdB OLD NEW > "$T/pd.1"; _pdB NEW COMPILED > "$T/pd.2"; _pdB COMPILED FORM > "$T/pd.3"
+_pdV () { sed -n "s/^$1 //p" "$T/pd.2" | tr '\n' '|'; }
+_ofeq "prefixDotT the new road = the old road, and compiled = interpreted (vacuity: 29 lines, 1 compile)" "$(cmp -s "$T/pd.1" "$T/pd.2" && echo same || echo differs) $(cmp -s "$T/pd.2" "$T/pd.3" && echo same || echo differs) $(wc -l < "$T/pd.2" | tr -d ' ') $(grep -c '^=== compileIR: kw_pdNew COMPILED' "$T/pd.e")" "same same 29 1"
+_ofeq "prefixDotT new road, ++x.y and --x.y bump y and leave x / two dots, the same" "$(_pdV plusplus)$(_pdV minusminus)$(_pdV 'plusplus two dots')" "4 10|two dots 6 20|star 6 10|2 10|6 20|"
+_ofeq "prefixDotT new road, -x.y, !x.y of 0, @x.y (lastREF is y), - -x.y, -++x.y" "$(_pdV minus | head -c 3)$(_pdV 'not zero')$(_pdV at | cut -d'|' -f1)/$(_pdV 'minus minus')$(_pdV 'minus plusplus')" "-7|1|7 pdSeven/7|-5 5|"
+_ofeq "prefixDotT new road, a star still binds its name: *h.y, -*h.y, -*h.k.y, *h[k].y, -*h[k].y" "$(_pdV star | cut -d'|' -f1)/$(_pdV 'minus star two dots')$(_pdV 'star subscript dot')$(_pdV 'minus star subscript dot')" "7/-6|6|-6|"
+_ofeq "prefixDotT in a form: a click runs a marked body" "$(_pdB FORM TOP | grep '^in a form')" "in a form 4 -7"
+_ofeq "prefixDotT at the new road's top level (FILe)" "$(_pdB TOP END | tr '\n' '|')" "4 10|-7|"
 
 #  topForRefT SEQ 895 (a gap filler, 2026-12-16): the old road's for puts back what lastREF held, nothing included. Fixit topForLeavesLastREF retired here by
 #  mapping: after-for and the bare accessor are TF-1, lastREF; after a loop is TF-2. H7 (run SEQ 895, the fix committed first): with the cure out, after-for, after-break, after-nested, after-back and after-call
