@@ -1,0 +1,41 @@
+Start();
+include(utilities);
+include(queryFile);
+include("IncantForms/WorkingOn/delimitedData");
+search Utilities DelimitedData;
+registry(PlaylistTest);
+define
+    // The caller supplies the file, grammar, wanted names and destination.
+    // Add showSteps to see the header, generated fieldList and sample records.
+    selection Name Artist Album Genre Time Plays;
+    selectionB Name Location;
+    danceSource;
+    otherSource;
+    mainLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selection into:=danceSource showSteps;
+    otherLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selectionB into:=otherSource;
+
+    // Query the first source AFTER the second load.
+    byArtist isQuery Artist="A.R. Rahman";
+    artistRequest query:=byArtist source:=danceSource;
+    country isQuery Genre="Country";
+    countryRequest query:=country source:=danceSource;
+    noSuchArtist isQuery Artist="No such playlist artist";
+    emptyRequest query:=noSuchArtist source:=danceSource;
+    showMatches code={
+        hits := runQuery(argument);
+        hitCount = *hits.listLengtH;
+        cout argument.taG "matches" hitCount:;
+        if *hits.listLengtH;
+            sample := *hits.firsT;
+            dumpField(*sample);
+        };
+    ;
+
+runDelimit(mainLoad);
+selectionB +/ new("Last Played");
+selectionB +/ new("My Rating");
+runDelimit(otherLoad);
+showMatches(artistRequest);
+showMatches(countryRequest);
+showMatches(emptyRequest);
+stop();

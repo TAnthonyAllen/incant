@@ -1,28 +1,129 @@
 /*****************************************************************************
-    list -- a table poured from data (Tony and Clay, 2026-11-22, first draft; the final
-    form by rinse and repeat). Definitions only. NOT RUNNABLE YET: it needs nested pour
-    (pour:=each) and listStuff made by delimitedData from Tests/dance.txt.
-    The plan, Tony's three steps (from the old header):
-    1. Define the structure and see that setFrame lays it out.
-    2. Tests/delimitTest becomes a data source: six rows, each a label and three numbers.
-    3. Pour it in: the label into rowLabel, the numbers into rowField. Answered below:
-       nested pour, the same machinery as colorList (IncantForms/Windows/colorList).
-    The form names no colour and no font: only placeholders, resolved through the look.
-    The old list (below Old body) is the old GUI's; best ignored for now.
+    A table from a source of records. Run incant IncantForms/WorkingOn/runList
+    from Groups. The driver chooses the source and the columns.
 *****************************************************************************/
 register(FORMs);
 define
-    listExample window closable resize x=400 y=400 width=400 height=fit margin=12 down fill:=pageFill font:=bodyFont title="List With Attributes"
-        listHead height=60 fill:=panelFill rounded topBorder leftBorder rightBorder
-            listSpace;
-            heading="Variable Attributes List" text height=43 align=center valign=center font:=headingFont;
-        body down="*" pour:=listStuff rounded=5 fill:=panelFill gap=2
-            rows across height=24
-                rowLabel="{each.taG}" text width=100 valign=center;
-                rowFields across="*" pour:=each
-                    rowField="{each}" text align=right valign=center;
+    listText family="Helvetica" size=12;
+    listLooks
+        compact bodyFont:=listText;
+    listStuff;
+    listNames;
+    listFormats;
+    displayCell;
+    // Test presence first. A zero is a value. A missing cell has none.
+    // Replace the display field so a count need never hold a string.
+    listCell code={
+        if argument.datA == 0;    return;
+        if listFormats.isGrouP == 0;    return;
+        lcText = string $argument$;
+        if lcText != "0";    return;
+        lcName = string $argument.taG$;
+        lcColumn := *listFormats[lcName];
+        if lcColumn.isGrouP == 0;    return;
+        if *lcColumn["zero"];
+            displayCell := new(lcName);
+            *displayCell = *lcColumn["zero"];
+        };
+
+    // pourCount and pourStamp visit members. Give the display its own
+    // members, leaving the records and their queryable attributes intact.
+    listRecords code={
+        clear(listStuff);
+        clear(listNames);
+        for recordItem in argument; members
+            item := *recordItem;
+            rowItem := new("record");
+            for cell in item;
+                if listStuff.listLengtH == 0;    listNames +/ new(*cell.taG);
+                displayCell := copyOf(*cell);
+                listCell(*cell);
+                *rowItem +/ *displayCell;
+            listStuff +/ *rowItem;
+        };
+
+    listExample window looks:=listLooks closable resize x=40 y=40 width=1180 height=fit margin=13 down fill:=pageFill font:=bodyFont title="List"
+        listHead height=33 across="*" pour:=listNames fill:=tabFill
+            columnLabel="{each.taG}" text valign=center color:=textColor;
+        body down="*" pour:=listStuff fill:=pageFill
+            rows across="*" pour:=each height=32
+                rowField="{each}" text valign=center color:=textColor;
     ;
 bail();
+
+Comments
+USING listExample                                          2026-12-17
+
+Run incant IncantForms/WorkingOn/runList from Groups. Change the selection in
+that driver to try another set of columns. For instance, try
+
+    columns Name Composer Work Time Plays;
+
+Work is empty throughout this playlist. Time and Plays stay in their
+columns. For another source of records, the two calls are
+
+    listRecords(mySource);
+    show(listExample);
+
+The first record supplies the headings. Use flat data records with the
+same fields in the same order. Supply empty fields for missing values,
+as runDelimit does. Use a nonempty source. Calling listRecords again
+replaces the current table. Field names and counts stay out of the form.
+
+FORMATTING A COUNT
+
+In the driver's selection, give the column its zero text.
+
+    columns
+        Name;
+        Plays zero="-";
+        Skips zero="-";
+
+    listFormats := columns;
+    listRecords(danceSource);
+
+The same list names the columns to read and carries their display choices.
+An empty cell stays empty. A zero prints as a dash in the marked columns.
+Other values pass through. Without a zero attribute, 0 still prints as 0.
+The reader supplies text, so this first cut recognizes the count spelling
+"0" as well as kant's numeric zero. It does not parse decimal strings.
+
+The playlist has 70 missing Skips and no explicit zeroes. To try all
+three cases, add this field inside the driver's define:
+
+    testRows
+        one Name="Missing" Plays Skips;
+        two Name="Zero" Plays=0 Skips="0";
+        three Name="Nonzero" Plays=12 Skips="3";
+
+Call listRecords(testRows) in place of listRecords(danceSource). The
+second row should have two dashes. The other two show blanks and 12, 3.
+
+HOW IT WORKS
+
+down="*" repeats the row for each record. Inside that row, pour:=each
+names its record. across="*" gives each cell a share of the width.
+listCell formats the display copy before the pour. The queryable source
+keeps its original values. The header uses the same layout and displays
+the names. Long text may
+be clipped. Only rows that fit are visible. Scrolling is still pending.
+
+FOR THE NEXT PASS
+
+Why listRecords? The current pour walks members. runDelimit supplies
+attributes. This small conversion can go when pour accepts a record's
+data fields directly. Do not pass fields carrying layout attributes as
+records. The conversion treats every child as data.
+
+frameMembers in incant/utilities says REFUSING for a horizontal pour.
+Its check admits only down="*". The subsequent fillDownAcross call
+still repeats and stamps the cells. Verified in the PDF with four and
+five columns. The check and the actual behaviour disagree.
+
+See docs/sourcePourRecon.md (Nov 25), docs/setFrameInstanceRecon.md
+(Dec 16) and the Nov 22 design below. The older notes describe the
+proposal at that time, including ideas still to try.
+
 
 /*****************************************************************************
     Design notes (Clay and Tony, 2026-11-22; supersede the position-order notes of earlier)
@@ -74,7 +175,7 @@ listStuff with some attributes
     fourth attributes plus=content
         one;
         two;
-listExample window closable resize x=400 y=400 width=360 height=300 fill=wall font=normal title="List With Attributes"
+listExample window looks:=listLooks closable resize x=400 y=400 width=360 height=300 fill=wall font=normal title="List With Attributes"
     first height=50 fill=white top left right rounded
         space;
         heading="Variable Attributes List" height=43.0 text align=center font=title border=off;

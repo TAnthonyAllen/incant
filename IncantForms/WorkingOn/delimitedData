@@ -1,13 +1,8 @@
 /*****************************************************************************
-    delimitedData -- the first row supplies names, later rows supply values.
-    The two selections below stand in for a selector popup. The resulting
-    sources are ordinary records that runQuery can use without the input file.
+    runDelimit makes a source from plain delimited records. Include utilities
+    first. The playlist demonstration lives in IncantForms/WorkingOn/runPlaylist.
 *****************************************************************************/
-Start();
-include(utilities);
-include(queryFile);
-search Utilities list;
-registry(TESTing);
+registry(DelimitedData);
 define
     // The request chooses a reader. Both accept CR, LF and CRLF.
     showDetails=0;
@@ -174,42 +169,11 @@ define
         dumpField(*lastRow);
         };
 
-    // The caller supplies the file, grammar, wanted names and destination.
-    // Add showSteps to see the header, generated fieldList and sample records.
-    selection Name Artist Album Genre Time Plays;
-    selectionB Name Location;
-    danceSource;
-    otherSource;
-    mainLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selection into:=danceSource showSteps;
-    otherLoad File="Tests/Dance.txt" reader:=tabRows wanted:=selectionB into:=otherSource;
-
-    // Query the first source AFTER the second load.
-    byArtist isQuery Artist="A.R. Rahman";
-    artistRequest query:=byArtist source:=danceSource;
-    country isQuery Genre="Country";
-    countryRequest query:=country source:=danceSource;
-    noSuchArtist isQuery Artist="No such playlist artist";
-    emptyRequest query:=noSuchArtist source:=danceSource;
-    showMatches code={
-        hits := runQuery(argument);
-        hitCount = *hits.listLengtH;
-        cout argument.taG "matches" hitCount:;
-        if *hits.listLengtH;
-            sample := *hits.firsT;
-            dumpField(*sample);
-        };
     ;
+bail();
 
-runDelimit(mainLoad);
-selectionB +/ new("Last Played");
-selectionB +/ new("My Rating");
-runDelimit(otherLoad);
-showMatches(artistRequest);
-showMatches(countryRequest);
-showMatches(emptyRequest);
-stop();
-
-USING runDelimit                                           2026-12-16
+Comments
+USING runDelimit                                           2026-12-17
 
 The first row supplies the names. Each subsequent row supplies the values.
 Choose the columns you want to keep and runDelimit builds a source you can
@@ -217,8 +181,12 @@ query as often as you like.
 
 TRY THE PLAYLIST
 
-Run this incantation as it stands. The first call reads Tests/Dance.txt.
-Here are the four lines to look for above stop().
+From Groups run:  incant IncantForms/WorkingOn/runPlaylist
+For the table run:  incant IncantForms/WorkingOn/runList
+
+This file only defines the reader. Include utilities first, then
+include("IncantForms/WorkingOn/delimitedData"); and search DelimitedData.
+The first driver also includes queryFile. Look there for the following:
 
     selection Name Artist Album Genre Time Plays;
     danceSource;
@@ -227,8 +195,8 @@ Here are the four lines to look for above stop().
     runDelimit(mainLoad);
 
 The first three lines belong inside the define. The call goes after it.
-runDelimit is defined in this incantation. The examples below stop() are
-for reading. Put your own example above stop() to run it.
+Put the call in your driver before stop(). The reader itself ends with
+bail() so the caller can go on to query or display the records.
 
 The first member of danceSource should look like this.
 
@@ -305,14 +273,14 @@ protect embedded commas, tabs or line breaks. Run one load at a time.
 IMPLEMENTATION NOTE
 A question for Clay and Clod. Does assignment from an empty result leave
 the receiver's old members by design? To reproduce, declare a field named
-matching in the define above and put these commands before stop():
+matching in the playlist driver and put these commands before stop():
 
     matching = runQuery(countryRequest);
     cout matching.listLengtH:;
     matching = runQuery(emptyRequest);
     cout matching.listLengtH:;
 
-I got 79 then 79. Clearing matching before the second assignment gave 0.
+On December 16 I got 79 then 79. Clearing matching before the second assignment gave 0.
 Passing the result directly to a counting action also gave 0. showMatches
 uses a fresh local holder each time. No change to runQuery.
 

@@ -1,0 +1,22 @@
+Start();
+include(utilities);
+include(styles);
+include("IncantForms/WorkingOn/delimitedData");
+search FORMs cOLOr fONTs sTYLEs DelimitedData Utilities;
+include("IncantForms/Windows/list");
+registry(ListTest);
+define
+    columns
+        Name;
+        Artist;
+        Genre;
+        Plays zero="-";
+        Skips zero="-";
+    danceSource;
+    playlistLoad File="Tests/Dance.txt" reader:=tabRows wanted:=columns into:=danceSource;
+    ;
+runDelimit(playlistLoad);
+listFormats := columns;
+listRecords(danceSource);
+show(listExample);
+stop();
