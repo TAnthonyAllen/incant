@@ -513,13 +513,13 @@ define
                     *postI.methoD = "testOP";
                     clear(kgInst);
                     clear(pfOp);
-                if pre.datA != 0;
+                opnd = cur;
+                if pfIs == 1;   opnd := *postI;
+                sbGo = 0;
+                if npre > 0;
                     // prefixesNest walk back from the operand over the counted run: the nearest prefix wraps first, so - - qv reads 3 (SEQ 571 R0)
-                    opnd := *cur;
-                    if pfIs == 1;   opnd := *postI;
                     pp := *cur.prioR;
                     // starBindsName a star binds to the NAME before a subscript, as on the old road: *h["x"] is (*h)["x"], and **k["x"] is (**k)["x"]. INVOKEr has already folded the subscript, so the stars nearest it wrap its base and the subscript is put back round them; any other prefix wraps the whole (newroad-star-subscript; without this the star was handed the subscript's nothing and the run ended at exit 139)
-                    sbGo = 0;
                     if pfIs == 0;
                         if *cur.taG == "instruct";
                             sbHead := *cur[1];
@@ -533,7 +533,47 @@ define
                         sbN = *cur.listLengtH;
                         if sbN > 2;     sbArg := *cur[3];
                         opnd := *cur[2];
-                    while npre > 0;
+                // postfixSkip the postfix instruct stands in for the operand and the cursor steps onto the ++, so the walk goes on from what follows it
+                if pfIs == 1;
+                    wrapped = 1;
+                    cur := *pf;
+                // INVOKEr's call arrives as an instruct without its method; it gets it here, never at INVOKEr's return
+                if *cur.taG == "instruct";  *cur.methoD = "testOP";
+                // callRefused a call or subscript whose argument is a run (INVOKEd's EXPRESSIOn handed up an ADJACENt list) refuses by name, as an operator does (SEQ 468 R0)
+                // emptyCallNoArg a call with empty parentheses has no third slot to look at (F-161)
+                cSlots = 0;
+                if *cur.taG == "instruct";  cSlots = *cur.listLengtH;
+                if cSlots > 2;
+                    cArg := *cur[3];
+                    if *cArg.taG == "ADJACENt";
+                        cOp := *cur[1];
+                        adjOp := *cOp.taG;
+                        cerr "REFUSED" adjOp "-- a list of adjacent operands is not built on the new road yet":;
+                        refusalSaid = 1;
+                        clear(*actionLabel);
+                        return *actionLabel;
+                // bindOrder one thing binds to the operand each turn, the first of these that is there (Tony, 2026-12-16): the star nearest the name; the subscript or call that star opened; the next dot and its name; then any other prefix. So *x.y is (*x).y, and ++x.y bumps y. A dot with nothing on its left is no prefix: it binds where a star does, so .x.y is (.x).y
+                // dotPostfix a dot and the name after it bind before a run or an operator sees them, so "a" x.taG "b" is three items and a + b.c is a + (b.c) (full monty step 1, stroke 4)
+                bindIs = 1;
+                while bindIs != 0;
+                    bindIs = 0;
+                    if npre > 0;
+                        if *pp.taG == "*";  bindIs = 1;
+                        if *pp.taG == ".";  bindIs = 1;
+                        if sbGo == 1;
+                            if *pp.taG != "*";  bindIs = 0;
+                    if bindIs == 0;
+                        if sbGo == 1;   bindIs = 2;
+                    if bindIs == 0;
+                        dotOp := *cur.nexT;
+                        if dotOp.datA != 0;
+                            if *dotOp.taG == ".";
+                                dotR := *dotOp.nexT;
+                                if dotR.datA != 0;
+                                    if *dotR.instructTypE == 0;     bindIs = 3;
+                    if bindIs == 0;
+                        if npre > 0;    bindIs = 1;
+                    if bindIs == 1;
                         pOp = pp;
                         // arrowNoTarget a <- in a prefix position has no target: refused by name, the old road's wording, and the statement does nothing (SEQ 596 R0); without this the <- was dropped and its operand used
                         if *pOp.taG == "-";     pOp := Operators["negate"];
@@ -549,48 +589,30 @@ define
                             refusalSaid = 1;
                             clear(*actionLabel);
                             return *actionLabel;
-                        sbPut = 0;
-                        if sbGo == 1;
-                            if *pOp.taG != "deref";     sbPut = 1;
-                        if sbPut == 1;
-                            if sbN > 2;
-                                kgInst      +% *sbOp;
-                                kgInst      +% *opnd;
-                                kgInst      +% *sbArg;
-                            if sbN < 3;
-                                kgInst      +% *sbOp;
-                                kgInst      +% *opnd;
-                            opnd        := new("instruct");
-                            *opnd = kgInst;
-                            *opnd.methoD = "testOP";
-                            clear(kgInst);
-                            sbGo = 0;
                         kgInst      +% *pOp;
                         kgInst      +% *opnd;
+                        clear(pOp);
+                        pp := *pp.prioR;
+                        npre = npre - 1;
+                    if bindIs == 2;
+                        kgInst      +% *sbOp;
+                        kgInst      +% *opnd;
+                        if sbN > 2;     kgInst  +% *sbArg;
+                        sbGo = 0;
+                    if bindIs == 3;
+                        if *dotR.taG == "instruct";     *dotR.methoD = "testOP";
+                        kgInst      +% *dotOp;
+                        kgInst      +% *opnd;
+                        kgInst      +% *dotR;
+                        cur := *dotR;
+                    if bindIs != 0;
                         // an instruct is known by its method: testOP runs it (SEQ 428)
                         opnd        := new("instruct");
                         *opnd = kgInst;
                         *opnd.methoD = "testOP";
                         clear(kgInst);
-                        clear(pOp);
-                        pp := *pp.prioR;
-                        npre = npre - 1;
-                    if sbGo == 1;
-                        if sbN > 2;
-                            kgInst      +% *sbOp;
-                            kgInst      +% *opnd;
-                            kgInst      +% *sbArg;
-                        if sbN < 3;
-                            kgInst      +% *sbOp;
-                            kgInst      +% *opnd;
-                        opnd        := new("instruct");
-                        *opnd = kgInst;
-                        *opnd.methoD = "testOP";
-                        clear(kgInst);
-                        sbGo = 0;
-                    clear(pre);
-                    wrapped = 1;
-                else    opnd = cur;
+                        wrapped = 1;
+                clear(pre);
                 // bareAccessor a GroupFields name standing alone reads lastREF's, as the old road's accBare does: it becomes the dot with no left operand. After a prefix, or before a dot, it stays the name it is, as there (Tony, 2026-12-10, lastREF step 2)
                 baGo = 0;
                 if wrapped == 0 && pfIs == 0;
@@ -610,51 +632,6 @@ define
                     *opnd.methoD = "testOP";
                     clear(kgInst);
                     wrapped = 1;
-                // postfixSkip the postfix instruct stands in for the operand and the cursor steps onto the ++, so the walk goes on from what follows it
-                if pfIs == 1;
-                    if wrapped == 0;    opnd := *postI;
-                    wrapped = 1;
-                    cur := *pf;
-                // INVOKEr's call arrives as an instruct without its method; it gets it here, never at INVOKEr's return
-                if *cur.taG == "instruct";  *cur.methoD = "testOP";
-                // callRefused a call or subscript whose argument is a run (INVOKEd's EXPRESSIOn handed up an ADJACENt list) refuses by name, as an operator does (SEQ 468 R0)
-                // emptyCallNoArg a call with empty parentheses has no third slot to look at (F-161)
-                cSlots = 0;
-                if *cur.taG == "instruct";  cSlots = *cur.listLengtH;
-                if cSlots > 2;
-                    cArg := *cur[3];
-                    if *cArg.taG == "ADJACENt";
-                        cOp := *cur[1];
-                        adjOp := *cOp.taG;
-                        cerr "REFUSED" adjOp "-- a list of adjacent operands is not built on the new road yet":;
-                        refusalSaid = 1;
-                        clear(*actionLabel);
-                        return *actionLabel;
-                // dotPostfix a dot and the name after it bind to the operand before a run or an operator sees them, so "a" x.taG "b" is three items and a + b.c is a + (b.c): a prefix binds its name first, then the postfixes apply in order (Tony, 2026-10-06 R1; full monty step 1, stroke 4)
-                dotOp := *cur.nexT;
-                dotGo = 1;
-                while dotGo == 1;
-                    dotGo = 0;
-                    if dotOp.datA != 0;
-                        if *dotOp.taG == ".";
-                            dotR := *dotOp.nexT;
-                            if dotR.datA != 0;
-                                if *dotR.instructTypE == 0;     dotGo = 1;
-                    if dotGo == 1;
-                        dOp = dotOp;
-                        if wrapped == 0;    opnd := *cur;
-                        if *dotR.taG == "instruct";     *dotR.methoD = "testOP";
-                        kgInst      +% *dOp;
-                        kgInst      +% *opnd;
-                        kgInst      +% *dotR;
-                        opnd        := new("instruct");
-                        *opnd = kgInst;
-                        *opnd.methoD = "testOP";
-                        clear(kgInst);
-                        clear(dOp);
-                        wrapped = 1;
-                        cur := *dotR;
-                        dotOp := *cur.nexT;
                 // adjacentRun an operand followed by an operand, no op between, joins a run; the run ends at an operator or the end and becomes ONE operand, an ADJACENt list (SEQ 468)
                 nx := *cur.nexT;
                 nxOpnd = 0;
@@ -877,14 +854,15 @@ the last token was an operator. It starts as 1, as if an operator had come
 before the first token. So an operator that follows an operator, or opens
 the expression, is a PREFIX. An operator that follows an operand is BINARY.
 
-Prefixes. A prefix waits in pre until its operand arrives. A - becomes
+Prefixes. A run of prefixes waits until its operand arrives. A - becomes
 Operators["negate"] and a * becomes Operators["deref"]; any other prefix
-stays as it is. When the operand comes, the two are wrapped into an
-instruct, prefix then operand, and that instruct stands in for the operand
-from then on.
-    CORRECTED: only ONE prefix waits. pre = cur replaces whatever pre held,
-    so of two prefixes in a row only the second is kept: - - qv reads -3 on
-    this road, 3 on the old road (measured 2026-11-08).
+stays as it is. Each is wrapped round the operand into an instruct, the
+nearest first, so - - qv reads 3.
+
+What binds first. One thing binds to the operand each turn, and the order
+is: the star nearest the name; then the subscript or call that star opened;
+then each dot and its name; then every other prefix. So *x.y is (*x).y and
+-x.y is -(x.y), and ++x.y bumps y (Tony, 2026-12-16).
 
 Calls. A call arrives from INVOKEr as an instruct with no method; it gets
 testOP here. If its argument is a run of side-by-side operands, the call is

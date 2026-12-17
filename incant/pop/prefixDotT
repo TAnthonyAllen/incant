@@ -1,0 +1,195 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+include(styles);
+register(FORMs);
+define
+    pdWin window x=0 y=0 width=100 height=100 down pdUp=3 pdSeven=7
+        pdTap="tap" text width=50 height=20 newRoad code={
+            ++pdWin.pdUp;
+            pdR = -pdWin.pdSeven;
+            print "in a form" pdWin.pdUp pdR:;
+            };
+    ;
+search reset stack KantGrammar Grokking;
+search FORMs Utilities UnitTests KantJitter cOLOr fONTs sTYLEs;
+registry(PrefixDotT);
+define
+    pdBagO=10
+        pdSeven=7;
+        pdZero=0;
+        pdUp=3;
+        pdDown=3;
+        pdKid=20
+            pdDeep=5;
+    pdBagN=10
+        pdSeven=7;
+        pdZero=0;
+        pdUp=3;
+        pdDown=3;
+        pdKid=20
+            pdDeep=5;
+    pdBagC=10
+        pdSeven=7;
+        pdZero=0;
+        pdUp=3;
+        pdDown=3;
+        pdKid=20
+            pdDeep=5;
+    pdEcho code={ return argument; };
+    pdTop=10
+        pdSeven=7;
+        pdUp=3;
+    pdClick form:=pdWin field="pdTap";
+    it1;
+    pdOld code={
+        pdR = -argument.pdSeven;
+        print "minus" pdR:;
+        ++argument.pdUp;
+        print "plusplus" argument.pdUp argument:;
+        --argument.pdDown;
+        print "minusminus" argument.pdDown argument:;
+        pdR = !argument.pdZero;
+        print "not zero" pdR:;
+        pdR = !argument.pdSeven;
+        print "not seven" pdR:;
+        pdR = @argument.pdSeven;
+        print "at" pdR taG:;
+        pdR = @argument.pdKid.pdDeep;
+        print "at two dots" pdR taG:;
+        pdR = -argument.pdKid.pdDeep;
+        print "minus two dots" pdR:;
+        ++argument.pdKid.pdDeep;
+        print "plusplus two dots" argument.pdKid.pdDeep argument.pdKid:;
+        pdR = - -argument.pdSeven;
+        print "minus minus" pdR:;
+        pdR = -++argument.pdUp;
+        print "minus plusplus" pdR argument.pdUp:;
+        pdH := argument;
+        pdR = *pdH.pdSeven;
+        print "star" pdR:;
+        pdR = -*pdH.pdSeven;
+        print "minus star" pdR:;
+        ++*pdH.pdUp;
+        print "plusplus star" argument.pdUp argument:;
+        pdR = -*pdH.pdKid.pdDeep;
+        print "minus star two dots" pdR:;
+        pdR = *pdH["pdKid"].pdDeep;
+        print "star subscript dot" pdR:;
+        pdR = -*pdH["pdKid"].pdDeep;
+        print "minus star subscript dot" pdR:;
+        pdR = -argument["pdKid"].pdDeep;
+        print "minus subscript dot" pdR:;
+        pdR = -argument["pdSeven"];
+        print "minus subscript" pdR:;
+        pdR = -pdEcho(argument).pdSeven;
+        print "minus call dot" pdR:;
+        pdR = 10 + -argument.pdSeven;
+        print "in a sum, right" pdR:;
+        pdR = -argument.pdSeven + 10;
+        print "in a sum, left" pdR:;
+        if -argument.pdSeven == -7;     print "in a compare, yes":;
+        else    print "in a compare, no":;
+        if !argument.pdZero && argument.pdSeven == 7;   print "in a condition, yes":;
+        else    print "in a condition, no":;
+        print -argument.pdSeven "opens a run":;
+        pdR = pdEcho(-argument.pdSeven);
+        print "passed" pdR:;
+        pdR = -argument.listLengtH;
+        print "an accessor" pdR:;
+        $$argument.pdSeven;
+        print "debug" argument.pdSeven:;
+        print "left as they were" argument argument.pdSeven argument.pdZero argument.pdKid:;
+        };
+    pdNew newRoad code={
+        pdR = -argument.pdSeven;
+        print "minus" pdR:;
+        ++argument.pdUp;
+        print "plusplus" argument.pdUp argument:;
+        --argument.pdDown;
+        print "minusminus" argument.pdDown argument:;
+        pdR = !argument.pdZero;
+        print "not zero" pdR:;
+        pdR = !argument.pdSeven;
+        print "not seven" pdR:;
+        pdR = @argument.pdSeven;
+        print "at" pdR taG:;
+        pdR = @argument.pdKid.pdDeep;
+        print "at two dots" pdR taG:;
+        pdR = -argument.pdKid.pdDeep;
+        print "minus two dots" pdR:;
+        ++argument.pdKid.pdDeep;
+        print "plusplus two dots" argument.pdKid.pdDeep argument.pdKid:;
+        pdR = - -argument.pdSeven;
+        print "minus minus" pdR:;
+        pdR = -++argument.pdUp;
+        print "minus plusplus" pdR argument.pdUp:;
+        pdH := argument;
+        pdR = *pdH.pdSeven;
+        print "star" pdR:;
+        pdR = -*pdH.pdSeven;
+        print "minus star" pdR:;
+        ++*pdH.pdUp;
+        print "plusplus star" argument.pdUp argument:;
+        pdR = -*pdH.pdKid.pdDeep;
+        print "minus star two dots" pdR:;
+        pdR = *pdH["pdKid"].pdDeep;
+        print "star subscript dot" pdR:;
+        pdR = -*pdH["pdKid"].pdDeep;
+        print "minus star subscript dot" pdR:;
+        pdR = -argument["pdKid"].pdDeep;
+        print "minus subscript dot" pdR:;
+        pdR = -argument["pdSeven"];
+        print "minus subscript" pdR:;
+        pdR = -pdEcho(argument).pdSeven;
+        print "minus call dot" pdR:;
+        pdR = 10 + -argument.pdSeven;
+        print "in a sum, right" pdR:;
+        pdR = -argument.pdSeven + 10;
+        print "in a sum, left" pdR:;
+        if -argument.pdSeven == -7;     print "in a compare, yes":;
+        else    print "in a compare, no":;
+        if !argument.pdZero && argument.pdSeven == 7;   print "in a condition, yes":;
+        else    print "in a condition, no":;
+        print -argument.pdSeven "opens a run":;
+        pdR = pdEcho(-argument.pdSeven);
+        print "passed" pdR:;
+        pdR = -argument.listLengtH;
+        print "an accessor" pdR:;
+        $$argument.pdSeven;
+        print "debug" argument.pdSeven:;
+        print "left as they were" argument argument.pdSeven argument.pdZero argument.pdKid:;
+        };
+    ;
+search PrefixDotT;
+print "PD OLD":;
+pdOld(pdBagO);
+print "PD NEW":;
+pdNew(pdBagN);
+print "PD COMPILED":;
+kwCompile(pdNew);
+pdNew(pdBagC);
+print "PD FORM":;
+click(pdClick);
+print "PD TOP":;
+it1 = FILe("++pdTop.pdUp; print pdTop.pdUp pdTop:; pdTop = -pdTop.pdSeven; print pdTop:;");
+print "PD END":;
+cerr "PREFIXDOTT SENTINEL":;
+stop();
+
+prefixDotT -- A PREFIX BEFORE A DOT (Tony's ruling, 2026-12-16; Clay's GO 1 of 2026-12-17; SEQ 900): only * binds its name first. Every other
+prefix takes the whole operand, so ++x.y bumps y, -x.y is -(x.y), @x.y is @ of y. The old road always read so; the new road bound every
+prefix to the name before the dot, so ++x.y bumped x and said nothing. The cure is bindOrder in EXPRESSIOn (incant/kantGrammar).
+
+pdOld and pdNew are one body written twice, on the old road and marked newRoad; pop.sh compares the two, and pdNew compiled, line by line.
+The form: a click runs a marked body. The top level: the same two prefixes through FILe, kantGrammar's own door.
+
+"not seven pdR" is ! of a true value: it hands back nothing, so pdR keeps no value and prints its own name, on both roads.
+"7 opens a run": print takes a leading - as its own flag, on both roads (prefixOpT PX-54).

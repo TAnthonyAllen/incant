@@ -310,8 +310,7 @@ for and iterate by themselves are bareAccessorT's.
   at ...                       @ alone, stored, in a sum, on a subscript, on a call, in a condition, printed, passed, in each loop; a call
                                after it leaves it; a for after it puts it back
 
-LA AS READ (the roads differ, and not over lastREF alone). dot is RULED: only * binds its name first, so y is right (Tony, 2026-12-16);
-the new road's cure is docketed. item is not ruled.
-  dot     @x.y: the old road takes @ of y (lastREF is y), the new road binds @ to x and then takes the dot (lastREF is x). It is every
-          prefix but *: ++x.y bumps y on the old road and x on the new, with no refusal (bumped: laPair, then laP).
+LA AS READ. dot is RULED: only * binds its name first (Tony, 2026-12-16), and both roads read it so since SEQ 900 (prefixDotT). item, where
+the roads differ, is not ruled.
+  dot     @x.y: @ of y, so lastREF is y; ++x.y bumps y (bumped: laPair, then laP).
   item    print "item" @x:; the old road prints item and drops x; the new road prints x and drops item.
