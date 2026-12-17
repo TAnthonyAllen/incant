@@ -1,0 +1,56 @@
+# The silent ones
+
+DRAFT, 2026-12-17. Things kant does that a newcomer will not guess. All but one let your program run on, and most print nothing:
+you get an answer that looks like data. Each one was run; what you see here is what it printed. The measurements behind
+the page are in `docs/silentOnesCount.md`.
+
+**The worked case: an argument is the caller's own field.**
+
+    righty = 13;
+    testARG(righty += 22);      prints   Argument is: 35
+    testARG(righty += 22);      prints   Argument is: 57
+
+You may expect 35 twice. The expression in the parentheses runs first, and `+=` changes `righty` itself, so the second call
+starts from 35. Nothing is copied for the call. If you want the same start every time, set it every time (`righty = 13;`
+before each call), or work on a copy: `mine = righty; testARG(mine += 22);`.
+
+**1. A sign with nothing after it is dropped.** You meant to type one more thing.
+
+    x = 5 *;        x is 5, and nothing is said
+    x = 5 &&;       x is 0
+    x = ;           x loses its value
+
+In an action marked `newRoad` you are told: `REFUSED * -- * takes two, it was given one`. Elsewhere, look at the end of the line.
+
+**2. Some properties can only be read.**
+
+    x.taG = "zz";   x keeps its name
+
+You get a line, `.taG has no write case -- the field is unchanged`, and the program goes on as if all were well. A name, a
+length and a kind are facts about a field, not places to put something. `x.nexT = 9;` does not say even that much.
+Worse: writing to a part that is not there, `x.noSuch = 9;`, ends the program at once with no message.
+
+**3. The same dropped sign, in a print.**
+
+    print y.listLengtH +;       prints 2
+
+It prints the part before the sign. The rule is number 1's.
+
+**4. A switch that is read once must be set before it is read.**
+
+    include(utilities);
+    kgPassTwo = 0;              too late: utilities has already read it
+
+The switch really is 0 now, and printing it says so. Nobody looks at it again. Put the switch above the `include`.
+
+**5. Giving a list an empty list does not empty it.**
+
+    matching = runQuery(countryRequest);        79 records
+    matching = runQuery(emptyRequest);          the query finds none, and matching still has 79
+
+`=` copies what is there to copy, and an empty answer has nothing. The old members stay, and `matching` now reads as the
+word `result`, the empty answer's name. Two ways that work: `clear(matching);` before the `=`, or hold the answer instead of
+copying it, `hits := runQuery(emptyRequest);`, and read `*hits.listLengtH`.
+
+**When an answer looks odd, ask these three.** Did the line end with a sign? Is this number a real value, or a field's own
+name or the length of a word? Was the thing I set read before I set it?
