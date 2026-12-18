@@ -10800,6 +10800,20 @@ sentinel "setLeadingSpaceT sentinel" "$T/sl.e" "SETLEADINGSPACET SENTINEL"
 _slL () { sed -n 's/^SL //p' "$T/sl.e" | sed 's/ *$//' | grep "$@" | tr '\n' '|'; }
 _ofeq "setLeadingSpaceT SL-1 the comma set, space last then first, on three texts; a set of a blank and x, which takes no comma" "$(_slL -e '^last' -e '^first' -e '^blank')" "last wide|last tight|last bare|first wide|first tight|first bare|blank and x|"
 _ofeq "setLeadingSpaceT SL-2 a set written with two slashes first is a set, and the entry after it is defined" "$(_slL -e '^slash' -e '^the next')" "slash set|the next entry|"
+#  refusedLoopT SEQ 908 (fixit refusedLoopSpins, retired here by mapping: rsBare is whileBare, rsCompare whileCompared, rsControl control, its sentinel the
+#  sentinel; Clay's GO 1 (b) of 2026-12-18 11:40): A REFUSAL INSIDE A LOOP ENDS IT. Run under an alarm: uncured, the first shape never returns. H7 (run
+#  SEQ 908, the fix committed first, this fixture alone under the alarm): with loopCondition's line out, exit 142 after "RL shape whileBare", one turn, one
+#  REFUSED line, no sentinel.
+_rlF=$(ip refusedLoopT)
+perl -e 'alarm 30; exec @ARGV' "$B" "$_rlF" > "$T/rl.o" 2> "$T/rl.e"; _rlX=$?
+_ofeq "refusedLoopT exit (refusals in it) / sentinel" "$_rlX $(grep -c '^REFUSEDLOOPT SENTINEL' "$T/rl.e")" "4 1"
+_rlB () { sed -n "/^RL $1 *\$/,/^RL $2 *\$/p" "$T/rl.e" | sed '1d;$d; s/ \[line.*//; s/ *$//'; }
+_rlB OLD NEW > "$T/rl.1"; _rlB NEW END > "$T/rl.2"
+_rlS () { sed -n "/^RL shape $1\$/,/^RL the caller went on/p" "$T/rl.1" | awk '/^RL turn/{t++} /^REFUSED rlGone -- Operator \+\+/{r++} /^RL after the loop/{a=$5} /^RL the caller went on/{c++} END{printf "%d %d %s %d|", t, r, (a==""?"-":a), c}'; }
+_ofeq "refusedLoopT RL-1 old road, a bare field as the condition (the fixit): while, do -- turns, refusals, after the loop, the caller went on" "$(_rlS whileBare)$(_rlS doBare)" "1 1 - 1|1 1 - 1|"
+_ofeq "refusedLoopT RL-2 old road, the shapes that already ended: a compared condition, a call, a for" "$(_rlS whileCompared)$(_rlS whileCall)$(_rlS forList)" "1 1 - 1|1 1 - 1|1 1 - 1|"
+_ofeq "refusedLoopT RL-3 old road, no refusal (the controls): while and do turn three times and the action goes on" "$(_rlS control)$(_rlS doControl)" "3 0 3 1|3 0 3 1|"
+_ofeq "refusedLoopT RL-4 the new road = the old road, line by line (vacuity: 32 lines)" "$(cmp -s "$T/rl.1" "$T/rl.2" && echo same || echo differs) $(wc -l < "$T/rl.2" | tr -d ' ')" "same 32"
 #  partNotThereT SEQ 906 (the silent ones, ruling 6; Tony, 2026-12-17; Clay's GO 1 of 2026-12-18 10:31): A WRITE, A STEP OR A NEGATE ON A PART THAT IS NOT THERE
 #  REFUSES BY NAME, where each ended the run at exit 139. Fixits starlessHeldWriteCrash and newRoadTextAssignCrash retired here by mapping: the first's
 #  statement is PN-4 (its "made" the action's first statement), the second's is PN-5, their sentinels the sentinel. H7 (run SEQ 906, the fix committed
