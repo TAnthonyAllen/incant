@@ -3706,6 +3706,17 @@ extern "C" int flagEntry(GroupItem *entry)
 	
 }
 
+// flagNameOf the flag a `:.` names, or null: its right side is a NAME and is never read -- built as a bare accessor (a dot with no left), reading it asked lastREF, which a file's top level does not have, so the flag was never set there (fixit setFlagTopLevel, SEQ 907)
+extern "C" GroupItem *flagNameOf(GroupItem *op, GroupItem *raw)
+{
+	
+	if ( !op || !raw || (void*)op->groupBody->gOp != (void*)&opSetFlag || GroupControl::groupController->groupRules->jitting ) return 0;
+	GroupItem *dot = raw->get(1);
+	if ( !dot || (void*)dot->groupBody->gOp != (void*)&opDot || raw->get(3) ) return 0;
+	return raw->get(2);
+	
+}
+
 // followArgument argument is a BINDING, not a field: an isArgument operand holding a group yields what it holds
 extern "C" GroupItem *followArgument(GroupItem *operand)
 {
@@ -14613,7 +14624,10 @@ GroupItem 	*op = field->get(2);
 GroupItem 	*val = 0;
 GroupItem 	*target = 0;
 	// jitAssign this body is runOPslots' order, so under jitting it emits as trunk's instruction does; only the stored-refusal stop is interpreted only (SEQ 331 J2)
+	// flagIsAName a :. takes its flag by name; every other right side is evaluated
 	if ( field->groupBody->groupList->listLength > 2 )
+		val = ::flagNameOf(op,field->get(3));
+	if ( field->groupBody->groupList->listLength > 2 && !val )
 		val = runOPaccumOperand(field->get(3));
 	// finished the head's target is finished here; val is a VALUE and is never invoked again (holderT, SEQ 318 c1)
 	target = field->get(1);
@@ -15604,7 +15618,8 @@ GroupItem 	*argument = field->get(3);
 		return 0;
 		}
 	// ownMethod an instruct is known by its METHOD being testOP, not by its tag: run it; any other operand goes as it is (SEQ 428)
-	 if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
+	// flagIsAName a :. takes its flag by name, as runAccAssign does on the old road
+	 if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
 GroupItem 	*target = field->get(2);
 GroupItem 	*lookup = 0;
 	 if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) { lookup = target; target = ::testOP(target); } 

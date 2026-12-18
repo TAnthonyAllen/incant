@@ -358,6 +358,18 @@ use input
 }
 
 
+// flagNameOf the flag a `:.` names, or null: its right side is a NAME and is never read -- built as a bare accessor (a dot with no left), reading it asked lastREF, which a file's top level does not have, so the flag was never set there (fixit setFlagTopLevel, SEQ 907)
+extern GroupItem flagNameOf(GroupItem op,GroupItem raw)
+{
+    -%
+    if ( !op || !raw || (void*)op->groupBody->gOp != (void*)&opSetFlag || GroupControl::groupController->groupRules->jitting ) return 0;
+    GroupItem *dot = raw->get(1);
+    if ( !dot || (void*)dot->groupBody->gOp != (void*)&opDot || raw->get(3) ) return 0;
+    return raw->get(2);
+    %-
+}
+
+
 // followArgument argument is a BINDING, not a field: an isArgument operand holding a group yields what it holds
 extern GroupItem followArgument(GroupItem operand)
 {
@@ -1445,7 +1457,9 @@ extern GroupItem runAccAssign(GroupItem field)
 GroupRules  ruler = groupRules;
 GroupItem   op = field[2], val = null, target;
     // jitAssign this body is runOPslots' order, so under jitting it emits as trunk's instruction does; only the stored-refusal stop is interpreted only (SEQ 331 J2)
-    if field.listLength > 2     val = runOPaccumOperand(field[3]);
+    // flagIsAName a :. takes its flag by name; every other right side is evaluated
+    if field.listLength > 2     val = flagNameOf(op,field[3]);
+    if field.listLength > 2 && !val     val = runOPaccumOperand(field[3]);
     // finished the head's target is finished here; val is a VALUE and is never invoked again (holderT, SEQ 318 c1)
     target = field[1];
     if refuseArgRebind(op,target)   return null;
@@ -1927,7 +1941,8 @@ GroupItem   result,
         refusalNote("REFUSED ",field.tag," -- not an instruct");
         return null; }
     // ownMethod an instruct is known by its METHOD being testOP, not by its tag: run it; any other operand goes as it is (SEQ 428)
-    -% if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); %-
+    // flagIsAName a :. takes its flag by name, as runAccAssign does on the old road
+    -% if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); %-
 GroupItem   target = field[2],
             lookup;
     -% if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) { lookup = target; target = ::testOP(target); } %-

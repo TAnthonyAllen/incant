@@ -1,3 +1,4 @@
+# RE-BANKED 2026-12-18 on branch setflag-name (SEQ 907, not bought): 62 less setFlagTopT's two born-red rows (SFT-1 and its dumpContents row) = 60. A :. takes its flag by name, so the top-level set lands (fixit setFlagTopLevel retired).
 # RE-BANKED 2026-12-15 on branch kg-flip (SEQ 889, THE FLIP, not bought; Tony's ruling b of 10:19): 63 less baselineTestsNew BN-4 = 62. With kgPassTwo on by default BN-4 agrees; its cause is hidden, not cured (fixit newRoadAfterParserStart stays open, narrowed).
 # RE-BANKED 2026-12-12 on branch exit-refusal (SEQ 875, not bought): the same 63 by name. Four rows changed TEXT only, because exit 4 is now what a run with a refusal returns: prefixOpT PX-50 (today and intended x0 -> x4), PX-57 and PX-61 (intended x0 -> x4), iterOpT IO-7 (intended x0 -> x4); the value each intends is a refusal.
 # RE-BANKED 2026-11-29 at seal 564 (SEQ 810; Tony's ruling of 07:55, option b): 62 + baselineTestsNew BN-4, banked red with group 5's buy and not cured: a body marked newRoad does not build once parser(Start) has run (fixit newRoadAfterParserStart) = 63.
@@ -52,8 +53,6 @@ FAIL  prefixOpT PX-50 :. old road, print item born red (SEQ 345): today [[Q |] r
 FAIL  prefixOpT PX-57 +* old road, print item born red (SEQ 345): today [[Q |] r0 p0 x0 s1], intended [[Q |] r1 p1 x4 s1]
 FAIL  prefixOpT PX-61 + old road, print item born red (SEQ 345): today [[3 |Q |] r0 p0 x0 s1], intended [[Q |] r1 p1 x4 s1]
 FAIL  raw ->rStuff reads MOVED -- the groups.ext mirror changed codegen
-FAIL  setFlagTopT -- dumpContents shows sfTop WITHOUT noPrint
-FAIL  setFlagTopT -- wanted: SFT-1 top-level :. read-back  ->  1
 FAIL  spacingT '*' named refusal missing -- its guard stopped naming it
 FAIL  spacingT '+' named refusal missing -- its guard stopped naming it
 FAIL  spacingT '-' named refusal missing -- its guard stopped naming it

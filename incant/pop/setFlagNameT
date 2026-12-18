@@ -1,0 +1,50 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(SetFlagNameT);
+define
+    snA="a"; snB="b"; snC="c"; snD="d"; snE="e"; snF="f"; snNever="n";
+    snP snK="k";
+    it1;
+    snOld code={ argument :. noPrinT; cerr "SN old ran on":; };
+    snNew newRoad code={ argument :. noPrinT; cerr "SN new ran on":; };
+    ;
+search SetFlagNameT Utilities UnitTests KantJitter;
+it1 = FILe("snD :. noPrinT;");
+cerr "SN newTop" snD.noPrinT:;
+snA :. noPrinT;
+cerr "SN oldTop" snA.noPrinT:;
+snP["snK"] :. noPrinT;
+cerr "SN byKey" snP["snK"].noPrinT:;
+cerr "SN never" snNever.noPrinT:;
+snNew(snC);
+cerr "SN newBody" snC.noPrinT:;
+snOld(snB);
+cerr "SN oldBody" snB.noPrinT:;
+kwCompile(snNew);
+snNew(snF);
+cerr "SN compiled" snF.noPrinT:;
+cerr "SN NOFLAG":;
+snE :. noSuchFlag;
+it1 = FILe("snE :. noSuchFlag;");
+cerr "SETFLAGNAMET SENTINEL":;
+stop();
+
+setFlagNameT -- A :. TAKES ITS FLAG BY NAME (fixit setFlagTopLevel, filed SEQ 298, 2026-10-05; cured SEQ 907, 2026-12-18; Clay's GO 1 (a)).
+The flag's name was built as a bare accessor (a dot with no left) and READ before :. ran. In a body that read found lastREF and
+happened to hand back a node tagged with the flag's name. At a file's top level there is no lastREF: the statement set nothing, and
+since seal 614 it refused ("a bare accessor at a file's top level has no field to read"). flagNameOf (GroupActions.rtn) hands the name
+over unread, at runAccAssign on the old road and testOP on the new.
+
+THE ORDER MATTERS: the two top-level lines come BEFORE any action call (a call used to prime lastREF and hide the defect, SEQ 726).
+"never" is the control that reads 0. NOFLAG: a name that is no groupField still refuses by name, on both roads.
+The old road's own fixture is setFlagTopT (SFT-1 and its dumpContents row, born red, are green from here).
