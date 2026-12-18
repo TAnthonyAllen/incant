@@ -14018,8 +14018,10 @@ extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
 	void *g = lop ? (void*)lop->groupBody->gOp : 0;
 	if ( g == (void*)&opDot || g == (void*)&opGet ) { base = asked->get(2); part = asked->get(3); }
 	if ( !base || !part ) {
-	::snprintf(why,sizeof(why),"Operator %s -- an operand that is nothing",sign);
-	::refuse(op,why);
+	// shortWords nothing was asked of a field, so there is no part to name: the write says so as refuseValueTarget does, the step and the negate as +/ does
+	if ( does[0] == 'w' ) ::snprintf(why,sizeof(why),"the left of %s is nothing, not a field",sign);
+	else ::snprintf(why,sizeof(why),"Operator %s -- an operand that is nothing",sign);
+	::refuse(new GroupItem((char*)sign),why);
 	return 1; }
 	// nearestName a base that is itself a dot or a subscript is named by its own last part: in a.b.noSuch it is b that was asked
 	GroupItem *bop = base->get(1);
