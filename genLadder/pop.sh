@@ -8614,13 +8614,15 @@ fdRow "itRT jitted run's exit under a 10 s alarm" "$_itrtx" "0" "4"
 #  REGISTERED 2026-11-20 (full monty step 1, stroke 3): forMembers and forBackMembers, the members-only for loops' ops, are two more
 #  Operators entries: 279 for 277 on the six sibling rows and 77 for 75 on opEntryT OE-R. A count of the registry, not behaviour.
 #  REGISTERED 2026-11-20 (stroke 3b): forAttrs and forBackAttrs, two more: 281 and 79.
-fdRow "itRT IT-1 jitted: children walked" "$(_itv "$T/itrt")" "276" "281"
+#  REGISTERED 2026-12-18 (the sameness word, SEQ 909): is and !is, two more Operators entries: 283 and 81. queryT counts the same registry: its
+#  compareTier query finds 10 where it found 8 (is and !is are compareTier), and Operators keeps its 81. A count of the registry, not behaviour.
+fdRow "itRT IT-1 jitted: children walked" "$(_itv "$T/itrt")" "276" "283"
 _itr () { grep '^REFUSED' "$1" | sed 's/ \[line [0-9]*\]//'; }
 fdRow "itRT REFUSED lines in the jitted run (intended: the twin's count)" "$(_itr "$T/itrt" | grep -c .)" "85" "$(_itr "$T/itrtI" | grep -c .)"
 fdRow "itRT REFUSED lines in the jitted run = the twin's, by name" "$( [ "$(_itr "$T/itrt")" = "$(_itr "$T/itrtI")" ] && echo same || echo differ)" "differ" "same"
 check "itRT interpreted twin runs" 4 $_itrtIx
 sentinel "itRT interpreted twin sentinel" "$T/itrtI" "ITRT SENTINEL"
-fdRow "itRT IT-1 the interpreted twin: children walked (the intended value)" "$(_itv "$T/itrtI")" "276" "281"
+fdRow "itRT IT-1 the interpreted twin: children walked (the intended value)" "$(_itv "$T/itrtI")" "276" "283"
 
 #  ⚑ jitCursorLifeT -- SEQ 403 R0 (2026-10-23): THE HANDED-OVER-CURSOR RECORD'S LIFETIME. One compile, two functions: bRec
 #  gets its own function (its self-call) after lDrive's walk recorded lc as a handed-over cursor; bRec's `++lc` is on a
@@ -8636,8 +8638,8 @@ _jclIt () { awk -v f="define i32 @$2(" '/^=== IR .*post-mem2reg/{p=0} index($0,f
 #  ⚠ RE-PINNED SEQ 442 R4 (2026-10-28): 247 -> 248. The walk counts Operators' entries, and rung 1 added one (printList).
 #  Control: printList removed from incant/setup, the walk read 247 again on the same binary.
 #  ⚠ RE-PINNED SEQ 446 S2 (2026-10-28): 248 -> 249, the seq entry in Operators (control: removed, 248 again).
-fdRow "jitCursorLifeT the interpreted twin: LB-1 LB-2 (the intended values)" "$(sed -n 's/^LB-1 .*\[ *\([0-9]*\) *\].*/\1/p' "$T/jclI") $(_jcl2 "$T/jclI")" "276 6" "281 6"
-fdRow "jitCursorLifeT LB-1 jitted: A's walk = the twin's" "$(sed -n 's/^LB-1 .*\[ *\([0-9]*\) *\].*/\1/p' "$T/jcl")" "276" "281"
+fdRow "jitCursorLifeT the interpreted twin: LB-1 LB-2 (the intended values)" "$(sed -n 's/^LB-1 .*\[ *\([0-9]*\) *\].*/\1/p' "$T/jclI") $(_jcl2 "$T/jclI")" "276 6" "283 6"
+fdRow "jitCursorLifeT LB-1 jitted: A's walk = the twin's" "$(sed -n 's/^LB-1 .*\[ *\([0-9]*\) *\].*/\1/p' "$T/jcl")" "276" "283"
 fdRow "jitCursorLifeT LB-2 jitted: B's ++lc on a count" "$(_jcl2 "$T/jcl")" "5" "6"
 fdRow "jitCursorLifeT jit_bRec's IR: iterNext calls (B's ++ must be a count increment)" "$(_jclIt "$T/jcl.ir" jit_bRec)" "1" "0"
 kindRow "jitCursorLifeT jit_lDrive's IR: iterNext calls -- lR and the handed-over lc keep the iterator step" "$(_jclIt "$T/jcl.ir" jit_lDrive)" "2"
@@ -8653,12 +8655,12 @@ fdRow "itBackRT jitted run's exit under a 10 s alarm" "$_ibrtx" "142" "4"
 #  ⚠ RE-PINNED SEQ 442 R4 (2026-10-28): 247 -> 248. The walk counts Operators' entries, and rung 1 added one (printList).
 #  Control: printList removed from incant/setup, the walk read 247 again on the same binary.
 #  ⚠ RE-PINNED SEQ 446 S2 (2026-10-28): 248 -> 249, the seq entry in Operators (control: removed, 248 again).
-fdRow "itBackRT IB-1 jitted: children walked back" "$(_ibv "$T/ibrt")" "276" "281"
+fdRow "itBackRT IB-1 jitted: children walked back" "$(_ibv "$T/ibrt")" "276" "283"
 fdRow "itBackRT REFUSED lines in the jitted run (intended: the twin's count)" "$(_itr "$T/ibrt" | grep -c .)" "2" "$(_itr "$T/ibrtI" | grep -c .)"
 fdRow "itBackRT REFUSED lines in the jitted run = the twin's, by name" "$( [ "$(_itr "$T/ibrt")" = "$(_itr "$T/ibrtI")" ] && echo same || echo differ)" "differ" "same"
 check "itBackRT interpreted twin runs" 4 $_ibrtIx
 sentinel "itBackRT interpreted twin sentinel" "$T/ibrtI" "ITBACKRT SENTINEL"
-fdRow "itBackRT IB-1 the interpreted twin: children walked back (the intended value)" "$(_ibv "$T/ibrtI")" "276" "281"
+fdRow "itBackRT IB-1 the interpreted twin: children walked back (the intended value)" "$(_ibv "$T/ibrtI")" "276" "283"
 
 #  ⚑ seedScopeAT / seedScopeBT -- SEQ 405 R1 (2026-10-23): A SEEDED VALUE READ OUTSIDE THE INLINED REGION THAT SEEDED IT,
 #  SILENT (the build verifies and runs). A: three straight-line inlined copies of saBump; copies 2 and 3 reuse copy 1's load
@@ -9381,17 +9383,17 @@ kindRow "queryT QT-5 a term with no value asks only that the child is there (c6 
 kindRow "queryT QT-7 only a source's MEMBERS are candidates: an attribute of the source that holds kind=blue is not tried, the member is (the guard out: 2:att:m1:)" "$(_qt 7)" "1:m1:|"
 kindRow "queryT QT-6 over firstLight's members, ok is found in bar, which holds it as a member" "$(_qt 6)" "1:bar:|"
 kindRow "queryT QT-B1 a query run twice keeps its body: the same field, and there" "$(_qt B1)" "11|"
-kindRow "queryT QT-R a query REDEFINED after it was built (irWIDE=zzz added): 8 before, none after, a second body beside the first, none again" "$(_qt R1)$(_qt R2)$(_qt R3)$(_qt R4)" "8:~=:IN:>=:>:==:<=:<:!=:|0:|1 1 0|0:|"
+kindRow "queryT QT-R a query REDEFINED after it was built (irWIDE=zzz added): 10 before, none after, a second body beside the first, none again" "$(_qt R1)$(_qt R2)$(_qt R3)$(_qt R4)" "10:~=:IN:is:>=:>:==:<=:<:!is:!=:|0:|1 1 0|0:|"
 _qtRef () { sed 's/^ *//; s/ *$//' "$T/qt.e" | grep -cxF "REFUSED $1" | tr -d ' '; }
 kindRow "queryT sign a, refused by name: a term written as a member / a term with a term of its own; each hands back nothing" "$(_qtRef 'qMember -- term inner is written as a member; nested terms are not built yet') $(_qtRef 'qNested -- term irWIDE has terms of its own; nested terms are not built yet') $(_qt Sa1)$(_qt Sa2)" "1 1 0:|0:|"
 kindRow "queryT sign b, refused by name: operateMethod, ruleMethod, parseAction on a query's define line" "$(_qtRef 'qOp -- it carries the slot word operateMethod -- slot words in a query are not built yet') $(_qtRef 'qRule -- it carries the slot word ruleMethod -- slot words in a query are not built yet') $(_qtRef 'qParse -- it carries the slot word parseAction -- slot words in a query are not built yet') $(_qt Sb1)$(_qt Sb2)$(_qt Sb3)" "1 1 1 0:|0:|0:|"
-kindRow "queryT sign b, PINNED AS READ, NOT RULED RIGHT: jitEmitter=name is run and not kept, kant cannot see it, the query matches on its other term (8)" "$(_qt Sb4)" "8:~=:IN:>=:>:==:<=:<:!=:|"
+kindRow "queryT sign b, PINNED AS READ, NOT RULED RIGHT: jitEmitter=name is run and not kept, kant cannot see it, the query matches on its other term (10)" "$(_qt Sb4)" "10:~=:IN:is:>=:>:==:<=:<:!is:!=:|"
 kindRow "queryT sign c, refused by name: a query that carries code; the code never ran" "$(_qtRef "qCode -- a query's action (its code) is not built yet") $(_qt Sc) $(grep -c 'QT FIRED' "$T/qt.e" | tr -d ' ')" "1 0:| 0"
 kindRow "queryT sign d, PINNED AS READ, NOT RULED RIGHT: ? + * on a term leave nothing kant can read; the term is required and nothing says so" "$(_qt Sd1)$(_qt Sd2)$(_qt Sd3)" "$_qtSix$_qtSix$_qtSix"
 kindRow "queryT errant, refused by name: no isQuery mark / no terms / a request with no query / with no source; each hands back nothing" "$(_qtRef 'qNoMark -- it is not a query: it carries no isQuery mark') $(_qtRef 'qNoTerms -- a query with no terms would match everything') $(_qtRef 'runQuery -- the request qtNoQuery holds no query (query:=)') $(_qtRef 'runQuery -- the request qtNoSource holds no source (source:=)') $(_qt E1)$(_qt E2)$(_qt E3)$(_qt E4)" "1 1 1 1 0:|0:|0:|0:|"
 kindRow "queryT errant: a source with no list hands back an empty result and says nothing" "$(_qt E5) $(sed -n '/^QT-E4/,/^QT TOP/p' "$T/qt.e" | grep -vc '^QT\|^ *$' | tr -d ' ')" "0:| 0"
 kindRow "queryT the run says REFUSED ten times, no more (the ten rows above)" "$(grep -c '^ *REFUSED' "$T/qt.e" | tr -d ' ')" "10"
-kindRow "queryT QT-T1 runQuery called at a file's top level finds the six / QT-T2 Operators keeps its 79 and >= its parent" "$(_qt T1)$(_qt T2)" "${_qtSix}79 Operators|"
+kindRow "queryT QT-T1 runQuery called at a file's top level finds the six / QT-T2 Operators keeps its 81 and >= its parent" "$(_qt T1)$(_qt T2)" "${_qtSix}81 Operators|"
 #  THE QUERY REPAIR (Clay's GO 1 of 2026-12-09 10:20; SEQ 854, assigned by Clod; fixit queryHolderCandidate retired by mapping to these four rows).
 #  runQuery's working fields (queryAt, queryNow, queryN, queryKey, queryReq, queryBuf) are gone from Utilities: a run makes a call record with new()
 #  and hands it on as the argument, and queryBuild joins its text in a local. A candidate that is a holder is passed over.
@@ -10899,7 +10901,7 @@ sentinel "opEntryT sentinel" "$T/oe.e" "OPENTRY SENTINEL"
 #  OE-R RE-PINNED 2026-10-31 (SEQ 496): 64 -> 66 -- cerrList and coutList are registered in Operators
 #  OE-R RE-PINNED 2026-11-03 (SEQ 516): 66 -> 67 -- bodySeq is registered in Operators (control: the bodySeq line removed, 66 again)
 #  OE-R REGISTERED 2026-11-12 (Tony, wakeup dispatch ruling 2): 73 -> 74 -- the remove-attribute operator is registered in Operators
-fdRow "opEntryT OE-R bare Operators is an operand, its length" "$(sed -n 's/^OE-R .* reads  *\([0-9]*\).*/\1/p' "$T/oe.e")" "74" "79"
+fdRow "opEntryT OE-R bare Operators is an operand, its length" "$(sed -n 's/^OE-R .* reads  *\([0-9]*\).*/\1/p' "$T/oe.e")" "74" "81"
 kindRow "opEntryT OE-E an entry is still an operator, 3 + 4"     "$(sed -n 's/^OE-E .* reads  *\([0-9]*\).*/\1/p' "$T/oe.e")" "7"
 kindRow "opEntryT no refusal names Operators, lines"            "$(grep -c '^REFUSED Operators' "$T/oe.e")" "0"
 #  blockCallT SEQ 325 R0 (h): a rule called with a HOLDER drives the holder's NAME text. pz 7 only if the source was
