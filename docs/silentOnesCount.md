@@ -91,7 +91,7 @@ that way and utilities stops loading.
 5. Cured: an empty answer stays empty, and `=` from an empty field empties the receiver's list. 79 then 0.
 6. **First:** a write to a part that is not there refuses by name, and in the same stroke so do `-x.noKey` and `++x.noKey`.
 
-None is built. The docket line is in `Topics/kant`'s plan, for the next kant morning.
+6 is built on branch `part-not-there` (SEQ 906, 2026-12-18, not bought): `refuseNoPart`, `GroupActions.rtn`; rows `incant/pop/partNotThereT`. 2, 4 and 5 are not built, their order not ruled. The docket line is in `Topics/kant`'s plan.
 ## As asked
 
 1. A trailing sign on the old road. **Lean: leave it, as ruled on 2026-12-04.** The new road refuses; refusing on the old one abandons the file.
