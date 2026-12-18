@@ -208,6 +208,7 @@ extern "C" GroupItem *fAIL(GroupItem *input);
 extern "C" int firstCharCode(GroupItem *field);
 extern "C" int flagAttribute(GroupItem *host, GroupItem *item);
 extern "C" int flagEntry(GroupItem *entry);
+extern "C" GroupItem *flagNameOf(GroupItem *op, GroupItem *raw);
 extern "C" GroupItem *followArgument(GroupItem *operand);
 extern "C" GroupItem *forWalk(GroupItem *arms, int backward, int only);
 extern "C" GroupItem *frameFind(GroupItem *action);
