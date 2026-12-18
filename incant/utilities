@@ -2353,9 +2353,10 @@ define
             if dpHit == 0;
                 if *grup.hasMemberS;    dpFind(*grup);
         };
-    // spFind the spNth field named spName, depth first, counting in spSeen. spNth 0 is nthOf's: stop at the field it marked. A field holding a form is not gone into: on a clicked copy the held form hangs there, on one being resolved it does not yet
+    // spFind the spNth field named spName, depth first, counting in spSeen. spNth 0 is nthOf's: stop at the field it asked for, spAsked, known by `is`. A field holding a form is not gone into: on a clicked copy the held form hangs there, on one being resolved it does not yet
     spNth = 1;
     spSeen = 0;
+    spAsked;
     spFind code={
         for grup in argument; members
             sfHolds = 0;
@@ -2363,7 +2364,8 @@ define
             sfL = *grup.listLengtH;
             if sfL > 0;
                 if *grup["form"];       sfHolds = 1;
-                if *grup["nthMark"];    sfAtIt = 1;
+            if spNth == 0;
+                if *grup is spAsked;    sfAtIt = 1;
             if spHit == 0;
                 sfT = string $*grup.taG$;
                 if sfT == spName;
@@ -2380,9 +2382,7 @@ define
         };
     // nthOf argument is a field of a laid-out copy; skNth becomes which field of its name it is on that copy, counted by spFind's own walk, so the next layout finds the same one. Stroke 3 is to know a row by its record instead
     nthOf code={
-        noMark := new("nthMark");
-        *noMark = 1;
-        argument :% *noMark;
+        spAsked := argument;
         noTop := argument;
         noHops = 0;
         while noHops < 64;
@@ -2401,8 +2401,6 @@ define
         spFind(*noTop);
         skNth = 1;
         if spHit == 1;      skNth = spSeen;
-        noGone := argument["nthMark"];
-        argument -% *noGone;
         };
     // spPaint argument is the attribute holding the selection colour. The selected field is OUTLINED in it, on the copy, and its fill is left alone, so its text is never hidden (Tony, 2026-11-23; it was a fill). The outline is the field's border, two points wide, in that colour: displayBorder draws a border inside the frame and layout reads no border, so nothing moves. A field naming sides (bottomBorder ...) is given all four, since named sides are the only ones drawn; any other field a plain border, which follows rounded corners.
     spPaint code={

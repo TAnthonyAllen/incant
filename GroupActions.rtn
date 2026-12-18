@@ -1067,6 +1067,19 @@ extern int refuseHolderCompare(GroupItem argument,GroupItem target,String opName
 }
 
 
+// sameField 1 when both names reach one field, 0 when they reach two, -1 when either is nothing. A field is its BODY: naming one field twice hands over two GroupItems on one body, and so does an argument, a subscript or a cursor. A holder is followed to what it holds, as a star would, 64 hops at most (Tony, 2026-12-18)
+extern int sameField(GroupItem argument,GroupItem target)
+{
+    -%
+    int hops;
+    for ( hops = 0; argument && hops < 64 && isGROUP(argument->groupBody->flags.data) && argument->getGroup(); hops++ ) argument = argument->getGroup();
+    for ( hops = 0; target && hops < 64 && isGROUP(target->groupBody->flags.data) && target->getGroup(); hops++ ) target = target->getGroup();
+    if ( !argument || !target ) return -1;
+    return argument->groupBody == target->groupBody ? 1 : 0;
+    %-
+}
+
+
 // refuseCaptureCond a := as an if / while / do condition refuses by name with the cure (Tony, 2026-11-19): it is always true, its target holding a field; the new road's condition is an instruct whose op is :=, the old road's an expression with := among its terms; 1 when it refused
 extern int refuseCaptureCond(GroupItem cond,String kind)
 {

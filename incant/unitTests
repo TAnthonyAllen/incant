@@ -109,7 +109,7 @@ define
     accessTest code={ print "accessTest: " taG; if argument.across; print `"Saw across in" taG:; else print `"No across in" taG:; };
     anotherTest code={ print "anotherTest: max should be" maximus " + 3"``"it is", maximus + 3, "and we done":; };
     feeling='having a few doubts ends here';
-    formatTest code={ print "formatTest:" `is "Formatted" #12s maybe:; };
+    formatTest code={ print "formatTest:" `Is "Formatted" #12s maybe:; };
     ifTest code={
         print "ifTest test:":;
         for grup in aGroup;

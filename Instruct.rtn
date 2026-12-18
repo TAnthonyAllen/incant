@@ -621,6 +621,32 @@ GroupItem   result;
 }
 
 
+// opIs the is operator: yes when both names reach the same field, holders followed; it never compares values (Tony, 2026-12-18)
+extern GroupItem opIs(GroupItem argument,GroupItem target)
+{
+int     same = sameField(argument,target);
+    if same < 0 {
+        // nameTheOther the refusal is filed on the operand that is there
+        if !target  target = argument;
+        return refuse(target,"Operator is -- an operand that is nothing, so there is no field to ask about"); }
+    if same         return trueResult;
+    return null;
+}
+
+
+// opIsNot the !is operator: opIs's answer turned over
+extern GroupItem opIsNot(GroupItem argument,GroupItem target)
+{
+int     same = sameField(argument,target);
+    if same < 0 {
+        // nameTheOther the refusal is filed on the operand that is there
+        if !target  target = argument;
+        return refuse(target,"Operator !is -- an operand that is nothing, so there is no field to ask about"); }
+    if !same        return trueResult;
+    return null;
+}
+
+
 // opLastREF the @ operator: point lastREF at the result and hand it back
 extern GroupItem opLastREF(GroupItem result)
 {

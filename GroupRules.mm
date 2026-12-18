@@ -11492,6 +11492,22 @@ GroupItem 	*result = 0;
 	return result;
 }
 
+// opIs the is operator: yes when both names reach the same field, holders followed; it never compares values (Tony, 2026-12-18)
+extern "C" GroupItem *opIs(GroupItem *argument, GroupItem *target)
+{
+int 	same = ::sameField(argument,target);
+	if ( same < 0 )
+		{
+		// nameTheOther the refusal is filed on the operand that is there
+		if ( !target )
+			target = argument;
+		return ::refuse(target,"Operator is -- an operand that is nothing, so there is no field to ask about");
+		}
+	if ( same )
+		return GroupControl::groupController->groupRules->trueResult;
+	return 0;
+}
+
 /*  opIsAssignTier, opIsCompareTier -- THE OTHER TWO TIERS, AS DATA (SEQ 316, D3). The
     `assignTier` and `compareTier` flags on the operator in incant/setup; shortCircuit above
     is the logic tier, and an operator with none of the three folds as arithmetic. They
@@ -11511,6 +11527,22 @@ extern "C" int opIsCompareTier(GroupItem *op)
 		return 0;
 	if ( op->get("compareTier") )
 		return 1;
+	return 0;
+}
+
+// opIsNot the !is operator: opIs's answer turned over
+extern "C" GroupItem *opIsNot(GroupItem *argument, GroupItem *target)
+{
+int 	same = ::sameField(argument,target);
+	if ( same < 0 )
+		{
+		// nameTheOther the refusal is filed on the operand that is there
+		if ( !target )
+			target = argument;
+		return ::refuse(target,"Operator !is -- an operand that is nothing, so there is no field to ask about");
+		}
+	if ( !same )
+		return GroupControl::groupController->groupRules->trueResult;
 	return 0;
 }
 
@@ -15146,6 +15178,18 @@ int 	status = 0;
 	if ( status == 0 )
 		return GroupControl::groupController->groupRules->trueResult;
 	return GroupControl::groupController->groupRules->falseResult;
+}
+
+// sameField 1 when both names reach one field, 0 when they reach two, -1 when either is nothing. A field is its BODY: naming one field twice hands over two GroupItems on one body, and so does an argument, a subscript or a cursor. A holder is followed to what it holds, as a star would, 64 hops at most (Tony, 2026-12-18)
+extern "C" int sameField(GroupItem *argument, GroupItem *target)
+{
+	
+	int hops;
+	for ( hops = 0; argument && hops < 64 && isGROUP(argument->groupBody->flags.data) && argument->getGroup(); hops++ ) argument = argument->getGroup();
+	for ( hops = 0; target && hops < 64 && isGROUP(target->groupBody->flags.data) && target->getGroup(); hops++ ) target = target->getGroup();
+	if ( !argument || !target ) return -1;
+	return argument->groupBody == target->groupBody ? 1 : 0;
+	
 }
 
 // saveLocalFields save an action's argument and locals before a nested call, so each activation starts from its own state
