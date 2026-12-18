@@ -1,0 +1,151 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(SamenessT);
+define
+    smA="one"; smB="same"; smC="same";
+    smList smA smB smC;
+    isOff=0; isOn=1;
+    smRoad="none";
+    smT=0; smU=0; smV=0; smW=0;
+    it1;
+    smAsk code={
+        r1 = 0;  if smA is smA;             r1 = 1;
+        r2 = 0;  if smA !is smA;            r2 = 1;
+        r3 = 0;  if smB is smC;             r3 = 1;
+        r4 = 0;  if smB !is smC;            r4 = 1;
+        h1 := smA;
+        h2 := smA;
+        h3 := smB;
+        r5 = 0;  if h1 is smA;              r5 = 1;
+        r6 = 0;  if *h1 is smA;             r6 = 1;
+        r7 = 0;  if h1 is smB;              r7 = 1;
+        r8 = 0;  if h1 is h2;               r8 = 1;
+        r9 = 0;  if h1 is h3;               r9 = 1;
+        r10 = 0; if h1 !is h3;              r10 = 1;
+        r11 = 0; if smList["smA"] is smA;   r11 = 1;
+        r12 = 0; if argument is smA;        r12 = 1;
+        r13 = 0; if argument is smB;        r13 = 1;
+        c = smA;
+        r14 = 0; if c is smA;               r14 = 1;
+        r15 = 0; if !isOff;                 r15 = 1;
+        r16 = 0; if !isOn;                  r16 = 1;
+        cerr "SM" smRoad "same" r1 r2 "equal" r3 r4 "holder" r5 r6 r7 "holders" r8 r9 r10 "subscript" r11 "argument" r12 r13 "copy" r14 "bang" r15 r16:;
+        };
+    smAskN newRoad code={
+        r1 = 0;  if smA is smA;             r1 = 1;
+        r2 = 0;  if smA !is smA;            r2 = 1;
+        r3 = 0;  if smB is smC;             r3 = 1;
+        r4 = 0;  if smB !is smC;            r4 = 1;
+        h1 := smA;
+        h2 := smA;
+        h3 := smB;
+        r5 = 0;  if h1 is smA;              r5 = 1;
+        r6 = 0;  if *h1 is smA;             r6 = 1;
+        r7 = 0;  if h1 is smB;              r7 = 1;
+        r8 = 0;  if h1 is h2;               r8 = 1;
+        r9 = 0;  if h1 is h3;               r9 = 1;
+        r10 = 0; if h1 !is h3;              r10 = 1;
+        r11 = 0; if smList["smA"] is smA;   r11 = 1;
+        r12 = 0; if argument is smA;        r12 = 1;
+        r13 = 0; if argument is smB;        r13 = 1;
+        c = smA;
+        r14 = 0; if c is smA;               r14 = 1;
+        r15 = 0; if !isOff;                 r15 = 1;
+        r16 = 0; if !isOn;                  r16 = 1;
+        cerr "SM" smRoad "same" r1 r2 "equal" r3 r4 "holder" r5 r6 r7 "holders" r8 r9 r10 "subscript" r11 "argument" r12 r13 "copy" r14 "bang" r15 r16:;
+        };
+    smPour code={
+        for g in smList;
+            m := *g;
+            e := new("each");
+            *e := *m;
+            row := new("row");
+            *row :% *e;
+            lk := *row["each"];
+            y1 = 0; if lk is smA;   y1 = 1;
+            y2 = 0; if lk is smB;   y2 = 1;
+            y3 = 0; if lk !is smC;  y3 = 1;
+            cerr "SM" smRoad "pour" y1 y2 y3:;
+        };
+    smPourN newRoad code={
+        for g in smList;
+            m := *g;
+            e := new("each");
+            *e := *m;
+            row := new("row");
+            *row :% *e;
+            lk := *row["each"];
+            y1 = 0; if lk is smA;   y1 = 1;
+            y2 = 0; if lk is smB;   y2 = 1;
+            y3 = 0; if lk !is smC;  y3 = 1;
+            cerr "SM" smRoad "pour" y1 y2 y3:;
+        };
+    ;
+search SamenessT Utilities UnitTests KantJitter;
+if smA is smA;      smT = 1;
+if smB is smC;      smU = 1;
+if smB !is smC;     smV = 1;
+if !isOff;          smW = 1;
+cerr "SM oldTop" smT smU smV smW:;
+smT = 0; smU = 0; smV = 0; smW = 0;
+it1 = FILe("if smA is smA; smT = 1;");
+it1 = FILe("if smB is smC; smU = 1;");
+it1 = FILe("if smB !is smC; smV = 1;");
+it1 = FILe("if !isOff; smW = 1;");
+cerr "SM newTop" smT smU smV smW:;
+smRoad = "old";
+smAsk(smA);
+smPour();
+smRoad = "new";
+smAskN(smA);
+smPourN();
+kwCompile(smAskN);
+kwCompile(smPourN);
+smRoad = "compiled";
+smAskN(smA);
+smPourN();
+cerr "SM NOTHING":;
+smT = 0; smU = 0;
+if smA is *smB;         smT = 1;
+it1 = FILe("if *smB !is smA; smU = 1;");
+cerr "SM nothing" smT smU:;
+smT = 0;
+if smA.noSuch is smA;   smT = 1;
+cerr "SM noPart" smT:;
+cerr "SAMENESST SENTINEL":;
+stop();
+
+samenessT -- THE SAMENESS WORD: `a is b` AND `a !is b` (Tony's ruling of 2026-12-18 15:32; Clay's GO 1 of 15:35; SEQ 909).
+`a is b` is yes when both names reach the same field, holders followed. It never compares values. `a !is b` is its answer turned over.
+A field is its BODY: naming one field twice hands the operator two GroupItems over one body, and so does an argument, a subscript
+or a cursor (measured with addrOf before the build). opIs and opIsNot (Instruct.rtn) share sameField (GroupActions.rtn).
+
+The same twenty questions are asked in an old-road body, a newRoad body, and that body compiled; four of them at the top level
+of each road. Read each line by value:
+    same        smA is smA, smA !is smA                     1 0
+    equal       smB is smC, smB !is smC  (both hold "same") 0 1     two fields of equal value are two fields
+    holder      h1 is smA, *h1 is smA, h1 is smB            1 1 0   h1 := smA
+    holders     h1 is h2, h1 is h3, h1 !is h3               1 0 1   h2 := smA, h3 := smB
+    subscript   smList["smA"] is smA                        1
+    argument    argument is smA, argument is smB            1 0     called with smA
+    copy        c is smA  after  c = smA                    0       = copies the value into another field
+    bang        !isOff, !isOn                               1 0     !is is not taken out of the front of a name
+    pour        one line a member of smList: a row told its record as pourMark tells it (an each attribute holding the
+                record), read back as utilities reads it, then asked: is smA, is smB, !is smC      1 0 1 / 0 1 1 / 0 0 0
+    nothing     smA is *smB on the old road's top level, *smB !is smA on the new: smB holds no field, so its star is
+                nothing; each refuses by name and its statement does nothing                        0 0, exit 4
+                (on the old road a nothing on the LEFT of any compare arrives as the number false, == alike: not pinned)
+    noPart      smA.noSuch is smA                           0       PINNED AS IT READS: a part that is not there answers
+                no and says nothing (the read of a missing part is one of the silent ones, not this stroke's)
+The non-zero rows are the anti-vacuity siblings of the zero ones. H7: sameField answering 1 always turns equal, holder's third,
+holders' second and third, argument's second, copy and two of the pour lines.

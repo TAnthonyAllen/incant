@@ -346,11 +346,12 @@ fi
 #  formatTestRow SEQ 452 R1 (string-lead): formatTest is in testUnitTests; on the old road a format applies to the expression
 #  BEFORE it, so `"Formatted" #12s` right-justifies Formatted in 12. H7 (measured, single fixture, restored by md5): StringXP led
 #  by `#` again -> `is Formatted 12 s maybe` (the #12s read as a string expression).
+#  RE-PINNED 2026-12-18 (the sameness word): `is` is an operator now, so the bare word formatTest prints is respelled `Is` in incant/unitTests; the line reads Is where it read is, here, in BN-3, in the new-road row and in the golden. Nothing else of it moved.
 _uft="$(sed -n 's/.*formatTest: \t\(.*\)/\1/p' "$T/base")"
-if [ "$_uft" = "is    Formatted maybe " ]; then
+if [ "$_uft" = "Is    Formatted maybe " ]; then
     echo "  ok    baselineTests formatTest (old road: the format applies to the expression before it) = [$_uft]"; green=$((green+1))
 else
-    echo "  FAIL  baselineTests formatTest -- got [$_uft] want [is    Formatted maybe ]"; fail=1
+    echo "  FAIL  baselineTests formatTest -- got [$_uft] want [Is    Formatted maybe ]"; fail=1
 fi
 #  testSetFrame (Tony, SEQ 535, 2026-11-05): setFrame's trace, by value, depth kept (a tab reads >). UNBLESSED: pinned at TODAY'S values; Tony's reading of the trace becomes the intended values. stderr is filtered, because the merged file interleaves it.
 #  RE-PINNED 2026-11-07 (Tony's offline status: tester's setFrame replaces utilities'): the old pin was the refused setFrame, no child framed. Every child is framed now, and the sizes sum to the parent (sample's heights 63 62 12 63 = 200). The filter keeps the Setting line, the count and the frame lines, because setFrame's dumpContents now prints the wrap text and its apostrophe kills xargs. tsfCount read the cursor holder and said "no frame" for every child, framed or not; it reads *grup now (unframed sample 9 of 9, framed 0 of 9, one run).
@@ -424,7 +425,7 @@ if [ "$(wc -l < "$T/bo.head")" -ge 40 ] && [ -s "$T/bo.tail" ]; then
     #  parser's optional-term handling never lets the flags term miss; pre-existing, exposed when # stopped leading strings.
     #  So formatTest's body fails on the new road and its line is missing. "formatTest-missing" = equal once that one line is
     #  taken out of the old road's head; anything else reads "differ". Docketed (SEQ 452 R3): BN-3 green, with its own H7.
-    perl -0pe 's/formatTest: \tis    Formatted maybe \n//' "$T/bo.head" > "$T/bo.headNoFmt"
+    perl -0pe 's/formatTest: \tIs    Formatted maybe \n//' "$T/bo.head" > "$T/bo.headNoFmt"
     if cmp -s "$T/bo.head" "$T/bn.head"; then _bn3=same
     elif cmp -s "$T/bo.headNoFmt" "$T/bn.head"; then _bn3=formatTest-missing
     else _bn3=differ; diff "$T/bo.head" "$T/bn.head" | head -10 | sed 's/^/          /'; fi
@@ -473,7 +474,7 @@ for _n in 1 2 3 4 5 6 7 8; do
     esac
 done
 #  formatTest on the new road, read by value (BN-3 reads it only as a whole-head agreement) -- unanchored: it prints on stringTest's line, on both roads
-fdRow "baselineTestsNew formatTest on the new road" "$(grep -o 'formatTest: .*' "$T/baseN.run" | head -1)" "" "$(printf 'formatTest: \tis    Formatted maybe ')"
+fdRow "baselineTestsNew formatTest on the new road" "$(grep -o 'formatTest: .*' "$T/baseN.run" | head -1)" "" "$(printf 'formatTest: \tIs    Formatted maybe ')"
 
 #  ============================================================================
 #  ⚑ defineOwnT -- SEQ 457 R0 (Tony, 2026-10-29): defineCapture Shape A's certificate, PRE-REGISTERED ON TRUNK. A definition's
@@ -10809,6 +10810,24 @@ _snV () { sed -n "s/^SN $1 *//p" "$T/sn.e" | sed 's/ *$//' | tr '\n' '|'; }
 _ofeq "setFlagNameT SN-1 the flag is set at a file's top level, before any action call: new road / old road / old road by subscript; never set reads 0" "$(_snV newTop)$(_snV oldTop)$(_snV byKey)$(_snV never)" "1|1|1|0|"
 _ofeq "setFlagNameT SN-2 in a body, on the caller's field: new road / old road / compiled (compiles); no line before NOFLAG refuses" "$(_snV newBody)$(_snV oldBody)$(_snV compiled)$(grep -c '^=== compileIR: kw_snNew COMPILED' "$T/sn.e") $(sed -n '1,/^SN NOFLAG/p' "$T/sn.e" | grep -c '^REFUSED')" "1|1|1|1 0"
 _ofeq "setFlagNameT SN-3 a name that is no groupField still refuses by name, old road and new" "$(sed -n '/^SN NOFLAG/,$p' "$T/sn.e" | grep -c '^REFUSED snE -- `:. noSuchFlag` -- not a groupField')" "2"
+#  samenessT SEQ 909 (Tony's ruling of 2026-12-18 15:32; Clay's GO 1 of 15:35): THE SAMENESS WORD. `a is b` is yes when both names reach the same field,
+#  holders followed; it never compares values; `a !is b` is its answer turned over. The same questions in an old-road body, a newRoad body and that body
+#  compiled, four of them at each road's top level. H7 (run SEQ 909, the fix committed first, this fixture alone): with sameField answering 1 always, the
+#  zero half of every pair reads 1 and every !is reads 0.
+run2 samenessT "$T/sm.o" "$T/sm.e"; check "samenessT runs, refusals in it" 4 $?
+sentinel "samenessT sentinel" "$T/sm.e" "SAMENESST SENTINEL"
+_smA () { awk -v r="$1" -v k="$2" '$1=="SM"&&$2==r&&$3=="same"{o="";for(i=3;i<=NF;i++){if($i==k){for(j=i+1;j<=NF&&$j ~ /^[01]$/;j++)o=o (o==""?"":" ") $j}} printf "%s|",o}' "$T/sm.e"; }
+_smR () { _smA old "$1"; _smA new "$1"; _smA compiled "$1"; }
+_ofeq "samenessT SM-1 one field named twice: is, !is -- old road / new road / compiled" "$(_smR same)" "1 0|1 0|1 0|"
+_ofeq "samenessT SM-2 two fields of equal value are two fields: is, !is" "$(_smR equal)" "0 1|0 1|0 1|"
+_ofeq "samenessT SM-3 a holder is what it holds: h is its field, *h is its field, h is another field" "$(_smR holder)" "1 1 0|1 1 0|1 1 0|"
+_ofeq "samenessT SM-4 two holders: of one field is, of two fields is, of two fields !is" "$(_smR holders)" "1 0 1|1 0 1|1 0 1|"
+_ofeq "samenessT SM-5 a field reached by subscript; the argument against the field passed and against another; an = copy is another field" "$(_smR subscript)$(_smR argument)$(_smR copy)" "1|1|1|1 0|1 0|1 0|0|0|0|"
+_smP () { sed -n "s/^SM $1 pour //p" "$T/sm.e" | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "samenessT SM-6 a record and its poured row's link (an each attribute holding the record), a line a record: is the first, is the second, !is the third" "$(_smP old)$(_smP new)$(_smP compiled)" "1 0 1|0 1 1|0 0 0|1 0 1|0 1 1|0 0 0|1 0 1|0 1 1|0 0 0|"
+_ofeq "samenessT SM-7 at a file's top level, old road / new road: same, equal, equal !is, !isOff; and the bodies' !isOff !isOn (a name is not cut at !is)" "$(sed -n 's/^SM oldTop //p;s/^SM newTop //p' "$T/sm.e" | sed 's/ *$//' | tr '\n' '|')$(_smR bang)" "1 0 1 1|1 0 1 1|1 0|1 0|1 0|"
+_ofeq "samenessT SM-8 the newRoad bodies are compiled (2); nothing refuses before NOTHING" "$(grep -c '^=== compileIR: kw_sm[A-Za-z]* COMPILED' "$T/sm.e") $(sed -n '1,/^SM NOTHING/p' "$T/sm.e" | grep -c '^REFUSED')" "2 0"
+_ofeq "samenessT SM-9 an operand that is nothing refuses by name, is on the old road and !is on the new, and neither statement runs; a part that is not there answers no (pinned as it reads)" "$(sed -n '/^SM NOTHING/,$p' "$T/sm.e" | grep -c '^REFUSED smA -- Operator !\{0,1\}is -- an operand that is nothing') $(sed -n 's/^SM nothing //p;s/^SM noPart //p' "$T/sm.e" | sed 's/ *$//' | tr '\n' '|')" "2 0 0|0|"
 #  refusedLoopT SEQ 908 (fixit refusedLoopSpins, retired here by mapping: rsBare is whileBare, rsCompare whileCompared, rsControl control, its sentinel the
 #  sentinel; Clay's GO 1 (b) of 2026-12-18 11:40): A REFUSAL INSIDE A LOOP ENDS IT. Run under an alarm: uncured, the first shape never returns. H7 (run
 #  SEQ 908, the fix committed first, this fixture alone under the alarm): with loopCondition's line out, exit 142 after "RL shape whileBare", one turn, one
