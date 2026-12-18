@@ -542,6 +542,7 @@ extern "C" int refuseDotUnaryOp(GroupItem *op, GroupItem *aop);
 extern "C" int refuseHolderCompare(GroupItem *argument, GroupItem *target, char *opName);
 extern "C" int refuseLeadingDotNumber(GroupItem *unary, GroupItem *token);
 extern "C" int refuseLookupMiss(GroupItem *op, GroupItem *lookup);
+extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked);
 extern "C" GroupItem *refuseNoTarget(GroupItem *field);
 extern "C" int refuseSetSuffix(GroupItem *trait, GroupItem *data, GroupItem *termMods);
 extern "C" GroupItem *refuseStarArgument(GroupItem *raw);
