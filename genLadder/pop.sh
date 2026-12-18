@@ -8857,7 +8857,7 @@ for _id in $(sed -n 's/^\([IO][TR]-[0-9]*\)|.*/\1/p' "$_itF"); do
       printf '%s\ncerr :;\ncerr "ITT SENTINEL":;\nstop();\n' "$(printf '%s' "$_bd" | sed 's/; /;\
 /g')"; } > "$T/it.$_id.k"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/it.$_id.k" > "$T/it.$_id" 2>&1; _x=$?
-    _ie="$(_xw "$_id" IT-2 IT-3 IT-4 IT-7 IT-10 IT-11 IT-12 OR-7) 1"; [ "$_id" = OR-12 ] && _ie="139 0"
+    _ie="$(_xw "$_id" IT-2 IT-3 IT-4 IT-7 IT-10 IT-11 IT-12 OR-7) 1"; [ "$_id" = OR-12 ] && _ie="4 1"
     kindRow "instructTargetT $_id exit / sentinel" "$_x $(grep -c '^ITT SENTINEL' "$T/it.$_id")" "$_ie"
 done
 kindRow "instructTargetT IT-0 control: true / false read" "$(_itv IT-0 'IT-0 true') $(_itv IT-0 'IT-0 false')" "1 0"
@@ -8879,7 +8879,8 @@ kindRow "instructTargetT OR-4 old road, righty 0: righty / false" "$(_itv OR-4 '
 #  by-name lookup target that misses refuses by name. BORN RED at SEQ 442's refuse-every-instruct: IT-5 / 6 / 8 / 9 refuse
 #  and write nothing, IT-10 refuses as an instruct, not as a miss. # intended: the old road's values (OR-5 / 6 / 8 / 9).
 #  IT-7 (- qa), IT-11 (call), IT-12 (!) stay refused. OR- rows pinned at measured values, not ruled: OR-10 the miss is
-#  silent, OR-11 the call writes nothing silently, OR-12 crashes 139 (context, not chased).
+#  silent, OR-11 the call writes nothing silently. OR-12 (! qa = 9) RE-PINNED SEQ 906 from "139 0", the crash, to "4 1":
+#  ! of a true qa hands back nothing, and a write handed nothing now refuses by name (refuseNoPart; partNotThereT) and the run goes on.
 _itm () { grep -c '^REFUSED =% -- the left of = looks up zz, and finds none' "$T/it.$1"; }
 fdRow "instructTargetT IT-5 tbl[1] = 9: refusals / value" "$(_itr IT-5) $(_itv IT-5 'IT-5 value')" "1 1" "0 9"
 fdRow "instructTargetT IT-6 hh := qb; * hh = 9 (through the holder): refusals / qb" "$(_itr IT-6) $(_itv IT-6 'IT-6 value')" "1 3" "0 9"
@@ -10799,6 +10800,21 @@ sentinel "setLeadingSpaceT sentinel" "$T/sl.e" "SETLEADINGSPACET SENTINEL"
 _slL () { sed -n 's/^SL //p' "$T/sl.e" | sed 's/ *$//' | grep "$@" | tr '\n' '|'; }
 _ofeq "setLeadingSpaceT SL-1 the comma set, space last then first, on three texts; a set of a blank and x, which takes no comma" "$(_slL -e '^last' -e '^first' -e '^blank')" "last wide|last tight|last bare|first wide|first tight|first bare|blank and x|"
 _ofeq "setLeadingSpaceT SL-2 a set written with two slashes first is a set, and the entry after it is defined" "$(_slL -e '^slash' -e '^the next')" "slash set|the next entry|"
+#  partNotThereT SEQ 906 (the silent ones, ruling 6; Tony, 2026-12-17; Clay's GO 1 of 2026-12-18 10:31): A WRITE, A STEP OR A NEGATE ON A PART THAT IS NOT THERE
+#  REFUSES BY NAME, where each ended the run at exit 139. Fixits starlessHeldWriteCrash and newRoadTextAssignCrash retired here by mapping: the first's
+#  statement is PN-4 (its "made" the action's first statement), the second's is PN-5, their sentinels the sentinel. H7 (run SEQ 906, the fix committed
+#  first): with refuseNoPart answering 0, exit 139 at the first statement after PN OLDTOP, no refusal, no sentinel.
+run2 partNotThereT "$T/pn.o" "$T/pn.e"; check "partNotThereT runs, refusals in it" 4 $?
+sentinel "partNotThereT sentinel" "$T/pn.e" "PARTNOTTHERET SENTINEL"
+_pnB () { sed -n "/^PN $1 *\$/,/^PN $2/p" "$T/pn.e" | sed '1d;$d; s/ \[line.*//; s/ *$//'; }
+_pnR () { _pnB "$1" "$2" | grep '^REFUSED\|ran on\|^PN ' | sed 's/^REFUSED //' | tr '\n' '|'; }
+_pnB OLDTOP OLDBODY > "$T/pn.1"; _pnB OLDBODY NEWBODY > "$T/pn.2"; _pnB NEWBODY NEWTOP > "$T/pn.3"; _pnB NEWTOP COMPILED > "$T/pn.4"; _pnB COMPILED UNTOUCHED | grep -v '^=== compileIR' > "$T/pn.5"
+_ofeq "partNotThereT PN-1 the nine spellings refuse by name at the old road's top level: = by dot, = by subscript, += -= *= /=, a negate, ++, --" "$(sed 's/^REFUSED //' "$T/pn.1" | tr '\n' '|')" "noSuch -- pnX has no part named noSuch, so there is nothing for = to write|noSuch -- pnX has no part named noSuch, so there is nothing for = to write|noSuch -- pnX has no part named noSuch, so there is nothing for += to write|noSuch -- pnX has no part named noSuch, so there is nothing for -= to write|noSuch -- pnX has no part named noSuch, so there is nothing for *= to write|noSuch -- pnX has no part named noSuch, so there is nothing for /= to write|noKey -- pnX has no part named noKey, so there is nothing for - to negate|noKey -- pnX has no part named noKey, so there is nothing for ++ to step|noKey -- pnX has no part named noKey, so there is nothing for -- to step|"
+_ofeq "partNotThereT PN-2 the same nine lines, and no body ran on: an old-road body / a newRoad body / the new road's top level / compiled (vacuity: 9 lines, 9 compiles)" "$(for _k in 2 3 4 5; do cmp -s "$T/pn.1" "$T/pn.$_k" && printf 'same ' || printf 'differs '; done)$(wc -l < "$T/pn.1" | tr -d ' ') $(_pnB COMPILED UNTOUCHED | grep -c '^=== compileIR: kw_pnN[1-9] COMPILED')" "same same same same 9 9"
+_ofeq "partNotThereT PN-3 nothing was written by the forty-five (pnX, pnY, pnZ, pnX's length) / a part that is there is written in each of the five places" "$(sed -n 's/^PN UNTOUCHED *//p' "$T/pn.e" | sed 's/ *$//')/$(sed -n 's/^PN wrote *//p' "$T/pn.e" | sed 's/ *$//' | tr '\n' '|')/$(_pnB THERE HELD | grep -c 'ran on')" "10 7 3 1/6|8|9|4|9|/3"
+_ofeq "partNotThereT PN-4 a holder asked for a part its held field has is told the star, old road and new (fixit starlessHeldWriteCrash) / *o.w lands, *o.noSuch names the starred holder" "$(_pnR HELD TEXT)" "pnW -- pnO has no part named pnW, so there is nothing for = to write; pnO holds pnPair, which has one: spell it *pnO.pnW|pnW -- pnO has no part named pnW, so there is nothing for = to write; pnO holds pnPair, which has one: spell it *pnO.pnW|PN star wrote 5|noSuch -- *pnO has no part named noSuch, so there is nothing for = to write|PN star wrote 5|noSuch -- *pnO has no part named noSuch, so there is nothing for = to write|"
+_ofeq "partNotThereT PN-5 a.text = \"9.5\" in a body, old road and new (fixit newRoadTextAssignCrash) / two dots name the field asked" "$(_pnR TEXT DEEP)/$(_pnR DEEP CALL)" "text -- pnA has no part named text, so there is nothing for = to write|text -- pnA has no part named text, so there is nothing for = to write|/noSuch -- pnY has no part named noSuch, so there is nothing for = to write|noSuch -- pnY has no part named noSuch, so there is nothing for = to write|"
+_ofeq "partNotThereT PN-6 a negate of a call that hands back nothing has no part to name: the short words, old road and new" "$(_pnR CALL END)" "- -- Operator - -- an operand that is nothing|- -- Operator - -- an operand that is nothing|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

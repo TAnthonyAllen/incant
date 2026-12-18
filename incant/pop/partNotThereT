@@ -1,0 +1,163 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(PartNotThereT);
+define
+    pnX=10
+        pnY=7
+            pnZ=3;
+    pnPair pnW=1;
+    pnR;
+    pnH;
+    it1;
+    pnNone code={ pnQ = 1; };
+    pnO1 code={ pnX.noSuch = 9; cerr "PN ran on":; };
+    pnO2 code={ pnX["noSuch"] = 9; cerr "PN ran on":; };
+    pnO3 code={ pnX.noSuch += 9; cerr "PN ran on":; };
+    pnO4 code={ pnX.noSuch -= 9; cerr "PN ran on":; };
+    pnO5 code={ pnX.noSuch *= 9; cerr "PN ran on":; };
+    pnO6 code={ pnX.noSuch /= 9; cerr "PN ran on":; };
+    pnO7 code={ pnR = -pnX.noKey; cerr "PN ran on":; };
+    pnO8 code={ ++pnX.noKey; cerr "PN ran on":; };
+    pnO9 code={ --pnX.noKey; cerr "PN ran on":; };
+    pnN1 newRoad code={ pnX.noSuch = 9; cerr "PN ran on":; };
+    pnN2 newRoad code={ pnX["noSuch"] = 9; cerr "PN ran on":; };
+    pnN3 newRoad code={ pnX.noSuch += 9; cerr "PN ran on":; };
+    pnN4 newRoad code={ pnX.noSuch -= 9; cerr "PN ran on":; };
+    pnN5 newRoad code={ pnX.noSuch *= 9; cerr "PN ran on":; };
+    pnN6 newRoad code={ pnX.noSuch /= 9; cerr "PN ran on":; };
+    pnN7 newRoad code={ pnR = -pnX.noKey; cerr "PN ran on":; };
+    pnN8 newRoad code={ ++pnX.noKey; cerr "PN ran on":; };
+    pnN9 newRoad code={ --pnX.noKey; cerr "PN ran on":; };
+    pnOldThere code={ pnX.pnY = 8; cerr "PN ran on":; };
+    pnNewThere newRoad code={ pnX.pnY = 9; cerr "PN ran on":; };
+    pnOldHeld code={ pnO := copyDeep(pnPair); pnO.pnW = 5; cerr "PN ran on":; };
+    pnNewHeld newRoad code={ pnO := copyDeep(pnPair); pnO.pnW = 5; cerr "PN ran on":; };
+    pnOldStar code={ pnO := copyDeep(pnPair); *pnO.pnW = 5; pnR = *pnO.pnW; cerr "PN star wrote" pnR:; *pnO.noSuch = 5; cerr "PN ran on":; };
+    pnNewStar newRoad code={ pnO := copyDeep(pnPair); *pnO.pnW = 5; pnR = *pnO.pnW; cerr "PN star wrote" pnR:; *pnO.noSuch = 5; cerr "PN ran on":; };
+    pnOldText code={ pnA = 3; pnA.text = "9.5"; cerr "PN ran on":; };
+    pnNewText newRoad code={ pnA = 3; pnA.text = "9.5"; cerr "PN ran on":; };
+    pnOldDeep code={ pnX.pnY.noSuch = 9; cerr "PN ran on":; };
+    pnNewDeep newRoad code={ pnX.pnY.noSuch = 9; cerr "PN ran on":; };
+    pnOldCall code={ pnR = -pnNone(); cerr "PN ran on":; };
+    pnNewCall newRoad code={ pnR = -pnNone(); cerr "PN ran on":; };
+    ;
+search PartNotThereT Utilities UnitTests KantJitter;
+cerr "PN OLDTOP":;
+pnX.noSuch = 9;
+pnX["noSuch"] = 9;
+pnX.noSuch += 9;
+pnX.noSuch -= 9;
+pnX.noSuch *= 9;
+pnX.noSuch /= 9;
+pnR = -pnX.noKey;
+++pnX.noKey;
+--pnX.noKey;
+cerr "PN OLDBODY":;
+pnO1();
+pnO2();
+pnO3();
+pnO4();
+pnO5();
+pnO6();
+pnO7();
+pnO8();
+pnO9();
+cerr "PN NEWBODY":;
+pnN1();
+pnN2();
+pnN3();
+pnN4();
+pnN5();
+pnN6();
+pnN7();
+pnN8();
+pnN9();
+cerr "PN NEWTOP":;
+it1 = FILe("pnX.noSuch = 9;");
+it1 = FILe("pnX[\"noSuch\"] = 9;");
+it1 = FILe("pnX.noSuch += 9;");
+it1 = FILe("pnX.noSuch -= 9;");
+it1 = FILe("pnX.noSuch *= 9;");
+it1 = FILe("pnX.noSuch /= 9;");
+it1 = FILe("pnR = -pnX.noKey;");
+it1 = FILe("++pnX.noKey;");
+it1 = FILe("--pnX.noKey;");
+cerr "PN COMPILED":;
+kwCompile(pnN1);
+kwCompile(pnN2);
+kwCompile(pnN3);
+kwCompile(pnN4);
+kwCompile(pnN5);
+kwCompile(pnN6);
+kwCompile(pnN7);
+kwCompile(pnN8);
+kwCompile(pnN9);
+pnN1();
+pnN2();
+pnN3();
+pnN4();
+pnN5();
+pnN6();
+pnN7();
+pnN8();
+pnN9();
+cerr "PN UNTOUCHED" pnX pnX.pnY pnX.pnY.pnZ pnX.listLengtH:;
+cerr "PN THERE":;
+pnX.pnY = 6;
+cerr "PN wrote" pnX.pnY:;
+pnOldThere();
+cerr "PN wrote" pnX.pnY:;
+pnNewThere();
+cerr "PN wrote" pnX.pnY:;
+it1 = FILe("pnX.pnY = 4;");
+cerr "PN wrote" pnX.pnY:;
+kwCompile(pnNewThere);
+pnNewThere();
+cerr "PN wrote" pnX.pnY:;
+cerr "PN HELD":;
+pnOldHeld();
+pnNewHeld();
+pnOldStar();
+pnNewStar();
+cerr "PN TEXT":;
+pnOldText();
+pnNewText();
+cerr "PN DEEP":;
+pnOldDeep();
+pnNewDeep();
+cerr "PN CALL":;
+pnOldCall();
+pnNewCall();
+cerr "PN END":;
+cerr "PARTNOTTHERET SENTINEL":;
+stop();
+
+partNotThereT -- A WRITE, A STEP OR A NEGATE ON A PART THAT IS NOT THERE REFUSES BY NAME (the silent ones, ruling 6; Tony, 2026-12-17;
+Clay's GO 1 of 2026-12-18 10:31). Each of the nine spellings ended the run at exit 139 with no word, on both roads. The guard is
+refuseNoPart (GroupActions.rtn), asked where an operator is handed its operand: runAccAssign and runOPaccum on the old road, testOP on
+the new. A compiled body reaches the same seat.
+
+The nine, in five places: the old road's top level, an old-road body, a newRoad body, the new road's top level (FILe), the newRoad
+bodies again once compiled. pop.sh wants the same nine lines in each. One action per spelling, because a refusal ends its action.
+
+THERE is the control: the same write to a part that is there lands in each of the five places (6, 8, 9, 4, 9).
+
+Two fixits retire here by mapping, both the same unguarded read of opAssign's target:
+  starlessHeldWriteCrash    HELD: o := copyDeep(rec); o.w = 5; refuses and names the star (its "made" is the action's first statement,
+                            its sentinel the sentinel); *o.w = 5 lands, and *o.noSuch names the starred holder.
+  newRoadTextAssignCrash    TEXT: a.text = "9.5" in a body: a has no part named text. (texT, with the capital, is the accessor.)
+
+DEEP: the field named is the one asked, pnY in pnX.pnY.noSuch. CALL: a negate of a call that hands back nothing has no part to name,
+so it refuses in the short words +/ uses.
+
+Not judged here: pnX.noSuch := pnR; and pnR = !pnX.noKey; say nothing and exit 0, on both roads (read 2026-12-18, reported).

@@ -13997,6 +13997,50 @@ extern "C" int refuseLookupMiss(GroupItem *op, GroupItem *lookup)
 	
 }
 
+// refuseNoPart a write, a step or a negate handed nothing refuses by name -- the part asked for and the field asked -- where each ended the run at exit 139; 1 when the statement is refused (Tony, 2026-12-17, the silent ones, ruling 6)
+extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
+{
+	
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	if ( value || !op || ruler->jitting ) return 0;
+	void *gop = (void*)op->groupBody->gOp, *gm = (void*)op->groupBody->gMethod;
+	const char *does = 0;
+	if ( gop == (void*)&opAssign || gop == (void*)&opPlusEQ || gop == (void*)&opMinusEQ || gop == (void*)&opMultiplyEQ || gop == (void*)&opDivEQ ) does = "write";
+	else if ( gm == (void*)&opPlusPlus || gm == (void*)&opMinusMinus ) does = "step";
+	else if ( gm == (void*)&opUnaryMinus ) does = "negate";
+	if ( !does ) return 0;
+	// signAsWritten the negate operator is named by the sign the line carries
+	const char *sign = gm == (void*)&opUnaryMinus ? "-" : op->groupBody->tag;
+	// alreadyRefused the operand's own refusal stands and is not said twice; the operator still must not run on nothing
+	if ( ruler->refused ) return 1;
+	char why[512], who[400] = "";
+	GroupItem *lop = asked ? asked->get(1) : 0, *base = 0, *part = 0;
+	void *g = lop ? (void*)lop->groupBody->gOp : 0;
+	if ( g == (void*)&opDot || g == (void*)&opGet ) { base = asked->get(2); part = asked->get(3); }
+	if ( !base || !part ) {
+	// shortWords nothing was asked of a field, so there is no part to name: the write says so as refuseValueTarget does, the step and the negate as +/ does
+	if ( does[0] == 'w' ) ::snprintf(why,sizeof(why),"the left of %s is nothing, not a field",sign);
+	else ::snprintf(why,sizeof(why),"Operator %s -- an operand that is nothing",sign);
+	::refuse(new GroupItem((char*)sign),why);
+	return 1; }
+	// nearestName a base that is itself a dot or a subscript is named by its own last part: in a.b.noSuch it is b that was asked
+	GroupItem *bop = base->get(1);
+	void *bg = bop ? (void*)bop->groupBody->gOp : 0;
+	if ( (bg == (void*)&opDot || bg == (void*)&opGet) && base->get(3) ) ::strlcpy(who,::lookupName(base->get(3)),sizeof(who));
+	// starredBase the new road's star is an instruct with no tag of its own, so it is spelled here; the old road's acU is callTextOf's
+	else if ( bop && (void*)bop->groupBody->gMethod == (void*)&opDeref && base->get(2) ) ::snprintf(who,sizeof(who),"*%s",base->get(2)->groupBody->tag);
+	else ::callTextOf(base,who);
+	const char *name = ::lookupName(part);
+	int n = ::snprintf(why,sizeof(why),"%s has no part named %s, so there is nothing for %s to %s",who,name,sign,does);
+	// holderHint a holder asked for a part its held field has is told the spelling, as the compare law tells it (h holds qa; compare *h)
+	GroupItem *held = (!base->groupBody->flags.isArgument && isGROUP(base->groupBody->flags.data)) ? base->getGroup() : 0;
+	if ( held && held != base && held->get((char*)name) )
+	::snprintf(why + n,sizeof(why) - n,"; %s holds %s, which has one: spell it *%s.%s",who,held->groupBody->tag,who,name);
+	::refuse(new GroupItem((char*)name),why);
+	return 1;
+	
+}
+
 // refuseNoTarget a call whose target yields nothing refuses, named by its quoted call text (Tony, SEQ 690)
 extern "C" GroupItem *refuseNoTarget(GroupItem *field)
 {
@@ -14584,6 +14628,9 @@ GroupItem 	*target = 0;
 	// valueTarget a computed target -- tempField -- refuses by name (Tony, SEQ 360 R1)
 	if ( ::refuseValueTarget(op,target) )
 		return 0;
+	// noPart a target that came back nothing, as x.noSuch, refuses by name
+	if ( ::refuseNoPart(op,target,field->get(1)) )
+		return 0;
 	if ( target && target->groupBody->flags.isVirtual )
 		target = ::copyOf(target);
 	return ::runOPdirect(op,target,val);
@@ -14860,6 +14907,9 @@ GroupItem 	*arg = 0;
 			return ::refuse(op,"an operator in a prefix position with no target -- it is not a unary (SEQ 347 R4)");
 		// valueTarget ++ or -- on a computed value -- tempField -- refuses by name (Tony, SEQ 360 R1)
 		if ( ::refuseValueTarget(op,val) )
+			return 0;
+		// noPart ++, -- or a negate on an operand that came back nothing, as ++x.noKey, refuses by name
+		if ( ::refuseNoPart(op,val,field->get(2)) )
 			return 0;
 		return op->groupBody->gMethod(val);
 		}
@@ -15580,6 +15630,15 @@ GroupItem 	*lookup = 0;
 	// unarySlot a unary instruct built as `op target` carries its one operand in slot 2 -- slot 3, when present, keeps priority
 	// notBuilt the new road's seat for the same refusal runOPdirect makes: a reserved operator is named here, where the op is still in hand (SEQ 599 A0)
 	 if ( isOperator(op->groupBody->flags.instructType) && (void*)op->groupBody->gOp == (void*)&opNotBuilt ) return ::refuse(op,(char*)"is not built yet -- a reserved operator (SEQ 599)"); 
+	// noPart the new road's seat for runAccAssign's and runOPaccum's refusal: a write, a step or a negate handed nothing refuses by name; asked before the kind pick, which reads the target
+	if ( op->groupBody->flags.isUnary )
+		{
+		if ( !argument && ::refuseNoPart(op,target,field->get(3) ? field->get(3) : field->get(2)) )
+			return 0;
+		}
+	else
+	if ( ::refuseNoPart(op,target,field->get(2)) )
+		return 0;
 	// kindPick the per-kind member is picked here as runOPdirect picks it; without it += reached opPlusEQ, which is only the named refusal (SEQ 805)
 	 if ( op->groupBody->flags.hasMembers && !op->groupBody->flags.isUnary ) op = ::pickKindOP(op,target,argument); 
 	if ( op->groupBody->flags.isUnary && argument )
