@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>End here · Text scrolling</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ea;color:#203832;margin:5vh auto;padding:0 22px;max-width:1160px;font:16px/1.5 system-ui}h1{font:48px Georgia;margin:0}h2{font:26px Georgia;margin:0}small,b{font: bold 12px system-ui;letter-spacing:1px;color:#176658}section,header,nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}section{justify-content:center;align-items:start;margin:32px auto}article{max-width:100%}button{cursor:pointer;border:1px solid #aec3b9;border-radius:8px;background:white;padding:9px 14px;color:inherit;font:inherit}input{accent-color:#176658;vertical-align:middle}.paper{background:#fffefa;box-shadow:0 3px 12px #20383210;padding:18px;margin:15px 0;border-radius:5px}.line{font:20px/31px Georgia;white-space:pre;overflow:hidden;height:31px}span{cursor:pointer}span:hover{background:#bce6db}mark,span.on{background:#ffdc86;color:#203832}textarea{width:100%;height:135px;font:18px/1.5 Georgia;padding:12px}summary{cursor:pointer}p{margin:10px 0 22px}footer{border-top:1px solid #ccc;padding-top:16px}
+</style>
+<small>FORMS / TEXT SCROLLING</small>
+<header><h1>End here</h1><nav><button id=prev>← Word</button><mark id=chosen></mark><button id=next>Word →</button></nav></header>
+<p>Click any word to make it the last visible word in both fields. Gold marks the chosen word. Green marks the start found by measuring backward. Only the second field is drawn in the proposed form.</p>
+<nav><label>Width <input type=range id=wide min=210 max=480 value=348> <output id=w></output></label><label>Lines <input type=range id=high min=2 max=10 value=5> <output id=h></output></label><label><input type=checkbox id=flush checked> Show backward measurement</label></nav>
+<section><article><b>1 &nbsp; / &nbsp; MEASURE</b><h2>Find the first word</h2><div class=paper id=a></div><small id=am></small></article>
+<article><b>2 &nbsp; / &nbsp; DISPLAY</b><h2>Read forward</h2><div class=paper id=b></div><small id=bm></small></article></section>
+<footer><details><summary>Try your own paragraph</summary><p>Editing moves the endpoint to the last word. Spaces and line breaks collapse to a single space.</p><textarea id=source>At the far end of the harbor a small boat was making its way between the islands. From the kitchen window I could see the light on the mast rise and fall as it crossed the wake of the ferry. There had been no wind all afternoon. Even the flags above the customs house hung still. I went down to the water and waited on the last step of the landing. For a moment the boat disappeared behind the old stone wall, and all I could hear was the slow creak of the ropes against the wooden posts. Then someone on board struck a match and held it up to the glass of a lantern. The light was just bright enough to read the name painted on the bow.</textarea></details></footer>
+<script>
+const $=id=>document.getElementById(id),ctx=document.createElement('canvas').getContext('2d');
+ctx.font='20px Georgia';
+let words,end;
+function pack(start,limit,step,W,H,measure){
+ let lines=[],i=start;
+ while(i!==limit&&lines.length<H){
+ let j=i,s='';
+ while(j!==limit){
+ let t=s?(step===1?s+' '+words[j]:words[j]+' '+s):words[j];
+ if(s&&measure(t)>W)break;
+ s=t;j+=step
+ }
+ lines.push([Math.min(i,j-step),Math.max(i,j-step)+1]);i=j
+ }
+ return step===1?lines:lines.reverse()
+}
+function draw(){
+ let W=Math.min(+$('wide').value,document.body.clientWidth-80),H=+$('high').value;
+ $('w').value=W+' px';$('h').value=H;
+ let measure=t=>ctx.measureText(t).width;
+ let B=pack(end,-1,-1,W,H,measure),start=B[0]?.[0]??0,A=pack(start,end+1,1,W,H,measure);
+ $('chosen').textContent=words[end]||'—';$('prev').disabled=end<=0;$('next').disabled=end>=words.length-1;
+ for(let [id,lines] of [['a',B],['b',A]]){
+ let box=$(id);box.replaceChildren();if(id==='a')box.parentElement.hidden=!$('flush').checked;box.style.width=W+36+'px';box.style.height=H*31+36+'px';
+ box.style.paddingTop=18+(H-lines.length)*31+'px';
+ box.style.textAlign=id==='a'?'right':'left';
+ for(let [lo,hi] of lines){
+ let row=document.createElement('div');row.className='line';
+ for(let i=lo;i<hi;i++){
+ if(i>lo)row.append(' ');
+ let el=document.createElement('span');el.textContent=words[i];if(i===end)el.className='on';
+ if(i===start&&i!==end)el.style.background='#bce6db';el.onclick=()=>{end=i;draw()};row.append(el)
+ }box.append(row)
+ }
+ $(id+'m').textContent=(end+1-start)+' WORDS · '+Math.round(measure(words.slice(...(lines.at(-1)||[0,0])).join(' ')))+' / '+W+' PX ON LAST LINE'
+ }
+}
+function reset(){words=$('source').value.match(/\S+/g)||[];end=words.length-1;draw()}
+$('source').oninput=reset;for(let id of ['wide','high','flush'])$(id).oninput=draw;
+$('prev').onclick=()=>{end--;draw()};$('next').onclick=()=>{end++;draw()};window.onresize=draw;reset();end=words.indexOf('lantern.');draw()
+</script>
