@@ -3054,10 +3054,10 @@ if [ "$_h" = "CI-H3 inside a drive pushed INSIDE the compile, processingCodE -> 
     echo "  ok    compileInT CI-H a drive inside a compile reads 0, the compile's own rule reads 1, in order"; green=$((green+1))
 else echo "  FAIL  compileInT CI-H block between the compile markers was: $_h"; fail=1; fi
 
-#  ⚠ setFlagTopT -- `x :. noPrinT` AT TOP LEVEL (SEQ 298 R1, PIN ONLY). Born RED and stays red until the fixit
-#  setFlagTopLevel (owner Clod) is stepped: the top-level SET fails ("opSetFlag: missing operand"); the read is sound,
-#  as the in-action sibling shows. Two reads: the read-back and dumpContents' noPrint column.
-run1 setFlagTopT "$T/sft"; check "setFlagTopT runs" 4 $?
+#  setFlagTopT -- `x :. noPrinT` AT TOP LEVEL (SEQ 298 R1). Born red: the top-level SET failed. CURED SEQ 907 (2026-12-18, fixit setFlagTopLevel
+#  retired here by mapping: its top-level line is SFT-1, its in-action line SFT-2, its sentinel the sentinel): a :. takes its flag by name
+#  (flagNameOf). "runs" RE-PINNED from exit 4 to 0: the 4 was the top-level line's own refusal. Two reads: the read-back and dumpContents' noPrint column.
+run1 setFlagTopT "$T/sft"; check "setFlagTopT runs" 0 $?
 sentinel "setFlagTopT sentinel (no truncation)" "$T/sft" "SETFLAGTOP SENTINEL"
 for _j in "SFT-1 top-level :. read-back  ->  1" \
           "SFT-2 in-action :. read-back  ->  1" \
@@ -10800,6 +10800,15 @@ sentinel "setLeadingSpaceT sentinel" "$T/sl.e" "SETLEADINGSPACET SENTINEL"
 _slL () { sed -n 's/^SL //p' "$T/sl.e" | sed 's/ *$//' | grep "$@" | tr '\n' '|'; }
 _ofeq "setLeadingSpaceT SL-1 the comma set, space last then first, on three texts; a set of a blank and x, which takes no comma" "$(_slL -e '^last' -e '^first' -e '^blank')" "last wide|last tight|last bare|first wide|first tight|first bare|blank and x|"
 _ofeq "setLeadingSpaceT SL-2 a set written with two slashes first is a set, and the entry after it is defined" "$(_slL -e '^slash' -e '^the next')" "slash set|the next entry|"
+#  setFlagNameT SEQ 907 (fixit setFlagTopLevel; Clay's GO 1 (a) of 2026-12-18 11:40): A :. TAKES ITS FLAG BY NAME, on both roads. The two top-level lines
+#  come before any action call. H7 (run SEQ 907, the fix committed first): with flagNameOf answering nothing, newTop, oldTop and the subscript read 0, each
+#  with "REFUSED noPrinT -- a bare accessor at a file's top level"; the bodies still read 1 (lastREF is there).
+run2 setFlagNameT "$T/sn.o" "$T/sn.e"; check "setFlagNameT runs, refusals in it" 4 $?
+sentinel "setFlagNameT sentinel" "$T/sn.e" "SETFLAGNAMET SENTINEL"
+_snV () { sed -n "s/^SN $1 *//p" "$T/sn.e" | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "setFlagNameT SN-1 the flag is set at a file's top level, before any action call: new road / old road / old road by subscript; never set reads 0" "$(_snV newTop)$(_snV oldTop)$(_snV byKey)$(_snV never)" "1|1|1|0|"
+_ofeq "setFlagNameT SN-2 in a body, on the caller's field: new road / old road / compiled (compiles); no line before NOFLAG refuses" "$(_snV newBody)$(_snV oldBody)$(_snV compiled)$(grep -c '^=== compileIR: kw_snNew COMPILED' "$T/sn.e") $(sed -n '1,/^SN NOFLAG/p' "$T/sn.e" | grep -c '^REFUSED')" "1|1|1|1 0"
+_ofeq "setFlagNameT SN-3 a name that is no groupField still refuses by name, old road and new" "$(sed -n '/^SN NOFLAG/,$p' "$T/sn.e" | grep -c '^REFUSED snE -- `:. noSuchFlag` -- not a groupField')" "2"
 #  partNotThereT SEQ 906 (the silent ones, ruling 6; Tony, 2026-12-17; Clay's GO 1 of 2026-12-18 10:31): A WRITE, A STEP OR A NEGATE ON A PART THAT IS NOT THERE
 #  REFUSES BY NAME, where each ended the run at exit 139. Fixits starlessHeldWriteCrash and newRoadTextAssignCrash retired here by mapping: the first's
 #  statement is PN-4 (its "made" the action's first statement), the second's is PN-5, their sentinels the sentinel. H7 (run SEQ 906, the fix committed
@@ -11492,7 +11501,8 @@ _ofeq "copyListenT CL-5 every level of a copyDeep: a write to the copy of a list
 #  alone under an alarm: with updateListeners' two hasListeners lines removed, a listener writing its own notifier recurses until the run dies: exit 139, no re-entry row, no sentinel.
 _ntF=$(ip notifyT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_ntF" > "$T/nt.o" 2> "$T/nt.e"; _ntX=$?
-_ofeq "notifyT exit / sentinel" "$_ntX $(grep -c '^NOTIFYT SENTINEL' "$T/nt.e")" "4 1"
+#  RE-PINNED SEQ 907 from "4 1" to "0 1": the run's one refusal was its top-level nSrc :. noPrinT (a bare accessor with no field to read); the flag is now set, and NT-2 still reads that it fires nothing.
+_ofeq "notifyT exit / sentinel" "$_ntX $(grep -c '^NOTIFYT SENTINEL' "$T/nt.e")" "0 1"
 _ofeq "notifyT NT-1 every value write fires once: count = += *= /= ++ --, += in an action; number = += *=; text = +=; holder :=" "$(grep '^NT fires' "$T/nt.e" | awk '{print $NF}' | xargs)" "1 1 1 1 1 1 1 1 1 1 1 1 1"
 _ofeq "notifyT NT-2 an attach (+%) and a flag (:.) change no value and fire nothing; the arithmetic itself is right (nSrc 31, nNum 7)" "$(grep '^NT quiet' "$T/nt.e" | awk '{print $NF}' | xargs) / $(grep '^NT value' "$T/nt.e" | xargs)" "0 0 / NT value nSrc 31 nNum 7"
 #  NT-3 CURED 2026-11-12 (Tony, wakeup dispatch ruling 2): opMinusEQ asks hasMembers, so a field's attributes -- the listener list among them -- are not its content.
