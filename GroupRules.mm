@@ -10356,6 +10356,9 @@ extern "C" GroupItem *loopCondition(GroupItem *cond)
 GroupItem 	*answer = cond;
 	if ( !cond )
 		return 0;
+	// refusalEndsLoop a refusal inside the loop ends it: the body's later statements store nothing once armed, so a bare field as the condition stayed true and the loop never ended (fixit refusedLoopSpins, SEQ 908); the new road's opWhile and opDo ask the same after their body
+	if ( GroupControl::groupController->groupRules->refused )
+		return 0;
 	if ( cond->groupBody->gMethod )
 		answer = cond->groupBody->gMethod(cond);
 	if ( ::truthOf(answer) )

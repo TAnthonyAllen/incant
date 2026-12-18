@@ -1,0 +1,204 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(RefusedLoopT);
+define
+    rlGone;
+    rlFlag=1;
+    rlN=0;
+    rlList a=1 b=2 c=3;
+    rlYes code={ return 1; };
+    rlOldWhileBare code={
+        while rlFlag;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldDoBare code={
+        do
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        while rlFlag;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldWhileCompared code={
+        while rlFlag == 1;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldWhileCall code={
+        while rlYes();
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     break;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldForList code={
+        for rlE in rlList;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldControl code={
+        while rlFlag;
+            cerr "RL turn" rlN:;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlOldDoControl code={
+        do
+            cerr "RL turn" rlN:;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        while rlFlag;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewWhileBare newRoad code={
+        while rlFlag;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewDoBare newRoad code={
+        do
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        while rlFlag;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewWhileCompared newRoad code={
+        while rlFlag == 1;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewWhileCall newRoad code={
+        while rlYes();
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+            if rlN == 3;     break;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewForList newRoad code={
+        for rlE in rlList;
+            cerr "RL turn" rlN:;
+            ++rlGone;
+            rlN = rlN + 1;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewControl newRoad code={
+        while rlFlag;
+            cerr "RL turn" rlN:;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        cerr "RL after the loop" rlN:;
+        };
+    rlNewDoControl newRoad code={
+        do
+            cerr "RL turn" rlN:;
+            rlN = rlN + 1;
+            if rlN == 3;     rlFlag = 0;
+        while rlFlag;
+        cerr "RL after the loop" rlN:;
+        };
+    ;
+search RefusedLoopT Utilities UnitTests;
+cerr "RL OLD":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileBare":;
+rlOldWhileBare();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape doBare":;
+rlOldDoBare();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileCompared":;
+rlOldWhileCompared();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileCall":;
+rlOldWhileCall();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape forList":;
+rlOldForList();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape control":;
+rlOldControl();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape doControl":;
+rlOldDoControl();
+cerr "RL the caller went on":;
+cerr "RL NEW":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileBare":;
+rlNewWhileBare();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape doBare":;
+rlNewDoBare();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileCompared":;
+rlNewWhileCompared();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape whileCall":;
+rlNewWhileCall();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape forList":;
+rlNewForList();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape control":;
+rlNewControl();
+cerr "RL the caller went on":;
+rlFlag = 1; rlN = 0;
+cerr "RL shape doControl":;
+rlNewDoControl();
+cerr "RL the caller went on":;
+cerr "RL END":;
+cerr "REFUSEDLOOPT SENTINEL":;
+stop();
+
+refusedLoopT -- A REFUSAL INSIDE A LOOP ENDS IT (fixit refusedLoopSpins, filed 2026-11-21; cured SEQ 908, 2026-12-18; Clay's GO 1 (b)).
+Each body steps a field that was never assigned (++rlGone), which refuses on its first turn. Once a refusal is raised the body's later
+statements store nothing, so nothing in the body can end the loop. A compared condition, a call and a for ended anyway; on the old road
+a bare field as the condition (while rlFlag;  do ... while rlFlag;) stayed true and the loop turned for ever, saying nothing.
+The cure is one line in loopCondition (ruleActions.rtn), which while and do share. The new road's opWhile and opDo already asked.
+
+Seven shapes, each on the old road and marked newRoad; pop.sh wants the same lines from both. Five refuse: one turn, one REFUSED line,
+no "after the loop" (the refusal ends the action), and the caller goes on. control and doControl carry no refusal: three turns, then
+"after the loop 3". pop.sh runs this under an alarm, because without the cure the first shape never returns.
+
+The fixit's rsBare is whileBare, its rsCompare whileCompared, its rsControl control, its sentinel the sentinel. Found reading
+hexToNumber in incant/utilities, whose loop was `while target;`.
+Not measured here: a loop at a file's top level takes only its first statement as its body, on both roads (seen 2026-12-18, reported).
