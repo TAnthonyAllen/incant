@@ -231,6 +231,17 @@ RuleStuff   ruleStuff = field.rStuff;
     return  false;
 }
 
+// runsIntoName 1 when entry starts with a symbol, ends in a letter or digit, and the input after it goes on with one: the candidate stops in the middle of a name
+extern int runsIntoName(String entry,String after)
+{
+    -%
+    int n = entry ? (int)strlen(entry) : 0;
+    if ( n < 2 || !after ) return 0;
+    if ( isalnum((unsigned char)entry[0]) ) return 0;
+    return ( isalnum((unsigned char)entry[n-1]) && isalnum((unsigned char)*after) ) ? 1 : 0;
+    %-
+}
+
 // longestEntry the longest input prefix that IS an entry of this bin or registry -- the greedy scan is only an upper bound
 extern int testContainer(GroupItem field)
 {
@@ -247,11 +258,13 @@ Buffer      buffer  = stringBUFFER;
         if contains(*atInput) { buffer += *atInput; atInput++; }
         else break;
     while advance = length() {
-        if grup = get(string()) {
-            if !noAdvance   atRuleMark += advance;
-            // topRecord the calling parse()'s record (1.2f, SEQ 306)
-            if ruler.gParseActive.label     ruler.gParseActive.label.group = grup;
-            return true; }
+        // wordEnds an entry that starts with a symbol and ends in a letter (!is) is not taken when the input runs on into a name: !isRulE is ! and a name
+        if !runsIntoName(string(),atRuleMark + advance)
+            if grup = get(string()) {
+                if !noAdvance   atRuleMark += advance;
+                // topRecord the calling parse()'s record (1.2f, SEQ 306)
+                if ruler.gParseActive.label     ruler.gParseActive.label.group = grup;
+                return true; }
         shorten(1); }
     return false;
 }

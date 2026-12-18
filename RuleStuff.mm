@@ -37,6 +37,17 @@ GroupItem 	*got = 0;
 	return got;
 }
 
+// runsIntoName 1 when entry starts with a symbol, ends in a letter or digit, and the input after it goes on with one: the candidate stops in the middle of a name
+extern "C" int runsIntoName(char *entry, char *after)
+{
+	
+	int n = entry ? (int)strlen(entry) : 0;
+	if ( n < 2 || !after ) return 0;
+	if ( isalnum((unsigned char)entry[0]) ) return 0;
+	return ( isalnum((unsigned char)entry[n-1]) && isalnum((unsigned char)*after) ) ? 1 : 0;
+	
+}
+
 // testAction the old road's test for a parseAction rule -- an installed rule runs its leaf
 extern "C" int testAction(GroupItem *field)
 {
@@ -184,15 +195,17 @@ Buffer 		*buffer = ruler->stringBUFFER;
 		else	break;
 	while ( advance = buffer->length() )
 		{
-		if ( grup = field->get(buffer->string()) )
-			{
-			if ( !ruleStuff->noAdvance )
-				ruler->atRuleMark += advance;
-			// topRecord the calling parse()'s record (1.2f, SEQ 306)
-			if ( ruler->gParseActive->label )
-				ruler->gParseActive->label->setGroup(grup);
-			return 1;
-			}
+		// wordEnds an entry that starts with a symbol and ends in a letter (!is) is not taken when the input runs on into a name: !isRulE is ! and a name
+		if ( !::runsIntoName(buffer->string(),ruler->atRuleMark + advance) )
+			if ( grup = field->get(buffer->string()) )
+				{
+				if ( !ruleStuff->noAdvance )
+					ruler->atRuleMark += advance;
+				// topRecord the calling parse()'s record (1.2f, SEQ 306)
+				if ( ruler->gParseActive->label )
+					ruler->gParseActive->label->setGroup(grup);
+				return 1;
+				}
 		buffer->shorten(1);
 		}
 	return 0;

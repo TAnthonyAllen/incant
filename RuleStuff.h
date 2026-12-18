@@ -35,6 +35,7 @@ GroupItem *mintLabel(GroupItem *field);
 void setTestMatch(GroupItem *field);
 };
 extern "C" GroupItem *parseR(GroupItem *term, GroupItem *into);
+extern "C" int runsIntoName(char *entry, char *after);
 extern "C" int testAction(GroupItem *field);
 extern "C" int testAny(GroupItem *field);
 extern "C" int testAttributes(RuleStuff *stuff, GroupItem *field);

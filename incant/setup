@@ -153,6 +153,8 @@ define
     '&&'    operateMethod=opAND  shortCircuit;
     '^'    operateMethod=opNotBuilt;
     IN      operateMethod=opIN  compareTier;
+    // samenessWord is and !is ask whether two names reach the same field, holders followed; they never compare values (Tony, 2026-12-18). !is is one entry: the matcher stops it at a word's end, so !isRulE stays ! and a name (RuleStuff.twk, runsIntoName)
+    is      operateMethod=opIs  compareTier;
     GO    operateMethod=opNotBuilt;
     modedOP operateMethod=setFileOp;
     negate  unary ruleMethod=opUnaryMinus;
@@ -237,6 +239,7 @@ define
     '@'     unary ruleMethod=opLastREF;
     '&'    operateMethod=opNotBuilt;
     '%'     operateMethod=opRem;
+    '!is'   operateMethod=opIsNot  compareTier;
     '!='    operateMethod=opNotEQ  jitEmitter=jitEmitNE  compareTier  irCOUNT="icmp ne i32"  irNUMBER="fcmp one double"  irWIDE="sitofp i32";
     '!'     unary ruleMethod=opNOT;
     ;
