@@ -52,6 +52,20 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DOCKETED, a forms gap filler (Tony, 2026-12-19 10:59): SORT IS ITS OWN THING, with query kept in mind as a
+   customer. Customers: a click on a list's column heading (Chati), a query's answer, any list. Clay's notes, not
+   ruled: a read-only look first at what kant's sorted lists already do (a sorted receiver may give some of it for
+   free); what sort compares (a count as a number, text as text) waits on the column types (Plays count, the bar
+   of 2026-12-17), so those come first; 'the first 10 by Plays' is query, then sort, then take.
+   TONY (11:07): sorted lists are GroupItem push(), which sorts on tag only. The look-over: can push take a more
+   general compare (by a named field or attribute, a count as a number, a direction), so a sorted receiver serves
+   sort's customers?
+   TONY (11:12): the receiver could carry an attribute holding a compare ACTION, used in place of the default when
+   present (so registries, with none, keep the tag order). It has him wanting a TEMPORARY ATTRIBUTE. Clay's notes:
+   a fresh receiver carrying the attribute may serve without one; otherwise an attribute that lives for one action
+   and is gone after, cousin of lastREF becoming a local. Open: setting the compare on a list that already has
+   members (re-sort, or only later pushes); a kant compare per push is fine at 155 rows, measure past that. Not a go.
+
 DOCKETED, a documentation gap filler (Clay, 2026-12-19, from Chati's bar entry; Tony approved the docket 09:38):
    KANT FOR C++ WRITERS. Before and after side by side, the one thing the writer forgot each time (scope,
    a group is a value, a named field is already local), from Chati's cheatQuery rewrite of runQuery. Chati drafts;

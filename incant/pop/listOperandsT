@@ -1,0 +1,98 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(ListOperandsT);
+define
+    loTerms=7;
+    loSize=3;
+    loName="body";
+    loK=0;
+    loHeld=5;
+    loBox
+        loOne;
+        loTwo;
+        loThree;
+    loR;
+    loX;
+    loH;
+    it1;
+    loDump code={ cerr "LO" argument "has" argument.listLengtH:; for loE in argument; cerr "LO   " loE:; };
+    loSep newRoad code={ loR := new("rec"); *loR +% q = loTerms; *loR +% at; *loR +% i = 0; *loR +% n = loSize; *loR +% key = loName; loDump(*loR); };
+    loNl newRoad code={ loR := new("rec"); *loR +% q = loTerms
+                                                  at
+                                                  i = 0
+                                                  n = loSize
+                                                  key = loName; loDump(*loR); };
+    loComma newRoad code={ loR := new("rec"); *loR +% q = loTerms, at, i = 0,
+                                                     n = loSize, key = loName; loDump(*loR); };
+    loPlain newRoad code={ loR := new("rec"); *loR +% q at i; loDump(*loR); };
+    loMember newRoad code={ loR := new("rec"); *loR +/ q at, i; loDump(*loR); };
+    loOnce newRoad code={ loK = 0; loBox[++loK] +% q at i; cerr "LO once" loK loBox.loOne.listLengtH loBox.loTwo.listLengtH loBox.loThree.listLengtH:; };
+    loOnceC newRoad code={ loK = 0; loBox[++loK] +% q, at, i; cerr "LO onceC" loK loBox.loOne.listLengtH loBox.loTwo.listLengtH loBox.loThree.listLengtH:; };
+    loMk newRoad code={ loR := new("rec"); return *loR +% q at; };
+    loBack newRoad code={ loX := loMk(); loDump(*loX); };
+    loInner newRoad code={ loR := new("rec"); loX := *loR +% q at; cerr "LO ran on":; };
+    loExpr newRoad code={ loR := new("rec"); *loR +% n = loSize + 1 key = loName, m = loSize * 2; loDump(*loR); };
+    loHoldSep newRoad code={ loR := new("rec"); loH := loHeld; *loR +% loH; *loR +% *loH; loDump(*loR); };
+    loHold newRoad code={ loR := new("rec"); loH := loHeld; *loR +% loH, *loH; loDump(*loR); };
+    loUnmarked newRoad code={ loX = loTerms loSize; cerr "LO ran on":; };
+    loNoOp newRoad code={ loX = loTerms, loSize; cerr "LO ran on":; };
+    loAfter newRoad code={ loR := new("rec"); *loR +% q, at i; cerr "LO ran on":; };
+    loOldMix code={ loR := new("rec"); *loR +% q = loTerms at; loDump(*loR); };
+    loOldPlain code={ loR := new("rec"); *loR +% q at i; loDump(*loR); };
+    ;
+search ListOperandsT Utilities UnitTests KantJitter;
+cerr "LO SEP":;
+loSep();
+cerr "LO NL":;
+loNl();
+cerr "LO COMMA":;
+loComma();
+cerr "LO PLAIN":;
+loPlain();
+cerr "LO MEMBER":;
+loMember();
+cerr "LO ONCE":;
+loOnce();
+clear(loBox.loOne);
+loOnceC();
+cerr "LO BACK":;
+loBack();
+loInner();
+cerr "LO EXPR":;
+loExpr();
+cerr "LO HOLDSEP":;
+loHoldSep();
+cerr "LO HOLD":;
+loHold();
+cerr "LO REFUSE":;
+loUnmarked();
+loNoOp();
+loAfter();
+cerr "LO TOP":;
+loR := new("rec");
+it1 = FILe("*loR +% q = loTerms at, i = 0;");
+loDump(*loR);
+cerr "LO OLD":;
+loOldMix();
+loOldPlain();
+cerr "LO COMPILED":;
+jitter;
+loSep();
+loNl();
+loComma();
+loExpr();
+cerr "LO END":;
+cerr "LISTOPERANDST SENTINEL":;
+stop();
+
+listOperandsT (Tony's rulings of 2026-12-19 10:08; Clay's GO 2 of 10:10): the operands of +% and +/ in one statement.

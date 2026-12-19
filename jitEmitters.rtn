@@ -5424,6 +5424,10 @@ extern int jitWalkEligible(GroupItem node)
              || (g == (void*)&opCallTest && node->get(2) && (void*)node->get(2)->groupBody->gMethod == (void*)&copyOf);
     if (op->groupBody->flags.isUnary && !star) return 0;
     if (!star && !rung && !op->groupBody->gJitEmitter && g != (void*)&opAssign) return 0;
+    //  chainHandedOver a list of operands is a chain, (t +% a) +% b: a +% or +/ whose target is itself a +% or +/ instruct runs interpreted; emitted, the inner one hands back nothing and the outer read a target that is nothing, exit 139 (Tony, 2026-12-19 10:31)
+    GroupItem *ct = node->get(2);
+    if (ct && (void*)ct->groupBody->gMethod == (void*)&testOP && ct->get(1)
+        && ((void*)ct->get(1)->groupBody->gOp == (void*)&opAddAttribute || (void*)ct->get(1)->groupBody->gOp == (void*)&opAddMember)) return 0;
     for (int k = 2; k <= 3; k++) {
         GroupItem *x = node->get(k);
         //  argumentHandedOver the action's argument is a binding the interpreted road copies as a holder: a statement reading
