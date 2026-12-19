@@ -799,8 +799,22 @@ extern "C" GroupItem *readWindow(GroupItem *request)
     form:= the copy a window holds, px py a point counted from the view's
     top left as pixelAt counts; it makes a mouse-up event at that point and
     sends it to the view's own mouseUp, so the real road is the one tested.
+    THE KEYS HELD AT MOUSE-UP (Tony's ask, 2026-12-19; Chati's trial):
+    Utilities' shiftKeyed, controlKeyed and commandKeyed read 1 for a key
+    that was down, 0 for one that was not, WHILE THE CLICK'S ACTIONS RUN, and
+    read what they held before once the click is done. mouseUp hands the
+    event's own keys; windowClick takes shift, control and command as bare
+    words on its request and puts them on the event it makes.
+    EXPERIMENT SWITCH, inert when unset, measurement only:
+      WINDOW_CLICK_NOKEYS  the keys are not handed on (the state before this
+                           stroke; the fleet rows' negative control).
 ***************************************************************************/
-static void windowClickAt(Layout *view, NSPoint inView)
+static const struct { const char *name; const char *word; NSEventModifierFlags mask; } kClickKeys[3] = {
+    { "shiftKeyed",   "shift",   NSEventModifierFlagShift },
+    { "controlKeyed", "control", NSEventModifierFlagControl },
+    { "commandKeyed", "command", NSEventModifierFlagCommand } };
+
+static void windowClickAt(Layout *view, NSPoint inView, NSEventModifierFlags keys)
 {
     GroupItem *top = view->base;
     if ( !top ) return;
@@ -830,10 +844,21 @@ static void windowClickAt(Layout *view, NSPoint inView)
         fprintf(stderr, "windowClick: REFUSING %s -- no clickField in Utilities\n", top->groupBody->tag);
         return; }
     WindowRecord *clicked = windowOf(view);
+    //  keysForTheClick set for the click's actions, put back after: a click from inside a click's action (the fleet's door) leaves the outer click its own keys
+    GroupItem *keyed[3];
+    int        keyedWas[3];
+    for ( int k = 0; k < 3; k++ ) {
+        keyed[k] = getenv("WINDOW_CLICK_NOKEYS") ? 0 : utilities->get((char *)kClickKeys[k].name);
+        if ( !keyed[k] ) continue;
+        keyedWas[k] = keyed[k]->getCount();
+        keyed[k]->setCount((keys & kClickKeys[k].mask) ? 1 : 0); }
+    bool wasClicking = gClicking;
     gClicking = true;
     gEditAsked.set = false;
     runUnder(clicked ? clicked->held[2] : 0, hit, clicker);
-    gClicking = false;
+    gClicking = wasClicking;
+    for ( int k = 0; k < 3; k++ )
+        if ( keyed[k] ) keyed[k]->setCount(keyedWas[k]);
     //  clickRedraws a window that knows its request lays out again after the click (clickShow's kin), so what the click changed, and the selection, show
     windowRelay(view);
     //  openAfterTheLayout an editor asked for during the click opens now, on the copy the click's layout made
@@ -906,7 +931,7 @@ static bool editCommandKey(Layout *view, NSEvent *event)
 @implementation Layout (Events)
 - (void)mouseUp:(NSEvent *)event
 {
-    windowClickAt(self, [self convertPoint:[event locationInWindow] fromView:nil]);
+    windowClickAt(self, [self convertPoint:[event locationInWindow] fromView:nil], [event modifierFlags]);
 }
 - (BOOL)performKeyEquivalent:(NSEvent *)event
 {
@@ -927,9 +952,12 @@ extern "C" GroupItem *windowClick(GroupItem *request)
         return 0; }
     @autoreleasepool {
         NSPoint inView = NSMakePoint(px->getNumber(), [w->view bounds].size.height - py->getNumber());
+        NSEventModifierFlags keys = 0;
+        for ( int k = 0; k < 3; k++ )
+            if ( request->get((char *)kClickKeys[k].word) ) keys |= kClickKeys[k].mask;
         NSEvent *up = [NSEvent mouseEventWithType:NSEventTypeLeftMouseUp
                                          location:[w->view convertPoint:inView toView:nil]
-                                    modifierFlags:0 timestamp:0 windowNumber:[[w->view window] windowNumber]
+                                    modifierFlags:keys timestamp:0 windowNumber:[[w->view window] windowNumber]
                                           context:nil eventNumber:0 clickCount:1 pressure:0];
         [w->view mouseUp:up];
     }

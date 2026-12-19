@@ -1,0 +1,148 @@
+Start();
+windows = 2;
+include(utilities);
+include(styles);
+search FORMs cOLOr fONTs sTYLEs Utilities;
+include("IncantForms/Windows/list");
+register(SortActions);
+define
+    sortRecords newRoad code={
+        :argument source;
+        =:argument column sortDescending;
+        answer := new("result");
+        if source.isGrouP == 0;
+            cerr "REFUSED sortRecords -- expected source:=":;
+            return *answer;
+        if column.datA == 0;
+            cerr "REFUSED sortRecords -- expected column":;
+            return *answer;
+
+        slots := new("slots");
+        missing := new("missing");
+
+        for members row in *source;
+            candidate := *row[column];
+            if candidate.isGrouP == 0;
+                *missing +/ *row;
+                continue;
+            if *candidate.datA == 0;
+                *missing +/ *row;
+                continue;
+
+            *slots +/ new("slot");
+            gap := *slots.lasT;
+
+            // Shift the holders, leaving the records where they are.
+            prior := *gap.prioR;
+            while prior.isGrouP;
+                other := **prior[column];
+                if sortDescending.datA;
+                    if *candidate <= *other; break;
+                else
+                    if *candidate >= *other; break;
+
+                *gap = *prior;
+                gap = prior;
+                prior := *gap.prioR;
+            *gap = row;
+
+        for members slot in slots;
+            *answer +/ **slot;
+        for members unkeyed in missing;
+            *answer +/ *unkeyed;
+        return *answer;
+        };
+    ;
+registry(ClickKeysT);
+search reset ClickKeysT SortActions FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    ckSource
+        one Name="Delta" Artist="Abba" Genre="Pop" Plays=3 Skips=9;
+        two Name="Alpha" Artist="Cher" Genre="Rock" Plays=1 Skips=7;
+        three Name="Charlie" Artist="Beck" Genre="Jazz" Plays=4 Skips=8;
+        four Name="Bravo" Artist="Devo" Genre="Folk" Plays=2 Skips=6;
+    ckUp source:=ckSource column="Name";
+    ckDown source:=ckSource column="Name" sortDescending;
+    ckHeading code={
+        heading = string $argument.pourEntry$;
+        ckUp.column = heading;
+        ckDown.column = heading;
+        if shiftKeyed;
+            listRecords(sortRecords(ckDown));
+        else
+            listRecords(sortRecords(ckUp));
+        cout "ORDER" heading shiftKeyed controlKeyed commandKeyed:;
+        for shownRow in listStuff; members
+            titleText := *shownRow[1];
+            cout "TRACK" titleText:;
+        };
+    case00 form:=listExample px=100 py=28;
+    case01 form:=listExample px=100 py=28 shift;
+    case10 form:=listExample px=330 py=28 control;
+    case11 form:=listExample px=330 py=28 shift control;
+    case20 form:=listExample px=560 py=28 command;
+    case21 form:=listExample px=560 py=28 shift command;
+    case30 form:=listExample px=790 py=28;
+    case31 form:=listExample px=790 py=28 shift;
+    case40 form:=listExample px=1020 py=28 shift control command;
+    case41 form:=listExample px=1020 py=28;
+    lateUp form:=listExample px=560 py=28 later;
+    lateDown form:=listExample px=560 py=28 shift later;
+    lateShut form:=listExample later;
+    ckAttach onClick:=ckHeading;
+    ckClick code={
+        cout "CASE" argument.taG:;
+        windowClick(argument);
+        cout "AFTER" shiftKeyed controlKeyed commandKeyed:;
+        };
+    ;
+listExample.listHead +% copyOf(ckAttach.onClick);
+listRecords(sortRecords(ckUp));
+show(listExample);
+ckClick(case00);
+ckClick(case01);
+ckClick(case10);
+ckClick(case11);
+ckClick(case20);
+ckClick(case21);
+ckClick(case30);
+ckClick(case31);
+ckClick(case40);
+ckClick(case41);
+shiftKeyed = 7;
+controlKeyed = 8;
+commandKeyed = 9;
+ckClick(case10);
+windowClick(lateUp);
+windowClick(lateDown);
+windowClose(lateShut);
+cerr "CLICKKEYS SENTINEL":;
+stop();
+
+clickKeysT -- the keys held at mouse-up reach the click's action (Tony's ask, 2026-12-19; Chati's bar entry
+"A CLICK FOR CLOD"; forms GO 1 of that afternoon). Rows in genLadder/formsPop.sh.
+
+The window sets Utilities' shiftKeyed, controlKeyed and commandKeyed for the click and puts them back after
+(guiHost.mm, windowClickAt). The fleet's door, windowClick, takes shift, control and command as bare words on
+its request and puts them on the mouse-up event it makes, so the road tested is mouseUp's own.
+
+Ten clicks on the list's five headings (IncantForms/Windows/list), Chati's testClickList in small: four records,
+every column's values distinct, so descending is ascending reversed. A plain click sorts ascending, a click with
+shift descending. ORDER prints the column and the three keys as the action saw them; AFTER prints them once the
+click is done. The eleventh click starts with the three holding 7 8 9: the action sees 0 1 0, and AFTER reads
+7 8 9 again -- what they held before, not zero.
+
+sortRecords above is a FROZEN COPY of Chati's IncantForms/WorkingOn/sortRecords of 2026-12-19 (untracked WIP;
+sort is docketed as its own thing). It is here so the rows do not ride on a working file. Its
+sortDescending.datA test is his workaround for the cleared-local question, which this fixture does not ask.
+
+IN THE LOOP (GO 1b, the same afternoon). Tony's physical click on Chati's runClickList did nothing: the click reached
+the host and fired the action, and the action refused, because the driver's own names (its registry, ListTest) were
+not on its search list. A show that is deferred (this file loads no unitTests, as Chati's does not, so show loads it
+after the statement) leaves another registry current, and a physical click runs in the window loop, after the
+script's end. So the last two clicks here carry `later`: they are done inside the loop, by point, one plain and one
+with shift, and this file's registry IS on its search list. Take ClickKeysT off the search line and every click
+here refuses by name (measured while writing this file).
+
+Control (H7): the same file run with WINDOW_CLICK_NOKEYS=1 -- every ORDER reads 0 0 0 and every click sorts
+ascending.
