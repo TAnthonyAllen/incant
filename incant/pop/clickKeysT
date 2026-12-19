@@ -95,6 +95,43 @@ define
         windowClick(argument);
         cout "AFTER" shiftKeyed controlKeyed commandKeyed:;
         };
+    // plPin the playlist and the selection (setFrame stroke 3a): a cell of row 3 is clicked, the form laid out again, then the records sorted and the form laid out once more. plLay counts the cells and the outlined ones on a fresh layout
+    plReq form;
+    plName = "rowField";
+    plWant = 0;
+    plSeen = 0;
+    plCount = 0;
+    plAt;
+    plWalk code={
+        for grup in argument; members
+            pwT = string $*grup.taG$;
+            if pwT == plName;
+                plSeen += 1;
+                if plSeen == plWant;    plAt := *grup;
+                pwB = 0;
+                if *grup["border"];     pwB = *grup["border"];
+                if pwB == 2;            plCount += 1;
+            if *grup.hasMemberS;    plWalk(*grup);
+        };
+    plLay code={
+        plReq.form := listExample;
+        plLaid := setFrame(plReq);
+        plSeen = 0;
+        plCount = 0;
+        plWalk(*plLaid);
+        cout "PLAYLIST" argument "cells" plSeen "outlined" plCount:;
+        };
+    plPin code={
+        plWant = 11;
+        plLay("fresh");
+        clickField(*plAt);
+        plLay("clicked");
+        plLay("again");
+        ckUp.column = "Artist";
+        listRecords(sortRecords(ckUp));
+        plLay("sorted");
+        unselect(listExample);
+        };
     ;
 listExample.listHead +% copyOf(ckAttach.onClick);
 listRecords(sortRecords(ckUp));
@@ -113,6 +150,7 @@ shiftKeyed = 7;
 controlKeyed = 8;
 commandKeyed = 9;
 ckClick(case10);
+plPin();
 windowClick(lateUp);
 windowClick(lateDown);
 windowClose(lateShut);

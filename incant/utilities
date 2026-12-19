@@ -237,6 +237,8 @@ define
     paText = "none";
     // makeFlag 1 when the cell's entry is not in its source at this layout (a description not written yet): pourMake on the cell, and a write may make the entry (ruling c). 0 everywhere else, so an entry gone later reads as deleted or renamed
     paMake = 0;
+    paRecHas = 0;
+    paRec;
     pourTag code={
         ptS := new("pourSource");
         *ptS = paSrc.texT;
@@ -253,6 +255,19 @@ define
             ptW := new("pourReadOnly");
             *ptW = paWhy.texT;
             argument :% *ptW;
+        // holdsTheRecord the entry itself, beside its name (setFrame stroke 3a; ruling 3 of 2026-12-16): two entries of one name are told apart by it. None where the entry is not there yet (pourMake), and under a pour inside a poured row
+        // neverARule a rule or an action is not held: a holder of one fires it when it is tested (the row's name stands for it)
+        if paRecHas == 1;
+            ptK = *paRec.isRulE;
+            if ptK != 0;    paRecHas = 0;
+            ptK = *paRec.actionTypE;
+            if ptK != 0;    paRecHas = 0;
+            ptK = *paRec.isMethoD;
+            if ptK != 0;    paRecHas = 0;
+        if paRecHas == 1;
+            ptR := new("pourRecord");
+            *ptR := *paRec;
+            argument :% *ptR;
         };
     pourRowTag code={
         paSrc = string $psRn$;
@@ -260,6 +275,8 @@ define
         paMake = 0;
         paWhy = "a row holds no value of its own; its cells do";
         if paNest == 1;     paWhy = "a pour inside a poured row";
+        paRec := *psMember;
+        paRecHas = 1;
         pourTag(argument);
         };
     pourAddrWalk code={
@@ -278,6 +295,7 @@ define
     pourNestTag code={
         paSrc = string $psRn$;
         paWhy = "a pour inside a poured row";
+        paRecHas = 0;
         pourTag(argument);
         pourNestWalk(argument);
         };
@@ -287,6 +305,7 @@ define
         for grup in argument; members
             paSrc = string $psRn$;
             paWhy = "a pour inside a poured row";
+            paRecHas = 0;
             pourTag(*grup);
             pourNestWalk(*grup);
         };
@@ -347,6 +366,8 @@ define
         paMem = "value";
         paWhy = "none";
         paMake = 0;
+        paRec := *psMember;
+        paRecHas = 1;
         pctD = argument.datA;
         pctHeld = argument.isGrouP;
         if pctHeld == 1;    pctD = 0;
@@ -380,6 +401,9 @@ define
                     pctXd = 0;
                     pctXd = *pctX.datA;
                     if pctXd == 0;      paMake = 1;
+                    // theOtherRegistrysEntry a qualified insert's record is that registry's entry of the name, when it is there
+                    if pctXd == 0;      paRecHas = 0;
+                    if pctXd != 0;      paRec := *pctX;
         if pctOwn == 1;     pourEntryKind();
         pourTag(argument);
         };
@@ -393,6 +417,8 @@ define
             pourAtSource, pourAtEntry, pourAtMember, pourAtWhy   the parts
                           (none where there is none)
             pourAtMake    1 when the entry was not in its source at the layout
+            pourAtHasRecord, pourAtRecord   1 and the entry itself, the record
+                          (stroke 3a); 0 where the address carries none
     ***************************************************************************/
     pourAtKind = "none";
     pourAtAnswer = "not poured";
@@ -401,8 +427,11 @@ define
     pourAtMember = "none";
     pourAtWhy = "none";
     pourAtMake = 0;
+    pourAtHasRecord = 0;
+    pourAtRecord;
     pourAddress code={
         pourAtMake = 0;
+        pourAtHasRecord = 0;
         pourAtKind = "none";
         pourAtAnswer = "not poured";
         pourAtSource = "none";
@@ -424,6 +453,10 @@ define
         if pdaHit == 0;     return;
         pourAtSource = string $*pdaAt["pourSource"]$;
         pourAtEntry = string $*pdaAt["pourEntry"]$;
+        if *pdaAt["pourRecord"];
+            pdaRec := *pdaAt["pourRecord"];
+            pourAtRecord := **pdaRec;
+            pourAtHasRecord = 1;
         pdaRo = 0;
         if *pdaAt["pourReadOnly"];      pdaRo = 1;
         if pdaRo == 1;
@@ -635,6 +668,8 @@ define
         *pdCell = prbName;
         paSrc = string $psRn$;
         paWhy = "the entry's name: a rename is not a write";
+        paRec := *pdM;
+        paRecHas = 1;
         pourTag(*pdCell);
         pourCentre();
         pourWide(30);
@@ -663,6 +698,8 @@ define
         if pdKind == 2;     paWhy = "computed: a font's sample text";
         if pdKind == 3;     paWhy = "computed: a style's sample text";
         if pdKind == 4;     pourEntryKind();
+        paRec := *pdM;
+        paRecHas = 1;
         pourTag(*prbS);
         pourCentre();
         pourWide(25);
@@ -691,12 +728,15 @@ define
             *prbSt := *pdM;
             *prbS :% *prbSt;
         pourCell("pourWhat");
+        paRecHas = 0;
         if pdHasWords == 1;
             prbWl = *pdWords.listLengtH;
             if prbWl > 0;
                 if *pdWords[prbName];
                     prbWe := *pdWords[prbName];
                     *pdCell = string $*prbWe$;
+                    paRec := *prbWe;
+                    paRecHas = 1;
         paSrc = "dESCRIPTIONs";
         paMem = "value";
         paWhy = "none";
@@ -704,6 +744,7 @@ define
         prbWd = 0;
         prbWd = *pdCell.datA;
         if prbWd == 0;      paMake = 1;
+        if prbWd == 0;      paRecHas = 0;
         pourTag(*pdCell);
         paMake = 0;
         pourCentre();
@@ -1335,6 +1376,8 @@ define
                 // theMarkIsNoPlaceholder a poured row's each holds its entry, and stays that entry: an empty sTYLEs entry there is the row's source, not a placeholder to read through the look (and the entry named each is not each used outside a pour). Derived rows carry each since popups stroke 4b
                 msMark = 0;
                 if msAn == "each";      msMark = 1;
+                // theRecordIsNoPlaceholder nor is the return address's record (pourRecord, stroke 3a): it holds the entry as each does
+                if msAn == "pourRecord";    msMark = 1;
                 if msMark == 1;         msPh = 0;
                 if msPn == "contrast";  msPh = 0;
                 if msMark == 0;
@@ -2260,14 +2303,33 @@ define
         spEnt := selections[slTop];
         spName = string $*spEnt$;
         spTopName = string $argument.taG$;
-        if spTopName == spName;
-            spField := argument;
+        // byRecord a selection made in a poured row holds the row's record: its row is the one whose each is that record, wherever it now is; a record that is gone selects nothing, with no word (stroke 3a; ruling 3 of 2026-12-16)
+        spByRec = 0;
+        if *spEnt["record"];    spByRec = 1;
+        if spByRec == 1;
+            spRecAt := *spEnt["record"];
+            spRowHit = 0;
+            spRowTry(argument);
+            if spRowHit == 0;   spRowFind(argument);
+            if spRowHit == 0;   return;
+        spSelf = 0;
+        if spByRec == 1;
+            if *spEnt["rowSelf"];   spSelf = 1;
+        if spSelf == 1;
+            spField := *spRow;
             spHit = 1;
+        if spByRec == 0;
+            if spTopName == spName;
+                spField := argument;
+                spHit = 1;
         // whichOne a poured row's fields share their names with every other row's, so the selection also keeps which field of that name was clicked (nthOf). A name met only once is that one: the rows of a down="*" with no pour are not built yet, and their template stands for them all
         spNth = 1;
         if *spEnt["nth"];   spNth = *spEnt["nth"];
         spSeen = 0;
-        if spHit == 0;      spFind(argument);
+        if spByRec == 1;
+            if spHit == 0;  spFind(*spRow);
+        if spByRec == 0;
+            if spHit == 0;  spFind(argument);
         if spHit == 0;
             if spSeen == 1;
                 spNth = 1;
@@ -2353,6 +2415,32 @@ define
             if dpHit == 0;
                 if *grup.hasMemberS;    dpFind(*grup);
         };
+    // spRowTry argument is a field of the copy: spRow and spRowHit 1 when it carries each and its each is the kept record (spRecAt). spRowFind tries every field below argument, depth first, and does not go into a held form (as spFind)
+    spRecAt;
+    spRow;
+    spRowHit = 0;
+    spRowTry newRoad code={
+        srL = argument.listLengtH;
+        srHas = 0;
+        if srL > 0;
+            if argument["each"];    srHas = 1;
+        if srHas == 0;      return;
+        srE := argument["each"];
+        if **srE is **spRecAt;
+            spRow := argument;
+            spRowHit = 1;
+        };
+    spRowFind newRoad code={
+        for members grup in argument;
+            if spRowHit == 0;   spRowTry(*grup);
+            srfHolds = 0;
+            srfL = *grup.listLengtH;
+            if srfL > 0;
+                if *grup["form"];   srfHolds = 1;
+            if spRowHit == 0;
+                if srfHolds == 0;
+                    if *grup.hasMemberS;    spRowFind(*grup);
+        };
     // spFind the spNth field named spName, depth first, counting in spSeen. spNth 0 is nthOf's: stop at the field it asked for, spAsked, known by `is`. A field holding a form is not gone into: on a clicked copy the held form hangs there, on one being resolved it does not yet
     spNth = 1;
     spSeen = 0;
@@ -2380,26 +2468,37 @@ define
                 if sfHolds == 0;
                     if *grup.hasMemberS;    spFind(*grup);
         };
-    // nthOf argument is a field of a laid-out copy; skNth becomes which field of its name it is on that copy, counted by spFind's own walk, so the next layout finds the same one. Stroke 3 is to know a row by its record instead
+    // nthOf argument is a field of a laid-out copy; skNth becomes which field of its name it is, counted by spFind's own walk, so the next layout finds the same one. In a poured row the count is within that row, and the row is known by its record (stroke 3a); in no poured row it is within the form, as before
     nthOf code={
         spAsked := argument;
         noTop := argument;
         noHops = 0;
+        skHasRec = 0;
+        skSelf = 0;
+        noFirst = 1;
         while noHops < 64;
             // itsOwnForm the count is within the form that was laid out with the field: a held form's top carries laidForm as the window's top does
+            // itsOwnRow and within the field's poured row when it is in one: the nearest field at or above it that carries each, met before any form's top
             noL = *noTop.listLengtH;
             if noL > 0;
+                if *noTop["each"];
+                    skRecAt := *noTop["each"];
+                    skHasRec = 1;
+                    skSelf = noFirst;
+                    noHops = 64;
                 if *noTop["laidForm"];  noHops = 64;
             noM = *noTop.isMembeR;
             if noM == 0;        noHops = 64;
             if noHops < 64;     noTop := *noTop.parenT;
+            noFirst = 0;
             noHops += 1;
         spName = string $argument.taG$;
+        skNth = 1;
+        if skSelf == 1;     return;
         spNth = 0;
         spSeen = 0;
         spHit = 0;
         spFind(*noTop);
-        skNth = 1;
         if spHit == 1;      skNth = spSeen;
         };
     // spPaint argument is the attribute holding the selection colour. The selected field is OUTLINED in it, on the copy, and its fill is left alone, so its text is never hidden (Tony, 2026-11-23; it was a fill). The outline is the field's border, two points wide, in that colour: displayBorder draws a border inside the frame and layout reads no border, so nothing moves. A field naming sides (bottomBorder ...) is given all four, since named sides are the only ones drawn; any other field a plain border, which follows rounded corners.
@@ -2470,6 +2569,10 @@ define
     skForm = "none";
     skField = "none";
     skNth = 1;
+    // byRecord the clicked field's poured row, when it is in one (nthOf): skRecAt is the row's each, skSelf 1 when the row itself was clicked. selectKeep keeps the record; selectionPick finds its row by `is` (stroke 3a)
+    skHasRec = 0;
+    skRecAt;
+    skSelf = 0;
     /***************************************************************************
         selectable -- which fields a click can select (Tony, 2026-11-23, windows
         TO DO 1; narrows 2026-11-04's "a click always selects first"). ONE
@@ -2558,6 +2661,11 @@ define
         skWhich := new("nth");
         *skWhich = skNth;
         *skEnt :% *skWhich;
+        if skHasRec == 1;
+            skR := new("record");
+            *skR := **skRecAt;
+            *skEnt :% *skR;
+            if skSelf == 1;     *skEnt :% new("rowSelf");
         selections +% *skEnt;
         };
     // windowShut a window's close (guiHost.mm windowClosed calls it): ONE argument, the window's request, form:= and frame:=. The frame is kept for the form's next opening (keepFrame alone is a close, G3), and the form's selection goes: a form reopened starts with nothing selected and its help box with its own text (Tony, 2026-11-23)
@@ -2599,7 +2707,7 @@ define
     ***************************************************************************/
     popupTargets;
     popWin form look frame owner;
-    pourReq source entry value make form;
+    pourReq source entry value make form record;
     popName = "none";
     // popupEntry one popup's target entry, made whole from the pe fields and added to popupTargets under peName: form, field, each, eachIn (the registry the poured row's member is in), the hit cell's pour address as names (kind write, readOnly or none; source, entry, why, make yes or no), and value only once something is picked -- so nine parts is nothing picked, ten is a pick (an entry is counted, never an attribute tested by its value, F-168)
     peName = "none";
@@ -2617,6 +2725,22 @@ define
     pePart = "none";
     peText = "none";
     peNew;
+    // heldParts record and eachRecord: the entry a write goes to and the poured member the popup was opened on, held as themselves (stroke 3a). A part with none is the text none, so an entry always has eleven parts, twelve once something is picked (popupOk counts)
+    peHasRec = 0;
+    peRec;
+    peHasEach = 0;
+    peEachRec;
+    pehHas = 0;
+    pehTo;
+    popupHold code={
+        if pehHas == 1;
+            pphA := new(pePart);
+            *pphA := *pehTo;
+            *peNew +% *pphA;
+        if pehHas != 1;
+            peText = "none";
+            popupPart();
+        };
     popupPart code={
         pptA := new(pePart);
         *pptA = peText.texT;
@@ -2633,6 +2757,14 @@ define
         pePart = "entry";       peText = string $peEntry$;      popupPart();
         pePart = "why";         peText = string $peWhy$;        popupPart();
         pePart = "make";        peText = string $peMake$;       popupPart();
+        pePart = "record";
+        pehHas = peHasRec;
+        if peHasRec == 1;       pehTo := *peRec;
+        popupHold();
+        pePart = "eachRecord";
+        pehHas = peHasEach;
+        if peHasEach == 1;      pehTo := *peEachRec;
+        popupHold();
         if pePicked == 1;
             pePart = "value";
             peText = string $peValue$;
@@ -2673,7 +2805,14 @@ define
         if peoOk == 0;      return;
         peoReg := registries[peoR];
         pefName = string $peoM$;
-        pourEntryFind(*peoReg);
+        // byTheRecord the member the popup was opened on, by what it is; by its name only where the target holds none
+        peoRa := *peoE["eachRecord"];
+        peoHeld = 0;
+        peoHeld = *peoRa.isGrouP;
+        if peoHeld != 1;    pourEntryFind(*peoReg);
+        if peoHeld == 1;
+            pefRec := **peoRa;
+            pourRecordFind(*peoReg);
         if pefHit == 0;     return;
         peoA := new("each");
         *peoA := *pefAt;
@@ -2760,6 +2899,10 @@ define
         peWhy = string $pourAtWhy$;
         peMake = "no";
         if pourAtMake == 1;     peMake = "yes";
+        peHasRec = pourAtHasRecord;
+        if peHasRec == 1;       peRec := *pourAtRecord;
+        peHasEach = tsEachHit;
+        if peHasEach == 1;      peEachRec := **tsEach;
         pePicked = 0;
         popupEntry();
         // atTheField a frame of x and y only: the popup form's own width and height stand (keepFrame keeps the parts a frame has)
@@ -2889,6 +3032,14 @@ define
         peEntry = string $*ppkE["entry"]$;
         peWhy = string $*ppkE["why"]$;
         peMake = string $*ppkE["make"]$;
+        ppkRa := *ppkE["record"];
+        peHasRec = 0;
+        peHasRec = *ppkRa.isGrouP;
+        if peHasRec == 1;       peRec := **ppkRa;
+        ppkEa := *ppkE["eachRecord"];
+        peHasEach = 0;
+        peHasEach = *ppkEa.isGrouP;
+        if peHasEach == 1;      peEachRec := **ppkEa;
         ppkV = string $argument$;
         peValue = string $ppkV$;
         pePicked = 1;
@@ -2916,9 +3067,9 @@ define
         pkKind = string $*pkE["kind"]$;
         pkLinked = 0;
         if pkKind != "none";    pkLinked = 1;
-        if pkL < 10;    cout "=== popupOk" pkPop "nothing picked, nothing written ===":;
+        if pkL < 12;    cout "=== popupOk" pkPop "nothing picked, nothing written ===":;
         // throughTheLink opened on a poured cell, the value goes to the SOURCE entry that cell was poured from, by the names read when the popup opened (pourWrite, the 4b link): the text alone, a description with no entry yet made and said so, an entry gone since refused by name. A read-only cell says so with its reason and nothing is written. The form is laid out again below, once
-        if pkL > 9;
+        if pkL > 11;
             if pkKind == "readOnly";
                 pkWhy = string $*pkE["why"]$;
                 cerr "popupOk: READ-ONLY" pkField "--" pkWhy "; nothing written from" pkPop:;
@@ -2930,9 +3081,14 @@ define
                 pkMake = string $*pkE["make"]$;
                 if pkMake == "yes";     pourReq.make = 1;
                 pourReq.form = "none";
+                pourReq.record = 0;
+                pkRa := *pkE["record"];
+                pkHasRec = 0;
+                pkHasRec = *pkRa.isGrouP;
+                if pkHasRec == 1;       pourReq.record := **pkRa;
                 pourWrite(pourReq);
         pkPlain = 0;
-        if pkL > 9;
+        if pkL > 11;
             if pkLinked == 0;   pkPlain = 1;
         if pkPlain == 1;
             pkValue = string $*pkE["value"]$;
@@ -3001,6 +3157,16 @@ define
                     pefAt := *grup;
                     pefHit = 1;
         };
+    // entryByRecord the member of a registry that is pefRec itself: two entries of one name are told apart, and a renamed one is still found (stroke 3a). pefHit and pefAt as pourEntryFind
+    pefRec;
+    pourRecordFind newRoad code={
+        pefHit = 0;
+        for members grup in argument;
+            if pefHit == 0;
+                if *grup is *pefRec;
+                    pefAt := *grup;
+                    pefHit = 1;
+        };
     pourWrite code={
         pourWrote = 0;
         pwR := argument;
@@ -3031,7 +3197,17 @@ define
             return;
         pwReg := registries[pwSrc];
         pefName = string $pwEnt$;
-        pourEntryFind(*pwReg);
+        // byTheRecord a request that holds record:= is written to that entry, found by what it is; one with none (written by hand, or an entry to be made) by its name, as before
+        pwHasRec = 0;
+        pwRa := *pwR["record"];
+        pwHasRec = *pwRa.isGrouP;
+        if pwHasRec != 1;   pourEntryFind(*pwReg);
+        if pwHasRec == 1;
+            pefRec := **pwRa;
+            pourRecordFind(*pwReg);
+            if pefHit == 0;
+                cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- that record is not in" pwSrc "now (deleted since the form was laid out); nothing written":;
+                return;
         if pefHit == 0;
             if pwMake == 0;
                 cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- no entry of that name now (deleted or renamed since the form was laid out); nothing written":;
@@ -3101,6 +3277,8 @@ define
         pourReq.value = string $*pwaR["value"]$;
         pourReq.make = pourAtMake;
         pourReq.form = string $popName$;
+        pourReq.record = 0;
+        if pourAtHasRecord == 1;    pourReq.record := *pourAtRecord;
         pourWrite(pourReq);
         };
     // unselect ONE argument, a form (or its laid-out copy): that form has no selection from here on, and its help box forgets what it described; the other forms keep theirs
@@ -3382,6 +3560,7 @@ define
         skForm = string $*ckFn$;
         skField = string $*ckNm$;
         skNth = 1;
+        skHasRec = 0;
         selectKeep();
         ckDone = 1;
         cout "=== click" ckFn ckNm "selected ===":;

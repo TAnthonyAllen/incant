@@ -1,0 +1,195 @@
+Start();
+windows = 2;
+show(firstLight);
+register(RrThree);
+define
+    rtA="one"; rtB="two"; rtC="three";
+    ;
+register(RrHolds);
+define
+    rrShown;
+    ;
+search RrHolds RrThree FORMs cOLOr fONTs sTYLEs Utilities;
+register(FORMs);
+define
+    rrPick code={ popupPick(argument); };
+    rrDone code={ popupOk(argument); };
+    rrPop window x=5 y=5 width=120 height=60 fill:=pageFill title="Pick"
+        rrNew="NEW" height=30 onClick:=rrPick;
+        rrYes="OK" height=30 onClick:=rrDone;
+    rrAsk form on;
+    rrOpen code={
+        rrAsk.form := rrPop;
+        rrAsk.on := argument;
+        popup(rrAsk);
+        };
+    rrList x=0 y=0 width=200 height=200 down
+        rrBody down="*" pour:=rrShown
+            rrRow height=18 across
+                rrCell="{each}" text;
+    rrHost window x=40 y=60 width=200 height=200 fill:=pageFill down
+        rhBody down="*" pour:=RrThree
+            rhRow height=30 across
+                rhCell="{each}" text onClick:=rrOpen;
+        rrLoose="loose" height=30;
+    ;
+register(RowRecordT);
+define
+    rrReq form look;
+    rrTag = "none";
+    rrLaid;
+    // rrRows every row of the laid copy's body: the record it shows (name and value) and whether its cell is outlined
+    rrRows code={
+        rrReq.form := argument;
+        rrLaid := setFrame(rrReq);
+        rrRowsIn(*rrLaid["rrBody"]);
+        };
+    rrRowsIn code={
+        for grup in argument; members
+            rwE := *grup["each"];
+            rwC := *grup["rrCell"];
+            rwN = string $**rwE.taG$;
+            rwV = string $**rwE$;
+            rwO = 0;
+            if *rwC["border"];      rwO = *rwC["border"];
+            cout "RR" rrTag rwN "[" rwV "] outlined" rwO:;
+        };
+    rrPickAt;
+    rrWant = 0;
+    rrSeen = 0;
+    rrName = "rrCell";
+    rrFindNth code={
+        for grup in argument; members
+            rfT = string $*grup.taG$;
+            if rfT == rrName;
+                rrSeen += 1;
+                if rrSeen == rrWant;    rrPickAt := *grup;
+            if *grup.hasMemberS;    rrFindNth(*grup);
+        };
+    // rrFind the rrWant'th field named rrName of a fresh layout of the form, left in rrPickAt
+    rrFind code={
+        rrReq.form := argument;
+        rrLaid := setFrame(rrReq);
+        rrSeen = 0;
+        rrFindNth(*rrLaid);
+        };
+    rrClick code={
+        rrFind(argument);
+        clickField(*rrPickAt);
+        };
+    // rrMake four records; B and C hold the same text, so their rows print alike (the form prints {each}, the value). Their names differ only so that -= can take one given record out: it removes by name
+    rrRecA; rrRecB; rrRecC; rrRecD;
+    rrMake code={
+        rrRecA := new("recA");      *rrRecA = "Alpha";
+        rrRecB := new("recB");      *rrRecB = "Same";
+        rrRecC := new("recC");      *rrRecC = "Same";
+        rrRecD := new("recD");      *rrRecD = "Delta";
+        rrShown +/ *rrRecA;
+        rrShown +/ *rrRecB;
+        rrShown +/ *rrRecC;
+        rrShown +/ *rrRecD;
+        };
+    // rrMoveA the first record goes to the end: B C D A, the same four records
+    rrMoveA code={
+        rrShown -= *rrRecA;
+        rrShown +/ *rrRecA;
+        };
+    rrDropC code={
+        rrShown -= *rrRecC;
+        };
+    rrBackC code={
+        rrShown +/ *rrRecC;
+        };
+    rrSame code={
+        rrSameIn(registries["RrThree"]);
+        };
+    rrSameIn code={
+        for grup in argument; members
+            rsmN = string $*grup.taG$;
+            rsmV = string $*grup$;
+            cout "RR" rrTag rsmN "[" rsmV "]":;
+        };
+    // rrRemake the entry named rrOne is taken out of RrThree and a new entry of the same name put in: the name is there, the record is not
+    rrOne = "none";
+    rrRemake code={
+        rkR := registries["RrThree"];
+        pefName = string $rrOne$;
+        pourEntryFind(*rkR);
+        if pefHit == 1;     *rkR -= *pefAt;
+        rkN := new(rrOne);
+        *rkN = "remade";
+        *rkR +/ *rkN;
+        };
+    // rrAddress what the return address of rrPickAt hands back: the names, and the record itself read by its value
+    rrAddress code={
+        pourAddress(*rrPickAt);
+        raV = "none";
+        if pourAtHasRecord == 1;    raV = string $*pourAtRecord$;
+        cout "RR" rrTag "kind" pourAtKind "entry" pourAtEntry "has record" pourAtHasRecord "[" raV "]":;
+        };
+    rrWrite on value;
+    rrWriteAt code={
+        rrWrite.on := *rrPickAt;
+        rrWrite.value = "WRITTEN";
+        pourWriteAt(rrWrite);
+        };
+    // rrPopEach the member the open popup's copy is told it was opened on, read off a fresh layout of the popup form
+    rrPopEach code={
+        rrReq.form := rrPop;
+        rpL := setFrame(rrReq);
+        rpV = "none";
+        if *rpL["each"];
+            rpE := *rpL["each"];
+            rpV = string $**rpE$;
+        cout "RR" rrTag "the popup's each [" rpV "]":;
+        };
+    rrOnThird form:=rrHost px=100 py=75;
+    rrOnSecond form:=rrHost px=100 py=45;
+    rrOnNew form:=rrPop px=60 py=15;
+    rrOnYes form:=rrPop px=60 py=45;
+    ;
+search RowRecordT RrHolds RrThree FORMs cOLOr fONTs sTYLEs Utilities;
+rrMake();
+show(rrHost);
+cout "RR-PAGE S-0":;    cerr "RR-PAGE S-0":;    rrTag = "S-0";  rrRows(rrList);
+cout "RR-PAGE S-1":;    cerr "RR-PAGE S-1":;    rrTag = "S-1";  rrWant = 3;     rrClick(rrList);    rrRows(rrList);
+cout "RR-PAGE S-2":;    cerr "RR-PAGE S-2":;    rrTag = "S-2";  rrMoveA();      rrRows(rrList);
+cout "RR-PAGE S-3":;    cerr "RR-PAGE S-3":;    rrTag = "S-3";  rrDropC();      rrRows(rrList);
+cout "RR-PAGE S-4":;    cerr "RR-PAGE S-4":;    rrTag = "S-4";  rrBackC();      rrRows(rrList);
+cout "RR-PAGE S-5":;    cerr "RR-PAGE S-5":;    rrTag = "S-5";  rrWant = 1;     rrClick(rrList);    rrRows(rrList);
+cout "RR-PAGE A-1":;    cerr "RR-PAGE A-1":;    rrTag = "A-1";  rrName = "rhCell";  rrWant = 3;     rrFind(rrHost);     rrAddress();
+rrName = "rhRow";       rrWant = 2;     rrFind(rrHost);     rrAddress();
+rrName = "rrLoose";     rrWant = 1;     rrFind(rrHost);     rrAddress();
+rrName = "rrCell";      rrWant = 2;     rrFind(rrList);     rrAddress();
+rrName = "rhCell";
+cout "RR-PAGE W-0":;    cerr "RR-PAGE W-0":;    rrTag = "W-0";  rrSame();
+cout "RR-PAGE W-1":;    cerr "RR-PAGE W-1":;    rrTag = "W-1";  rrWant = 3;     rrFind(rrHost);     rrWriteAt();    rrSame();
+cout "RR-PAGE W-2":;    cerr "RR-PAGE W-2":;    rrTag = "W-2";  rrWant = 1;     rrFind(rrHost);     rrOne = "rtA";  rrRemake();     rrWriteAt();    rrSame();
+cout "RR-PAGE P-1":;    cerr "RR-PAGE P-1":;    rrTag = "P-1";  windowClick(rrOnThird);     rrPopEach();    windowClick(rrOnNew);   windowClick(rrOnYes);   rrSame();
+cout "RR-PAGE P-2":;    cerr "RR-PAGE P-2":;    rrTag = "P-2";  windowClick(rrOnSecond);    rrPopEach();    rrOne = "rtB";  rrRemake();     rrPopEach();    windowClick(rrOnNew);   windowClick(rrOnYes);   rrSame();
+cout "RR-PAGE END":;    cerr "RR-PAGE END":;
+cerr "ROWRECORD SENTINEL":;
+stop();
+
+rowRecordT -- setFrame stroke 3a (SEQ 917, 2026-12-19; Tony's ruling 3 of 2026-12-16, docs/setFrameInstanceRecon.md section 6e):
+a poured row is known by its record. No window is shown. The answers are worked out by hand, not copied from a run.
+
+rrList pours rrShown, a plain field holding four records: recA Alpha, recB Same, recC Same, recD Delta. The form prints the
+value alone, so the rows of B and C print alike. (Their names differ only so that -= can take one given record out: it removes
+by name. A registry would not do here: it keeps its entries in name order and cannot be re-ordered.)
+S-0  nothing selected.
+S-1  the third row's cell is clicked: C's cell is outlined; B's, printing the same, is not.
+S-2  A goes to the end: B C D A. C is now the second row and is still the outlined one. By place it would be D.
+S-3  C is taken out: B D A, nothing outlined, and nothing said on stderr.
+S-4  C is put back, at the end: B D A C, and C is outlined again: the selection still holds that record.
+S-5  the first row is clicked: B outlined, C not.
+rrHost pours the registry RrThree: rtA one, rtB two, rtC three.
+A-1  pourAddress hands back the record: of the third cell (three, writable); of the second row itself (two, read-only: a row
+     holds no value of its own); of rrLoose, in no poured row (none); of a cell of rrList, the poured plain field (the
+     second row there is D by now).
+W-1  pourWriteAt on the third cell: rtC reads WRITTEN.
+W-2  the first cell of a layout is kept; rtA is taken out and a new rtA put in (remade); the write through the kept cell is
+     refused, the record is not there, and the new rtA keeps its text. By name the new entry would have been written.
+P-1  a popup opened on the third row: its each is that record (WRITTEN, from W-1); NEW is picked and OK writes rtC.
+P-2  opened on the second row (two); rtB is taken out and remade; the popup's each is then none; OK is refused and the new
+     rtB keeps its text.
