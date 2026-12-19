@@ -86,6 +86,9 @@ define
     case31 form:=listExample px=790 py=28 shift;
     case40 form:=listExample px=1020 py=28 shift control command;
     case41 form:=listExample px=1020 py=28;
+    lateUp form:=listExample px=560 py=28 later;
+    lateDown form:=listExample px=560 py=28 shift later;
+    lateShut form:=listExample later;
     ckAttach onClick:=ckHeading;
     ckClick code={
         cout "CASE" argument.taG:;
@@ -110,6 +113,9 @@ shiftKeyed = 7;
 controlKeyed = 8;
 commandKeyed = 9;
 ckClick(case10);
+windowClick(lateUp);
+windowClick(lateDown);
+windowClose(lateShut);
 cerr "CLICKKEYS SENTINEL":;
 stop();
 
@@ -129,6 +135,14 @@ click is done. The eleventh click starts with the three holding 7 8 9: the actio
 sortRecords above is a FROZEN COPY of Chati's IncantForms/WorkingOn/sortRecords of 2026-12-19 (untracked WIP;
 sort is docketed as its own thing). It is here so the rows do not ride on a working file. Its
 sortDescending.datA test is his workaround for the cleared-local question, which this fixture does not ask.
+
+IN THE LOOP (GO 1b, the same afternoon). Tony's physical click on Chati's runClickList did nothing: the click reached
+the host and fired the action, and the action refused, because the driver's own names (its registry, ListTest) were
+not on its search list. A show that is deferred (this file loads no unitTests, as Chati's does not, so show loads it
+after the statement) leaves another registry current, and a physical click runs in the window loop, after the
+script's end. So the last two clicks here carry `later`: they are done inside the loop, by point, one plain and one
+with shift, and this file's registry IS on its search list. Take ClickKeysT off the search line and every click
+here refuses by name (measured while writing this file).
 
 Control (H7): the same file run with WINDOW_CLICK_NOKEYS=1 -- every ORDER reads 0 0 0 and every click sorts
 ascending.
