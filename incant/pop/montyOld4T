@@ -53,6 +53,8 @@ define
                 // theMarkIsNoPlaceholder a poured row's each holds its entry, and stays that entry: an empty sTYLEs entry there is the row's source, not a placeholder to read through the look (and the entry named each is not each used outside a pour). Derived rows carry each since popups stroke 4b
                 msMark = 0;
                 if msAn == "each";      msMark = 1;
+                // theRecordIsNoPlaceholder nor is the return address's record (pourRecord, stroke 3a): it holds the entry as each does
+                if msAn == "pourRecord";    msMark = 1;
                 if msMark == 1;         msPh = 0;
                 if msPn == "contrast";  msPh = 0;
                 if msMark == 0;
