@@ -2505,7 +2505,7 @@ fi
 #  every new-road call instruct takes the callee of the last call built (pre-existing, measured on trunk), so RT-6's call and
 #  RT-7's self-call cannot share one.
 #  ⚠ RT-5 / RT-5f / RT-5p OLD ROAD are CONTEXT, not intended (SEQ 509, A3 replaced): pinned at their measured values --
-#  the previous statement's value, the return keyword node (read 6, a value nobody wrote), the print's value.
+#  the previous statement's value, the return keyword node (reads its name, return, since SEQ 910; before it read 6, the length of that name, a value nobody wrote), the print's value.
 _nrF=$(ip newReturnT)
 _nrv () { awk -v k="RT $1" '$0 ~ /^RT / { on = ($0 == k" ") || ($0 == k); next } on && $0 !~ /^(stop: |Assign at end|Search list: | *$)/ { printf "%s|", $0 }' "$T/nr.o"; }
 if [ -f "$_nrF" ]; then
@@ -2517,7 +2517,7 @@ _ofeq "newReturnT RT-2 old road (control): return mid-body, the print after neve
 _ofeq "newReturnT RT-3 old road (control): return inside an if" "$(_nrv 'RT-3 o')" "4 |"
 _ofeq "newReturnT RT-4 old road (control): return from two loops deep" "$(_nrv 'RT-4 o')" "1 |2 |3 |1 |22 |"
 _ofeq "newReturnT RT-5 old road (CONTEXT, not intended): a bare return after rl = 4 hands back 4" "$(_nrv 'RT-5 o')" "4 |"
-_ofeq "newReturnT RT-5f old road (CONTEXT, not intended): a bare return first hands back the keyword node, read 6" "$(_nrv 'RT-5f o')" "6 |"
+_ofeq "newReturnT RT-5f old road (CONTEXT, not intended): a bare return first hands back the keyword node, which has no value and reads its name (it read 6, the length of that name, until the empty answer stayed empty, SEQ 910)" "$(_nrv 'RT-5f o')" "return |"
 _ofeq "newReturnT RT-5p old road (CONTEXT, not intended): a bare return after a print hands back the print's 1" "$(_nrv 'RT-5p o')" "6 |1 |"
 _ofeq "newReturnT RT-6 old road (control): the caller's loop keeps running after a callee returns" "$(_nrv 'RT-6 o')" "1 |2 |3 |8 |"
 _nrR="$(_nrv 'RP n')"
@@ -10830,6 +10830,19 @@ _ofeq "samenessT SM-6 a record and its poured row's link (an each attribute hold
 _ofeq "samenessT SM-7 at a file's top level, old road / new road: same, equal, equal !is, !isOff; and the bodies' !isOff !isOn (a name is not cut at !is)" "$(sed -n 's/^SM oldTop //p;s/^SM newTop //p' "$T/sm.e" | sed 's/ *$//' | tr '\n' '|')$(_smR bang)" "1 0 1 1|1 0 1 1|1 0|1 0|1 0|"
 _ofeq "samenessT SM-8 the newRoad bodies are compiled (2); nothing refuses before NOTHING" "$(grep -c '^=== compileIR: kw_sm[A-Za-z]* COMPILED' "$T/sm.e") $(sed -n '1,/^SM NOTHING/p' "$T/sm.e" | grep -c '^REFUSED')" "2 0"
 _ofeq "samenessT SM-9 an operand that is nothing refuses by name, is on the old road and !is on the new, and neither statement runs; a part that is not there answers no (pinned as it reads)" "$(sed -n '/^SM NOTHING/,$p' "$T/sm.e" | grep -c '^REFUSED smA -- Operator !\{0,1\}is -- an operand that is nothing') $(sed -n 's/^SM nothing //p;s/^SM noPart //p' "$T/sm.e" | sed 's/ *$//' | tr '\n' '|')" "2 0 0|0|"
+#  emptyStaysT SEQ 910 (the silent ones, ruling 5; Tony, 2026-12-17; Clay's GO 1 of 2026-12-19 09:40): AN EMPTY ANSWER STAYS EMPTY. Two halves: an action's
+#  answer with no value and no members is not given its own name as a value on the way out (runAction, emptyAnswer); = from a field with no value and no
+#  members empties the receiver's list (setContent, emptyEmpties). A plain value (two = 9;) does not empty it, and an action that hands back nothing leaves
+#  the list, as before. H7 (run SEQ 910, the fix committed first): with emptyEmpties out every "0" below reads 2; with emptyAnswer out "query 0" still
+#  reads 0 and cnt reads 6 where it reads result.
+run2 emptyStaysT "$T/es.o" "$T/es.e"; check "emptyStaysT runs, no refusal" 0 $?
+sentinel "emptyStaysT sentinel" "$T/es.e" "EMPTYSTAYST SENTINEL"
+_esB () { sed -n "/^ES $1 *\$/,/^ES $2/p" "$T/es.e" | sed '1d;$d' | sed -n 's/^ES //p' | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "emptyStaysT ES-1 the old road's top level, the receiver's members and what it reads: = an empty field / = a query that found nothing / = 9 (the list stays) / = an action handing back nothing (the list stays) / = an action handing back an empty field / Chati's case, found then lost / a count given the empty answer reads its name, not 6" "$(_esB OLDTOP OLDBODY)" "none 0 esNone|query 0 result|num 2 9|nothing 2 esTwo|empty 0 esNone|chati found 2|chati lost 0|cnt result|"
+_ofeq "emptyStaysT ES-2 the same eight lines in an old-road body" "$(_esB OLDBODY NEWBODY)" "none 0 esNone|query 0 result|num 2 9|nothing 2 esTwo|empty 0 esNone|chati found 2|chati lost 0|cnt result|"
+_ofeq "emptyStaysT ES-3 the same eight in a newRoad body, and a newRoad action handing back a new empty field" "$(_esB NEWBODY COMPILED)" "none 0 esNone|query 0 result|num 2 9|nothing 2 esTwo|empty 0 esNone|chati found 2|chati lost 0|cnt result|made 0 esFresh|"
+_ofeq "emptyStaysT ES-4 compiled: = an empty field empties the list, = 9 and = nothing leave it, the new empty field empties it (vacuity: the four bodies built)" "$(_esB COMPILED END | tr '|' '\n' | grep -v '^=== \|^empty' | tr '\n' '|') $(grep -c '^=== jitter: esN[1348] built 1' "$T/es.e")" "none 0 esNone|num 2 9|nothing 2 esTwo|made 0 esFresh| 4"
+_ofeq "emptyStaysT ES-5 (CONTEXT, not intended) a compiled action's return of an empty field hands back the count 0, so the receiver keeps its members and reads 0: from a compiled body / from the top level" "$(_esB COMPILED END | tr '|' '\n' | grep '^empty' | tr '\n' '|')" "empty 2 0|emptytop 2 0|"
 #  refusedLoopT SEQ 908 (fixit refusedLoopSpins, retired here by mapping: rsBare is whileBare, rsCompare whileCompared, rsControl control, its sentinel the
 #  sentinel; Clay's GO 1 (b) of 2026-12-18 11:40): A REFUSAL INSIDE A LOOP ENDS IT. Run under an alarm: uncured, the first shape never returns. H7 (run
 #  SEQ 908, the fix committed first, this fixture alone under the alarm): with loopCondition's line out, exit 142 after "RL shape whileBare", one turn, one

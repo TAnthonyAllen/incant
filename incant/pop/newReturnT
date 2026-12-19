@@ -214,6 +214,8 @@ RT-5  return with no value after rl = 4. A3 (SEQ 509): on the new road a bare re
       intended.
 RT-5f the bare return as the FIRST statement. New road: nothing (rx). Old road: the return keyword node itself, which read
       6 when measured (SEQ 508 R0) -- a value nobody wrote; pinned as context.
+      Since SEQ 910 (an empty answer stays empty) it reads its own name, return: the node has no value, and the copy on the way
+      out no longer writes the name in as one. Re-pinned by that sentence; still context.
 RT-5p the bare return after a print. New road: nothing (rx). Old road: the print's value, 1 -- context.
 RT-6  A4, the no-leak row: the caller's own loop calls a callee that returns, three passes, then prints 8: 1 2 3 8. A signal
       left set after the landing would end the caller's loop after its first pass.

@@ -1769,7 +1769,15 @@ int         listening = 0,
         if item.groupList
             if item.listLength > 1 || !item.getAttribute("notifyLIST")  carried = 1;
         if groupBody != item.groupBody
-            if !item.contents() text = item.tag;
+            if !item.contents() {
+                // emptyEmpties = from a field with no value and no members empties the receiver's list, listeners kept and told once (Tony, 2026-12-17, the silent ones, ruling 5)
+                if groupList {
+                    if hasListeners {
+                        listening   = 1;
+                        listeners   = takeListeners(); }
+                    clearList(); }
+                text = item.tag;
+                if listening    giveListeners(listeners); }
             else {
                 // listenersStay a field that is listened to and takes a whole list (a frame's four values in one write) keeps its listener list, which the list copy would replace, and tells its listeners once, after everything has arrived (Tony, 2026-11-12, stroke 4)
                 if carried && hasListeners {

@@ -2345,7 +2345,21 @@ int 		carried = 0;
 				carried = 1;
 		if ( groupBody != item->groupBody )
 			if ( !item->contents() )
+				{
+				// emptyEmpties = from a field with no value and no members empties the receiver's list, listeners kept and told once (Tony, 2026-12-17, the silent ones, ruling 5)
+				if ( groupBody->groupList )
+					{
+					if ( groupBody->flags.hasListeners )
+						{
+						listening = 1;
+						listeners = takeListeners();
+						}
+					clearList();
+					}
 				setText(item->groupBody->tag);
+				if ( listening )
+					giveListeners(listeners);
+				}
 			else {
 				// listenersStay a field that is listened to and takes a whole list (a frame's four values in one write) keeps its listener list, which the list copy would replace, and tells its listeners once, after everything has arrived (Tony, 2026-11-12, stroke 4)
 				if ( carried && groupBody->flags.hasListeners )
