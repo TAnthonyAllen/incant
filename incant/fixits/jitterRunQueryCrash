@@ -1,0 +1,40 @@
+Start();
+include(utilities);
+include(unitTests);
+include(queryFile);
+registry(JitterRunQueryCrash);
+define
+    jqSongs
+        first Artist="Ella" Plays=2;
+        second Artist="Louis" Plays=2;
+    jqElla isQuery Artist="Ella";
+    jqAsk query:=jqElla source:=jqSongs;
+    jqHits;
+    ;
+search JitterRunQueryCrash Utilities UnitTests;
+cerr "ANCHOR jitterRunQueryCrash -- with jitter; on, a call of runQuery ends the run at exit 139":;
+fixJitterRunQueryCrashHere = 0;
+jqHits = runQuery(jqAsk);
+cerr "CONTROL before jitter; runQuery found" jqHits.listLengtH:;
+jitter;
+jqHits = runQuery(jqAsk);
+cerr "AFTER jitter; runQuery found" jqHits.listLengtH:;
+cerr "SENTINEL jitterRunQueryCrash reached the foot":;
+stop();
+
+LANE:  jit
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-19 10:10, with Tony's buy of empty-stays-empty: "file the fixit for runQuery after
+                jitter; ending at exit 139 (on trunk too; a crash, so it goes near the front of your lane)")
+
+jitterRunQueryCrash -- with `jitter;` on, a call of runQuery (incant/query) ends the run at exit 139. The same call before
+`jitter;` answers (the CONTROL line, 1 found). After it, runQuery and querySigns are reported NOT JITTABLE (compile returned
+-8) and are to run interpreted; the run dies after those two lines, before runQuery hands anything back. From the top level
+and from a compiled newRoad body alike. Found 2026-12-19 writing incant/pop/emptyStaysT (SEQ 910), whose compiled section
+leaves the query lines out for this reason; on trunk's binary before that stroke too. Where it dies is not read: a debugger
+run did not come back, and the cause is not chased.
+
+NEXT: OPEN
+  What would generate an idea: a backtrace of the death (the pty recipe; lldb in batch hung), then which action below runQuery is
+  the first compiled one (queryBuild writes and compiles a body of its own; queryLeaf; the built body).
+  Taken (when cured): the AFTER line reading 1, the SENTINEL line, exit 0. Not taken (today): exit 139, no AFTER, no SENTINEL.
