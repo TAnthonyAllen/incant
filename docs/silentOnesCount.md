@@ -88,7 +88,7 @@ that way and utilities stops loading.
 2. "No write case" becomes a refusal, with the three that reach no neighbour.
 3. As 1: left.
 4. A late `kgPassTwo` refuses by name, through a listener in kant.
-5. Cured: an empty answer stays empty, and `=` from an empty field empties the receiver's list. 79 then 0.
+5. Cured: an empty answer stays empty, and `=` from an empty field empties the receiver's list. 79 then 0. **Built 2026-12-19, branch `empty-stays-empty` (SEQ 910), not bought:** rows `incant/pop/emptyStaysT`; the one row that moved is RT-5f, as counted. Compiled, an action's `return` of an empty field hands back the count 0 and the receiver keeps its members: pinned as read, not judged.
 6. **First:** a write to a part that is not there refuses by name, and in the same stroke so do `-x.noKey` and `++x.noKey`.
 
 6 is built on branch `part-not-there` (SEQ 906, 2026-12-18, not bought): `refuseNoPart`, `GroupActions.rtn`; rows `incant/pop/partNotThereT`. 2, 4 and 5 are not built, their order not ruled. The docket line is in `Topics/kant`'s plan.

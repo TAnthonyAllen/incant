@@ -10833,8 +10833,8 @@ _ofeq "samenessT SM-9 an operand that is nothing refuses by name, is on the old 
 #  emptyStaysT SEQ 910 (the silent ones, ruling 5; Tony, 2026-12-17; Clay's GO 1 of 2026-12-19 09:40): AN EMPTY ANSWER STAYS EMPTY. Two halves: an action's
 #  answer with no value and no members is not given its own name as a value on the way out (runAction, emptyAnswer); = from a field with no value and no
 #  members empties the receiver's list (setContent, emptyEmpties). A plain value (two = 9;) does not empty it, and an action that hands back nothing leaves
-#  the list, as before. H7 (run SEQ 910, the fix committed first): with emptyEmpties out every "0" below reads 2; with emptyAnswer out "query 0" still
-#  reads 0 and cnt reads 6 where it reads result.
+#  the list, as before. H7 (run SEQ 910, the fix committed first, each half out alone, the fixture read): with emptyEmpties out every "0" below reads 2
+#  (cnt still reads result); with emptyAnswer out "none 0" holds and query, empty, chati lost and made read 2, cnt reads 6. Each half needs the other.
 run2 emptyStaysT "$T/es.o" "$T/es.e"; check "emptyStaysT runs, no refusal" 0 $?
 sentinel "emptyStaysT sentinel" "$T/es.e" "EMPTYSTAYST SENTINEL"
 _esB () { sed -n "/^ES $1 *\$/,/^ES $2/p" "$T/es.e" | sed '1d;$d' | sed -n 's/^ES //p' | sed 's/ *$//' | tr '\n' '|'; }
