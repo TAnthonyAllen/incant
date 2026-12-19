@@ -1,0 +1,128 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    ;
+include(kantGrammar);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests;
+registry(IndentContT);
+define
+    icA=1;
+    icB=0;
+    icCount code={ cerr "IC 10 Tony's newline list, indented in a body: attributes" argument.listLengtH:; };
+    icO1 code={ icA = 2
+                     + 3;
+        cerr "IC 1 dedent after a continuation" icA:; };
+    icO2 code={ icA = 2
+                     + 3;
+                     cerr "IC 2 same indent as the continuation" icA:; };
+    icO3 code={
+        icA = 2
+            + 3;
+        cerr "IC 3 body on its own lines, continuation deeper" icA:; };
+    icO4 code={
+        icA = 2
+      + 3;
+        cerr "IC 4 continuation shallower" icA:; };
+    icO5 code={
+        icA = 2
+            + 3
+                + 4;
+        cerr "IC 5 two continuation lines, each deeper" icA:; };
+    icO6 code={
+        icB = 0;
+        if icA == 9;
+            icB = icB + 1;
+            icB = icB
+                + 10;
+        cerr "IC 6 a block by indent still opens and closes, a continuation inside it" icB:; };
+    icO7 code={
+        icB = 0;
+        if icA == 1;
+            icB = 1;
+        else
+            icB = 2;
+            icB = icB + 20;
+        cerr "IC 7 else on its own line opens its block" icB:; };
+    icO8 code={
+        icB = 0;
+        do
+            icB = icB + 1;
+            icB = icB + 1;
+        while icB < 6;
+        cerr "IC 8 do on its own line opens its block" icB:; };
+    icO9 code={
+        icB = 0;
+        if icA == 9;
+            // a comment line before the block's first statement
+            icB = 5;
+            icB = icB + 1;
+        cerr "IC 9 a comment between the header and its block" icB:; };
+    icN1 newRoad code={ icA = 2
+                     + 3;
+        cerr "IC 1 dedent after a continuation" icA:; };
+    icN2 newRoad code={ icA = 2
+                     + 3;
+                     cerr "IC 2 same indent as the continuation" icA:; };
+    icN3 newRoad code={
+        icA = 2
+            + 3;
+        cerr "IC 3 body on its own lines, continuation deeper" icA:; };
+    icN4 newRoad code={
+        icA = 2
+      + 3;
+        cerr "IC 4 continuation shallower" icA:; };
+    icN5 newRoad code={
+        icA = 2
+            + 3
+                + 4;
+        cerr "IC 5 two continuation lines, each deeper" icA:; };
+    icN6 newRoad code={
+        icB = 0;
+        if icA == 9;
+            icB = icB + 1;
+            icB = icB
+                + 10;
+        cerr "IC 6 a block by indent still opens and closes, a continuation inside it" icB:; };
+    icN7 newRoad code={
+        icB = 0;
+        if icA == 1;
+            icB = 1;
+        else
+            icB = 2;
+            icB = icB + 20;
+        cerr "IC 7 else on its own line opens its block" icB:; };
+    icN8 newRoad code={
+        icB = 0;
+        do
+            icB = icB + 1;
+            icB = icB + 1;
+        while icB < 6;
+        cerr "IC 8 do on its own line opens its block" icB:; };
+    icN9 newRoad code={
+        icB = 0;
+        if icA == 9;
+            // a comment line before the block's first statement
+            icB = 5;
+            icB = icB + 1;
+        cerr "IC 9 a comment between the header and its block" icB:; };
+    icList newRoad code={
+        icR := new("rec");
+        *icR +% q = icA
+                at
+                i = 0;
+        icCount(*icR); };
+    ;
+search IndentContT Utilities UnitTests;
+cerr "IC OLD":;
+icO1(); icO2(); icO3(); icO4(); icO5(); icO6(); icO7(); icO8(); icO9();
+cerr "IC NEW":;
+icN1(); icN2(); icN3(); icN4(); icN5(); icN6(); icN7(); icN8(); icN9(); icList();
+cerr "IC END":;
+cerr "INDENTCONTT SENTINEL":;
+stop();
+
+indentContT (Tony, 2026-12-19 10:34; Clay's GO 2a): in a body, a statement may go on over lines of any indent.

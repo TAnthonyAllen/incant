@@ -143,10 +143,13 @@ int         commenting,
             indenting,
             lastINDENT=lastIndent,
             replaced,
+            continued,
             sawNewLine;
 char        lastNotSpace;
 String      atReplaceNewline;
-
+    -%
+    char *entered = atContent;
+    %-
     if atContent && skipSet
         {
         while *atContent && skipSet.contains(*atContent)
@@ -205,9 +208,19 @@ String      atReplaceNewline;
     /***************************************************************************
         Check indent status to set block boundaries
     ***************************************************************************/
-    if sawNewLine && !lastINDENT  lastINDENT = indenting;
+    // continuedLine in a body, a line that follows one whose statement has not ended (no ; { or } before the break, and not the word else or do) continues that statement: its indent opens no block, closes none and sets no level (Tony, 2026-12-19 10:34)
+    -%
+    if ( sawNewLine && entered && !defining && (inCompile() || floorNameOwner()) ) {
+        const char *e = entered - 1;
+        char c = *e;
+        if ( c != ';' && c != '{' && c != '}' ) {
+            continued = 1;
+            if ( c == 'e' && !strncmp(e - 3, "else", 4) && !isalnum((unsigned char)e[-4]) ) continued = 0;
+            if ( c == 'o' && e[-1] == 'd' && !isalnum((unsigned char)e[-2]) ) continued = 0; } }
+    %-
+    if sawNewLine && !lastINDENT && !continued  lastINDENT = indenting;
     // bodyBlocks indentation makes blocks in an action body on either road: the old road's compile (inCompile) and a new-road build for an owner (floorNameOwner) -- Tony, SEQ 504 option 1; at the top level neither road rewrites (newLocalT ML-3)
-    if sawNewLine && indenting != lastINDENT
+    if sawNewLine && indenting != lastINDENT && !continued
         if (inCompile() || floorNameOwner()) || defining
             while indenting != lastINDENT {
                 atReplaceNewline    = atContent - 1;

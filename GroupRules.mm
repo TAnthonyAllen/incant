@@ -9682,6 +9682,10 @@ extern "C" int jitWalkEligible(GroupItem *node)
 	|| (g == (void*)&opCallTest && node->get(2) && (void*)node->get(2)->groupBody->gMethod == (void*)&copyOf);
 	if (op->groupBody->flags.isUnary && !star) return 0;
 	if (!star && !rung && !op->groupBody->gJitEmitter && g != (void*)&opAssign) return 0;
+	//  chainHandedOver a list of operands is a chain, (t +% a) +% b: a +% or +/ whose target is itself a +% or +/ instruct runs interpreted; emitted, the inner one hands back nothing and the outer read a target that is nothing, exit 139 (Tony, 2026-12-19 10:31)
+	GroupItem *ct = node->get(2);
+	if (ct && (void*)ct->groupBody->gMethod == (void*)&testOP && ct->get(1)
+	&& ((void*)ct->get(1)->groupBody->gOp == (void*)&opAddAttribute || (void*)ct->get(1)->groupBody->gOp == (void*)&opAddMember)) return 0;
 	for (int k = 2; k <= 3; k++) {
 	GroupItem *x = node->get(k);
 	//  argumentHandedOver the action's argument is a binding the interpreted road copies as a holder: a statement reading
@@ -16124,9 +16128,13 @@ int 		commenting = 0;
 int 		indenting = 0;
 int 		lastINDENT = lastIndent;
 int 		replaced = 0;
+int 		continued = 0;
 int 		sawNewLine = 0;
 char 		lastNotSpace = 0;
 char 		*atReplaceNewline = 0;
+	
+	char *entered = atContent;
+	
 	if ( atContent && skipSet )
 		{
 		while ( *atContent && skipSet->contains(*atContent) )
@@ -16197,10 +16205,20 @@ char 		*atReplaceNewline = 0;
 	/***************************************************************************
 	Check indent status to set block boundaries
 	***************************************************************************/
-	if ( sawNewLine && !lastINDENT )
+	// continuedLine in a body, a line that follows one whose statement has not ended (no ; { or } before the break, and not the word else or do) continues that statement: its indent opens no block, closes none and sets no level (Tony, 2026-12-19 10:34)
+	
+	if ( sawNewLine && entered && !defining && (inCompile() || floorNameOwner()) ) {
+	const char *e = entered - 1;
+	char c = *e;
+	if ( c != ';' && c != '{' && c != '}' ) {
+	continued = 1;
+	if ( c == 'e' && !strncmp(e - 3, "else", 4) && !isalnum((unsigned char)e[-4]) ) continued = 0;
+	if ( c == 'o' && e[-1] == 'd' && !isalnum((unsigned char)e[-2]) ) continued = 0; } }
+	
+	if ( sawNewLine && !lastINDENT && !continued )
 		lastINDENT = indenting;
 	// bodyBlocks indentation makes blocks in an action body on either road: the old road's compile (inCompile) and a new-road build for an owner (floorNameOwner) -- Tony, SEQ 504 option 1; at the top level neither road rewrites (newLocalT ML-3)
-	if ( sawNewLine && indenting != lastINDENT )
+	if ( sawNewLine && indenting != lastINDENT && !continued )
 		if ( (inCompile() || floorNameOwner()) || defining )
 			while ( indenting != lastINDENT )
 				{
