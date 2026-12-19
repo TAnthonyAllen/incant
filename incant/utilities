@@ -2419,7 +2419,7 @@ define
     spRecAt;
     spRow;
     spRowHit = 0;
-    spRowTry newRoad code={
+    spRowTry code={
         srL = argument.listLengtH;
         srHas = 0;
         if srL > 0;
@@ -2430,8 +2430,8 @@ define
             spRow := argument;
             spRowHit = 1;
         };
-    spRowFind newRoad code={
-        for members grup in argument;
+    spRowFind code={
+        for grup in argument; members
             if spRowHit == 0;   spRowTry(*grup);
             srfHolds = 0;
             srfL = *grup.listLengtH;
@@ -3159,9 +3159,9 @@ define
         };
     // entryByRecord the member of a registry that is pefRec itself: two entries of one name are told apart, and a renamed one is still found (stroke 3a). pefHit and pefAt as pourEntryFind
     pefRec;
-    pourRecordFind newRoad code={
+    pourRecordFind code={
         pefHit = 0;
-        for members grup in argument;
+        for grup in argument; members
             if pefHit == 0;
                 if *grup is *pefRec;
                     pefAt := *grup;
