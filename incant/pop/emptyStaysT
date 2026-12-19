@@ -1,0 +1,92 @@
+Start();
+include(utilities);
+include(unitTests);
+include(queryFile);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(EmptyStaysT);
+define
+    esSongs
+        first Artist="Ella" Plays=2;
+        second Artist="Louis" Plays=2;
+        third Artist="Ella" Plays=5;
+    esElla isQuery Artist="Ella";
+    esNobody isQuery Artist="Nobody";
+    esFound query:=esElla source:=esSongs;
+    esLost query:=esNobody source:=esSongs;
+    esTwo
+        esA=1;
+        esB=2;
+    esNone;
+    esNum=9;
+    esCnt=5;
+    esHits;
+    esLen;
+    it1;
+    esFill code={ clear(esTwo); esTwo +% esA = 1; esTwo +% esB = 2; };
+    esNothing code={ esQ = 1; };
+    esEmpty code={ return esNone; };
+    esMake newRoad code={ esR := new("esFresh"); return *esR; };
+    esN8 newRoad code={ esFill(); esTwo = esMake(); esShow("made"); };
+    esShow code={ cerr "ES" argument esTwo.listLengtH esTwo:; };
+    esO1 code={ esFill(); esTwo = esNone; esShow("none"); };
+    esO2 code={ esFill(); esTwo = runQuery(esLost); esShow("query"); };
+    esO3 code={ esFill(); esTwo = esNum; esShow("num"); };
+    esO4 code={ esFill(); esTwo = esNothing(); esShow("nothing"); };
+    esO5 code={ esFill(); esTwo = esEmpty(); esShow("empty"); };
+    esO6 code={ esHits = runQuery(esFound); cerr "ES chati found" esHits.listLengtH:; esHits = runQuery(esLost); cerr "ES chati lost" esHits.listLengtH:; };
+    esO7 code={ esCnt = 5; esCnt = runQuery(esLost); cerr "ES cnt" esCnt:; };
+    esN1 newRoad code={ esFill(); esTwo = esNone; esShow("none"); };
+    esN2 newRoad code={ esFill(); esTwo = runQuery(esLost); esShow("query"); };
+    esN3 newRoad code={ esFill(); esTwo = esNum; esShow("num"); };
+    esN4 newRoad code={ esFill(); esTwo = esNothing(); esShow("nothing"); };
+    esN5 newRoad code={ esFill(); esTwo = esEmpty(); esShow("empty"); };
+    esN6 newRoad code={ esHits = runQuery(esFound); cerr "ES chati found" esHits.listLengtH:; esHits = runQuery(esLost); cerr "ES chati lost" esHits.listLengtH:; };
+    esN7 newRoad code={ esCnt = 5; esCnt = runQuery(esLost); cerr "ES cnt" esCnt:; };
+    ;
+search EmptyStaysT Utilities UnitTests KantJitter;
+cerr "ES OLDTOP":;
+esFill(); esTwo = esNone; esShow("none");
+esFill(); esTwo = runQuery(esLost); esShow("query");
+esFill(); esTwo = esNum; esShow("num");
+esFill(); esTwo = esNothing(); esShow("nothing");
+esFill(); esTwo = esEmpty(); esShow("empty");
+esHits = runQuery(esFound);
+cerr "ES chati found" esHits.listLengtH:;
+esHits = runQuery(esLost);
+cerr "ES chati lost" esHits.listLengtH:;
+esCnt = 5; esCnt = runQuery(esLost); cerr "ES cnt" esCnt:;
+cerr "ES OLDBODY":;
+esO1(); esO2(); esO3(); esO4(); esO5(); esO6(); esO7();
+cerr "ES NEWBODY":;
+esN1(); esN2(); esN3(); esN4(); esN5(); esN6(); esN7(); esN8();
+cerr "ES COMPILED":;
+jitter;
+esN1(); esN3(); esN4(); esN5(); esN8();
+esFill(); esTwo = esEmpty(); esShow("emptytop");
+cerr "ES END":;
+cerr "EMPTYSTAYST SENTINEL":;
+stop();
+
+emptyStaysT (the silent ones, ruling 5; Tony, 2026-12-17; Clay's GO 1 of 2026-12-19; SEQ 910): an empty answer stays empty.
+
+What it shows. esTwo is refilled with two members before each line, and esShow prints its member count and what it reads.
+    = an empty field              the list is emptied (0)
+    = a query that found nothing  the list is emptied (0); the answer is not the word result as a value
+    = 9                           the list stays (2): a plain value does not empty it (not taken; kantGrammar builds its instructs that way)
+    = an action handing back nothing   the list stays (2), as before
+    = an action handing back an empty field   the list is emptied (0)
+    Chati's case                  a query that finds two, then one that finds none: 2 then 0
+    a count given the empty answer    reads the answer's name (result), not the length of that name (6)
+Four places: the old road's top level, an old-road body, a newRoad body, compiled.
+
+Compiled. runQuery is left out of the compiled section: a call of runQuery after jitter; ends the run at exit 139 on trunk too (seen
+2026-12-19, not this stroke's). A compiled action's return of an empty field hands back the count 0, so its receiver keeps its
+members: pinned as it reads (ES-5), context, not intended.

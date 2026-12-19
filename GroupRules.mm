@@ -14845,7 +14845,9 @@ GroupItem 	*ruleArg = 0;
 	if ( result )
 		{
 		capture = new GroupItem(result->groupBody->tag);
-		capture->setContent(result);
+		// emptyAnswer an answer with no value and no members stays empty: the copy is not given its own name as a value (Tony, 2026-12-17, the silent ones, ruling 5)
+		if ( result->contents() )
+			capture->setContent(result);
 		// carryMethod the copy carries the result's method binding, which setContent drops (bear-trap 2), so a returned instruct keeps testOP; nothing else about the copy changes (Tony, SEQ 497)
 		if ( result->groupBody->gMethod )
 			{
