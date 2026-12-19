@@ -2452,6 +2452,10 @@ define
     ckNm;
     // clickFired clickFire writes it when it fires an action, clickField's climb reads it (declared: more than one action touches it)
     ckFired = 0;
+    // clickKeys the keys held at mouse-up: 1 for a key that was down, while the click's actions run; the window sets them for the click and puts them back after (guiHost.mm, windowClickAt; Tony, 2026-12-19)
+    shiftKeyed = 0;
+    controlKeyed = 0;
+    commandKeyed = 0;
     spName;
     spHit = 0;
     dpHit = 0;
