@@ -176,7 +176,9 @@ define
         BRANCh;
         SCOPEXp     colon-=":" scopeList=SCOPEFIELd+ SemI- ;
         SCOPEVALUe  byValue-="=:" scopeList=SCOPEFIELd+ SemI- ;
-    XPRESs          EXPRESSIOn SemI- ;
+    // commaBreak a comma in a statement is the break between the operands of an operator marked eachOperand, written out; it is a rule of XPRESs, not a token, so a print item's `,` shortcut is untouched (Tony, 2026-12-19)
+    MORe            comma-="," EXPRESSIOn;
+    XPRESs          EXPRESSIOn MORe* SemI- ;
     STATEMENt
         SemI;
         BLOCk;
@@ -459,6 +461,37 @@ define
         :actionLabel EXPRESSIOn;
         // twoStars EXPRESSIOn is the child label, which holds the instruct: one star hands opSeq the label, and opSeq runs only an instruct, skipping the rest silently
         xi := **EXPRESSIOn;
+        // commaChain each operand after a comma is one more instruct of the first expression's marked operator, its target the instruct before it: (t +% a) +% b, so the target is read once
+        more := *actionLabel.firsT;
+        while more.datA != 0;
+            if *more.taG == "MORe";
+                // alreadyRefused the first expression refused and cleared its label: nothing more is said
+                if xi.datA == 0;    return *actionLabel;
+                xTop := *xi[1];
+                xOk = 0;
+                if *xi.taG == "instruct";
+                    if *xTop["eachOperand"];    xOk = 1;
+                if xOk == 0;
+                    cerr "REFUSED , -- a comma separates the operands of an operator that takes each of them (+% and +/), and there is none here":;
+                    refusalSaid = 1;
+                    clear(*actionLabel);
+                    return *actionLabel;
+                mx := *more["EXPRESSIOn"];
+                xArg := **mx;
+                // runAfterComma side by side is the break only inside the marked operator's own expression; after a comma each operand takes its own comma
+                if *xArg.taG == "ADJACENt";
+                    cerr "REFUSED , -- after a comma each operand takes its own comma; two stand side by side here":;
+                    refusalSaid = 1;
+                    clear(*actionLabel);
+                    return *actionLabel;
+                kgInst      +% *xTop;
+                kgInst      +% *xi;
+                kgInst      +% *xArg;
+                xi          := new("instruct");
+                *xi = kgInst;
+                *xi.methoD = "testOP";
+                clear(kgInst);
+            more := *more.nexT;
         *actionLabel := *xi;
         return  *actionLabel;
         };
@@ -466,6 +499,7 @@ define
         cur := *lizted.firsT;
         prevOp = 1;
         npre = 0;
+        chained = 0;
         while cur.datA != 0;
             // keywordRefused a keyword inside an expression refuses by name and ends the statement: a keyword form is not an expression yet (SEQ 579 R1)
             // keywordShape KEYWORd arrives as a TOKEn whose first entry is its NamE; no other child has that shape
@@ -638,6 +672,13 @@ define
                 if nx.datA != 0;
                     if *nx.instructTypE == 0;   nxOpnd = 1;
                 // wrappedJoins a prefixed operand joins as its prefix instruct, so - qa inside a run keeps its - (SEQ 468 R3)
+                // sideBySideBreaks under an operator marked eachOperand (+% and +/) an operand followed by an operand ends one operand and starts the next; it never makes a run (Tony, 2026-12-19 10:08)
+                splitHere = 0;
+                if nxOpnd == 1;
+                    if splitOp.datA != 0;   splitHere = 1;
+                    if op.datA != 0 && asgP.datA == 0;
+                        if *op["eachOperand"];  splitHere = 1;
+                if splitHere == 1;  nxOpnd = 0;
                 if nxOpnd == 1;
                     if wrapped == 1;    kgRun +% *opnd;
                     else                kgRun +% *cur;
@@ -699,6 +740,7 @@ define
                                     tTopT := *tTop.taG;
                                     // fieldOps subscript, star, dot and the three by-name lookups hand back a field; every other top op, current or future, is refused
                                     tOk = 0;
+                                    if chained == 1;            tOk = 1;
                                     if *tTop.taG == "=[";       tOk = 1;
                                     if *tTop.taG == "deref";    tOk = 1;
                                     if *tTop.taG == ".";        tOk = 1;
@@ -735,10 +777,29 @@ define
                                     asgP        := new("instruct");
                                     *asgP = kgInst;
                                     *asgP.methoD = "testOP";
+                                    if *op["eachOperand"];  splitOp = op;
                             target = arg;
                     clear(kgInst);
                     clear(arg);
                     clear(op);
+                // splitClose the operand is complete: the slots close as at the end, and the whole becomes the target of the marked operator again, so each instruct takes what the one before handed back
+                if splitHere == 1;
+                    if cmpP.datA != 0;
+                        *cmpP +% *target;
+                        target = cmpP;
+                        clear(cmpP);
+                    if logP.datA != 0;
+                        *logP +% *target;
+                        target = logP;
+                        clear(logP);
+                    *asgP +% *target;
+                    target = asgP;
+                    if asgO.datA != 0;  target = asgO;
+                    clear(asgP);
+                    clear(asgO);
+                    op = splitOp;
+                    kind = 4;
+                    chained = 1;
             cur := *cur.nexT;
         // takesTwo an operator still waiting when the expression ends has nothing on its right: a two-operand operator is refused by name and the statement does nothing; without this it was dropped and sq = x *; read 7 (Tony, 2026-12-04, takes / leaves ruling 6; docs/takesLeavesRecon.md 4b). A unary left waiting is not this refusal's
         if op.datA != 0;

@@ -230,9 +230,9 @@ define
         '+=struct'   operateMethod=opPlusEQstruct;
     '++'    unary ruleMethod=opPlusPlus  postfixToo;
     '+*'    operateMethod=opAddPointer  assignTier;
-    '+%'    operateMethod=opAddAttribute  assignTier;
+    '+%'    operateMethod=opAddAttribute  assignTier  eachOperand;
     '+<'    operateMethod=opAddProperty  assignTier;
-    '+/'    operateMethod=opAddMember  assignTier;
+    '+/'    operateMethod=opAddMember  assignTier  eachOperand;
     '+'     operateMethod=opPlus  jitEmitter=jitEmitAdd  irCOUNT="add i32"  irNUMBER="fadd double"  irWIDE="sitofp i32";
     '*='    operateMethod=opMultiplyEQ  assignTier;
     '*'     operateMethod=opMultiply  jitEmitter=jitEmitMul  accessClass  irCOUNT="mul i32"  irNUMBER="fmul double"  irWIDE="sitofp i32";
