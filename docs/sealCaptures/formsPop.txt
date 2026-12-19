@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2442384 bytes  Dec 19 11:26
+  bin   2442432 bytes  Dec 19 15:58
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -354,6 +354,14 @@
   ok    windowClickT WS-3 a field naming ITS OWN selectFill wins over the look's: lower's edge wall, not blue, its middle still green; nothing fires on the way up = [red | white | green | red | white | wall / click wcForm wcLower fired nothing, on the way up through 3 fields]
   ok    windowClickT WS-4 a request naming NO look: the selected field is outlined in defaultLook's selectFill, midBlue since 2026-11-23 (the request's look's was blue) = [red | white | green | red | midBlue | green]
   ok    windowClickT WS-5 the mock click by name still selects, does not climb, and shows the same way: inner's edge blue = [click wcForm wcInner selected / red | white | green | blue | white | green]
+
+-- the keys held at mouse-up (clickKeysT).
+  ok    clickKeysT exit / sentinel / no refusal / thirteen clicks, each on a heading and each firing ckHeading = [0 1 0 0 13 13]
+  ok    clickKeysT THE KEYS, BY NAME: each click's column, then shift control command as its action saw them (the tenth click is plain again, after one with all three; the last two are done in the loop) = [Name 000; Name 100; Artist 010; Artist 110; Genre 001; Genre 101; Plays 000; Plays 100; Skips 111; Skips 000; Artist 010; Genre 000; Genre 100]
+  ok    clickKeysT THE ORDER: a plain click sorts ascending, shift descending (each column's four records, by Name) = [Name: Alpha Bravo Charlie Delta; Name: Delta Charlie Bravo Alpha; Artist: Delta Charlie Alpha Bravo; Artist: Bravo Alpha Charlie Delta; Genre: Bravo Charlie Delta Alpha; Genre: Alpha Delta Charlie Bravo; Plays: Alpha Bravo Delta Charlie; Plays: Charlie Delta Bravo Alpha; Skips: Delta Charlie Alpha Bravo; Skips: Bravo Alpha Charlie Delta; Artist: Delta Charlie Alpha Bravo; Genre: Bravo Charlie Delta Alpha; Genre: Alpha Delta Charlie Bravo]
+  ok    clickKeysT PUT BACK AFTER: the three read 0 0 0 after each of the ten clicks; the eleventh began with 7 8 9, its action saw 0 1 0, and they read 7 8 9 again = [000 000 000 000 000 000 000 000 000 000 789]
+  ok    clickKeysT IN THE LOOP, after the script's end, where a physical click runs (GO 1b): the show was deferred; two clicks by point, plain then shift, each fires and sorts; the window closes and the loop ends = [1 / window loop: started, 1 open, 0 shown, 3;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 0 0 0;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 1 0 0;window closed: listExample;window loop: ended, 0 open]
+  ok    clickKeysT CONTROL, the keys not handed on (WINDOW_CLICK_NOKEYS=1): exit / sentinel; every action sees what the three held (0 0 0, then 7 8 9) and no click sorts descending but the last three, on 7 = [0 1 / 000 000 000 000 000 000 000 000 000 000 789 789 789 / Name: Alpha Bravo Charlie Delta; Name: Alpha Bravo Charlie Delta; Artist: Delta Charlie Alpha Bravo; Artist: Delta Charlie Alpha Bravo; Genre: Bravo Charlie Delta Alpha; Genre: Bravo Charlie Delta Alpha; Plays: Alpha Bravo Delta Charlie; Plays: Alpha Bravo Delta Charlie; Skips: Bravo Alpha Charlie Delta; Skips: Bravo Alpha Charlie Delta; Artist: Bravo Alpha Charlie Delta; Genre: Alpha Delta Charlie Bravo; Genre: Alpha Delta Charlie Bravo]
 
 -- a window resized, clicked, closed and reopened (windowResizeT).
   ok    windowResizeT exit / sentinel = [0 1]
@@ -949,4 +957,4 @@
   ok    popupStallT sentinel
   ok    popupStallT both clicks return = [2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 849 green, see above
+FORMS POP FAILED -- 855 green, see above
