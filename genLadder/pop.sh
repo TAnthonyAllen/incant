@@ -589,7 +589,13 @@ fdRow "adjacentT AJ-3 print - qa qb:; new road by value (- is a shortcut)" "$(_a
 fdRow "adjacentT AJ-4 print ! qa qb:; -- the prefix stays on its operand inside a run (R3)" "$(_ajv "$T/aj.AJ-4.n")" "" "3 |"
 _ofeq "adjacentT AJ-4 print ! qa qb:; old road by value (its false prints 0 inside the C++ list)" "$(_ajv "$T/aj.AJ-4.o")" "0 3 |"
 #  the refusal rows, new road: REFUSED by name, the target unchanged, the next statement ran -- parked until list operators are ruled (SEQ 467)
-for _rw in "AJ-R1|holdB +% qa qb qc|0 1 1|1 0 1" "AJ-R2|mwJux +% mwA mwB mwC|0 1 1|1 0 1" "AJ-R3|xm -= qa qb|0 8 1|1 10 1" "AJ-R6|fj(qa qb)|0 1 1|1 0 1"; do
+#  AJ-R1 and AJ-R2 LEFT THIS LOOP (SEQ 913): the list operators are ruled (Tony, 2026-12-19 10:08) and +% takes each operand on the new road, so the
+#  two no longer refuse: no refusal, three attached, the next statement ran, which is the old road's count (the two old-road rows below).
+for _rw in "AJ-R1|holdB +% qa qb qc" "AJ-R2|mwJux +% mwA mwB mwC"; do
+    IFS='|' read -r _id _st <<< "$_rw"
+    _ofeq "adjacentT $_id $_st on the new road attaches each operand, as the old road (refused / attached / next)" "$(_ajr "$T/aj.$_id.ne") $(_ajk "$T/aj.$_id.ne") $(_ajx "$T/aj.$_id.ne")" "0 3 1"
+done
+for _rw in "AJ-R3|xm -= qa qb|0 8 1|1 10 1" "AJ-R6|fj(qa qb)|0 1 1|1 0 1"; do
     IFS='|' read -r _id _st _td _in <<< "$_rw"
     fdRow "adjacentT $_id $_st refuses, target unchanged, next runs (refused / value / next) -- parked until list operators are ruled (SEQ 467)" "$(_ajr "$T/aj.$_id.ne") $(_ajk "$T/aj.$_id.ne") $(_ajx "$T/aj.$_id.ne")" "$_td" "$_in"
 done
@@ -1052,7 +1058,7 @@ _pwRE=$(ip ruleExprT)
 if [ -f "$_pwRE" ]; then
 sed '/^stop();/,$d' "$_pwRE" > "$T/pw.re.pre"
 _pwrun e "$T/pw.re.pre" "jitterRule(EXPRESSIOn);" 'qr = "pre"; it1 = STARt("qr = qb;"); testOP(it1); print "QR" qr:;'
-_ofeq "ruleDoorT PW-3 pass two on, EXPRESSIOn's own body through the door: exit sentinel value / its line reads the new-road walk's native 3 handed 7 / lines reading native 0 handed 0" "$(cat "$T/pw.e.x") $(grep -c '^PW SENTINEL' "$T/pw.e.e") $(_rdv "$T/pw.e.o") / $(grep -c '^=== jitter rule walk: EXPRESSIOn native 3 handed 7 ===' "$T/pw.e.e") / $(grep -c '^=== jitter rule walk: .* native 0 handed 0 ===' "$T/pw.e.e")" "0 1 QR 3 | / 1 / 0"
+_ofeq "ruleDoorT PW-3 pass two on, EXPRESSIOn's own body through the door: exit sentinel value / its line reads the new-road walk's native 4 handed 7 / lines reading native 0 handed 0" "$(cat "$T/pw.e.x") $(grep -c '^PW SENTINEL' "$T/pw.e.e") $(_rdv "$T/pw.e.o") / $(grep -c '^=== jitter rule walk: EXPRESSIOn native 4 handed 7 ===' "$T/pw.e.e") / $(grep -c '^=== jitter rule walk: .* native 0 handed 0 ===' "$T/pw.e.e")" "0 1 QR 3 | / 1 / 0"
 else echo "  FAIL  ruleDoorT PW-3 ruleExprT MISSING"; fail=1; fi
 fi
 
@@ -1168,14 +1174,17 @@ _ofeq "kgPassTwoT P2-5 NONE PASSES WITHOUT HAVING RUN, the swap made by the foot
 #  the print differs from the plain run's only where a chain lists the Utilities registry's entries: the pass-two file's own five names are there
 grep -v '^NEWROADCALL' "$T/p2/ksC.e" > "$T/p2/ksC.c"
 _ofeq "kgPassTwoT P2-6 THE 82 BODIES BUILD THE SAME CHAINS with the swap made by the foot: the print against the plain run's, the pass-two file's own five Utilities entries taken out / lines that were taken out, all of them those five / stdout the same but for one more included file ending" "$(grep -vE '^CHAIN [0-9]+ kp(Act|All|Go|Req|Rule) \(entry\)$' "$T/p2/ksC.c" | cmp -s - "$T/ksA.c" && echo same) / $(diff "$T/ksA.c" "$T/p2/ksC.c" | grep -c '^>') $(diff "$T/ksA.c" "$T/p2/ksC.c" | grep '^[<>]' | grep -vcE '^> CHAIN [0-9]+ kp(Act|All|Go|Req|Rule) \(entry\)$') / $(diff "$T/ksA.o" "$T/p2/ksC.o" | grep '^[<>]' | sort -u | tr '\n' '|')" "same / 105 0 / > |> stop: ending input divert|"
-#  RULING 3: a body that does not build in pass two. DEBUg's two respelled lines put back as the one list line, on a scratch copy
+#  RULING 3: a body that does not build in pass two. DEBUg's two lines replaced by one that does not build (= with two operands side by side), on a scratch copy.
+#  RESPELLED SEQ 913: until the list operands the break was the list line itself (miArgs +% op lMint;), which now builds.
+#  Its refusal count is 3, not 2: the third (instruct -- not an instruct) is DEBUg's pass-one chain running the replaced line on the old road, which
+#  reads = with two operands its own way; it reads 3 with trunk's kantGrammar and this break too (measured), so it is the break's, not the stroke's.
 python3 - "$_p2K" "$T/p2/brk/incant/kantGrammar" <<'P2EOF'
 import sys
 s=open(sys.argv[1]).read()
 i=s.index('    DEBUg code={'); j=s.index('};',i)
 old='        miArgs      +% *op;\n        miArgs      +% *lMint;\n'
 body=s[i:j]
-if body.count(old)==1: s=s[:i]+body.replace(old,'        miArgs      +% op lMint;\n')+s[j:]
+if body.count(old)==1: s=s[:i]+body.replace(old,'        miArgs      = op lMint;\n')+s[j:]
 open(sys.argv[2],'w').write(s)
 P2EOF
 sed "s#kantPassTwo File='incant/kantPassTwo';#kantPassTwo File='incant/kantPassTwoGONE';#" incant/setup > "$T/p2/miss/incant/setup"
@@ -1186,7 +1195,7 @@ INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$_p2BF" > "$T/p2/ok.
 _p2B () { echo "$(grep -c '^BK SENTINEL' "$1") / $(grep -c '^REFUSED' "$1") $(grep -c '^REFUSED DEBUg -- its body did not build on kantGrammar in pass two; it keeps the chain pass one built' "$1") / $(grep -c '^NEWROADCALL DEBUg$' "$1") $(grep -c '^NEWROADCALL EXPRESSIOn$' "$1" | sed 's/^[1-9][0-9]*$/some/') / $(grep -c '^BK debug body ran' "$1") $(grep -c '^BK good body 5' "$1")"; }
 _ofeq "kgPassTwoBrokeT the scratch kantGrammar differs from the tree's by DEBUg's lines only (lines out / lines in)" "$(diff $_p2K "$T/p2/brk/incant/kantGrammar" | grep -c '^<') $(diff $_p2K "$T/p2/brk/incant/kantGrammar" | grep -c '^>')" "2 1"
 _ofeq "kgPassTwoBrokeT P2-7 as written (the sibling): exit / sentinel / refusals, DEBUg's / DEBUg ran from its pass-two chain, EXPRESSIOn too / the body with a debug statement ran, the good body computed" "$_p2ox $(_p2B "$T/p2/ok.e")" "0 1 / 0 0 / 1 some / 1 1"
-_ofeq "kgPassTwoBrokeT P2-8 RULING 3, A BODY THAT DOES NOT BUILD IN PASS TWO: exit 4 / the run reached its foot / two refusals, the second naming DEBUg / DEBUg never ran from a new-road chain, the other bodies did / DEBUg's pass-one chain still built the debug statement, the good body computed" "$(cat "$T/p2/brk/b.x") $(_p2B "$T/p2/brk/b.e")" "4 1 / 2 1 / 0 some / 1 1"
+_ofeq "kgPassTwoBrokeT P2-8 RULING 3, A BODY THAT DOES NOT BUILD IN PASS TWO: exit 4 / the run reached its foot / three refusals, the second naming DEBUg / DEBUg never ran from a new-road chain, the other bodies did / DEBUg's pass-one chain still built the debug statement, the good body computed" "$(cat "$T/p2/brk/b.x") $(_p2B "$T/p2/brk/b.e")" "4 1 / 3 1 / 0 some / 1 1"
 _ofeq "kgPassTwoBrokeT P2-10 THE SWAP RUNS ONCE: a second include(kantPassTwo); builds nothing (both markers / witness lines between them / the sibling: witness lines before the first marker, some)" "$(grep -c '^BK second include' "$T/p2/ok.e") / $(awk '/^BK second include begins/{on=1} /^BK second include ends/{on=0} on && /^NEWROADCALL/{n++} END{print n+0}' "$T/p2/ok.e") / $(awk '/^BK second include begins/{exit} /^NEWROADCALL/{n++} END{print (n>0)?"some":0}' "$T/p2/ok.e")" "2 / 0 / some"
 _ofeq "kgPassTwoBrokeT P2-9 THE SWITCH ON AND THE FILE MISSING: exit 2 / the engine's could-not-open line names the file / the run did not go on / no body ran from a new-road chain" "$(cat "$T/p2/miss/m.x") / $(grep -c 'getFile: could not open file: incant/kantPassTwoGONE' "$T/p2/miss/m.e") / $(grep -c '^BK SENTINEL' "$T/p2/miss/m.e") / $(grep -c '^NEWROADCALL' "$T/p2/miss/m.e")" "2 / 1 / 0 / 0"
 #  starNothingT (SEQ 884, 2026-12-14; Clay's GO 1 of 10:38): a star handed nothing refuses by name on the new road as on the old; it ended at exit 139
@@ -1712,6 +1721,7 @@ else echo "  FAIL  prefixNestT MISSING"; fail=1; fi
 #  lines lose the holder's group compiled. Per row one process interpreted and one with jitterRule(EXPRESSIOn);: exit and sentinel,
 #  the interpreted value pinned, the compiled value (fdRow: today "QR pre"), the compiled-only refusal lines (fdRow), stderr compared
 #  with witnesses and that refusal aside, the door and the walk line (native 8 handed 2: the native count stays above 0).
+#  RE-PINNED 2026-12-19 (SEQ 913), native 3 -> 4: EXPRESSIOn's own body gained one native statement (chained = 0;, the list operands); every value and stderr row here is unmoved.
 #  RE-PINNED 2026-12-05 (SEQ 844), native 7 -> 8: the count is of EXPRESSIOn's own body, which gained the takesTwo refusal (one more native statement); every value and stderr row here is unmoved.
 _reF=$(ip ruleExprT)
 _rer () { grep -v '^stop: \|^Search list: \|^ *$' "$1" | tr '\n' '|'; }
@@ -1736,7 +1746,7 @@ while IFS='^' read -r _id _f _st _iv _rf; do
     _ofeq "ruleExprT $_id through the door: built 1 fired $_f" "$(grep -c "^=== jitter rule: EXPRESSIOn built 1 fired $_f ===" "$T/re.$_id.c.e")" "1"
     #  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889, 2026-12-15; Tony's ruling of 10:00): kgPassTwo ships on, so EXPRESSIOn's body is a new-road chain and
     #  the door's line carries the chain walk's counts (door-walk-oprem, seal 611): native 3 handed 7, where the old walk read native 8 handed 2.
-    _ofeq "ruleExprT $_id walk line: native 3 handed 7 (the new-road walk's counts; native 8 handed 2 before the flip)" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 3 handed 7 ===' "$T/re.$_id.c.e")" "1"
+    _ofeq "ruleExprT $_id walk line: native 4 handed 7 (the new-road walk's counts; native 8 handed 2 before the flip; 3 until SEQ 913)" "$(grep -c '^=== jitter rule walk: EXPRESSIOn native 4 handed 7 ===' "$T/re.$_id.c.e")" "1"
 done < "$T/re.list"
 _ofeq "ruleExprT rows ran (8 of 8)" "$_ren" "8"
 else echo "  FAIL  ruleExprT MISSING"; fail=1; fi
@@ -9180,9 +9190,11 @@ kindRow "termCountT jitted: TCR / TCC lines = the plain run's (born red SEQ 396:
 #  that the jitted run's refusals be the plain run's, and they were. With kgPassTwo on and the old whole-program `jitter;` ahead of utilities, PASS
 #  TWO DOES NOT BUILD: 22 of the 23 bodies fail and stay on pass one, and the jitted run says so in refusals the plain run does not have. They
 #  are pinned by name and count; nothing else may differ. Intended: no extra refusals (the row as it was). The old JIT is the retiring path.
+#  RE-PINNED AS READ 2026-12-19 (SEQ 913, the list operands): with XPRESs's and EXPRESSIOn's bodies changed, 4 bodies fail pass two under the old jitter where 22 did,
+#  and the compiled run then refuses elsewhere (kgInst 91). Why fewer fail is not read. Still not intended; the plain run and every value row are unmoved.
 grep '^REFUSED' "$T/tc.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tc.rf"; grep '^REFUSED' "$T/tcJ.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tcJ.rf"
 _tcX="$(diff "$T/tc.rf" "$T/tcJ.rf")"
-_ofeq "termCountT jitted, PINNED AS READ (intended: none, 0 CodE lines): refusals the plain run does not have, by name and count / CodE parse failed lines / refusals only the plain run has" "$(printf '%s\n' "$_tcX" | sed -n 's/^> REFUSED \([A-Za-z]*\) -- .*/\1/p' | LC_ALL=C sort | uniq -c | awk '{printf "%s %s;", $2, $1}') / $(grep -c '^ERROR processCode: CodE parse failed' "$T/tcJ.e") / $(printf '%s\n' "$_tcX" | grep -c '^<')" "BlocK 23;XPRESs 22;kgInst 8;miArgs 1; / 22 / 0"
+_ofeq "termCountT jitted, PINNED AS READ (intended: none, 0 CodE lines): refusals the plain run does not have, by name and count / CodE parse failed lines / refusals only the plain run has" "$(printf '%s\n' "$_tcX" | sed -n 's/^> REFUSED \([A-Za-z]*\) -- .*/\1/p' | LC_ALL=C sort | uniq -c | awk '{printf "%s %s;", $2, $1}') / $(grep -c '^ERROR processCode: CodE parse failed' "$T/tcJ.e") / $(printf '%s\n' "$_tcX" | grep -c '^<')" "BLOCk 1;BlocK 5;If 5;SCOPEXp 2;SHORTCUt 2;STARt 1;WHILe 2;XPRESs 1;kgBindAction 1;kgBindAll 1;kgBindOne 1;kgInst 91;makePrint 1;miArgs 4; / 4 / 0"
 
 #  ⚑ jitHoistT -- SEQ 390 R0 (b) (Tony, 2026-10-21): A `:x a b` SCOPE HOIST CRASHES THE JITTER'S BUILD -- aCTionBlocK
 #  (ruleActions.rtn:67) reads result = 0x1 inside jitBuildFunction's walk. Pinned at 139 under a 10 s alarm, BORN RED
@@ -10843,6 +10855,42 @@ _ofeq "emptyStaysT ES-2 the same eight lines in an old-road body" "$(_esB OLDBOD
 _ofeq "emptyStaysT ES-3 the same eight in a newRoad body, and a newRoad action handing back a new empty field" "$(_esB NEWBODY COMPILED)" "none 0 esNone|query 0 result|num 2 9|nothing 2 esTwo|empty 0 esNone|chati found 2|chati lost 0|cnt result|made 0 esFresh|"
 _ofeq "emptyStaysT ES-4 compiled: = an empty field empties the list, = 9 and = nothing leave it, the new empty field empties it (vacuity: the four bodies built)" "$(_esB COMPILED END | tr '|' '\n' | grep -v '^=== \|^empty' | tr '\n' '|') $(grep -c '^=== jitter: esN[1348] built 1' "$T/es.e")" "none 0 esNone|num 2 9|nothing 2 esTwo|made 0 esFresh| 4"
 _ofeq "emptyStaysT ES-5 (CONTEXT, not intended) a compiled action's return of an empty field hands back the count 0, so the receiver keeps its members and reads 0: from a compiled body / from the top level" "$(_esB COMPILED END | tr '|' '\n' | grep '^empty' | tr '\n' '|')" "empty 2 0|emptytop 2 0|"
+#  listOperandsT SEQ 912-913 (Tony's rulings of 2026-12-19 10:08 and 10:31; Clay's GO 2 and GO 2a): THE OPERANDS OF +% AND +/ IN ONE STATEMENT, new road.
+#  Under an operator marked eachOperand (incant/setup) two operands side by side are a break (kantGrammar's walk, sideBySideBreaks, splitClose) and a comma is
+#  the same break written out (a rule of XPRESs, MORe; print's `,` shortcut untouched): one ordinary instruct per operand, chained to the left, so the target is
+#  read once and the statement hands back the target. No hidden unwrap. Compiled, a chained +% or +/ runs interpreted (jitWalkEligible, chainHandedOver). The old
+#  road is left as it reads (LO-11, context). H7 (run SEQ 913, the fixes committed first, one out at a time, this fixture read): with eachOperand off both
+#  Operators entries only the separate lines and the old road still read (14 bodies refused by name, the comma among the refusals); with chainHandedOver out
+#  the run ends at exit 139 in COMPILED after the separate lines, no sentinel.
+run2 listOperandsT "$T/lop.o" "$T/lop.e"; check "listOperandsT runs to its end, its refusals noted" 4 $?
+sentinel "listOperandsT sentinel" "$T/lop.e" "LISTOPERANDST SENTINEL"
+_lopB () { sed -n "/^LO $1 *\$/,/^LO $2 *\$/p" "$T/lop.e" | sed '1d;$d' | sed -n 's/^LO  *//p' | sed 's/ *$//' | tr '\n' '|'; }
+_lopR () { sed -n "/^LO $1 *\$/,/^LO $2 *\$/p" "$T/lop.e" | grep -c "$3"; }
+_lopFive="rec has 5|7|at|0|3|body|"
+_ofeq "listOperandsT LO-1 the five separate lines (Chati's customer: q = terms / at / i = 0 / n = size / key = name)" "$(_lopB SEP NL)" "$_lopFive"
+_ofeq "listOperandsT LO-2 the newline form, one statement, no comma: the same record" "$(_lopB NL COMMA)" "$_lopFive"
+_ofeq "listOperandsT LO-3 the comma form, one statement: the same record" "$(_lopB COMMA PLAIN)" "$_lopFive"
+_ofeq "listOperandsT LO-4 plain names side by side under +%, then +/ with side by side and a comma mixed" "$(_lopB PLAIN MEMBER)$(_lopB MEMBER ONCE)" "rec has 3|q|at|i|rec has 3|q|at|i|"
+_ofeq "listOperandsT LO-5 the target is read once (a counting subscript: reads, then the attributes of the first, second and third box), side by side / commas" "$(_lopB ONCE BACK)" "once 1 3 0 0|onceC 1 3 0 0|"
+_ofeq "listOperandsT LO-6 the statement hands back its target (return *r +% q at; the caller reads the record)" "$(_lopB BACK EXPR)" "rec has 2|q|at|"
+_ofeq "listOperandsT LO-6b (the limit as built, accepted) x := r +% a b; refuses by name: the split is the statement's outermost operator only" "$(_lopR BACK EXPR 'REFUSED +% -- a list of adjacent operands is not built on the new road yet')/$(_lopR BACK EXPR 'ran on')" "1/0"
+_ofeq "listOperandsT LO-7 an operand that is an expression: n = size + 1 / key = name / , m = size * 2" "$(_lopB EXPR HOLDSEP)" "rec has 3|4|body|6|"
+_ofeq "listOperandsT LO-8 the holder: h, *h in one statement reads as on two lines (no hidden unwrap): two lines / one statement" "$(_lopB HOLDSEP HOLD)/$(_lopB HOLD REFUSE)" "rec has 2|loHeld|5|/rec has 2|loHeld|5|"
+_ofeq "listOperandsT LO-9 refused by name, and none of the three bodies runs: an unmarked operator (x = a b) / a comma with no marked operator / side by side after a comma / bodies that ran" "$(_lopR REFUSE TOP 'REFUSED = -- a list of adjacent operands is not built on the new road yet')/$(_lopR REFUSE TOP 'REFUSED , -- a comma separates the operands of an operator that takes each of them')/$(_lopR REFUSE TOP 'REFUSED , -- after a comma each operand takes its own comma')/$(_lopR REFUSE TOP 'ran on')" "1/1/1/0"
+_ofeq "listOperandsT LO-10 the new road's top level (FILe): side by side and a comma" "$(_lopB TOP OLD)" "rec has 3|7|at|0|"
+_ofeq "listOperandsT LO-11 (CONTEXT, the old road as it reads, on the silent ones' list) q = v at keeps one attribute with no value / plain names take the list arm" "$(_lopB OLD COMPILED)" "rec has 1|q|rec has 3|q|at|i|"
+_ofeq "listOperandsT LO-12 compiled = interpreted: the separate lines, the newline form, the comma form, the expression operands (each chained statement runs interpreted)" "$(_lopB COMPILED END)" "${_lopFive}${_lopFive}${_lopFive}rec has 3|4|body|6|"
+#  indentContT SEQ 913 (Tony, 2026-12-19 10:34; Clay's GO 2a, the indent case, the cure taken): IN A BODY A STATEMENT MAY GO ON OVER LINES OF ANY INDENT.
+#  checkSkip (GroupRules.twk, continuedLine): a line that follows one whose statement has not ended (no ; { or } before the break, and not the word else or do)
+#  opens no block, closes none and sets no level. Before, a continuation at another indent was wrapped in { } in the middle of the statement and the body did
+#  nothing, silently, at exit 0 (or failed to parse). A piece that opens with a block's word (if else while for do define) or trails a for (members
+#  attributes) is never continued: the first cut read only the last character and turned 73 fleet rows red. Rows 6 to 9 are the controls. H7 (run SEQ 913,
+#  the fix committed first): with continued never set, rows 1, 3, 4, 5, 6 and 10 are missing or their bodies fail to parse, on both roads, exit 4.
+run2 indentContT "$T/icn.o" "$T/icn.e"; check "indentContT runs, no refusal" 0 $?
+sentinel "indentContT sentinel" "$T/icn.e" "INDENTCONTT SENTINEL"
+_icnB () { sed -n "/^IC $1 *\$/,/^IC $2 *\$/p" "$T/icn.e" | sed '1d;$d' | sed -n 's/^IC \([0-9][0-9]*\) .* \([0-9][0-9]*\) *$/\1=\2/p' | tr '\n' ' '; }
+_ofeq "indentContT IC-1 an old-road body: 1 dedent after a continuation, 2 same indent, 3 continuation deeper, 4 shallower, 5 two continuation lines; controls 6 an indent block with a continuation inside, 7 else alone on its line, 8 do alone on its line, 9 a comment before a block" "$(_icnB OLD NEW)" "1=5 2=5 3=5 4=5 5=9 6=11 7=22 8=6 9=6 "
+_ofeq "indentContT IC-2 the same nine in a newRoad body, and 10 the newline list indented under its statement (3 attributes)" "$(_icnB NEW END)" "1=5 2=5 3=5 4=5 5=9 6=11 7=22 8=6 9=6 10=3 "
 #  refusedLoopT SEQ 908 (fixit refusedLoopSpins, retired here by mapping: rsBare is whileBare, rsCompare whileCompared, rsControl control, its sentinel the
 #  sentinel; Clay's GO 1 (b) of 2026-12-18 11:40): A REFUSAL INSIDE A LOOP ENDS IT. Run under an alarm: uncured, the first shape never returns. H7 (run
 #  SEQ 908, the fix committed first, this fixture alone under the alarm): with loopCondition's line out, exit 142 after "RL shape whileBare", one turn, one
@@ -11889,9 +11937,14 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  newRoadAfterParserStart, and BN-4 is banked red for it); nm.e is newRoadMarkT's (nmBad, twice, refused on purpose: its own rows read it);
 #  wu.e is warmupT's (wuBadFor, once, refused on purpose: WU-2 reads it; SEQ 818); tt.e is takesTwoT's (five, refused on purpose: its own rows read them; SEQ 844).
 #  THE FLIP (SEQ 889, 2026-12-15): baseN.err's setFrame, twice, LEFT the bank (10 lines to 9): with kgPassTwo on setFrame builds after parser(Start).
+#  lop.e is listOperandsT's (four, refused on purpose: LO-6b and LO-9 read them; SEQ 913).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
 _nrBank='dbo.e dbGoodN 1
 dbo.e dbInN 1
+lop.e loAfter 1
+lop.e loInner 1
+lop.e loNoOp 1
+lop.e loUnmarked 1
 nm.e nmBad 2
 tt.e ttN1 1
 tt.e ttN2 1
