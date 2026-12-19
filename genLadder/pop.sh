@@ -9190,8 +9190,10 @@ kindRow "termCountT jitted: TCR / TCC lines = the plain run's (born red SEQ 396:
 #  that the jitted run's refusals be the plain run's, and they were. With kgPassTwo on and the old whole-program `jitter;` ahead of utilities, PASS
 #  TWO DOES NOT BUILD: 22 of the 23 bodies fail and stay on pass one, and the jitted run says so in refusals the plain run does not have. They
 #  are pinned by name and count; nothing else may differ. Intended: no extra refusals (the row as it was). The old JIT is the retiring path.
-#  RE-PINNED AS READ 2026-12-19 (SEQ 913, the list operands): with XPRESs's and EXPRESSIOn's bodies changed, 4 bodies fail pass two under the old jitter where 22 did,
-#  and the compiled run then refuses elsewhere (kgInst 91). Why fewer fail is not read. Still not intended; the plain run and every value row are unmoved.
+#  RE-PINNED AS READ 2026-12-19 (SEQ 913, the list operands): with XPRESs's and EXPRESSIOn's bodies changed, 7 bodies fail pass two under the old jitter where 22 did
+#  (4 CodE lines), and the compiled run refuses elsewhere (kgInst 91). WHY, read at seal 625: not the list lines building. XPRESs's own body changed, so the
+#  old jitter's compiled XPRESs no longer runs off its end (22 times with trunk's grammar on the same binary); pass two gets further and fails deeper. The
+#  fault is fixit jitterFirstStopsPassTwo's. Still not intended; the plain run and every value row are unmoved.
 grep '^REFUSED' "$T/tc.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tc.rf"; grep '^REFUSED' "$T/tcJ.e" | sed 's/ \[line [0-9]*\]//' | sort > "$T/tcJ.rf"
 _tcX="$(diff "$T/tc.rf" "$T/tcJ.rf")"
 _ofeq "termCountT jitted, PINNED AS READ (intended: none, 0 CodE lines): refusals the plain run does not have, by name and count / CodE parse failed lines / refusals only the plain run has" "$(printf '%s\n' "$_tcX" | sed -n 's/^> REFUSED \([A-Za-z]*\) -- .*/\1/p' | LC_ALL=C sort | uniq -c | awk '{printf "%s %s;", $2, $1}') / $(grep -c '^ERROR processCode: CodE parse failed' "$T/tcJ.e") / $(printf '%s\n' "$_tcX" | grep -c '^<')" "BLOCk 1;BlocK 5;If 5;SCOPEXp 2;SHORTCUt 2;STARt 1;WHILe 2;XPRESs 1;kgBindAction 1;kgBindAll 1;kgBindOne 1;kgInst 91;makePrint 1;miArgs 4; / 4 / 0"
