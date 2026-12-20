@@ -1,3 +1,4 @@
+# RE-BANKED 2026-12-20 at seal 628 (SEQ 921, bought: jitter-newroad-callee): 60 less oldCallsNewT's row, born red at SEQ 345 and green now that a new-road callee's statement is handed to run time = 59.
 # SEAL 625, 2026-12-19 (SEQ 912-913, bought: list-operands): the same 60 by name and text; nothing re-banked. The rows that moved in the stroke were re-pinned by sentence in pop.sh and read green.
 # RE-BANKED 2026-12-18 at seal 622 (SEQ 907, bought: setflag-name): 62 less setFlagTopT's two born-red rows (SFT-1 and its dumpContents row) = 60. A :. takes its flag by name, so the top-level set lands (fixit setFlagTopLevel retired).
 # RE-BANKED 2026-12-15 on branch kg-flip (SEQ 889, THE FLIP, not bought; Tony's ruling b of 10:19): 63 less baselineTestsNew BN-4 = 62. With kgPassTwo on by default BN-4 agrees; its cause is hidden, not cured (fixit newRoadAfterParserStart stays open, narrowed).
@@ -36,7 +37,6 @@ FAIL  kindZeroT r = 0.0; r = 7: value kind exit, interpreted | testing() | jitte
 FAIL  newJitIfUnsetT a copy of an unwritten local, both roads, compiled (SEQ 526: past the mark's reach) born red (SEQ 345): today [UC new 0 |UC old 0 |], intended [UC new uc |UC old ud |]
 FAIL  newJitIfUnsetT arithmetic on an unwritten local, both roads, compiled (SEQ 526: past the mark's reach) born red (SEQ 345): today [UA new 1 |UA old 1 |], intended []
 FAIL  newReturnKindT RS under jitter;: past the channel's reach, a self-call reads the i32 born red (SEQ 345): today [RS 1 |RS 1 |], intended [RS s |RS 1.5 |]
-FAIL  oldCallsNewT under jitter; = plain (value, exit, sentinel) born red (SEQ 345): today [ x139 s0], intended [OC 9  x0 s1]
 FAIL  oneTest baseline
 FAIL  parseClass.target (setParse classification)
 FAIL  percentJitT = carries under the JIT born red (SEQ 345): today [PJ = copy 0 value 50], intended [PJ = copy 1 value 50]
