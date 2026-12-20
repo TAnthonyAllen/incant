@@ -1,0 +1,124 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(NoWriteCaseT);
+define
+    nwX=10;
+    nwG nwA=1 nwB=2 nwC=3;
+    nwF;
+    it1;
+    nwO1 code={ nwX.taG = "zz"; cerr "NW ran on":; };
+    nwO2 code={ nwX.listLengtH = 9; cerr "NW ran on":; };
+    nwO3 code={ nwX.nexT = 9; cerr "NW ran on":; };
+    nwO4 code={ nwX.prioR = 9; cerr "NW ran on":; };
+    nwO5 code={ nwX.parenT = 9; cerr "NW ran on":; };
+    nwN1 newRoad code={ nwX.taG = "zz"; cerr "NW ran on":; };
+    nwN2 newRoad code={ nwX.listLengtH = 9; cerr "NW ran on":; };
+    nwN3 newRoad code={ nwX.nexT = 9; cerr "NW ran on":; };
+    nwN4 newRoad code={ nwX.prioR = 9; cerr "NW ran on":; };
+    nwN5 newRoad code={ nwX.parenT = 9; cerr "NW ran on":; };
+    nwOldPlus code={ nwX.nexT += 1; cerr "NW ran on":; };
+    nwNewPlus newRoad code={ nwX.nexT += 1; cerr "NW ran on":; };
+    nwOldStep code={ ++nwX.nexT; cerr "NW ran on":; };
+    nwNewStep newRoad code={ ++nwX.nexT; cerr "NW ran on":; };
+    nwOldFlag code={ nwF.noPrinT = 1; nwV = nwF.noPrinT; cerr "NW flag" nwV:; nwF.noPrinT = 0; };
+    nwNewFlag newRoad code={ nwF.noPrinT = 1; nwV = nwF.noPrinT; cerr "NW flag" nwV:; nwF.noPrinT = 0; };
+    nwOldFirst code={ nwG.firsT = 7; cerr "NW first" nwG.nwA:; };
+    nwNewFirst newRoad code={ nwG.firsT = 8; cerr "NW first" nwG.nwA:; };
+    nwOldNear code={ nwG.nwB.prioR = 5; nwG.nwB.nexT = 6; cerr "NW near" nwG.nwA nwG.nwC:; };
+    nwNewNear newRoad code={ nwG.nwB.prioR = 4; nwG.nwB.nexT = 3; cerr "NW near" nwG.nwA nwG.nwC:; };
+    nwNumbers code={
+        nwP := GroupFields["nexT"];
+        nwQ := GroupFields["prioR"];
+        nwR := GroupFields["parenT"];
+        nwS := GroupFields["taG"];
+        v1 = 0 + *nwP;
+        v2 = 0 + *nwQ;
+        v3 = 0 + *nwR;
+        v4 = 0 + *nwS;
+        cerr "NW UNTOUCHED" v1 v2 v3 v4 nwX nwX.taG nwX.listLengtH:;
+        };
+    ;
+search NoWriteCaseT Utilities UnitTests KantJitter;
+cerr "NW OLDTOP":;
+nwX.taG = "zz";
+nwX.listLengtH = 9;
+nwX.nexT = 9;
+nwX.prioR = 9;
+nwX.parenT = 9;
+cerr "NW OLDBODY":;
+nwO1();
+nwO2();
+nwO3();
+nwO4();
+nwO5();
+cerr "NW NEWBODY":;
+nwN1();
+nwN2();
+nwN3();
+nwN4();
+nwN5();
+cerr "NW NEWTOP":;
+it1 = FILe("nwX.taG = \"zz\";");
+it1 = FILe("nwX.listLengtH = 9;");
+it1 = FILe("nwX.nexT = 9;");
+it1 = FILe("nwX.prioR = 9;");
+it1 = FILe("nwX.parenT = 9;");
+cerr "NW COMPILED":;
+kwCompile(nwN1);
+kwCompile(nwN2);
+kwCompile(nwN3);
+kwCompile(nwN4);
+kwCompile(nwN5);
+nwN1();
+nwN2();
+nwN3();
+nwN4();
+nwN5();
+cerr "NW SIBLINGS":;
+nwOldPlus();
+nwNewPlus();
+nwOldStep();
+nwNewStep();
+cerr "NW CHECK":;
+nwNumbers();
+cerr "NW LAWFUL":;
+nwOldFlag();
+nwNewFlag();
+nwOldFirst();
+nwNewFirst();
+nwOldNear();
+nwNewNear();
+cerr "NW END":;
+cerr "NOWRITECASET SENTINEL":;
+stop();
+
+noWriteCaseT -- A WRITE TO AN ACCESSOR THAT CAN ONLY BE READ REFUSES BY NAME (the silent ones, ruling 2; Tony, 2026-12-17; Clay's
+GO 2 of 2026-12-20 09:05; SEQ 919). x.taG = "zz"; and the other accessors with no write case said "has no write case" on stderr and
+the run exited 0. Now: REFUSED x -- x.taG can only be read, so there is nothing for = to write. The field is named first, then the
+accessor. The seat is accessorWriteValue (Instruct.rtn), which both roads and compiled code reach; refuseReadOnly says the line.
+
+With it, x.nexT = 9; x.prioR = 9; x.parenT = 9; on a field named directly. They said nothing, and they did not write nowhere: the
+field sits in the statement as a copy, so its nexT is the accessor's own entry (nexT's number, 401, became 9 for the rest of the
+run and every later .nexT misread), its prioR is the dot operator's entry, its parenT the statement. isOwnPart (GroupActions.rtn)
+knows the three by what the dot handed back, and refuseNoPart, asked where an operator is handed its operand, refuses a write or
+a step there. A negate only reads and is left as it reads.
+
+The five lines, in five places: the old road's top level, an old-road body, a newRoad body, the new road's top level (FILe), the
+newRoad bodies again once compiled. pop.sh wants the same five lines in each. One action per line: a refusal ends its action.
+
+SIBLINGS: += and ++ on x.nexT refuse the same way. CHECK: the accessors' numbers, nwX, its tag and its length are as they were.
+LAWFUL is the control: a flag is written and read back; firsT writes the first member; prioR and nexT of a field reached through
+its parent (nwG.nwB) write the real neighbours.
+
+Not judged here: what x.nexT, x.prioR and x.parenT READ on a field named directly (the same parts of the statement), x.registrY = 9;
+isLisT and byReF.

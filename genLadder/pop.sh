@@ -2919,9 +2919,10 @@ done
 #  it 1, opAssign hands it v when its target is opDot's copy (marked isAccessorProduct).
 #  FS-1/FS-2 are 7-then-0 on lastIndent (the dispatch's processingCodE cannot be driven:
 #  setting it stops aCTionXpress running expressions -- see the fixture). FS-4 clears what
-#  FS-3 set; FS-5/FS-6 are its non-zero sibling. FS-7: no write case, refused by name.
+#  FS-3 set; FS-5/FS-6 are its non-zero sibling. FS-7: no write case, a refusal by name (SEQ 919).
 #  H7: opAssign's accessorWrite line removed -> FS-1, FS-4, FS-6 red.
-run1 fieldSetT "$T/fst"; check "fieldSetT runs" 0 $?
+#  RE-PINNED 2026-12-20 (SEQ 919, the silent ones, ruling 2): exit 0 -> 4 and FS-7's line: a write to taG, which can only be read, is a refusal now.
+run1 fieldSetT "$T/fst"; check "fieldSetT runs, FS-7's refusal in it" 4 $?
 sentinel "fieldSetT sentinel (no truncation)" "$T/fst" "FIELDSET SENTINEL"
 for _j in "FS-1 lastIndenT = 7       ->  7" \
           "FS-2 lastIndenT = 0       ->  0" \
@@ -2930,7 +2931,7 @@ for _j in "FS-1 lastIndenT = 7       ->  7" \
           "FS-5 fsW noPrinT before   ->  0" \
           "FS-6 noPrinT = 1 sets     ->  1" \
           "FS-7 taG = zz, read back  ->  fsX" \
-          "opAssign: \`.taG\` has no write case -- the field is unchanged"; do
+          "REFUSED fsX -- fsX.taG can only be read, so there is nothing for = to write"; do
     if grep -qF "$_j" "$T/fst"; then
         echo "  ok    fieldSetT ${_j} -- PINNED BY VALUE"; green=$((green+1))
     else
@@ -8432,7 +8433,8 @@ done
 #  runAccFold's copy-out node acRun (14), not tempField -- runAccAssign never runs and R1's identity cannot see it. Not fixed.
 kindRow "valueTargetT VT-8 a + b += 1 does NOT refuse (REPORT pin: += lands on the fold's acRun)" "$(awk -v w='REFUSED' '/^VT-8 / {print (index(prev,w)==1)} {prev=$0}' "$T/vtt")" "0"
 kindRow "valueTargetT VT-8 a + b += 1 leaves a, b" "$(grep '^VT-8 ' "$T/vtt" | awk '{print $(NF-2), $NF}')" "10 4"
-kindRow "valueTargetT REFUSED lines, the whole fixture (VT-1..7; VT-8 and the controls add none)" "$(grep -c '^REFUSED' "$T/vtt")" "7"
+#  RE-PINNED 2026-12-20 (SEQ 919, the silent ones, ruling 2) 7 -> 8: VK-3's a.datA = 1 writes an accessor that can only be read, a refusal now; a and its kind stay as VK-3 pins them.
+kindRow "valueTargetT REFUSED lines, the whole fixture (VT-1..7 and VK-3's read-only write; VT-8 and the other controls add none)" "$(grep -c '^REFUSED' "$T/vtt")" "8"
 kindRow "valueTargetT VK-1 a += 3" "$(grep '^VK-1 ' "$T/vtt" | awk '{print $NF}')" "13"
 kindRow "valueTargetT VK-2 a = -a" "$(grep '^VK-2 ' "$T/vtt" | awk '{print $NF}')" "-10"
 kindRow "valueTargetT VK-3 a.datA = 1 leaves a, kind" "$(grep '^VK-3 ' "$T/vtt" | awk '{print $(NF-2), $NF}')" "10 5"
@@ -10922,6 +10924,20 @@ _ofeq "partNotThereT PN-3 nothing was written by the forty-five (pnX, pnY, pnZ, 
 _ofeq "partNotThereT PN-4 a holder asked for a part its held field has is told the star, old road and new (fixit starlessHeldWriteCrash) / *o.w lands, *o.noSuch names the starred holder" "$(_pnR HELD TEXT)" "pnW -- pnO has no part named pnW, so there is nothing for = to write; pnO holds pnPair, which has one: spell it *pnO.pnW|pnW -- pnO has no part named pnW, so there is nothing for = to write; pnO holds pnPair, which has one: spell it *pnO.pnW|PN star wrote 5|noSuch -- *pnO has no part named noSuch, so there is nothing for = to write|PN star wrote 5|noSuch -- *pnO has no part named noSuch, so there is nothing for = to write|"
 _ofeq "partNotThereT PN-5 a.text = \"9.5\" in a body, old road and new (fixit newRoadTextAssignCrash) / two dots name the field asked" "$(_pnR TEXT DEEP)/$(_pnR DEEP CALL)" "text -- pnA has no part named text, so there is nothing for = to write|text -- pnA has no part named text, so there is nothing for = to write|/noSuch -- pnY has no part named noSuch, so there is nothing for = to write|noSuch -- pnY has no part named noSuch, so there is nothing for = to write|"
 _ofeq "partNotThereT PN-6 a negate of a call that hands back nothing has no part to name: the short words, old road and new" "$(_pnR CALL END)" "- -- Operator - -- an operand that is nothing|- -- Operator - -- an operand that is nothing|"
+#  noWriteCaseT SEQ 919 (the silent ones, ruling 2; Tony, 2026-12-17; Clay's GO 2 of 2026-12-20 09:05): A WRITE TO AN ACCESSOR THAT CAN ONLY BE READ REFUSES
+#  BY NAME, the field first, where it said "has no write case" on stderr and the run exited 0 (refuseReadOnly, from accessorWriteValue). With it the three
+#  navigation writes on a field named directly, x.nexT = 9; x.prioR = 9; x.parenT = 9; which said nothing: the field sits in the statement as a copy, so
+#  the write landed on the accessor's own entry (nexT's number became 9 for the rest of the run), on the dot operator, or on the statement (isOwnPart, asked
+#  by refuseNoPart). H7 (run SEQ 919, the fix committed first): in its sentence in the commit.
+run2 noWriteCaseT "$T/nw.o" "$T/nw.e"; check "noWriteCaseT runs, refusals in it" 4 $?
+sentinel "noWriteCaseT sentinel" "$T/nw.e" "NOWRITECASET SENTINEL"
+_nwB () { sed -n "/^NW $1 *\$/,/^NW $2/p" "$T/nw.e" | sed '1d;$d; s/ \[line.*//; s/ *$//'; }
+_nwB OLDTOP OLDBODY > "$T/nw.1"; _nwB OLDBODY NEWBODY > "$T/nw.2"; _nwB NEWBODY NEWTOP > "$T/nw.3"; _nwB NEWTOP COMPILED > "$T/nw.4"; _nwB COMPILED SIBLINGS | grep -v '^=== compileIR' > "$T/nw.5"
+_ofeq "noWriteCaseT NW-1 at the old road's top level two read-only accessors and the three navigation writes refuse by name, the field first" "$(sed 's/^REFUSED //' "$T/nw.1" | tr '\n' '|')" "nwX -- nwX.taG can only be read, so there is nothing for = to write|nwX -- nwX.listLengtH can only be read, so there is nothing for = to write|nwX -- nwX.nexT reaches no field here, so there is nothing for = to write|nwX -- nwX.prioR reaches no field here, so there is nothing for = to write|nwX -- nwX.parenT reaches no field here, so there is nothing for = to write|"
+_ofeq "noWriteCaseT NW-2 the same five lines, and no body ran on: an old-road body / a newRoad body / the new road's top level / compiled (vacuity: 5 lines, 5 compiles)" "$(for _k in 2 3 4 5; do cmp -s "$T/nw.1" "$T/nw.$_k" && printf 'same ' || printf 'differs '; done)$(wc -l < "$T/nw.1" | tr -d ' ') $(_nwB COMPILED SIBLINGS | grep -c '^=== compileIR: kw_nwN[1-5] COMPILED')" "same same same same 5 5"
+_ofeq "noWriteCaseT NW-3 += and ++ on x.nexT refuse the same way, old road and new" "$(_nwB SIBLINGS CHECK | sed 's/^REFUSED //' | tr '\n' '|')" "nwX -- nwX.nexT reaches no field here, so there is nothing for += to write|nwX -- nwX.nexT reaches no field here, so there is nothing for += to write|nwX -- nwX.nexT reaches no field here, so there is nothing for ++ to step|nwX -- nwX.nexT reaches no field here, so there is nothing for ++ to step|"
+_ofeq "noWriteCaseT NW-4 nothing was written by the twenty-nine: the numbers of nexT prioR parenT taG, then nwX, its tag, its length" "$(sed -n 's/^NW UNTOUCHED *//p' "$T/nw.e" | sed 's/ *$//')" "401 402 2 1 10 nwX 0"
+_ofeq "noWriteCaseT NW-5 the lawful writes land, old road then new: a flag / firsT / prioR and nexT of a field reached through its parent" "$(_nwB LAWFUL END | tr '\n' '|')" "NW flag 1|NW flag 1|NW first 7|NW first 8|NW near 5 6|NW near 4 3|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?
