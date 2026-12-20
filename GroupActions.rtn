@@ -1203,6 +1203,8 @@ extern int isOwnPart(GroupItem value,GroupItem asked)
     -%
     GroupItem *lop = asked ? asked->get(1) : 0, *base = asked ? asked->get(2) : 0, *part = asked ? asked->get(3) : 0;
     if ( !value || !lop || !base || !part || (void*)lop->groupBody->gOp != (void*)&opDot ) return 0;
+    // ranAsADot only a dot that RAN counts: a local that merely holds a dot's three parts (kantJitter steps such cursors with ++) is a field like any other
+    if ( (void*)asked->groupBody->gMethod != (void*)&runOP && (void*)asked->groupBody->gMethod != (void*)&testOP ) return 0;
     if ( part->groupBody->registry != GroupControl::groupController->groupRules->groupFields ) return 0;
     // slotParent the new road hands this seat a copy of the instruct, so the instruct itself is known as its slot's parent
     return value == asked || value == base->parent || value == lop || value == part;
