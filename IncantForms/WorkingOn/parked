@@ -52,6 +52,18 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+RULED, PARKED FOR ITS ORDER (fixit kantRefusalExitsZero; Clod's count, SEQ 925): EVERY REFUSAL EXITS 4 AND READS
+   THE SAME. TONY, 2026-12-20 16:21, to "every REFUSING line, in kant or in the engine, ends the run at exit 4,
+   including the ones that draw on": "yes and refuse lines should have the same pattern."
+   SO: (1) the 69 runs (22 fixtures) whose refusal is written in kant, and the 21 runs (10 fixtures, 34 source
+   lines) whose refusal is the engine's drawing and window code, end at exit 4; a line that refuses a value and
+   draws on ("drawn left", "the cards show their first") counts. (2) ONE PATTERN for every refusal line, the
+   engine's: REFUSED <field> -- <why>, the field first (Tony, 2026-12-10). Utilities' fifty "<action>: REFUSING
+   <field> -- ..." lines and the engine's 34 are respelled to it, so the door (opCerr) hears them with no new case.
+   CLAY'S NOTES FOR THE ORDER: where the action's name goes in the one pattern (after the why?) is Clod's to
+   propose; the respell moves every row that pins a refusal's TEXT, not only its exit, so count those first and
+   re-pin by one rule; two strokes if the count says so (the exit, then the wording). A try-and-buy. Not a go.
+
 DOCKETED, a kant gap filler, read-only first (Tony, 2026-12-20 16:16): A WORD IS READ WHOLE, SO followedBy IS NOT
    NEEDED. TONY: "What I would like is for followedBy to be not needed. is Rule should never be read as isRule and
    vice versa. That probably can be built into our NamE rule." Not ruled.
@@ -278,6 +290,30 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        (one slot, one meaning); the cure, later: a mark of their own. Then step 1 (the respells, A, B, C) is a
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
+
+HANDOFF, Clay to Clay, 2026-12-20 16:24, at the afternoon shutdown (forms). READ CLOD'S SEAL 629 FIRST (the 10:03 note below is read and done).
+   THIS AFTERNOON: bought pour-members (SEQ 924, seal 629). RULED 15:33/15:35: A POUR WORKS ON MEMBERS ONLY; the reader
+   (delimitedData's keepCell, +% to +/) makes a record's cells members; ruling (i) of 15:25 (a pour walks attributes)
+   WITHDRAWN. Ruling (ii) stands and is built: a pour follows ONE holder, a second refuses by name.
+   NEXT FORMS ORDER: (b) stroke 2, the list form onto the pour (parked above: Clod respells Chati's four drivers,
+   checks names for clashes). It wants a short DESIGN TURN FIRST: where the zero text lives (design book chapter 2,
+   "format is a style with no name"; Clod's recon says typeset's {each}, told by the row).
+   NEXT KANT, ruled today and parked above: every refusal exits 4 and reads the same (kantRefusalExitsZero).
+   Still not ruled: bodyParseFailExitsZero (5 runs; Clay's lean yes). Left of the silent ones: the late kgPassTwo.
+   THE BAR WAS TRIMMED (Tony's order): the whole of it is Dropbox/data/theBar-round4-2026-12-20; the live matter is
+   in docs/designBook.md (eleven chapters, 360 of 400 lines), each entry pointing at round 4. theBar now holds two
+   Clay entries: what is on the table (Haps's five questions of 12-20), and two chapter 3 questions for Clod
+   (chainSpans of an if and a for; are operators' method names fit to show) and one for Chati.
+   DOCKETED TODAY, all in Instructions parked above, none a go: the one-road census; word names for the odd
+   operators (Tony's lean: the names become the preferred spelling, applied in the shape pass); a word is read
+   whole so followedBy is not needed (Tony: a recon worth fitting in, not immediately); a naming clash makes kant
+   complain, no respell. Clod owes each its DOCKETED line in Topics/kant (which is also one line over budget).
+   OWED TO THE BOOK at the next design turn: chapter 2 gains Clod's print-and-pour paragraph (docs/pourRecordsRecon.md,
+   last section: one maker of text for both) and "a pour works on members: attributes are dress, members are
+   data" (also chapter 8); chapter 4 gains what a kant action cannot do when it refuses (no line number, cannot
+   end the statement); chapter 5 gains "an AI is better off with the word than the symbol; the Skill teaches the
+   names; a near miss must refuse with the nearest real name".
+   HOW TONY WANTS DESIGN: in the waits on Clod, without the "not helping the work in flight" flag; the book's rules.
 
 HANDOFF, Clay to Clay, 2026-12-20 10:03, at the morning shutdown (kant). READ CLOD'S SEAL FIRST (the 12-17 notes below are read and done).
    THIS MORNING: Tony bought no-write-case (GO 2, SEQ 919: a write to a read-only accessor refuses by name, exit 4;
