@@ -363,6 +363,18 @@
   ok    clickKeysT IN THE LOOP, after the script's end, where a physical click runs (GO 1b): the show was deferred; two clicks by point, plain then shift, each fires and sorts; the window closes and the loop ends = [1 / window loop: started, 1 open, 0 shown, 3;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 0 0 0;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 1 0 0;window closed: listExample;window loop: ended, 0 open]
   ok    clickKeysT CONTROL, the keys not handed on (WINDOW_CLICK_NOKEYS=1): exit / sentinel; every action sees what the three held (0 0 0, then 7 8 9) and no click sorts descending but the last three, on 7 = [0 1 / 000 000 000 000 000 000 000 000 000 000 789 789 789 / Name: Alpha Bravo Charlie Delta; Name: Alpha Bravo Charlie Delta; Artist: Delta Charlie Alpha Bravo; Artist: Delta Charlie Alpha Bravo; Genre: Bravo Charlie Delta Alpha; Genre: Bravo Charlie Delta Alpha; Plays: Alpha Bravo Delta Charlie; Plays: Alpha Bravo Delta Charlie; Skips: Bravo Alpha Charlie Delta; Skips: Bravo Alpha Charlie Delta; Artist: Bravo Alpha Charlie Delta; Genre: Alpha Delta Charlie Bravo; Genre: Alpha Delta Charlie Bravo]
   ok    clickKeysT THE PLAYLIST AND THE SELECTION (setFrame stroke 3a): a cell of row 3 is outlined after its click and at the next layout; after a sort NOTHING is outlined, because the list form does not pour the records: listRecords builds new display rows at every sort, so the clicked row's record is gone (cells / outlined: fresh, clicked, again, sorted) = [fresh 20 0|clicked 20 1|again 20 1|sorted 20 0|]
+
+-- a pour pours members; the reader's cells are members (pourMembersT).
+  ok    pourMembersT exit / sentinel / refusals said (one, PM-7's) = [0 1 1]
+  ok    pourMembersT PM-1 the reader makes a record's cells MEMBERS, named by their columns: the first record has members, no attributes, three cells = [first record: members 1 attributes 0 cells 3]
+  ok    pourMembersT PM-2 the reader's records poured directly: 3 rows, 9 cells (three wanted columns; one cell is empty and one a zero, and each is still a cell) = [rows 3 cells 9 labels 0]
+  ok    pourMembersT PM-3 PINNED AS READ, by the ruling (a pour works on members only): records that hold their cells as ATTRIBUTES pour their rows with no cells, and nothing is said; on the silent ones' list, not judged = [rows 2 cells 0 labels 0 / 0]
+  ok    pourMembersT PM-4 a record with members AND an attribute pours its members (2 each), not the attribute = [rows 2 cells 4 labels 0]
+  ok    pourMembersT PM-5 a record with no members and no data draws its row with no cells, quietly: zero is an answer = [rows 2 cells 0 labels 0 / 0]
+  ok    pourMembersT PM-6 ONE HOLDER IS FOLLOWED: the body pours a field pointed at the records, the header a field pointed at the column list; both pour = [rows 3 cells 9 labels 3]
+  ok    pourMembersT PM-7 a holder that leads to another holder REFUSES BY NAME, naming both, and nothing is poured (the template row stays as written, as for a pour that holds no registry) = [rows 1 cells 0 labels 0 / 1]
+  ok    pourMembersT PM-8 runQuery finds a member cell (a term finds its child by tag, attribute or member alike): Cher 1, a name not there 0 = [finds 1 / finds 0]
+  ok    pourMembersT PM-9 CHATI'S CASES ON A COPY: sortRecords sorts the member-cell records by Artist (Abba, Beck, Cher) and the list form shows them; a click on the second heading names its column; the source still holds its 3 records = [Delta Charlie Alpha / names Artist / 1 / records 3]
 -- a poured row is known by its record (rowRecordT).
   ok    rowRecordT exit / sentinel / refusals: W-2's one and P-2's one, no other = [0 1 2]
   ok    rowRecordT S-1 B AND C PRINT ALIKE, A CLICK ON C FINDS C: the third row's cell is outlined, the second's is not (record outlined, in the order poured) = [recA 0|recB 0|recC 0|recD 0|recA 0|recB 0|recC 2|recD 0|]
@@ -966,4 +978,4 @@
   ok    popupStallT sentinel
   ok    popupStallT both clicks return = [2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 863 green, see above
+FORMS POP FAILED -- 873 green, see above

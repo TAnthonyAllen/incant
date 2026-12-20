@@ -52,6 +52,17 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DOCKETED, a design gap filler, not ruled (Tony, 2026-12-20 15:53, on Clod's three name clashes at SEQ 924: "we may
+   need to adopt a tag naming convention for commands and form attributes"). THE CLASHES: `tabs` (the reader's set
+   and the tab form's attribute), `column` (the reader's counter and sortRecords' request word), `load` (an engine
+   command; a scratch field named load fired it many thousands of times). Clay's notes: engine fields and accessors
+   already carry a mark in their spelling (taG, datA, noPrinT, lastREF); commands and form attributes (load, show,
+   height, color, tabs) do not. Two roads to weigh, for the design book (chapter 8): a spelling convention, which is
+   a respell of every form and incantation; or kant saying so by name when a define takes a command's or a form
+   attribute's name (cousin of fixit formNamedLikeEngineField and of the local search list). A count first. Not a go.
+   TONY'S LEAN, 15:56: "respelling commands and form attributes would be a lot of work and probably cheaper to have
+   kant complain; we do have registries and search list to help deal". So: kant complains, no respell.
+
 PARKED FOR ITS ORDER, forms (b) STROKE 2: THE LIST FORM ONTO THE POUR (after stroke 1 is bought; sizing in
    docs/pourRecordsRecon.md). RULED BY TONY, 2026-12-20 15:27: "Since stroke 2 is Clod working, he respells what he
    needs to and if there results in a quibble we deal with it." So Clod respells Windows/list and Chati's drivers
