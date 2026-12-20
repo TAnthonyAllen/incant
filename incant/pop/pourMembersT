@@ -1,0 +1,208 @@
+Start();
+windows = 2;
+include(utilities);
+include(styles);
+include(queryFile);
+include("IncantForms/WorkingOn/delimitedData");
+search FORMs cOLOr fONTs sTYLEs DelimitedData Utilities;
+include("IncantForms/Windows/list");
+registry(PourMembersLoad);
+define
+    pmWant
+        Name;
+        Artist;
+        Plays;
+    pmRead;
+    pmLoad File="genLadder/pourMembersData.txt" reader:=tabRows wanted:=pmWant into:=pmRead;
+    ;
+runDelimit(pmLoad);
+register(SortActions);
+define
+    sortRecords newRoad code={
+        :argument source;
+        =:argument column sortDescending;
+        answer := new("result");
+        if source.isGrouP == 0;
+            cerr "REFUSED sortRecords -- expected source:=":;
+            return *answer;
+        if column.datA == 0;
+            cerr "REFUSED sortRecords -- expected column":;
+            return *answer;
+
+        slots := new("slots");
+        missing := new("missing");
+
+        for members row in *source;
+            candidate := *row[column];
+            if candidate.isGrouP == 0;
+                *missing +/ *row;
+                continue;
+            if *candidate.datA == 0;
+                *missing +/ *row;
+                continue;
+
+            *slots +/ new("slot");
+            gap := *slots.lasT;
+
+            // Shift the holders, leaving the records where they are.
+            prior := *gap.prioR;
+            while prior.isGrouP;
+                other := **prior[column];
+                if sortDescending.datA;
+                    if *candidate <= *other; break;
+                else
+                    if *candidate >= *other; break;
+
+                *gap = *prior;
+                gap = prior;
+                prior := *gap.prioR;
+            *gap = row;
+
+        for members slot in slots;
+            *answer +/ **slot;
+        for members unkeyed in missing;
+            *answer +/ *unkeyed;
+        return *answer;
+        };
+    ;
+registry(PourMembersT);
+search reset PourMembersT PourMembersLoad SortActions FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    pmAttr
+        one Name="Delta" Artist="Abba" Plays=3;
+        two Name="Alpha" Artist="Cher" Plays=0;
+    pmBoth
+        one Shade="dark"
+            Name="Delta";
+            Artist="Abba";
+        two Shade="pale"
+            Name="Alpha";
+            Artist="Cher";
+    pmBare
+        one;
+        two;
+    pmShown;
+    pmHeads;
+    pmSecond;
+    pmDirect window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmBody down="*" pour:=pmRead
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmByAttr window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmBody down="*" pour:=pmAttr
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmByBoth window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmBody down="*" pour:=pmBoth
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmByBare window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmBody down="*" pour:=pmBare
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmHeld window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmHead height=30 across="*" pour:=pmHeads
+            pmLabel="{each.taG}" text;
+        pmBody down="*" pour:=pmShown
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmTwice window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        pmBody down="*" pour:=pmSecond
+            pmRow across="*" pour:=each height=30
+                pmCell="{each}" text;
+    pmReq form;
+    pmRows = 0;
+    pmCells = 0;
+    pmLabels = 0;
+    pmWalk code={
+        for grup in argument; members
+            pwT = string $*grup.taG$;
+            if pwT == "pmRow";      pmRows += 1;
+            if pwT == "pmCell";     pmCells += 1;
+            if pwT == "pmLabel";    pmLabels += 1;
+            if *grup.hasMemberS;    pmWalk(*grup);
+        };
+    pmLay code={
+        pmReq.form := argument;
+        pmLaid := setFrame(pmReq);
+        pmRows = 0;
+        pmCells = 0;
+        pmLabels = 0;
+        pmWalk(*pmLaid);
+        cout "PM" argument.taG "rows" pmRows "cells" pmCells "labels" pmLabels:;
+        };
+    pmKinds code={
+        pkR := pmRead.firsT;
+        pkM := *pkR.hasMemberS;
+        pkA := *pkR.hasAttributeS;
+        pkL := *pkR.listLengtH;
+        cout "PM READER first record: members" pkM "attributes" pkA "cells" pkL:;
+        };
+    pmCher isQuery Artist="Cher";
+    pmAsk query:=pmCher source:=pmRead;
+    pmNone isQuery Artist="Nobody";
+    pmAskNone query:=pmNone source:=pmRead;
+    pmFind code={
+        pfHits := runQuery(argument);
+        pfN = *pfHits.listLengtH;
+        cout "PM QUERY" argument.taG "finds" pfN:;
+        };
+    pmUp source:=pmRead column="Artist";
+    pmHeading code={
+        heading = string $argument.pourEntry$;
+        cout "PM CLICK names" heading:;
+        };
+    pmAttach onClick:=pmHeading;
+    pmClickAt form:=listExample px=600 py=28;
+    pmOrder code={
+        for shownRow in listStuff; members
+            titleText := *shownRow[1];
+            cout "PM TRACK" titleText:;
+        };
+    ;
+pmKinds();
+pmLay(pmDirect);
+pmLay(pmByAttr);
+pmLay(pmByBoth);
+pmLay(pmByBare);
+pmFind(pmAsk);
+pmFind(pmAskNone);
+pmShown := pmRead;
+pmHeads := pmWant;
+pmLay(pmHeld);
+pmSecond := pmShown;
+pmLay(pmTwice);
+listExample.listHead +% copyOf(pmAttach.onClick);
+listRecords(sortRecords(pmUp));
+pmOrder();
+show(listExample);
+windowClick(pmClickAt);
+cout "PM SOURCE AFTER records" pmRead.listLengtH:;
+cerr "POURMEMBERS SENTINEL":;
+stop();
+
+pourMembersT -- a pour pours members, and the reader makes a record's cells members (Tony's rulings of
+2026-12-20, 15:25, 15:33 and 15:35; Clay's GO 1 of 15:37; SEQ 924). Rows in genLadder/formsPop.sh.
+
+A POUR WORKS ON MEMBERS ONLY. Attributes say things about a field (its dress); members are what it holds
+(its data). runDelimit (IncantForms/WorkingOn/delimitedData, keepCell) now adds each cell to its record as a
+member, named by its column, where it added an attribute. The data is genLadder/pourMembersData.txt: three
+records, four columns, three wanted, one empty cell, one zero.
+
+pmDirect   the reader's records poured directly: 3 rows, 9 cells.
+pmByAttr   records that still hold their cells as attributes: rows with NO cells, and no word. PINNED AS READ,
+           by the ruling; it is on the silent ones' list, not judged.
+pmByBoth   a record with members AND an attribute (Shade): its members pour, the attribute does not.
+pmByBare   a record with no members and no data: a row, no cells, no word. Zero is an answer.
+pmHeld     ONE HOLDER IS FOLLOWED: the body pours pmShown, pointed at the records; the header pours pmHeads,
+           pointed at the column list. Both pour.
+pmTwice    a holder that leads to another holder is REFUSED BY NAME and nothing is poured.
+The query (a term finds its child by tag, attribute or member alike; Tony, 2026-12-05) finds Cher in the
+member cells, and nothing for a name not there.
+
+CHATI'S CASES, ON A COPY: sortRecords (the frozen copy clickKeysT holds, of 2026-12-19) sorts the member-cell
+records by Artist; the list form (IncantForms/Windows/list, listRecords) shows them; a click on the second
+heading names its column.
+
+THE ORDER OF THIS FILE is Chati's runClickList's: the reader runs BEFORE sortRecords is defined, and DelimitedData
+is off the search list after it, because both name a field `column` (the reader's counter, the sort's request).
