@@ -1,0 +1,42 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(BodyParseFailExitsZero);
+define
+    bpList a b c;
+    bpGood code={ cerr "GOOD body ran (the control, it should)":; };
+    bpBad  code={ cerr "BAD body ran":; for members grup in argument; cerr "BAD saw a member":; };
+    ;
+cerr "ANCHOR bodyParseFailExitsZero -- a body that does not parse; the call does nothing and the run exits 0":;
+bpGood();
+fixBodyParseFailExitsZeroHere = 0;
+bpBad(bpList);
+bpBad(bpList);
+cerr "PIN today: one ERROR processCode line per call on stderr, no BAD line, exit 0. Want: a refusal by name, exit 4":;
+cerr "SENTINEL bodyParseFailExitsZero reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: SHARED
+OWNER: Clod     (Tony's word of 2026-12-19 17:07, through Clay's GO 1 of 17:08)
+
+bodyParseFailExitsZero -- an action whose body does not parse says so in one ERROR line on stderr each time it is called
+("ERROR processCode: bpBad parse failed", where it failed, the line), the call does nothing, the run goes on and exits 0.
+bpBad's body is the new road's loop (`for members x in f;`) in a body not marked newRoad: the spelling that hid
+pourRecordFind's failure for an hour on 2026-12-19 (SEQ 918), read there as "is answers unequal".
+Where: reportCodeFail, GroupActions.rtn, called from processCode's two fail arms. It prints and does not note a refusal,
+so runRefused never hears it and the run's status stays 0 (seals 597 and 602 made a refusal exit 4).
+Not measured: a rule's code body, a body that fails on the new road, compiled.
+
+NEXT: BEST GUESS -- not a recommendation, not ruled (Clay's lean, GO 1): the failed body counts as a refusal, by name,
+  so the run exits 4. Grade: the site is one function and refuse() is at hand; what it would move is measured in the
+  attempt log below. Promoted by Tony's order; killed if the rows that move are ones that rely on the run going on clean.
+  Taken: a refusal naming bpBad, exit 4. Not taken (today): the PIN line, exit 0.
+
+ATTEMPT LOG
+2026-12-20 (SEQ 920, read-only) what a refusal here would move, by census: every run of pop.sh, formsPop.sh and the jit ladder
+  went through a wrapper that kept stderr and the exit status. 2685 runs; 30 carry the ERROR processCode line. 25 of them exit 4
+  already (their exit would not move; a row that counts or prints REFUSED lines in them might). 5 exit 0 and would move to 4:
+  compileInT (2 runs, ciBad), containerT (1, tilGrup), kgOwnT's KO-2 run (1, kO1), and the fixit multiArgLosesBody (not a fleet row).
+  None in formsPop, none in the ladder. Not built: no row was run with the refusal in place, so the 25 are a ceiling, not a count.
