@@ -176,7 +176,18 @@ define
             cerr "setFrame: REFUSING" argument.taG "-- its pour holds no registry; write pour:=aRegistry":;
             return;
         psReg := **poA;
-        psRn = string $**poA.taG$;
+        // oneHolder a pour follows ONE holder to its source (pour:=shown, shown pointed at a result; Tony, 2026-12-20): the one exception to the star law here. A holder that leads to another holder is refused by name, and nothing is poured
+        poHeld = *psReg.isGrouP;
+        if poHeld == 1;
+            poVia = string $*psReg.taG$;
+            poTo := **psReg;
+            psReg := *poTo;
+            poHeld = *psReg.isGrouP;
+            if poHeld == 1;
+                poNext = string $*psReg.taG$;
+                cerr "setFrame: REFUSING" argument.taG "-- its pour follows" poVia "to" poNext "and that is a holder too; a pour follows one holder to its source":;
+                return;
+        psRn = string $*psReg.taG$;
         psOk = 1;
         };
     // pourRepeat argument is the registry: one row a member, made from the template psTpl (pourRows) and told its member before it joins the field

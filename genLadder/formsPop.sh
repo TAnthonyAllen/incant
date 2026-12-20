@@ -1038,6 +1038,28 @@ WINDOW_CLICK_NOKEYS=1 GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_kkF"
 _ofeq "clickKeysT CONTROL, the keys not handed on (WINDOW_CLICK_NOKEYS=1): exit / sentinel; every action sees what the three held (0 0 0, then 7 8 9) and no click sorts descending but the last three, on 7" "$_knx $(grep -c '^CLICKKEYS SENTINEL' "$T/kn.e") / $(awk '/^ORDER/{printf "%s%s%s ", $3,$4,$5}' "$T/kn.o" | xargs) / $(awk '/^ORDER/{if (n++) printf "; "; printf "%s:", $2} /^TRACK/{printf " %s", $2}' "$T/kn.o")" "0 1 / 000 000 000 000 000 000 000 000 000 000 789 789 789 / Name: Alpha Bravo Charlie Delta; Name: Alpha Bravo Charlie Delta; Artist: Delta Charlie Alpha Bravo; Artist: Delta Charlie Alpha Bravo; Genre: Bravo Charlie Delta Alpha; Genre: Bravo Charlie Delta Alpha; Plays: Alpha Bravo Delta Charlie; Plays: Alpha Bravo Delta Charlie; Skips: Bravo Alpha Charlie Delta; Skips: Bravo Alpha Charlie Delta; Artist: Bravo Alpha Charlie Delta; Genre: Alpha Delta Charlie Bravo; Genre: Alpha Delta Charlie Bravo"
 _ofeq "clickKeysT THE PLAYLIST AND THE SELECTION (setFrame stroke 3a): a cell of row 3 is outlined after its click and at the next layout; after a sort NOTHING is outlined, because the list form does not pour the records: listRecords builds new display rows at every sort, so the clicked row's record is gone (cells / outlined: fresh, clicked, again, sorted)" "$(grep '^PLAYLIST' "$T/kk.o" | awk '{printf "%s %s %s|", $2, $4, $6}')" "fresh 20 0|clicked 20 1|again 20 1|sorted 20 0|"
 
+#  ⚑ pourMembersT -- a pour pours MEMBERS, and the reader makes a record's cells members (Tony's rulings of 2026-12-20, 15:25, 15:33, 15:35; Clay's GO 1 of
+#  15:37; SEQ 924). runDelimit's keepCell adds each cell to its record with +/ where it wrote +%; pourOpen follows ONE holder to its source and refuses a
+#  second by name. Data: genLadder/pourMembersData.txt (outside incant/, so the corpus loop does not run it). Chati's cases ride on a copy: the frozen
+#  sortRecords clickKeysT holds, and the list form as it stands.
+#  H7 (SEQ 924, on the committed files, restored from git): keepCell back to +% -- PM-1 reads members 0 attributes 1, PM-2 reads 3 rows 0 cells;
+#  the holder follow out of pourOpen -- PM-6 reads 0 rows 0 cells and 0 labels.
+echo ""
+echo "-- a pour pours members; the reader's cells are members (pourMembersT)."
+_pmF=$(ip pourMembersT)
+perl -e 'alarm 60; exec @ARGV' "$B" "$_pmF" > "$T/pm.o" 2> "$T/pm.e"; _pmx=$?
+_pmr () { grep "^PM $1 " "$T/pm.o" | sed "s/^PM $1 //; s/ *$//"; }
+_ofeq "pourMembersT exit / sentinel / refusals said (one, PM-7's)" "$_pmx $(grep -c '^POURMEMBERS SENTINEL' "$T/pm.e") $(grep -c 'REFUS' "$T/pm.e")" "0 1 1"
+_ofeq "pourMembersT PM-1 the reader makes a record's cells MEMBERS, named by their columns: the first record has members, no attributes, three cells" "$(_pmr READER)" "first record: members 1 attributes 0 cells 3"
+_ofeq "pourMembersT PM-2 the reader's records poured directly: 3 rows, 9 cells (three wanted columns; one cell is empty and one a zero, and each is still a cell)" "$(_pmr pmDirect)" "rows 3 cells 9 labels 0"
+_ofeq "pourMembersT PM-3 PINNED AS READ, by the ruling (a pour works on members only): records that hold their cells as ATTRIBUTES pour their rows with no cells, and nothing is said; on the silent ones' list, not judged" "$(_pmr pmByAttr) / $(grep -c 'pmByAttr\|pmAttr' "$T/pm.e")" "rows 2 cells 0 labels 0 / 0"
+_ofeq "pourMembersT PM-4 a record with members AND an attribute pours its members (2 each), not the attribute" "$(_pmr pmByBoth)" "rows 2 cells 4 labels 0"
+_ofeq "pourMembersT PM-5 a record with no members and no data draws its row with no cells, quietly: zero is an answer" "$(_pmr pmByBare) / $(grep -c 'pmByBare\|pmBare' "$T/pm.e")" "rows 2 cells 0 labels 0 / 0"
+_ofeq "pourMembersT PM-6 ONE HOLDER IS FOLLOWED: the body pours a field pointed at the records, the header a field pointed at the column list; both pour" "$(_pmr pmHeld)" "rows 3 cells 9 labels 3"
+_ofeq "pourMembersT PM-7 a holder that leads to another holder REFUSES BY NAME, naming both, and nothing is poured (the template row stays as written, as for a pour that holds no registry)" "$(_pmr pmTwice) / $(grep -c '^setFrame: REFUSING pmBody -- its pour follows pmSecond to pmShown and that is a holder too; a pour follows one holder to its source' "$T/pm.e")" "rows 1 cells 0 labels 0 / 1"
+_ofeq "pourMembersT PM-8 runQuery finds a member cell (a term finds its child by tag, attribute or member alike): Cher 1, a name not there 0" "$(_pmr 'QUERY pmAsk') / $(_pmr 'QUERY pmAskNone')" "finds 1 / finds 0"
+_ofeq "pourMembersT PM-9 CHATI'S CASES ON A COPY: sortRecords sorts the member-cell records by Artist (Abba, Beck, Cher) and the list form shows them; a click on the second heading names its column; the source still holds its 3 records" "$(grep '^PM TRACK' "$T/pm.o" | awk '{printf "%s ", $3}' | xargs) / $(_pmr CLICK) / $(grep -c '^=== click listExample listHead fired onClick pmHeading' "$T/pm.o") / $(_pmr 'SOURCE AFTER')" "Delta Charlie Alpha / names Artist / 1 / records 3"
+
 #  ⚑ rowRecordT -- setFrame stroke 3a (SEQ 917, 2026-12-19; ruling 3 of 2026-12-16, docs/setFrameInstanceRecon.md 6e): a poured row is known by its record.
 #  Selection keeps the record of the clicked field's row and finds its row at the next layout by `is`; the return address holds the record; pourWrite and
 #  the popup's each find the entry by the record. The wanted values are worked out by hand in the fixture's foot. H7 (the two record compares out, back to

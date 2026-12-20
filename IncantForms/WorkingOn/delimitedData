@@ -53,7 +53,7 @@ define
         if kcName == "SKIp";    return;
         kcField := new(kcName);
         if argument.datA != 0;    *kcField = argument;
-        *record +% *kcField;
+        *record +/ *kcField;
         };
     emptyCell;
 
