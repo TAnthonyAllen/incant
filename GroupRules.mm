@@ -2032,7 +2032,7 @@ extern "C" int accTraceWanted(GroupItem *flat)
 	
 }
 
-// accessorWrite x.name = v: opDot handed opAssign its isAccessorProduct copy of x's groupField, parented to x; write the field on x through setGroupField, or say by name that it has no write case
+// accessorWrite x.name = v: opDot handed opAssign its isAccessorProduct copy of x's groupField, parented to x; write the field on x through setGroupField, or refuse by name when it has no write case
 extern "C" int accessorWrite(GroupItem *argument, GroupItem *product)
 {
 int 	value = 0;
@@ -2066,7 +2066,7 @@ char 		*name = 0;
 	return 1;
 }
 
-// accessorWriteValue accessorWrite's body, handed the value rather than its node so the jitted = can call it with a scalar (jitAccessorWriteRT, SEQ 297 R0) -- one writer for both roads
+// accessorWriteValue accessorWrite's body, handed the value rather than its node so the jitted = can call it with a scalar (jitAccessorWriteRT, SEQ 297 R0) -- one writer for both roads; an accessor with no write case refuses by name
 extern "C" int accessorWriteValue(int value, GroupItem *product)
 {
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
@@ -2075,7 +2075,8 @@ GroupItem 	*flagDef = 0;
 	if ( flagDef )
 		if ( setGroupField(product->parent,flagDef->groupBody->gCount,value) )
 			return 1;
-	::fprintf(stderr,"opAssign: `.%s` has no write case -- the field is unchanged\n",product->groupBody->tag);
+	// readOnly an accessor that can only be read refuses by name, the field first (the silent ones, ruling 2; Tony, 2026-12-17)
+	::refuseReadOnly(product);
 	return 0;
 }
 
@@ -4566,6 +4567,18 @@ extern "C" int isCallable(GroupItem *target)
 	if ( isMethod(target->groupBody->flags.instructType) )
 		return 1;
 	return 0;
+}
+
+// isOwnPart 1 when what a dot handed back is the dot's own instruct or one of its slots: the field sits in the statement as a copy, so its nexT is the accessor's entry, its prioR the dot operator, its parenT the instruct
+extern "C" int isOwnPart(GroupItem *value, GroupItem *asked)
+{
+	
+	GroupItem *lop = asked ? asked->get(1) : 0, *base = asked ? asked->get(2) : 0, *part = asked ? asked->get(3) : 0;
+	if ( !value || !lop || !base || !part || (void*)lop->groupBody->gOp != (void*)&opDot ) return 0;
+	if ( part->groupBody->registry != GroupControl::groupController->groupRules->groupFields ) return 0;
+	// slotParent the new road hands this seat a copy of the instruct, so the instruct itself is known as its slot's parent
+	return value == asked || value == base->parent || value == lop || value == part;
+	
 }
 
 // isShortcutInstruct an instruct whose op runs opPrintShortcut -- known by the op's method, never its name
@@ -14052,13 +14065,18 @@ extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
 {
 	
 	GroupRules *ruler = GroupControl::groupController->groupRules;
-	if ( value || !op || ruler->jitting ) return 0;
+	if ( !op || ruler->jitting ) return 0;
+	// ownPart x.nexT, x.prioR or x.parenT on a field named directly answers with a part of the statement itself: a write or a step there refuses as one handed nothing does (the silent ones, ruling 2)
+	int own = value ? ::isOwnPart(value,asked) : 0;
+	if ( value && !own ) return 0;
 	void *gop = (void*)op->groupBody->gOp, *gm = (void*)op->groupBody->gMethod;
 	const char *does = 0;
 	if ( gop == (void*)&opAssign || gop == (void*)&opPlusEQ || gop == (void*)&opMinusEQ || gop == (void*)&opMultiplyEQ || gop == (void*)&opDivEQ ) does = "write";
 	else if ( gm == (void*)&opPlusPlus || gm == (void*)&opMinusMinus ) does = "step";
 	else if ( gm == (void*)&opUnaryMinus ) does = "negate";
 	if ( !does ) return 0;
+	// readsStay a negate only reads: what a navigation accessor READS on a directly named field is not judged here
+	if ( own && does[0] == 'n' ) return 0;
 	// signAsWritten the negate operator is named by the sign the line carries
 	const char *sign = gm == (void*)&opUnaryMinus ? "-" : op->groupBody->tag;
 	// alreadyRefused the operand's own refusal stands and is not said twice; the operator still must not run on nothing
@@ -14081,6 +14099,11 @@ extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
 	else if ( bop && (void*)bop->groupBody->gMethod == (void*)&opDeref && base->get(2) ) ::snprintf(who,sizeof(who),"*%s",base->get(2)->groupBody->tag);
 	else ::callTextOf(base,who);
 	const char *name = ::lookupName(part);
+	// fieldFirst the own-part refusal names the field, then the accessor (Tony, 2026-12-10: the field is what the writer recognizes)
+	if ( own ) {
+	::snprintf(why,sizeof(why),"%s.%s reaches no field here, so there is nothing for %s to %s",who,name,sign,does);
+	::refuse(new GroupItem(who),why);
+	return 1; }
 	int n = ::snprintf(why,sizeof(why),"%s has no part named %s, so there is nothing for %s to %s",who,name,sign,does);
 	// holderHint a holder asked for a part its held field has is told the spelling, as the compare law tells it (h holds qa; compare *h)
 	GroupItem *held = (!base->groupBody->flags.isArgument && isGROUP(base->groupBody->flags.data)) ? base->getGroup() : 0;
@@ -14100,6 +14123,18 @@ extern "C" GroupItem *refuseNoTarget(GroupItem *field)
 	::strlcat(text,"`",400);
 	GroupItem *quoted = new GroupItem(text);
 	return ::refuse(quoted,(char*)"a call with no target -- its target yields nothing to call");
+	
+}
+
+// refuseReadOnly a write to an accessor that can only be read refuses by name, the field and then the accessor; the field is unchanged (the silent ones, ruling 2; Tony, 2026-12-17)
+extern "C" GroupItem *refuseReadOnly(GroupItem *product)
+{
+	
+	char why[256];
+	GroupItem *holder = product->parent;
+	const char *who = holder && holder->groupBody->tag ? holder->groupBody->tag : "(no field)";
+	::snprintf(why,sizeof(why),"%s.%s can only be read, so there is nothing for = to write",who,product->groupBody->tag);
+	return ::refuse(holder ? holder : product,why);
 	
 }
 

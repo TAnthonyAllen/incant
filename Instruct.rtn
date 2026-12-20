@@ -1,4 +1,4 @@
-// accessorWrite x.name = v: opDot handed opAssign its isAccessorProduct copy of x's groupField, parented to x; write the field on x through setGroupField, or say by name that it has no write case
+// accessorWrite x.name = v: opDot handed opAssign its isAccessorProduct copy of x's groupField, parented to x; write the field on x through setGroupField, or refuse by name when it has no write case
 extern int accessorWrite(GroupItem argument,GroupItem product)
 {
 int         value = 0;
@@ -28,7 +28,7 @@ String      name;
 }
 
 
-// accessorWriteValue accessorWrite's body, handed the value rather than its node so the jitted = can call it with a scalar (jitAccessorWriteRT, SEQ 297 R0) -- one writer for both roads
+// accessorWriteValue accessorWrite's body, handed the value rather than its node so the jitted = can call it with a scalar (jitAccessorWriteRT, SEQ 297 R0) -- one writer for both roads; an accessor with no write case refuses by name
 extern int accessorWriteValue(int value,GroupItem product)
 {
 GroupRules  ruler = groupRules;
@@ -37,7 +37,8 @@ use product
     flagDef = groupFields[tag];
     if flagDef
         if setGroupField(product.parent,flagDef.gCount,value)  return 1;
-    cerr "opAssign: `." product.tag "` has no write case -- the field is unchanged":;
+    // readOnly an accessor that can only be read refuses by name, the field first (the silent ones, ruling 2; Tony, 2026-12-17)
+    refuseReadOnly(product);
     return 0;
 }
 
