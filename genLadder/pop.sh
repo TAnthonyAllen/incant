@@ -2450,6 +2450,7 @@ fdRow "newJitIfUnsetT arithmetic on an unwritten local, both roads, compiled (SE
 fdRow "newJitIfUnsetT a copy of an unwritten local, both roads, compiled (SEQ 526: past the mark's reach)" "$(grep '^UC ' "$T/nifu.o" | tr -s ' ' | sort | tr '\n' '|')" "UC new 0 |UC old 0 |" "UC new uc |UC old ud |"
 else echo "  FAIL  newJitIfUnsetT MISSING"; fail=1; fi
 #  oldCallsNewT -- SEQ 526 R3: an old-road action calling a new-road action under jitter; segfaults at compile. Born red, no cure yet.
+#  CURED 2026-12-20 (SEQ 921, jitNewRoadCallee): the row reads its intended value, so pop's red count drops by this one; jitterQueryT has the positions.
 _ocF=$(ip oldCallsNewT)
 if [ -f "$_ocF" ]; then
 sed '/^jitter;$/d' "$_ocF" > "$T/oc.p"; perl -e 'alarm 30; exec @ARGV' "$B" "$T/oc.p" > "$T/ocp.o" 2> "$T/ocp.e"; _ocpx=$?
