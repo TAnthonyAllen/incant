@@ -2450,6 +2450,7 @@ fdRow "newJitIfUnsetT arithmetic on an unwritten local, both roads, compiled (SE
 fdRow "newJitIfUnsetT a copy of an unwritten local, both roads, compiled (SEQ 526: past the mark's reach)" "$(grep '^UC ' "$T/nifu.o" | tr -s ' ' | sort | tr '\n' '|')" "UC new 0 |UC old 0 |" "UC new uc |UC old ud |"
 else echo "  FAIL  newJitIfUnsetT MISSING"; fail=1; fi
 #  oldCallsNewT -- SEQ 526 R3: an old-road action calling a new-road action under jitter; segfaults at compile. Born red, no cure yet.
+#  CURED 2026-12-20 (SEQ 921, jitNewRoadCallee): the row reads its intended value, so pop's red count drops by this one; jitterQueryT has the positions.
 _ocF=$(ip oldCallsNewT)
 if [ -f "$_ocF" ]; then
 sed '/^jitter;$/d' "$_ocF" > "$T/oc.p"; perl -e 'alarm 30; exec @ARGV' "$B" "$T/oc.p" > "$T/ocp.o" 2> "$T/ocp.e"; _ocpx=$?
@@ -10938,6 +10939,17 @@ _ofeq "noWriteCaseT NW-2 the same five lines, and no body ran on: an old-road bo
 _ofeq "noWriteCaseT NW-3 += and ++ on x.nexT refuse the same way, old road and new" "$(_nwB SIBLINGS CHECK | sed 's/^REFUSED //' | tr '\n' '|')" "nwX -- nwX.nexT reaches no field here, so there is nothing for += to write|nwX -- nwX.nexT reaches no field here, so there is nothing for += to write|nwX -- nwX.nexT reaches no field here, so there is nothing for ++ to step|nwX -- nwX.nexT reaches no field here, so there is nothing for ++ to step|"
 _ofeq "noWriteCaseT NW-4 nothing was written by the twenty-nine: the numbers of nexT prioR parenT taG, then nwX, its tag, its length" "$(sed -n 's/^NW UNTOUCHED *//p' "$T/nw.e" | sed 's/ *$//')" "401 402 2 1 10 nwX 0"
 _ofeq "noWriteCaseT NW-5 the lawful writes land, old road then new: a flag / firsT / prioR and nexT of a field reached through its parent" "$(_nwB LAWFUL END | tr '\n' '|')" "NW flag 1|NW flag 1|NW first 7|NW first 8|NW near 5 6|NW near 4 3|"
+#  jitterQueryT SEQ 921 (Clay's GO 3 of 2026-12-20; fixit jitterRunQueryCrash retired here by mapping: its CONTROL line -> JQ-1's first number, its AFTER line
+#  -> the second, its sentinel -> the sentinel): AFTER jitter; AN OLD-ROAD BODY THAT CALLS A NEW-ROAD ACTION RUNS, where the run ended at exit 139. The old
+#  emit walk inlined the callee by walking its body with jitting on; a new-road callee's statement is handed to run time now (jitNewRoadCallee, runAction).
+#  H7 (run SEQ 921): on trunk's binary, the cure absent, the run ends at exit 139 after JQ AFTER, no sentinel.
+run2 jitterQueryT "$T/jq.o" "$T/jq.e"; check "jitterQueryT runs" 0 $?
+sentinel "jitterQueryT sentinel" "$T/jq.e" "JITTERQUERYT SENTINEL"
+_jqB () { sed -n "/^JQ $1 *\$/,/^JQ $2 *\$/p" "$T/jq.e" | grep '^JQ [a-z]' | sed 's/^JQ //; s/ *$//' | tr '\n' '|'; }
+_ofeq "jitterQueryT JQ-1 runQuery finds its one record before jitter; / after it / again (the compiled queryBody2 fired)" "$(grep '^JQ query found' "$T/jq.e" | awk '{print $NF}' | tr '\n' ' ')" "1 1 1 "
+_ofeq "jitterQueryT JQ-2 a new-road callee inside &&, its 0 sibling, on the right of =, as a statement: before jitter;" "$(_jqB BEFORE AFTER)" "query found 1|and 1|not 0|assign 1|stmt went on|"
+_ofeq "jitterQueryT JQ-3 the same five lines after jitter; and again" "$( [ "$(_jqB BEFORE AFTER)" = "$(_jqB AFTER AGAIN)" ] && printf 'same ' || printf 'differs '; [ "$(_jqB BEFORE AFTER)" = "$(_jqB AGAIN END)" ] && echo same || echo differs)" "same same"
+_ofeq "jitterQueryT JQ-4 the callers were compiled, not left interpreted: the jitter's closing lines for queryBody2 and the four" "$(grep '^=== jitter: \(queryBody2\|jqOld[A-Za-z]*\) built' "$T/jq.e" | sed 's/^=== jitter: //; s/ ===$//' | sort | tr '\n' '|')" "jqOldAnd built 1 called 2|jqOldAssign built 1 called 2|jqOldNot built 1 called 2|jqOldStmt built 1 called 2|queryBody2 built 1 called 4|"
 #  methodWriteT 2026-10-09 (Tony's testListed): +% given plain names side by side attaches each (already true); x.methoD = "name"
 #  binds a method by dlsym and sets isMethod. L3 and M0 are the controls; MB is the refusal, read back 0.
 run2 methodWriteT "$T/mw.o" "$T/mw.e"; check "methodWriteT runs" 4 $?

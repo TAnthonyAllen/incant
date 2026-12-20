@@ -7853,6 +7853,15 @@ extern "C" void jitLoopEnd()
 	
 }
 
+// jitNewRoadCallee is this callee's built body the new road's (a seq bound to testOP)? If so the statement under emission is handed to run time, by name
+extern "C" int jitNewRoadCallee(GroupItem *field)
+{
+	 GroupItem *blk = field->actionBlocK();
+	if ( !blk || (void*)blk->groupBody->gMethod != (void*)&testOP ) return 0;
+	::jitHandOver((char*)"a call of a new-road action from an old-road body -- its statement runs at RUN time", field);
+	return 1; 
+}
+
 /* jitNodeInFlight  is there a GroupItem result waiting? The tok-level test for
    the node channel, so the print walk can ask without a passthrough. */
 extern "C" int jitNodeInFlight()
@@ -14851,6 +14860,12 @@ GroupItem 	*ruleArg = 0;
 		// selfCallValue an emitted self-call hands back its value node (%selfcall), never the action (SEQ 378 R0)
 		if ( result = ::jitEmitSelfCall(argument,field) )
 			goto exitRunAction;
+		// newRoadCallee a new-road callee is never walked by this emit walk: its ops would take their jit arms on operands nothing seeded (exit 139; fixit jitterRunQueryCrash). The caller's statement runs at RUN time instead
+		if ( ::jitNewRoadCallee(field) )
+			{
+			result = 0;
+			goto exitRunAction;
+			}
 		// jitBind an INLINED callee is walked here at emit time, so the emit-time bind is this arm's; an emitted call binds in jitBindArgRT
 		ruleArg->setGroup(argument);
 		::jitInlinePush(field);

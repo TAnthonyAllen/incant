@@ -1,0 +1,84 @@
+Start();
+include(utilities);
+include(unitTests);
+include(queryFile);
+registry(JitterQueryT);
+define
+    jqSongs
+        first Artist="Ella" Plays=2;
+        second Artist="Louis" Plays=2;
+    jqElla isQuery Artist="Ella";
+    jqAsk query:=jqElla source:=jqSongs;
+    jqHits;
+    jqR=0;
+    jqV=0;
+    jqNew newRoad code={
+        if argument == 3;
+            return 1;
+        return 0;
+        };
+    jqOldAnd code={
+        jqR = 0;
+        if jqNew(3) && jqNew(3);
+            jqR = 1;
+        cerr "JQ and" jqR:;
+        };
+    jqOldNot code={
+        jqR = 0;
+        if jqNew(3) && jqNew(4);
+            jqR = 1;
+        cerr "JQ not" jqR:;
+        };
+    jqOldAssign code={
+        jqV = jqNew(3);
+        cerr "JQ assign" jqV:;
+        };
+    jqOldStmt code={
+        jqNew(4);
+        cerr "JQ stmt went on":;
+        };
+    ;
+search JitterQueryT Utilities UnitTests;
+cerr "JQ BEFORE":;
+jqHits = runQuery(jqAsk);
+cerr "JQ query found" jqHits.listLengtH:;
+jqOldAnd();
+jqOldNot();
+jqOldAssign();
+jqOldStmt();
+jitter;
+cerr "JQ AFTER":;
+jqHits = runQuery(jqAsk);
+cerr "JQ query found" jqHits.listLengtH:;
+jqOldAnd();
+jqOldNot();
+jqOldAssign();
+jqOldStmt();
+cerr "JQ AGAIN":;
+jqHits = runQuery(jqAsk);
+cerr "JQ query found" jqHits.listLengtH:;
+jqOldAnd();
+jqOldNot();
+jqOldAssign();
+jqOldStmt();
+cerr "JQ END":;
+cerr "JITTERQUERYT SENTINEL":;
+stop();
+
+jitterQueryT -- AFTER jitter; AN OLD-ROAD BODY THAT CALLS A NEW-ROAD ACTION RUNS (GO 3 of 2026-12-20; SEQ 921; fixit jitterRunQueryCrash
+retired here by mapping: its CONTROL line is JQ BEFORE's query line, its AFTER line JQ AFTER's, its sentinel the sentinel).
+
+What died: with jitter; on, runQuery (incant/query) ended the run at exit 139. queryBuild writes an old-road body (queryBody2) that
+calls queryLeaf, a newRoad action, inside &&. The jitter compiled queryBody2 at its first call; its emit walk inlines a callee by
+walking the callee's body with jitting on, and queryLeaf's body is the new road's (a seq bound to testOP), so its == took its jit arm
+on operands nothing had seeded (jitEmitCompare, a null read). The top-level compile already knew this (chainWalk, SEQ 519); the
+inlined callee did not.
+
+The cure (runAction's jitting arm, jitNewRoadCallee): a new-road callee is never walked there. The caller's statement is handed to
+run time (jitHandOver), where the call runs as any call does.
+
+Rows: the query finds 1 before jitter;, after it, and again (the second call fires the compiled queryBody2). jqOldAnd, jqOldNot,
+jqOldAssign and jqOldStmt are the three positions a call can stand in (inside &&, on the right of =, a statement of its own), each
+read before, after and again; jqOldNot is the sibling that must read 0. The jitter's own closing lines say queryBody2 and the four
+were built, so the rows are about compiled callers and not about interpreted ones.
+H7: on trunk's binary (the cure absent) the run ends at exit 139 after JQ AFTER, no sentinel.
