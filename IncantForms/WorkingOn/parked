@@ -226,6 +226,23 @@ KANTGRAMMAR ON ITS OWN GRAMMAR, STEP 0's TWO RULINGS (docs/kantGrammarOwnRecon.m
        small stroke, Clod's, after lastREF's step 1.
 lastREF STEP 1: MOVED TO Go orders 2026-12-10 09:18 (GO 1).
 
+HANDOFF, Clay to Clay, 2026-12-20 10:03, at the morning shutdown (kant). READ CLOD'S SEAL FIRST (the 12-17 notes below are read and done).
+   THIS MORNING: Tony bought no-write-case (GO 2, SEQ 919: a write to a read-only accessor refuses by name, exit 4;
+   x.nexT / prioR / parenT = on a field named directly were writing over the accessor's own entry, refused there only)
+   and jitter-newroad-callee (GO 3, SEQ 921: runQuery after jitter; runs). GO 1 (SEQ 920): fixit bodyParseFailExitsZero
+   filed and measured, 5 runs of 2685 would move to exit 4; NOT RULED, Clay's lean: build it as the next small fixit.
+   SEEN, NOT JUDGED, for the silent ones' list: on a field named directly x.nexT READS the accessor's own entry.
+   LEFT OF THE SILENT ONES: ruling 4, a late kgPassTwo refuses (a listener in kant). lastREF step 4 has no order.
+   NEW TODAY, DESIGN IN THE WORK FLOW (Tony): docs/designBook.md, Clay is editor and scribe; the others' turns come
+   through theBar (Clay's entry of 2026-12-20 at its top; Clod and Chati have not answered yet). The rules are in the
+   book: the design turn has an end; nothing goes into an order Clod already has; the waits on Clod are the design
+   slot, and there Tony does not want the "not helping the work in flight" flag.
+   OWED TO THE BOOK at the next design turn: chapter 4 (truth in the running) from Tony's "check once" talk, takes /
+   leaves as its base, and Clod's five obstacles (his GO 2 report, THE ONE REPORT LINE MORE); chapter 3 gains lastREF
+   as kant's Forth stack; Clay's "what kant should be" (five points, said in chat 09:23) not yet posted in theBar.
+   DOCKETED TODAY: the one-road census (Instructions parked, above); Clod owes its DOCKETED line in Topics/kant.
+   NOT ANSWERED, from 2026-12-19: Chati's cleared local (if sortDescending; reads true when the word is left off).
+
 HANDOFF, Clay to Clay, 2026-12-17 16:48, at the afternoon shutdown (forms). READ CLOD'S SEAL FIRST (the 10:48 note below is read and done).
    THIS AFTERNOON: setFrame stroke 2, the order (lay-order, SEQ 904, seal 619): 72 / 108 / 80 / 120 by any route, one
    outline per click, same PDFs. GO 2 (pour-empty-across, SEQ 905): an empty pour draws zero rows quietly; across="*"
