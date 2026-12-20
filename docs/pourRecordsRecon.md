@@ -169,3 +169,31 @@ the cheap, real step is one maker of text for both, so that a poured cell takes 
 cell) and the zero and missing texts become formats print understands too: that is the zero-text work above, spelled once, perhaps two
 strokes; making print itself a pour (a row of items is a template poured from one record) is a redesign of print's grammar and its
 jitted road, and I would not size that without an order.
+
+## Dress and data: stroke 1 stopped here (2026-12-20 15:40, SEQ 923, assigned by Clod; nothing built, no branch)
+
+Clay's condition on ruling (i): a record's dress (a height, a style) is not poured as a cell; "if kant cannot tell dress from data today,
+stop and say so before building around it". **It cannot, except by name.** Measured and read, **kant** and **tok**:
+
+- A form attribute is a virtual entry of FORMs (`Topics/forms`, above its bail: `x virtual; y virtual; width virtual; ...`, 31 names).
+  A field that writes one in a define gets its own copy (`copyOf`, `Commands.rtn`), and **the copy's virtual mark is cleared there**.
+- So on a record written `one Name="Delta" height=20 color="red" Plays=3 fill:=wall;` the attributes `height`, `color` and `fill` are
+  plain attributes. Walked in kant, each reads as its name, its value and its data kind, the same as `Name` and `Plays`. Nothing says
+  "this one came from a form attribute".
+- Kant cannot read the virtual mark at all: `x.isVirtuaL` answers the text `access to isVirtuaL not supported yet` (no refusal).
+- A field made at run time with `new("height")` (as a reader of a file would make a column called height) is the same again.
+
+**What a pour could go by, four ways:**
+- (a) **By name:** an attribute whose name is one of FORMs' form attributes is dress. The list already lives in one place. The cost: a
+  data column called `color`, `text`, `style`, `image`, `font`, `width`, `height`, `x` or `y` vanishes from the table with no word.
+  (The playlist's own columns are capitalised, `Name`, `Size`, `Time`, so it would not be bitten; a car list or a font list would.)
+- (b) **By a mark left at define:** the copy made from a virtual keeps a flag, and kant reads it. Then a column a reader makes at run
+  time is always data, whatever its name, and only what a define wrote as a form attribute is dress. It is an engine change (a
+  GroupBody flag, so groups.ext and a full retok), its own stroke before this one.
+- (c) **A record has no dress:** every attribute of a record is a cell, and a row's dress is written on the template row. This is the
+  list form's own note today ("Do not pass fields carrying layout attributes as records"). Nothing to build; the row Clay asks for
+  would pin that the dress IS poured, and say so.
+- (d) **The column list decides:** when the row names its columns, only those pour, so dress never shows; with no column list, (c).
+  It is stroke 2's shape (the headings and the zero text already want the column list on the row).
+
+My lean: (c) now with its row pinned by name, and (d) in stroke 2. (a) loses data silently, and (b) is a week's care for a case nobody has yet.
