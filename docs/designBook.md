@@ -151,9 +151,21 @@ Tony (r4: Haps 12-11 17:23): "we dont need no stack because with a field we alre
   `+/` (eachOperand, BUILT seal 625) and a run in print; `print "sum" a b + c:;` is refused on both roads. Tony wants
   `print a b + c:;` to print a, then b + c, and finds eachOperand promising. To settle: the comma, the shortcuts,
   the order of evaluation.
-- **`if` and `for` as words.** A kant action cannot be a loop today. It lacks one piece: "run this block here and
-  tell me how it ended" (r4: CLOD 12-18). With it while, do, for and if could move to kant, and a user could write
-  control words. The editor would let new words use the shape first and leave `if` and `for` until then.
+- **`if` and `for`: the rule stays, and what it builds is the word** (Tony, 2026-12-20 16:03: "can we keep
+  kantGrammar but have rules like IF FOR ... work like word and list of expressions? The rule spits out word list
+  and jitter processes them maybe???"). Two layers. The writer's spelling does not change, so no row is respelled.
+  The rule builds a word that takes a truth and a body not yet run; the word's takes tell the jitter which operand
+  is the body. New road only. Not known: what IF and FOR are built into today (asked of Clod, chainSpans).
+- **A kant action cannot be a loop today.** It lacks one piece: "run this block here and tell me how it ended"
+  (r4: CLOD 12-18). With it while, do, for and if could move to kant, and a user could write control words.
+- **A word name for each odd operator** (Tony, 16:07: "+/ would have alias addMember. The operator tags are short
+  but daunting for a new programmer"). Today's evidence: stroke pour-members was one character, `+%` to `+/`, an
+  attribute to a member. Tony's lean, 16:12: the word names become the preferred spelling ("I have a hard time
+  remembering all the operator short cut tags"), and existing kant moves to them in the shape pass, piece by
+  piece; the symbols stay legal. An AI is better off with the word too: a symbol carries baggage from other
+  languages, a word does not (chapter 5). To settle: which operators get a name and what each is called (Tony
+  picks); whether the name first drops in where the symbol sits, as `is` does; clashes; and a misspelled name
+  refusing with the nearest real one. The census is DOCKETED (2026-12-20; `IncantForms/WorkingOn/parked`).
 - **Who writes little words.** The floor and Clod write them; people follow them. Tony: "How about an AI?"
 
 **Makes unnecessary.** A grammar for each little language. Special cases in EXPRESSIOn. opWhile and opDo in C++.

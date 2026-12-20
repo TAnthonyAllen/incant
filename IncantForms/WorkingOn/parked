@@ -52,6 +52,38 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DOCKETED, a kant gap filler, read-only first (Tony, 2026-12-20 16:16): A WORD IS READ WHOLE, SO followedBy IS NOT
+   NEEDED. TONY: "What I would like is for followedBy to be not needed. is Rule should never be read as isRule and
+   vice versa. That probably can be built into our NamE rule." Not ruled.
+   THE RULE, as Clay reads it: a word written in a grammar (a literal that ends in a name character) matches only
+   when the next character cannot continue a name. Said once, where a word is matched (the NamE rule, or the
+   literal matcher), and the followedBy written by hand retire one at a time after it.
+   THE COUNT, nothing built: every followedBy in incant/grammar and kantGrammar and what each guards; every literal
+   that ends in a name character; and the cases that WANT a word to run on into letters or digits (a format's
+   8.2f, the draw string's one-letter words, a number's suffix), which would need a way to say so. Where the
+   change sits (the C++ matchers serve both roads and the bootstrap). Behind a switch, what moves in the fleet.
+   It comes before the operator names below: they lean on it. Not a go.
+
+DOCKETED, a kant gap filler, read-only first (Tony, 2026-12-20 16:07 and 16:12): WORD NAMES FOR THE ODD OPERATORS.
+   TONY: "+/ would have alias addMember. The operator tags are short but daunting for a new programmer trying to
+   figure out how to read them in a complex action." And: "I actually am fine with using just the operator aliases
+   because I have a hard time remembering all the operator short cut tags. We can maybe introduce aliases, make
+   them the preferred spelling and apply the preferred spelling when we do a write this in better kant pass on our
+   existing kant code." A lean, not yet a ruling. Design book, chapter 3.
+   THE CENSUS, nothing built: every entry of Operators; in a line, what it does; the name its entry already has
+   (its method: opIs, opReplaceMember); a candidate word name for the odd ones only (+ - * / = and the compares
+   keep their signs); each candidate checked for clashes with engine names, commands and form attributes.
+   Tony picks the names: he is the one who has to remember them.
+   CLAY'S NOTES, not ruled: (1) the name first drops in where the symbol sits (f addMember a), as `is` does, so the
+   shape pass is a plain respell; the word-first form (addMember f a b) waits for word statements. (2) The `is`
+   hazard applies: !isRulE was read as !is, so a field whose name begins with an operator's name must still read
+   as the field. (3) A misspelled name refuses by name and offers the nearest real one (an AI will write
+   appendMember). (4) Rows that pin chainSpans' printing move if it prints the name; count them. (5) The Skill
+   teaches the names. Not a go.
+   TONY, 16:14, on note (2): "The !isRule issue is a common one in parsing. That is why followedBy appears so often
+   in our grammar. It looks clumsy but it works." Clay's note: for word-named operators, ask in the census whether
+   the followedBy can be said ONCE, where an operator whose tag ends in a letter is matched, and not once per name.
+
 DOCKETED, a design gap filler, not ruled (Tony, 2026-12-20 15:53, on Clod's three name clashes at SEQ 924: "we may
    need to adopt a tag naming convention for commands and form attributes"). THE CLASHES: `tabs` (the reader's set
    and the tab form's attribute), `column` (the reader's counter and sortRecords' request word), `load` (an engine
