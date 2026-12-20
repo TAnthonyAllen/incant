@@ -1,0 +1,65 @@
+Start();
+include(utilities);
+include(styles);
+registry(KantRefusalExitsZero);
+search reset KantRefusalExitsZero FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    krForm window x=0 y=0 width=300 height=120 down fill:=pageFill
+        krBody down="*" pour="words"
+            krRow height=24;
+    krReq form;
+    ;
+cerr "ANCHOR kantRefusalExitsZero -- a refusal written in kant (setFrame: REFUSING ...) and the run exits 0":;
+krReq.form := krForm;
+fixKantRefusalExitsZeroHere = 0;
+setFrame(krReq);
+cerr "PIN today: one 'setFrame: REFUSING krBody' line on stderr, exit 0. Want: the same line, exit 4":;
+cerr "SENTINEL kantRefusalExitsZero reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: SHARED
+OWNER: Clod     (Tony's "yes" of 2026-12-20 15:56, through Clay's GO 1 of 15:58)
+
+kantRefusalExitsZero -- an action written in kant that refuses prints its line and the run still exits 0. krBody's pour holds
+a word, not a registry: setFrame says "setFrame: REFUSING krBody -- its pour holds no registry; write pour:=aRegistry" and
+the run ends at 0. Tony's ruling of 2026-12-11 is that a refusal anywhere in the run ends it at exit 4 (abandoned, 3, wins).
+Found at SEQ 924 (the pour's one-holder refusal).
+
+Where, kant: the seat exists. opCerr (Instruct.rtn, kantsDoor) notes any cerr line that BEGINS with REFUSED or ABANDONED
+in the refusals registry, and that sets the run's status. incant/utilities' refusals begin with the action's name and say
+REFUSING ("setFrame: REFUSING", "pourWrite: REFUSING", "click: REFUSING": 50 lines, 19 leads), so the door does not hear them.
+incant/query, kantInKant, kantPassTwo, kantJitter and stashWalk write REFUSED first and are heard already.
+Where, tok: the engine's own drawing and window code prints the same spelling with cerr (34 lines: displayFill,
+displayImage, readWindow, windowEdit, roundedOf, opacityOf and kin) and does not note it either. Not kant; counted beside.
+
+What a kant action can and cannot do of refuse() today:
+  can     print a line that begins REFUSED: it is noted (rEFUSALs newest and count) and the run exits 4.
+  cannot  give the line number: refuse() prints [line n] from the parser's place; kant has no read of it.
+  cannot  end the statement or the activation: refuse() arms the unwind (ruler.refused); a kant action prints and must
+          `return` itself, and its caller goes on with whatever came back.
+  cannot  be silent on the jit's emit walk the way refuse() is; the cerr runs wherever the body runs.
+
+NEXT: RULED -- nothing here is applicable yet. Shape, by Tony's ruling of 2026-12-11 and Clay's GO 1 of 2026-12-20 15:58:
+  a refusal written in kant is noted the way the engine's is, in one seat, so the exit follows. Gate: the count in the
+  attempt log is not a handful, and the order says STOP with it for Tony before building.
+  Taken (once built): the PIN line, exit 4. Not taken (today): exit 0.
+  One-seat candidate, graded BEST GUESS, not built: kantsDoor also hears a cerr line of the form "<word>: REFUSING".
+  It leaves the 34 engine lines unheard (they do not pass opCerr); promoted if Tony wants kant only, killed if he wants
+  both spellings heard, since then the seat is each writer or one shared say.
+
+ATTEMPT LOG
+2026-12-20 (SEQ 925, read-only) the measure: every run of pop.sh, formsPop.sh and the jit ladder through a wrapper that
+  kept both streams and the exit status. 2691 runs (pop 2386, formsPop 248, ladder 57). A REFUSING line not written by
+  refuse():
+    written in kant:   79 runs. 10 exit 4 already. 69 exit 0 and would move to 4 (formsPop 46, pop 23), in 22 fixtures:
+      cardsT clickT emptyFieldIsPlaceholder formNestT lookT looksByNameT pourEmptyT pourMembersT pourWriteT reframeT
+      rowRecordT runLookT showLookNameReadsLook showPathsOldT showPathsT styleScopeT tabClickT textT textTopT
+      windowEditT windowOkT windowPopupT.
+    written in tok only: 29 runs. 8 exit 4 already. 21 exit 0 (formsPop 9, pop 12), in 10 fixtures: dsFill fillReadT
+      imageT opacityT pictureKeptT roundedT stylesT windowDrawT windowOwnerT windowResizeT.
+    the ladder: none.
+  Not a handful: STOPPED with the count, nothing built. Not counted: how many ROWS pin those exits (a fixture may be
+  run by several rows and pinned by one).
+  Seen: several of these lines refuse a value and draw on ("drawn left", "drawn square", "drawn opaque", "the cards
+  show their first"). Whether a refusal that carries on with a default ends the run at 4 is the ruling's to say.
