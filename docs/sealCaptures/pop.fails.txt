@@ -1,3 +1,4 @@
+# SEAL 635, 2026-12-21 (SEQ 928, bought: refusal-last): the same 59 by name and text; nothing re-banked. 4718 green (refuseLastT's four rows are new and green).
 # RE-BANKED 2026-12-20 at seal 628 (SEQ 921, bought: jitter-newroad-callee): 60 less oldCallsNewT's row, born red at SEQ 345 and green now that a new-road callee's statement is handed to run time = 59.
 # SEAL 625, 2026-12-19 (SEQ 912-913, bought: list-operands): the same 60 by name and text; nothing re-banked. The rows that moved in the stroke were re-pinned by sentence in pop.sh and read green.
 # RE-BANKED 2026-12-18 at seal 622 (SEQ 907, bought: setflag-name): 62 less setFlagTopT's two born-red rows (SFT-1 and its dumpContents row) = 60. A :. takes its flag by name, so the top-level set lands (fixit setFlagTopLevel retired).
