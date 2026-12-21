@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2459200 bytes  Dec 20 10:04
+  bin   2459424 bytes  Dec 21 15:46
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -46,7 +46,7 @@
   ok    drawWalkT DW-12 x past the width refuses by name, and no pixel line for it (ok's reads stay 14) = [1 14]
   ok    drawWalkT a field with no fill is skipped, not refused: refusals during the walk, beside words' pixel (anti-vacuity) = [0 r255 g255 b255 a255/]
 -- the text: forms step 5.
-  ok    textT exit / sentinel = [0 1]
+  ok    textT exit / sentinel = [4 1]
   ok    textT TX-1 heading's text inks its line: y=18, x 4..495, not wall = [ink]
   ok    textT TX-2 words' first line inks: y=55, x 4..203, not white = [ink]
   ok    textT TX-3 WRAP: words' second line inks: y=70, x 4..203 = [ink]
@@ -88,7 +88,7 @@
   ok    textT VA-4 INHERIT: tVKid (no valign) centred under tVTop's valign=center; tVSty (style valign=top) at the top = [centred top]
   ok    textT VA-5 REFUSAL: tVBad's valign=middle refused by name, drawn at the top (not the inherited centre) = [1 top]
   ok    textT VA-6 the valign each field drew with: heading ok tVKid tVBot tVSty tVBad tVTwo tVOwn = [top center center bottom top top bottom center]
-  ok    textTopT a top with its own text: exit / sentinel = [0 1]
+  ok    textTopT a top with its own text: exit / sentinel = [4 1]
   ok    textTopT ... refused by name, its text slot holds the display = [1]
 -- the first PDF: step 4.
   ok    firstPdfT exit / sentinel = [0 1]
@@ -148,13 +148,13 @@
   ok    viewerT VT-3 a form with its own path, not the output path: no viewer line at all = [0]
   ok    viewerT output.pdf untouched by the fleet: three shows, every one to test.pdf = [3 0]
 -- show speed: the kept picture and the environment read with no shell (pictureKeptT, envSetT, SEQ 851).
-  ok    pictureKeptT exit / sentinel / picture B differs from A = [0 1 differs]
+  ok    pictureKeptT exit / sentinel / picture B differs from A = [4 1 differs]
   ok    pictureKeptT PK-1 the first draw reads the file once for two fields (reads / refusals / the four points) = [1 0 red blue red blue]
   ok    pictureKeptT PK-2 a second draw, the file untouched: nothing read, the same picture = [0 0 red blue red blue]
   ok    pictureKeptT PK-3 THE FILE CHANGED between two draws: read again, once, and the new picture drawn = [1 0 blue red blue red]
   ok    pictureKeptT PK-4 the file gone: both fields refused by name, nothing kept is drawn = [2 2 white white white white]
   ok    pictureKeptT PK-5 the file back: read again, once = [1 0 red blue red blue]
-  ok    pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run = [0 2 2 2 2 715fe41f43d8f029a9dba58c7c0c043a]
+  ok    pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run = [4 2 2 2 2 715fe41f43d8f029a9dba58c7c0c043a]
   ok    envSetT exit / sentinel / a set name, an empty one, one not set, and the shell's own three answers = [0 1 ES set 1 1 ES empty 0 0 ES unset 0 0]
   ok    viewerUnsetT INCANT_NOVIEW NOT SET: exit / sentinel / VU-1 viewer = 0 still off / VU-2 opened / what the stand-in open was handed = [0 1 viewer off; opened /tmp/incantTest.pdf; -g /tmp/incantTest.pdf]
 -- the stash: show finds a form by name (stashT, showBootT; SEQ 688).
@@ -246,7 +246,7 @@
   ok    passageT PG-8 text around a passage joins its first and last paragraphs (17 and 13); a (...#) literal's real blank line splits (13 and 9; its single line end breaks a line, so pgLit is 90 high since 2026-12-02 to hold its four lines) = [drawn 30 of 30 paragraphs 2 of 2 runs 0 / drawn 22 of 22 paragraphs 2 of 2 runs 0]
   ok    passageT PG-9 the insert's own blank line still ends the paragraph after it: three paragraphs = [drawn 31 of 31 paragraphs 3 of 3 runs 0]
 -- the first image: forms step 8.
-  ok    imageT exit / sentinel = [0 1]
+  ok    imageT exit / sentinel = [4 1]
   ok    imageT IM-1 FILL: imSquare shows the image's middle -- red (30,60), blue (90,60), and no green at its edges (12,60) (107,60) = [red blue red blue]
   ok    imageT IM-2 UPRIGHT: the image's white rows at the top (60,20), colour at the bottom (30,100) = [white red]
   ok    imageT IM-3 CLIPPED at the frame: (5,60) and (60,112) read the top's white = [white white]
@@ -256,7 +256,7 @@
   ok    imageT IM-7 an image field's text is not drawn: drawSpans calls = [0]
 
 -- rounded (roundedT).
-  ok    roundedT exit / sentinel = [0 1]
+  ok    roundedT exit / sentinel = [4 1]
   ok    roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0), centre (20,10) = [white red red red]
   ok    roundedT RD-2 rounded=10.0: (2,22) white where radius 5 paints, (3,23) red, the four corners white = [white red white white white white]
   ok    roundedT RD-3 a plain border on a rounded field follows the corner: (0,0), edge (20,0), inside (20,2), on the arc (3,3), inside it (6,6) = [white blue green blue green]
@@ -287,7 +287,7 @@
   ok    styleScopeT SS-4 text properties inherit (SEQ 623 R0): the kid's text takes the parent's own font, color and align = [Palatino 24 1 r0 g158 b15 center]
 
 -- opacity (opacityT).
-  ok    opacityT exit / sentinel = [0 1]
+  ok    opacityT exit / sentinel = [4 1]
   ok    opacityT OP-1 a fill at 0.5 (15,15), the same fill with none (45,15), a border at 0.5 (1,45), a fill at 0 (45,45) = [grey black grey white]
   ok    opacityT OP-2 opacity does not reach a child: the parent at 0.5 (45,45); its child with none of its own (20,20) = [grey black]
   ok    opacityT OP-3 opacity from the style (15,15); the field's own opacity=1 over the style's (45,15); opacity=3 refused by name (count) and drawn opaque (15,45) = [halfBlue blue black 1]
@@ -331,7 +331,7 @@
   ok    windowGcT CONTROL, every static root dropped at the open: the probe reads the globals' blocks COLLECTED (before the window, kept) = [no_dls 0 globals kept / no_dls 1 globals COLLECTED]
 
 -- the window draws the form, read offscreen (windowDrawT).
-  ok    windowDrawT exit / sentinel = [0 1]
+  ok    windowDrawT exit / sentinel = [4 1]
   ok    windowDrawT WD-1 the PDF's four points: heading wall, words white, space wall, ok green = [wall white wall green]
   ok    windowDrawT WD-2 THE WINDOW'S four points = the PDF's, by value; the view is the form's size = [wall white wall green / 2]
   ok    windowDrawT WD-3 THE WINDOW'S BITMAP = THE PLAIN BITMAP'S, every pixel: 0 of 300000 differ, and the page is not blank = [500x600 300000 inked differing 0]
@@ -385,7 +385,7 @@
   ok    rowRecordT P-1 a popup opened on the third row: its each is that record, and OK writes it / P-2 opened on the second, whose entry is then taken out and remade: the popup's each is that record, then none; OK is refused and the new entry keeps its text = [the popup's each [ WRITTEN ]|rtA [ remade ]|rtB [ two ]|rtC [ NEW ]|/ the popup's each [ two ]|the popup's each [ none ]|rtA [ remade ]|rtB [ remade ]|rtC [ NEW ]|/ 1]
 
 -- a window resized, clicked, closed and reopened (windowResizeT).
-  ok    windowResizeT exit / sentinel = [0 1]
+  ok    windowResizeT exit / sentinel = [4 1]
   ok    windowResizeT open: a window opened with a REQUEST lays the form out itself; the page = resizeLightT's RG-1 by value = [500x600 wall white wall green]
   ok    windowResizeT big: A RESIZE to 1200x600 -- the frame it reports, and the page = resizeLightT's RG-2 by value (the mock resize, same size) = [window resized: firstLight now 1200x600 at (300,450) / 1200x600 wall white wall green wall]
   ok    windowResizeT big: the store's entry was read and cleared by the layout, as redrawWindow leaves it = [WR-STORE after-resize entry 0]
@@ -595,7 +595,7 @@
   ok    runnerEqT RQ-7 THE SLIP IN SINGLE QUOTES is caught too, and the line keeps the quote = [RQ-LINE single quotes [ single -- it has no value; its text became a member. Did you mean single = 'one';? ] ranClean 1 ranHint 1;RQ-SHAPE single value 0 members 1]
   ok    runnerEqT RQ-8 KANT AT LARGE UNCHANGED: the same slip at a file's top level says nothing (stderr lines on the page) and is defined the same way = [0 / RQ-SHAPE topLevel value 0 members 1]
 -- the popup belongs to its form: it closes with it, has no resize, and modal stops the form's clicks (windowOwnerT).
-  ok    windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other = [0 1 14]
+  ok    windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other = [4 1 14]
   ok    windowOwnerT W-0 only the form is open = [owA [ first ] hits 0 targets 0 / holds Host]
   ok    windowOwnerT W-1 A POPUP BELONGS TO THE FORM IT WAS OPENED FROM, no resize; NOT MODAL: the form's owC still fires under it = [popup window: owPop belongs to owHost, no resize;owC fired, hits 1;owA [ first ] hits 1 targets 1 / holds Host Pop]
   ok    windowOwnerT W-2 THE FORM CLOSED WITH ITS POPUP OPEN: the popup closes with it, as Cancel -- red was picked and owA still reads first; no window, no target = [popupPick owPop value red;window closing: owHost takes its popup owPop with it;window closed: owPop;window closed: owHost;owA [ first ] hits 1 targets 0 / holds]
