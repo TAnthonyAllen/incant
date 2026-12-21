@@ -10914,6 +10914,16 @@ _ofeq "refusedLoopT RL-1 old road, a bare field as the condition (the fixit): wh
 _ofeq "refusedLoopT RL-2 old road, the shapes that already ended: a compared condition, a call, a for" "$(_rlS whileCompared)$(_rlS whileCall)$(_rlS forList)" "1 1 - 1|1 1 - 1|1 1 - 1|"
 _ofeq "refusedLoopT RL-3 old road, no refusal (the controls): while and do turn three times and the action goes on" "$(_rlS control)$(_rlS doControl)" "3 0 3 1|3 0 3 1|"
 _ofeq "refusedLoopT RL-4 the new road = the old road, line by line (vacuity: 32 lines)" "$(cmp -s "$T/rl.1" "$T/rl.2" && echo same || echo differs) $(wc -l < "$T/rl.2" | tr -d ' ')" "same 32"
+#  refuseLastT SEQ 928 (Tony's ruling of 2026-12-20 16:21, stroke 3; Clay's GO 3 of 2026-12-21 15:45): THE ENGINE'S THREE STATEMENT TRIPWIRES, an if, a while and a do
+#  whose governed statement is missing from the label, say REFUSED <word> -- <why> (<action>) through refusedSay and the run exits 4. Before it each printed
+#  "<action>: REFUSING -- ..." at exit 0 and no fleet row reached one. Old road (action bodies). processCode's line (a label with no rStuff) is the fourth and
+#  no kant reaches it. H7 (the fix committed first): the three calls back to cerr lines, rebuilt, LT-0 reads 0 1 and LT-1 reads 0 0 0.
+_rflF=$(ip refuseLastT)
+perl -e 'alarm 30; exec @ARGV' "$B" "$_rflF" > "$T/rfl.o" 2> "$T/rfl.e"; _rflX=$?
+_ofeq "refuseLastT LT-0 exit (refusals in it) / sentinel" "$_rflX $(grep -c '^REFUSELASTT SENTINEL' "$T/rfl.e")" "4 1"
+_ofeq "refuseLastT LT-1 refused by name, once each: if, while, do" "$(grep -c '^REFUSED if -- the condition parsed but its governed statement is MISSING.* (aCTionIF)$' "$T/rfl.e") $(grep -c '^REFUSED while -- the loop parsed but its body StatemenT is MISSING from the label (aCTionWhilE)$' "$T/rfl.e") $(grep -c '^REFUSED do -- the loop parsed but its body StatemenT is MISSING from the label (aCTionDO)$' "$T/rfl.e")" "1 1 1"
+_ofeq "refuseLastT LT-2 the say does not end the action: the if's and the while's next statement ran" "$(grep -c '^LT if after' "$T/rfl.e") $(grep -c '^LT while after' "$T/rfl.e")" "1 1"
+_ofeq "refuseLastT LT-3 the control: an if with its statement writes 5 and refuses nothing (REFUSED lines in the run: the three)" "$(grep -c '^LT control 5' "$T/rfl.e") $(grep -c '^REFUSED' "$T/rfl.e")" "1 3"
 #  partNotThereT SEQ 906 (the silent ones, ruling 6; Tony, 2026-12-17; Clay's GO 1 of 2026-12-18 10:31): A WRITE, A STEP OR A NEGATE ON A PART THAT IS NOT THERE
 #  REFUSES BY NAME, where each ended the run at exit 139. Fixits starlessHeldWriteCrash and newRoadTextAssignCrash retired here by mapping: the first's
 #  statement is PN-4 (its "made" the action's first statement), the second's is PN-5, their sentinels the sentinel. H7 (run SEQ 906, the fix committed
