@@ -8496,6 +8496,10 @@ kindRow "jitRefuseFlagT JRS-F = RS-F: b c d -- the later statements land (born r
 #  `noPrinT`), takes its leading-dot arm, and sets nothing. Moves to 1 when that is cured.
 #  RE-PINNED 0 -> 1, SEQ 863: a body run from testing() is now entered as a call is, lastREF on the action itself, so the statement's bare
 #  noPrinT has a field to read at RUN time as it has interpreted, and the flag is set. The intended value; = RS-F.
+#  FIXIT jitSetFlagTemp RETIRED BY MAPPING, 2026-12-21 (Clay's GO 3; it read as wanted since SEQ 863 and the `:.` cure of seal 622, flagNameOf).
+#  Its two assertions and where each lives: "a jitted `x :. noPrinT` reads 1" -> the row below (JRS-F a's flag = 1);
+#  "the later `y.noPrinT = 1` store in the same jitted body reads 1" -> the row above (JRS-F b c d land, 1 7 6) and "jitRefuseFlagT jitted".
+#  Its warning that an earlier action call masked the defect no longer applies: the flag is a name and is never evaluated (setFlagNameT).
 kindRow "jitRefuseFlagT JRS-F a's flag = RS-F (was the known defect, 0, until SEQ 863)" "$(grep '^JRS-F ' "$T/jrf" | awk '{print $6}')" "1"
 kindRow "jitRefuseFlagT REFUSED lines (jit-only, raises nothing)" "$(grep -c '^REFUSED' "$T/jrf")" "0"
 #  THE BOUNDARY CLEAR'S WITNESS: no value row can see it -- without it the refusal stands and every LATER statement is
