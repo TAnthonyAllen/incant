@@ -69,7 +69,7 @@ define
                 if tyEachBad == 1;
                     tyEach = 0;
                     tyRegOk = 2;
-                    cerr "drawSpans: REFUSING" tyFt "-- its text names each outside a poured field; left as written":;
+                    cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;
                 if tyEach == 1;
                     tyRegOk = 2;
                     tyNmS = string $*tyNm$;
@@ -122,7 +122,7 @@ define
                         tsHit = 1;
                     if tsEachHit == 0;
                         tyFt := *tsWho.taG;
-                        cerr "drawSpans: REFUSING" tyFt "-- its text names each outside a poured field; left as written":;
+                        cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;
                 tyTt := *tyTop.taG;
                 if tyEach == 0;
                     if *tyTt == *tyNm;
@@ -170,7 +170,7 @@ define
                 // runsOwnStyle the run holds its own deep copy of the style, with its placeholders resolved through the look its form was laid out under (ownLayoutsLook, below; until SEQ 762 the look of the last layout) (SEQ 655, stroke 4); a box attribute in it is warned by name and does nothing in a run
                 if tyIsStyle == 1;
                     tyOwn := copyDeep(sTYLEs[*tyNm]);
-                    rlSays = "drawSpans:";
+                    rlSays = "(drawSpans)";
                     // ownLayoutsLook the run is resolved through the look its own form was laid out under, read from the copy (tsLookFind), not through the look of whichever layout ran last; the shared look fields are put back after (popups stroke 0, F-158)
                     tsLookFind(*tsWho);
                     tyLkWasHas = lkHas;
@@ -183,7 +183,7 @@ define
                     resolveLook(*tyOwn);
                     lkHas = tyLkWasHas;
                     if tyLkWasHas == 1;     lkLook := *tyLkWas;
-                    rlSays = "setFrame:";
+                    rlSays = "(setFrame)";
                     tsRun.style := *tyOwn;
                     tsRunName = *tyNm;
                     tsBoxWarn(*tyOwn);

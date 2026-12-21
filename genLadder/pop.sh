@@ -11295,7 +11295,10 @@ fdRow "fillReadT after a write to the source: plain fill= stays the copy" "$(_fr
 _rfF=$(ip reframeT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_rfF" > "$T/rf.o" 2> "$T/rf.e"; _rfx=$?
 _rfb () { sed -n "/^RF-$1 $3 /,/^RF-$2 $3 /p" "$T/rf.o" | sed '1d;$d'; }
-_ofeq "reframeT exit / sentinel" "$_rfx $(grep -c '^REFRAME SENTINEL' "$T/rf.e")" "0 1"
+#  ⚑ THE KANT-REFUSAL RE-PIN, SEQ 926 (Tony's ruling of 2026-12-20 16:21; stroke 1, the refusals written in kant): setFrame's lines read
+#  REFUSED <field> -- <why> (setFrame), kantsDoor hears them, and reframeT's run exits 4. Four rows here re-pinned by the one rule: the exit row
+#  (0 became 4) and RF-6, RF-11, RF-15 (the pinned text took the new pattern). The rule and the other rows are in genLadder/formsPop.sh, at its _krx.
+_ofeq "reframeT exit / sentinel" "$_rfx $(grep -c '^REFRAME SENTINEL' "$T/rf.e")" "4 1"
 _rfSame=""; _rfTwice=""; _rfLaid=""
 for _rfs in pSimple pSumple pPct pTri pStar pNest pDeep pOver pStack pBare; do
     _rfd1=$(_rfb DEF-BEFORE RUN1 ${_rfs}Req); _rfd2=$(_rfb DEF-AFTER END ${_rfs}Req)
@@ -11309,7 +11312,7 @@ _ofeq "reframeT RF-2 a second run reads like the first (shapes whose two runs ag
 _ofeq "reframeT RF-3 anti-vacuity: the returned copy carries frames (shapes whose run prints a width)" "$_rfLaid" "pSimple pSumple pPct pTri pStar pNest pDeep pOver pStack pBare "
 _ofeq "reframeT RF-4 down=3 gives 6 cells on the first run and 6 on the second, not 18" "$(_rfb RUN1 RUN2 pTriReq | grep -c '^	t[AB] ') $(_rfb RUN2 DEF-AFTER pTriReq | grep -c '^	t[AB] ')" "6 6"
 _ofeq "reframeT RF-5 a declared 50% is still a percent for the second run: half is 100 of 200 both times" "$(_rfb RUN1 RUN2 pPctReq | grep '^	half ' | sed 's/.*w=\([0-9]*\).*/\1/') $(_rfb RUN2 DEF-AFTER pPctReq | grep '^	half ' | sed 's/.*w=\([0-9]*\).*/\1/')" "100 100"
-_ofeq "reframeT RF-6 a request with no form refuses by name" "$(grep -c '^setFrame: REFUSING pNoForm -- its request holds no form' "$T/rf.e") $(grep -c '^RF-NONE done' "$T/rf.o")" "1 2"
+_ofeq "reframeT RF-6 a request with no form refuses by name" "$(grep -c '^REFUSED pNoForm -- its request holds no form' "$T/rf.e") $(grep -c '^RF-NONE done' "$T/rf.o")" "1 2"
 #  RE-PIN of RF-6 and the three shape lists (SEQ 626 W2, same day): the fixture gained pDeep and a second refused request, so "RF-NONE done" prints twice
 #  and the lists gain pDeep. pDeep is five levels deep and is the row for copyDeep: on copyOf's copy the definition's own deep fields were framed.
 #  STROKE 2 (W2): the request may hold frame:= a field of its own. The oracle for a resize is a FRESH RUN of a form declared at that size (pPct400).
@@ -11328,7 +11331,7 @@ _rfl () { _rfb RUN1 RUN2 $1 | sed 's/^[	 ]*//' | sed 's/ *$//' | tr '\n' '/'; }
 _ofeq "reframeT RF-14 a parent naming NO direction stacks its children as down does, and their x and y are not read (the default; today's, and the old GUI's)" "$(_rfl pBareReq)" "pBare x=100 y=200 w=300 h=150/bA x=100 y=200 w=300 h=40/bB x=100 y=240 w=300 h=110/"
 _ofeq "reframeT RF-12 overlay, parent at 100,200 300x150: a bare child fills it; x=10 y=20 lands at 110,220; x=0 y=0 at the origin; width=50% y=100; a child of a placed child is measured from that child" "$(_rfl pOverReq)" "pOver x=100 y=200 w=300 h=150/oFull x=100 y=200 w=300 h=150/oPlaced x=110 y=220 w=50 h=40/oZero x=100 y=200 w=30 h=30/oWide x=100 y=300 w=150 h=150/oInner x=300 y=205 w=80 h=80/oKid x=303 y=209 w=10 h=10/"
 _ofeq "reframeT RF-13 the control: under down, declared x and y are not read and the children stack" "$(_rfl pStackReq)" "pStack x=100 y=200 w=300 h=150/sA x=100 y=200 w=300 h=40/sB x=100 y=240 w=300 h=110/"
-_ofeq "reframeT RF-11 a frame lacking x and y refuses by name" "$(grep -c '^setFrame: REFUSING pPctShortReq -- its frame needs x, y, width and height' "$T/rf.e")" "1"
+_ofeq "reframeT RF-11 a frame lacking x and y refuses by name" "$(grep -c '^REFUSED pPctShortReq -- its frame needs x, y, width and height' "$T/rf.e")" "1"
 #  ⚑ frameStoreT -- G3 item 2 (built in the cheat, stroke 3b, SEQ 729; in utilities since the buy, 3c, SEQ 730; Tony ruled 2026-11-21): frames kept by form name in formFrames. setFrame reads its own
 #  form's entry for the top field when the request names no frame, then clears it; a missing part keeps the declared value. keepFrame writes an entry
 #  (a close); redrawWindow keeps the window's frame, then redraws (a resize, a click redraw). Mock events on firstLight, the window kept in flWin.
@@ -11356,7 +11359,7 @@ _ofeq "frameStoreT FS-11 the entry was left for descriptions' own open: 300x300 
 #  G3 item 1 (SEQ 727, 2026-11-21): one direction per field. A field naming both down and across is refused by name at layout, in
 #  frameMembers, and its members are not laid out (bCross keeps no x, y or width). Only pBoth is refused so; pSumple, the same grid
 #  written as rows, is laid out (RF-1 to RF-3). H7: the refusal removed, the line is gone and bCross is laid out.
-_ofeq "reframeT RF-15 a field naming both down and across refuses by name, once, and its member is not laid out" "$(grep -c '^setFrame: REFUSING pBoth -- it names both down and across' "$T/rf.e") $(grep -c 'names both down and across' "$T/rf.e") $(_rfb BOTH BOTHEND pBothReq | grep -c '^	bCross x=- y=- w=- h=50')" "1 1 1"
+_ofeq "reframeT RF-15 a field naming both down and across refuses by name, once, and its member is not laid out" "$(grep -c '^REFUSED pBoth -- it names both down and across' "$T/rf.e") $(grep -c 'names both down and across' "$T/rf.e") $(_rfb BOTH BOTHEND pBothReq | grep -c '^	bCross x=- y=- w=- h=50')" "1 1 1"
 _ofeq "reframeT RF-16 the same grid written as rows lays out 4 rows of 2 cells, 125x50, rows at y 100 150 200 250" "$(_rfb RUN1 RUN2 pSumpleReq | grep -c '^		crossing .* w=125 h=50') $(_rfb RUN1 RUN2 pSumpleReq | grep '^	pSumpleRow ' | sed 's/.* y=\([0-9]*\) .*/\1/' | xargs)" "8 100 150 200 250"
 #  ⚑ layoutQuietT -- SEQ 745 (Tony ruled 2026-11-22, item 2 of the registries dispatch: tester's noise, cured at its source). fillDownAcross
 #  compared a direction's value with 0 and with "*" whatever it held; a bare down or across reads as its own name and a counted one is a

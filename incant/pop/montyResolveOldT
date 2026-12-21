@@ -32,14 +32,14 @@ define
                         msPh = 0;
                         // eachIsTheRows it stands for the member of the nearest row at or above the field. A run's style is a copy on no form, so it has no row
                         tsEachHit = 0;
-                        if rlSays == "setFrame:";   tsEachFind(argument);
+                        if rlSays == "(setFrame)";   tsEachFind(argument);
                         if tsEachHit == 1;          *grup := **tsEach;
                         msLost = 0;
                         if tsEachHit == 0;
                             if psDepth == 0;        msLost = 1;
                         if msLost == 1;
                             msAttr = *grup.taG;
-                            cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
+                            cerr "REFUSED" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry" rlSays:;
             if msPh == 1;
                 msName := **grup.taG;
                 msDone = 0;
@@ -56,7 +56,7 @@ define
                             msDone = 1;
                 if msDone == 0;
                     msAttr = *grup.taG;
-                    cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook":;
+                    cerr "REFUSED" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook" rlSays:;
         pourContrast(argument);
         };
     ;

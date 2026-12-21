@@ -10,7 +10,7 @@ define
         sfHas = 0;
         if *sfReq["form"];      sfHas = 1;
         if sfHas == 0;
-            cerr "setFrame: REFUSING" argument.taG "-- its request holds no form; write form:=theForm":;
+            cerr "REFUSED" argument.taG "-- its request holds no form; write form:=theForm (setFrame)":;
             return;
         sfUse = 0;
         if *sfReq["frame"];     sfUse = 1;
@@ -18,13 +18,13 @@ define
             sfFrame := *sfReq["frame"];
             frameWhole(**sfFrame);
             if fwOk == 0;
-                cerr "setFrame: REFUSING" argument.taG "-- its frame needs x, y, width and height":;
+                cerr "REFUSED" argument.taG "-- its frame needs x, y, width and height (setFrame)":;
                 return;
         sfForm := *sfReq["form"];
         // holdsItself the names of the forms being laid out; one met again is a form inside itself, refused by name and not laid out
         sfName := **sfForm.taG;
         if sfChain[*sfName];
-            cerr "setFrame: REFUSING" argument.taG "-- the form" sfName "holds itself, directly or through another form; it is not laid out inside itself":;
+            cerr "REFUSED" argument.taG "-- the form" sfName "holds itself, directly or through another form; it is not laid out inside itself (setFrame)":;
             return;
         // topForm the name of the form this layout is for: the first one on sfChain, so a form held inside it is laid out under the same name. selectionPick and describePick read the selection kept under it (popups stroke 1)
         sfDeep = sfChain.listLengtH;

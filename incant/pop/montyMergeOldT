@@ -15,7 +15,7 @@ define
             // notHeld style:= is the only spelling (SEQ 624 R0): a quoted or copied style name is refused by name, here since F-156 took the floor's own style read away, and the field has no style
             if msIs == 1;
                 if msHeld == 0;
-                    cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
+                    cerr "REFUSED" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired) (styleOf)":;
             if msHeld == 0;         msIs = 0;
             // styleOfTheRow style:=each is the style the row's member is
             if msIs == 1;
