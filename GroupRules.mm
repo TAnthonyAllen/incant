@@ -10200,7 +10200,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 		if ( (isCOUNT(ruler->repeatLimit->groupBody->flags.data) || isNUMBER(ruler->repeatLimit->groupBody->flags.data)) && ruler->repeatLimit->getCount() > 0 )
 			return;
 		::fprintf(stderr,"REFUSED repeatLimit write: %s is not a usable limit\n",ruler->repeatLimit->getText());
-		refusalNote("REFUSED repeatLimit write: ",ruler->repeatLimit->getText()," is not a usable limit");
+		::refusalNote("REFUSED repeatLimit write: ",ruler->repeatLimit->getText()," is not a usable limit");
 		::fprintf(stderr,"    keeping repeatLimit %s\n",::toStringFromInt(priorLimit));
 		::fprintf(stderr,"    limits already stamped are unchanged\n");
 		ruler->repeatLimit->setCount(priorLimit);
@@ -10209,7 +10209,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	if ( (isCOUNT(ruler->maxLimit->groupBody->flags.data) || isNUMBER(ruler->maxLimit->groupBody->flags.data)) && ruler->maxLimit->getCount() > 0 )
 		return;
 	::fprintf(stderr,"REFUSED maxLimit write: %s is not a usable limit\n",ruler->maxLimit->getText());
-	refusalNote("REFUSED maxLimit write: ",ruler->maxLimit->getText()," is not a usable limit");
+	::refusalNote("REFUSED maxLimit write: ",ruler->maxLimit->getText()," is not a usable limit");
 	::fprintf(stderr,"    keeping maxLimit %s\n",::toStringFromInt(priorLimit));
 	::fprintf(stderr,"    limits already stamped are unchanged\n");
 	ruler->maxLimit->setCount(priorLimit);
@@ -16506,7 +16506,6 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	measureKindArm(char*,GroupItem*)
 	measurePlusEQWrite(GroupItem*)
 	measurePlusEQWrite(GroupItem*)
-	refusalNote(char*,char*,char*)
 	defineKeep(null*,int)
 	floor(double)
 */

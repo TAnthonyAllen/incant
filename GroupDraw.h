@@ -24,6 +24,7 @@ double opacityOf(GroupItem *field);
 extern "C" GroupItem *openPDF(GroupItem *request);
 extern "C" GroupItem *pixelAt(GroupItem *field);
 extern "C" GroupItem *readPDF(GroupItem *request);
+extern "C" void refusedSay(char *action, char *field, char *why);
 double roundedOf(GroupItem *field);
 int shadowPart(GroupItem *field);
 extern "C" GroupItem *styleComponent(GroupItem *field, char *component);

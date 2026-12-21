@@ -4,6 +4,7 @@
 #include "OCroutines.h"
 #include "StringRoutines.h"
 #include "GroupItem.h"
+#include "GroupRules.h"
 #include "GroupControl.h"
 #include "GroupBody.h"
 #include "Layout.h"
@@ -30,7 +31,7 @@ extern "C" GroupItem *closePDF(GroupItem *request)
 	GroupItem *top = (formF && isGROUP(formF->groupBody->flags.data)) ? formF->getGroup() : 0;
 	CGContextRef ctx = top ? (CGContextRef)top->getPointer() : 0;
 	if (!ctx) {
-	::fprintf(stderr,"closePDF: REFUSING %s -- its form holds no open PDF\n", request->groupBody->tag);
+	::refusedSay("closePDF", request->groupBody->tag, "its form holds no open PDF");
 	return 0; }
 	CGPDFContextEndPage(ctx);
 	CGPDFContextClose(ctx);
@@ -78,7 +79,7 @@ char 		*value = 0;
 		else	colour = getColor(value);
 		if ( !colour )
 			{
-			::fprintf(stderr,"displayBorder: REFUSING %s -- %s names no colour that could be realised\n",field->groupBody->tag,comp->groupBody->tag);
+			 { char why[512]; ::snprintf(why,sizeof(why),"%s names no colour that could be realised",comp->groupBody->tag); ::refusedSay("displayBorder", field->groupBody->tag, why); } 
 			return 0;
 			}
 		}
@@ -87,7 +88,7 @@ char 		*value = 0;
 	GroupItem   *top    = displayOf(field);
 	CGContextRef ctx    = top ? (CGContextRef)top->getPointer() : 0;
 	if (!ctx) {
-	::fprintf(stderr,"displayBorder: REFUSING %s -- no display; call makeDisplay first\n", field->groupBody->tag);
+	::refusedSay("displayBorder", field->groupBody->tag, "no display; call makeDisplay first");
 	return 0; }
 	const char *bad = 0;
 	auto widthOf = [&](const char *name, CGFloat *w) -> int {
@@ -104,7 +105,7 @@ char 		*value = 0;
 	int t = widthOf("topBorder", &wT), b = widthOf("bottomBorder", &wB);
 	int l = widthOf("leftBorder", &wL), r = widthOf("rightBorder", &wR);
 	if (bad) {
-	::fprintf(stderr,"displayBorder: REFUSING %s -- %s's value is not a width\n", field->groupBody->tag, bad);
+	{ char why[512]; ::snprintf(why,sizeof(why),"%s's value is not a width",bad); ::refusedSay("displayBorder", field->groupBody->tag, why); }
 	return 0; }
 	int plain = 0;
 	if (!t && !b && !l && !r) {
@@ -168,7 +169,7 @@ char 		*value = 0;
 	comp = field->get("fill");
 	if ( !comp )
 		{
-		::fprintf(stderr,"displayFill: REFUSING %s -- it names no fill\n",field->groupBody->tag);
+		 ::refusedSay("displayFill", field->groupBody->tag, "it names no fill"); 
 		return 0;
 		}
 	// heldNotName := draws the field it holds; a # value is parsed where it sits; any other value is a name, looked up at draw (Tony, SEQ 535 R1, SEQ 549 R0)
@@ -181,7 +182,7 @@ char 		*value = 0;
 	else	colour = getColor(value);
 	if ( !colour )
 		{
-		::fprintf(stderr,"displayFill: REFUSING %s -- %s names no colour that could be realised\n",field->groupBody->tag,comp->groupBody->tag);
+		 { char why[512]; ::snprintf(why,sizeof(why),"%s names no colour that could be realised",comp->groupBody->tag); ::refusedSay("displayFill", field->groupBody->tag, why); } 
 		return 0;
 		}
 	
@@ -189,8 +190,7 @@ char 		*value = 0;
 	GroupItem   *top    = displayOf(field);
 	CGContextRef ctx    = top ? (CGContextRef)top->getPointer() : 0;
 	if (!ctx) {
-	::fprintf(stderr,"displayFill: REFUSING %s -- no display; call makeDisplay first\n",
-	field->groupBody->tag);
+	::refusedSay("displayFill", field->groupBody->tag, "no display; call makeDisplay first");
 	return 0; }
 	CGFloat r = 0, g = 0, b = 0, a = 0;
 	[colour getRed:&r green:&g blue:&b alpha:&a];
@@ -244,12 +244,12 @@ extern "C" GroupItem *displayImage(GroupItem *request)
 	GroupItem *field  = (fieldSlot && isGROUP(fieldSlot->groupBody->flags.data)) ? fieldSlot->getGroup() : 0;
 	GroupItem *source = (sourceSlot && isGROUP(sourceSlot->groupBody->flags.data)) ? sourceSlot->getGroup() : 0;
 	if (!field || !source) {
-	::fprintf(stderr,"displayImage: REFUSING %s -- needs field:= and source:=\n", request->groupBody->tag);
+	::refusedSay("displayImage", request->groupBody->tag, "needs field:= and source:=");
 	return 0; }
 	GroupItem   *top = displayOf(field);
 	CGContextRef ctx = top ? (CGContextRef)top->getPointer() : 0;
 	if (!ctx) {
-	::fprintf(stderr,"displayImage: REFUSING %s -- no display; call makeDisplay first\n", field->groupBody->tag);
+	::refusedSay("displayImage", field->groupBody->tag, "no display; call makeDisplay first");
 	return 0; }
 	//  fitOf fill is the one fit; a slot holding no group means fill; any other name is refused, nothing drawn (R5)
 	GroupItem *fitSlot = request->get("fit");
@@ -257,7 +257,7 @@ extern "C" GroupItem *displayImage(GroupItem *request)
 	if (fitNode) {
 	char *named = fitNode->getText();
 	if (!named || ::strcmp(named,"fill")) {
-	::fprintf(stderr,"displayImage: REFUSING %s's fit=%s -- the only fit is fill\n", field->groupBody->tag, named ? named : "");
+	{ char why[512]; ::snprintf(why,sizeof(why),"its fit=%s is not fill, the only fit",named ? named : ""); ::refusedSay("displayImage", field->groupBody->tag, why); }
 	return 0; } }
 	unsigned int kind = source->groupBody->flags.data;
 	char *path = (isSTRING(kind) || isTOKEN(kind)) ? source->getText() : 0;
@@ -277,7 +277,7 @@ extern "C" GroupItem *displayImage(GroupItem *request)
 	if (::getenv("INCANT_PICTURE_SAID")) ::fprintf(stderr,"=== displayImage read %s from its file ===\n", path ? path : "(no path)"); }
 	CGImageRef image  = loaded ? [loaded CGImageForProposedRect:NULL context:nil hints:nil] : 0;
 	if (!image) {
-	::fprintf(stderr,"displayImage: REFUSING %s -- cannot read an image from %s\n", field->groupBody->tag, path ? path : "(no path)");
+	{ char why[512]; ::snprintf(why,sizeof(why),"cannot read an image from %s",path ? path : "(no path)"); ::refusedSay("displayImage", field->groupBody->tag, why); }
 	if (loaded) [loaded release];
 	return 0; }
 	NSRect  framed = ::getFrame(field);
@@ -402,24 +402,24 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	GroupItem *field  = (fieldSlot && isGROUP(fieldSlot->groupBody->flags.data)) ? fieldSlot->getGroup() : 0;
 	GroupItem *source = (sourceSlot && isGROUP(sourceSlot->groupBody->flags.data)) ? sourceSlot->getGroup() : 0;
 	if (!field || !source) {
-	::fprintf(stderr,"drawSpans: REFUSING %s -- needs field:= and source:=\n", request->groupBody->tag);
+	::refusedSay("drawSpans", request->groupBody->tag, "needs field:= and source:=");
 	return 0; }
 	unsigned int kind = source->groupBody->flags.data;
 	//  oneLevel the text is the source's own string; a source that holds a group is a group inside a group
 	if (isGROUP(kind)) {
-	::fprintf(stderr,"drawSpans: REFUSING %s -- its text is a group holding a group; one level only\n", field->groupBody->tag);
+	::refusedSay("drawSpans", field->groupBody->tag, "its text is a group holding a group; one level only");
 	return 0; }
 	if (!isSTRING(kind) && !isTOKEN(kind)) return request;
 	//  topText a top's pointer slot shares its union with the text slot, so a top that holds a display and a string has lost the string
 	if (source->groupBody->flags.isPointer) {
-	::fprintf(stderr,"drawSpans: REFUSING %s -- a top keeps its display in its text slot; put the text on a child\n", source->groupBody->tag);
+	::refusedSay("drawSpans", source->groupBody->tag, "a top keeps its display in its text slot; put the text on a child");
 	return 0; }
 	char *text = source->getText();
 	if (!text || !*text) return request;
 	GroupItem   *top = displayOf(field);
 	CGContextRef ctx = top ? (CGContextRef)top->getPointer() : 0;
 	if (!ctx) {
-	::fprintf(stderr,"drawSpans: REFUSING %s -- no display; call makeDisplay first\n", field->groupBody->tag);
+	::refusedSay("drawSpans", field->groupBody->tag, "no display; call makeDisplay first");
 	return 0; }
 	GroupItem *fontNode = heldBy(request->get("font")), *colorNode = heldBy(request->get("color"));
 	NSFont *font = fontNode ? ::getFont(fontNode) : 0;
@@ -438,8 +438,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	char *named = alignNode->getText();
 	if (named && (!::strcmp(named,"left") || !::strcmp(named,"center") || !::strcmp(named,"right") || !::strcmp(named,"justify")))
 	align = named;
-	else ::fprintf(stderr,"drawSpans: REFUSING %s's align=%s -- not left, center, right or justify; drawn left\n",
-	field->groupBody->tag, named ? named : ""); }
+	else { char why[512]; ::snprintf(why,sizeof(why),"its align=%s is not left, center, right or justify; drawn left",named ? named : ""); ::refusedSay("drawSpans", field->groupBody->tag, why); } }
 	int alignKind = !::strcmp(align,"center") ? 1 : !::strcmp(align,"right") ? 2 : !::strcmp(align,"justify") ? 3 : 0;
 	//  valignOf top, center or bottom as kant resolved it; none is top; any other value is refused by name and drawn top (SEQ 605 R1)
 	GroupItem  *valignNode = heldBy(request->get("valign"));
@@ -448,8 +447,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	char *named = valignNode->getText();
 	if (named && (!::strcmp(named,"top") || !::strcmp(named,"center") || !::strcmp(named,"bottom")))
 	valign = named;
-	else ::fprintf(stderr,"drawSpans: REFUSING %s's valign=%s -- not top, center or bottom; drawn top\n",
-	field->groupBody->tag, named ? named : ""); }
+	else { char why[512]; ::snprintf(why,sizeof(why),"its valign=%s is not top, center or bottom; drawn top",named ? named : ""); ::refusedSay("drawSpans", field->groupBody->tag, why); } }
 	int valignKind = !::strcmp(valign,"center") ? 1 : !::strcmp(valign,"bottom") ? 2 : 0;
 	CTFontRef ct = (CTFontRef)font;
 	//  italicTrait italic is a text property kant resolved (SEQ 624): the nearest field naming it decides; italic=off is off, anything else is on. The family's italic face, by trait; a family with none warns by name and draws upright
@@ -758,16 +756,14 @@ extern "C" GroupItem *makeDisplay(GroupItem *field)
 	NSRect framed = ::getFrame(field);
 	int w = (int)framed.size.width, h = (int)framed.size.height;
 	if (w < 1 || h < 1) {
-	::fprintf(stderr,"makeDisplay: REFUSING %s -- frame is %dx%d; needs width and height attributes\n",
-	field->groupBody->tag, w, h);
+	{ char why[512]; ::snprintf(why,sizeof(why),"frame is %dx%d; needs width and height attributes",w, h); ::refusedSay("makeDisplay", field->groupBody->tag, why); }
 	return 0; }
 	CGColorSpaceRef  cs  = CGColorSpaceCreateDeviceRGB();
 	CGContextRef     ctx = CGBitmapContextCreate(0, w, h, 8, 0, cs,
 	kCGImageAlphaPremultipliedLast);
 	CGColorSpaceRelease(cs);
 	if (!ctx) {
-	::fprintf(stderr,"makeDisplay: REFUSING %s -- CGBitmapContextCreate failed\n",
-	field->groupBody->tag);
+	::refusedSay("makeDisplay", field->groupBody->tag, "CGBitmapContextCreate failed");
 	return 0; }
 	/*  THE POINTER SLOT, NOT THE OBJECT SLOT. getObject/setObject are typed
 	NSObject* and a CGContextRef is not one -- it is a CF type, so the
@@ -822,7 +818,7 @@ double 		alpha = 1.0;
 	else if (isNUMBER(d))   alpha = comp->getNumber();
 	else                    alpha = -1;
 	if (alpha < 0 || alpha > 1) {
-	::fprintf(stderr,"opacityOf: REFUSING %s -- opacity's value is not a number from 0 to 1; drawn opaque\n", field->groupBody->tag);
+	::refusedSay("opacityOf", field->groupBody->tag, "opacity's value is not a number from 0 to 1; drawn opaque");
 	alpha = 1.0; }
 	
 	return alpha;
@@ -852,14 +848,14 @@ extern "C" GroupItem *openPDF(GroupItem *request)
 	char *path = pathF ? pathF->getText() : 0;
 	double w = wF ? wF->getNumber() : 0, h = hF ? hF->getNumber() : 0;
 	if (!path || !*path || !top || w < 1 || h < 1) {
-	::fprintf(stderr,"openPDF: REFUSING %s -- needs path, form:= its top field, and width and height\n", request->groupBody->tag);
+	::refusedSay("openPDF", request->groupBody->tag, "needs path, form:= its top field, and width and height");
 	return 0; }
 	CFURLRef url = CFURLCreateFromFileSystemRepresentation(0, (const UInt8*)path, ::strlen(path), false);
 	CGRect   box = CGRectMake(0, 0, w, h);
 	CGContextRef ctx = url ? CGPDFContextCreateWithURL(url, &box, 0) : 0;
 	if (url) CFRelease(url);
 	if (!ctx) {
-	::fprintf(stderr,"openPDF: REFUSING %s -- could not create %s\n", request->groupBody->tag, path);
+	{ char why[512]; ::snprintf(why,sizeof(why),"could not create %s",path); ::refusedSay("openPDF", request->groupBody->tag, why); }
 	return 0; }
 	CGPDFContextBeginPage(ctx, 0);
 	NSRect framed = ::getFrame(top);
@@ -918,14 +914,14 @@ extern "C" GroupItem *readPDF(GroupItem *request)
 	GroupItem *pathF = request->get("path");
 	char *path = pathF ? pathF->getText() : 0;
 	if (!path || !*path) {
-	::fprintf(stderr,"readPDF: REFUSING %s -- needs path\n", request->groupBody->tag);
+	::refusedSay("readPDF", request->groupBody->tag, "needs path");
 	return 0; }
 	CFURLRef url = CFURLCreateFromFileSystemRepresentation(0, (const UInt8*)path, ::strlen(path), false);
 	CGPDFDocumentRef doc = url ? CGPDFDocumentCreateWithURL(url) : 0;
 	if (url) CFRelease(url);
 	CGPDFPageRef page = doc ? CGPDFDocumentGetPage(doc, 1) : 0;
 	if (!page) {
-	::fprintf(stderr,"readPDF: REFUSING %s -- no readable page 1 in %s\n", request->groupBody->tag, path);
+	{ char why[512]; ::snprintf(why,sizeof(why),"no readable page 1 in %s",path); ::refusedSay("readPDF", request->groupBody->tag, why); }
 	if (doc) CGPDFDocumentRelease(doc);
 	return 0; }
 	CGRect box = CGPDFPageGetBoxRect(page, kCGPDFMediaBox);
@@ -934,7 +930,7 @@ extern "C" GroupItem *readPDF(GroupItem *request)
 	CGContextRef    ctx = CGBitmapContextCreate(0, w, h, 8, 0, cs, kCGImageAlphaPremultipliedLast);
 	CGColorSpaceRelease(cs);
 	if (!ctx) {
-	::fprintf(stderr,"readPDF: REFUSING %s -- CGBitmapContextCreate failed\n", request->groupBody->tag);
+	::refusedSay("readPDF", request->groupBody->tag, "CGBitmapContextCreate failed");
 	CGPDFDocumentRelease(doc);
 	return 0; }
 	CGContextDrawPDFPage(ctx, page);
@@ -944,6 +940,26 @@ extern "C" GroupItem *readPDF(GroupItem *request)
 	request->setPointer((void*)ctx);
 	
 	return request;
+}
+
+/*****************************************************************************
+	refusedSay -- THE ENGINE'S ONE SAY for a refusal raised below kant, in the
+    drawing floor (this file) and the window host (guiHost.mm). Tony's ruling of
+    2026-12-20 16:21, stroke 2 (SEQ 927). It prints
+        REFUSED <field> -- <why> (<action>)
+    the pattern of refuse() and of the refusals written in kant, and notes it
+    as refuse() does (refusalNote), so the run ends at exit 4. It does NOT arm
+    the unwind: a line that refuses a value and draws on (drawn left, drawn
+    square, drawn opaque) goes on drawing, and still counts.
+*****************************************************************************/
+extern "C" void refusedSay(char *action, char *field, char *why)
+{
+char 	*tail = 0;
+	if ( !field )
+		field = "(none)";
+	tail = ::concat(5," -- ",why," (",action,")");
+	::fprintf(stderr,"REFUSED %s%s\n",field,tail);
+	::refusalNote("REFUSED ",field,tail);
 }
 
 /*****************************************************************************
@@ -982,7 +998,7 @@ double 		radius = 0.0;
 	if (isCOUNT(d))         radius = comp->getCount();
 	else if (isNUMBER(d))   radius = comp->getNumber();
 	else {
-	::fprintf(stderr,"roundedOf: REFUSING %s -- rounded's value is not a radius; drawn square\n", field->groupBody->tag);
+	::refusedSay("roundedOf", field->groupBody->tag, "rounded's value is not a radius; drawn square");
 	radius = 0.0; }
 	if (radius < 0) radius = 0.0;
 	
@@ -1045,7 +1061,7 @@ GroupItem 	*style = 0;
 		return 0;
 	if ( isGROUP(style->groupBody->flags.data) )
 		return style->getGroup();
-	::fprintf(stderr,"styleOf: REFUSING %s -- its style is not held; write style:=name (a quoted or copied style name is retired)\n",field->groupBody->tag);
+	 ::refusedSay("styleOf", field->groupBody->tag, "its style is not held; write style:=name (a quoted or copied style name is retired)"); 
 	return 0;
 }
 
