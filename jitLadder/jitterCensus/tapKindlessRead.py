@@ -14,7 +14,7 @@ def patch(p, old, new):
 
 old = '''    if (llvm::verifyFunction(*fn, &llvm::errs())) {
         fprintf(stderr,
-            "=== jitRunAction: INVALID IR for %s -- REFUSING to run it ===\\n",'''
+            "=== jitRunAction: INVALID IR for %s -- not run, handed back ===\\n",'''
 patch('jitEmitters.rtn', old, '''    if ( ::getenv("INCANT_KLTAP") ) {
         static int klSerial = 0; klSerial++;
         static std::set<std::string> *krSeen = new std::set<std::string>();

@@ -46,7 +46,7 @@ patch('jitEmitters.rtn', '''    bool handed = gJitHandOver;
 
 patch('jitEmitters.rtn', '''    if (llvm::verifyFunction(*fn, &llvm::errs())) {
         fprintf(stderr,
-            "=== jitRunAction: INVALID IR for %s -- REFUSING to run it ===\\n",''', '''    if ( ::getenv("INCANT_DGTAP") ) { for ( auto &dg : gDgPend ) ::dgEmit(dg.first ? "open" : "nostmt", dg.second); gDgPend.clear(); }
+            "=== jitRunAction: INVALID IR for %s -- not run, handed back ===\\n",''', '''    if ( ::getenv("INCANT_DGTAP") ) { for ( auto &dg : gDgPend ) ::dgEmit(dg.first ? "open" : "nostmt", dg.second); gDgPend.clear(); }
     if (llvm::verifyFunction(*fn, &llvm::errs())) {
         fprintf(stderr,
-            "=== jitRunAction: INVALID IR for %s -- REFUSING to run it ===\\n",''')
+            "=== jitRunAction: INVALID IR for %s -- not run, handed back ===\\n",''')

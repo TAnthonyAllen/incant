@@ -620,7 +620,7 @@ extern int jitBuildFunction(GroupItem action)
     //  tell apart from a real regression.
     if (llvm::verifyFunction(*fn, &llvm::errs())) {
         fprintf(stderr,
-            "=== jitRunAction: INVALID IR for %s -- REFUSING to run it ===\n",
+            "=== jitRunAction: INVALID IR for %s -- not run, handed back ===\n",
             fnName);
         fflush(stderr);
         gJitBuilder = nullptr;
@@ -1997,7 +1997,7 @@ extern int jitEmitContinue()
     llvm::IRBuilder<> *b = gJitBuilder;
     if (!b) return 0;
     if (gLoopCondBlocks.empty()) {
-        ::fprintf(stderr, "=== jitEmitContinue: no enclosing loop -- REFUSING ===\n");
+        ::fprintf(stderr, "=== jitEmitContinue: no enclosing loop -- handed back ===\n");
         ::fflush(stderr);
         return 0; }
     llvm::LLVMContext &ctx = b->getContext();
@@ -2616,7 +2616,7 @@ extern int jitEmitReturn()
     llvm::IRBuilder<> *b = gJitBuilder;
     if (!b) return -1;
     if (!gJitEpilogueBB) {
-        ::fprintf(stderr, "=== jitEmitReturn: no epilogue block -- REFUSING ===\n");
+        ::fprintf(stderr, "=== jitEmitReturn: no epilogue block -- handed back ===\n");
         ::fflush(stderr);
         return -1; }
     llvm::LLVMContext &ctx = b->getContext();
@@ -2629,7 +2629,7 @@ extern int jitEmitReturn()
     //  return-free callee's IR byte-identical (JitInlineFrame's H7 note).
     if (!gJitInlining.empty()) {
         if (gJitInlineFrames.empty() || !gJitInlineFrames.back().exitBB) {
-            ::fprintf(stderr, "=== jitEmitReturn: inlining with no frame -- REFUSING ===\n");
+            ::fprintf(stderr, "=== jitEmitReturn: inlining with no frame -- handed back ===\n");
             ::fflush(stderr);
             return -1; }
         JitInlineFrame &f = gJitInlineFrames.back();

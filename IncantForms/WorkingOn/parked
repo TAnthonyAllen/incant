@@ -52,6 +52,15 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+DOCKETED, a gap filler, waits on the Skill (Tony, 2026-12-21 16:11; not ruled, nothing built): A CLUELESS AI TESTS
+   THE SKILL. TONY: "We need a clueless AI to test out our Skills list, once we have it. Chati and Clod are not
+   clueless enough. How about Gemini?" Clay's notes: the tester gets the Skill and a short task list and nothing
+   else (no theBar, no repo, no memory); it writes kant, Clod runs it, where it trips is the result; it saves its
+   kant and the refusal lines it got back. Clay's lean: Gemini and a fresh Claude with no project context. Tony
+   (16:15): Paige's AI may join, given a task list she only passes on; Chati invites her once the Skill is up to
+   snuff. Clod: one DOCKETED line in Topics/kant's plan at your next commit (the shutdown order of 16:11 was
+   erased without it).
+
 RULED, PARKED FOR ITS ORDER (fixit kantRefusalExitsZero; Clod's count, SEQ 925): EVERY REFUSAL EXITS 4 AND READS
    THE SAME. TONY, 2026-12-20 16:21, to "every REFUSING line, in kant or in the engine, ends the run at exit 4,
    including the ones that draw on": "yes and refuse lines should have the same pattern."

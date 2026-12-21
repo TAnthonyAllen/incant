@@ -2536,6 +2536,9 @@ _ofeq "layOrderT a click outlines the one field clicked: a written row's cell, a
 _ofeq "layOrderT laid out again after the click = a fresh layout with that selection (fields that differ / fields read, more than 40)" "$(grep '^LO clicked' "$T/lo.o" | sed 's/^LO clicked//' > "$T/lo.c"; grep '^LO fresh' "$T/lo.o" | sed 's/^LO fresh//' | diff "$T/lo.c" - | grep -c '^[<>]' | tr -d ' ') $([ "$(wc -l < "$T/lo.c")" -gt 40 ] && echo many || echo few)" "0 many"
 #  pourEmptyT SEQ 905 (2026-12-17): an empty pour draws no rows and says nothing; across="*" may pour. Wanted values worked out by hand in its foot.
 #  H7 (the fixture on utilities as it was before the stroke): the empty forms keep their template row and refuse, and peAcross is refused.
+#  FIXIT kantRefusalExitsZero RETIRED BY MAPPING, 2026-12-21 (Clay's GO 4 of 16:28, item 3; all three strokes of Tony's ruling of 2026-12-20 16:21 are bought).
+#  Its two assertions live in the rows below: its exit 4 is this run row's 4, and its line (REFUSED krBody -- its pour holds no registry ... (setFrame)) is
+#  peBody's in the stderr row. Its sentinel is pourEmptyT's. Run once more at the retirement: the line, the sentinel, exit 4.
 run2 pourEmptyT "$T/pe.o" "$T/pe.e"; check "pourEmptyT runs (exit 4: its two refusals)" 4 $?
 sentinel "pourEmptyT sentinel" "$T/pe.e" "POUREMPTY SENTINEL"
 _peL () { grep "^PE $1" "$T/pe.e" | sed 's/^PE //; s/ *$//' | tr '\n' '|'; }
