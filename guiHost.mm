@@ -36,6 +36,17 @@
 #import "GroupRules.h"
 #import "Stylish.h"
 
+//  refusedSayF the window host's refusals, with a format: REFUSED <field> -- <why> (<action>), through GroupDraw.twk's refusedSay, the engine's one say (noted, exit 4)
+static void refusedSayF(const char *action, const char *field, const char *fmt, ...)
+{
+    char why[800];
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(why, sizeof(why), fmt, args);
+    va_end(args);
+    refusedSay((char *)action, (char *)field, why);
+}
+
 //  windows every window made, with the cell that keeps its form alive; found by the form's body (a field and its faces share one)
 //  windows held[0] is the laid-out copy, held[1] the request the window was opened with (0 for a window handed a bare copy), held[2] the search list in force when it was opened
 //  windows owner is the view of the window a popup belongs to (popups stroke 4), nil for an ordinary window; modal, the popup's form carries modal: while it is open its owner takes no clicks
@@ -193,7 +204,7 @@ static GroupItem *utilityAction(const char *name)
 {
     GroupItem *utilities = GroupControl::groupController->getRegistry((char *)"Utilities");
     GroupItem *action = utilities ? utilities->get((char *)name) : 0;
-    if ( !action ) fprintf(stderr, "window: REFUSING -- no %s in Utilities\n", name);
+    if ( !action ) refusedSayF("window", name, "no such action in Utilities");
     return action;
 }
 
@@ -449,7 +460,7 @@ static bool editOpenNow(Layout *view, const char *form, const char *name)
     GroupItem *top = view->base;
     GroupItem *field = fieldNamed(top, name);
     if ( !field ) {
-        fprintf(stderr, "windowEdit: REFUSING %s %s -- the window's laid-out copy has no field of that name; nothing opened\n", form, name);
+        refusedSayF("windowEdit", name, "the laid-out copy of %s in its window has no field of that name; nothing opened", form);
         return false; }
     NSRect f = getFrame(field), t = getFrame(top);
     NSRect r = NSMakeRect(f.origin.x - t.origin.x, [view bounds].size.height - (f.origin.y - t.origin.y) - f.size.height, f.size.width, f.size.height);
@@ -647,8 +658,8 @@ static Layout *makeWindow(GroupItem *input, GroupItem *request, bool visible)
 {
     NSRect asked = input ? getFrame(input) : NSZeroRect;
     if ( asked.size.width < 1 || asked.size.height < 1 ) {
-        fprintf(stderr, "%s: REFUSING %s -- frame is %gx%g; a window needs a laid-out form (what redrawForm or showForm returns)\n",
-                visible ? "openWindow" : "windowOffscreen", input ? input->groupBody->tag : "nothing", asked.size.width, asked.size.height);
+        refusedSayF(visible ? "openWindow" : "windowOffscreen", input ? input->groupBody->tag : "nothing",
+                "frame is %gx%g; a window needs a laid-out form (what redrawForm or showForm returns)", asked.size.width, asked.size.height);
         return nil; }
     if ( !getenv("WINDOW_KEEP_DLS") ) GC_set_no_dls(1);
     if ( getenv("WINDOW_CLEAR_ROOTS") ) GC_clear_roots();
@@ -724,7 +735,7 @@ void windowDrawForm(GroupItem *top, double height)
     GroupItem *utilities = GroupControl::groupController->getRegistry((char *)"Utilities");
     GroupItem *walk = utilities ? utilities->get((char *)"drawWalk") : 0;
     if ( !ctx || !walk ) {
-        fprintf(stderr, "windowDrawForm: REFUSING %s -- %s\n", top->groupBody->tag, ctx ? "no drawWalk in Utilities" : "no drawing context");
+        refusedSayF("windowDrawForm", top->groupBody->tag, "%s", ctx ? "no drawWalk in Utilities" : "no drawing context");
         return; }
     NSRect framed = getFrame(top);
     CGContextSaveGState(ctx);
@@ -766,7 +777,7 @@ extern "C" GroupItem *readWindow(GroupItem *request)
     GroupItem *top = (formF && isGROUP(formF->groupBody->flags.data)) ? formF->getGroup() : 0;
     WindowRecord *w = windowHolding(top);
     if ( !w ) {
-        fprintf(stderr, "readWindow: REFUSING %s -- needs form:= a top field that a window holds\n", request->groupBody->tag);
+        refusedSayF("readWindow", request->groupBody->tag, "needs form:= a top field that a window holds");
         return 0; }
     @autoreleasepool {
         NSRect bounds = [w->view bounds];
@@ -775,7 +786,7 @@ extern "C" GroupItem *readWindow(GroupItem *request)
         CGContextRef    ctx = CGBitmapContextCreate(0, wide, high, 8, 0, cs, kCGImageAlphaPremultipliedLast);
         CGColorSpaceRelease(cs);
         if ( !ctx ) {
-            fprintf(stderr, "readWindow: REFUSING %s -- CGBitmapContextCreate failed\n", request->groupBody->tag);
+            refusedSayF("readWindow", request->groupBody->tag, "CGBitmapContextCreate failed");
             return 0; }
         NSGraphicsContext *into = [NSGraphicsContext graphicsContextWithCGContext:ctx flipped:NO];
         [w->view displayRectIgnoringOpacity:bounds inContext:into];
@@ -841,7 +852,7 @@ static void windowClickAt(Layout *view, NSPoint inView, NSEventModifierFlags key
     GroupItem *utilities = GroupControl::groupController->getRegistry((char *)"Utilities");
     GroupItem *clicker = utilities ? utilities->get((char *)"clickField") : 0;
     if ( !clicker ) {
-        fprintf(stderr, "windowClick: REFUSING %s -- no clickField in Utilities\n", top->groupBody->tag);
+        refusedSayF("windowClick", top->groupBody->tag, "no clickField in Utilities");
         return; }
     WindowRecord *clicked = windowOf(view);
     //  keysForTheClick set for the click's actions, put back after: a click from inside a click's action (the fleet's door) leaves the outer click its own keys
@@ -948,7 +959,7 @@ extern "C" GroupItem *windowClick(GroupItem *request)
     GroupItem *top = (formF && isGROUP(formF->groupBody->flags.data)) ? formF->getGroup() : 0;
     WindowRecord *w = windowHolding(top);
     if ( !w || !px || !py ) {
-        fprintf(stderr, "windowClick: REFUSING %s -- needs form:= a top field that a window holds, and px and py\n", request->groupBody->tag);
+        refusedSayF("windowClick", request->groupBody->tag, "needs form:= a top field that a window holds, and px and py");
         return 0; }
     @autoreleasepool {
         NSPoint inView = NSMakePoint(px->getNumber(), [w->view bounds].size.height - py->getNumber());
@@ -980,7 +991,7 @@ extern "C" GroupItem *windowHold(GroupItem *request)
     WindowRecord *w = windowHolding(was);
     NSRect asked = now ? getFrame(now) : NSZeroRect;
     if ( !w || asked.size.width < 1 || asked.size.height < 1 ) {
-        fprintf(stderr, "windowHold: REFUSING %s -- needs held:= a top field that a window holds and form:= a laid-out form\n", request->groupBody->tag);
+        refusedSayF("windowHold", request->groupBody->tag, "needs held:= a top field that a window holds and form:= a laid-out form");
         return 0; }
     w->held[0] = now;
     w->view->base = now;
@@ -1001,7 +1012,7 @@ static WindowRecord *windowNamed(GroupItem *request, const char *who)
     GroupItem *formF = request ? request->get((char *)"form") : 0;
     GroupItem *top = (formF && isGROUP(formF->groupBody->flags.data)) ? formF->getGroup() : 0;
     WindowRecord *w = windowHolding(top);
-    if ( !w ) fprintf(stderr, "%s: REFUSING %s -- needs form:= a form a window shows\n", who, request ? request->groupBody->tag : "nothing");
+    if ( !w ) refusedSayF(who, request ? request->groupBody->tag : "nothing", "needs form:= a form a window shows");
     return w;
 }
 
@@ -1014,7 +1025,7 @@ extern "C" GroupItem *windowResize(GroupItem *request)
     GroupItem *frame = (frameF && isGROUP(frameF->groupBody->flags.data)) ? frameF->getGroup() : 0;
     GroupItem *wide = frame ? frame->get((char *)"width") : 0, *high = frame ? frame->get((char *)"height") : 0;
     if ( !wide || !high ) {
-        fprintf(stderr, "windowResize: REFUSING %s -- needs frame:= a field holding width and height\n", request->groupBody->tag);
+        refusedSayF("windowResize", request->groupBody->tag, "needs frame:= a field holding width and height");
         return 0; }
     @autoreleasepool {
         NSWindow *win = [w->view window];
@@ -1054,7 +1065,7 @@ extern "C" GroupItem *windowEdit(GroupItem *request)
     GroupItem *formF = request->get((char *)"form"), *nameF = request->get((char *)"field");
     char *name = nameF ? nameF->getText() : 0;
     if ( !name || !*name ) {
-        fprintf(stderr, "windowEdit: REFUSING %s -- needs field= the name of the field to edit\n", request->groupBody->tag);
+        refusedSayF("windowEdit", request->groupBody->tag, "needs field= the name of the field to edit");
         return 0; }
     const char *form = formF->getGroup()->groupBody->tag;
     //  insertsRefuse a text holding an insert ({...}: a typeset run, a poured name) shows something other than what it holds; it is not edited yet (ruling 5). on:= is the clicked field, read here and not kept
@@ -1063,7 +1074,7 @@ extern "C" GroupItem *windowEdit(GroupItem *request)
     unsigned int onKind = on ? on->groupBody->flags.data : 0;
     char *onText = (on && (isSTRING(onKind) || isTOKEN(onKind))) ? on->getText() : 0;
     if ( onText && strchr(onText, '{') ) {
-        fprintf(stderr, "windowEdit: REFUSING %s %s -- its text holds an insert ({...}); insert-bearing text is not edited yet; nothing opened\n", form, name);
+        refusedSayF("windowEdit", name, "in %s its text holds an insert ({...}); insert-bearing text is not edited yet; nothing opened", form);
         return 0; }
     if ( gClicking ) {
         gEditAsked.form = strdup(form);
@@ -1079,7 +1090,7 @@ static NSTextView *editorNamed(GroupItem *request, const char *who)
     WindowRecord *w = windowNamed(request, who);
     if ( !w ) return nil;
     if ( !gEdit.text || gEdit.host != w->view ) {
-        fprintf(stderr, "%s: REFUSING %s -- no edit is open in that form's window\n", who, request->groupBody->tag);
+        refusedSayF(who, request->groupBody->tag, "no edit is open in that form's window");
         return nil; }
     return gEdit.text;
 }
@@ -1092,7 +1103,7 @@ extern "C" GroupItem *windowType(GroupItem *request)
     GroupItem *textF = request->get((char *)"text");
     char *text = textF ? textF->getText() : 0;
     if ( !text ) {
-        fprintf(stderr, "windowType: REFUSING %s -- needs text= what to type\n", request->groupBody->tag);
+        refusedSayF("windowType", request->groupBody->tag, "needs text= what to type");
         return 0; }
     @autoreleasepool {
         [editor insertText:[NSString stringWithUTF8String:text] replacementRange:[editor selectedRange]];
@@ -1121,7 +1132,7 @@ extern "C" GroupItem *windowEditKey(GroupItem *request)
             fflush(stdout); }
         return request; }
     if ( !command ) {
-        fprintf(stderr, "windowEditKey: REFUSING %s -- needs key= return, escape, selectAll, delete or space\n", request->groupBody->tag);
+        refusedSayF("windowEditKey", request->groupBody->tag, "needs key= return, escape, selectAll, delete or space");
         return 0; }
     @autoreleasepool {
         printf("=== windowEditKey %s %s: %s ===\n", gEdit.form, gEdit.field, key);
@@ -1147,7 +1158,7 @@ extern "C" GroupItem *windowCmdKey(GroupItem *request)
     GroupItem *keyF = request->get((char *)"key");
     char *key = keyF ? keyF->getText() : 0;
     if ( !key || strlen(key) != 1 ) {
-        fprintf(stderr, "windowCmdKey: REFUSING %s -- needs key= one letter\n", request->groupBody->tag);
+        refusedSayF("windowCmdKey", request->groupBody->tag, "needs key= one letter");
         return 0; }
     @autoreleasepool {
         bool shift = request->get((char *)"shift") != 0;
@@ -1202,7 +1213,7 @@ extern "C" GroupItem *displayDiff(GroupItem *request)
         GroupItem *top = held ? displayOf(held) : 0;
         c[i] = top ? (CGContextRef)top->getPointer() : 0; }
     if ( !c[0] || !c[1] ) {
-        fprintf(stderr, "displayDiff: REFUSING %s -- needs first:= and second:= fields that each hold a bitmap\n", request->groupBody->tag);
+        refusedSayF("displayDiff", request->groupBody->tag, "needs first:= and second:= fields that each hold a bitmap");
         return 0; }
     size_t w = CGBitmapContextGetWidth(c[0]), h = CGBitmapContextGetHeight(c[0]);
     if ( w != CGBitmapContextGetWidth(c[1]) || h != CGBitmapContextGetHeight(c[1]) ) {
@@ -1245,12 +1256,12 @@ extern "C" GroupItem *displayInk(GroupItem *request)
     CGContextRef c = top ? (CGContextRef)top->getPointer() : 0;
     GroupItem *part[4] = { request->get((char *)"x"), request->get((char *)"y"), request->get((char *)"width"), request->get((char *)"height") };
     if ( !c || !part[0] || !part[1] || !part[2] || !part[3] ) {
-        fprintf(stderr, "displayInk: REFUSING %s -- needs form:= a field that holds a bitmap, and x y width height\n", request->groupBody->tag);
+        refusedSayF("displayInk", request->groupBody->tag, "needs form:= a field that holds a bitmap, and x y width height");
         return 0; }
     long x0 = (long)part[0]->getNumber(), y0 = (long)part[1]->getNumber(), wide = (long)part[2]->getNumber(), high = (long)part[3]->getNumber();
     long w = CGBitmapContextGetWidth(c), h = CGBitmapContextGetHeight(c);
     if ( x0 < 0 || y0 < 0 || wide < 1 || high < 1 || x0 + wide > w || y0 + high > h ) {
-        fprintf(stderr, "displayInk: REFUSING %s -- the rectangle is not inside the bitmap (%ldx%ld)\n", request->groupBody->tag, w, h);
+        refusedSayF("displayInk", request->groupBody->tag, "the rectangle is not inside the bitmap (%ldx%ld)", w, h);
         return 0; }
     unsigned char *data = (unsigned char *)CGBitmapContextGetData(c);
     size_t row = CGBitmapContextGetBytesPerRow(c);
@@ -1313,7 +1324,7 @@ extern "C" GroupItem *windowOffscreen(GroupItem *input)
         if ( alreadyOpen(request, false) ) return input;
         GroupItem *top = request ? windowLayout(request, 0, 0) : input;
         if ( request && !top ) {
-            fprintf(stderr, "windowOffscreen: REFUSING %s -- its form was not laid out\n", input->groupBody->tag);
+            refusedSayF("windowOffscreen", input->groupBody->tag, "its form was not laid out");
             return 0; }
         Layout *view = makeWindow(top, request, false);
         if ( !view ) return 0;
@@ -1334,7 +1345,7 @@ extern "C" GroupItem *openWindow(GroupItem *input)
         if ( alreadyOpen(request, true) ) return input;
         GroupItem *top = request ? windowLayout(request, 0, 0) : input;
         if ( request && !top ) {
-            fprintf(stderr, "openWindow: REFUSING %s -- its form was not laid out\n", input->groupBody->tag);
+            refusedSayF("openWindow", input->groupBody->tag, "its form was not laid out");
             return 0; }
         Layout *view = makeWindow(top, request, true);
         if ( !view ) return 0;

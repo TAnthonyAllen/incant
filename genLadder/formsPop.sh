@@ -75,6 +75,13 @@ _ofeq () { if [ "$2" = "$3" ]; then echo "  ok    $1 = [$3]"; green=$((green+1))
 #  in kant). utilities' fifty "<action>: REFUSING <field> -- <why>" lines read REFUSED <field> -- <why> (<action>), so kantsDoor hears them and
 #  the run exits 4. ONE RULE re-pinned the rows here: a pinned exit 0 on a run with a kant-written refusal became 4, and a pinned refusal text
 #  took the new pattern; nothing else. _krx names the fixtures whose run now refuses, for the rows one line serves several fixtures with.
+#  ⚑ THE ENGINE-REFUSAL RE-PIN, SEQ 927 (the same ruling, stroke 2: the engine's own lines, the drawing floor in GroupDraw.twk and the window host in
+#  guiHost.mm). Every "<action>: REFUSING <field> -- <why>" line there goes through one say, refusedSay, and reads REFUSED <field> -- <why> (<action>),
+#  noted as refuse() notes, so the run exits 4; a line that refuses a value and draws on counts. THE SAME ONE RULE re-pinned the rows here: a pinned
+#  exit 0 on a run with an engine refusal became 4 (dsFill, textT, textTopT, pictureKeptT and its control, imageT, roundedT, opacityT, windowDrawT,
+#  windowResizeT, windowOwnerT), and a pinned text took the pattern, its action last: "^X: REFUSING f -- why" reads "^REFUSED f -- why.* (X)$".
+#  Three lines put the field first where they did not: f's align=v, f's valign=v and f's fit=v read "f -- its align=v ..."; windowEdit's
+#  "form field -- why" reads "field -- in form why".
 _krx="cardsT clickT formNestT lookT looksByNameT pourEmptyT pourMembersT pourWriteT reframeT rowRecordT runLookT showPathsOldT showPathsT styleScopeT tabClickT textT textTopT windowEditT windowOkT windowPopupT"
 _xw () { _xwi="$1"; shift; for _xwj in "$@"; do if [ "$_xwi" = "$_xwj" ]; then echo 4; return; fi; done; echo 0; }
 fdRow () {
@@ -114,7 +121,7 @@ echo ""
 
 echo "-- displayFill, INTERPRETED (dsFill)."
 run2 dsFill "$T/f.o" "$T/f.e"
-check    "dsFill runs" 0 $?
+check    "dsFill runs" 4 $?
 sentinel "dsFill sentinel (no truncation)" "$T/f.o" "DSFILL SENTINEL"
 pixel "before the fill -- an undrawn bitmap"   "$T/f.o" 1 dsCanvas "r0 g0 b0 a0"
 pixel "after the fill -- red through the style" "$T/f.o" 2 dsCanvas "r255 g0 b0 a255"
@@ -126,7 +133,7 @@ echo "-- SEAM 3 IS A NAMED-COMPONENT READ (SG). The H7 control."
 pixel   "no fill -> nothing drawn" "$T/f.o" 1 dsNoFill "r0 g0 b0 a0"
 #  RE-PINNED 2026-11-14 (SEQ 657, F-156): the wording, with the floor's style read gone
 hasmark "no fill -> REFUSES BY NAME" "$T/f.e" \
-        "displayFill: REFUSING dsNoFill -- it names no fill"
+        "REFUSED dsNoFill -- it names no fill (displayFill)"
 
 echo "-- displayFill, JITTED (dsFillJ). Compiled once, fired twice."
 run2 dsFillJ "$T/j.o" "$T/j.e"
@@ -176,7 +183,7 @@ _fpl () { grep "^FP LEN $1 " "$T/fp.e" | sed "s/^FP LEN $1 *//" | xargs; }
 #  RE-PIN (SEQ 584, an unregistered mover caught at the certificate): R2 gives words align=justify, one more attribute, so its list
 #  length is 7, not 6; the row's question -- unchanged across makeDisplay -- still reads equal both sides (7 7).
 fdRow "fillPageT FP-7 the handed-down display is a property: words and bar keep their list length across makeDisplay" "$(_fpl words) / $(_fpl bar)" "6 7 / 7 8" "7 7 / 7 7"
-fdRow "fillPageT a child takes the top's context: no child refuses no display" "$(grep -c 'REFUSING .* no display' "$T/fp.e")" "2" "0"
+fdRow "fillPageT a child takes the top's context: no child refuses no display" "$(grep -c 'REFUSED .* no display' "$T/fp.e")" "2" "0"
 
 echo "-- the draw walk: step 2 toward the first PDF."
 #  ⚑ drawWalkT -- step 2 toward the first PDF (Tony, 2026-11-07): utilities' drawWalk, parent before child, fills each field
@@ -263,7 +270,7 @@ _txTrace () { grep -h "^=== drawSpans $1 " "$T/tx.o" "$T/tx.e" 2>/dev/null | hea
     { for (i = 1; i <= NF; i++) { if ($i == "font") f = $(i+1) " " $(i+2) " " $(i+3); if ($i == "color") c = $(i+1) " " $(i+2) " " $(i+3)
       if ($i == "lines") l = $(i+1); if ($i == "next") nx = $(i+1) } }
     END { if (want == "font") print f; else if (want == "color") print c; else if (want == "lines") print l " " nx }'; }
-_ofeq "textT exit / sentinel" "$_txx $(grep -c '^TEXTT SENTINEL' "$T/tx.e")" "0 1"
+_ofeq "textT exit / sentinel" "$_txx $(grep -c '^TEXTT SENTINEL' "$T/tx.e")" "4 1"
 fdRow "textT TX-1 heading's text inks its line: y=18, x 4..495, not wall" "$(_txInk $(_txs "$T/tx.o" firstLight 4 495 18 18 "$_txWall" count))" "none" "ink"
 fdRow "textT TX-2 words' first line inks: y=55, x 4..203, not white" "$(_txInk $(_txs "$T/tx.o" firstLight 4 203 55 55 "$_txWhite" count))" "ink" "ink"
 fdRow "textT TX-3 WRAP: words' second line inks: y=70, x 4..203" "$(_txInk $(_txs "$T/tx.o" firstLight 4 203 70 70 "$_txWhite" count))" "ink" "ink"
@@ -321,7 +328,7 @@ fdRow "textT AL-3 JUSTIFY: words' line 1 ends at x 495 (496 less a pixel); line 
 fdRow "textT AL-4 RIGHT: tRight's last ink at its frame edge less the inset, x 185 (190 - 4, less a pixel)" "$(_txEdge "$T/tx.o" tForm 140 189 64 85 "$_txBlue" 185)" "short" "edge"
 fdRow "textT AL-5 LEFT: tOver, no align, draws as before -- first ink within 6 of x 10" "$(_txLeft "$T/tx.o" tForm 10 40 15 28 "$_txBlue" 10)" "left" "left"
 fdRow "textT AL-6 INHERIT: tKid (no align) centred under tCenterTop; tKidL (style align=left) left; tBad (align=leftl) left" "$(_txCentre "$T/tx.o" tCenterTop 0 119 5 26 "$_txWhite" 0 119) $(_txLeft "$T/tx.o" tCenterTop 0 119 35 56 "$_txWhite" 0) $(_txLeft "$T/tx.o" tCenterTop 0 119 65 86 "$_txWhite" 0)" "off 4 99 left left" "centred left left"
-fdRow "textT AL-7 REFUSAL: tBad's align=leftl refused by name, drawn left" "$(grep -c "^drawSpans: REFUSING tBad's align=leftl" "$T/tx.e")" "0" "1"
+fdRow "textT AL-7 REFUSAL: tBad's align=leftl refused by name, drawn left" "$(grep -c "^REFUSED tBad -- its align=leftl .* (drawSpans)$" "$T/tx.e")" "0" "1"
 #  AL-8's reader takes the word after align whether or not the typesetting suffix follows it (words carries one since 2026-11-12: paragraphs 2 of 2 runs 1)
 fdRow "textT AL-8 the alignment each field drew with: heading words ok tRight tKid tKidL tBad" "$(for _f in heading words ok tRight tKid tKidL tBad; do grep -h "^=== drawSpans $_f " "$T/tx.o" | head -1 | sed -n 's/.* align \([a-z]*\)\( paragraphs .*\)\{0,1\} ===$/\1/p'; done | xargs)" "" "center justify center right center left left"
 #  "no refusal" counts every refusal but AL-7's, which is expected (SEQ 584): the row's question is unchanged
@@ -356,14 +363,14 @@ fdRow "textT VA-1 CENTER: ok's ink centred top to bottom in its frame (y 205..23
 fdRow "textT VA-2 CENTER: tVOwn (its own valign=center) centred in its frame (y 60..119)" "$(_tyCentre "$T/tx.o" tVTop 0 59 60 119 "$_txWhite" 60 119)" "off 4 43" "centred"
 fdRow "textT VA-3 BOTTOM: tVBot's last ink at its frame's bottom less the inset (y 55); tVTwo's three lines end at y 115, the first starts below the middle" "$(_tyBottom "$T/tx.o" tVTop 60 119 0 59 "$_txWhite" 55) $(_tyBottom "$T/tx.o" tVTop 240 299 0 119 "$_txWhite" 115) $([ "$(_tys "$T/tx.o" tVTop 240 299 0 119 "$_txWhite" miny)" -ge 60 ] && echo low || echo high)" "short 16 short 40 high" "bottom bottom low"
 fdRow "textT VA-4 INHERIT: tVKid (no valign) centred under tVTop's valign=center; tVSty (style valign=top) at the top" "$(_tyCentre "$T/tx.o" tVTop 0 59 0 59 "$_txWhite" 0 59) $(_tyTop "$T/tx.o" tVTop 120 179 0 59 "$_txWhite" 0)" "off 4 43 top" "centred top"
-fdRow "textT VA-5 REFUSAL: tVBad's valign=middle refused by name, drawn at the top (not the inherited centre)" "$(grep -c "^drawSpans: REFUSING tVBad's valign=middle" "$T/tx.e") $(_tyTop "$T/tx.o" tVTop 180 239 0 59 "$_txWhite" 0)" "0 top" "1 top"
+fdRow "textT VA-5 REFUSAL: tVBad's valign=middle refused by name, drawn at the top (not the inherited centre)" "$(grep -c "^REFUSED tVBad -- its valign=middle .* (drawSpans)$" "$T/tx.e") $(_tyTop "$T/tx.o" tVTop 180 239 0 59 "$_txWhite" 0)" "0 top" "1 top"
 fdRow "textT VA-6 the valign each field drew with: heading ok tVKid tVBot tVSty tVBad tVTwo tVOwn" "$(for _f in heading ok tVKid tVBot tVSty tVBad tVTwo tVOwn; do _vaOf $_f; done | xargs)" "" "top center center bottom top top bottom center"
 #  ⚑ textTopT (SEQ 583): a top's text slot holds its display (the pointer / text union), so a top's own text is not drawable; drawSpans
 #  read the context's bytes as text and threw (exit 134). Pinned: refused by name, exit 0.
 _ttF=$(ip textTopT)
 perl -e 'alarm 20; exec @ARGV' "$B" "$_ttF" > "$T/tt.o" 2> "$T/tt.e"; _ttx=$?
-fdRow "textTopT a top with its own text: exit / sentinel" "$_ttx $(grep -c '^TEXTTOPT SENTINEL' "$T/tt.e")" "134 0" "0 1"
-fdRow "textTopT ... refused by name, its text slot holds the display" "$(grep -c '^drawSpans: REFUSING ttTop -- a top keeps its display in its text slot' "$T/tt.e")" "0" "1"
+fdRow "textTopT a top with its own text: exit / sentinel" "$_ttx $(grep -c '^TEXTTOPT SENTINEL' "$T/tt.e")" "134 0" "4 1"
+fdRow "textTopT ... refused by name, its text slot holds the display" "$(grep -c '^REFUSED ttTop -- a top keeps its display in its text slot.* (drawSpans)$' "$T/tt.e")" "0" "1"
 
 echo "-- the first PDF: step 4."
 #  ⚑ firstPdfT -- forms step 4 (Tony, 2026-11-08): openPDF / drawWalk / closePDF, then readPDF draws page 1 into a bitmap
@@ -521,7 +528,7 @@ cp /tmp/incantPicA.png /tmp/incantPicture.png
 _pkCol () { sed 's/.*= r\([0-9]*\) g\([0-9]*\) b\([0-9]*\) a.*/\1,\2,\3/' | awk -F, '{ if ($1 > 200 && $2 > 200 && $3 > 200) print "white"; else if ($1 > 200 && $2 < 80) print "red"; else if ($3 > 200 && $1 < 80) print "blue"; else if ($2 > 120 && $1 < 80 && $3 < 80) print "green"; else print "other" }' | xargs; }
 _pkb () { echo "$(awk -v want="$2" '/^PK/{b=$1} b==want && /from its file ===/' "$T/$1.e" | grep -c .) $(awk -v want="$2" '/^PK/{b=$1} b==want && /cannot read an image from/' "$T/$1.e" | grep -c .) $(awk -v want="$2" '/^PK/{b=$1} b==want && /^=== pixelAt /' "$T/$1.o" | _pkCol)"; }
 INCANT_PICTURE_SAID=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip pictureKeptT)" > "$T/pk.o" 2> "$T/pk.e"; _pkx=$?
-_ofeq "pictureKeptT exit / sentinel / picture B differs from A" "$_pkx $(grep -c '^PICTUREKEPT SENTINEL' "$T/pk.e") $(cmp -s /tmp/incantPicA.png /tmp/incantPicB.png && echo same || echo differs)" "0 1 differs"
+_ofeq "pictureKeptT exit / sentinel / picture B differs from A" "$_pkx $(grep -c '^PICTUREKEPT SENTINEL' "$T/pk.e") $(cmp -s /tmp/incantPicA.png /tmp/incantPicB.png && echo same || echo differs)" "4 1 differs"
 _ofeq "pictureKeptT PK-1 the first draw reads the file once for two fields (reads / refusals / the four points)" "$(_pkb pk PK-1)" "1 0 red blue red blue"
 _ofeq "pictureKeptT PK-2 a second draw, the file untouched: nothing read, the same picture" "$(_pkb pk PK-2)" "0 0 red blue red blue"
 _ofeq "pictureKeptT PK-3 THE FILE CHANGED between two draws: read again, once, and the new picture drawn" "$(_pkb pk PK-3)" "1 0 blue red blue red"
@@ -529,7 +536,7 @@ _ofeq "pictureKeptT PK-4 the file gone: both fields refused by name, nothing kep
 _ofeq "pictureKeptT PK-5 the file back: read again, once" "$(_pkb pk PK-5)" "1 0 red blue red blue"
 cp /tmp/incantPicA.png /tmp/incantPicture.png
 INCANT_PICTURE_NOT_KEPT=1 INCANT_PICTURE_SAID=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip pictureKeptT)" > "$T/pkn.o" 2> "$T/pkn.e"; _pknx=$?
-_ofeq "pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run" "$_pknx $(_pkb pkn PK-1 | cut -c1) $(_pkb pkn PK-2 | cut -c1) $(_pkb pkn PK-3 | cut -c1) $(_pkb pkn PK-5 | cut -c1) $(grep '^=== pixelAt ' "$T/pkn.o" | _pkCol | md5 -q)" "0 2 2 2 2 $(grep '^=== pixelAt ' "$T/pk.o" | _pkCol | md5 -q)"
+_ofeq "pictureKeptT the control, nothing kept: exit / two reads at each of PK-1 2 3 5 / the same colours as the kept run" "$_pknx $(_pkb pkn PK-1 | cut -c1) $(_pkb pkn PK-2 | cut -c1) $(_pkb pkn PK-3 | cut -c1) $(_pkb pkn PK-5 | cut -c1) $(grep '^=== pixelAt ' "$T/pkn.o" | _pkCol | md5 -q)" "4 2 2 2 2 $(grep '^=== pixelAt ' "$T/pk.o" | _pkCol | md5 -q)"
 rm -f /tmp/incantPicA.png /tmp/incantPicB.png /tmp/incantPicture.png
 #  ⚑ envSetT -- Topics/forms plan 12: envSet(name) answers what the shell's [ -n "$NAME" ] did, with no shell. showForm and popup ask
 #  it for INCANT_NOVIEW. SET: viewerT VT-2 above (viewer off). NOT SET: viewerUnsetT, run with INCANT_NOVIEW taken out of the
@@ -761,13 +768,13 @@ echo "-- the first image: forms step 8."
 _imF=$(ip imageT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_imF" > "$T/im.o" 2> "$T/im.e"; _imx=$?
 _imp () { for _pt in "$@"; do grep -h "^=== pixelAt imTop ($_pt) " "$T/im.o" | head -1 | sed 's/.*= r\([0-9]*\) g\([0-9]*\) b\([0-9]*\) a.*/\1,\2,\3/' | awk -F, '{ if ($1 > 200 && $2 > 200 && $3 > 200) print "white"; else if ($1 > 200 && $2 < 80) print "red"; else if ($3 > 200 && $1 < 80) print "blue"; else if ($2 > 120 && $1 < 80 && $3 < 80) print "green"; else if ($1 < 40 && $2 < 40 && $3 < 40) print "black"; else print "other" }'; done | xargs; }
-fdRow "imageT exit / sentinel" "$_imx $(grep -c '^IMAGET SENTINEL' "$T/im.e")" "0 1" "0 1"
+fdRow "imageT exit / sentinel" "$_imx $(grep -c '^IMAGET SENTINEL' "$T/im.e")" "0 1" "4 1"
 fdRow "imageT IM-1 FILL: imSquare shows the image's middle -- red (30,60), blue (90,60), and no green at its edges (12,60) (107,60)" "$(_imp 30,60 90,60 12,60 107,60)" "white white white white" "red blue red blue"
 fdRow "imageT IM-2 UPRIGHT: the image's white rows at the top (60,20), colour at the bottom (30,100)" "$(_imp 60,20 30,100)" "white white" "white red"
 fdRow "imageT IM-3 CLIPPED at the frame: (5,60) and (60,112) read the top's white" "$(_imp 5,60 60,112)" "white white" "white white"
 fdRow "imageT IM-4 a wide frame crops top and bottom: green red blue green at y=22; the border drawn over the image (170,10)" "$(_imp 125,22 155,22 185,22 215,22 170,10)" "white white white white black" "green red blue green black"
 fdRow "imageT IM-5 the trace: imSquare 40x20 drawn 200x100 at -40,10; imWide drawn 100x50 at 120,-2.5" "$(grep -h '^=== displayImage ' "$T/im.o" | sed 's/^=== displayImage //; s/ file [^ ]*//; s/ ===$//' | tr '\n' ';')" "" "imSquare pixels 40x20 fit fill drawn 200x100 at -40,10;imWide pixels 40x20 fit fill drawn 100x50 at 120,-2.5;"
-fdRow "imageT IM-6 REFUSALS by name: an unreadable file, an unknown fit, no display (count of each), and imMissing's own fill still drawn" "$(grep -c '^displayImage: REFUSING imMissing -- cannot read an image from' "$T/im.e") $(grep -c "^displayImage: REFUSING imSquare's fit=stretch" "$T/im.e") $(grep -c '^displayImage: REFUSING imNoShow -- no display' "$T/im.e") $(grep -h '^=== pixelAt imTop (280,60) ' "$T/im.o" | head -1 | sed 's/.*= \(r[0-9]* g[0-9]* b[0-9]*\) .*/\1/')" "0 0 0 r241 g241 b241" "1 1 1 r241 g241 b241"
+fdRow "imageT IM-6 REFUSALS by name: an unreadable file, an unknown fit, no display (count of each), and imMissing's own fill still drawn" "$(grep -c '^REFUSED imMissing -- cannot read an image from.* (displayImage)$' "$T/im.e") $(grep -c "^REFUSED imSquare -- its fit=stretch .* (displayImage)$" "$T/im.e") $(grep -c '^REFUSED imNoShow -- no display.* (displayImage)$' "$T/im.e") $(grep -h '^=== pixelAt imTop (280,60) ' "$T/im.o" | head -1 | sed 's/.*= \(r[0-9]* g[0-9]* b[0-9]*\) .*/\1/')" "0 0 0 r241 g241 b241" "1 1 1 r241 g241 b241"
 fdRow "imageT IM-7 an image field's text is not drawn: drawSpans calls" "$(grep -c '^=== drawSpans ' "$T/im.o")" "0" "0"
 
 #  ⚑ roundedT -- forms step 9 (Tony, 2026-11-11, SEQ 621 R2): rounded on displayFillRT and displayBorder. rounded is the corner radius in
@@ -790,14 +797,14 @@ _rdc () { grep -h "^=== pixelAt $1 " "$T/rd.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 == 0 && $2 == 0 && $3 == 0) c = "black"
       else if ($1 == $2 && $2 == $3 && $1 >= 150) c = "shade"
       printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
-_ofeq "roundedT exit / sentinel" "$_rdx $(grep -c '^ROUNDED SENTINEL' "$T/rd.e")" "0 1"
+_ofeq "roundedT exit / sentinel" "$_rdx $(grep -c '^ROUNDED SENTINEL' "$T/rd.e")" "4 1"
 _ofeq "roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0), centre (20,10)" "$(_rdc rdPlain 1 4)" "white red red red"
 _ofeq "roundedT RD-2 rounded=10.0: (2,22) white where radius 5 paints, (3,23) red, the four corners white" "$(_rdc rdPlain 5 10)" "white red white white white white"
 _ofeq "roundedT RD-3 a plain border on a rounded field follows the corner: (0,0), edge (20,0), inside (20,2), on the arc (3,3), inside it (6,6)" "$(_rdc rdEdge 1 5)" "white blue green blue green"
 _ofeq "roundedT RD-4 rounded from the style (rounded=8): (0,0), (1,1), (4,4), centre (20,10)" "$(_rdc rdMore 1 4)" "white white blue blue"
 _ofeq "roundedT RD-5 no rounded stays square: corner (0,20)" "$(_rdc rdMore 5 5)" "red"
 _ofeq "roundedT RD-6 a radius past half the side draws at half: (0,0), (2,2), centre (10,10), edge middle (10,0)" "$(_rdc rdBigTop 1 4)" "white white red red"
-_ofeq "roundedT RD-7 a value that is not a number refuses by name (count) and draws square: corner (0,0)" "$(grep -c "^roundedOf: REFUSING rdBad -- rounded's value is not a radius" "$T/rd.e") $(_rdc rdBadTop 1 1)" "1 red"
+_ofeq "roundedT RD-7 a value that is not a number refuses by name (count) and draws square: corner (0,0)" "$(grep -c "^REFUSED rdBad -- rounded's value is not a radius.* (roundedOf)$" "$T/rd.e") $(_rdc rdBadTop 1 1)" "1 red"
 #  RE-PIN (SEQ 622 R0, R1, 2026-11-11): simple's width=50% and its second text field restored, so the points moved: was "wrap (100,135), two (220,70)"
 #  reading "clear green green white red". three is 50% of 400, so its leftBorder sits at x=200: that pixel is the percent row.
 _ofeq "roundedT RD-8 the simple form as a PDF, read back: fourth's corner (0,140), (2,142), centre (200,170), wrap (98,70), two (150,70), three's leftBorder at 50% (200,70), three (300,70)" "$(_rdc pdfRead 1 7)" "clear green green white red black white"
@@ -860,10 +867,10 @@ _opF=$(ip opacityT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_opF" > "$T/op.o" 2> "$T/op.e"; _opx=$?
 _opp () { grep -h "^=== pixelAt $1 " "$T/op.o" | sed -n "$2,$3p" | sed 's/.*= \(r[0-9]* g[0-9]* b[0-9]* a[0-9]*\) ===.*/\1/' | sed -e 's/r127 g127 b127 a255/grey/' -e 's/r0 g0 b0 a255/black/' -e 's/r255 g255 b255 a255/white/' -e 's/r0 g81 b186 a255/blue/' -e 's/r127 g168 b220 a255/halfBlue/' | tr '\n' ' ' | sed 's/ $//'; }
 _opd () { grep -h "^=== pixelAt $1 " "$T/op.o" | sed 's/.*= r\([0-9]*\) .*/\1/' | sort -n | head -1; }
-_ofeq "opacityT exit / sentinel" "$_opx $(grep -c '^OPACITY SENTINEL' "$T/op.e")" "0 1"
+_ofeq "opacityT exit / sentinel" "$_opx $(grep -c '^OPACITY SENTINEL' "$T/op.e")" "4 1"
 _ofeq "opacityT OP-1 a fill at 0.5 (15,15), the same fill with none (45,15), a border at 0.5 (1,45), a fill at 0 (45,45)" "$(_opp opA 1 4)" "grey black grey white"
 _ofeq "opacityT OP-2 opacity does not reach a child: the parent at 0.5 (45,45); its child with none of its own (20,20)" "$(_opp opB 1 2)" "grey black"
-_ofeq "opacityT OP-3 opacity from the style (15,15); the field's own opacity=1 over the style's (45,15); opacity=3 refused by name (count) and drawn opaque (15,45)" "$(_opp opC 1 3) $(grep -c "^opacityOf: REFUSING opBad -- opacity's value is not a number from 0 to 1" "$T/op.e")" "halfBlue blue black 1"
+_ofeq "opacityT OP-3 opacity from the style (15,15); the field's own opacity=1 over the style's (45,15); opacity=3 refused by name (count) and drawn opaque (15,45)" "$(_opp opC 1 3) $(grep -c "^REFUSED opBad -- opacity's value is not a number from 0 to 1.* (opacityOf)$" "$T/op.e")" "halfBlue blue black 1"
 _ofeq "opacityT OP-4 text at 0.5: the darkest pixel on row y=18 is r127 where the same text with none reaches r0 (120 read of each)" "$(_opd opWordTop) $(_opd opBareTop) $(grep -hc '^=== pixelAt opWordTop ' "$T/op.o") $(grep -hc '^=== pixelAt opBareTop ' "$T/op.o")" "127 0 120 120"
 #  OP-6 (SEQ 625 C1, 2026-11-11): opacity=0 must draw CLEAR, not read as absent and draw opaque. The floor asks whether the attribute exists
 #  (get), never whether its value is true, so a 0 is a value. The fourth pixel is the control: the same fill with no opacity is black.
@@ -980,14 +987,14 @@ _wdF=$(ip windowDrawT)
 GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_wdF" > "$T/wd.o" 2> "$T/wd.e"; _wdx=$?
 _wdpts () { grep "^=== pixelAt $1 " "$T/wd.o" | sed -n "$2" | sed 's/.*= //; s/ ===//' | _rgc | xargs; }
 _wddiff () { grep "^=== displayDiff $1 " "$T/wd.o" | sed 's/^=== displayDiff [A-Za-z]* //; s/ ===$//'; }
-_ofeq "windowDrawT exit / sentinel" "$_wdx $(grep -c '^WINDOWDRAW SENTINEL' "$T/wd.e")" "0 1"
+_ofeq "windowDrawT exit / sentinel" "$_wdx $(grep -c '^WINDOWDRAW SENTINEL' "$T/wd.e")" "4 1"
 _ofeq "windowDrawT WD-1 the PDF's four points: heading wall, words white, space wall, ok green" "$(_wdpts pdfRead 1,4p)" "wall white wall green"
 _ofeq "windowDrawT WD-2 THE WINDOW'S four points = the PDF's, by value; the view is the form's size" "$(_wdpts wdRead 1,4p) / $(grep -c '^=== readWindow wdRead title \[incant\] size 500x600' "$T/wd.o")" "$(_wdpts pdfRead 1,4p) / 2"
 _ofeq "windowDrawT WD-3 THE WINDOW'S BITMAP = THE PLAIN BITMAP'S, every pixel: 0 of 300000 differ, and the page is not blank" "$(_wddiff wdSame | sed 's/unlike the first.s corner \([0-9]*\)/inked \1/' | awk '{print $2, $4, ($6 > 1000 ? "inked" : "BLANK"), "differing", $8}' | tr -d ';,')" "500x600 300000 inked differing 0"
 _ofeq "windowDrawT WD-3 the PDF differs from the window exactly as it differs from the plain bitmap (the PDF's own rasterising)" "$(_wddiff wdDiff)" "$(_wddiff wdPdfBit)"
 _ofeq "windowDrawT WD-4 TITLE: a form naming title= titles its window; the second window is its form's size" "$(grep '^=== readWindow wdTitledRead' "$T/wd.o" | sed 's/^=== readWindow wdTitledRead //; s/ ===$//')" "title [A titled form] size 120x80"
 _ofeq "windowDrawT WD-4 two windows, each draws its own form: red at (60,40) in the titled one, firstLight's wall at (450,15)" "$(grep '^=== pixelAt wdTitledRead (60,40)' "$T/wd.o" | sed 's/.*= //; s/ ===//') / $(_wdpts wdRead 5p)" "r239 g43 b45 a255 / wall"
-_ofeq "windowDrawT WD-5 / WD-6 refused by name, once each: a form no window holds; a field with no frame" "$(grep -c '^readWindow: REFUSING wdTitledRead -- needs form:= a top field that a window holds' "$T/wd.e") $(grep -c '^windowOffscreen: REFUSING wdBare -- frame is 0x0' "$T/wd.e")" "1 1"
+_ofeq "windowDrawT WD-5 / WD-6 refused by name, once each: a form no window holds; a field with no frame" "$(grep -c '^REFUSED wdTitledRead -- needs form:= a top field that a window holds.* (readWindow)$' "$T/wd.e") $(grep -c '^REFUSED wdBare -- frame is 0x0.* (windowOffscreen)$' "$T/wd.e")" "1 1"
 
 #  ⚑ windowClickT -- windows stroke 2 (SEQ 749, 2026-11-22): a click from a point (W2) and selection shown with selectFill (W3). The window turns a
 #  point into the field under it on the laid-out copy (guiHost.mm windowClickAt: blockContaining) and hands kant the field: utilities' clickField selects
@@ -1095,7 +1102,7 @@ GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_wrF" > "$T/wr.o" 2> "$T/wr
 _wrp () { awk -v t="$1" '/^WR-PAGE/ {on = ($2 == t)} on && /^=== readWindow/ {sub(/.*size /,""); sub(/ ===.*/,""); printf "%s ", $0} on && /^=== pixelAt/ {sub(/.*= /,""); sub(/ ===.*/,""); printf "%s ", $0}' "$T/wr.o" | sed 's/r206 g255 b255 a255/lightBlue/g' | _rgc | xargs; }
 _wrl () { awk -v t="$1" '/^WR-PAGE/ {on = ($2 == t)} on && /^=== (window |windowClick|click )|^WR-STORE/' "$T/wr.o" | sed 's/^=== //; s/ *=== *$//; s/ *$//' | tr '\n' ';' | sed 's/;$//'; }
 _rgpts () { _rgb "$1" | awk '{printf "%s", $1; for (i = 4; i <= NF; i++) printf " %s", $i; print ""}'; }
-_ofeq "windowResizeT exit / sentinel" "$_wrx $(grep -c '^WINDOWRESIZE SENTINEL' "$T/wr.e")" "0 1"
+_ofeq "windowResizeT exit / sentinel" "$_wrx $(grep -c '^WINDOWRESIZE SENTINEL' "$T/wr.e")" "4 1"
 _ofeq "windowResizeT open: a window opened with a REQUEST lays the form out itself; the page = resizeLightT's RG-1 by value" "$(_wrp open)" "$(_rgpts 1)"
 _ofeq "windowResizeT big: A RESIZE to 1200x600 -- the frame it reports, and the page = resizeLightT's RG-2 by value (the mock resize, same size)" "$(_wrl big | sed 's/;.*//') / $(_wrp big)" "window resized: firstLight now 1200x600 at (300,450) / $(_rgpts 2)"
 _ofeq "windowResizeT big: the store's entry was read and cleared by the layout, as redrawWindow leaves it" "$(_wrl big | sed 's/.*;//')" "WR-STORE after-resize entry 0"
@@ -1103,9 +1110,9 @@ _ofeq "windowResizeT big: the store's entry was read and cleared by the layout, 
 #  out again by itself: its last point is the lower panel, wall once okClick has swapped the held form (it is not wall before the click).
 _ofeq "windowResizeT click: at the big size the window LAYS OUT AGAIN BY ITSELF after a click -- still 1200x600, the held form swapped; ok, selected, keeps its green inside" "$(_wrl click) / $(_wrp click)" "windowClick firstLight at (1190,230): ok;click firstLight ok selected;click firstLight ok fired onClick okClick / 1200x600 wall white wall green wall"
 _ofeq "windowResizeT small: resized back, the page is 500x600 with resizeLightT's small points, ok still selected (its middle its own green)" "$(_wrp small)" "500x600 wall white wall green"
-_ofeq "windowResizeT close: A CLOSE keeps the window's frame for its form (keepFrame alone), and the window is forgotten: reading it refuses by name" "$(_wrl close | sed 's/^[^;]*;//') / $(grep -c '^readWindow: REFUSING wrRead -- needs form:= a top field that a window holds' "$T/wr.e")" "window closed: firstLight kept 1200x600 at (300,450);WR-STORE after-close entry 1 / 1"
+_ofeq "windowResizeT close: A CLOSE keeps the window's frame for its form (keepFrame alone), and the window is forgotten: reading it refuses by name" "$(_wrl close | sed 's/^[^;]*;//') / $(grep -c '^REFUSED wrRead -- needs form:= a top field that a window holds.* (readWindow)$' "$T/wr.e")" "window closed: firstLight kept 1200x600 at (300,450);WR-STORE after-close entry 1 / 1"
 _ofeq "windowResizeT reopen: THE REOPENED WINDOW READS THE KEPT FRAME -- 1200x600, where the form declares 500x600 -- and the entry is cleared" "$(_wrp reopen) / $(_wrl reopen)" "1200x600 / WR-STORE after-reopen entry 0"
-_ofeq "windowResizeT errant: a resize and a close for a form no window shows are refused by name; firstLight still declares 500x600" "$(grep -c '^windowResize: REFUSING wrNoWindow -- needs form:= a form a window shows' "$T/wr.e") $(grep -c '^windowClose: REFUSING wrNoWindow -- needs form:= a form a window shows' "$T/wr.e") / $(grep '^firstLight x=300' "$T/wr.o" | head -1 | cut -d' ' -f1-5)" "1 1 / firstLight x=300 y=450 width=500 height=600"
+_ofeq "windowResizeT errant: a resize and a close for a form no window shows are refused by name; firstLight still declares 500x600" "$(grep -c '^REFUSED wrNoWindow -- needs form:= a form a window shows.* (windowResize)$' "$T/wr.e") $(grep -c '^REFUSED wrNoWindow -- needs form:= a form a window shows.* (windowClose)$' "$T/wr.e") / $(grep '^firstLight x=300' "$T/wr.o" | head -1 | cut -d' ' -f1-5)" "1 1 / firstLight x=300 y=450 width=500 height=600"
 
 #  ⚑ windowLoopT -- windows stroke 4 (SEQ 751, 2026-11-22): the loop (W1), the display's size, show deciding. openWindow returns at once; where a script ends
 #  (stop's exit, main's foot) windowsRun runs the event loop while a window is shown. For the fleet, a windowClick / windowResize / windowClose whose request
@@ -1295,7 +1302,7 @@ _ofeq "lookT LK-4 an ordinary name falls through under every look: lkB's fill:=w
 _ofeq "lookT LK-5 the form, its style, defaultLook and lkNight print the same after five layouts as before (7 lines)" "$(_lkb after | md5 -q) $(_lkb after | grep -c .)" "$(_lkb before | md5 -q) 7"
 _ofeq "lookT LK-6 with no look again the page reads as LK-1 (9 lines each)" "$(_lkb none2 | md5 -q) $(_lkb none2 | grep -c .)" "$(_lkb none | md5 -q) 9"
 _ofeq "lookT LK-7 A PLACEHOLDER IN NO LOOK is refused by name, once, and left as written" "$(grep -c '^REFUSED lkBad -- its fill names the placeholder orphan and no look holds it' "$T/lk.e") $(_lkb bad | grep -c 'fill=orphan')" "1 1"
-_ofeq "lookT LK-8 A STYLE WITH NO FILL DRAWS WITH NO REFUSAL (F-156): lkC, whose style holds font and colour only, 0 displayFill refusals on four pages; the one refusal in the run is lkBad's unresolved fill" "$(grep -c '^displayFill: REFUSING lkC ' "$T/lk.e") $(grep -c '^displayFill: REFUSING lkBad ' "$T/lk.e") $(grep -c '^displayFill: REFUSING' "$T/lk.e")" "0 1 1"
+_ofeq "lookT LK-8 A STYLE WITH NO FILL DRAWS WITH NO REFUSAL (F-156): lkC, whose style holds font and colour only, 0 displayFill refusals on four pages; the one refusal in the run is lkBad's unresolved fill" "$(grep -c '^REFUSED lkC .* (displayFill)$' "$T/lk.e") $(grep -c '^REFUSED lkBad .* (displayFill)$' "$T/lk.e") $(grep -c '^REFUSED .* (displayFill)$' "$T/lk.e")" "0 1 1"
 
 echo "-- a run's style through the look; the look goes down to a held form; the box warning (runLookT)."
 #  ⚑ runLookT -- stroke 4 (SEQ 655): a run's style is its own deep copy with its placeholders resolved through the look its form was laid out under (the last layout's until SEQ 762; lookCopyT); a form held
@@ -1379,7 +1386,7 @@ _ofeq "windowPopupT exit / sentinel / the three refusals and readWindow's, no ot
 _ofeq "windowPopupT P-0 no popup yet: no target" "$(_ppl P-0)" "target none, of 0"
 _ofeq "windowPopupT P-1 A FIELD'S CLICK OPENS THE POPUP AT THAT FIELD: under ppA's bottom left (40,100), its own 120x80; it remembers form ppHost, field ppA" "$(_ppl P-1)" "popup ppPop opened on ppHost ppA each none at 40 100;target form ppHost field ppA each none of 1;readWindow ppRead title [A popup] size 120x80"
 _ofeq "windowPopupT P-2 OPENED AGAIN ON ANOTHER FIELD: closed where P-1 put it, (40,100), opened at ppB's (40,140); the target is ppB; one entry, one window" "$(_ppl P-2)" "window closed: ppPop kept 120x80 at (40,100);popup ppPop opened on ppHost ppB each none at 40 140;target form ppHost field ppB each none of 1;readWindow ppRead title [A popup] size 120x80"
-_ofeq "windowPopupT P-3 THE POPUP CLOSED: it was at (40,140); the target is gone; no window holds it" "$(_ppl P-3) / $(grep -c '^readWindow: REFUSING ppRead' "$T/pp.e")" "window closed: ppPop kept 120x80 at (40,140);target none, of 0 / 1"
+_ofeq "windowPopupT P-3 THE POPUP CLOSED: it was at (40,140); the target is gone; no window holds it" "$(_ppl P-3) / $(grep -c '^REFUSED ppRead.* (readWindow)$' "$T/pp.e")" "window closed: ppPop kept 120x80 at (40,140);target none, of 0 / 1"
 _ofeq "windowPopupT P-4 A FIELD AT THE SCREEN'S (0,0): the popup opens at x 0, y 30 -- a frame part of 0 is kept (dropped until SEQ 766)" "$(_ppl P-4)" "popup ppPop opened on ppEdge ppZ each none at 0 30;target form ppEdge field ppZ each none of 1;window closed: ppPop kept 120x80 at (0,30)"
 _ofeq "windowPopupT P-5 ERRANT no on:=, and a field with no frame: each refused by name, once; nothing opened, no target" "$(grep -c '^REFUSED ppNoOn -- its request needs form:=thePopupForm and on:=theField' "$T/pp.e") $(grep -c '^REFUSED ppDef -- the field ppLoose has no frame' "$T/pp.e") / $(_ppl P-5)" "1 1 / target none, of 0"
 _ofeq "windowPopupT P-6 ERRANT windows = 0: refused by name, once; nothing opened, no target" "$(grep -c '^REFUSED ppAsk -- windows are off' "$T/pp.e") / $(_ppl P-6)" "1 / target none, of 0"
@@ -1400,7 +1407,7 @@ GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_okF" > "$T/ok.o" 2> "$T/ok
 _okb() { awk -v p="OK-PAGE $1 " '$0 == p {f=1; next} /^OK-PAGE /{f=0} f' "$2"; }
 _okl() { printf '%s / page %s / popup %s' "$(_okb "$1" "$T/ok.o" | grep '^OK-TEXT\|^=== popupPick\|^=== popupOk\|^=== popupCancel\|^=== window closed\|^=== window redrawn' | sed 's/^=== //; s/ *=== *$//; s/ *$//; s/^OK-TEXT [^ ]* //; s/ kept .*//' | tr '\n' ';' | sed 's/;$//')" \
             "$(_okb "$1" "$T/ok.o" | grep '^=== displayDiff okSame' | sed 's/.*differing \([0-9]*\),.*/\1/; s/^0$/same/; s/^[0-9][0-9]*$/differs/')" \
-            "$( [ "$(_okb "$1" "$T/ok.e" | grep -c '^readWindow: REFUSING okPopRead')" = 1 ] && echo gone || echo held)"; }
+            "$( [ "$(_okb "$1" "$T/ok.e" | grep -c '^REFUSED okPopRead.* (readWindow)$')" = 1 ] && echo gone || echo held)"; }
 _ofeq "windowOkT exit / sentinel / refusals: readWindow's seven (no popup window, one a page) and K-6's, no other" "$_okx $(grep -c '^WINDOWOK SENTINEL' "$T/ok.e") $(cat "$T/ok.o" "$T/ok.e" | grep -c 'REFUS')" "4 1 8"
 _ofeq "windowOkT K-0 nothing yet: first, second" "$(_okl K-0)" "okA [ first ] okB [ second ] okA height 40 targets 0 / page same / popup gone"
 _ofeq "windowOkT K-1 CANCEL, CLICKED IN THE POPUP'S OWN WINDOW: red was picked; nothing written, the popup closed, the form's page equal pixel for pixel" "$(_okl K-1)" "popupPick okPop value red;popupCancel okPop closed, nothing written;window closed: okPop;okA [ first ] okB [ second ] okA height 40 targets 0 / page same / popup gone"
@@ -1434,10 +1441,10 @@ _ofeq "windowEditT E-4 A RESIZE MID-EDIT ends the edit and writes" "$(_edl E-4)"
 _ofeq "windowEditT E-5 A LISTENER of the written field hears the one write once (heard 0 -> 1); a field naming no onEdit fires none" "$(_edl E-5)" "window edit opened: edHost edLate, one line (1 fit), text [late];windowType edHost edLate: now [lateX];window edit ended: edHost edLate by return, text [lateX];editDone wrote lateX to edHost edLate;one [ firstXY ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 2 clicks 1;page differs"
 _ofeq "windowEditT E-6 AN EMPTIED BOX writes a text of no characters: the field is still there, its height and attribute count as they were, datA still a string's; onEdit fired handed it" "$(_edl E-6)" "window edit opened: edHost edOne, one line (1 fit), text [firstXY];window edit ended: edHost edOne by return, text [];editDone wrote  to edHost edOne;editDone edHost edOne fired onEdit;ED-ONEDIT handed edOne holding [  ];one [  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 3 clicks 1;page differs"
 _ofeq "windowEditT E-7 the emptied box is still clicked and edited: it opens holding nothing and takes text again; the spaces typed at each end are written too" "$(_edl E-7)" "window edit opened: edHost edOne, one line (1 fit), text [];windowType edHost edOne: now [ back];window edit ended: edHost edOne by return, text [ back ];editDone wrote  back  to edHost edOne;editDone edHost edOne fired onEdit;ED-ONEDIT handed edOne holding [  back  ];one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 1;page differs"
-_ofeq "windowEditT E-8 THE THREE REFUSALS, by name, once each, nothing opened and nothing written: a text holding an insert; a poured cell; no window to edit in (windows = 0)" "$(_edb E-8 "$T/ed.e" | grep -c '^windowEdit: REFUSING edHost edIns -- its text holds an insert') $(_edb E-8 "$T/ed.e" | grep -c '^REFUSED edCell -- a poured cell') $(_edb E-8 "$T/ed.e" | grep -c '^REFUSED edOne -- no window to edit in (windows = 0') / opened $(_edb E-8 "$T/ed.o" | grep -c 'window edit opened') / $(_edl E-8)" "1 1 1 / opened 0 / one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 1;page differs"
-_ofeq "windowEditT E-9 NOT EDITABLE: a click on a field without editable opens nothing and fires its action as before; typing and a key then refuse by name, no edit being open" "opened $(_edb E-9 "$T/ed.o" | grep -c 'window edit opened') / $(_edb E-9 "$T/ed.e" | grep -c '^windowType: REFUSING edTyX -- no edit is open') $(_edb E-9 "$T/ed.e" | grep -c '^windowEditKey: REFUSING edRet -- no edit is open') / $(_edl E-9)" "opened 0 / 1 1 / click edHost edPlain fired onClick edClicked;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2;page differs"
-_ofeq "windowEditT E-10 an unknown key is refused by name and the edit stays open until Escape; A LATER SHOW draws the edited text: the floor draws edOne's 4 characters (back, its end spaces not counted), where the first page drew 5 (first)" "$(_edb E-10 "$T/ed.e" | grep -c '^windowEditKey: REFUSING edBadKey -- needs key=') / $(_edl E-10 | sed 's/;one \[.*//') / first page $(_edb E-0 "$T/ed.o" | grep '^=== drawSpans edOne ' | tail -1 | sed 's/.* drawn \([0-9]* of [0-9]*\) .*/\1/'), after the show $(_edb E-10 "$T/ed.o" | grep '^=== drawSpans edOne ' | tail -1 | sed 's/.* drawn \([0-9]* of [0-9]*\) .*/\1/')" "1 / window edit opened: edHost edOne, one line (1 fit), text [ back ];window edit cancelled: edHost edOne by escape, nothing written;windowOffscreen: edHost is already open in a window; no second window / first page 5 of 5, after the show 4 of 4"
-_ofeq "windowEditT E-11 A CLOSE MID-EDIT cancels: what was typed is dropped, nothing written, the window gone (readWindow refuses by name)" "$(_edl E-11 | sed 's/;page .*//') / gone $(_edb E-11 "$T/ed.e" | grep -c '^readWindow: REFUSING edNow')" "window edit opened: edHost edOne, one line (1 fit), text [ back ];windowType edHost edOne: now [ back Y];window edit cancelled: edHost edOne by close, nothing written;window closed: edHost;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2 / gone 1"
+_ofeq "windowEditT E-8 THE THREE REFUSALS, by name, once each, nothing opened and nothing written: a text holding an insert; a poured cell; no window to edit in (windows = 0)" "$(_edb E-8 "$T/ed.e" | grep -c '^REFUSED edIns -- in edHost its text holds an insert.* (windowEdit)$') $(_edb E-8 "$T/ed.e" | grep -c '^REFUSED edCell -- a poured cell') $(_edb E-8 "$T/ed.e" | grep -c '^REFUSED edOne -- no window to edit in (windows = 0') / opened $(_edb E-8 "$T/ed.o" | grep -c 'window edit opened') / $(_edl E-8)" "1 1 1 / opened 0 / one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 1;page differs"
+_ofeq "windowEditT E-9 NOT EDITABLE: a click on a field without editable opens nothing and fires its action as before; typing and a key then refuse by name, no edit being open" "opened $(_edb E-9 "$T/ed.o" | grep -c 'window edit opened') / $(_edb E-9 "$T/ed.e" | grep -c '^REFUSED edTyX -- no edit is open.* (windowType)$') $(_edb E-9 "$T/ed.e" | grep -c '^REFUSED edRet -- no edit is open.* (windowEditKey)$') / $(_edl E-9)" "opened 0 / 1 1 / click edHost edPlain fired onClick edClicked;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2;page differs"
+_ofeq "windowEditT E-10 an unknown key is refused by name and the edit stays open until Escape; A LATER SHOW draws the edited text: the floor draws edOne's 4 characters (back, its end spaces not counted), where the first page drew 5 (first)" "$(_edb E-10 "$T/ed.e" | grep -c '^REFUSED edBadKey -- needs key=.* (windowEditKey)$') / $(_edl E-10 | sed 's/;one \[.*//') / first page $(_edb E-0 "$T/ed.o" | grep '^=== drawSpans edOne ' | tail -1 | sed 's/.* drawn \([0-9]* of [0-9]*\) .*/\1/'), after the show $(_edb E-10 "$T/ed.o" | grep '^=== drawSpans edOne ' | tail -1 | sed 's/.* drawn \([0-9]* of [0-9]*\) .*/\1/')" "1 / window edit opened: edHost edOne, one line (1 fit), text [ back ];window edit cancelled: edHost edOne by escape, nothing written;windowOffscreen: edHost is already open in a window; no second window / first page 5 of 5, after the show 4 of 4"
+_ofeq "windowEditT E-11 A CLOSE MID-EDIT cancels: what was typed is dropped, nothing written, the window gone (readWindow refuses by name)" "$(_edl E-11 | sed 's/;page .*//') / gone $(_edb E-11 "$T/ed.e" | grep -c '^REFUSED edNow.* (readWindow)$')" "window edit opened: edHost edOne, one line (1 fit), text [ back ];windowType edHost edOne: now [ back Y];window edit cancelled: edHost edOne by close, nothing written;window closed: edHost;one [  back  ] many [ a bX;Y ] late [ lateX ] one height 30 attrs 3 datA 13 heard 1 onEdit 4 clicks 2 / gone 1"
 echo "-- Editing, stroke 2: the edit keys in an open box (windowKeysT)."
 #  ⚑ windowKeysT -- editing stroke 2, part B (SEQ 823, 2026-12-02; fixit editKeysDead, retired by mapping to these rows; its text is in incant/attic).
 #  A Cmd key is a key equivalent, and incant has no menu to turn one into a command, so in an open box the edit keys did nothing (Tony, a real window).
@@ -1550,8 +1557,8 @@ _owF=$(ip windowOwnerT)
 GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$_owF" > "$T/ow.o" 2> "$T/ow.e"; _owx=$?
 _owb() { awk -v p="OW-PAGE $1 " '$0 == p {f=1; next} /^OW-PAGE /{f=0} f' "$2"; }
 _owl() { printf '%s / holds%s' "$(_owb "$1" "$T/ow.o" | grep '^OW-STATE\|^=== popup window\|^=== window clos\|^=== windowClick [A-Za-z]*: under\|^=== owC fired\|^=== popupCancel\|^=== popupPick' | sed 's/^=== //; s/ *=== *$//; s/ *$//; s/^OW-STATE [^ ]* //; s/ kept .*//' | tr '\n' ';' | sed 's/;$//')" \
-            "$(for f in Host Pop Modal; do [ "$(_owb "$1" "$T/ow.e" | grep -c "^readWindow: REFUSING owRead$f ")" = 0 ] && printf ' %s' "$f"; done)"; }
-_ofeq "windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other" "$_owx $(grep -c '^WINDOWOWNER SENTINEL' "$T/ow.e") $(cat "$T/ow.o" "$T/ow.e" | grep -c 'REFUS')" "0 1 14"
+            "$(for f in Host Pop Modal; do [ "$(_owb "$1" "$T/ow.e" | grep -c "^REFUSED owRead$f .* (readWindow)$")" = 0 ] && printf ' %s' "$f"; done)"; }
+_ofeq "windowOwnerT exit / sentinel / refusals: readWindow's fourteen (a form no window holds), no other" "$_owx $(grep -c '^WINDOWOWNER SENTINEL' "$T/ow.e") $(cat "$T/ow.o" "$T/ow.e" | grep -c 'REFUS')" "4 1 14"
 _ofeq "windowOwnerT W-0 only the form is open" "$(_owl W-0)" "owA [ first ] hits 0 targets 0 / holds Host"
 _ofeq "windowOwnerT W-1 A POPUP BELONGS TO THE FORM IT WAS OPENED FROM, no resize; NOT MODAL: the form's owC still fires under it" "$(_owl W-1)" "popup window: owPop belongs to owHost, no resize;owC fired, hits 1;owA [ first ] hits 1 targets 1 / holds Host Pop"
 _ofeq "windowOwnerT W-2 THE FORM CLOSED WITH ITS POPUP OPEN: the popup closes with it, as Cancel -- red was picked and owA still reads first; no window, no target" "$(_owl W-2)" "popupPick owPop value red;window closing: owHost takes its popup owPop with it;window closed: owPop;window closed: owHost;owA [ first ] hits 1 targets 0 / holds"
@@ -1704,7 +1711,7 @@ _ofeq "looksByNameT LB-1 NO LOOK ASKED: the list's first member, standard, gives
 _ofeq "looksByNameT LB-2 look=\"standard\" reads as LB-1" "$(_lbp standard)" "$(_lbp none)"
 _ofeq "looksByNameT LB-3 look=\"dark\": the page black; the held form's lightGreen unmoved" "$(_lbp dark)" "r0 g0 b0 a255 / r175 g211 b120 a255"
 _ofeq "looksByNameT LB-4 A NAME NOT IN THE LIST is refused by name, once, and nothing is laid out or written" "$(grep -c '^REFUSED firstLight -- the request asks for the look print and its looks list holds no look by that name' "$T/lb.e") $(grep -c '^redrawForm: nothing laid out for rqPrint' "$T/lb.e") $(_lbb print | grep -c drawSpans)" "1 1 0"
-_ofeq "looksByNameT LB-5 THE HELD FORM WITH NO LIST uses defaultLook silently (R1, ruled 2026-11-20): no trace line and no refusal naming descriptions" "$(grep -c 'descriptions is held under' "$T/lb.o") $(grep -c 'REFUSING descriptions' "$T/lb.e")" "0 0"
+_ofeq "looksByNameT LB-5 THE HELD FORM WITH NO LIST uses defaultLook silently (R1, ruled 2026-11-20): no trace line and no refusal naming descriptions" "$(grep -c 'descriptions is held under' "$T/lb.o") $(grep -c 'REFUSED descriptions' "$T/lb.e")" "0 0"
 _ofeq "looksByNameT LB-7 A HELD FORM WHOSE LIST HAS THE NAME takes it, no trace: lbHost under standard, host page wall, lbHeld's own standard red" "$(_lbp hostStd) / $(_lbb hostStd | grep -c 'held under')" "r247 g232 b170 a255 / r239 g43 b45 a255 / 0"
 _ofeq "looksByNameT LB-8 A HELD FORM WHOSE LIST LACKS THE NAME uses its own default with one trace line: lbHost under dark, host black, lbHeld red (standard)" "$(_lbp hostDark) / $(_lbb hostDark | grep -c '^setFrame: lbHeld is held under the look dark and its looks list has none by that name; it uses its own default, standard')" "r0 g0 b0 a255 / r239 g43 b45 a255 / 1"
 _ofeq "looksByNameT LB-6 the list prints after four draws as defined" "$(_lbb after | grep -v '^\s*$' | xargs)" "firstLightLooks standard pageFill=wall; dark pageFill=black;"

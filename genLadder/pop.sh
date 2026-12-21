@@ -11201,7 +11201,7 @@ fdRow "opMixT L8 tokab + tokcd, int2" "$(_omv L8 int2)" "o8I 0" "abcd 13"
 #  stylesT -- M5 (Tony, 2026-11-05; docs/m5Recon.md): IncantForms/Controls/styles' colours and fonts, realised through the real paths, read BY PIXEL and by the font NSFont reports. The file is NOT on the default search list until defineCapture B2 lands. H7: the # skip removed.
 _stF=$(ip stylesT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_stF" > "$T/st.o" 2> "$T/st.e"; _stX=$?
-_ofeq "stylesT exit status" "$_stX" "0"
+_ofeq "stylesT exit status" "$_stX" "4"
 _ofeq "stylesT sentinel" "$(grep -c '^ST SENTINEL' "$T/st.e")" "1"
 _stp () { grep "^=== pixelAt $1 " "$T/st.o" | sed 's/.* = //; s/ ===.*//'; }
 #  ST-1 RE-PINNED 2026-11-12 (Tony's ruling of that day): the styles file searches cOLOr and fONTs itself, so a style can hold a colour by name (color:=red).
@@ -11259,8 +11259,10 @@ fdRow "fillCostT bytes each colour parse costs" "$(( ( (_fcB - _fcA) / 1000000 +
 _frF=$(ip fillReadT)
 perl -e 'alarm 20; exec @ARGV' "$B" "$_frF" > "$T/fr.o" 2> "$T/fr.e"; _frx=$?
 _frp () { grep "^=== pixelAt $1 " "$T/fr.o" | sed 's/^.* = //; s/ ===$/\//' | tr -d '\n'; }
-_frr () { grep "^displayFill: REFUSING $1 " "$T/fr.e" | sed "s/^displayFill: REFUSING $1 -- //"; }
-_ofeq "fillReadT exit / sentinel" "$_frx $(grep -c '^FILLREAD SENTINEL' "$T/fr.o")" "0 1"
+#  RE-PINNED 2026-12-21 (SEQ 927; Tony's ruling of 2026-12-20 16:21, stroke 2: the engine's own refusals read REFUSED <field> -- <why> (<action>) and the run exits 4).
+#  The same one rule as formsPop's: _frr reads the new pattern and hands back the why as before, so the text rows below are unchanged; fillReadT's and stylesT's exit 0 became 4.
+_frr () { grep "^REFUSED $1 -- .* (displayFill)\$" "$T/fr.e" | sed "s/^REFUSED $1 -- //; s/ (displayFill)\$//"; }
+_ofeq "fillReadT exit / sentinel" "$_frx $(grep -c '^FILLREAD SENTINEL' "$T/fr.o")" "4 1"
 _ofeq "fillReadT what each spelling holds, on fill" "$(grep '^FR kind held' "$T/fr.o" | xargs)" "FR kind held 6 quoted 13 late 13 copy 14 hex 14 white 14"
 _ofeq "fillReadT what each spelling holds, on fillColor" "$(grep '^FR kind style held' "$T/fr.o" | xargs)" "FR kind style held 6 quoted 13 late 13 copy 14 hex 14 white 14"
 fdRow "fillReadT fill:=wall draws the held field" "$(_frp frHeldF)" "r0 g0 b0 a0/" "r255 g0 b0 a255/"
