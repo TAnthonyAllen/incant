@@ -395,7 +395,7 @@ GroupItem 	*result = 0;
 	// loopRefuseLoudly as aCTionIF -- a loop whose body label never attached refuses by name, never calls a null
 	if ( !StatemenT )
 		{
-		::fprintf(stderr,"aCTionDO: REFUSING -- the loop parsed but its body StatemenT is MISSING from the label\n");
+		::refusedSay("aCTionDO","do","the loop parsed but its body StatemenT is MISSING from the label");
 		return GroupControl::groupController->groupRules->falseResult;
 		}
 	do	{
@@ -842,7 +842,7 @@ GroupItem 	*result = ExpressioN;
 	// ifRefuseLoudly
 	if ( ::truthOf(result) && !StatemenT )
 		{
-		::fprintf(stderr,"aCTionIF: REFUSING -- the condition parsed but its governed statement is MISSING. Common causes: a // between the condition and the statement (bear-trap #4), an `if <cond>;` with no statement at all, or a rule named in the condition consuming the statement as its input.\n");
+		::refusedSay("aCTionIF","if","the condition parsed but its governed statement is MISSING. Common causes: a // between the condition and the statement (bear-trap #4), an `if <cond>;` with no statement at all, or a rule named in the condition consuming the statement as its input");
 		return GroupControl::groupController->groupRules->falseResult;
 		}
 	GroupControl::groupController->groupRules->branchKind = 0;
@@ -1691,7 +1691,7 @@ GroupItem 	*result = 0;
 	// loopRefuseLoudly as aCTionIF -- a loop whose body label never attached refuses by name, never calls a null
 	if ( !StatemenT )
 		{
-		::fprintf(stderr,"aCTionWhilE: REFUSING -- the loop parsed but its body StatemenT is MISSING from the label\n");
+		::refusedSay("aCTionWhilE","while","the loop parsed but its body StatemenT is MISSING from the label");
 		return GroupControl::groupController->groupRules->falseResult;
 		}
 	while ( looper = ::loopCondition(ExpressioN) )
@@ -13552,7 +13552,7 @@ char 		*failText = 0;
 	// d2Tripwire an rStuff-less label is WRECKAGE, not a specimen (Ruling D2) -- refuse loud here, where it became visible
 	if ( field->groupBody->flags.isLabel && !field->getRStuff() )
 		{
-		::fprintf(stderr,"processCode: REFUSING %s -- isLabel with no rStuff. Only a live parse mints a label (Ruling D2), so this node is wreckage, not a specimen; look upstream at whatever copied or hand-built it.\n",field->groupBody->tag);
+		::refusedSay("processCode",field->groupBody->tag,"it is a label with no rStuff. Only a live parse mints a label (Ruling D2), so this node is wreckage, not a specimen; look upstream at whatever copied or hand-built it");
 		return 0;
 		}
 	// labelArmDead no road hands processCode a label (F-130: 0 calls, SEQ 246 tap) -- refuse by name, never guess the rule

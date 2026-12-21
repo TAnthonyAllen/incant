@@ -517,7 +517,7 @@ GroupItem   StatemenT:,
         return input; }
     // loopRefuseLoudly as aCTionIF -- a loop whose body label never attached refuses by name, never calls a null
     if !StatemenT {
-        cerr "aCTionDO: REFUSING -- the loop parsed but its body StatemenT is MISSING from the label":;
+        refusedSay("aCTionDO","do","the loop parsed but its body StatemenT is MISSING from the label");
         return falseResult; }
     do {
         branchKind = 0;
@@ -657,11 +657,7 @@ GroupItem   result = ExpressioN;
     else        result = ExpressioN;
     // ifRefuseLoudly
     if truthOf(result) && !StatemenT {
-        cerr "aCTionIF: REFUSING -- the condition parsed but its governed "
-             "statement is MISSING. Common causes: a // between the condition "
-             "and the statement (bear-trap #4), an `if <cond>;` with no "
-             "statement at all, or a rule named in the condition consuming the "
-             "statement as its input.":;
+        refusedSay("aCTionIF","if","the condition parsed but its governed statement is MISSING. Common causes: a // between the condition and the statement (bear-trap #4), an `if <cond>;` with no statement at all, or a rule named in the condition consuming the statement as its input");
         return falseResult; }
     branchKind = 0;
     if truthOf(result)  result = StatemenT.gMethod(StatemenT);
@@ -1623,7 +1619,7 @@ GroupItem   looper,
         return input; }
     // loopRefuseLoudly as aCTionIF -- a loop whose body label never attached refuses by name, never calls a null
     if !StatemenT {
-        cerr "aCTionWhilE: REFUSING -- the loop parsed but its body StatemenT is MISSING from the label":;
+        refusedSay("aCTionWhilE","while","the loop parsed but its body StatemenT is MISSING from the label");
         return falseResult; }
     while looper = loopCondition(ExpressioN) {
         if looper.isIterator    looper = looper.group;

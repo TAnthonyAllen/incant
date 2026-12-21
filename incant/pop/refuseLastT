@@ -1,0 +1,32 @@
+Start();
+include(utilities);
+include(unitTests);
+search Utilities UnitTests;
+registry(RefuseLastT);
+define
+    ltOne=1;
+    ltN=0;
+    ltIf code={ cerr "LT if before":; if ltOne; ; cerr "LT if after":; };
+    ltWhile code={ cerr "LT while before":; while ltOne; ; cerr "LT while after":; };
+    ltDo code={ cerr "LT do before":; do; while ltOne; };
+    ltControl code={ if ltOne; ltN = 5; cerr "LT control" ltN:; };
+    ;
+ltIf();
+ltWhile();
+ltDo();
+ltControl();
+cerr "REFUSELASTT SENTINEL":;
+stop();
+
+refuseLastT -- SEQ 928, stroke 3 of Tony's ruling of 2026-12-20 16:21 (every refusal exits 4 and reads the same).
+Kant, the old road: these are action bodies, which parse on incant/grammar.
+
+Question asked: do the engine's three statement tripwires say REFUSED <word> -- <why> (<action>) and end the run at exit 4?
+An if, a while and a do whose governed statement is missing from the label refuse by name. Before this stroke each
+printed "<action>: REFUSING -- ..." and the run ended at exit 0; no fleet row reached any of the three.
+
+How each is reached: an empty statement (a lone ;) after `if x;` and after `while x;`; `do; while x;` for the do.
+Each action goes on after its refusal (the say does not end the activation), so "after" prints for the if and the while.
+ltControl is the control: an if with its statement refuses nothing and writes 5.
+
+Not reached by this file or any other: processCode's line (a label with no rStuff is wreckage only a broken copy makes).
