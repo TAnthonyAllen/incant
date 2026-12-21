@@ -14,6 +14,7 @@ define
     check=2;
     someList;
     testAlias code={
+        someList addMember check;
         someList +Member check;
         dumpField(someList);
         };
