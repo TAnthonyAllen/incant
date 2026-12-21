@@ -32,7 +32,7 @@ This book says what kant is and why.
 |---|---|---|
 | 1 | What kant is for | sketch |
 | 2 | Source, expression, target, style: print, forms, typesetting and drawing as one thing | sketch |
-| 3 | A word and a list of expressions | sketch |
+| 3 | A word and a list of expressions | sketch; IF as a word tried in scratch |
 | 4 | Truth is in the running, and checking once | sketch |
 | 5 | The AI as a writer of kant | sketch |
 | 6 | One road | a goal; its census is docketed |
@@ -155,7 +155,13 @@ Tony (r4: Haps 12-11 17:23): "we dont need no stack because with a field we alre
   kantGrammar but have rules like IF FOR ... work like word and list of expressions? The rule spits out word list
   and jitter processes them maybe???"). Two layers. The writer's spelling does not change, so no row is respelled.
   The rule builds a word that takes a truth and a body not yet run; the word's takes tell the jitter which operand
-  is the body. New road only. Not known: what IF and FOR are built into today (asked of Clod, chainSpans).
+  is the body. New road only. Known now (ran 12-21): if, for and while are already built as a word and its
+  operands; what is missing is that five places know IF by name.
+- **The IF word experiment** (2026-12-21, scratch only; `docs/ifWordExperiment.md`). A second word with opIf trips
+  twice, quietly: the interpreter catches a break too soon (yes 1, no 3), the C++ jitter ends the action with no
+  line. Asking the entry instead of the name cures both, and the word then compiles native on today's emitter.
+  Cost: about forty lines of C++, a dozen of kant, no new machinery; the work is the rows. For Tony to rule: is
+  "the entry says it, no reader tests a name" the road (Clod's lean, bigger: drop the seq / bodySeq rename)?
 - **A kant action cannot be a loop today.** It lacks one piece: "run this block here and tell me how it ended"
   (r4: CLOD 12-18). With it while, do, for and if could move to kant, and a user could write control words.
 - **A word name for each odd operator** (Tony, 16:07: "+/ would have alias addMember. The operator tags are short
@@ -201,7 +207,11 @@ proofs do not fit: kant does not fix a value's shape before it runs. What fits i
 RULED 2026-12-04: takes is a count, leaves a kind word (count, number, text, field, truth). BUILT: its first
 refusal, seal 583. Tony's questions for it now: does a word take a value, a field, an expression to evaluate now, an
 expression to hang onto? One, or a list? Does it leave a value, a field, its target, the part it could not
-accommodate? The same marks answer chapter 7's questions and teach the jitter. The editor's worry: a mark must not
+accommodate? The same marks answer chapter 7's questions and teach the jitter. A spelling to shoot at, for bodies
+(theBar: CLAY, CLOD 12-21; `docs/ifWordExperiment.md`): `takes="now later later?" runs=once` (if), `takes="now later"
+runs=again` (while), `takes="later now" runs=again` (do). now is read before the word acts; later is a body handed
+over unread; name is a holder the word writes. Who catches a break follows from runs (again catches; once passes,
+save the plain block with no loop around it); a word that takes a later and says no runs refuses when read. The editor's worry: a mark must not
 be able to lie, so a leaves is checked on the way out.
 
 **What stands in the way of refusing at build** (Clod, seal 628):
@@ -314,8 +324,8 @@ summary). Flags to attributes (docketed).
 ## 9. Forms: spec in, instance out
 
 **Where it stands.** `docs/setFrameInstanceRecon.md` and Topics/forms hold the design and its five rulings. BUILT:
-the instance (seal 617); resolve, measure, place (619); a poured row known by its record (627). Next: a pour takes a
-record's data fields directly (sizing ordered 2026-12-20), then stroke 3b.
+the instance (seal 617); resolve, measure, place (619); a poured row known by its record (627); a pour takes a
+record's cells as members (629). Next: the list form onto it (stroke 2), then stroke 3b.
 
 **Open parts.**
 
@@ -331,7 +341,9 @@ record's data fields directly (sizing ordered 2026-12-20), then stroke 3b.
   is. To rule after the instance work.
 - **Scrolling.** RULED 12-18: fit and scroll are separate; scrolling starts after layout is settled. Sketched: move
   the frames, not the picture; the list remembers its first visible record; quiet at the end; the wheel as a fourth
-  host door; START HERE answered as a place in the source string (r4: CHATI, CLOD, CLAY 12-18).
+  host door; START HERE answered as a place in the source string (r4: CHATI, CLOD, CLAY 12-18). And END HERE, its
+  pair (Chati, 12-20): keep the chosen word in sight at the bottom and show as much before it as fits; measure
+  backward to find the first word, then set type forward. `IncantForms/WorkingOn/scrollText.html`.
 - **The click.** BUILT: select, fire the field's action, then its attribute actions left to right. Tony's other
   order (attributes, then the field) with a modal popup needs a suspend; a build, not a switch (r4: 12-13).
 

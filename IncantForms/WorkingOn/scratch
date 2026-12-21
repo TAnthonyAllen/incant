@@ -2,6 +2,25 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+include(utilities);
+register(Operators);
+define
+    addMember   operateMethod=opAddMember  assignTier  eachOperand;
+    '+Member'   operateMethod=opAddMember  assignTier  eachOperand;
+    ;
+register(Practice);
+define
+    addMember;
+    check=2;
+    someList;
+    testAlias code={
+        someList +Member check;
+        dumpField(someList);
+        };
+    ;
+search Utilities list;
+testAlias();
+stop();
 include(styles);
 include(utilities);
 include(unitTests);
@@ -13,5 +32,3 @@ search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
 include(tutorialFile);
 windows=0;
 show(tutorial);
-stop();
-

@@ -41,7 +41,7 @@ Clod's fixit incantations waiting: 40 (oldest: defineCapture, since 2026-10-02)
 | file | lines / budget | what |
 |---|---|---|
 | `docs/wakeup.md` | 58 / 60 | this page. |
-| `Topics/forms` | 281 / 280, over by seal 630's line; the next forms session opens with the trim (trimmed at SEQ 890; at seal 613 599 was folded into 600's line) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
+| `Topics/forms` | 280 / 280 (trimmed 2026-12-21: 630 folded into the folded line) (trimmed at SEQ 890; at seal 613 599 was folded into 600's line) | the forms incantation (the drawing fields, above its bail) and the forms notes. |
 | `Topics/kant` | 200 / 200 (trimmed 2026-12-21: three cured lines out, 618 to 622 folded, five plan lines in) (trimmed at seals 607 and 608: 601-602, 603-604 folded, 597 into 593-596) (trimmed at seal 605: three folded digest lines made one) (trimmed twice on 2026-12-12 afternoon: the line calling tester Tony's driver; two folded digest lines made one at seal 602) | the language, its grammar in kant, the jitter. Plan: the full monty (docs/fullMontyRecon.md). |
 | `Topics/drawing` | 140 / 160 | drawing, sub-topic of forms: the floor, the floor census, the box and text property rulings. |
 | `Topics/windows` | 120 / 120 | sibling of forms (2026-11-19): the click, the resize, describe, editing, the collector; starts once tabs runs on mock clicks. |
