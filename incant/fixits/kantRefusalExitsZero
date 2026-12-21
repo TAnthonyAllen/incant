@@ -13,7 +13,7 @@ cerr "ANCHOR kantRefusalExitsZero -- a refusal written in kant (setFrame's, for 
 krReq.form := krForm;
 fixKantRefusalExitsZeroHere = 0;
 setFrame(krReq);
-cerr "PIN since SEQ 926, on branch refusal-pattern: one line on stderr, the engine's pattern with the action last, and exit 4. It read 'setFrame: REFUSING krBody', exit 0":;
+cerr "PIN since SEQ 926 (seal 631): one line on stderr, the engine's pattern with the action last, and exit 4. It read 'setFrame: REFUSING krBody', exit 0":;
 cerr "SENTINEL kantRefusalExitsZero reached the foot":;
 stop();
 
@@ -40,7 +40,7 @@ What a kant action can and cannot do of refuse() today:
           `return` itself, and its caller goes on with whatever came back.
   cannot  be silent on the jit's emit walk the way refuse() is; the cerr runs wherever the body runs.
 
-NEXT: REMEDY -- BEHAVIOUR, for the kant half (stroke 1, SEQ 926, branch refusal-pattern, for Tony's buy). The engine's 34
+NEXT: REMEDY -- BEHAVIOUR, for the kant half (stroke 1, SEQ 926, bought and sealed, seal 631). The engine's 34
   lines (stroke 2, tok) are RULED and not ordered; this citizen stays until they are, or until a ruling retires it.
   The fix: every "<action>: REFUSING <field> -- <why>" line written in kant reads REFUSED <field> -- <why> (<action>).
   Its site: incant/utilities, fifty lines (and the ten frozen twins in incant/pop, montyOld*T and kin). No tok.
@@ -73,3 +73,4 @@ ATTEMPT LOG
   the REFUSED line. Counted first: 32 fleet rows pinned a kant-written refusal's TEXT (formsPop 29, pop 3), measured
   by a trial respell to a word the door does not hear. With the real word 68 rows moved (formsPop 64, pop 4): the 32
   and 36 that pinned exit 0. Re-pinned by one rule, the 0 to 4 and the text to the pattern. Branch refusal-pattern.
+2026-12-21 bought (Tony: 'bought: refusal-pattern'), merged and sealed, seal 631. Stroke 2, the engine's lines, not ordered.
