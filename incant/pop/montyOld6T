@@ -9,7 +9,7 @@ define
         if across.datA != 0;
             if down.datA != 0;  fmBoth = 1;
         if fmBoth == 1;
-            cerr "setFrame: REFUSING" argument.taG "-- it names both down and across; a field takes one direction, so write the grid as rows (down on the field, across on a row it holds); its members are not laid out":;
+            cerr "REFUSED" argument.taG "-- it names both down and across; a field takes one direction, so write the grid as rows (down on the field, across on a row it holds); its members are not laid out (setFrame)":;
             return;
         sideRoom    = width;
         pWidth      = width;
@@ -51,7 +51,7 @@ define
             if fmDown == "*";   fmPour = 0;
             fmDown = string $across$;
             if fmDown == "*";   fmPour = 0;
-        if fmPour == 1;         cerr "setFrame: REFUSING" argument.taG "-- it names pour and is not down=\"*\" or across=\"*\"; pour repeats one template, so write down=\"*\" pour:=aRegistry; laid out as written":;
+        if fmPour == 1;         cerr "REFUSED" argument.taG "-- it names pour and is not down=\"*\" or across=\"*\"; pour repeats one template, so write down=\"*\" pour:=aRegistry; laid out as written (setFrame)":;
         if down.datA != 0;
             tARGET="height";
             dIRECTion="down";

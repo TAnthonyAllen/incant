@@ -62,14 +62,14 @@ define
                         msPh = 0;
                         // eachIsTheRows it stands for the member of the nearest row at or above the field. A run's style is a copy on no form, so it has no row
                         tsEachHit = 0;
-                        if rlSays == "setFrame:";   tsEachFind(argument);
+                        if rlSays == "(setFrame)";   tsEachFind(argument);
                         if tsEachHit == 1;          *grup := **tsEach;
                         msLost = 0;
                         if tsEachHit == 0;
                             if psDepth == 0;        msLost = 1;
                         if msLost == 1;
                             msAttr = *grup.taG;
-                            cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
+                            cerr "REFUSED" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry" rlSays:;
             if msPh == 1;
                 msName := **grup.taG;
                 msDone = 0;
@@ -86,7 +86,7 @@ define
                             msDone = 1;
                 if msDone == 0;
                     msAttr = *grup.taG;
-                    cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook":;
+                    cerr "REFUSED" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook" rlSays:;
         pourContrast(argument);
         };
     mergeStyles code={
@@ -102,7 +102,7 @@ define
             // notHeld style:= is the only spelling (SEQ 624 R0): a quoted or copied style name is refused by name, here since F-156 took the floor's own style read away, and the field has no style
             if msIs == 1;
                 if msHeld == 0;
-                    cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
+                    cerr "REFUSED" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired) (styleOf)":;
             if msHeld == 0;         msIs = 0;
             // styleOfTheRow style:=each is the style the row's member is
             if msIs == 1;

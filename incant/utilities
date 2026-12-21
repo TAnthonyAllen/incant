@@ -173,7 +173,7 @@ define
         poA := argument["pour"];
         poIs = *poA.isGrouP;
         if poIs == 0;
-            cerr "setFrame: REFUSING" argument.taG "-- its pour holds no registry; write pour:=aRegistry":;
+            cerr "REFUSED" argument.taG "-- its pour holds no registry; write pour:=aRegistry (setFrame)":;
             return;
         psReg := **poA;
         // oneHolder a pour follows ONE holder to its source (pour:=shown, shown pointed at a result; Tony, 2026-12-20): the one exception to the star law here. A holder that leads to another holder is refused by name, and nothing is poured
@@ -185,7 +185,7 @@ define
             poHeld = *psReg.isGrouP;
             if poHeld == 1;
                 poNext = string $*psReg.taG$;
-                cerr "setFrame: REFUSING" argument.taG "-- its pour follows" poVia "to" poNext "and that is a holder too; a pour follows one holder to its source":;
+                cerr "REFUSED" argument.taG "-- its pour follows" poVia "to" poNext "and that is a holder too; a pour follows one holder to its source (setFrame)":;
                 return;
         psRn = string $*psReg.taG$;
         psOk = 1;
@@ -571,7 +571,7 @@ define
             if prsRows > 0;     pourRepeat(*psReg);
             return;
         if ppDir == "across";
-            cerr "setFrame: REFUSING" argument.taG "-- it pours across and has no template member; write the one to repeat":;
+            cerr "REFUSED" argument.taG "-- it pours across and has no template member; write the one to repeat (setFrame)":;
             return;
         // describedByName a row's description is dESCRIPTIONs' entry of the member's name (Tony, 2026-11-22: no registry of its own, no attribute); no such registry yet, no descriptions
         pdHasWords = 0;
@@ -940,7 +940,7 @@ define
         if across.datA != 0;
             if down.datA != 0;  fmBoth = 1;
         if fmBoth == 1;
-            cerr "setFrame: REFUSING" argument.taG "-- it names both down and across; a field takes one direction, so write the grid as rows (down on the field, across on a row it holds); its members are not laid out":;
+            cerr "REFUSED" argument.taG "-- it names both down and across; a field takes one direction, so write the grid as rows (down on the field, across on a row it holds); its members are not laid out (setFrame)":;
             return;
         sideRoom    = width;
         pWidth      = width;
@@ -982,7 +982,7 @@ define
             if fmDown == "*";   fmPour = 0;
             fmDown = string $across$;
             if fmDown == "*";   fmPour = 0;
-        if fmPour == 1;         cerr "setFrame: REFUSING" argument.taG "-- it names pour and is not down=\"*\" or across=\"*\"; pour repeats one template, so write down=\"*\" pour:=aRegistry; laid out as written":;
+        if fmPour == 1;         cerr "REFUSED" argument.taG "-- it names pour and is not down=\"*\" or across=\"*\"; pour repeats one template, so write down=\"*\" pour:=aRegistry; laid out as written (setFrame)":;
         if down.datA != 0;
             tARGET="height";
             dIRECTion="down";
@@ -1176,7 +1176,7 @@ define
         sfHas = 0;
         if *sfReq["form"];      sfHas = 1;
         if sfHas == 0;
-            cerr "setFrame: REFUSING" argument.taG "-- its request holds no form; write form:=theForm":;
+            cerr "REFUSED" argument.taG "-- its request holds no form; write form:=theForm (setFrame)":;
             return;
         sfUse = 0;
         if *sfReq["frame"];     sfUse = 1;
@@ -1184,13 +1184,13 @@ define
             sfFrame := *sfReq["frame"];
             frameWhole(**sfFrame);
             if fwOk == 0;
-                cerr "setFrame: REFUSING" argument.taG "-- its frame needs x, y, width and height":;
+                cerr "REFUSED" argument.taG "-- its frame needs x, y, width and height (setFrame)":;
                 return;
         sfForm := *sfReq["form"];
         // holdsItself the names of the forms being laid out; one met again is a form inside itself, refused by name and not laid out
         sfName := **sfForm.taG;
         if sfChain[*sfName];
-            cerr "setFrame: REFUSING" argument.taG "-- the form" sfName "holds itself, directly or through another form; it is not laid out inside itself":;
+            cerr "REFUSED" argument.taG "-- the form" sfName "holds itself, directly or through another form; it is not laid out inside itself (setFrame)":;
             return;
         // topForm the name of the form this layout is for: the first one on sfChain, so a form held inside it is laid out under the same name. selectionPick and describePick read the selection kept under it (popups stroke 1)
         sfDeep = sfChain.listLengtH;
@@ -1258,7 +1258,7 @@ define
     lkRefused = 0;
     lnHeld = 0;
     lnFirst = 0;
-    rlSays = "setFrame:";
+    rlSays = "(setFrame)";
     /***************************************************************************
         setLook -- which looks a layout resolves placeholders through (SEQ 654).
         argument is setFrame's request. Its look:= is the first place looked;
@@ -1351,7 +1351,7 @@ define
             if lnHit == 0;      lnMiss = 1;
         if lnMiss == 1;
             if lnHeld == 0;     lkRefused = 1;
-            if lnHeld == 0;     cerr "setFrame: REFUSING" lnFName "-- the request asks for the look" lnName "and its looks list holds no look by that name; nothing is laid out":;
+            if lnHeld == 0;     cerr "REFUSED" lnFName "-- the request asks for the look" lnName "and its looks list holds no look by that name; nothing is laid out (setFrame)":;
             // listLacksIt the trace is for a held form whose list lacks the name; one with no list uses defaultLook silently, which is R1, not a fallback (ruled 2026-11-20)
             if lnHeld != 0;
                 lnDef = "none";
@@ -1396,14 +1396,14 @@ define
                         msPh = 0;
                         // eachIsTheRows it stands for the member of the nearest row at or above the field. A run's style is a copy on no form, so it has no row
                         tsEachHit = 0;
-                        if rlSays == "setFrame:";   tsEachFind(argument);
+                        if rlSays == "(setFrame)";   tsEachFind(argument);
                         if tsEachHit == 1;          *grup := **tsEach;
                         msLost = 0;
                         if tsEachHit == 0;
                             if psDepth == 0;        msLost = 1;
                         if msLost == 1;
                             msAttr = *grup.taG;
-                            cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry":;
+                            cerr "REFUSED" argument.taG "-- its" msAttr "names each outside a poured field; each stands for a member only under down=\"*\" pour:=aRegistry" rlSays:;
             if msPh == 1;
                 msName := **grup.taG;
                 msDone = 0;
@@ -1420,7 +1420,7 @@ define
                             msDone = 1;
                 if msDone == 0;
                     msAttr = *grup.taG;
-                    cerr rlSays "REFUSING" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook":;
+                    cerr "REFUSED" argument.taG "-- its" msAttr "names the placeholder" msName "and no look holds it; name it in the request's look or in defaultLook" rlSays:;
         pourContrast(argument);
         };
     /***************************************************************************
@@ -1449,7 +1449,7 @@ define
             // notHeld style:= is the only spelling (SEQ 624 R0): a quoted or copied style name is refused by name, here since F-156 took the floor's own style read away, and the field has no style
             if msIs == 1;
                 if msHeld == 0;
-                    cerr "styleOf: REFUSING" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired)":;
+                    cerr "REFUSED" argument.taG "-- its style is not held; write style:=name (a quoted or copied style name is retired) (styleOf)":;
             if msHeld == 0;         msIs = 0;
             // styleOfTheRow style:=each is the style the row's member is
             if msIs == 1;
@@ -1528,7 +1528,7 @@ define
                 if cbFound == 1;        cpTab := *grup;
                 if cbFound == 1;        cpTabName = string $cbT$;
         if cbFound == 0;
-            cerr "setFrame: REFUSING the tab" cbName "-- the tab bar" argument.taG "has no tab by that name; the cards show their first":;
+            cerr "REFUSED" cbName "-- the tab bar" argument.taG "has no tab by that name; the cards show their first (setFrame)":;
             return;
         cbHas = 0;
         cbTL = *cpTab.listLengtH;
@@ -1544,7 +1544,7 @@ define
         if cbTL > 0;
             if *cpTab["card"];      cbHas = 1;
         if cbHas == 0;
-            cerr "setFrame: REFUSING the tab" cpTabName "-- it names no card (card:=); the cards show their first":;
+            cerr "REFUSED" cpTabName "-- the tab names no card (card:=); the cards show their first (setFrame)":;
             return;
         cbCard := *cpTab["card"];
         cpWant = string $**cbCard.taG$;
@@ -1601,7 +1601,7 @@ define
         cpCards(argument);
         if cpWant != "none";
             if cpHits == 0;
-                cerr "setFrame: REFUSING the tab" cpTabName "-- its card" cpWant "is in no cards field; the cards show their first":;
+                cerr "REFUSED" cpTabName "-- the tab's card" cpWant "is in no cards field; the cards show their first (setFrame)":;
         };
     /***************************************************************************
         formFrames -- G3 item 2 (Tony ruled 2026-11-21): frames kept by form name,
@@ -1634,7 +1634,7 @@ define
         if *kfReq["form"];      kfOk = kfOk + 1;
         if *kfReq["frame"];     kfOk = kfOk + 1;
         if kfOk != 3;
-            cerr "keepFrame: REFUSING" argument.taG "-- its request needs form:=theForm and frame:=aFrame":;
+            cerr "REFUSED" argument.taG "-- its request needs form:=theForm and frame:=aFrame (keepFrame)":;
             return;
         kfForm := *kfReq["form"];
         kfName := **kfForm.taG;
@@ -1850,7 +1850,7 @@ define
                 if tyEachBad == 1;
                     tyEach = 0;
                     tyRegOk = 2;
-                    cerr "drawSpans: REFUSING" tyFt "-- its text names each outside a poured field; left as written":;
+                    cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;
                 if tyEach == 1;
                     tyRegOk = 2;
                     tyNmS = string $*tyNm$;
@@ -1903,7 +1903,7 @@ define
                         tsHit = 1;
                     if tsEachHit == 0;
                         tyFt := *tsWho.taG;
-                        cerr "drawSpans: REFUSING" tyFt "-- its text names each outside a poured field; left as written":;
+                        cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;
                 tyTt := *tyTop.taG;
                 if tyEach == 0;
                     if *tyTt == *tyNm;
@@ -1951,7 +1951,7 @@ define
                 // runsOwnStyle the run holds its own deep copy of the style, with its placeholders resolved through the look its form was laid out under (ownLayoutsLook, below; until SEQ 762 the look of the last layout) (SEQ 655, stroke 4); a box attribute in it is warned by name and does nothing in a run
                 if tyIsStyle == 1;
                     tyOwn := copyDeep(sTYLEs[*tyNm]);
-                    rlSays = "drawSpans:";
+                    rlSays = "(drawSpans)";
                     // ownLayoutsLook the run is resolved through the look its own form was laid out under, read from the copy (tsLookFind), not through the look of whichever layout ran last; the shared look fields are put back after (popups stroke 0, F-158)
                     tsLookFind(*tsWho);
                     tyLkWasHas = lkHas;
@@ -1964,7 +1964,7 @@ define
                     resolveLook(*tyOwn);
                     lkHas = tyLkWasHas;
                     if tyLkWasHas == 1;     lkLook := *tyLkWas;
-                    rlSays = "setFrame:";
+                    rlSays = "(setFrame)";
                     tsRun.style := *tyOwn;
                     tsRunName = *tyNm;
                     tsBoxWarn(*tyOwn);
@@ -2843,7 +2843,7 @@ define
         if *poReq["form"];      poOk = poOk + 1;
         if *poReq["on"];        poOk = poOk + 1;
         if poOk != 3;
-            cerr "popup: REFUSING" argument.taG "-- its request needs form:=thePopupForm and on:=theField it is opened on":;
+            cerr "REFUSED" argument.taG "-- its request needs form:=thePopupForm and on:=theField it is opened on (popup)":;
             return;
         poFa := *poReq["form"];
         poOa := *poReq["on"];
@@ -2859,10 +2859,10 @@ define
         if poWd > 0;
             if poHd > 0;    poFramed = 1;
         if poFramed == 0;
-            cerr "popup: REFUSING" argument.taG "-- the field" poField "has no frame; on:= names a field of a laid-out copy in a window":;
+            cerr "REFUSED" argument.taG "-- the field" poField "has no frame; on:= names a field of a laid-out copy in a window (popup)":;
             return;
         if windows == 0;
-            cerr "popup: REFUSING" argument.taG "-- windows are off (windows = 0); a popup has no PDF":;
+            cerr "REFUSED" argument.taG "-- windows are off (windows = 0); a popup has no PDF (popup)":;
             return;
         poX = **poOa["x"];
         poY = **poOa["y"];
@@ -3013,7 +3013,7 @@ define
         pfmName = string $popName$;
         popForm();
         if pfmHit == 0;
-            cerr "popup: REFUSING to close" popName "-- FORMs has no form of that name":;
+            cerr "REFUSED" popName "-- not closed: FORMs has no form of that name (popup)":;
             return;
         popWin.form := *pfmFound;
         popWin.look = 0;
@@ -3023,13 +3023,13 @@ define
     popupPick code={
         popupOf(argument);
         if popHas == 0;
-            cerr "popupPick: REFUSING" argument.taG "-- it is in no open popup; popupPick is a click action of a popup form's field":;
+            cerr "REFUSED" argument.taG "-- it is in no open popup; popupPick is a click action of a popup form's field (popupPick)":;
             return;
         ppkD = argument.datA;
         ppkHeld = argument.isGrouP;
         if ppkHeld == 1;    ppkD = 0;
         if ppkD == 0;
-            cerr "popupPick: REFUSING" argument.taG "-- the field has no text to pick":;
+            cerr "REFUSED" argument.taG "-- the field has no text to pick (popupPick)":;
             return;
         // wholeEntry the target entry is replaced whole, value= added: an entry is tested by its name, never an attribute by its value (F-168)
         ppkE := popupTargets[popName];
@@ -3061,7 +3061,7 @@ define
     popupOk code={
         popupOf(argument);
         if popHas == 0;
-            cerr "popupOk: REFUSING" argument.taG "-- it is in no open popup; popupOk is a click action of a popup form's field":;
+            cerr "REFUSED" argument.taG "-- it is in no open popup; popupOk is a click action of a popup form's field (popupOk)":;
             return;
         pkPop = string $popName$;
         pkE := popupTargets[popName];
@@ -3103,7 +3103,7 @@ define
             if pkLinked == 0;   pkPlain = 1;
         if pkPlain == 1;
             pkValue = string $*pkE["value"]$;
-            if pkOwns == 0;     cerr "popupOk: REFUSING the write from" pkPop "-- FORMs has no form named" pkForm:;
+            if pkOwns == 0;     cerr "REFUSED" pkPop "-- its write: FORMs has no form named" pkForm "(popupOk)":;
             if pkOwns == 1;
                 tsHit = 0;
                 tsWant := pkField;
@@ -3111,7 +3111,7 @@ define
                     tsFound := *pkOwner;
                     tsHit = 1;
                 if tsHit == 0;      tsFind(*pkOwner);
-                if tsHit == 0;      cerr "popupOk: REFUSING the write from" pkPop "-- the form" pkForm "has no field named" pkField:;
+                if tsHit == 0;      cerr "REFUSED" pkPop "-- its write: the form" pkForm "has no field named" pkField "(popupOk)":;
                 if tsHit == 1;
                     pkTo := *tsFound;
                     // textOnly the text alone is written: an assignment from a string expression carries that expression's own parts onto the target and the field's attributes (its height) are gone (measured, SEQ 768); from .texT they stay
@@ -3127,7 +3127,7 @@ define
     popupCancel code={
         popupOf(argument);
         if popHas == 0;
-            cerr "popupCancel: REFUSING" argument.taG "-- it is in no open popup; popupCancel is a click action of a popup form's field":;
+            cerr "REFUSED" argument.taG "-- it is in no open popup; popupCancel is a click action of a popup form's field (popupCancel)":;
             return;
         cout "=== popupCancel" popName "closed, nothing written ===":;
         popupShut();
@@ -3189,7 +3189,7 @@ define
         pwVd = *pwVa.datA;
         if pwVd != 0;           pwOk = pwOk + 1;
         if pwOk != 4;
-            cerr "pourWrite: REFUSING" argument.taG "-- its request needs source=aRegistry's name, entry=the entry's name and value=the text; nothing written":;
+            cerr "REFUSED" argument.taG "-- its request needs source=aRegistry's name, entry=the entry's name and value=the text; nothing written (pourWrite)":;
             return;
         pwSrc = string $*pwR["source"]$;
         pwEnt = string $*pwR["entry"]$;
@@ -3204,7 +3204,7 @@ define
         pwHasR = 0;
         if registries[pwSrc];   pwHasR = 1;
         if pwHasR == 0;
-            cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- there is no registry named" pwSrc "; nothing written":;
+            cerr "REFUSED" pwEnt "-- a write to it in" pwSrc "and there is no registry of that name; nothing written (pourWrite)":;
             return;
         pwReg := registries[pwSrc];
         pefName = string $pwEnt$;
@@ -3217,11 +3217,11 @@ define
             pefRec := **pwRa;
             pourRecordFind(*pwReg);
             if pefHit == 0;
-                cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- that record is not in" pwSrc "now (deleted since the form was laid out); nothing written":;
+                cerr "REFUSED" pwEnt "-- a write to it in" pwSrc "and that record is not there now (deleted since the form was laid out); nothing written (pourWrite)":;
                 return;
         if pefHit == 0;
             if pwMake == 0;
-                cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- no entry of that name now (deleted or renamed since the form was laid out); nothing written":;
+                cerr "REFUSED" pwEnt "-- a write to it in" pwSrc "and no entry of that name is there now (deleted or renamed since the form was laid out); nothing written (pourWrite)":;
                 return;
             pwN := new(pwEnt);
             *pwN = pwVal.texT;
@@ -3237,7 +3237,7 @@ define
             pwK = *pwE.isMethoD;
             if pwK != 0;    pwBad = 1;
             if pwBad == 1;
-                cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- the entry is a rule or an action; nothing written":;
+                cerr "REFUSED" pwEnt "-- a write to it in" pwSrc "and the entry is a rule or an action; nothing written (pourWrite)":;
                 return;
             // virtualIsReadOnly by name too: an entry of sTYLEs holding nothing (each, contrast, a placeholder) is resolved when drawn; nothing stores it
             pwVd = *pwE.datA;
@@ -3247,7 +3247,7 @@ define
                 if pwVd == 0;
                     if pwVl == 0;   pwVirt = 1;
             if pwVirt == 1;
-                cerr "pourWrite: REFUSING the write to" pwSrc pwEnt "-- virtual in sTYLEs: it is resolved when drawn, and nothing stores it; nothing written":;
+                cerr "REFUSED" pwEnt "-- a write to it in" pwSrc "and it is virtual in sTYLEs: it is resolved when drawn, and nothing stores it; nothing written (pourWrite)":;
                 return;
             // textOnly the text alone: the entry keeps its attributes (F-169)
             *pwE = pwVal.texT;
@@ -3270,13 +3270,13 @@ define
         pwaVd = *pwaVa.datA;
         if pwaVd != 0;      pwaOk = pwaOk + 1;
         if pwaOk != 3;
-            cerr "pourWriteAt: REFUSING" argument.taG "-- its request needs on:=theField (a cell of a laid-out copy) and value=the text; nothing written":;
+            cerr "REFUSED" argument.taG "-- its request needs on:=theField (a cell of a laid-out copy) and value=the text; nothing written (pourWriteAt)":;
             return;
         pwaOn := *pwaR["on"];
         pwaN = string $**pwaOn.taG$;
         pourAddress(**pwaOn);
         if pourAtKind == "none";
-            cerr "pourWriteAt: REFUSING" pwaN "-- it is in no poured row; nothing written":;
+            cerr "REFUSED" pwaN "-- it is in no poured row; nothing written (pourWriteAt)":;
             return;
         if pourAtKind == "readOnly";
             cerr "pourWriteAt: READ-ONLY" pwaN "--" pourAtWhy "; nothing written":;
@@ -3549,7 +3549,7 @@ define
         if *ckReq["form"];      ckOk = ckOk + 1;
         if *ckReq["field"];     ckOk = ckOk + 1;
         if ckOk != 3;
-            cerr "click: REFUSING" argument.taG "-- its request needs form:=theForm and field=theName":;
+            cerr "REFUSED" argument.taG "-- its request needs form:=theForm and field=theName (click)":;
             return;
         ckForm := *ckReq["form"];
         ckAttr := *ckReq["field"];
@@ -3562,7 +3562,7 @@ define
             tsHit = 1;
         if tsHit == 0;      tsFind(**ckForm);
         if tsHit == 0;
-            cerr "click: REFUSING" argument.taG "-- the form" ckFn "has no field named" ckNm:;
+            cerr "REFUSED" argument.taG "-- the form" ckFn "has no field named" ckNm "(click)":;
             return;
         // ownHolder the field is kept in a local: an action fired below may redraw, and the redraw's own search writes tsFound
         ckField := *tsFound;
@@ -3781,7 +3781,7 @@ define
         if *rnR["source"];      rnOk = rnOk + 1;
         if *rnR["show"];        rnOk = rnOk + 1;
         if rnOk != 4;
-            cerr "runDefinition: REFUSING" argument.taG "-- its request needs on:=theClickedField, source=aFieldName and show=aFieldName; nothing run":;
+            cerr "REFUSED" argument.taG "-- its request needs on:=theClickedField, source=aFieldName and show=aFieldName; nothing run (runDefinition)":;
             return;
         rnOn := *rnR["on"];
         popupOf(**rnOn);
@@ -3791,26 +3791,26 @@ define
         pfmName = string $rnForm$;
         popForm();
         if pfmHit == 0;
-            cerr "runDefinition: REFUSING" argument.taG "-- FORMs has no form named" rnForm "; nothing run":;
+            cerr "REFUSED" argument.taG "-- FORMs has no form named" rnForm "; nothing run (runDefinition)":;
             return;
         rnOwner := *pfmFound;
         tsHit = 0;
         tsWant := rnSrcN;
         tsFind(*rnOwner);
         if tsHit == 0;
-            cerr "runDefinition: REFUSING" argument.taG "-- the form" rnForm "has no field named" rnSrcN "to run; nothing run":;
+            cerr "REFUSED" argument.taG "-- the form" rnForm "has no field named" rnSrcN "to run; nothing run (runDefinition)":;
             return;
         rnSrc := *tsFound;
         tsHit = 0;
         tsWant := rnShowN;
         tsFind(*rnOwner);
         if tsHit == 0;
-            cerr "runDefinition: REFUSING" argument.taG "-- the form" rnForm "has no field named" rnShowN "to show the result in; nothing run":;
+            cerr "REFUSED" argument.taG "-- the form" rnForm "has no field named" rnShowN "to show the result in; nothing run (runDefinition)":;
             return;
         rnShow := *tsFound;
         rnHas = *rnSrc.datA;
         if rnHas == 0;
-            cerr "runDefinition: REFUSING" argument.taG "-- the field" rnSrcN "has no text to run; nothing run":;
+            cerr "REFUSED" argument.taG "-- the field" rnSrcN "has no text to run; nothing run (runDefinition)":;
             return;
         rnReg := registries["rEFUSALs"];
         rnBefore = 0;
@@ -3862,23 +3862,23 @@ define
     editOpen code={
         eoName = string $argument.taG$;
         if windows == 0;
-            cerr "editOpen: REFUSING" eoName "-- no window to edit in (windows = 0: every form goes to its PDF); nothing opened":;
+            cerr "REFUSED" eoName "-- no window to edit in (windows = 0: every form goes to its PDF); nothing opened (editOpen)":;
             return;
         pourAddress(argument);
         if pourAtKind != "none";
-            cerr "editOpen: REFUSING" eoName "-- a poured cell (" pourAtAnswer "); poured and read-only cells are not edited yet; nothing opened":;
+            cerr "REFUSED" eoName "-- a poured cell (" pourAtAnswer "); poured and read-only cells are not edited yet; nothing opened (editOpen)":;
             return;
         pfmName = string $edForm$;
         popForm();
         if pfmHit == 0;
-            cerr "editOpen: REFUSING" eoName "-- FORMs has no form named" edForm "; its text could not be written back by name; nothing opened":;
+            cerr "REFUSED" eoName "-- FORMs has no form named" edForm "; its text could not be written back by name; nothing opened (editOpen)":;
             return;
         eoOwner := *pfmFound;
         tsHit = 0;
         tsWant := eoName;
         tsFind(*eoOwner);
         if tsHit == 0;
-            cerr "editOpen: REFUSING" eoName "-- the form" edForm "has no field of that name in its definition; its text could not be written back by name; nothing opened":;
+            cerr "REFUSED" eoName "-- the form" edForm "has no field of that name in its definition; its text could not be written back by name; nothing opened (editOpen)":;
             return;
         edAsk.form := *eoOwner;
         edAsk.field = string $eoName$;
@@ -3892,14 +3892,14 @@ define
         pfmName = string $edF$;
         popForm();
         if pfmHit == 0;
-            cerr "editDone: REFUSING the write to" edF edN "-- FORMs has no form named" edF "; nothing written":;
+            cerr "REFUSED" edN "-- a write to it in" edF "and FORMs has no form of that name; nothing written (editDone)":;
             return;
         edOwner := *pfmFound;
         tsHit = 0;
         tsWant := edN;
         tsFind(*edOwner);
         if tsHit == 0;
-            cerr "editDone: REFUSING the write to" edF edN "-- the form has no field of that name; nothing written":;
+            cerr "REFUSED" edN "-- a write to it in" edF "and the form has no field of that name; nothing written (editDone)":;
             return;
         edTo := *tsFound;
         edV = string $*edR["text"]$;
@@ -3972,7 +3972,7 @@ define
             if *stBar["tabs"];      stIs = 1;
         if stIs == 0;
             stBn := *stBar.taG;
-            cerr "selectTab: REFUSING" argument.taG "-- its parent" stBn "is no tab bar (tabs:=)":;
+            cerr "REFUSED" argument.taG "-- its parent" stBn "is no tab bar (tabs:=) (selectTab)":;
             return;
         stHold := *stBar["tabs"];
         stTn := *stTab.taG;
