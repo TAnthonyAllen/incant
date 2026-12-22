@@ -2122,7 +2122,7 @@ define
         };
     textReq field source font color align valign italic spans runs;
     imageReq field source fit;
-    pathReq field points fill stroke;
+    pathReq field points fill stroke open;
     pathPoints;
     pathAtX=0.0;
     pathAtY=0.0;
@@ -2266,7 +2266,9 @@ define
         THE FIRST CUT: HomE (the frame's top left), X and Y (set the point),
         UP DowN LefT RighT (move it, y down the page), PercenT (every number
         after it is a percent of the frame's width or height), FilL and StrokE
-        (the colours). Any other drawing field is not read yet.
+        (the colours), EndPatH (the stroke is left open: no line from the last
+        point back to the first; the fill closes all the same). Any other
+        drawing field is not read yet.
         WHEN A POINT IS TAKEN: after each move; after a Y; and a point set by
         HomE or a lone X is taken when the next field is not an X or a Y, or at
         the template's end. So X=50 Y=10 is one point.
@@ -2301,6 +2303,7 @@ define
         pathReq.points := pathPoints;
         pathReq.fill = 0;
         pathReq.stroke = 0;
+        pathReq.open = 0;
         for attributes op in *pwT;
             pwName = string $*op.taG$;
             pwMove = 0;
@@ -2330,6 +2333,7 @@ define
             if pwName == "PercenT";     pwPct = 1;
             if pwName == "FilL";        pathReq.fill := *op;
             if pwName == "StrokE";      pathReq.stroke := *op;
+            if pwName == "EndPatH";     pathReq.open = 1;
             if pwName == "HomE";
                 pwX = 0.0;
                 pwY = 0.0;

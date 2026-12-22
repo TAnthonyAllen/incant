@@ -1014,7 +1014,10 @@ extern GroupItem displayImage(GroupItem request)
     resolved in kant from the template the field names; fill:= and stroke:=
     the template's FilL and StrokE, each read as displayFillRT reads a fill.
     The floor only replays: move to the first point, a line to each of the
-    rest, close, fill and/or stroke (width 1). Refuses by name and draws
+    rest, close, fill and/or stroke (width 1). open, when it holds a count
+    that is not 0 (the template's EndPatH), leaves the STROKE unclosed: the
+    line from the last point back to the first is not drawn; the fill closes
+    all the same. Refuses by name and draws
     nothing: no field or points, no display, fewer than three points, neither
     a fill nor a stroke, a colour that cannot be realised.
     A line per call on stdout says what was used, so a row compares values.
@@ -1066,7 +1069,10 @@ extern GroupItem displayPath(GroupItem request)
     CGMutablePathRef path = CGPathCreateMutable();
     CGPathMoveToPoint(path, NULL, at[0], at[1]);
     for (int k = 1; k < pairs; k++) CGPathAddLineToPoint(path, NULL, at[2 * k], at[2 * k + 1]);
-    CGPathCloseSubpath(path);
+    //  endPath an open path's stroke stops at the last point; the fill below closes it for itself
+    GroupItem *openSlot = request->get("open");
+    int open = openSlot && isCOUNT(openSlot->groupBody->flags.data) && openSlot->getCount() != 0;
+    if (!open) CGPathCloseSubpath(path);
     CGContextSaveGState(ctx);
     CGFloat r = 0, g = 0, b = 0, a = 0;
     if (fill) {
@@ -1083,7 +1089,7 @@ extern GroupItem displayPath(GroupItem request)
     CGContextRestoreGState(ctx);
     CGPathRelease(path);
     ::printf("=== displayPath %s points %d fill %s stroke %s first %g,%g last %g,%g ===\n",
-        field->groupBody->tag, pairs, fill ? "yes" : "no", stroke ? "yes" : "no", at[0], at[1], at[2 * pairs - 2], at[2 * pairs - 1]);
+        field->groupBody->tag, pairs, fill ? "yes" : "no", stroke ? (open ? "open" : "yes") : "no", at[0], at[1], at[2 * pairs - 2], at[2 * pairs - 1]);
     ::fflush(stdout);
     %-
     return request;

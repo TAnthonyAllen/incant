@@ -17,6 +17,7 @@ define
     ptTri PercenT X=50 Y=10 X=90 Y=90 X=10 FilL:=red;
     ptBox HomE RighT=20 DowN=20 LefT=20 FilL:=red;
     ptLine X=10.5 Y=10.5 X=30.5 Y=30.5 X=10.5 StrokE:=blue;
+    ptOpenT X=10.5 Y=10.5 X=30.5 Y=30.5 X=10.5 StrokE:=blue EndPatH;
     ptTwo X=10 Y=10 X=30 FilL:=red;
     ptBare X=10 Y=10 X=30 Y=30 X=10;
     ptNoHue X=10 Y=10 X=30 Y=30 X=10 FilL="noSuchColour";
@@ -27,6 +28,8 @@ define
         ptMoved x=40 y=40 width=40 height=40 shape:=ptBox;
     ptEdge x=0 y=0 width=40 height=40 fill=white
         ptStroked x=0 y=0 width=40 height=40 shape:=ptLine;
+    ptOpen x=0 y=0 width=40 height=40 fill=white
+        ptUnclosed x=0 y=0 width=40 height=40 shape:=ptOpenT;
     ptWrong x=0 y=0 width=40 height=40 fill=white
         ptShort x=0 y=0 width=40 height=40 shape:=ptTwo;
         ptPlain x=0 y=0 width=40 height=40 shape:=ptBare;
@@ -60,6 +63,10 @@ ptX = 10; ptY = 20; ptAt(ptEdge); pixelAt(ptEdge);
 ptX = 15; ptY = 25; ptAt(ptEdge); pixelAt(ptEdge);
 ptX = 20; ptY = 30; ptAt(ptEdge); pixelAt(ptEdge);
 ptX = 25; ptY = 15; ptAt(ptEdge); pixelAt(ptEdge);
+cerr "PT-3b the same three points with EndPatH: the stroke is left open, so the closing edge (10,20) is white; the bottom edge (20,30) still blue":;
+drawWalk(ptOpen);
+ptX = 10; ptY = 20; ptAt(ptOpen); pixelAt(ptOpen);
+ptX = 20; ptY = 30; ptAt(ptOpen); pixelAt(ptOpen);
 cerr "PT-4 refused by name, nothing drawn: two points; neither FilL nor StrokE; a colour that is no colour. (20,20) white":;
 drawWalk(ptWrong);
 ptX = 20; ptY = 20; ptAt(ptWrong); pixelAt(ptWrong);
@@ -83,3 +90,5 @@ template with shape:= (path= on a form is already the file show writes); the tem
 pathWalk (utilities) resolves it to page points; the floor's displayPath replays them, closes, fills and/or strokes.
 Rows are in genLadder/formsPop.sh. Every white pixel sits beside a painted one of the same drawing, and pixels are read
 as classes. PT-3's points sit on half points so a one point line covers whole pixels.
+EndPatH is written after StrokE in ptOpenT on purpose: written straight after a decimal (X=10.5 EndPatH) the number takes the
+E as an exponent's and the attribute arrives named ndPatH, with no word (measured 2026-12-22; reported, not cured here).
