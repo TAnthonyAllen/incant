@@ -2458,6 +2458,24 @@ perl -e 'alarm 30; exec @ARGV' "$B" "$_ocF" > "$T/oc.o" 2> "$T/oc.e"; _ocx=$?
 _ofeq "oldCallsNewT plain (the control): value, exit, sentinel" "$(grep '^OC ' "$T/ocp.o" | tr -s ' ') x$_ocpx s$(grep -c '^OLDCALLSNEW SENTINEL' "$T/ocp.e")" "OC 9  x0 s1"
 fdRow "oldCallsNewT under jitter; = plain (value, exit, sentinel)" "$(grep '^OC ' "$T/oc.o" | tr -s ' ') x$_ocx s$(grep -c '^OLDCALLSNEW SENTINEL' "$T/oc.e")" " x139 s0" "OC 9  x0 s1"
 else echo "  FAIL  oldCallsNewT MISSING"; fail=1; fi
+#  plusProvenT -- GO 2 of 2026-12-22 (Clay; fixit plusBeforeCursor, retired by mapping into these rows): under jitter; a ++ or -- is a
+#  native add only on a local of the body being built; on any other field its statement decides at run time, since a count (or nothing)
+#  at the first call may be a cursor at the next. Eight values, read with jitter; and with that line dropped, the same. The run exits 4:
+#  PP-0 and PP-5 refuse once each on purpose (a step on a field never assigned). Before the cure PP-0 never ended (the output is capped
+#  here, so a walk that runs away is cut off at once and reads short) and PP-2, PP-3 and PP-6 read nothing.
+#  _ppr THE ONE RULE FOR THE ROWS THIS MOVED: a ++ or -- on a DECLARED field is no longer native under the old jit; its statement is handed
+#  to run time and counted by jitDegrade. Four rows pinned a count that such statements now add to and were re-pinned by this rule, each
+#  marked _ppr where it stands: argRoundJ's degrade count (0 -> 2), jitFlagPlusT's (0 -> 2), jitRefuseFlagT's run-time calls (1 -> 2) and
+#  notifyT NT-5's degrade (now printed, 1). No value moved. In the ladder: JI's degrade count (0 -> 6); JU's body was respelled onto a local.
+_ppF=$(ip plusProvenT)
+if [ -f "$_ppF" ]; then
+sed '/^jitter;$/d' "$_ppF" > "$T/pp.p"
+( perl -e 'alarm 20; exec @ARGV' "$B" "$T/pp.p" 2> "$T/ppp.e"; echo $? > "$T/ppp.x" ) | head -c 20000 > "$T/ppp.o"
+( perl -e 'alarm 20; exec @ARGV' "$B" "$_ppF" 2> "$T/pp.e"; echo $? > "$T/pp.x" ) | head -c 20000 > "$T/pp.o"
+_ppv () { echo "$(grep '^PP-' "$T/$1.o" | sed 's/.*= *//' | tr -s ' \n' ' ')x$(cat "$T/$1.x") s$(grep -c '^PLUSPROVEN SENTINEL' "$T/$1.e") r$(grep -c '^REFUSED song -- Operator ++' "$T/$1.e")$(grep -c '^REFUSED back -- Operator --' "$T/$1.e")"; }
+_ofeq "plusProvenT plain (the control): PP-0 1 2 3 4 6 7 8, exit, sentinel, the two refusals" "$(_ppv ppp)" "0 6 1 2 1 3 11 31 x4 s1 r11"
+_ofeq "plusProvenT under jitter; = plain: a ++ compiled before its cursor exists decides at run time" "$(_ppv pp)" "0 6 1 2 1 3 11 31 x4 s1 r11"
+else echo "  FAIL  plusProvenT MISSING"; fail=1; fi
 #  kindNumberT / kindZeroT / kindArmNetT -- SEQ 524 R1 (2026-11-04): a NUMBER into a kindless local, on the old road's compiled code.
 _knv () { sed -n 's/^'"$1"'  *\([^ ]*\)  *kind  *\([0-9]*\) *$/\1 \2/p' "$2"; }
 _knF=$(ip kindNumberT)
@@ -3130,8 +3148,9 @@ fi
 #  switches by J6 (SEQ 334): the switch-on pin of 1 (the acK base-case IF run whole and interpreted by the safe guard) retired
 #  when J6 put acK on the jit road.
 _arjdg=$(sed -n 's/.*jitDegrade count = \([0-9][0-9]*\).*/\1/p' "$T/arj" | tail -1)
-if [ "$_arjdg" = "0" ]; then echo "  ok    argRoundJ degrade count 0"; green=$((green+1))
-else echo "  FAIL  argRoundJ degrade count = '$_arjdg', want 0"; fail=1; fi
+#  RE-PINNED 2026-12-22 by plusProvenT's one rule (_ppr, below): 0 -> 2, its two ++arDepth statements, on a declared field, run at RUN time.
+if [ "$_arjdg" = "2" ]; then echo "  ok    argRoundJ degrade count 2 (its two ++ on a declared field, at run time)"; green=$((green+1))
+else echo "  FAIL  argRoundJ degrade count = '$_arjdg', want 2"; fail=1; fi
 
 #  ============================================================================
 #  ⚠ K7 -- THE FRAME BRACKET vs A FIELD THAT IS BOTH DATA AND BEHAVIOUR.
@@ -8505,7 +8524,8 @@ kindRow "jitRefuseFlagT REFUSED lines (jit-only, raises nothing)" "$(grep -c '^R
 #  THE BOUNDARY CLEAR'S WITNESS: no value row can see it -- without it the refusal stands and every LATER statement is
 #  handed to the run-time call too, so the values still land (H7 #4, measured). The IR shows it: one run-time call with
 #  the clear, four without (statement 1 and each of the three after it).
-kindRow "jitRefuseFlagT run-time interpreted calls in the IR (the refused statement only)" "$(INCANT_JIT_DUMP=1 "$CB" "$(ip jitRefuseFlagT)" 2>&1 | grep -c 'stmtRT[0-9]* = call')" "1"
+#  RE-PINNED 2026-12-22 by plusProvenT's one rule (_ppr): 1 -> 2, the body's ++rfD, on a declared field, is a run-time statement too.
+kindRow "jitRefuseFlagT run-time interpreted calls in the IR (the refused statement and the ++ on a declared field)" "$(INCANT_JIT_DUMP=1 "$CB" "$(ip jitRefuseFlagT)" 2>&1 | grep -c 'stmtRT[0-9]* = call')" "2"
 run1 jitRefuseUntakenT "$T/jru";   check "jitRefuseUntakenT runs" 0 $?
 sentinel "jitRefuseUntakenT sentinel" "$T/jru" "JITREFUSEUNTAKEN SENTINEL"
 kindRow "jitRefuseUntakenT jitted" "$(grep -c '^=== jitRunAction: entering on ruBody' "$T/jru")" "1"
@@ -10430,7 +10450,8 @@ kindRow "flagPlusT FP-3 flagged iterator walks (born red 2026-10-16, green since
 run1 jitFlagPlusT "$T/jfp";   check "jitFlagPlusT runs" 0 $?
 sentinel "jitFlagPlusT sentinel" "$T/jfp" "JITFLAGPLUS SENTINEL"
 kindRow "jitFlagPlusT jitted (not routed to jitRunIfTest)" "$(grep -c '^=== jitRunAction: entering on jfAct' "$T/jfp")" "1"
-kindRow "jitFlagPlusT degrade count" "$(sed -n 's/^=== jitDegrade count = \([0-9]*\) ===/\1/p' "$T/jfp")" "0"
+#  RE-PINNED 2026-12-22 by plusProvenT's one rule (_ppr): 0 -> 2, ++jfY and ++jfX, on declared fields, run at RUN time; the values hold.
+kindRow "jitFlagPlusT degrade count (its two ++ on declared fields, at run time)" "$(sed -n 's/^=== jitDegrade count = \([0-9]*\) ===/\1/p' "$T/jfp")" "2"
 kindRow "jitFlagPlusT JFP-0 control ++y jitted" "$(grep '^JFP-0 ' "$T/jfp" | awk '{print $NF}')" "6"
 kindRow "jitFlagPlusT JFP-F the flag is set" "$(grep '^JFP-F ' "$T/jfp" | awk '{print $NF}')" "1"
 kindRow "jitFlagPlusT JFP-1 flagged ++x jitted (born red 2026-10-16, green since SEQ 364)" "$(grep '^JFP-1 ' "$T/jfp" | awk '{print $NF}')" "6"
@@ -11654,9 +11675,10 @@ _ofeq "notifyT NT-2 an attach (+%) and a flag (:.) change no value and fire noth
 #  Its control is this row's own reading on the binary before the change: fired 0 value 31, pinned red at seal 461.
 _ofeq "notifyT NT-3 -= on a listened-to count subtracts and fires once" "$(grep '^NT minus' "$T/nt.e" | sed 's/.*-= //' | xargs)" "fired 1 value 29"
 _ofeq "notifyT NT-4 RE-ENTRY: a listener writing its own notifier fires once per outside write and ends (= twice, then +=)" "$(grep '^NT reentry' "$T/nt.e" | sed 's/.*: //' | tr '\n' ' ' | xargs)" "fired 1 value 30 fired 2 value 48 fired 1 value 30"
+#  NT-5 RE-PINNED 2026-12-22 by plusProvenT's one rule (_ppr): the row read "one line says degrade 0"; it now prints the count itself, 1, the body's ++jSrc at run time. The four fires hold.
 #  NT-5 CURED 2026-11-12 (Tony, wakeup dispatch ruling 3): a compiled store straight into a field calls jitNotifyRT, so a jitted write fires once per
 #  write. The action now makes four writes (= += -= ++). Its control is this row before the cure, same binary otherwise: = then += fired 1 where the twin fired 2.
-_ofeq "notifyT NT-5 JITTED: an action's four writes (= += -= ++) fire its listener four times, on the first run, on a refire, and interpreted" "$(grep '^NT jitted\|^NT interpreted' "$T/nt.e" | sed 's/.*: //' | tr '\n' ' ' | xargs) / degrade $(grep -c 'jitDegrade count = 0' "$T/nt.o")" "fired 4 value 7 fired 4 value 7 fired 4 value 7 / degrade 1"
+_ofeq "notifyT NT-5 JITTED: an action's four writes (= += -= ++) fire its listener four times, on the first run, on a refire, and interpreted" "$(grep '^NT jitted\|^NT interpreted' "$T/nt.e" | sed 's/.*: //' | tr '\n' ' ' | xargs) / degrade $(sed -n 's/^=== jitDegrade count = \([0-9]*\) ===/\1/p' "$T/nt.o" | tr '\n' ' ' | xargs)" "fired 4 value 7 fired 4 value 7 fired 4 value 7 / degrade 1"
 
 #  ⚑ minusAttrT / minusAttrNewT -- the remove-attribute operator (minus then percent; Tony, 2026-11-12, wakeup dispatch ruling 2), the opposite of +%,
 #  and -= on a valued field holding an attribute. One Operators entry, read by incant/grammar (minusAttrT: top level and an action body) and by

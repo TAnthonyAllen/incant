@@ -353,6 +353,7 @@ extern "C" void jitPrintOpen(GroupItem *input);
 extern "C" void jitPrintProbe(GroupItem *node, int phase);
 extern "C" void jitPrintShortcutRT(GroupItem *shortcut, Buffer *buffer);
 extern "C" int jitProbeDrive(GroupItem *rule, GroupItem *armed, char *msg, int jitted);
+extern "C" int jitProvenCount(GroupItem *field);
 extern "C" GroupItem *jitRefire(GroupItem *input);
 extern "C" int jitReloadCountSlotRT(GroupItem *body, int old);
 extern "C" double jitReloadNumberSlotRT(GroupItem *body, double old);

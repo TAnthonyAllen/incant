@@ -622,6 +622,8 @@ fi
 #  11/31 from `juOut = juIn; ++juOut; ++juOut; --juOut;` -- two increments and
 #  one decrement so that ++ and -- cannot BOTH fail and still land right.
 #  10/30 = both no-oped · 12/32 = `--` no-oped · 9/29 = `++` no-oped.
+#  RESPELLED 2026-12-22 (GO 2, pop.sh's _ppr rule): the body steps a LOCAL (juN = juIn; ++juN; ++juN; --juN; juOut = juN), because a ++
+#  is a native add only on a local of the body being built. Same values, same IR row; on juOut itself the three statements ran at run time.
 rung jitJU "JU SENTINEL" "JU" 11 31
 INCANT_JIT_DUMP=2 $B "$(ip jitJU)" > "$T/jitJU.ir" 2>&1
 if grep -q "add i32" "$T/jitJU.ir" && grep -q "sub i32" "$T/jitJU.ir"; then
@@ -852,8 +854,10 @@ else
     else echo "  FAIL  JI ORACLE DISAGREES: interpreted '$oa'/'$ob', jitted 2/3"; fail=1; fi
     if [ "$jic" = "1" ]; then echo "  ok    JI compile count 1 across both fires"
     else echo "  FAIL  JI compile count = '$jic', want 1"; fail=1; fi
-    if [ "$jid" = "0" ]; then echo "  ok    JI degrade count 0 (no silent emit-time fallback)"
-    else echo "  FAIL  JI degrade count = '$jid', want 0"; fail=1; fi
+    #  RE-PINNED 2026-12-22 (GO 2, pop.sh's _ppr rule): 0 -> 6. The fixture counts with ++ on declared fields, and a ++ on a field the
+    #  body does not prove a count is its statement at run time now (fixit plusBeforeCursor). The walks' values above are the claim.
+    if [ "$jid" = "6" ]; then echo "  ok    JI degrade count 6 (its counters' ++ on declared fields, at run time; no other fallback)"
+    else echo "  FAIL  JI degrade count = '$jid', want 6"; fail=1; fi
     if [ "$kj" = "2" ]; then echo "  ok    JI kept jitted = 2   (continue + bare flag read, PARITY)"
     else echo "  FAIL  JI kept jitted = '$kj', want 2 -- continue or the bare flag read regressed"; fail=1; fi
     if [ "$ki" = "2" ]; then echo "  ok    JI kept interpreted = 2  (continue is CONSUMED correctly, interpreted)"

@@ -68,7 +68,7 @@ define
         applied in place. ++ and -- both write back to the operand's slot, so
         this also exercises jitEmitUnary's store-back leg, not just its
         arithmetic.  */
-    jitJU code={ juOut = juIn; ++juOut; ++juOut; --juOut; };
+    jitJU code={ juN = juIn; ++juN; ++juN; --juN; juOut = juN; };
     ;
 
 juIn  = 10;
