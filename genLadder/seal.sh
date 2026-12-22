@@ -116,7 +116,8 @@ fleet () {
         else say "RED   $1 differs from its capture ($(grep -c '^[<>]' "$O/$1.diff") lines): $O/$1.diff"; bad=$((bad+1)); fi
     }
     cmpTo counts "$O/counts.now" docs/sealCaptures/counts.txt
-    grep '^  FAIL' "$O/pop.out" | sort > "$O/pop.fails.now"; grep '^  FAIL' docs/sealCaptures/pop.fails.txt | sort > "$O/pop.fails.bank"
+    #  the bank holds its FAIL rows flush left under # comment lines
+    grep '^  FAIL' "$O/pop.out" | sed 's/^ *//' | sort > "$O/pop.fails.now"; grep -v '^#' docs/sealCaptures/pop.fails.txt | sed 's/^ *//' | sort > "$O/pop.fails.bank"
     cmpTo pop.fails "$O/pop.fails.now" "$O/pop.fails.bank"
     for n in formsPop decodePop frontier; do
         strip "$O/$n.out" > "$O/$n.now"; strip docs/sealCaptures/$n.txt > "$O/$n.bank"; cmpTo $n "$O/$n.now" "$O/$n.bank"
