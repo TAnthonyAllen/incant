@@ -35,7 +35,7 @@ Without the jitter; line the body runs and reads 13, switch on or off.
 Found at the flip: the fleet row that sees it is pop.sh's "termCountT jitted: refusals the plain run does not have",
 pinned as read (BlocK 23, XPRESs 22, kgInst 8, miArgs 1; 22 CodE parse failed). termCountT's own TCR / TCC rows and its
 stdout are the plain run's: the bodies that did not build stayed on pass one and did their work.
-Beside it in this lane: jitterCrashTester, oldJitFallOffZero, oldJitArgumentFirstCall, jitRemRefusedStoresZero.
+Beside it in this lane: jitterCrashTester, oldJitArgumentFirstCall, jitRemRefusedStoresZero.
 
 NEXT: OPEN -- no candidate has been run.
   What would make one: the first refusal's seat. Run this file with INCANT_JITTER_ERR set and read which kantGrammar

@@ -363,6 +363,7 @@ extern "C" GroupItem *jitRuleOperator(GroupItem *op, GroupItem *target, GroupIte
 extern "C" int jitRunAction(GroupItem *action);
 extern "C" int jitRunIfTest(GroupItem *fld);
 extern "C" void jitSaveFrameRT(GroupItem *field);
+extern "C" void jitSayResult(char *who, int value);
 extern "C" void jitScBegin(int isAND);
 extern "C" void jitScEnd(GroupItem *resultNode);
 extern "C" int jitScOperandRT(GroupItem *operand);
