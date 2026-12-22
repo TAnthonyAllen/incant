@@ -8452,6 +8452,20 @@ extern "C" int jitProbeDrive(GroupItem *rule, GroupItem *armed, char *msg, int j
 	
 }
 
+/*  jitProvenCount -- 1 when the body under build proves this field a count: it is one of the built action's own locals
+    (a frame slot) or the action's own argument slot, a count copied in at entry; no other action can have made either
+    a cursor. Any other field's kind is a fact of run time: a count today may be a cursor at the next call (fixit
+    plusBeforeCursor, 2026-12-22).  */
+extern "C" int jitProvenCount(GroupItem *field)
+{
+	
+	if ( !field ) return 0;
+	if ( gJitArgSlot && field->jitData && field->jitData->jitSlot == gJitArgSlot ) return 1;
+	GroupBody *tb = field->groupBody;
+	return ( jitFrameFind((void*)&(tb->gCount)) || jitFrameFind((void*)&(tb->gNumber)) ) ? 1 : 0;
+	
+}
+
 extern "C" GroupItem *jitRefire(GroupItem *input)
 {
 GroupRules 	*ruler = GroupControl::groupController->groupRules;
@@ -11839,8 +11853,10 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 			result = 0;
 		return result;
 		}
+	// provenCount as opPlusPlus: a native subtract only on a local of this body (fixit plusBeforeCursor)
 	if ( ruler->jitting )
 		{
+		 if ( !::jitProvenCount(result) ) { ::jitHandOver((char*)"a -- on a field this body does not prove a count -- its statement runs at RUN time", result); return 0; } 
 		 return jitEmitUnary(result, jitDec); 
 		}
 	// zeroIsNotAbsent a field never assigned refuses by name; there is no pop arm -- removing a member is remove's job
@@ -12243,8 +12259,10 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 			}
 		return result;
 		}
+	// provenCount a ++ is a native add only on a local of THIS body; any other field may be a cursor by the time the compiled body runs, so its statement decides at run time (fixit plusBeforeCursor)
 	if ( ruler->jitting )
 		{
+		 if ( !::jitProvenCount(result) ) { ::jitHandOver((char*)"a ++ on a field this body does not prove a count -- its statement runs at RUN time", result); return 0; } 
 		 return jitEmitUnary(result, jitInc); 
 		}
 	measurePlusPlusWrite(result);
