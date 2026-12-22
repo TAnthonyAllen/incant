@@ -21,18 +21,18 @@ define
     ptBare X=10 Y=10 X=30 Y=30 X=10;
     ptNoHue X=10 Y=10 X=30 Y=30 X=10 FilL="noSuchColour";
     ptOne x=0 y=0 width=100 height=100 fill=white
-        ptField x=0 y=0 width=100 height=100 path:=ptTri;
+        ptField x=0 y=0 width=100 height=100 shape:=ptTri;
     ptMoves x=0 y=0 width=100 height=100 fill=white
         ptAside x=0 y=0 width=40 height=40 fill=white;
-        ptMoved x=40 y=40 width=40 height=40 path:=ptBox;
+        ptMoved x=40 y=40 width=40 height=40 shape:=ptBox;
     ptEdge x=0 y=0 width=40 height=40 fill=white
-        ptStroked x=0 y=0 width=40 height=40 path:=ptLine;
+        ptStroked x=0 y=0 width=40 height=40 shape:=ptLine;
     ptWrong x=0 y=0 width=40 height=40 fill=white
-        ptShort x=0 y=0 width=40 height=40 path:=ptTwo;
-        ptPlain x=0 y=0 width=40 height=40 path:=ptBare;
-        ptHue x=0 y=0 width=40 height=40 path:=ptNoHue;
+        ptShort x=0 y=0 width=40 height=40 shape:=ptTwo;
+        ptPlain x=0 y=0 width=40 height=40 shape:=ptBare;
+        ptHue x=0 y=0 width=40 height=40 shape:=ptNoHue;
     ptForm x=0 y=0 width=200 height=100 fill:=white across
-        ptLeft width=50% fill:=white path:=ptTri;
+        ptLeft width=50% fill:=white shape:=ptTri;
         ptRight width=50% fill:=lightGreen;
     pdfRead path="/tmp/incantTest.pdf";
     pdfReq path="/tmp/incantTest.pdf" form:=ptForm;
@@ -79,7 +79,7 @@ cerr "PATHT SENTINEL":;
 stop();
 
 pathT -- a form draws a path, stroke 1 (Tony's ruling of 2026-12-22 15:38; Clay's GO 1 of 15:45). A form field names a
-template with path:=; the template is written in the drawing fields (Topics/forms, above its bail), in order. Kant's
+template with shape:= (path= on a form is already the file show writes); the template is written in the drawing fields (Topics/forms, above its bail), in order. Kant's
 pathWalk (utilities) resolves it to page points; the floor's displayPath replays them, closes, fills and/or strokes.
 Rows are in genLadder/formsPop.sh. Every white pixel sits beside a painted one of the same drawing, and pixels are read
 as classes. PT-3's points sit on half points so a one point line covers whole pixels.

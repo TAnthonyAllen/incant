@@ -2560,7 +2560,7 @@ run2 popupStallT "$T/ps.o" "$T/ps.e"; check "popupStallT runs (its menu has no s
 sentinel "popupStallT sentinel" "$T/ps.e" "SENTINEL popupStall reached the foot"
 _ofeq "popupStallT both clicks return" "$(grep -c '^PS-[23] ' "$T/ps.e" | tr -d ' ')" "2"
 #  ⚑ pathT -- A FORM DRAWS A PATH, stroke 1 (Tony's ruling of 2026-12-22 15:38; Clay's GO 1 of 15:45; branch form-path). A form field names a
-#  template with path:=; the template is written in the drawing fields, in order (HomE X Y UP DowN LefT RighT PercenT FilL StrokE). Kant's
+#  template with shape:=; the template is written in the drawing fields, in order (HomE X Y UP DowN LefT RighT PercenT FilL StrokE). Kant's
 #  pathWalk (utilities) resolves it to page points; the floor's ONE new method, displayPath, replays them, closes, fills and/or strokes.
 #  Pixels are read as classes; every white one sits beside a painted one of the same drawing.
 #  H7 (run 2026-12-22 on the committed fixture, the two drawPath calls taken out of utilities' walk): PT-1 reads "white white white white white",
