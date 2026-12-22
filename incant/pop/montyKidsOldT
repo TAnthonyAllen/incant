@@ -11,6 +11,7 @@ define
             if dkSkip == 0;
                 drawFill(*grup);
                 drawImage(*grup);
+                drawPath(*grup);
                 drawBorder(*grup);
                 drawText(*grup);
                 if *grup.hasMemberS;    drawKids(*grup);

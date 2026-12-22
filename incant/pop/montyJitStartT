@@ -39,6 +39,7 @@ msOne(typeset);
 msOne(drawWalk);
 msOne(drawText);
 msOne(drawImage);
+msOne(drawPath);
 msOne(drawFill);
 msOne(drawBorder);
 msOne(drawKids);

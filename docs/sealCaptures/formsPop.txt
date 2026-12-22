@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2459664 bytes  Dec 22 10:18
+  bin   2460352 bytes  Dec 22 15:45
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -934,18 +934,18 @@
   ok    montyPassTwoStartT tester's shape (Start(); the switch; show(firstLight);): exit / sentinel / stderr noise / draw calls / kantGrammar's own bodies ran / the PDF = montyNewT's = [0 1 0 / 16 16 16 / some / same]
 -- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
   ok    montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line = [0 1 0]
-  ok    montyJitT ROW 1: firstLight's PDF with the thirty-nine marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
-  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the thirty-nine marked bodies one show reaches, by name = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
-  ok    montyJitT each of the thirty-nine carries the KanT mark after the show / bodies whose compiled function ran no statement = [39 / 0]
+  ok    montyJitT ROW 1: firstLight's PDF with the forty marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
+  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the forty marked bodies one show reaches, by name = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitT each of the forty carries the KanT mark after the show / bodies whose compiled function ran no statement = [40 / 0]
   ok    montyJitT the nine show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none) = [9 0]
-  ok    montyJitT no compiled body went through the chain walk: witness lines naming one of the thirty-nine / witness lines at all (kantGrammar's own bodies) = [0 / more than 0]
+  ok    montyJitT no compiled body went through the chain walk: witness lines naming one of the forty / witness lines at all (kantGrammar's own bodies) = [0 / more than 0]
   ok    montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on = [0 1 0]
   ok    montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte = [same]
-  ok    montyJitStartT thirty-six carry the KanT mark after the show: the thirty-nine less the bootstrap three = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showAddRegs showFinish showForm showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitStartT thirty-seven carry the KanT mark after the show: the forty less the bootstrap three = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showAddRegs showFinish showForm showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
   ok    montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape) = [show showCheckFiles showLoadFiles]
-  ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the thirty-nine / witness lines at all = [0 / more than 0]
+  ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the forty / witness lines at all = [0 / more than 0]
   ok    montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte = [0 1 0 / same]
-  ok    montyJitTwiceT all forty marked bodies compile, by name: montyJitT's thirty-nine and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitTwiceT all forty-one marked bodies compile, by name: montyJitT's forty and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
   ok    montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / witness lines naming a compiled body, witness lines at all / compiles refused = [showFinish 1 ran showNow 1 ran / 0 more than 0 / 0]
   ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [4 1 / 1 / 0 / none]
   ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
@@ -977,5 +977,18 @@
   ok    popupStallT runs (its menu has no size, refused by name)
   ok    popupStallT sentinel
   ok    popupStallT both clicks return = [2]
+
+-- a form draws a path (pathT).
+  ok    pathT exit (it refuses on purpose) / sentinel = [4 1]
+  ok    pathT PT-1 one filled triangle, percent of the frame: what the floor was handed = [points 3 fill yes stroke no first 50,10 last 10,90]
+  ok    pathT PT-1 its pixels: centre (50,50), inside low (20,80), corner (5,5), above the tip (50,5), beside it low (5,95) = [red red white white white]
+  ok    pathT PT-2 moves in points from HomE, in a field at (40,40): what the floor was handed = [points 4 fill yes stroke no first 40,40 last 40,60]
+  ok    pathT PT-2 its pixels: inside (50,50), right of it (70,50), below it (50,70), the neighbour field (20,20) = [red white white white]
+  ok    pathT PT-3 stroked and not filled, half points kept: what the floor was handed = [points 3 fill no stroke yes first 10.5,10.5 last 10.5,30.5]
+  ok    pathT PT-3 its pixels: the closing edge (10,20), inside (15,25), the bottom edge (20,30), outside (25,15) = [blue white blue white]
+  ok    pathT PT-3b EndPatH leaves the stroke open: handed / the closing edge (10,20), the bottom edge (20,30) = [points 3 fill no stroke open first 10.5,10.5 last 10.5,30.5 / white blue]
+  ok    pathT PT-4 refused by name, each once: two points / neither FilL nor StrokE / no such colour; nothing drawn (20,20); no displayPath line for the three = [1 1 1 white 0]
+  ok    pathT PT-5 a form laid out (the field is 50% of 200) and drawn to a PDF: what the floor was handed = [points 3 fill yes stroke no first 50,10 last 10,90]
+  ok    pathT PT-5 the PDF read back: the triangle's centre (50,50), beside it in the left half (95,50), the right half (150,50); one page = [red white green pages 1 size 200x100]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 873 green, see above
+FORMS POP FAILED -- 884 green, see above

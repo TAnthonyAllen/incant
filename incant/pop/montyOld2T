@@ -16,6 +16,7 @@ define
         if dwOpen == 0;     makeDisplay(argument);
         drawFill(argument);
         drawImage(argument);
+        drawPath(argument);
         drawBorder(argument);
         drawText(argument);
         drawKids(argument);
@@ -29,6 +30,7 @@ define
             if dkSkip == 0;
                 drawFill(*grup);
                 drawImage(*grup);
+                drawPath(*grup);
                 drawBorder(*grup);
                 drawText(*grup);
                 if *grup.hasMemberS;    drawKids(*grup);
