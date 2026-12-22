@@ -2122,6 +2122,10 @@ define
         };
     textReq field source font color align valign italic spans runs;
     imageReq field source fit;
+    pathReq field points fill stroke;
+    pathPoints;
+    pathAtX=0.0;
+    pathAtY=0.0;
     /***************************************************************************
         drawWalk -- forms step 2: draw a form, parent before child, depth first.
         The top field opens the display (makeDisplay hands it down as each
@@ -2144,6 +2148,7 @@ define
         if dwOpen == 0;     makeDisplay(argument);
         drawFill(argument);
         drawImage(argument);
+        drawPath(argument);
         drawBorder(argument);
         drawText(argument);
         drawKids(argument);
@@ -2251,6 +2256,111 @@ define
             imageReq.fit = 0;
             displayImage(imageReq);
         };
+    /***************************************************************************
+        drawPath -- a form draws a path (Tony's ruling of 2026-12-22 15:38). A
+        field that names path:=template is drawn after its fill and image and
+        before its border. The template is written in the drawing fields
+        (Topics/forms, above its bail), in order, as PerforatioN is. This walk
+        resolves it to page points and hands displayPath one request, pathReq,
+        written afresh on every call; the floor only replays the points.
+        THE FIRST CUT: HomE (the frame's top left), X and Y (set the point),
+        UP DowN LefT RighT (move it, y down the page), PercenT (every number
+        after it is a percent of the frame's width or height), FilL and StrokE
+        (the colours). Any other drawing field is not read yet.
+        WHEN A POINT IS TAKEN: after each move; after a Y; and a point set by
+        HomE or a lone X is taken when the next field is not an X or a Y, or at
+        the template's end. So X=50 Y=10 is one point.
+    ***************************************************************************/
+    pathTake code={
+        ptX := new("X");
+        *ptX = pathAtX;
+        pathPoints +/ *ptX;
+        ptY := new("Y");
+        *ptY = pathAtY;
+        pathPoints +/ *ptY;
+        };
+    drawPath code={
+        if argument["path"];    pathWalk(argument);
+        };
+    pathWalk code={
+        pwSelf := argument;
+        pwT := *pwSelf["path"];
+        =:argument x y width height;
+        pwLeft = 1.0 * x;
+        pwTop = 1.0 * y;
+        pwWide = 1.0 * width;
+        pwHigh = 1.0 * height;
+        pwX = 0.0;
+        pwY = 0.0;
+        pwPct = 0;
+        pwPend = 0;
+        clear(pathPoints);
+        pathReq.field := argument;
+        pathReq.points := pathPoints;
+        pathReq.fill = 0;
+        pathReq.stroke = 0;
+        for attributes op in *pwT;
+            pwName = string $*op.taG$;
+            pwMove = 0;
+            pwSet = 0;
+            pwNum = 0;
+            if pwName == "X";       pwSet = 1;
+            if pwName == "Y";       pwSet = 1;
+            if pwName == "RighT";   pwNum = 1;
+            if pwName == "LefT";    pwNum = 1;
+            if pwName == "DowN";    pwNum = 1;
+            if pwName == "UP";      pwNum = 1;
+            if pwSet == 1;          pwNum = 1;
+            pwH = 0.0;
+            pwD = 0.0;
+            if pwNum == 1;
+                pwH = 1.0 * *op;
+                pwD = 1.0 * *op;
+                if pwPct == 1;
+                    pwH = pwH * pwWide / 100.0;
+                    pwD = pwD * pwHigh / 100.0;
+            if pwSet == 0;
+                if pwPend == 1;
+                    pathAtX = pwLeft + pwX;
+                    pathAtY = pwTop + pwY;
+                    pathTake();
+                    pwPend = 0;
+            if pwName == "PercenT";     pwPct = 1;
+            if pwName == "FilL";        pathReq.fill := *op;
+            if pwName == "StrokE";      pathReq.stroke := *op;
+            if pwName == "HomE";
+                pwX = 0.0;
+                pwY = 0.0;
+                pwPend = 1;
+            if pwName == "X";
+                pwX = pwH;
+                pwPend = 1;
+            if pwName == "Y";
+                pwY = pwD;
+                pwMove = 1;
+            if pwName == "RighT";
+                pwX += pwH;
+                pwMove = 1;
+            if pwName == "LefT";
+                pwX -= pwH;
+                pwMove = 1;
+            if pwName == "DowN";
+                pwY += pwD;
+                pwMove = 1;
+            if pwName == "UP";
+                pwY -= pwD;
+                pwMove = 1;
+            if pwMove == 1;
+                pathAtX = pwLeft + pwX;
+                pathAtY = pwTop + pwY;
+                pathTake();
+                pwPend = 0;
+        if pwPend == 1;
+            pathAtX = pwLeft + pwX;
+            pathAtY = pwTop + pwY;
+            pathTake();
+        displayPath(pathReq);
+        };
     drawFill code={
         if argument["fill"];    displayFill(argument);
         };
@@ -2270,6 +2380,7 @@ define
             if dkSkip == 0;
                 drawFill(*grup);
                 drawImage(*grup);
+                drawPath(*grup);
                 drawBorder(*grup);
                 drawText(*grup);
                 if *grup.hasMemberS;    drawKids(*grup);

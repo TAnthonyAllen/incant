@@ -1,0 +1,85 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(PathT);
+define
+    ptX = 0;
+    ptY = 0;
+    ptAt code={
+        px = ptX;
+        py = ptY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        };
+    ptTri PercenT X=50 Y=10 X=90 Y=90 X=10 FilL:=red;
+    ptBox HomE RighT=20 DowN=20 LefT=20 FilL:=red;
+    ptLine X=10.5 Y=10.5 X=30.5 Y=30.5 X=10.5 StrokE:=blue;
+    ptTwo X=10 Y=10 X=30 FilL:=red;
+    ptBare X=10 Y=10 X=30 Y=30 X=10;
+    ptNoHue X=10 Y=10 X=30 Y=30 X=10 FilL="noSuchColour";
+    ptOne x=0 y=0 width=100 height=100 fill=white
+        ptField x=0 y=0 width=100 height=100 path:=ptTri;
+    ptMoves x=0 y=0 width=100 height=100 fill=white
+        ptAside x=0 y=0 width=40 height=40 fill=white;
+        ptMoved x=40 y=40 width=40 height=40 path:=ptBox;
+    ptEdge x=0 y=0 width=40 height=40 fill=white
+        ptStroked x=0 y=0 width=40 height=40 path:=ptLine;
+    ptWrong x=0 y=0 width=40 height=40 fill=white
+        ptShort x=0 y=0 width=40 height=40 path:=ptTwo;
+        ptPlain x=0 y=0 width=40 height=40 path:=ptBare;
+        ptHue x=0 y=0 width=40 height=40 path:=ptNoHue;
+    ptForm x=0 y=0 width=200 height=100 fill:=white across
+        ptLeft width=50% fill:=white path:=ptTri;
+        ptRight width=50% fill:=lightGreen;
+    pdfRead path="/tmp/incantTest.pdf";
+    pdfReq path="/tmp/incantTest.pdf" form:=ptForm;
+    laid;
+    layIt code={ laid := setFrame(argument); };
+    ptFormReq form:=ptForm;
+    ;
+search PathT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+cerr "PT-1 one filled triangle, percent of a 100 by 100 field: centre (50,50) red, low left inside (20,80) red, corner (5,5) white, above the tip (50,5) white, beside it low (5,95) white":;
+drawWalk(ptOne);
+ptX = 50; ptY = 50; ptAt(ptOne); pixelAt(ptOne);
+ptX = 20; ptY = 80; ptAt(ptOne); pixelAt(ptOne);
+ptX = 5; ptY = 5; ptAt(ptOne); pixelAt(ptOne);
+ptX = 50; ptY = 5; ptAt(ptOne); pixelAt(ptOne);
+ptX = 5; ptY = 95; ptAt(ptOne); pixelAt(ptOne);
+cerr "PT-2 moves in points from HomE, in a field at (40,40): inside (50,50) red, right of it (70,50) white, below it (50,70) white, the field's neighbour (20,20) white":;
+drawWalk(ptMoves);
+ptX = 50; ptY = 50; ptAt(ptMoves); pixelAt(ptMoves);
+ptX = 70; ptY = 50; ptAt(ptMoves); pixelAt(ptMoves);
+ptX = 50; ptY = 70; ptAt(ptMoves); pixelAt(ptMoves);
+ptX = 20; ptY = 20; ptAt(ptMoves); pixelAt(ptMoves);
+cerr "PT-3 stroked and not filled: the closing edge, never written, is drawn (10,20) blue; inside (15,25) white; the bottom edge (20,30) blue; outside, above the slant (25,15) white":;
+drawWalk(ptEdge);
+ptX = 10; ptY = 20; ptAt(ptEdge); pixelAt(ptEdge);
+ptX = 15; ptY = 25; ptAt(ptEdge); pixelAt(ptEdge);
+ptX = 20; ptY = 30; ptAt(ptEdge); pixelAt(ptEdge);
+ptX = 25; ptY = 15; ptAt(ptEdge); pixelAt(ptEdge);
+cerr "PT-4 refused by name, nothing drawn: two points; neither FilL nor StrokE; a colour that is no colour. (20,20) white":;
+drawWalk(ptWrong);
+ptX = 20; ptY = 20; ptAt(ptWrong); pixelAt(ptWrong);
+cerr "PT-5 a form laid out and drawn to a PDF, read back: the triangle in the left half (50% of 200): its centre (50,50) red, (95,50) white, the right half (150,50) lightGreen":;
+layIt(ptFormReq);
+pdfReq :% copyOf(*laid["width"]);
+pdfReq :% copyOf(*laid["height"]);
+pdfReq.form := *laid;
+openPDF(pdfReq);
+drawWalk(*laid);
+closePDF(pdfReq);
+readPDF(pdfRead);
+ptX = 50; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 95; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 150; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
+cerr "PATHT SENTINEL":;
+stop();
+
+pathT -- a form draws a path, stroke 1 (Tony's ruling of 2026-12-22 15:38; Clay's GO 1 of 15:45). A form field names a
+template with path:=; the template is written in the drawing fields (Topics/forms, above its bail), in order. Kant's
+pathWalk (utilities) resolves it to page points; the floor's displayPath replays them, closes, fills and/or strokes.
+Rows are in genLadder/formsPop.sh. Every white pixel sits beside a painted one of the same drawing, and pixels are read
+as classes. PT-3's points sit on half points so a one point line covers whole pixels.

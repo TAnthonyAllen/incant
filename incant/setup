@@ -46,6 +46,7 @@ define
     displayBorder immediateAction=displayBorder;
     drawSpans immediateAction=drawSpans;
     displayImage immediateAction=displayImage;
+    displayPath immediateAction=displayPath;
     displayFill immediateAction=displayFill;
     displayFillRT immediateAction=displayFillRT;
     ruleOfCensus immediateAction;

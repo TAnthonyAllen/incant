@@ -359,6 +359,89 @@ GroupItem 	*hold = 0;
 }
 
 /*****************************************************************************
+    displayPath -- a form draws a path (Tony's ruling of 2026-12-22 15:38;
+    Topics/drawing item 5). ONE argument, a request kant's drawPath fills
+    afresh on every call (utilities): field:= the field (its display),
+    points:= a list of numbers, x then y, in page coordinates, already
+    resolved in kant from the template the field names; fill:= and stroke:=
+    the template's FilL and StrokE, each read as displayFillRT reads a fill.
+    The floor only replays: move to the first point, a line to each of the
+    rest, close, fill and/or stroke (width 1). Refuses by name and draws
+    nothing: no field or points, no display, fewer than three points, neither
+    a fill nor a stroke, a colour that cannot be realised.
+    A line per call on stdout says what was used, so a row compares values.
+*****************************************************************************/
+extern "C" GroupItem *displayPath(GroupItem *request)
+{
+	
+	if (!request) return 0;
+	auto held = [](GroupItem *slot) -> GroupItem* { return (slot && isGROUP(slot->groupBody->flags.data)) ? slot->getGroup() : 0; };
+	GroupItem *field = held(request->get("field")), *points = held(request->get("points"));
+	if (!field || !points) {
+	::refusedSay("displayPath", request->groupBody->tag, "needs field:= and points:=");
+	return 0; }
+	GroupItem   *top = displayOf(field);
+	CGContextRef ctx = top ? (CGContextRef)top->getPointer() : 0;
+	if (!ctx) {
+	::refusedSay("displayPath", field->groupBody->tag, "no display; call makeDisplay first");
+	return 0; }
+	enum { maxNumbers = 4096 };
+	static double at[maxNumbers];
+	int count = 0, dropped = 0;
+	for (GroupItem *node = points->groupBody->groupList ? points->nextGroup(0) : 0; node; node = node->nextInParent) {
+	unsigned int d = node->groupBody->flags.data;
+	if (!isCOUNT(d) && !isNUMBER(d)) continue;
+	if (count >= maxNumbers) { dropped++; continue; }
+	at[count++] = isCOUNT(d) ? (double)node->getCount() : node->getNumber(); }
+	int pairs = count / 2;
+	if (pairs < 3 || dropped) {
+	{ char why[512]; ::snprintf(why,sizeof(why),dropped ? "its path has more than %d points" : "its path has %d points; a closed path needs three",dropped ? maxNumbers / 2 : pairs); ::refusedSay("displayPath", field->groupBody->tag, why); }
+	return 0; }
+	//  asFillDoes a slot's colour is read as displayFillRT reads a fill: := the field held, a # value where it sits, any other value a name
+	int refused = 0;
+	auto colourOf = [&](const char *slot, const char *word) -> NSColor* {
+	GroupItem *comp = held(request->get((char*)slot));
+	if (!comp) return 0;
+	NSColor *colour = 0;
+	if (isGROUP(comp->groupBody->flags.data)) colour = ::setColor(comp->getGroup());
+	else { char *value = comp->getText(); colour = (value && *value == '#') ? ::setColor(comp) : ::getColor(value); }
+	if (!colour) {
+	char why[512]; ::snprintf(why,sizeof(why),"its path's %s names no colour that could be realised",word);
+	::refusedSay("displayPath", field->groupBody->tag, why);
+	refused = 1; }
+	return colour; };
+	NSColor *fill = colourOf("fill","FilL"), *stroke = colourOf("stroke","StrokE");
+	if (refused) return 0;
+	if (!fill && !stroke) {
+	::refusedSay("displayPath", field->groupBody->tag, "its path names neither FilL nor StrokE");
+	return 0; }
+	CGMutablePathRef path = CGPathCreateMutable();
+	CGPathMoveToPoint(path, NULL, at[0], at[1]);
+	for (int k = 1; k < pairs; k++) CGPathAddLineToPoint(path, NULL, at[2 * k], at[2 * k + 1]);
+	CGPathCloseSubpath(path);
+	CGContextSaveGState(ctx);
+	CGFloat r = 0, g = 0, b = 0, a = 0;
+	if (fill) {
+	[fill getRed:&r green:&g blue:&b alpha:&a];
+	CGContextSetRGBFillColor(ctx, r, g, b, a);
+	CGContextAddPath(ctx, path);
+	CGContextFillPath(ctx); }
+	if (stroke) {
+	[stroke getRed:&r green:&g blue:&b alpha:&a];
+	CGContextSetRGBStrokeColor(ctx, r, g, b, a);
+	CGContextSetLineWidth(ctx, 1);
+	CGContextAddPath(ctx, path);
+	CGContextStrokePath(ctx); }
+	CGContextRestoreGState(ctx);
+	CGPathRelease(path);
+	::printf("=== displayPath %s points %d fill %s stroke %s first %g,%g last %g,%g ===\n",
+	field->groupBody->tag, pairs, fill ? "yes" : "no", stroke ? "yes" : "no", at[0], at[1], at[2 * pairs - 2], at[2 * pairs - 1]);
+	::fflush(stdout);
+	
+	return request;
+}
+
+/*****************************************************************************
     drawSpans -- the text floor (forms step 5; typesetting T1, 2026-11-12,
     Clay's pre-pass design). Draws a field's text in its frame, into the
     display its top handed down. ONE argument, a request kant's drawText fills
