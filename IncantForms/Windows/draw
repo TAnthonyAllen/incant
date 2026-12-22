@@ -4,6 +4,11 @@ register(FORMs);
 define
     drawOutline=#345250;
     drawTitle family="Palatino" size=18 bold;
+    // The two tips are paths: a template of drawing fields, in order, named on a field with shape:=.
+    // Percent of the field's own box, y down. A path closes itself; EndPatH leaves its stroke open,
+    // so the point has no line across its base, where the shoulders' top borders and the stem take over.
+    drawPoint PercenT X=18 Y=100 X=50 Y=0 X=82 Y=100 EndPatH FilL:=lightGreen StrokE:=drawOutline;
+    drawTip PercenT X=26 Y=0 Y=100 X=50 FilL:=lightGreen StrokE:=drawOutline;
     draw window x=400 y=400 width=400 height=450 fill:=gray title="Drawing" closable resize down
         intro="Draw Path Example" height=50 fill:=white text align=center valign=center font:=drawTitle color:=black;
         stamp overlay fill:=darkerGray
@@ -17,7 +22,7 @@ define
             cuts overlay;
             arrow down
                 leading height=18%;
-                point down height=40% span=64 axis=50 bands=160;
+                point height=40% shape:=drawPoint;
                 shaft across height=24%
                     inset width=18%;
                     shoulderL width=24% topBorder=1 strokeColor:=drawOutline;
@@ -25,12 +30,10 @@ define
                     shoulderR width=24% topBorder=1 strokeColor:=drawOutline;
             rotated down
                 above height=58%;
-                tip down height=32% span=24 axis=26 bands=128 fixedLeft;
+                tip height=32% shape:=drawTip;
 
-    // Shared prototypes for the horizontal bands and the rectangular bites.
+    // Shared prototypes for the rectangular bites.
     drawCut fill:=gray;
-    drawInk fill:=lightGreen leftBorder=1 rightBorder=1 strokeColor:=drawOutline;
-    drawBase fill:=lightGreen leftBorder=1 rightBorder=1 bottomBorder=1 strokeColor:=drawOutline;
     drawBand across;
     drawBlank;
     drawStack down;
@@ -128,35 +131,8 @@ define
                 continue;
             drawStep(*op);
         };
-    // Sharing the height between bands avoids accumulating rounded offsets.
-    // A centered tip grows both ways. The second tip has its left edge fixed.
-    drawHead code={
-        dpRows = argument.bands;
-        dpSpan = argument.span;
-        dpFixed = 0;
-        if argument["fixedLeft"]; dpFixed = 1;
-        dpN = 0;
-        while dpN < dpRows;
-            dpN += 1;
-            drawRow := copyOf(drawBand);
-            dpWidth = 1.0 * dpSpan * dpN / dpRows;
-            dpSpace = 1.0 * argument.axis;
-            if dpFixed == 0;
-                dpHalf = dpWidth / 2.0;
-                dpSpace -= dpHalf;
-            drawOffset(dpSpace);
-            if dpFixed == 1 && dpN == dpRows;
-                drawPiece := copyOf(drawBase);
-            else
-                drawPiece := copyOf(drawInk);
-            drawWidth(dpWidth);
-            *drawRow +/ *drawPiece;
-            argument +/ *drawRow;
-        };
     ;
 drawPerfs(PerforatioN);
-drawHead(draw.stamp.arrow.point);
-drawHead(draw.stamp.rotated.tip);
 bail();
 
 DRAWING                                                     2026-12-22
@@ -180,11 +156,10 @@ geometry here includes a ten percent inset around those two paths.
 
 NEXT DRAWING PASS
 
-1. The two tips are horizontal bands, with their widths in percent.
-   They keep the example in kant today. More bands cost fields, layout,
-   copies and drawing calls. At large sizes the diagonals show steps.
-   Replace them and the gray cutouts with actual closed paths. The
-   cutouts currently assume a plain background matching drawCut.
+1. The two tips are closed paths since 2026-12-22 (drawPoint, drawTip,
+   named with shape:=; utilities' pathWalk and the floor's displayPath).
+   They were 288 horizontal bands, 864 fields. The gray cutouts are next:
+   they still assume a plain background matching drawCut.
    See Topics/drawing, item 5, for the proposed displayPath request.
    Have kant resolve ordered moves and repetitions. Give Core Graphics
    the points, fill and stroke. Save and restore the context, scale to

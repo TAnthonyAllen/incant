@@ -85,6 +85,7 @@ mjBody(typeset);
 mjBody(drawWalk);
 mjBody(drawText);
 mjBody(drawImage);
+mjBody(drawPath);
 mjBody(drawFill);
 mjBody(drawBorder);
 mjBody(drawKids);

@@ -7,6 +7,7 @@ define
         if dwOpen == 0;     makeDisplay(argument);
         drawFill(argument);
         drawImage(argument);
+        drawPath(argument);
         drawBorder(argument);
         drawText(argument);
         drawKids(argument);

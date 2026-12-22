@@ -2479,17 +2479,18 @@ echo "-- full monty step 4: the kant jitter at the reader's door (montyJitT, mon
 #  H7s, each on the committed files, measured 2026-12-03: see the report in the commit message.
 _mgRun montyJitT; cp "$T/mg.e" "$T/mj.e"
 _ofeq "montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line" "$_mgx $_mgSent $(grep -vc '^MJ \|^=== compileIR: kw_[A-Za-z]* COMPILED\|^NEWROADCALL ' "$T/mj.e" | tr -d ' ')" "0 1 0"
-_ofeq "montyJitT ROW 1: firstLight's PDF with the thirty-nine marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
+_ofeq "montyJitT ROW 1: firstLight's PDF with the forty marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
 #  re-pinned by sentence, group 7c (SEQ 833): showFinish is marked and one show reaches it, so montyJitT compiles twenty-five; showNow needs a second show (montyJitTwiceT, below)
 #  re-pinned by sentence, group 9 (SEQ 841): setLookByName, lookFirst and tsLookFind are marked and one show reaches all three, so thirty-one; tester's shape twenty-eight; two shows thirty-two
 #  re-pinned by sentence, group 8 (SEQ 838): pourPlan, pourContrast and fitHeight are marked and one show reaches all three, so twenty-eight; tester's shape twenty-five; two shows twenty-nine
 #  re-pinned by sentence, group 10 (SEQ 849): the six picks are marked and one show reaches all six, so thirty-seven; tester's shape thirty-four; two shows thirty-eight
 #  re-pinned by sentence, group 11 (SEQ 853): drawOver and showPathRoot are marked and one show reaches both, so thirty-nine; tester's shape thirty-six; two shows forty
-_mjWant="cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset"
+#  re-pinned by sentence, form-path (2026-12-22, Clay's GO 1 of 15:45): drawPath is in utilities, so marked by the say, and the walk calls it for every field, so forty; tester's shape thirty-seven; two shows forty-one. pathWalk and pathTake are not reached: firstLight names no shape.
+_mjWant="cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset"
 _mjNames () { grep -o '^=== compileIR: kw_[A-Za-z]* COMPILED' "$1" | sed 's/^=== compileIR: kw_//; s/ COMPILED//' | sort | xargs; }
 if [ "$(grep -c '^=== compileIR: kw_' "$T/mj.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitT NOTHING WAS COMPILED (0 compileIR lines): this run measured the door switched off"; fail=1
-else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exactly the thirty-nine marked bodies one show reaches, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
-_ofeq "montyJitT each of the thirty-nine carries the KanT mark after the show / bodies whose compiled function ran no statement" "$(grep -c '^MJ BODY [A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') / $(grep '^MJ BODY ' "$T/mj.e" | awk '$7 + 0 < 1' | wc -l | tr -d ' ')" "39 / 0"
+else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exactly the forty marked bodies one show reaches, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
+_ofeq "montyJitT each of the forty carries the KanT mark after the show / bodies whose compiled function ran no statement" "$(grep -c '^MJ BODY [A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') / $(grep '^MJ BODY ' "$T/mj.e" | awk '$7 + 0 < 1' | wc -l | tr -d ' ')" "40 / 0"
 #  re-pinned by sentence, group 11 (SEQ 853): showPathRoot is marked, compiled, and its name begins with show, so the count this row reads is nine
 _ofeq "montyJitT the nine show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none)" "$(grep -c '^MJ BODY show[A-Za-z]* compiled 1 ' "$T/mj.e" | tr -d ' ') $(grep -c 'does not contain a list\|nothing to call' "$T/mj.e" | tr -d ' ')" "9 0"
 #  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; Tony's ruling c of 2026-12-15 10:19): the witness line is printed by the new-road reader, and with
@@ -2497,19 +2498,19 @@ _ofeq "montyJitT the nine show bodies one show reaches are among them (the calle
 #  claim the row was written for, sharper: no line names a body the kant jitter compiled.
 _mjOwn () { _mjo=$(grep -c '^NEWROADCALL ' "$1" | tr -d ' '); [ "$_mjo" -gt 0 ] && echo "more than 0" || echo 0; }
 _mjForm () { grep '^NEWROADCALL ' "$1" | awk '{print $2}' | sort -u | grep -c -x -F "$(echo $2 | tr ' ' '\n')" | tr -d ' '; }
-_ofeq "montyJitT no compiled body went through the chain walk: witness lines naming one of the thirty-nine / witness lines at all (kantGrammar's own bodies)" "$(_mjForm "$T/mj.e" "$_mjWant") / $(_mjOwn "$T/mj.e")" "0 / more than 0"
+_ofeq "montyJitT no compiled body went through the chain walk: witness lines naming one of the forty / witness lines at all (kantGrammar's own bodies)" "$(_mjForm "$T/mj.e" "$_mjWant") / $(_mjOwn "$T/mj.e")" "0 / more than 0"
 _mgRun montyJitStartT; cp "$T/mg.e" "$T/mjs.e"
 cp "$T/mg.o" "$T/mjs.o"
 _ofeq "montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on" "$_mgx $_mgSent $(grep -vc '^NEWROADCALL ' "$T/mjs.e" | tr -d ' ')" "0 1 0"
 _ofeq "montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-_ofeq "montyJitStartT thirty-six carry the KanT mark after the show: the thirty-nine less the bootstrap three" "$(grep '^MJS [A-Za-z]* compiled 1' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
+_ofeq "montyJitStartT thirty-seven carry the KanT mark after the show: the forty less the bootstrap three" "$(grep '^MJS [A-Za-z]* compiled 1' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "$(echo $_mjWant | tr ' ' '\n' | grep -v -x -e show -e showCheckFiles -e showLoadFiles | xargs)"
 _ofeq "montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape)" "$(grep '^MJS [A-Za-z]* compiled 0' "$T/mjs.o" | awk '{print $2}' | sort | xargs)" "show showCheckFiles showLoadFiles"
-_ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the thirty-nine / witness lines at all" "$(_mjForm "$T/mjs.e" "$_mjWant") / $(_mjOwn "$T/mjs.e")" "0 / more than 0"
+_ofeq "montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the forty / witness lines at all" "$(_mjForm "$T/mjs.e" "$_mjWant") / $(_mjOwn "$T/mjs.e")" "0 / more than 0"
 #  group 7c with the door on: a show done twice, so showNow is built and handed to the jitter too. All twenty-six compile.
 _mgRun montyJitTwiceT; cp "$T/mg.e" "$T/mj2.e"
 _ofeq "montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte" "$_mgx $_mgSent $(grep -vc '^MJ \|^=== compileIR: kw_[A-Za-z]* COMPILED\|^NEWROADCALL ' "$T/mj2.e" | tr -d ' ') / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "0 1 0 / same"
 if [ "$(grep -c '^=== compileIR: kw_showNow COMPILED' "$T/mj2.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitTwiceT showNow WAS NOT COMPILED (no compileIR line for it): this run measured the door switched off, or a show that never reached showNow"; fail=1
-else _ofeq "montyJitTwiceT all forty marked bodies compile, by name: montyJitT's thirty-nine and showNow / none refused by the door" "$(_mjNames "$T/mj2.e")" "$(echo $_mjWant showNow | tr ' ' '\n' | sort | xargs)"; fi
+else _ofeq "montyJitTwiceT all forty-one marked bodies compile, by name: montyJitT's forty and showNow / none refused by the door" "$(_mjNames "$T/mj2.e")" "$(echo $_mjWant showNow | tr ' ' '\n' | sort | xargs)"; fi
 _ofeq "montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / witness lines naming a compiled body, witness lines at all / compiles refused" "$(grep '^MJ BODY showFinish \|^MJ BODY showNow ' "$T/mj2.e" | awk '{printf "%s %s %s ", $3, $5, ($7 + 0 > 0) ? "ran" : "NEVER"}')/ $(_mjForm "$T/mj2.e" "$_mjWant showNow") $(_mjOwn "$T/mj2.e") / $(grep -c 'REFUSED' "$T/mj2.e" | tr -d ' ')" "showFinish 1 ran showNow 1 ran / 0 more than 0 / 0"
 _mgRun jitDoorNoJitterT
 _ofeq "jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written" "$_mgx $(grep -c '^MONTY SENTINEL' "$T/mg.o" | tr -d ' ') / $(grep -c '^REFUSED show -- is marked newRoad and kantJit is on, and incant/kantJitter is not loaded; its body is not compiled' "$T/mg.e" | tr -d ' ') / $(grep -c 'compileIR' "$T/mg.e" | tr -d ' ') / $_mgPdf" "4 1 / 1 / 0 / none"
@@ -2559,6 +2560,36 @@ _ofeq "popupStallWindowT a popup:= with Utilities searched: the popup opens from
 run2 popupStallT "$T/ps.o" "$T/ps.e"; check "popupStallT runs (its menu has no size, refused by name)" 4 $?
 sentinel "popupStallT sentinel" "$T/ps.e" "SENTINEL popupStall reached the foot"
 _ofeq "popupStallT both clicks return" "$(grep -c '^PS-[23] ' "$T/ps.e" | tr -d ' ')" "2"
+#  ⚑ pathT -- A FORM DRAWS A PATH, stroke 1 (Tony's ruling of 2026-12-22 15:38; Clay's GO 1 of 15:45; branch form-path). A form field names a
+#  template with shape:=; the template is written in the drawing fields, in order (HomE X Y UP DowN LefT RighT PercenT FilL StrokE). Kant's
+#  pathWalk (utilities) resolves it to page points; the floor's ONE new method, displayPath, replays them, closes, fills and/or strokes.
+#  Pixels are read as classes; every white one sits beside a painted one of the same drawing.
+#  H7 (run 2026-12-22 on the committed fixture, the two drawPath calls taken out of utilities' walk): PT-1 reads "white white white white white",
+#  PT-5 "white white green", and no displayPath line prints.
+echo ""
+echo "-- a form draws a path (pathT)."
+_ptF=$(ip pathT)
+perl -e 'alarm 20; exec @ARGV' "$B" "$_ptF" > "$T/pt.o" 2> "$T/pt.e"; _ptx=$?
+_ptc () { grep -h "^=== pixelAt $1 " "$T/pt.o" | sed -n "$2,$3p" | sed 's/.*= r\([0-9]*\) g\([0-9]*\) b\([0-9]*\) a\([0-9]*\) ===.*/\1 \2 \3 \4/' | awk '
+    { c = "other"
+      if ($4 == 0) c = "clear"
+      else if ($1 >= 250 && $2 >= 250 && $3 >= 250) c = "white"
+      else if ($1 >= 200 && $2 <= 80 && $3 <= 80) c = "red"
+      else if ($1 <= 40 && $2 <= 110 && $3 >= 150) c = "blue"
+      else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
+      printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
+_ptl () { grep -h "^=== displayPath $1 " "$T/pt.o" | sed 's/^=== displayPath [A-Za-z]* //; s/ ===$//'; }
+_ofeq "pathT exit (it refuses on purpose) / sentinel" "$_ptx $(grep -c '^PATHT SENTINEL' "$T/pt.e")" "4 1"
+_ofeq "pathT PT-1 one filled triangle, percent of the frame: what the floor was handed" "$(_ptl ptField)" "points 3 fill yes stroke no first 50,10 last 10,90"
+_ofeq "pathT PT-1 its pixels: centre (50,50), inside low (20,80), corner (5,5), above the tip (50,5), beside it low (5,95)" "$(_ptc ptOne 1 5)" "red red white white white"
+_ofeq "pathT PT-2 moves in points from HomE, in a field at (40,40): what the floor was handed" "$(_ptl ptMoved)" "points 4 fill yes stroke no first 40,40 last 40,60"
+_ofeq "pathT PT-2 its pixels: inside (50,50), right of it (70,50), below it (50,70), the neighbour field (20,20)" "$(_ptc ptMoves 1 4)" "red white white white"
+_ofeq "pathT PT-3 stroked and not filled, half points kept: what the floor was handed" "$(_ptl ptStroked)" "points 3 fill no stroke yes first 10.5,10.5 last 10.5,30.5"
+_ofeq "pathT PT-3 its pixels: the closing edge (10,20), inside (15,25), the bottom edge (20,30), outside (25,15)" "$(_ptc ptEdge 1 4)" "blue white blue white"
+_ofeq "pathT PT-3b EndPatH leaves the stroke open: handed / the closing edge (10,20), the bottom edge (20,30)" "$(_ptl ptUnclosed) / $(_ptc ptOpen 1 2)" "points 3 fill no stroke open first 10.5,10.5 last 10.5,30.5 / white blue"
+_ofeq "pathT PT-4 refused by name, each once: two points / neither FilL nor StrokE / no such colour; nothing drawn (20,20); no displayPath line for the three" "$(grep -c '^REFUSED ptShort -- its path has 2 points; a closed path needs three (displayPath)$' "$T/pt.e") $(grep -c '^REFUSED ptPlain -- its path names neither FilL nor StrokE (displayPath)$' "$T/pt.e") $(grep -c "^REFUSED ptHue -- its path's FilL names no colour that could be realised (displayPath)$" "$T/pt.e") $(_ptc ptWrong 1 1) $(grep -c '^=== displayPath pt\(Short\|Plain\|Hue\) ' "$T/pt.o")" "1 1 1 white 0"
+_ofeq "pathT PT-5 a form laid out (the field is 50% of 200) and drawn to a PDF: what the floor was handed" "$(_ptl ptLeft)" "points 3 fill yes stroke no first 50,10 last 10,90"
+_ofeq "pathT PT-5 the PDF read back: the triangle's centre (50,50), beside it in the left half (95,50), the right half (150,50); one page" "$(_ptc pdfRead 1 3) $(grep -h '^=== readPDF pdfRead' "$T/pt.o" | sed 's/.*pdfRead //; s/ ===.*//')" "red white green pages 1 size 200x100"
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
