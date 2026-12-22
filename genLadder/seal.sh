@@ -4,6 +4,7 @@
 #
 #     genLadder/seal.sh setup                  make or refresh the clone (three repos) and build it once
 #     genLadder/seal.sh check                  no merge: trunk as it stands live, built and run against the captures
+#     genLadder/seal.sh try <branch>           the buy, rehearsed: merge, build, run, compare; nothing committed to trunk, nothing pushed
 #     genLadder/seal.sh buy <branch> <file>    THE STROKE SEAL: merge <branch> into trunk in the clone (support's branch
 #                                              of the same name too, if there is one), put <file>'s FIRST line on the
 #                                              shared page under "## Last seal", commit with <file> as the message,
@@ -133,26 +134,30 @@ check)
     setup; sync; say "check: trunk at $(git -C "$G" log -1 --format=%h)"; build; fleet
     [ $bad = 0 ] && { verdict "AS BANKED -- trunk $(git -C "$G" log -1 --format=%h): $(tr '\n' ';' < "$O/counts.now")"; exit 0; }
     stop "check: $bad instruments do not read as banked" ;;
-buy)
-    br=${2:?branch}; msg=${3:?message file}; [ -s "$msg" ] || { echo "no message file $msg"; exit 2; }
+buy|try)
+    mode=$1; br=${2:?branch}
+    if [ $mode = buy ]; then msg=${3:?message file}; [ -s "$msg" ] || { echo "no message file $msg"; exit 2; }; fi
     setup; sync
     git -C "$G" rev-parse -q --verify "live/$br" > /dev/null || stop "no branch $br in the live Groups"
-    say "buy: $br ($(git -C "$G" log -1 --format=%h "live/$br")) onto trunk $(git -C "$G" log -1 --format=%h)"
+    say "$mode: $br ($(git -C "$G" log -1 --format=%h "live/$br")) onto trunk $(git -C "$G" log -1 --format=%h)"
     git -C "$G" merge -q --no-ff --no-commit "live/$br" > "$O/merge.out" 2>&1 || stop "the Groups merge of $br has conflicts"
     #  no retok here: the committed .mm is right only when the merge's sources are the branch's
     _src=$(git -C "$G" diff --name-only "live/$br" -- '*.twk' '*.rtn' '*.mm' '*.h' '*.ext' groupIncludes grammar)
     [ -z "$_src" ] || stop "trunk moved under $br: the merge's sources differ from the branch's, a retok is owed: $(echo $_src)"
     #  the one line on the shared page: the message's first line, put first under the heading
-    _line=$(head -1 "$msg")
-    perl -0pi -e 'BEGIN{$l=shift} s/(## Last seal\n)/$1$l\n/ or die "no Last seal heading\n"' "$_line" "$G/docs/wakeup.md" || stop "docs/wakeup.md has no '## Last seal' heading"
-    git -C "$G" add docs/wakeup.md && git -C "$G" commit -q -F "$msg" || stop "the merge commit failed"
+    if [ $mode = buy ]; then
+        _line=$(head -1 "$msg")
+        perl -0pi -e 'BEGIN{$l=shift} s/(## Last seal\n)/$1$l\n/ or die "no Last seal heading\n"' "$_line" "$G/docs/wakeup.md" || stop "docs/wakeup.md has no '## Last seal' heading"
+        git -C "$G" add docs/wakeup.md && git -C "$G" commit -q -F "$msg" || stop "the merge commit failed"
+    else git -C "$G" commit -q -m "try $br (never pushed)" || stop "the merge commit failed"; fi
     sup=""
     if git -C "$R/support" rev-parse -q --verify "live/$br" > /dev/null && [ -n "$(git -C "$R/support" rev-list "main..live/$br")" ]; then
         git -C "$R/support" merge -q --no-ff -m "Merge $br (bought with Groups' branch of the same name)" "live/$br" > "$O/merge.support.out" 2>&1 || stop "the support merge of $br has conflicts"
         sup=" support $(git -C "$R/support" log -1 --format=%h)"
     fi
     build; fleet
-    [ $bad = 0 ] || stop "buy $br: $bad instruments do not read as banked; nothing pushed"
+    [ $bad = 0 ] || stop "$mode $br: $bad instruments do not read as banked; nothing pushed"
+    if [ $mode = try ]; then verdict "WOULD SEAL -- $br on trunk $(git -C "$G" log -1 --format=%h "$BASE") reads as banked: $(tr '\n' ';' < "$O/counts.now")"; exit 0; fi
     #  nothing may have landed on trunk while this ran
     [ "$(git -C "$LIVE/Groups" rev-parse "$TRUNK")" = "$BASE" ] || stop "live trunk moved during the seal; nothing pushed"
     [ "$(git -C "$SUP" rev-parse main)" = "$SBASE" ]            || stop "live support moved during the seal; nothing pushed"
@@ -168,5 +173,5 @@ buy)
     done
     verdict "SEALED -- $br merged as $(git -C "$G" log -1 --format=%h)$sup, pushed, main = trunk: $(tr '\n' ';' < "$O/counts.now")${live:+  OWED$live}" ;;
 *)
-    sed -n '2,13p' "$0"; exit 2 ;;
+    sed -n '2,14p' "$0"; exit 2 ;;
 esac
