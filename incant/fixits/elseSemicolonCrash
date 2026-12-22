@@ -1,0 +1,51 @@
+Start();
+include(utilities);
+register(ElseSemicolonCrash);
+define
+    esV=0;
+    esCtl code={
+        if argument == 1;
+            esV = 10;
+        else
+            esV = 20;
+        };
+    esSemi code={
+        if argument == 1;
+            esV = 10;
+        else;
+            esV = 20;
+        };
+    ;
+cerr "ANCHOR elseSemicolonCrash -- one extra ; after else, in an action body":;
+fixElseSemicolonCrashHere = 0;
+esCtl(1);
+cerr "PIN control, else with no semicolon, the if arm taken: esV" esV " (10)":;
+esCtl(2);
+cerr "PIN control, the else arm taken: esV" esV " (20)":;
+esSemi(1);
+cerr "PIN else; with the if arm taken: esV" esV " (today 20: both arms ran, no word; want 10, or a refusal by name when the body is read)":;
+cerr "PIN the next statement, esSemi(2), the else arm, ends the run at exit 139 today":;
+esSemi(2);
+cerr "SENTINEL elseSemicolonCrash reached the foot":;
+stop();
+
+ALARM: 5
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (filed by Clay's order, GO 1 of 2026-12-22 15:20, file only; found by Chati the same morning, theBar)
+SEVERITY: CRASH -- the run ends at exit 139 with no line; nothing after the call runs.
+
+elseSemicolonCrash -- in an action body, `else;` (one extra semicolon after else) is read with no complaint. When the if
+arm is taken the statement under the else runs as well (esV reads 20, want 10), and when the else arm is taken the run
+ends at exit 139. Measured on trunk 2026-12-22 in this file (old road). With `jitter;` ahead of the first call, the first
+call, the if arm, ends at 139 (one run, not in this file).
+Chati's own repro is the bar bill: ~/Documents/Codex/2026-12-22/we/outputs/else-semicolon-repro (exit 139, nothing
+printed) beside Elvis, the same file with `else` (exit 0, nine lines); they differ in that one character.
+NOT MEASURED: the new road (an action marked newRoad), a file's top level, and which statement reads nothing. No backtrace.
+
+NEXT: OPEN
+  What would generate a fix: one backtrace of the 139 under a pty (the recipe in memory), and the BlocK of esSemi dumped
+  beside esCtl's, which says what `else;` was parsed as. Then a ruling: `else;` is an else with an empty statement and
+  refuses by name when the body is read, or it reads as `else`.
+  Taken: all four PIN lines and the SENTINEL print, exit 0, and the third PIN reads 10. Not taken (today): exit 139 after
+  the fourth PIN, no sentinel.
