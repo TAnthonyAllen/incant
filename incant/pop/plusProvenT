@@ -1,0 +1,73 @@
+Start();
+include(utilities);
+include(unitTests);
+search reset stack Grokking;
+search Utilities UnitTests;
+registry(PlusProven);
+define
+    ppSongs
+        ppA=1;
+        ppB=2;
+        ppC=3;
+    song;
+    back;
+    ppV;
+    ppSeen;
+    ppOut;
+    ppSetup code={ iterate song on ppSongs; };
+    ppSetBack code={ iterate back on ppSongs; };
+    ppStep code={ ++song; };
+    ppStepBack code={ --back; };
+    ppWalk code={
+        while ++song;
+            ppSeen = ppSeen + 1;
+        };
+    ppLocal code={
+        ppN = argument;
+        ++ppN;
+        ++ppN;
+        --ppN;
+        ppOut = ppN;
+        };
+    ;
+search PlusProven;
+jitter;
+ppSeen = 0;
+ppWalk();
+print "PP-0 a walk before any iterate ended, rounds =" ppSeen:;
+song = 5;
+ppStep();
+print "PP-1 a count stepped once =" song:;
+ppSetup();
+ppStep();
+ppV = *song;
+print "PP-2 the same action steps a cursor =" ppV:;
+ppStep();
+ppV = *song;
+print "PP-3 and again =" ppV:;
+ppSeen = 0;
+ppWalk();
+print "PP-4 the walk finishes the list, rounds =" ppSeen:;
+ppStepBack();
+cerr "PP-5 a -- before any iterate came back":;
+ppSetBack();
+ppStepBack();
+ppV = *back;
+print "PP-6 the same action steps a cursor back =" ppV:;
+ppLocal(10);
+print "PP-7 a local of the body, two up and one down =" ppOut:;
+ppLocal(30);
+print "PP-8 and again from 30 =" ppOut:;
+cerr "PLUSPROVEN SENTINEL":;
+stop();
+
+plusProvenT -- GO 2 of 2026-12-22 (Clay; fixit plusBeforeCursor): a ++ or -- compiled under jitter; is a native add only on a
+local of the body being built. On any other field the statement decides at run time, because a count at the first call may
+be a cursor at the next. pop.sh runs this file as it is and once more with the jitter; line dropped: the two read the same.
+PP-0 is the face that never ended: ppWalk is first called before any iterate has run. The ++ refuses once, by name, and the
+while ends (so the run exits 4); before the cure the compiled ++ was an add and the run was killed at its alarm.
+PP-1 to PP-3 are the quiet face: ppStep is compiled while song is a count, then song becomes a cursor in another action.
+Before the cure PP-2 and PP-3 read nothing. PP-4: one round, because song is at its second member and an iterate does not
+start a walk in progress again (as interpreted). PP-5 and PP-6 are the -- twin: ppStepBack is first called on a field never assigned (it refuses by name), then back
+becomes a cursor; before the cure PP-6 read nothing. (A count first, then iterate, then --, ends the run at exit 139 on
+trunk with or without jitter; so that face is not here: reported, not chased.) PP-7 and PP-8: a local still steps (11, 31).

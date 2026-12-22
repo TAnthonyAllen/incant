@@ -794,7 +794,9 @@ GroupRules  ruler = groupRules;
         result.group    = iterator;
         if !iterator    result = 0;
         return result; }
+    // provenCount as opPlusPlus: a native subtract only on a local of this body (fixit plusBeforeCursor)
     if jitting {
+        -% if ( !::jitProvenCount(result) ) { ::jitHandOver((char*)"a -- on a field this body does not prove a count -- its statement runs at RUN time", result); return 0; } %-
         -% return jitEmitUnary(result, jitDec); %-
     }
     // zeroIsNotAbsent a field never assigned refuses by name; there is no pop arm -- removing a member is remove's job
@@ -1092,7 +1094,9 @@ GroupRules  ruler = groupRules;
             result.group    = 0;
             result          = 0; }
         return result; }
+    // provenCount a ++ is a native add only on a local of THIS body; any other field may be a cursor by the time the compiled body runs, so its statement decides at run time (fixit plusBeforeCursor)
     if jitting {
+        -% if ( !::jitProvenCount(result) ) { ::jitHandOver((char*)"a ++ on a field this body does not prove a count -- its statement runs at RUN time", result); return 0; } %-
         -% return jitEmitUnary(result, jitInc); %-
     }
     measurePlusPlusWrite(result);
