@@ -44,6 +44,20 @@ This book says what kant is and why.
 
 ## 1. What kant is for
 
+Tony, 2026-12-22: "I just designed the field. I had no idea when I did how kant would evolve and am only just now
+feeling like I came up with a good design as I see kant being applied in ways I never thought of to do things I
+never expected it to be able to do; I mean I was hoping but not convinced it would happen."
+
+**The field, and why it is the design.** A field is a value, attributes, members and an action, all on one thing.
+Nothing else in kant was designed; the rest is what turned out to follow. The week of 2026-12-20 found three uses
+nobody aimed at, none of them needing anything new: an IF word that says on its entry how often it runs its bodies,
+so the jitter need not test its name (`docs/ifWordExperiment.md`); a listener (an ear) that carries its own terms of
+delivery, so the code that delivers need not know who listens (theBar, CHATI 12-22); a stamp's perforation rebuilt by
+listeners when its settings change (the draw form). Each time the knowledge moved out of the code that uses a field
+and into the field itself, where a user or an AI that was never taught can read it. Takes / leaves (chapter 4) is
+what keeps that honest: a field's description of itself is checked against what it does, or it is a better-dressed
+way to be quietly wrong. The work left is mostly the language catching up to the field.
+
 **What it is.** A little language. Tony: C++, Python, Scheme and Lisp went into a blender, for a human writer. With
 an AI in the kitchen, Forth and PostScript go in too. "Kant has some interesting ingredients and we are in the kitchen
 trying to make it soup; would be nice if the soup brings out some of that interesting as flavor."

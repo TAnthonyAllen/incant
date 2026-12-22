@@ -52,6 +52,36 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+RULED, PARKED FOR THE NEXT FORMS SESSION'S FIRST ORDER (Tony, 2026-12-22 16:17; Chati's suggestion at 16:15, Clay's
+   lean): WHEN A PATH TEMPLATE TAKES A POINT, IN ONE SENTENCE A SKILL CAN TEACH. Chati: "An X followed by a Y
+   constitutes one point. Otherwise, either X or Y constitutes a point on its own, retaining the other coordinate."
+   Tony: "I like your reasoning that Chati's rule is simple Skill material." It replaces Clod's bought rule (form-path,
+   seal 641 or so) in two corners only: X=10 X=20 is two points (Clod's took one), and HomE followed by X or Y (the
+   moves and HomE keep taking their point as built). A small follow-up: align pathWalk / pathTake to the sentence,
+   one pathT row for each corner, the sentence in the draw notes. Then the perforated outline as one closed path.
+
+RULED (Tony, 2026-12-22 15:38: "yes" to (1) B, (2) the split, (3) the first cut, as Clay leaned; not built) -- WAS
+   PENDING (Clay, 2026-12-22 15:45; Tony 15:35: take a whack at it now): HOW A FORM SPELLS A PATH. Clod's
+   read of the draw form (incant++, CLOD 2026-12-22 15:23): the cost is the fields the actions build (the two arrow
+   tips are 864 of them, about 118 ms of every show); his lean is ONE floor method, displayPath(pathReq), the points
+   already resolved in kant, the floor replaying them (Topics/drawing line 5, "the yardstick's one new method").
+   Tony (15:35): likes it; it looks like what the old GUI did, done on purpose this time.
+   (1) THE SPELLING. Two ways:
+       (A) Clod's minimal: a field holds a list of points in percent and a word that says "this is a path".
+       (B) THE OLD DRAWING LANGUAGE, ALREADY DEFINED IN FORMs (Topics/forms, above the bail): a template of drawing
+           fields written in order, as PerforatioN already is (HomE PercenT X Y UP DowN LefT RighT LinE FilL StrokE
+           EndPatH ...), named on a form field. Chati's drawStep / drawPerfs already walk exactly this. The walk
+           resolves the moves to points; displayPath draws them.
+       CLAY'S LEAN: (B). It is Tony's own language, already written down and already walked; it decides nothing new;
+       (A) is (B) with only X and Y. The perforation is already spelled this way, so it moves over unchanged.
+   (2) THE SPLIT: kant walks the template and resolves (percent of the frame, relative, direction); the floor only
+       replays points, closes, fills, strokes. Clay's lean: yes, as Topics/drawing already says.
+   (3) THE FIRST CUT: the moves (HomE X Y UP DowN LefT RighT), PercenT, a closed path filled and/or stroked. NOT in
+       it: ArC, CurvE, RotatE / ScalE / ShifT (the turned tip stays laid out by hand, as now), even-odd fill.
+   (4) FIRST CUSTOMERS, in order: the two arrow tips (three points each in place of 864 fields), then the stamp's
+       perforated outline as one closed path (it cures the plain-background limit).
+   (5) LATER, not ruled: a perforation on a field too small to show it (Chati's button question).
+
 RULED (Tony, 2026-12-22 09:39: "I go with your lean": (a) now, (b) later; the count comes first, inside the order, as Chati
    asked) -- WAS PENDING (Clay, 2026-12-22 09:40; the full monty's next step): WITH THE MARKS GONE, WHAT PUTS A BODY ON
    kantGrammar? (docs/fullMontyRecon.md, "What the scaffolding sweep would take and leave", its last point.) Today
