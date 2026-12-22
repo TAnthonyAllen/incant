@@ -271,8 +271,16 @@ and chapter 7's walk both wait on it.
 **Where it stands.** All 39 form actions run on the new road (seal 589). kantGrammar reads its own bodies (seal
 612). A body is on the new road only when marked. A file's top level and unmarked bodies are still on the old one.
 
-**Next.** The read-only census (DOCKETED 2026-12-20; `IncantForms/WorkingOn/parked`). The editor's sketch after it,
-not ruled: flip the default for bodies with a way back; the same for a top level; retire the old grammar.
+**Next.** RULED 2026-12-22 (Tony, Clay's lean; `IncantForms/WorkingOn/parked`): Utilities says newRoad once, its
+unmarked bodies counted first, so the marks and their scaffolding can go; the default everywhere waits on the
+read-only census (DOCKETED 2026-12-20). Then the same for a top level; then the old grammar retires.
+
+**Three milestones, kept apart** (Chati, 2026-12-22): (1) one grammar, the old road retired; (2) the jitter on by
+default, made affordable by saving what it makes; (3) native coverage, grown only when a measure says kant is the
+bottleneck. And somewhere on the way, the full monty meets the Skill tests: an AI that was never taught writes an
+incantation that kant reads, compiles and runs with machinery largely written in kant. Chati: "That's a pretty
+interesting pudding." The family resemblance (Chati): an entry knows its attributes, a grammar entry knows what its
+action takes and runs, the jitter learns what it can do from those facts. Fields describe their own behaviour.
 
 ## 7. A language you can ask
 

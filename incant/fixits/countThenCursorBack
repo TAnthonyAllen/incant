@@ -1,0 +1,62 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(CountThenCursorBack);
+define
+    cbList a b c;
+    cbBack;
+    cbFwd;
+    cbV;
+    cbK;
+    cbCtl;
+    ;
+cerr "ANCHOR countThenCursorBack -- a count, then iterate, then a step on the same field":;
+fixCountThenCursorBackHere = 0;
+cbFwd = 9;
+iterate cbFwd on cbList;
+++cbFwd;
+cbV = *cbFwd;
+cerr "PIN forward: a count, then iterate, then ++ steps to" cbV " (want a)":;
+iterate cbK on cbList;
+++cbK;
+cbK = 5;
+++cbK;
+cbV = *cbK;
+cerr "PIN kept: a cursor on a, assigned the count 5, then ++ reads" cbV " (today a: it is still a cursor, its walk started over, and the 5 is nowhere)":;
+iterate cbCtl on cbList;
+--cbCtl;
+cbV = *cbCtl;
+cerr "PIN control: iterate with no count first, then -- steps back to" cbV " (c)":;
+cbBack = 9;
+iterate cbBack on cbList;
+cerr "PIN the next statement, --cbBack, ends the run at exit 139 today (want: it steps back, or refuses by name)":;
+--cbBack;
+cerr "SENTINEL countThenCursorBack reached the foot":;
+stop();
+
+ALARM: 5
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (filed by Clay's order, 2026-12-22, Tony's day order; seen while building plus-proves-count, SEQ 929)
+SEVERITY: CRASH -- the run ends at exit 139 with no line; nothing after the statement runs.
+
+countThenCursorBack -- a field that holds a count, then is made a cursor by iterate, then stepped back with --, ends the
+run at exit 139. Measured on trunk 2026-12-22 at the top level, in an action, and under jitter;: the same each way.
+The forward step is fine (PIN forward), and so is -- on a cursor that never held a count (PIN control), so it is the three
+together: the count first, the iterate, the step back.
+READ, NOT MEASURED: opMinusMinus's cursor arm reads the group the field holds; a field that was a count when iterate made it
+a cursor may hold none in that direction. No backtrace was taken.
+
+THE SECOND THING, beside it (PIN kept; measured at the top level and in an action, the same): a count assigned to a
+cursor leaves it a cursor. After one step (on a), cbK = 5; ++cbK; reads a again, and one more ++ reads b: the assignment
+started the walk over, the field is still a cursor, and the 5 cannot be read (cbK + 0 refuses its operands). Nothing is
+said. This is why plus-proves-count could not take "this body assigned it a number" as proof that a declared field is a
+count. Whether an assignment should end the walk, refuse, or stay as it is, is a ruling; not asked for yet.
+
+NEXT: OPEN
+  What would generate a fix: one backtrace of the 139 under a pty (the recipe in memory), which names the line that reads
+  nothing; then either the step back works as the step forward does, or it refuses by name.
+  Taken: all four PIN lines and the SENTINEL print, exit 0. Not taken (today): exit 139 after the fourth PIN, no sentinel.

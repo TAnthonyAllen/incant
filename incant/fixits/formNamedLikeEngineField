@@ -44,6 +44,9 @@ because no window holds slForm.
 Kin: popupAttrBindsAction, where a define's name finds an entry of Utilities. Other working names are likely the same; only
 slForm was run.
 
+ATTEMPT LOG: 2026-12-22 -- a run of this file with no alarm was found still going after about 41 hours (PID 89848) and was
+killed on Tony's word. Nothing was learned that the text above does not say: it hangs. Run it under an alarm, always.
+
 NEXT: BEST GUESS -- not a recommendation.
   (a) the working names in an action resolve to the action's own fields before any registry on the search list (grade: not
       tried; it is wider than forms; killed if an action is meant to write a searched field by its bare name, which many do).

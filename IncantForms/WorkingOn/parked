@@ -52,6 +52,25 @@ From Clay, 2026-11-29 14:10. (Group 5 is bought, seal 564.)
 /*******************************************************************************
     Instructions parked
 *******************************************************************************/
+RULED (Tony, 2026-12-22 09:39: "I go with your lean": (a) now, (b) later; the count comes first, inside the order, as Chati
+   asked) -- WAS PENDING (Clay, 2026-12-22 09:40; the full monty's next step): WITH THE MARKS GONE, WHAT PUTS A BODY ON
+   kantGrammar? (docs/fullMontyRecon.md, "What the scaffolding sweep would take and leave", its last point.) Today
+   40 bodies carry a newRoad mark; the sweep (marks, bodyRefused, the call witness, the monty rows) cannot come
+   before something takes the marks' job, and three bodies (drawKids, frameMembers, mergeStyles) no longer parse on
+   the old road at all. incant/utilities holds about 113 coded actions; about 32 are marked.
+   (a) A REGISTRY SAYS IT ONCE. register(Utilities) newRoad, or a line at utilities' top: every body built in that
+       registry is read on kantGrammar. The 40 marks become one; the 80 or so unmarked utilities bodies move too.
+   (b) THE NEW ROAD IS THE DEFAULT ONCE kantGrammar IS LOADED. Every body built after kantGrammar loads is read on it,
+       anywhere; a body built before (setup, the bootstrap three) stays old; an explicit oldRoad mark for exceptions.
+       This is "one road" by default, the docketed goal; every fixture's own actions move with it.
+   (c) A GLOBAL SWITCH (the plan's LATER line): pROPERTIEs' newRoadAll, 0 as shipped, set before utilities loads,
+       as kantJit is. The same as (b) when on; nothing moves until someone turns it on.
+   IN ALL THREE, as the mark is today: a body that does not build on kantGrammar refuses by name, no fallback.
+   CLAY'S LEAN: (a) now, (b) later. (a) is today's milestone said once and lets the sweep go; (b) waits on the
+   one-road census, which says how many other bodies would not build. (c) only if Tony wants a way back.
+   FIRST, read-only, if Tony wants it before ruling: Clod's count of utilities' unmarked bodies that do not build
+   on kantGrammar (the first slice of the one-road census).
+
 DOCKETED, a gap filler, waits on the Skill (Tony, 2026-12-21 16:11; not ruled, nothing built): A CLUELESS AI TESTS
    THE SKILL. TONY: "We need a clueless AI to test out our Skills list, once we have it. Chati and Clod are not
    clueless enough. How about Gemini?" Clay's notes: the tester gets the Skill and a short task list and nothing
