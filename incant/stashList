@@ -10,4 +10,5 @@ define
         tabForm;
         colorList;
         IBkant;
+        draw;
     ;

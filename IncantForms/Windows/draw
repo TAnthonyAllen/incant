@@ -1,64 +1,210 @@
-register(GUI);
+/* Run Start(); show(draw); from Groups. The frame is a 100 by 100 drawing.
+   The structure is built once. Layout does the scaling on every resize. */
+register(FORMs);
 define
-drawpath window x=400 y=400 width=400 height=450 fill=gray title="Drawing" closable resize
-    intro height=50 pad fill=white rounded
-        heading="Draw Path Example" pad=10 label align=center font=title border=off shadow register;
-        space height=5;
-    jitter pad stride=6 gap=12 depth=2
-        wrap pad layers perfColor=darkerGray
-           drawPerf perforation;
-           body pad=15 fill=paleGray rounded
-               arrow drawPath pad border fill=lightGreen>%@40 10 u~ 30 l 30, 40 50 40 -50 l 30 d: 30 T 0 100 R -90;@ 60 20 r 40 u: 30;;
+    drawOutline=#345250;
+    drawTitle family="Palatino" size=18 bold;
+    draw window x=400 y=400 width=400 height=450 fill:=gray title="Drawing" closable resize down
+        intro="Draw Path Example" height=50 fill:=white text align=center valign=center font:=drawTitle color:=black;
+        stamp overlay fill:=darkerGray
+            mat across
+                west width=5%;
+                middle down
+                    north height=5%;
+                    paper fill:=paleGray rounded=8;
+                    south height=5%;
+                east width=5%;
+            cuts overlay;
+            arrow down
+                leading height=18%;
+                point down height=40% span=64 axis=50 bands=160;
+                shaft across height=24%
+                    inset width=18%;
+                    shoulderL width=24% topBorder=1 strokeColor:=drawOutline;
+                    stem width=16% fill:=lightGreen leftBorder=1 rightBorder=1 bottomBorder=1 strokeColor:=drawOutline;
+                    shoulderR width=24% topBorder=1 strokeColor:=drawOutline;
+            rotated down
+                above height=58%;
+                tip down height=32% span=24 axis=26 bands=128 fixedLeft;
 
-Note: in arrow above, rotate happens after the shift and figuring out how much to shift and the x and y parameters of the shift was a trial and error process. Here is what I figured  # TODO: review
+    // Shared prototypes for the horizontal bands and the rectangular bites.
+    drawCut fill:=gray;
+    drawInk fill:=lightGreen leftBorder=1 rightBorder=1 strokeColor:=drawOutline;
+    drawBase fill:=lightGreen leftBorder=1 rightBorder=1 bottomBorder=1 strokeColor:=drawOutline;
+    drawBand across;
+    drawBlank;
+    drawStack down;
+    drawPiece;
+    drawRow;
+    drawWidth code={
+        dw := new("width");
+        *dw = argument;
+        *dw :. isPercenT;
+        *drawPiece :% *dw;
+        };
+    drawHeight code={
+        dh := new("height");
+        *dh = argument;
+        *dh :. isPercenT;
+        *drawPiece :% *dh;
+        };
+    drawOffset code={
+        drawPiece := copyOf(drawBlank);
+        drawWidth(argument);
+        *drawRow +/ *drawPiece;
+        };
+    // A notch is a gray rectangle in the overlay. Frame y runs down.
+    drawCutX;
+    drawCutY;
+    drawCutW;
+    drawCutH;
+    drawNotch code={
+        dnStack := copyOf(drawStack);
+        if drawCutY > 0;
+            drawPiece := copyOf(drawBlank);
+            drawHeight(drawCutY);
+            *dnStack +/ *drawPiece;
+        drawRow := copyOf(drawBand);
+        drawPiece := *drawRow;
+        drawHeight(drawCutH);
+        if drawCutX > 0; drawOffset(drawCutX);
+        drawPiece := copyOf(drawCut);
+        drawWidth(drawCutW);
+        *drawRow +/ *drawPiece;
+        *dnStack +/ *drawRow;
+        draw.stamp.cuts +/ *dnStack;
+        };
+    drawX=0;
+    drawY=0;
+    drawPathSpec;
+    // Only the long, inset leg of a notch takes a bite out of the frame.
+    drawStep newRoad code={
+        dsWay = string $argument.taG$;
+        dsN := argument;
+        dsName = string $argument$;
+        if dsName == "DeptH"; dsN := *drawPathSpec[dsName];
+        if dsName == "GaP"; dsN := *drawPathSpec[dsName];
+        if dsName == "StridE"; dsN := *drawPathSpec[dsName];
+        dsX = drawX;
+        dsY = drawY;
+        if dsWay == "RighT"; drawX += *dsN;
+        if dsWay == "LefT"; drawX -= *dsN;
+        if dsWay == "UP"; drawY -= *dsN;
+        if dsWay == "DowN"; drawY += *dsN;
+        if dsName != "StridE"; return;
+        depthN = *drawPathSpec.DeptH;
+        drawCutX = dsX;
+        drawCutY = dsY;
+        if drawX < dsX; drawCutX = drawX;
+        if drawY < dsY; drawCutY = drawY;
+        if drawX == dsX;
+            drawCutW = depthN;
+            drawCutH = *dsN;
+            if dsX == depthN; drawCutX = 0;
+        else
+            drawCutW = *dsN;
+            drawCutH = depthN;
+            if dsY == depthN; drawCutY = 0;
+        drawNotch();
+        };
+    // PerforatioN has setup attributes through PercenT. After that, each
+    // side holds its repeat count and four ordered steps, including duplicates.
+    drawPerfs newRoad code={
+        drawPathSpec := argument;
+        drawX = 0;
+        drawY = 100;
+        drawing = 0;
+        for attributes op in argument;
+            if *op.taG == "PercenT";
+                drawing = 1;
+                continue;
+            if drawing == 0; continue;
+            if *op.listLengtH;
+                times = *op;
+                while times > 0;
+                    for attributes part in *op;
+                        drawStep(*part);
+                    times -= 1;
+                continue;
+            drawStep(*op);
+        };
+    // Sharing the height between bands avoids accumulating rounded offsets.
+    // A centered tip grows both ways. The second tip has its left edge fixed.
+    drawHead code={
+        dpRows = argument.bands;
+        dpSpan = argument.span;
+        dpFixed = 0;
+        if argument["fixedLeft"]; dpFixed = 1;
+        dpN = 0;
+        while dpN < dpRows;
+            dpN += 1;
+            drawRow := copyOf(drawBand);
+            dpWidth = 1.0 * dpSpan * dpN / dpRows;
+            dpSpace = 1.0 * argument.axis;
+            if dpFixed == 0;
+                dpHalf = dpWidth / 2.0;
+                dpSpace -= dpHalf;
+            drawOffset(dpSpace);
+            if dpFixed == 1 && dpN == dpRows;
+                drawPiece := copyOf(drawBase);
+            else
+                drawPiece := copyOf(drawInk);
+            drawWidth(dpWidth);
+            *drawRow +/ *drawPiece;
+            argument +/ *drawRow;
+        };
+    ;
+drawPerfs(PerforatioN);
+drawHead(draw.stamp.arrow.point);
+drawHead(draw.stamp.rotated.tip);
+bail();
 
-	rotate 90 then first shift x by 100%  # TODO: review
-	rotate 180 then first shift both x and y by 100%  # TODO: review
-	rotate 270 (or -90) then first shift y by 100%  # TODO: review
+DRAWING                                                     2026-12-22
 
-The following is taken from the comment describing the path small language defined in Groups.g  # TODO: review
+From Groups, Start(); show(draw); stop(); is the whole driver.
+The stash loads the form, utilities and styles. No picture file is needed.
 
-	Drawing grammar - short and sweet. Each command in a drawing path has  # TODO: review
-    three components: an operator, an x offset from the current point and  # TODO: review
-    optionally, a y offset from the current point. By default, the current  # TODO: review
-    point is taken to be the frame origin. The operators that can be used are:  # TODO: review
+The old stamp survives in Topics/forms. A side carries its count as
+its value and its steps as attributes. Walk them in order. PerfLefT,
+for example, has TWO UP steps and they differ. A lookup by name would
+lose a step. With the stock PerforatioN there are 20 bites in 86 steps.
+The walk starts at the lower left. Frame y increases down the page.
 
-        %   Length parameters interpreted as % of frame. So an x offset of 50  # TODO: review
-            is converted to 50% of the frame width.  # TODO: review
-        ~   The current point is taken to be where we currently at and it changes  # TODO: review
-            each time a new point is set.  # TODO: review
-        @   Move to the new point defined by the following x and y values.  # TODO: review
-        :   Close the current path after it is drawn.  # TODO: review
-        !   Resets the % and ~ settings to default where offsets are pixel lengths  # TODO: review
-            and the current point is the frame origin.  # TODO: review
-        a   Draw an arc (do not think this is implemented yet).  # TODO: review
-        c   Draw a curve (in addition to the target point, takes two more points as control arguments)  # TODO: review
-        d   Direction is down (applies to the y offset).  # TODO: review
-        g   Save graphics state  # TODO: review
-        I   Invert the current path when drawn.  # TODO: review
-        l   Direction is left (applies to the x offset).  # TODO: review
-        o	Draw an oval (not implemented yet).  # TODO: review
-        r   Direction is right (applies to the x offset).  # TODO: review
-        R   Rotate current path by the degrees specified in the x offset.  # TODO: review
-        S   Scale current path by amount specified in offsets. If no y offset  # TODO: review
-            specified, both x and y are scaled by the x offset amount.  # TODO: review
-        T   Shift path by amount specified in offsets.  # TODO: review
-        u   Direction is up (applies to y offset).  # TODO: review
-        ,	Separates commands that otherwise might be glommed onto the following command.  # TODO: review
-        ;	Ends a path, if graphics state saved, restores it.  # TODO: review
-        $   Stroke the current path  # TODO: review
-        F   Fill the current path  # TODO: review
+The heading takes 50 points. The remaining box is the drawing's 100 by
+100 frame. A change of size relays out the same percentage fields.
+The old arrow started at (40,10), rose 30, went left 30, then by
+(40,50) and (40,-50), left 30 and down 30. The other path started at
+(60,20), went right 40 and up 30. The original shift (0,100) and
+rotation of -90 degrees put that triangle in the lower left. The
+geometry here includes a ten percent inset around those two paths.
 
-        The numeric arguments to all commands, except for the rotate command R, are scaled if the % operator is in effect. The arguments for @ resolve to a point. All numeric arguments not associated with the R and @ commands are taken to be lengths, as in how far to move, not defining a point to move to but how far away to move  # TODO: review
+NEXT DRAWING PASS
 
-If I were changing the xml drawpath above to incant it would look like  # TODO: review
-drawpath window x=400 y=400 width=400 height=450 fill=gray title="Drawing" closable resize:  # TODO: review
-    intro height=50 pad fill=white rounded:  # TODO: review
-        heading="Draw Path Example" pad=10 label align=center font=title border=off shadow register;  # TODO: review
-        space height=5;;  # TODO: review
-    jitter pad stride=6 gap=12 depth=2:  # TODO: review
-        wrap pad layers perfColor=darkerGray:  # TODO: review
-           drawPerf perforation;    // perforation is a topic for the drawing HWF  # TODO: review
-           body pad=15 fill=paleGray rounded:  # TODO: review
-               arrow draw="%@40 10 u~ 30 l 30, 40 50 40 -50 l 30 d: 30 T 0 100 R -90;@ 60 20 r 40 u: 30" pad border fill=lightGreen;;;;  # TODO: review
-Note: the multiple ;;;; is an open issue being worked on at HWF stage. Note how the drawing language text was moved into the draw attribute of arrow.  # TODO: review
+1. The two tips are horizontal bands, with their widths in percent.
+   They keep the example in kant today. More bands cost fields, layout,
+   copies and drawing calls. At large sizes the diagonals show steps.
+   Replace them and the gray cutouts with actual closed paths. The
+   cutouts currently assume a plain background matching drawCut.
+   See Topics/drawing, item 5, for the proposed displayPath request.
+   Have kant resolve ordered moves and repetitions. Give Core Graphics
+   the points, fill and stroke. Save and restore the context, scale to
+   the current box and rotate around the center so one arrow definition
+   can serve a window or a small button. Here the second orientation
+   is already laid out, with no general rotate operator.
+
+2. drawPerfs reads this template's direction groups after PercenT.
+   This is not a general rule that any field with attributes repeats.
+   A general path walker must distinguish metadata from a sequence of
+   steps and handle nested patterns and named parameters in their scope.
+
+3. Keep fitting separate. The default run on a side is 90 units:
+   5 * (6 + 12). Six repeats with gap 9 also fit. Keeping gap 12 and
+   changing stride to 3 would do it too. Six at the original pitch
+   close the path but reach 118. Check the bounds as well as closure.
+   Let a fit pass optionally vary stride or count, settle the leftover
+   corners, and leave the source alone. Decide whether to preserve
+   physical depth across unequal axes. Check the literal DowN=2 paired
+   with UP=DeptH before varying depth.
+
+The former GUI path text is retained here for comparison.
+%@40 10 u~ 30 l 30, 40 50 40 -50 l 30 d: 30 T 0 100 R -90;@ 60 20 r 40 u: 30

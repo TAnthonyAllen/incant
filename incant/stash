@@ -4,6 +4,7 @@ registry(sTASh);
 define
     colorList File='IncantForms/Windows/colorList';
     descriptions File='IncantForms/Windows/descriptions';
+    draw File='IncantForms/Windows/draw';
     firstLight File='IncantForms/Windows/firstLight';
     IBkant File='IncantForms/Windows/IBkant';
     tabForm File='IncantForms/Windows/tabForm';

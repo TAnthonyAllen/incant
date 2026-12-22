@@ -10,35 +10,39 @@ define
     listStuff;
     listNames;
     listFormats;
-    displayCell;
     // Test presence first. A zero is a value. A missing cell has none.
     // Replace the display field so a count need never hold a string.
-    listCell code={
-        if argument.datA == 0;    return;
+    listCell;
+    listCell listenTo:=listCell code={
+        if *listCell.datA == 0;    return;
         if listFormats.isGrouP == 0;    return;
-        lcText = string $argument$;
+        lcText = string $*listCell$;
         if lcText != "0";    return;
-        lcName = string $argument.taG$;
+        lcName = string $*listCell.taG$;
         lcColumn := *listFormats[lcName];
         if lcColumn.isGrouP == 0;    return;
         if *lcColumn["zero"];
-            displayCell := new(lcName);
-            *displayCell = *lcColumn["zero"];
+            listCell := new(lcName);
+            *listCell = *lcColumn["zero"];
         };
 
     // pourCount and pourStamp visit members. Give the display its own
     // members, leaving the records and their queryable attributes intact.
-    listRecords code={
+    listRecords;
+    listRecords listenTo:=listRecords code={
+        // A write supplies the holder. A direct call supplies a nonempty group.
+        lrSource := listRecords;
+        if argument.listLengtH;
+            lrSource := argument;
         clear(listStuff);
         clear(listNames);
-        for recordItem in argument; members
+        for recordItem in lrSource; members
             item := *recordItem;
             rowItem := new("record");
             for cell in item;
                 if listStuff.listLengtH == 0;    listNames +/ new(*cell.taG);
-                displayCell := copyOf(*cell);
-                listCell(*cell);
-                *rowItem +/ *displayCell;
+                listCell := copyOf(*cell);
+                *rowItem +/ *listCell;
             listStuff +/ *rowItem;
         };
 
@@ -60,15 +64,19 @@ that driver to try another set of columns. For instance, try
     columns Name Composer Work Time Plays;
 
 Work is empty throughout this playlist. Time and Plays stay in their
-columns. For another source of records, the two calls are
+columns. For another source of records, use
 
-    listRecords(mySource);
+    listRecords := mySource;
     show(listExample);
 
 The first record supplies the headings. Use flat data records with the
 same fields in the same order. Supply empty fields for missing values,
-as runDelimit does. Use a nonempty source. Calling listRecords again
-replaces the current table. Field names and counts stay out of the form.
+as runDelimit does. Use a nonempty source. Writing listRecords again replaces
+the current table. Set listFormats first. Editing a cell in the source
+does not refresh the table. Reassign the source to rebuild it.
+The direct call listRecords(mySource); also builds the table without
+changing the source held by listRecords.
+Field names and counts stay out of the form.
 
 FORMATTING A COUNT
 
@@ -80,7 +88,7 @@ In the driver's selection, give the column its zero text.
         Skips zero="-";
 
     listFormats := columns;
-    listRecords(danceSource);
+    listRecords := danceSource;
 
 The same list names the columns to read and carries their display choices.
 An empty cell stays empty. A zero prints as a dash in the marked columns.
@@ -96,17 +104,18 @@ three cases, add this field inside the driver's define:
         two Name="Zero" Plays=0 Skips="0";
         three Name="Nonzero" Plays=12 Skips="3";
 
-Call listRecords(testRows) in place of listRecords(danceSource). The
-second row should have two dashes. The other two show blanks and 12, 3.
+Replace the driver's listRecords(danceSource); with listRecords := testRows;
+The second row should have two dashes. The other two show blanks and 12, 3.
 
 HOW IT WORKS
 
 down="*" repeats the row for each record. Inside that row, pour:=each
 names its record. across="*" gives each cell a share of the width.
-listCell formats the display copy before the pour. The queryable source
-keeps its original values. The header uses the same layout and displays
-the names. Long text may
-be clipped. Only rows that fit are visible. Scrolling is still pending.
+Writing a copy to listCell wakes its own action before the row takes
+the cell. A marked zero gets a fresh display field with the same name.
+The queryable source keeps its original values. The header uses the same
+layout and displays the names. Long text may be clipped. Only rows that
+fit are visible. Scrolling is still pending.
 
 FOR THE NEXT PASS
 
