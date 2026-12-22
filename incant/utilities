@@ -105,7 +105,7 @@ define
         is built earlier, when the field is resolved (pourPlan). The member
         should name its height (or width); it may have members of its own.
     ***************************************************************************/
-    fillDownAcross newRoad code={
+    fillDownAcross code={
         pValue = argument[tARGET];
         direct = argument[dIRECTion];
         memberCount=0;
@@ -192,7 +192,7 @@ define
         };
     // pourRepeat argument is the registry: one row a member, made from the template psTpl (pourRows) and told its member before it joins the field
     pourRepeat code={
-        for grup in argument; members
+        for members grup in argument;
             psMember := *grup;
             psRow := layInstance(*psTpl);
             pourMark(*psRow);
@@ -293,7 +293,7 @@ define
     pourAddrWalk code={
         pawHas = argument.hasMemberS;
         if pawHas == 0;     return;
-        for grup in argument; members
+        for members grup in argument;
             pawP = 0;
             pawL = *grup.listLengtH;
             if pawL > 0;
@@ -313,7 +313,7 @@ define
     pourNestWalk code={
         pnwHas = argument.hasMemberS;
         if pnwHas == 0;     return;
-        for grup in argument; members
+        for members grup in argument;
             paSrc = string $psRn$;
             paWhy = "a pour inside a poured row";
             paRecHas = 0;
@@ -322,7 +322,7 @@ define
         };
     // holdsEach 1 when an attribute of the field, or of a style it names, holds each (fill:=each), read before resolveLook re-points it; pourCellTag clears paHolds first
     pourHoldsEach code={
-        for grup in argument; attributes
+        for attributes grup in argument;
             pheHeld = *grup.isGrouP;
             if pheHeld == 1;
                 pheTo = string $**grup.taG$;
@@ -345,7 +345,7 @@ define
     // qualifiedInsert paText is exactly "{aRegistry.each}" for a registry that exists: paQual 1 and paSrc its name
     pourQualified code={
         paQual = 0;
-        for grup in registries; members
+        for members grup in registries;
             if paQual == 0;
                 pqN = string $*grup.taG$;
                 pqT = string $"{" pqN ".each}"$;
@@ -516,7 +516,7 @@ define
         a row a member. "*" with no pour fills the room, so it waits until
         there is a room (fillDownAcross).
     ***************************************************************************/
-    pourPlan newRoad code={
+    pourPlan code={
         ppDir = "none";
         ppN = 0;
         if argument["across"];  ppDir = "across";
@@ -543,12 +543,12 @@ define
     // pourCounted the field's members, ppTimes times over
     pourCounted code={
         pcdHad = 0;
-        for grup in argument; members
+        for members grup in argument;
             pcdHad += 1;
         while ppTimes > 1;
             ppTimes -= 1;
             pcdSeen = 0;
-            for grup in argument; members
+            for members grup in argument;
                 if pcdSeen < pcdHad;    argument +/ layInstance(*grup);
                 pcdSeen += 1;
         };
@@ -562,7 +562,7 @@ define
         if argument["pourReadOnly"];    paNest = 1;
         prsRows = *psReg.hasMemberS;
         prsHad = 0;
-        for grup in argument; members
+        for members grup in argument;
             if prsHad == 0;     psTpl := *grup;
             prsHad += 1;
         if prsHad > 1;      print argument.taG "can only have one member when" ppDir "=*":;
@@ -581,7 +581,7 @@ define
         if prsRows > 0;     pourDerive(*psReg);
         };
     pourDerive code={
-        for grup in argument; members
+        for members grup in argument;
             pdM := *grup;
             pourRowBuild();
         };
@@ -778,7 +778,7 @@ define
     fhOpen = 0;
     fhN = 0;
     fhWant = 0;
-    fitHeight newRoad code={
+    fitHeight code={
         fhIs = 0;
         if argument["height"];
             fhT = string $argument["height"]$;
@@ -814,7 +814,7 @@ define
         fhWant = fhWant + fhM2;
         };
     fitPoured code={
-        for grup in argument; members
+        for members grup in argument;
             fqIs = 0;
             fqL = *grup.listLengtH;
             if fqL > 0;
@@ -827,7 +827,7 @@ define
                     *grup :% *fqNeed;
         };
     fitAdd code={
-        for grup in argument; members
+        for members grup in argument;
             faHid = *grup.isHiddeN;
             if faHid == 0;
                 fhN += 1;
@@ -864,7 +864,7 @@ define
         so it takes the text colour in effect. A fill still holding each is in
         the template of a refused pour, and is left as written.
     ***************************************************************************/
-    pourContrast newRoad code={
+    pourContrast code={
         pcHas = 0;
         if argument.listLengtH;
             if argument["color"];   pcHas = 1;
@@ -933,7 +933,7 @@ define
          layout does not stop. noRoom is written on the laid-out copy only, so
          every run decides it afresh.
     ***************************************************************************/
-    frameMembers newRoad code={
+    frameMembers code={
         =:argument across down overlay width height x y;
         // oneDirection a field names down or across, never both (G3 item 1, Tony 2026-11-21): refused by name, its members are not laid out. A grid is a row level: down on the field, across on the one row it holds, the height on the row
         fmBoth = 0;
@@ -1111,7 +1111,7 @@ define
         that field tells its listeners, so a listener that calls redrawForm
         swaps the form shown in the field (G2 stroke 2).
     ***************************************************************************/
-    placeForm newRoad code={
+    placeForm code={
         pfHost := argument;
         pfRef := *pfHost["form"];
         // heldThroughAField the reference may name a field of its own that holds the form (shown := aForm); writing that field swaps the form (G2 stroke 2)
@@ -1140,7 +1140,7 @@ define
         if *pfLaid.listLengtH;      pfGot = 1;
         if pfGot == 1;              argument +/ *pfLaid;
         };
-    frameWhole newRoad code={
+    frameWhole code={
         =:argument x y width height;
         fwOk = 1;
         if x.datA == 0;         fwOk = 0;
@@ -1168,7 +1168,7 @@ define
         Refuses by name and returns nothing: a request with no form; a frame
         that lacks any of x y width height (frameWhole).
     ***************************************************************************/
-    setFrame newRoad code={
+    setFrame code={
         // heldRead placeForm's word that this layout is of a held form: read and cleared FIRST, ahead of every refusal's return below -- left set by a refused layout it made the next plain layout write heldIn from a frame it did not have, and that refused the whole layout (found by formNestT NF-5, SEQ 764)
         sfHeldBy = sfHeldNext;
         sfHeldNext = 0;
@@ -1265,7 +1265,7 @@ define
         defaultLook (IncantForms/Controls/styles) is the second, when the styles
         file is loaded. mergeStyles reads the four fields this writes.
     ***************************************************************************/
-    setLook newRoad code={
+    setLook code={
         slReq := argument;
         // heldOnce placeForm raises lkHeld for the one setFrame it calls: 1 the host's look is a look field, 2 it was picked by name from the host's list (SEQ 723 R4)
         slHeld = lkHeld;
@@ -1294,7 +1294,7 @@ define
         if lkBaseHas == 1;      lkBase := *slBase;
         };
     // firstIsDefault a looks list's first member is its default (R2); its own action, since a local bound inside an if arm holds nothing after it (SEQ 687)
-    lookFirst newRoad code={
+    lookFirst code={
         for grup in argument;
             lfM := *grup.isMembeR;
             if *lfM == 0;       continue;
@@ -1313,7 +1313,7 @@ define
         a name its list lacks gives its own default, the first member, and a
         trace line says so; with no list at all it uses defaultLook silently.
     ***************************************************************************/
-    setLookByName newRoad code={
+    setLookByName code={
         lnReq := argument;
         lnForm := *lnReq["form"];
         lnFName := **lnForm.taG;
@@ -1364,7 +1364,7 @@ define
         Its attributes are re-pointed; nothing under it is walked. rlSays is the
         word the refusal opens with: setFrame's, or drawSpans' for a run.
     ***************************************************************************/
-    resolveLook newRoad code={
+    resolveLook code={
         // placeholders an attribute that holds a placeholder (fill:=pageFill) is re-pointed, on the copy, at what the request's look holds under that name, else at what defaultLook holds; found in neither, it is refused by name and left as written (SEQ 652 R2, R3)
         for attributes grup in argument;
             msHolds = *grup.isGrouP;
@@ -1436,7 +1436,7 @@ define
         definition and the style are never written. A style:= inside a style
         is not followed: styles are composed from styles by merge in a define.
     ***************************************************************************/
-    mergeStyles newRoad code={
+    mergeStyles code={
         // noListNoWalk a field with no list has no style to merge, no placeholder to re-point and no member to visit: leave before the loops, since a for over a field with no list prints an error line for each (firstLight's space printed two on every show; fixit mergeStylesNoList)
         msGo = 0;
         if argument.listLengtH;     msGo = 1;
@@ -1498,7 +1498,7 @@ define
     cpTab;
     cpTabName;
     cpHits = 0;
-    cpBars newRoad code={
+    cpBars code={
         for grup in argument;
             cbM := *grup.isMembeR;
             if *cbM == 0;           continue;
@@ -1520,7 +1520,7 @@ define
             cbTabIs := *cbSel;
             cbName = string $**cbTabIs.taG$;
         cbFound = 0;
-        for grup in argument; members
+        for members grup in argument;
             cbT = string $*grup.taG$;
             if cbFound == 0;
                 if cbName == "none";    cbFound = 1;
@@ -1549,7 +1549,7 @@ define
         cbCard := *cpTab["card"];
         cpWant = string $**cbCard.taG$;
         };
-    cpCards newRoad code={
+    cpCards code={
         for grup in argument;
             ccM := *grup.isMembeR;
             if *ccM == 0;           continue;
@@ -1562,12 +1562,12 @@ define
         };
     cpOne code={
         coHas = 0;
-        for grup in argument; members
+        for members grup in argument;
             coN = string $*grup.taG$;
             if coN == cpWant;   coHas = 1;
         if coHas == 1;      cpHits += 1;
         coFirst = 1;
-        for grup in argument; members
+        for members grup in argument;
             coN = string $*grup.taG$;
             coShow = 0;
             if coHas == 1;
@@ -1594,7 +1594,7 @@ define
         The selected tab is filled with what its selectFill holds (tabs
         stroke 3); every other tab keeps its own fill.
     ***************************************************************************/
-    cardsPick newRoad code={
+    cardsPick code={
         cpWant = string $"none"$;
         cpHits = 0;
         cpBars(argument);
@@ -1710,7 +1710,7 @@ define
     tsLkHit = 0;
     tsLkAt;
     // lookOf the look a field was laid out under: the laidLook of the nearest field at or above the one handed in (setFrame put it on each laid-out copy's top, a held form's too); the climb stops at the top, which holds the drawing context. None found: a form drawn without setFrame
-    tsLookFind newRoad code={
+    tsLookFind code={
         tsLkHit = 0;
         tlAt := argument;
         tlHops = 0;
@@ -1729,7 +1729,7 @@ define
             tlHops += 1;
         };
     tsFind code={
-        for grup in argument; members
+        for members grup in argument;
             if tsHit == 0;
                 tfTag := *grup.taG;
                 if *tfTag == *tsWant;
@@ -1739,7 +1739,7 @@ define
                 if *grup.hasMemberS;    tsFind(*grup);
         };
     // boxWarn its own action because a for loop walks an argument's attributes and not a starred holder's (measured, SEQ 655)
-    tsBoxWarn newRoad code={
+    tsBoxWarn code={
         for attributes grup in argument;
             bwTag := *grup.taG;
             bwHit = 0;
@@ -1783,7 +1783,7 @@ define
         name and is left as written. This replaces T3's "nothing inside it is
         read as a mark".
     ***************************************************************************/
-    typeset newRoad code={
+    typeset code={
         tyTree := tsText(argument);
         clear(tsOut);
         clear(tsRuns);
@@ -2139,7 +2139,7 @@ define
         the star is needed (grup.hasMemberS reads nothing; measured 2026-11-08,
         bar 1, every leaf 0).
     ***************************************************************************/
-    drawWalk newRoad code={
+    drawWalk code={
         dwOpen = argument.isPointeR;
         if dwOpen == 0;     makeDisplay(argument);
         drawFill(argument);
@@ -2160,7 +2160,7 @@ define
         field holds a group, that group's (*argument, one level). A field with
         no text costs a call and draws nothing (drawSpans skips it).
     ***************************************************************************/
-    drawText newRoad code={
+    drawText code={
         textReq.field := argument;
         dtG = argument.isGrouP;
         if dtG == 1;    textReq.source := *argument;
@@ -2243,7 +2243,7 @@ define
         no attribute names a fit yet. Drawn after the fill and before the
         border, so the border sits on the image.
     ***************************************************************************/
-    drawImage newRoad code={
+    drawImage code={
         diSelf := argument;
         if *diSelf["image"];
             imageReq.field := argument;
@@ -2251,17 +2251,17 @@ define
             imageReq.fit = 0;
             displayImage(imageReq);
         };
-    drawFill newRoad code={
+    drawFill code={
         if argument["fill"];    displayFill(argument);
         };
-    drawBorder newRoad code={
+    drawBorder code={
         if argument["border"];          displayBorder(argument);
         or argument["topBorder"];       displayBorder(argument);
         or argument["bottomBorder"];    displayBorder(argument);
         or argument["leftBorder"];      displayBorder(argument);
         or argument["rightBorder"];     displayBorder(argument);
         };
-    drawKids newRoad code={
+    drawKids code={
         for members grup in argument;
             // skipsHiddenAndNoRoom neither an isHidden field nor a noRoom one is drawn, nor anything under it (forms step 6)
             dkSkip = *grup.isHiddeN;
@@ -2276,7 +2276,7 @@ define
                 // outlineOverHeld a selected field that holds a form is outlined again after the held form is drawn, so the outline is over it and not under its fill (Tony, 2026-11-23; spPaint marks the field outlineOver)
                 if *grup.hasMemberS;    drawOver(*grup);
         };
-    drawOver newRoad code={
+    drawOver code={
         if argument["outlineOver"];     drawBorder(argument);
         };
     windowReq path form look;
@@ -2304,7 +2304,7 @@ define
         the definition's field (the mock click) or a field of an earlier copy
         (a click from a point), and neither is in this copy.
     ***************************************************************************/
-    selectionPick newRoad code={
+    selectionPick code={
         spHit = 0;
         spN = selections.listLengtH;
         spHas = 0;
@@ -2380,7 +2380,7 @@ define
         The definition is never written: every layout starts from the box's
         own text.
     ***************************************************************************/
-    describePick newRoad code={
+    describePick code={
         if spHit == 0;      return;
         dpHit = 0;
         dpFind(argument);
@@ -2414,7 +2414,7 @@ define
         cout "=== describe" dpBoxName "shows the description of" dpName "===":;
         };
     dpFind code={
-        for grup in argument; members
+        for members grup in argument;
             if dpHit == 0;
                 dfL = *grup.listLengtH;
                 dfHas = 0;
@@ -2442,7 +2442,7 @@ define
             spRowHit = 1;
         };
     spRowFind code={
-        for grup in argument; members
+        for members grup in argument;
             if spRowHit == 0;   spRowTry(*grup);
             srfHolds = 0;
             srfL = *grup.listLengtH;
@@ -2457,7 +2457,7 @@ define
     spSeen = 0;
     spAsked;
     spFind code={
-        for grup in argument; members
+        for members grup in argument;
             sfHolds = 0;
             sfAtIt = 0;
             sfL = *grup.listLengtH;
@@ -2638,7 +2638,7 @@ define
         };
     // selectableAttr an attribute holding an action, as clickFire finds one; its own loop, since a for inside an if arm is not written anywhere here
     selectableAttr code={
-        for grup in argument; attributes
+        for attributes grup in argument;
             saHeld = *grup.isGrouP;
             saActs = 0;
             if saHeld == 1;
@@ -2800,7 +2800,7 @@ define
         if *pesAt["pourSource"];    peEachIn = string $*pesAt["pourSource"]$;
         };
     // popupEachOn a popup's laid-out copy is told the poured member it was opened on: its top carries each, as a poured row does, so the popup form's own text may say {each.taG}, {each} and {aRegistry.each} (popups stroke 5). ONE argument, the copy's top, at every layout (setFrame); found by NAME in the row's source, so a member deleted meanwhile leaves the popup with no each
-    popupEachOn newRoad code={
+    popupEachOn code={
         peoN = popupTargets.listLengtH;
         if peoN == 0;       return;
         peoHas = 0;
@@ -3161,7 +3161,7 @@ define
     // entryByName the entry named pefName among a registry's members, by walking them: a subscript's truth cannot tell an entry holding 0, or nothing, from no entry (F-168)
     pourEntryFind code={
         pefHit = 0;
-        for grup in argument; members
+        for members grup in argument;
             if pefHit == 0;
                 pefT = string $*grup.taG$;
                 if pefT == pefName;
@@ -3172,7 +3172,7 @@ define
     pefRec;
     pourRecordFind code={
         pefHit = 0;
-        for grup in argument; members
+        for members grup in argument;
             if pefHit == 0;
                 if *grup is *pefRec;
                     pefAt := *grup;
@@ -3392,7 +3392,7 @@ define
         this with no frame (G3 item 2). It keeps nothing: the caller holds the
         returned copy if it wants it. A refused setFrame draws nothing.
     ***************************************************************************/
-    redrawForm newRoad code={
+    redrawForm code={
         rdReq := argument;
         rdLaid := setFrame(argument);
         rdGot = 0;
@@ -3410,7 +3410,7 @@ define
         return *rdLaid;
         };
     // rootedPath showPath's location derives from environment.root (incant/setup; SEQ 724 R4): its path is relative to root, and with root "." the relative path is the location
-    showPathRoot newRoad code={
+    showPathRoot code={
         spRel = string $showPath["path"]$;
         spR := environment["root"];
         spRoot = string $*spR$;
@@ -3434,7 +3434,7 @@ define
         the PDF is written either way. It says which: opened, viewer off, or
         could not open.
     ***************************************************************************/
-    showForm newRoad code={
+    showForm code={
         // rootAtShow showPath derives from environment.root when a form is shown, not at utilities' foot (SEQ 726 R1)
         showPathRoot();
         shForm := argument;
@@ -3500,7 +3500,7 @@ define
             cout "=== click" ckFn ckNm "fired its own action ===":;
             ckFired = 1;
             argument(*ckHand);
-        for grup in argument; attributes
+        for attributes grup in argument;
             ckHeld = *grup.isGrouP;
             ckActs = 0;
             if ckHeld == 1;
@@ -3681,9 +3681,7 @@ define
     ***************************************************************************/
     ranClean = 0;
     runPushed code={
-        pushInputField(argument);
-        StatemenT();
-        popInputField();
+        StatemenT(argument);
         };
     /***************************************************************************
         THE = LEFT OFF (Tony's ruling 2 of 2026-12-09; SEQ 870). To kant
@@ -3743,7 +3741,7 @@ define
             if rnQuote == 1;    rnHint = string $argument.taG _ "-- it has no value; its text became a member. Did you mean" _ argument.taG _ "= '" rnsT "';?"$;
             cerr rnHint:;
         };
-    rnSlipWalk newRoad code={
+    rnSlipWalk code={
         rnTree := rnBox(argument);
         rnAt = 0;
         rnNm = "";
@@ -3981,17 +3979,22 @@ define
         };
     ;
 
-/*  utilitiesIncludesParser  INTERIM, ruled 2026-09-17 -- so parser and generateParse resolve
-    wherever a first-use install fires, without moving definitions while the shape settles  */
-include(parser);
-
 /*  utilitiesIncludesForms  the form attributes and the drawing fields (Topics/forms, registry FORMs) come with utilities,
     so every form has them (Tony, 2026-11-12). The register line puts the current registry back: files that define
     straight after include(utilities) rely on it being Utilities  */
 include(forms);
 register(Utilities);
-/*  needsKantGrammar  utilities carries newRoad-marked bodies (full monty step 3), and a marked body is read on kantGrammar wherever utilities draws, under show or not; kantGrammar guards itself, so a file that includes it again loads nothing  */
+/*  needsKantGrammar  every action of utilities is read on kantGrammar (the say below; before 2026-12-22, a mark on each of 33), wherever utilities draws, under show or not; kantGrammar guards itself, so a file that includes it again loads nothing  */
 include(kantGrammar);
+register(Utilities);
+/*  saysNewRoadOnce  every action utilities holds here is read on kantGrammar: one line, in place of a mark on each (Tony's ruling (a), 2026-12-22). After the include, so
+    kantGrammar is loaded whoever included it first; an action a later file defines in Utilities is not touched  */
+kgSayRoad(Utilities);
+/*  parserAfterTheSay  the parser incantation's four actions (parser, generateParse, walkRules, compileRules) land in Utilities and stay on the
+    road they were on: they are included after the say, so it does not mark them (parser, marked, is refused under jitter; termCountT)  */
+/*  utilitiesIncludesParser  INTERIM, ruled 2026-09-17 -- so parser and generateParse resolve
+    wherever a first-use install fires, without moving definitions while the shape settles  */
+include(parser);
 register(Utilities);
 /*  needsKantJitter  full monty step 4 (Tony, 2026-12-03): with pROPERTIEs' kantJit on, a marked body is compiled by the kant jitter when it is first read (processCode's jitDoor), so the jitter comes with utilities; off, nothing is loaded. kantJitter guards itself  */
 if kantJit == 1;    include(kantJitter);

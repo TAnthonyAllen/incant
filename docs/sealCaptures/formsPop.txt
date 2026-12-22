@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2459424 bytes  Dec 21 16:30
+  bin   2459664 bytes  Dec 22 10:18
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -828,7 +828,7 @@
   ok    viewerT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    windowLoopT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed = [0 same same]
   ok    the three reach what firstLight does not (anti-vacuity, each more than 0): showT a form with its own path, a form naming look:= / viewerT viewer off, a path that is not the output path / windowLoopT a window made and not shown, a form not written window sent to its PDF = [ownPath look viewerOff notOutput notShown notWindow]
-  ok    utilities marks exactly the thirty-three (thirty-two a show reaches, and rnSlipWalk): newRoad bodies named = [33 cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook rnSlipWalk selectionPick setFrame setLook setLookByName showForm showPathRoot tsBoxWarn tsLookFind typeset ]
+  ok    utilities writes no mark on an action and says newRoad once (marks written / kgSayRoad(Utilities) lines / for lines in the old filter spelling) = [0 1 0]
 -- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT and seven old-road twins; tester's shape; a show done twice; the refusals; six fixtures armed).
   ok    montyNewT (group 7b) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = [0 1 0 / 1 1 1 1 1 2]
   ok    montyNewT (group 7b) the PDF is the one group 1's rows read = [same]
@@ -866,7 +866,7 @@
   ok    the twin is montyShow7cT with the unmark action and its call added, nothing else (lines of the live part that differ) / the unmark is called before the first show = [14 / before]
   ok    the armed captures, group 7c's bodies in them (new-road calls: showFinish showNow): showT / viewerT / windowLoopT / showPathsT / ibStashT / searchOnceT / cheatShow / stashT / envT / montyShowRefuseT = [0 5 / 0 3 / 0 3 / 0 3 / 1 0 / 1 0 / 1 0 / 1 0 / 2 2 / 1 2]
   ok    showFinish and showNow hold no for loop, and each holds its one call through a holder, spelled with the star (loops / star calls: showFinish, showNow) / incant/showFinish is the one line that calls showFinish, show's one line the one that calls showNow = [0 1 / 0 1 / 1 1]
-  ok    kantGrammar's foot marks exactly the eight, by name / incant/setup writes no mark itself (newRoad on a definition there) = [8 show showAddRegs showCheckFiles showFinish showLoadFiles showNow showSearch showStage / 0]
+  ok    kantGrammar says newRoad once for pROPERTIEs (its say lines / lines that mark one entry) / incant/setup writes no mark itself = [1 0 / 0]
 -- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches).
   ok    montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read = [0 1 0 / 15 16 2 / same]
   ok    montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's = [15 16 2 / same]

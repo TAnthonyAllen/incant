@@ -863,6 +863,16 @@ define
                     argument :. isActioN;
                     argument +< *kgBlk;
         };
+    kgSayRoad code={
+        // kgSayRoad one line says newRoad for a registry: every action it holds now that carries code and is not built yet takes the mark, so its body is read on this grammar when it is first called.
+        // A built body stays on the road it was built on (the warm-up's own, a bootstrap show), and an action defined there later is not touched (Tony's ruling (a), 2026-12-22)
+        for kgS in argument;
+            kgSC := *kgS =< "CodE";
+            if kgSC.isGrouP == 1;
+                kgSB := *kgS =< "BlocK";
+                if kgSB.isGrouP == 0;
+                    *kgS +% new("newRoad");
+        };
     kgBindAll code={
         kgBindAction(makeInstruct);
         kgBindAction(makePrint);
@@ -871,6 +881,7 @@ define
         };
     ;
 kgBindAll();
+kgSayRoad(pROPERTIEs);
 /*  passTwo  kantGrammar on its own grammar, step 4 (Tony's rulings of 2026-12-14 09:52): with pROPERTIEs' kgPassTwo on, incant/kantPassTwo reads this file's
     23 action bodies again, on kantGrammar, and puts each chain in the warm-up's place. Here, after the warm-up, no kantGrammar body is running. Off, as
     shipped, nothing is read. On with the file missing, the include ends the run by name (getFile: could not open file, exit 2), as any include of a
@@ -884,14 +895,7 @@ loadedFiles +% new("kantGrammar");
     here, once kantGrammar is loaded, with no action call (a call at a foot primes lastREF). A body already built stays on the road it was built
     on: in `Start(); show(form);` show, showCheckFiles and showLoadFiles are built before this file loads and stay old road for that process.
     Scaffolding: these lines leave in the marks' sweep.  */
-pROPERTIEs["show"] +% new("newRoad");
-pROPERTIEs["showSearch"] +% new("newRoad");
-pROPERTIEs["showStage"] +% new("newRoad");
-pROPERTIEs["showAddRegs"] +% new("newRoad");
-pROPERTIEs["showCheckFiles"] +% new("newRoad");
-pROPERTIEs["showLoadFiles"] +% new("newRoad");
-pROPERTIEs["showFinish"] +% new("newRoad");
-pROPERTIEs["showNow"] +% new("newRoad");
+/*  the say is made above, straight after the warm-up, where Utilities is the current registry and kgSayRoad is found  */
 bail();
 
 /***************************************************************************
