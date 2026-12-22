@@ -1,0 +1,70 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(PlusBeforeCursor);
+define
+    pcSongs
+        pcA=1;
+        pcB=2;
+        pcC=3;
+    song;
+    pcV;
+    pcSeen;
+    pcSetup code={ iterate song on pcSongs; };
+    pcStep code={ ++song; };
+    pcWalk code={
+        while ++song;
+            pcSeen = pcSeen + 1;
+        };
+    ;
+cerr "ANCHOR plusBeforeCursor -- a ++ compiled while its field is a count (or nothing) goes on adding after the field becomes a cursor":;
+fixPlusBeforeCursorHere = 0;
+jitter;
+song = 5;
+pcStep();
+print "B1 a count stepped once =" song:;
+pcSetup();
+pcStep();
+pcV = *song;
+print "B2 the same action steps a cursor =" pcV:;
+pcStep();
+pcV = *song;
+print "B3 and again =" pcV:;
+cerr "PIN the lines above (today): B1 = 6, B2 = pcV, B3 = pcV (nothing: the tag echoes; the compiled ++ added to a count). Want, as it reads without jitter: 6, 1, 2":;
+pcSeen = 0;
+pcSetup();
+pcWalk();
+print "A1 a walk compiled after its iterate ran, rounds =" pcSeen:;
+cerr "PIN the line above (today and wanted): A1 = 3":;
+cerr "SENTINEL plusBeforeCursor reached the foot":;
+stop();
+
+ALARM: 5
+LANE:  jit
+BLAST: DISJOINT
+OWNER: Clod     (filed on Clay's GO 2 of 2026-12-22, Tony's day order; from Clod's bar turn of 2026-12-21 afternoon)
+SEVERITY: wrong -- a quiet wrong answer, and in its other face a loop that never ends.
+
+plusBeforeCursor -- under jitter; an old-road action is compiled at its first call, and opPlusPlus decides THEN, once,
+whether a ++ is the cursor's step or an add on a count: it asks whether the field is flagged a cursor at that moment
+(or was handed over as one in this same build). A field that is a count, or nothing, at the first call and a cursor
+later keeps its add for good.
+MEASURED 2026-12-22, two faces:
+  THE QUIET FACE (above): pcStep is first called on a count (5 -> 6, right), then iterate makes song a cursor in another
+  action; the same compiled pcStep now adds to a count nobody reads and the cursor does not move: B2 and B3 read nothing.
+  Without jitter; they read 1 and 2.
+  THE FACE THAT NEVER ENDS (not run above, it would take the alarm): call pcWalk BEFORE any iterate has run. Interpreted,
+  ++song refuses once by name (song has no value to bump) and the while ends. Under jitter; the ++ is built as an add,
+  the test is never false, and the run was killed at its alarm with 93 MB of blank lines printed by the body.
+  The stale decision is always "this is a count", never "this is a cursor": the compiled step calls opPlusPlus back at
+  run time and reads everything again.
+The -- twin (opMinusMinus) is built the same way; not run.
+The kant jitter (kantJit = 1, a newRoad body) walks the same three lines right: measured, 1 2 3.
+
+NEXT: BEST GUESS -- Clod's cure, ordered as a try-and-buy (GO 2): a ++ or -- is a native add only when THIS BODY proves
+  a count (a local it assigned a number); any other ++ on a field is the call that decides at run time. Slower by one
+  call, never wrong. Promoted to REMEDY when it is built with its site and these lines read 6, 1, 2, 3.
+  Taken: B1 = 6, B2 = 1, B3 = 2, A1 = 3. Not taken (today): the PIN lines.

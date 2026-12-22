@@ -3031,7 +3031,7 @@ direction the campaign might take, it is a state the machinery must report as a 
 >
 > ⚠⚠ **EVERY SCRIPT THE CHECKLIST RUNS IS EXECUTABLE IN GIT, CHECKED WITH ONE COMMAND (Tony, standing, SEQ 285
 > R6, 2026-10-03):** `git ls-files -s genLadder/pop.sh jitLadder/ladder.sh genLadder/decodePop.sh genLadder/ddPop.sh
-> genLadder/printPop.sh genLadder/fixitNag.sh genLadder/dirCheck.sh genLadder/formsPop.sh | grep -v '^100755'` must print nothing. Any that print get
+> genLadder/printPop.sh genLadder/fixitNag.sh genLadder/dirCheck.sh genLadder/formsPop.sh genLadder/seal.sh | grep -v '^100755'` must print nothing. Any that print get
 > `git update-index --chmod=+x` and are named in the seal. **Why it kept recurring:** no commit ever stripped a bit.
 > jitLadder, printPop and decodePop were CREATED 100644 and stayed that way, so the bit lived only on disk, and any
 > write git makes (checkout, bisect, clone) lays the file down non-executable. The 2026-09-23 in-place bisect rewrote
@@ -3099,6 +3099,20 @@ direction the campaign might take, it is a state the machinery must report as a 
 > fails a seal; the next session on that topic opens with the trim (`Topics/cleanup`, Plan 1). Clod never raises a budget.
 > **The budget is an objective, not a hard rule (Tony, 2026-11-11, SEQ 625 R1): trim only what is honestly stale, never
 > force a file under its number.**
+>
+> ⚠⚠ **A STROKE SEAL IS LIGHT; THE WRITING HAPPENS ONCE, AT THE SHUTDOWN SEAL (Tony's yes to Clay's proposal, 2026-12-22
+> 08:51, GO 1; a try, changed as it goes).** A STROKE seal is the merge, the fleet, and ONE line on the shared page under
+> "Last seal" (what was bought, the counts if they moved); its full text is the merge commit's message. The digest in the
+> topic file, the folds, the budgets, the numbers table and `dirCheck.sh` happen at the SHUTDOWN seal, once, for every
+> stroke since the last one.
+> **THE FLEET RUNS IN THE BACKGROUND: `genLadder/seal.sh buy <branch> <messageFile>`**, in a clone of its own outside
+> Dropbox (`~/Library/Caches/incantSeal`) with its own binary, so it never touches `~/bin/incant` or the working tree. It
+> merges, builds, runs the checklist, compares each instrument with its capture, and pushes ONLY if everything reads as
+> banked; it ends in one `VERDICT` line and leaves the diffs in the clone's `out/` if not. `seal.sh check` is the same
+> with no merge. **"As banked" is the captures in the MERGED tree, so a stroke that moves a number re-banks it ON ITS
+> BRANCH**: `docs/sealCaptures/counts.txt` (one line per instrument, compared exactly), `pop.fails.txt`, `formsPop.txt`
+> and the rest. It does not retok: it stops when the merge's sources differ from the branch's (trunk moved under the
+> branch), and that buy is sealed by hand. While a buy runs, nothing is committed on trunk in the main tree.
 >
 > ⚠⚠ **AND TWO HYGIENE-TIER INSTRUMENTS THAT ARE NOT ON THAT CHECKLIST AND MUST NOT BE —
 > `genLadder/alphaLint.sh` AND `genLadder/codeOnly.py`.** Standing instruments as of
