@@ -52,5 +52,14 @@ The switch really is 0 now, and printing it says so. Nobody looks at it again. P
 word `result`, the empty answer's name. Two ways that work: `clear(matching);` before the `=`, or hold the answer instead of
 copying it, `hits := runQuery(emptyRequest);`, and read `*hits.listLengtH`.
 
+**6. A decimal takes the E of the next word.** SEEN 2026-12-22, not ruled, not cured.
+
+    arrow X=10.5 EndPatH;       the attribute arrives named ndPatH
+    arrow X=10 EndPatH;         fine
+    arrow X=10.5 HomE;          fine
+
+The number reads the E as an exponent's, across the blank, and says nothing. Until it is cured, do not write a decimal
+straight before a word that starts with E: put another attribute between them.
+
 **When an answer looks odd, ask these three.** Did the line end with a sign? Is this number a real value, or a field's own
 name or the length of a word? Was the thing I set read before I set it?
