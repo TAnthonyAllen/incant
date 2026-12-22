@@ -1,0 +1,43 @@
+Start();
+include(unitTests);
+include(generate);
+include(utilities);
+search reset stack Grokking;
+search Generating UnitTests Utilities list;
+register(JitFallOffT);
+define
+    foIn;
+    foOutA;
+    foOutB;
+    foA code={
+        foIn = foIn + 1;
+        };
+    foB code={
+        foIn = foIn + 1;
+        return foIn;
+        };
+    ;
+foIn = 5;
+testing(foB);
+foIn = 5;
+testing(foA);
+foIn = 5;
+jitRefire();
+foIn = 5;
+foOutA = foA();
+print "A interpreted value =" foOutA:;
+foIn = 5;
+foOutB = foB();
+print "B interpreted value =" foOutB:;
+cerr "JITFALLOFF SENTINEL":;
+stop();
+
+jitFallOffT -- the old jit's harness and the interpreter agree on an action with no return: nothing.
+
+foA ends without a return. Interpreted it hands back nothing (action-truth R1, Tony 2026-11-19), so the print shows
+foOutA's own tag. testing(foA) used to print "jitRunAction result = 6", its last statement's value; it now prints
+"result = nothing", and so does a refire. foB is the sibling that returns on purpose: its line still carries the number 6,
+so "nothing" cannot be what the harness says of everything.
+
+Retired into this fixture by mapping: incant/fixits/oldJitFallOffZero (its one pin, jitted result = interpreted value).
+Control: on the binary before the cure the first row reads 6 and the refire reads 6.

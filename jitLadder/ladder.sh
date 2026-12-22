@@ -967,6 +967,19 @@ if [ "$jvd" = "0" ]; then echo "  ok    JV degrade count 0"; green=$((green+1))
 else echo "  FAIL  JV degrade count = '$jvd', want 0"; fail=1; fi
 
 echo ""
+echo "-- JVn AN ACTION WITH NO RETURN HANDS BACK NOTHING FROM THE HARNESS TOO."
+#  fallOffNothing (fixit oldJitFallOffZero, cured 2026-12-22, Clay's GO 3): testing() and jitRefire() print "result = nothing"
+#  for a body that ran off its end, as the interpreter and jitter; hand back nothing (action-truth R1, 2026-11-19). Before the
+#  cure the line carried the last statement's value: 6 6 6 here. The first reading is foB, which RETURNS 6 on purpose: the
+#  non-nothing sibling, so "nothing" cannot be what the harness says of every action. The interpreted pair is the oracle.
+$B "$(ip jitFallOffT)" > "$T/jfo" 2>&1
+check "JVn runs" 0 $?
+sentinel "JVn sentinel (no truncation)" "$T/jfo" "JITFALLOFF SENTINEL"
+jfo="$(sed -n 's/^=== jit[A-Za-z]* result = \(.*\) ===$/\1/p' "$T/jfo" | tr '\n' ' ' | xargs) / $(sed -n 's/^[AB] interpreted value = //p' "$T/jfo" | tr '\n' ' ' | xargs)"
+if [ "$jfo" = "6 nothing nothing / foOutA 6" ]; then echo "  ok    JVn returns 6, falls off, refired: harness says [6 nothing nothing]; interpreted [nothing (its tag), 6]"; green=$((green+1))
+else echo "  FAIL  JVn got [$jfo] want [6 nothing nothing / foOutA 6]"; fail=1; fi
+
+echo ""
 echo "-- JC CONVERGENCE. THE JITTED WALK MATCHES THE ORACLE AT EVERY DEPTH."
 #  ⚠ THE ONE CONSTRUCT NO OTHER RUNG TOUCHES: RECURSION OVER A SHARED ITERATOR
 #  LOCAL. Every rung above passes per-activation state through SCALARS, and a
@@ -1788,7 +1801,7 @@ for _mf in "$T"/.missingFixture.*; do
     echo "  FAIL  fixture MISSING: ${_mf##*.missingFixture.} -- every row that ran it measured nothing"; fail=1
 done
 rm -f "$JITCAPLOG"
-if [ $fail = 0 ]; then echo "jitLADDER PASSED (rungs: J1 J2 J3 J4 J5 J6 J7 JE JF JP JPd JU JA JI JPv JV JC JS JRt JXT JE2 JXN JXD-1 JXD-2 JXD-3 JXD-4 JXD-5 JD JN JGC + J-R THE PROOF + SLOT: JM1 JM2)"
+if [ $fail = 0 ]; then echo "jitLADDER PASSED (rungs: J1 J2 J3 J4 J5 J6 J7 JE JF JP JPd JU JA JI JPv JV JVn JC JS JRt JXT JE2 JXN JXD-1 JXD-2 JXD-3 JXD-4 JXD-5 JD JN JGC + J-R THE PROOF + SLOT: JM1 JM2)"
 else echo "jitLADDER FAILED"; fi
 rm -rf "$T"
 exit $fail

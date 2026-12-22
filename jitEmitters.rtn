@@ -4438,7 +4438,7 @@ GroupRules  ruler = groupRules;
     GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
     int r = gJitLastFn(jitBodyField(gJitLastAction));
     entRef->gGroup = entGroup; entRef->flags.data = entData;
-    printf("=== jitRefire result = %d ===\n", r); fflush(stdout);
+    jitSayResult((char*)"jitRefire", r);
     %-
     return trueResult;
 }
@@ -4739,6 +4739,18 @@ extern void jitRestoreFrameRT(GroupItem field)
 
     // behaviourNeutralSplit  what it owns either side of jitBuildFunction, and why nothing here may change order
 *******************************************************************************/
+/*  jitSayResult -- the harness's result line, as testing() and jitRefire() print it. A body that ran off its end hands back
+    nothing, as it does interpreted and under jitter; (action-truth R1), and the line says so: the i32 in hand is only its last
+    statement's value (fixit oldJitFallOffZero, cured 2026-12-22). A compile-only run and a refused body print the number as before.  */
+extern void jitSayResult(String who,int value)
+{
+    -%
+    if ( !gJitCompileOnly && gJitRetEnding == 1 ) printf("=== %s result = nothing ===\n", who);
+    else                 printf("=== %s result = %d ===\n", who, value);
+    fflush(stdout);
+    %-
+}
+
 extern int jitRunAction(GroupItem action)
 {
     -%
@@ -4753,7 +4765,7 @@ extern int jitRunAction(GroupItem action)
         GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
         int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
         entRef->gGroup = entGroup; entRef->flags.data = entData;
-        printf("=== jitRunAction result = %d ===\n", r);
+        jitSayResult((char*)"jitRunAction", r);
         printf("=== jitDegrade count = %d ===\n", gJitDegradeCount);
         printf("=== jitCompile count = %d ===\n", gJitCompileCount);
         printf("=== jitSlot count = %d ===\n", gJitSlotCount);
@@ -5018,7 +5030,7 @@ extern int jitRunAction(GroupItem action)
     GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
     int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
     entRef->gGroup = entGroup; entRef->flags.data = entData;
-    printf("=== jitRunAction result = %d ===\n", r); fflush(stdout);
+    jitSayResult((char*)"jitRunAction", r);
     //  Reported UNCONDITIONALLY and with its value, so a rung can assert it.
     //  A presence-with-value line cannot pass by being deleted, which an
     //  absence check on the degrade message could.

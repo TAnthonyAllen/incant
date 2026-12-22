@@ -8478,7 +8478,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
 	int r = gJitLastFn(jitBodyField(gJitLastAction));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
-	printf("=== jitRefire result = %d ===\n", r); fflush(stdout);
+	jitSayResult((char*)"jitRefire", r);
 	
 	return ruler->trueResult;
 }
@@ -8554,15 +8554,6 @@ extern "C" GroupItem *jitRuleOperator(GroupItem *op, GroupItem *target, GroupIte
 	
 }
 
-/*******************************************************************************
-    jitRunAction -- THE GENERIC COMPILE DRIVER. It owns the engine, the
-    LLVMContext and the Module; jitBuildFunction owns each function in them.
-
-    ⚠ THE S1 SPLIT IS BEHAVIOUR-NEUTRAL, so its POP is "every baseline
-    byte-identical" and ANYTHING THAT MOVES IS A DEFECT, not an improvement.
-
-    // behaviourNeutralSplit  what it owns either side of jitBuildFunction, and why nothing here may change order
-*******************************************************************************/
 extern "C" int jitRunAction(GroupItem *action)
 {
 	
@@ -8577,7 +8568,7 @@ extern "C" int jitRunAction(GroupItem *action)
 	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
 	int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
-	printf("=== jitRunAction result = %d ===\n", r);
+	jitSayResult((char*)"jitRunAction", r);
 	printf("=== jitDegrade count = %d ===\n", gJitDegradeCount);
 	printf("=== jitCompile count = %d ===\n", gJitCompileCount);
 	printf("=== jitSlot count = %d ===\n", gJitSlotCount);
@@ -8842,7 +8833,7 @@ extern "C" int jitRunAction(GroupItem *action)
 	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
 	int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
-	printf("=== jitRunAction result = %d ===\n", r); fflush(stdout);
+	jitSayResult((char*)"jitRunAction", r);
 	//  Reported UNCONDITIONALLY and with its value, so a rung can assert it.
 	//  A presence-with-value line cannot pass by being deleted, which an
 	//  absence check on the degrade message could.
@@ -8939,6 +8930,27 @@ extern "C" void jitSaveFrameRT(GroupItem *field)
 	is unconditional and pairs with jitRestoreFrameRT's pop.   jitContext.gChan  */
 	::jitChanPushRT();
 	::saveLocalFields(field);
+}
+
+/*******************************************************************************
+    jitRunAction -- THE GENERIC COMPILE DRIVER. It owns the engine, the
+    LLVMContext and the Module; jitBuildFunction owns each function in them.
+
+    ⚠ THE S1 SPLIT IS BEHAVIOUR-NEUTRAL, so its POP is "every baseline
+    byte-identical" and ANYTHING THAT MOVES IS A DEFECT, not an improvement.
+
+    // behaviourNeutralSplit  what it owns either side of jitBuildFunction, and why nothing here may change order
+*******************************************************************************/
+/*  jitSayResult -- the harness's result line, as testing() and jitRefire() print it. A body that ran off its end hands back
+    nothing, as it does interpreted and under jitter; (action-truth R1), and the line says so: the i32 in hand is only its last
+    statement's value (fixit oldJitFallOffZero, cured 2026-12-22). A compile-only run and a refused body print the number as before.  */
+extern "C" void jitSayResult(char *who, int value)
+{
+	
+	if ( !gJitCompileOnly && gJitRetEnding == 1 ) printf("=== %s result = nothing ===\n", who);
+	else                 printf("=== %s result = %d ===\n", who, value);
+	fflush(stdout);
+	
 }
 
 /*******************************************************************************
