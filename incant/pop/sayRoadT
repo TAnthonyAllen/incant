@@ -1,0 +1,61 @@
+Start();
+include(utilities);
+registry(SayRoad);
+search SayRoad Utilities;
+define
+    srList one two three;
+    srSeen=0;
+    srData=3;
+    srGood code={
+        for attributes srX in srList;
+            srSeen = srSeen + 1;
+        };
+    srBad code={
+        for srY in srList; attributes
+            srSeen = srSeen + 10;
+        };
+    srBuilt code={
+        for srZ in srList; attributes
+            srSeen = srSeen + 100;
+        };
+    ;
+srBuilt();
+cerr "SR-0 built before the say, old spelling:" srSeen:;
+kgSayRoad(SayRoad);
+define
+    srLate code={
+        for srW in srList; attributes
+            srSeen = srSeen + 1000;
+        };
+    ;
+srSeen = 0;
+srGood();
+cerr "SR-1 said, new spelling:" srSeen:;
+srSeen = 0;
+srBad();
+cerr "SR-2 said, old spelling:" srSeen:;
+srSeen = 0;
+srBuilt();
+cerr "SR-3 built before the say, called again:" srSeen:;
+srSeen = 0;
+srLate();
+cerr "SR-4 defined after the say, old spelling:" srSeen:;
+cerr "SR-5 a field with no code is not marked:" srData:;
+cerr "SAYROAD SENTINEL":;
+stop();
+
+sayRoadT -- one line says newRoad for a registry (kgSayRoad, incant/kantGrammar; Tony's ruling (a), 2026-12-22, GO 4).
+
+The say marks every action the registry holds at that moment that carries code and is not built yet. The fixture tells the
+two roads apart by the for filter's spelling, which each grammar reads only its own way: "for attributes x in y;" is read by
+kantGrammar alone, "for x in y; attributes" by incant/grammar alone.
+
+SR-0  srBuilt, old spelling, called before the say: built on the old road, 300.
+SR-1  srGood, new spelling, said: 3. Without the say its body does not parse at all.
+SR-2  srBad, old spelling, said: refused by name, twice (the for line, then "is marked newRoad, and its body does not build on
+      kantGrammar; it is not read on the old grammar"), and 0: no fallback to the old road.
+SR-3  srBuilt again: 300. A built body stays on the road it was built on; the say did not touch it.
+SR-4  srLate, old spelling, defined after the say: 3000. An action defined later is not marked.
+SR-5  srData, a field with no code, reads 3.
+The run exits 4 (SR-2's refusals, on purpose).
+Control: with the kgSayRoad line taken out SR-1 fails to parse and SR-2 reads 30.

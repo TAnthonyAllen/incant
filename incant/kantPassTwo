@@ -64,6 +64,7 @@ define
         kpAct(kgBindAll);
         kpAct(kgBindAction);
         kpAct(kgBindOne);
+        kpAct(kgSayRoad);
         kpAct(makePrint);
         kpAct(makeInstruct);
         kpGo("EXPRESSIOn");
