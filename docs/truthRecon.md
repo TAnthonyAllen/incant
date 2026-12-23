@@ -15,6 +15,8 @@ of a file reads as the old body does. "Compiled" is the same one-line body after
 
 | x is | old | new | compiled old | compiled new |
 |---|---|---|---|---|
+| **Chati's dpFind (kantSkill.md, 23 December): `dfChild = dpFind(*grup); if dfChild;` after a branch that found nothing** | not run | **1: the arm is taken, the winner in the second branch is never visited** | not run | not run |
+| the zero-length list beside it: `if listLengtH;` on a member with no list | not run | 0 | not run | not run |
 | a field declared and never given a value (Chati's case) | 1 | 1 | **0** | 1 |
 | a field set and then cleared | 1 | 1 | not run | not run |
 | a count holding 0 | 0 | 0 | 0 | 0 |
@@ -42,6 +44,12 @@ is false on both roads (the count 0 comes back; pinned as emptyStaysT ES-5).
 
 Not measured: `""` (kant has none; `x = "";` in a define refuses by name), and a rule's label beyond the one row
 (`*actionLabel` refused in my probe and I did not chase it).
+
+**The case that started it, run as Chati wrote it** (a new-road dpFind that returns the field; a root with two
+members, the first holding a member with no `describe`, the second carrying `describe`). With `if dfChild;` it visits
+the first branch and its member and stops: the second member is never looked at. With `if dfChild.datA;` it visits all
+three and finds the winner. In the scratch build under readings 7 and 6 below, the bare spelling visits all three too.
+`if listLengtH;` on a member with no list reads 0 today and under every reading: it is a count.
 
 ## (b) The count
 
