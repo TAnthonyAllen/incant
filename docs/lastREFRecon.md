@@ -149,11 +149,11 @@ three fleets: 0 reads); aCTionNamE and atFileTop (the refusal at a file's top le
 IBkant names lastREF (comments only; one mention in Controls/styles, a comment). kantGrammar's bareAccessor arm builds the
 dot with no left operand and names nothing. Seventeen fixtures name lastREF or lastRefOf.
 
-**The count** (events in the three fleets): 5,870,777 reads and writes. All but 506 happen with an action running.
+**The count** (events in the three fleets): 5,870,777 reads and writes. All but 486 happen with an action running.
 
 | where it happened | writes | reads | reads that found a field |
 |---|---|---|---|
-| inside a call or a rule's action | 5,662,825 | 207,446 | not counted apart |
+| inside a call or a rule's action | 5,661,132 | 209,159 | not counted apart |
 | the new road's top level (inside TOPSTATEMENt's action) | 13 | 7 | 0 by ruling (a) |
 | no action at all | 401 | 65 | 56 |
 
@@ -167,7 +167,7 @@ The 56 reads with no action that found a field:
   **there is no action for that member to be a slot of.** No form and no library file does this (formsPop: no read and
   no write outside an action but 12 cursor steps nobody reads).
 
-The 401 writes with no action are top-level loops and cursor steps in 76 fixtures; nobody reads them.
+The 401 writes with no action are top-level loops and cursor steps in 76 fixtures of pop and formsPop and the ladder's rungs; nobody reads them.
 
 **The fork, Tony's:** inside a `for` at an old-road file's top level, a bare accessor
 - (i) goes on reading the member: the top level keeps one slot of its own, held by the engine, with no name and no
