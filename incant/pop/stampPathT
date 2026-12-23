@@ -1,0 +1,44 @@
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search cOLOr fONTs sTYLEs;
+registry(StampT);
+define
+    pdfRead path="/tmp/incantTest.pdf";
+    ptX = 0;
+    ptY = 0;
+    ptAt code={
+        px = ptX;
+        py = ptY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        };
+    ;
+search StampT FORMs UnitTests Utilities cOLOr fONTs sTYLEs;
+showPath.path = "/tmp/incantTest.pdf";
+viewer = 0;
+cerr "SP-1 the stamp's edge is one closed path: 86 points from the lower left, filled and stroked. A bite on the left edge (4,406) shows the window's gray; the edge beside it (4,370) is the stamp's darkerGray; a bite on the top edge (200,52) gray; the top right corner's run (370,56) darkerGray":;
+show(draw);
+readPDF(pdfRead);
+ptX = 4; ptY = 406; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 4; ptY = 370; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 200; ptY = 52; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 370; ptY = 56; ptAt(pdfRead); pixelAt(pdfRead);
+cerr "SP-2 the same form on a background that is not gray: the two bites show lightGreen, the edge is still darkerGray":;
+draw.fill := lightGreen;
+show(draw);
+readPDF(pdfRead);
+ptX = 4; ptY = 406; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 4; ptY = 370; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 200; ptY = 52; ptAt(pdfRead); pixelAt(pdfRead);
+ptX = 370; ptY = 56; ptAt(pdfRead); pixelAt(pdfRead);
+cerr "STAMPPATHT SENTINEL":;
+stop();
+
+stampPathT -- the draw form's stamp as one closed path (Tony, 2026-12-22: "it should end up one path, here it is stroke it"; Clay's GO 1
+of 2026-12-23 14:03). IncantForms/Windows/draw's drawPerfs walks PerforatioN once, at the file's foot, and writes the template drawEdge:
+PercenT, the two colours, then an X and a Y for every corner. The stamp names it with shape:=. Rows are in genLadder/formsPop.sh.
+The form is shown to test.pdf (showPath is pointed there), never to output.pdf. The page is 400 by 450; the heading takes 50, so the
+stamp's box is 400 by 400 from y 50 and one percent is four points. A left bite is x 0 to 8, a top bite y 50 to 58.
+SP-2 is the row the gray cutouts could not pass: they were gray rectangles laid over the stamp, right only on a gray window.

@@ -2594,6 +2594,25 @@ _ofeq "pathT PT-6 X=10 X=30 Y=30 X=10 is three points, the first X on its own: h
 _ofeq "pathT PT-7 HomE X=30 Y=10 Y=30 is three points, home then (30,10): handed / inside (20,15), below the long edge (10,25)" "$(_ptl ptHomeTwo) / $(_ptc ptCornerH 1 2)" "points 3 fill yes stroke no first 0,0 last 30,30 / red white"
 _ofeq "pathT PT-5 a form laid out (the field is 50% of 200) and drawn to a PDF: what the floor was handed" "$(_ptl ptLeft)" "points 3 fill yes stroke no first 50,10 last 10,90"
 _ofeq "pathT PT-5 the PDF read back: the triangle's centre (50,50), beside it in the left half (95,50), the right half (150,50); one page" "$(_ptc pdfRead 1 3) $(grep -h '^=== readPDF pdfRead' "$T/pt.o" | sed 's/.*pdfRead //; s/ ===.*//')" "red white green pages 1 size 200x100"
+
+#  ⚑ stampPathT -- THE DRAW FORM'S STAMP AS ONE CLOSED PATH (Tony, 2026-12-22: "it should end up one path, here it is stroke it"; Clay's GO 1 of
+#  2026-12-23 14:03; branch stamp-path). IncantForms/Windows/draw's drawPerfs walks PerforatioN once and writes the template drawEdge; the stamp
+#  names it with shape:=, filled darkerGray and stroked drawOutline. The form is shown to test.pdf, never to output.pdf. Pixels are read as classes.
+#  H7 (run 2026-12-23, the form as it was at 2de09037, the gray cutouts): no displayPath stamp line, so SP-1 reads empty, and SP-2 reads
+#  "gray dark gray dark": the cutouts are gray rectangles and stay gray on a green window.
+echo ""
+echo "-- the draw form's stamp is one closed path (stampPathT)."
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip stampPathT)" > "$T/sp.o" 2> "$T/sp.e"; _spx=$?
+_spc () { grep -h "^=== pixelAt pdfRead " "$T/sp.o" | sed -n "$1,$2p" | sed 's/.*= r\([0-9]*\) g\([0-9]*\) b\([0-9]*\) a\([0-9]*\) ===.*/\1 \2 \3 \4/' | awk '
+    { c = "other"
+      if ($1 == 214 && $2 == 216 && $3 == 211) c = "gray"
+      else if ($1 == 175 && $2 == 188 && $3 == 191) c = "dark"
+      else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
+      printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
+_ofeq "stampPathT exit / sentinel / shown to test.pdf twice, never to output.pdf" "$_spx $(grep -c '^STAMPPATHT SENTINEL' "$T/sp.e") $(grep -c '^=== show draw to /tmp/incantTest.pdf ===' "$T/sp.o") $(grep -c 'output.pdf' "$T/sp.o")" "0 1 2 0"
+_ofeq "stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked" "$(grep -h '^=== displayPath stamp ' "$T/sp.o" | sed 's/^=== displayPath stamp //; s/ ===$//' | tr '\n' '|')" "points 86 fill yes stroke yes first 400,850 last 448,850|points 86 fill yes stroke yes first 400,850 last 448,850|"
+_ofeq "stampPathT SP-1 on the gray window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56)" "$(_spc 1 4)" "gray dark gray dark"
+_ofeq "stampPathT SP-2 on a green window the bites show the green: the same four points" "$(_spc 5 8)" "green dark green dark"
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

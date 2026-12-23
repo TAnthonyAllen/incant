@@ -3125,6 +3125,13 @@ direction the campaign might take, it is a state the machinery must report as a 
 > owed at every shutdown seal, read it as dated: since this ruling the shutdown seal writes one dated entry at the top
 > of the topic file and of the shared page, and corrects only a line that the session made false.**
 >
+> ⚠⚠ **FIVE CUTS TO THE WRITING (Tony, 2026-12-23 11:10, "yes approved", on Clod's proposal).** (1) ONE TEXT PER STROKE: the
+> commit message is the report; incant++'s Clod response gets the plain line, Clod's call and "see <commit>". (2) The numbers
+> table on the shared page is a pointer to `docs/sealCaptures/counts.txt`. (3) `topicBudget.sh` is off the seal; the script
+> is kept. (4) The smallest-fixits line goes on the session's last report only. (5) Standing certificate lines (groups.ext,
+> exec bits) are said only when they moved; the directive anchor line stays on every stroke. **Not cut:** the fleets, the
+> generated-diff read, the rehearsal before a buy, the census before a build. Where a line above asks for more, read it as dated.
+>
 > ⚠⚠ **AND TWO HYGIENE-TIER INSTRUMENTS THAT ARE NOT ON THAT CHECKLIST AND MUST NOT BE —
 > `genLadder/alphaLint.sh` AND `genLadder/codeOnly.py`.** Standing instruments as of
 > 2026-09-15 (Tony), report tier: **a style drift or a formatting claim must never be able to
