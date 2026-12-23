@@ -4,7 +4,8 @@ Edited by Clay. Rewritten as we go; git keeps what it used to say. A line is onl
 only built where it says BUILT. Everything else is a sketch for Tony to mark up.
 
 `r4` is `Dropbox/data/theBar-round4-2026-12-20`, theBar as it stood before the trim of 2026-12-20. A turn there is
-found by its writer and date, written here as (r4: CLOD 12-18). Rounds 1 to 3 are beside it.
+found by its writer and date, written here as (r4: CLOD 12-18). Rounds 1 to 3 are beside it, and `r5`,
+`theBar-round5-2026-12-23`, the trim of 2026-12-23.
 
 ## How this book works
 
