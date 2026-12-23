@@ -119,3 +119,80 @@ Step 1 is built and bought (seal 593, SEQ 863). Step 2 is built and bought (seal
 - **After a cursor loop** lastREF keeps the last member after `++`, and holds nothing after `--`. So a bare accessor after a `while --c` that ran out refuses, and in the words for a file's top level though it is in an action. Both roads.
 - **`@x.y` differs, and so does every prefix but `*` before a dot.** The old road takes the prefix of y, the new road binds it to x. `++x.y` bumps y on the old road and x on the new, with no refusal; `-x.y` and `!x.y` refuse on the new. The two rulings point two ways: R1 of 2026-10-06 (a prefix binds its name first, every prefix) is what the new road does before a dot; the operator classes (only `*` is accessClass) are what the old road does, and what the new road itself does before a subscript (`-x["y"]` is -(x["y"])). Pinned as read. RULED (Tony, 2026-12-16): only `*` binds its name first, so `++x.y` bumps y; the new road's cure is docketed (Topics/kant).
 - **`print "item" @x:;`** loses one of the two on each road: the old road drops x, the new road drops item. `!` and `@` both, so it is the prefix after a print item, not lastREF. Pinned as read.
+
+## Step 4, the census before the build (2026-12-23; Clay's GO 2 of 09:40). Read-only; stopped at a fork
+
+Nothing built. Counted in a scratch clone of trunk (516cb965) with a witness at each read and write, over pop.sh, formsPop
+and the jit ladder; the clone's fleets read as banked (pop 4722 green and 59 red, formsPop 884 and 1, the ladder passed).
+
+**Every writer of the global today** (engine source; `*.rtn`, `*.twk`, searched by name):
+
+| who | where | what |
+|---|---|---|
+| a call | runAction, GroupActions.rtn | keeps what it held, sets the argument (the action when none), writes back at its one exit |
+| a rule's action | processAction, GroupActions.rtn | keeps, sets the label it fired on, writes back |
+| the old road's for | aCTionFOR, ruleActions.rtn | keeps, sets each member, writes back |
+| the new road's for | forWalk, Instruct.rtn | the same |
+| a cursor's `++` and `--` | opPlusPlus, opMinusMinus, Instruct.rtn | the member stepped to; nothing written back |
+| `@` | opLastREF, Instruct.rtn | its operand |
+| the new road's top statement | Instruct.rtn (topHoldsNothing) | keeps, empties, writes back |
+| a compiled call | jitChanPushRT and jitChanPopRT, jitEmitters.rtn | keeps, sets the argument bound, writes back |
+| the old jit's three ways in | jitEmitters.rtn (enteredAsACall, three sites) | keeps, sets the action, writes back |
+| the field itself | GroupControl.twk (the pROPERTIEs entry), GroupRules.twk (the member), groups.ext (its mirror) | made once |
+
+**Every reader:** opDot with no left operand (the bare accessor and the leading dot, both roads; the old jit's jitEmitDot
+and the kant jitter's code both reach it by calling opDot at run time); opSetFlag with no left operand (never ran in the
+three fleets: 0 reads); aCTionNamE and atFileTop (the refusal at a file's top level); `lastRefOf`, the fixtures' witness
+(measure.twk); opDebug (reads it into a local nothing uses).
+
+**Kant:** no live line of setup, utilities, kantGrammar, kantJitter, kantPassTwo, query, the forms, the tutorial or
+IBkant names lastREF (comments only; one mention in Controls/styles, a comment). kantGrammar's bareAccessor arm builds the
+dot with no left operand and names nothing. Seventeen fixtures name lastREF or lastRefOf.
+
+**The count** (events in the three fleets): 5,870,777 reads and writes. All but 506 happen with an action running.
+
+| where it happened | writes | reads | reads that found a field |
+|---|---|---|---|
+| inside a call or a rule's action | 5,662,825 | 207,446 | not counted apart |
+| the new road's top level (inside TOPSTATEMENt's action) | 13 | 7 | 0 by ruling (a) |
+| no action at all | 401 | 65 | 56 |
+
+The 56 reads with no action that found a field:
+
+- **52 are the old jit's**: jitDfProbe (40 over pop and the ladder) and jitIterTwice (12). They run a compiled body
+  through `testing()` and its kin, and the engine already treats that as a call of that action (enteredAsACall). They
+  belong to an action; the witness only counts runAction.
+- **4 are one fixture, topForRefT TF-1**: `for g in tfL; cerr "TF member" taG:;` at an old-road file's own top level.
+  The old road's top-level statements are run by the engine's built-in rule actions; no kant action is running, so
+  **there is no action for that member to be a slot of.** No form and no library file does this (formsPop: no read and
+  no write outside an action but 12 cursor steps nobody reads).
+
+The 401 writes with no action are top-level loops and cursor steps in 76 fixtures; nobody reads them.
+
+**The fork, Tony's:** inside a `for` at an old-road file's top level, a bare accessor
+- (i) goes on reading the member: the top level keeps one slot of its own, held by the engine, with no name and no
+  pROPERTIEs entry. Nothing moves. The new road's top level needs nothing: TOPSTATEMENt's action has a slot.
+- (ii) refuses, as a bare accessor does anywhere else at a file's top level (ruling a). TF-1 is re-pinned; the two
+  roads' top levels then differ unless the new road's for refuses there too (pop rows fo.FO-7 and ar.AR-8 loop there;
+  none reads a bare accessor in the loop).
+
+**What "a slot of the action, as argument is" runs into.** `argument` is found by name when a body is built. lastREF's
+readers and writers are operators at run time (the dot, for, `++`, `@`), and an operator is not handed the action it
+runs in. So they must reach the slot through "the action running now", which the engine keeps in currentMETHOD: a
+pROPERTIEs holder of exactly lastREF's kind, set by processAction only (a compiled call does not set it). The other way
+is to put the slot into each instruct when the body is built: both grammars' builders and both jits.
+
+**The split I propose** (each its own buy):
+
+- **4a. Rows only.** Chati's recursion (a bare taG, listLengtH and hasMemberS before and after a recursive call inside a
+  for) as a fleet row on the old road, the new road and after `jitter;`. Measured today in a scratch fixture: the two
+  roads agree, 10 lines each, and after the call returns the bare names read the caller's member; dpFind finds its
+  winner. (After `jitter;` the walker is not jittable, -8, and runs interpreted: the same lines.)
+- **4b. One door, no behaviour change.** Every site above reaches lastREF through one engine function. The generated
+  diff is the re-aim and nothing else; every fleet reads the same.
+- **4c. The slot moves behind the door.** The action's slot, made at entry and kept by the frame's save and restore, so
+  recursion holds by construction; "the action running now" is set by every way in (runAction, processAction, the
+  compiled call, the old jit's three); the member, the pROPERTIEs entry and the groups.ext line retire; a tokall and the
+  full-tree diff. Needs the fork ruled first.
+
+4b and 4c together are more than what is left of a morning; 4a and 4b are a morning.
