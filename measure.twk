@@ -97,7 +97,7 @@ extern GroupItem addrOf(GroupItem field)
 extern GroupItem lastRefOf(GroupItem label)
 {
     -%
-    GroupItem *lr = GroupControl::groupController->groupRules->lastREF;
+    GroupItem *lr = ::lastRefSlot();
     GroupItem *held = ( lr && isGROUP(lr->groupBody->flags.data) ) ? lr->groupBody->gGroup : 0;
     char *name = label ? label->getText() : 0;
     fprintf(stderr,"LASTREF %s %s\n", name ? name : "(none)", held ? held->groupBody->tag : "(null)");

@@ -605,14 +605,13 @@ int         restrict;
         if result   LoopOn = result;
         else        return falseResult;
     // forPutsBack what lastREF held before the loop is written back when it ends, nothing included: at a file's top level it held nothing, and the last member stayed in it (fixit topForLeavesLastREF); as forWalk has it on the new road
-    -% GroupBody *forRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; %-
+    -% GroupBody *forRef = ::lastRefSlot()->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; %-
     while grup = reversE ? LoopOn.prior(grup) : LoopOn.next(grup) {
         result = 0;
         Looper.group = grup;
         if restrict && grup.affiliation != restrict   continue;
         if !LoopOn.byRef {
-            lastREF.gGroup  = grup;
-            lastREF.isGROUP = true; }
+            -% forRef->gGroup = grup; forRef->flags.data = 6; %- }
         branchKind = 0;
         result = StatemenT.gMethod(StatemenT);
         if branchKind {
@@ -764,7 +763,7 @@ use input
     result  = resolveName(text,owner);
     group   = result;
     // lastRefAtTop naming lastREF at a file's top level refuses by name; in an action it is lawful, the action's own (Tony, 2026-12-10, ruling d). Said once a statement: the statement's refusal is already armed
-    -% if ( result && result->groupBody == ruler->lastREF->groupBody && !ruler->refused && ::atFileTop() )
+    -% if ( result && result->groupBody == ::lastRefSlot()->groupBody && !ruler->refused && ::atFileTop() )
         ::refuse(result,(char*)"named at a file's top level, where it has no field to hold; write the field itself"); %-
     return  input;
 }
@@ -775,7 +774,7 @@ extern int atFileTop()
     -%
     GroupRules *ruler = GroupControl::groupController->groupRules;
     if ( ruler->defining || ruler->floorNameOwner() || ruler->inCompile() ) return 0;
-    if ( !ruler->lastREF->getGroup() ) return 1;
+    if ( !::lastRefSlot()->getGroup() ) return 1;
     for ( ParseActivation *rec = ruler->gParseActive; rec && !rec->isFloor; rec = rec->prev )
         if ( rec->instance && !::strcmp(rec->instance->groupBody->tag,"TOPSTATEMENt") ) return 1;
     return 0;

@@ -803,8 +803,8 @@ GroupItem   label = field,
     int actionBranchSave = GroupControl::groupController->groupRules->branchKind;
     GroupControl::groupController->groupRules->branchKind = 0;
     // labelIsLastREF in a rule's action lastREF is the label it fired on, as an action's is its argument; what it held is written back at the exit (Tony, 2026-12-10, ruling b)
-    GroupItem *paRef = GroupControl::groupController->groupRules->lastREF->groupBody->gGroup; int paData = GroupControl::groupController->groupRules->lastREF->groupBody->flags.data;
-    if ( label->groupBody->flags.isLabel ) GroupControl::groupController->groupRules->lastREF->setGroup(label);
+    GroupItem *paRef = ::lastRefSlot()->groupBody->gGroup; int paData = ::lastRefSlot()->groupBody->flags.data;
+    if ( label->groupBody->flags.isLabel ) ::lastRefSlot()->setGroup(label);
     %-
     // labelToLocals a rule's locals take the label's contents; isLabel fields are not cleared below
     if isRule {
@@ -863,7 +863,7 @@ use grup
         %- }
     -%
     GroupControl::groupController->groupRules->branchKind = actionBranchSave;
-    GroupControl::groupController->groupRules->lastREF->groupBody->gGroup = paRef; GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = paData;
+    ::lastRefSlot()->groupBody->gGroup = paRef; ::lastRefSlot()->groupBody->flags.data = paData;
     %-
     currentMETHOD.group = priorMETHOD;
     tempField           = priorTempField;
@@ -1622,12 +1622,12 @@ GroupItem   result = null,
 use field
     // putBack a call leaves nothing behind: what lastREF held at entry is written back at the one exit (Tony, 2026-12-07 and 2026-12-10 ruling e; passthrough, the door's own spelling)
     -%
-    GroupItem *raRef = ruler->lastREF->groupBody->gGroup; int raData = ruler->lastREF->groupBody->flags.data;
+    GroupItem *raRef = ::lastRefSlot()->groupBody->gGroup; int raData = ::lastRefSlot()->groupBody->flags.data;
     %-
     if isCoded
         if !processCode(field,field)  goto exitRunAction;
     // lastREF on entry lastREF is the argument, the action itself when there is none
-    lastREF.group = argument ? argument : field;
+    -% ::lastRefSlot()->setGroup(argument ? argument : field); %-
     // mint argument is a runtime-minted binding slot, never a declared attribute -- above the jitting gate because BOTH ROADS need it flagged
     ruleArg = field["argument"];
     if !ruleArg     ruleArg = field += "argument";
@@ -1681,7 +1681,7 @@ use field
     restoreLocalFields(field);
 exitRunAction:
     -%
-    ruler->lastREF->groupBody->gGroup = raRef; ruler->lastREF->groupBody->flags.data = raData;
+    ::lastRefSlot()->groupBody->gGroup = raRef; ::lastRefSlot()->groupBody->flags.data = raData;
     %-
     // refusalArm activation-scoped: a refusal ends the action that raised it and NOT its caller, which gets a testable null
     if ruler.refused {

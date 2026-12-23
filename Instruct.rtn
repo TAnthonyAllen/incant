@@ -303,7 +303,7 @@ extern GroupItem opDebug(GroupItem result)
 GroupRules  ruler = groupRules;
 GroupItem   field,
             lastRef;
-    lastRef = lastREF;
+    lastRef = lastRefSlot();
     field   = result;
     if result.isGROUP   result = unWrap(result);
     return  result;
@@ -368,6 +368,10 @@ use target
 }
 
 
+// lastRefSlot THE ONE DOOR to lastREF: every reader and writer in the engine reaches it here and nowhere else, so the slot can move behind it (lastREF step 4b; Tony, 2026-12-23)
+extern GroupItem lastRefSlot()
+{ -% return GroupControl::groupController->groupRules->lastREF; %- }
+
 // refuseTopBare a bare accessor, or a . with nothing on its left, read where lastREF holds nothing -- a file's top level, since a call puts lastREF back -- refuses by name (Tony, 2026-12-10, ruling a)
 extern GroupItem refuseTopBare(GroupItem name)
 {
@@ -390,12 +394,15 @@ GroupItem   product,
     }
 use argument
     // leadingOnly !argument means the leading-dot form ONLY -- the right of a dot is a literal tag (ruled 09-16), so a binary null right has no road (F-132)
-    if !argument
-        if lastREF {
+    -%
+    if ( !argument ) {
+        GroupItem *dotRef = ::lastRefSlot();
+        if ( dotRef ) {
             argument = target;
-            target = lastREF.group;
-            if !target  return refuseTopBare(argument); }
-        else    cerr "opDot: lastREF not set":;
+            target = dotRef->getGroup();
+            if ( !target ) return ::refuseTopBare(argument); }
+        else ::fprintf(stderr,"opDot: lastREF not set\n"); }
+    %-
     // what arrived on the right, and whether it is a groupField
     measureDotOperands(argument,target);
     if argument {
@@ -651,8 +658,7 @@ int     same = sameField(argument,target);
 // opLastREF the @ operator: point lastREF at the result and hand it back
 extern GroupItem opLastREF(GroupItem result)
 {
-    lastREF.gGroup  = result;
-    lastREF.isGROUP = true;
+    -% GroupBody *atRef = ::lastRefSlot()->groupBody; atRef->gGroup = result; atRef->flags.data = 6; %-
     return result;
 }
 
@@ -789,8 +795,7 @@ GroupRules  ruler = groupRules;
         else {
             iterator    = result.group;
             iterator    = priorInParent; }
-        lastREF.gGroup  = iterator;
-        lastREF.isGROUP = true;
+        -% { GroupBody *stepRef = ::lastRefSlot()->groupBody; stepRef->gGroup = iterator; stepRef->flags.data = 6; } %-
         result.group    = iterator;
         if !iterator    result = 0;
         return result; }
@@ -1086,8 +1091,7 @@ GroupRules  ruler = groupRules;
         or !iterator    iterator = result.firstInList;
         else            iterator = nextInParent;
         if iterator {
-            lastREF.gGroup  = iterator;
-            lastREF.isGROUP = true;
+            -% { GroupBody *stepRef = ::lastRefSlot()->groupBody; stepRef->gGroup = iterator; stepRef->flags.data = 6; } %-
             iterator.isInitialized = true;
             result.group    = iterator; }
         else {
@@ -1348,11 +1352,11 @@ GroupItem   cursor = arms[1],
     if ( !loopOn->groupBody->groupList ) return 0;
     GroupItem *member = 0, *bodyResult = 0;
     //  walkedIsLastREF each member walked is lastREF while its body runs, as aCTionFOR has it, so a bare accessor in the body reads the member; what lastREF held is written back when the walk ends, by any exit (Tony, 2026-12-07; lastREF step 2)
-    GroupBody *fwRef = forRuler->lastREF->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
+    GroupBody *fwRef = ::lastRefSlot()->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
     while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
         if ( only && member->options.affiliation != only ) continue;
         cursor->setGroup(member);
-        forRuler->lastREF->setGroup(member);
+        ::lastRefSlot()->setGroup(member);
         forRuler->branchKind = 0;
         bodyResult = 0;
         if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -1636,11 +1640,14 @@ GroupItem   flagDef;
     // storeRuling an armed statement stores nothing
     if ruler.refused    return null;
 use argument
-    if !argument
-        if lastREF {
+    -%
+    if ( !argument ) {
+        GroupItem *flagRef = ::lastRefSlot();
+        if ( flagRef ) {
             argument = target;
-            target = lastREF.group; }
-        else    cerr "opSetFlag: lastREF not set":;
+            target = flagRef->getGroup(); }
+        else ::fprintf(stderr,"opSetFlag: lastREF not set\n"); }
+    %-
     if !argument || !target {
         cerr "opSetFlag: missing operand":;
         return target; }
@@ -1762,7 +1769,7 @@ GroupItem   result;
     // topHoldsNothing this run IS a file's top level on the new road: lastREF holds nothing for it (the rule's action it runs in holds its label), and is written back after (Tony, 2026-12-10, ruling a)
     -%
     if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) {
-        GroupBody *topRef = ruler->lastREF->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
+        GroupBody *topRef = ::lastRefSlot()->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
         topRef->gGroup = 0;
         result = ::testOP(stmt);
         topRef->gGroup = topGroup; topRef->flags.data = topData; }
