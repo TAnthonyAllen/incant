@@ -11,7 +11,7 @@ tok: /Users/anthony/bin/tok  331408 bytes  Nov 10 13:06:41 2024
   ok    INJECTS guard clearData (parked, line 65 of Directives/groupDirectives) -> GroupRules.twk +1
   ok    INJECTS listenTo notifyList (armed, line 68 of Directives/groupDirectives) -> GroupRules.twk +1
   ok    INJECTS loadInputFromFile if before (parked, line 71 of Directives/groupDirectives) -> GroupRules.twk +1
-  ok    INJECTS opDebug return before (parked, line 77 of Directives/groupDirectives) -> GroupRules.twk +1
+  ok    INJECTS opDebug return before (parked, line 77 of Directives/groupDirectives) -> GroupRules.twk +2
   ok    INJECTS opDot product (parked, line 80 of Directives/groupDirectives) -> GroupRules.twk +2
   ok    INJECTS exitFromParse "exitLab = cLab" (parked, line 89 of Directives/groupDirectives) -> GroupRules.twk +19
   ok    INJECTS exitFromParse atRuleMark (parked, line 103 of Directives/groupDirectives) -> GroupRules.twk +15
@@ -91,7 +91,7 @@ tok: /Users/anthony/bin/tok  331408 bytes  Nov 10 13:06:41 2024
   ok    INJECTS guard clearData (parked, line 86 of Directives/GroupRules) -> GroupRules.twk +1
   ok    INJECTS listenTo notifyList (parked, line 89 of Directives/GroupRules) -> GroupRules.twk +1
   ok    INJECTS loadInputFromFile if before (parked, line 92 of Directives/GroupRules) -> GroupRules.twk +1
-  ok    INJECTS opDebug return before (parked, line 98 of Directives/GroupRules) -> GroupRules.twk +1
+  ok    INJECTS opDebug return before (parked, line 98 of Directives/GroupRules) -> GroupRules.twk +2
   ok    INJECTS opDot product (parked, line 101 of Directives/GroupRules) -> GroupRules.twk +2
   ok    INJECTS exitFromParse "exitLab = cLab" (parked, line 110 of Directives/GroupRules) -> GroupRules.twk +19
   ok    INJECTS exitFromParse atRuleMark (parked, line 124 of Directives/GroupRules) -> GroupRules.twk +15

@@ -3114,6 +3114,17 @@ direction the campaign might take, it is a state the machinery must report as a 
 > and the rest. It does not retok: it stops when the merge's sources differ from the branch's (trunk moved under the
 > branch), and that buy is sealed by hand. While a buy runs, nothing is committed on trunk in the main tree.
 >
+> ⚠⚠ **THE LIGHTER WRITING: NEW AT THE TOP, DATED; FOLD INTO THE BODY WHEN IT PAYS (Tony, 2026-12-23 10:05, a try; Clod may
+> change it as he goes and say how).** For `Topics/<topic>`, `docs/wakeup.md` and incant++'s Clod response: a file has a
+> BODY (what is true now, rulings kept with their dates) and, above it, DATED ENTRIES, newest first. A writer adds a new
+> dated entry at the top. The writer folds the older dated entries into the body (the body says what is now true; the
+> entry goes; git and the commit keep its full text) when there are more than a few, or when a new entry is long and
+> reads better folded in. No fold at every seal; no budget arithmetic for its own sake. Old Clod responses fold to a
+> dated file beside incant++ (`IncantForms/WorkingOn/clodResponses-to-<date>`, tracked), because incant++ is read every
+> session. **Where a line above says a seal is written into the topic file's digest, or that a number or a fold is
+> owed at every shutdown seal, read it as dated: since this ruling the shutdown seal writes one dated entry at the top
+> of the topic file and of the shared page, and corrects only a line that the session made false.**
+>
 > ⚠⚠ **AND TWO HYGIENE-TIER INSTRUMENTS THAT ARE NOT ON THAT CHECKLIST AND MUST NOT BE —
 > `genLadder/alphaLint.sh` AND `genLadder/codeOnly.py`.** Standing instruments as of
 > 2026-09-15 (Tony), report tier: **a style drift or a formatting claim must never be able to
@@ -3363,6 +3374,17 @@ decision it asks of Tony, in one sentence.
 - **Everything else of Tony's (utilities, unitTests, printFamily and the rest): changed as a stroke needs, named in the
   report.**
 This widens the tester paragraph below (Clod adds a scaffold, leaves his lines alone) to tester as a whole.
+
+⚠⚠ **THE ROAD TO ONE ROAD IS THE KANT MORNINGS' SPINE, AND IT CARRIES A FREEZE. Tony, standing, 2026-12-23 10:20.** The
+steps, their order and the full text are in `IncantForms/WorkingOn/parked`, "THE ROAD TO ONE ROAD"; the road ends when
+`incant/grammar` retires. Until Tony says otherwise:
+- **No new cure on the old road.** A fix lands on the new road; the old road is left as it reads, unless it crashes a row
+  the fleet needs. **No new old-road twin rows.**
+- **Old-jit fixits retire by mapping only**, no cures.
+- **Native-coverage work and new kant gap fillers are parked**, not dropped (SORT, flags to attributes, the collector's
+  next stroke, the operator-names census).
+- **Design (the book, theBar) builds nothing** unless a Skill trial finds a defect, as truth and lastREF did.
+- Forms afternoons go on, written the new road's way.
 
 ⚠⚠ **TESTER IS CLOD'S; `IncantForms/WorkingOn/scratch` IS TONY'S. Tony, standing, 2026-11-30.** Clod works in tester and
 Tony reads it to see what is in the works; Tony works in scratch and Clod reads it. **Neither writes in the other's
