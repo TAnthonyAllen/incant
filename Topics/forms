@@ -60,6 +60,15 @@ define
 bail();
 
 /*****************************************************************************
+    DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
+*****************************************************************************/
+2026-12-23 afternoon, seals 645 (stroke, bought: stamp-path) and 646 (SHUTDOWN). SEQ 934. Clay's GO 1 of 14:03.
+    THE POINT RULE (Tony, 2026-12-22 16:17), in pathWalk: an X followed by a Y is one point; otherwise an X or a Y is a point on its own, keeping the other coordinate; every move, HomE included, is a point. pathT PT-6, PT-7. (The 641 digest below describes the walk before the rule.)
+    THE DRAW FORM'S STAMP IS ONE CLOSED PATH: drawPerfs walks PerforatioN once, at the file's foot, and writes the template drawEdge (86 points, percent of the stamp's box, FilL darkerGray, StrokE drawOutline); the stamp names it with shape:=; the gray cutouts and their eleven helpers are gone; the bites show what is behind them. Fixture stampPathT, four rows. Draw 185 lines -> 140; one show about 130 ms -> about 100.
+    formsPop 890 green (884 + 6), F-149 red as banked. Full text: commits 2de09037, 3b02b197, merge a88368f4.
+    NOT DONE, not ordered: fitting (a notch count worked out from the size, for a template in points); rotate and scale so one arrow serves a button; ArC, CurvE, a stroke width.
+
+/*****************************************************************************
     The drawing fields (above the bail)
 *****************************************************************************/
 A drawing field is spelled capital first and last (FilL, LinE; one or two letters all capitals: X, Y, UP) so that no form attribute can be it (Tony, 2026-11-12).
