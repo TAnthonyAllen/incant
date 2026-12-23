@@ -2269,9 +2269,12 @@ define
         (the colours), EndPatH (the stroke is left open: no line from the last
         point back to the first; the fill closes all the same). Any other
         drawing field is not read yet.
-        WHEN A POINT IS TAKEN: after each move; after a Y; and a point set by
-        HomE or a lone X is taken when the next field is not an X or a Y, or at
-        the template's end. So X=50 Y=10 is one point.
+        THE POINT RULE (Tony, 2026-12-22 16:17): An X followed by a Y is one
+        point. Otherwise an X or a Y is a point on its own, keeping the other
+        coordinate. Every move, HomE included, is a point. So only a lone X
+        ever waits: it is taken when the next field is not a Y, or at the
+        template's end. X=10 X=20 is two points; HomE X=50 Y=10 is two, home
+        then (50,10).
         THE WORD IS shape, not path: a form's top field may already carry path=,
         the file show writes (IBkant's notes).
     ***************************************************************************/
@@ -2324,7 +2327,9 @@ define
                 if pwPct == 1;
                     pwH = pwH * pwWide / 100.0;
                     pwD = pwD * pwHigh / 100.0;
-            if pwSet == 0;
+            pwIsY = 0;
+            if pwName == "Y";       pwIsY = 1;
+            if pwIsY == 0;
                 if pwPend == 1;
                     pathAtX = pwLeft + pwX;
                     pathAtY = pwTop + pwY;
@@ -2337,7 +2342,7 @@ define
             if pwName == "HomE";
                 pwX = 0.0;
                 pwY = 0.0;
-                pwPend = 1;
+                pwMove = 1;
             if pwName == "X";
                 pwX = pwH;
                 pwPend = 1;
