@@ -1,0 +1,91 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(DpRecurT);
+define
+    drRoot; drA; drA1; drB; drC; drC1; drOther = 1; describe = "win";
+    drChild; drHit;
+    drNew newRoad code={
+        for members grup in argument;
+            cerr "before" taG listLengtH hasMemberS:;
+            if hasMemberS;
+                drChild = drNew(*grup);
+            cerr "after" taG listLengtH hasMemberS:;
+        return;
+        };
+    drOld code={
+        for grup in argument;
+            cerr "before" taG listLengtH hasMemberS:;
+            if hasMemberS;
+                drChild = drOld(*grup);
+            cerr "after" taG listLengtH hasMemberS:;
+        return;
+        };
+    drFind newRoad code={
+        for members grup in argument;
+            if listLengtH;
+                if *grup["describe"];
+                    return grup;
+            if hasMemberS;
+                drChild = drFind(*grup);
+                if drChild.datA;
+                    return drChild;
+        return;
+        };
+    drGo newRoad code={
+        drHit = drFind(argument);
+        cerr "found" drHit.texT:;
+        };
+    ;
+search DpRecurT Utilities UnitTests KantJitter;
+drA1 +% drOther;
+drA +/ drA1;
+drB +% describe;
+drC1 +% describe;
+drC +/ drC1;
+drRoot +/ drA;
+drRoot +/ drB;
+drRoot +/ drC;
+cerr "DR OLD":;
+drOld(drRoot);
+cerr "DR NEW":;
+drNew(drRoot);
+drGo(drRoot);
+jitter;
+cerr "DR COMPILED":;
+drNew(drRoot);
+drGo(drRoot);
+cerr "DR END":;
+cerr "DPRECURT SENTINEL":;
+stop();
+
+dpRecurT -- lastREF step 4a (Clay's GO 2 of 2026-12-23; Tony's yes of 10:25). Rows only. The row from the Skill work
+(Dropbox/data/kantSkill.md, 23 December): Chati's dpFind recursion.
+
+Inside a for, a bare taG, listLengtH and hasMemberS read the member being walked. The body then calls its own action on
+that member, and the callee walks the member's own members. When the call returns, the same bare names must read the
+CALLER's member again, not the last thing the callee walked. Each line prints the three before the call and after it.
+
+The tree: drRoot holds drA, drB, drC. drA holds drA1, which carries an unrelated attribute. drB carries describe.
+drC holds drC1, which carries describe.
+
+    DR OLD        the walker on the old road (for grup in argument)
+    DR NEW        the same body marked newRoad (for members grup in argument), then drFind through drGo
+    DR COMPILED   after jitter; the same two calls
+
+drFind is Chati's dpFind as it stands in kantSkill.md: an empty-handed first branch (drA) and a winner in the second
+(drB). It keeps the .datA on its test of the callee's answer; truth in kant is not ruled yet (docs/truthRecon.md).
+
+As read on 2026-12-23: the walker and drFind are not jittable (compile returns -8) and run interpreted after jitter;
+drGo compiles. The rows pin the lines, not which of them compiled.
+
+This fixture is the "before" for step 4c (the slot moves into the action): it must read the same after that build.

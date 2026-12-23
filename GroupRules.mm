@@ -753,7 +753,7 @@ int 		restrict = 0;
 			LoopOn = result;
 		else	return ruler->falseResult;
 	// forPutsBack what lastREF held before the loop is written back when it ends, nothing included: at a file's top level it held nothing, and the last member stayed in it (fixit topForLeavesLastREF); as forWalk has it on the new road
-	 GroupBody *forRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; 
+	 GroupBody *forRef = ::lastRefSlot()->groupBody; GroupItem *forGroup = forRef->gGroup; int forData = forRef->flags.data; 
 	while ( grup = reversE ? LoopOn->prior(grup) : LoopOn->next(grup) )
 		{
 		result = 0;
@@ -762,8 +762,7 @@ int 		restrict = 0;
 			continue;
 		if ( !LoopOn->groupBody->flags.byRef )
 			{
-			ruler->lastREF->groupBody->gGroup = grup;
-			ruler->lastREF->groupBody->flags.data = 6;
+			 forRef->gGroup = grup; forRef->flags.data = 6; 
 			}
 		ruler->branchKind = 0;
 		result = StatemenT->groupBody->gMethod(StatemenT);
@@ -969,7 +968,7 @@ char *arg = 0;
 	result = resolveName(input->getText(),owner);
 	input->setGroup(result);
 	// lastRefAtTop naming lastREF at a file's top level refuses by name; in an action it is lawful, the action's own (Tony, 2026-12-10, ruling d). Said once a statement: the statement's refusal is already armed
-	 if ( result && result->groupBody == ruler->lastREF->groupBody && !ruler->refused && ::atFileTop() )
+	 if ( result && result->groupBody == ::lastRefSlot()->groupBody && !ruler->refused && ::atFileTop() )
 	::refuse(result,(char*)"named at a file's top level, where it has no field to hold; write the field itself"); 
 	return input;
 }
@@ -2177,7 +2176,7 @@ extern "C" int atFileTop()
 	
 	GroupRules *ruler = GroupControl::groupController->groupRules;
 	if ( ruler->defining || ruler->floorNameOwner() || ruler->inCompile() ) return 0;
-	if ( !ruler->lastREF->getGroup() ) return 1;
+	if ( !::lastRefSlot()->getGroup() ) return 1;
 	for ( ParseActivation *rec = ruler->gParseActive; rec && !rec->isFloor; rec = rec->prev )
 	if ( rec->instance && !::strcmp(rec->instance->groupBody->tag,"TOPSTATEMENt") ) return 1;
 	return 0;
@@ -3771,11 +3770,11 @@ GroupItem 	*body = arms->get(3);
 	if ( !loopOn->groupBody->groupList ) return 0;
 	GroupItem *member = 0, *bodyResult = 0;
 	//  walkedIsLastREF each member walked is lastREF while its body runs, as aCTionFOR has it, so a bare accessor in the body reads the member; what lastREF held is written back when the walk ends, by any exit (Tony, 2026-12-07; lastREF step 2)
-	GroupBody *fwRef = forRuler->lastREF->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
+	GroupBody *fwRef = ::lastRefSlot()->groupBody; GroupItem *fwGroup = fwRef->gGroup; int fwData = fwRef->flags.data;
 	while ( (member = backward ? loopOn->prior(member) : loopOn->next(member)) ) {
 	if ( only && member->options.affiliation != only ) continue;
 	cursor->setGroup(member);
-	forRuler->lastREF->setGroup(member);
+	::lastRefSlot()->setGroup(member);
 	forRuler->branchKind = 0;
 	bodyResult = 0;
 	if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -5300,8 +5299,8 @@ extern "C" void jitChanPopRT()
 	
 	if ( gChanStkTop > 0 ) {
 	gChanStkTop--;
-	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup     = gChanStkRef[gChanStkTop];
-	GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = gChanStkRefData[gChanStkTop];
+	::lastRefSlot()->groupBody->gGroup     = gChanStkRef[gChanStkTop];
+	::lastRefSlot()->groupBody->flags.data = gChanStkRefData[gChanStkTop];
 	if ( gChanStkBody[gChanStkTop] ) {
 	gChanStkBody[gChanStkTop]->gGroup     = gChanStkGroup[gChanStkTop];
 	gChanStkBody[gChanStkTop]->flags.data = gChanStkData[gChanStkTop];
@@ -5317,7 +5316,7 @@ extern "C" void jitChanPopRT()
 extern "C" void jitChanPushRT()
 {
 	
-	GroupItem *chRef = GroupControl::groupController->groupRules->lastREF;
+	GroupItem *chRef = ::lastRefSlot();
 	if ( gChanStkTop < GCHAN_DEPTH ) {
 	gChanStkBody[gChanStkTop]  = gChanPendBody;
 	gChanStkGroup[gChanStkTop] = gChanPendGroup;
@@ -8475,7 +8474,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	fflush(stdout);
 	return 0; }
 	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
+	GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(gJitLastAction);
 	int r = gJitLastFn(jitBodyField(gJitLastAction));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	jitSayResult((char*)"jitRefire", r);
@@ -8565,7 +8564,7 @@ extern "C" int jitRunAction(GroupItem *action)
 	gJitLastFn     = cached->fn;
 	gJitLastAction = action;
 	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
+	GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(action);
 	int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	jitSayResult((char*)"jitRunAction", r);
@@ -8830,7 +8829,7 @@ extern "C" int jitRunAction(GroupItem *action)
 	if (::getenv("INCANT_JIT_PINS"))
 	::fprintf(stderr,"=== jitPins: %s keeps %zu ===\n", d.second.c_str(), gJitCache.back().pins.size()); }
 	//  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-	GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
+	GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(action);
 	int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
 	entRef->gGroup = entGroup; entRef->flags.data = entData;
 	jitSayResult((char*)"jitRunAction", r);
@@ -10175,6 +10174,12 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	return ruler->trueResult;
 }
 
+// lastRefSlot THE ONE DOOR to lastREF: every reader and writer in the engine reaches it here and nowhere else, so the slot can move behind it (lastREF step 4b; Tony, 2026-12-23)
+extern "C" GroupItem *lastRefSlot()
+{
+	 return GroupControl::groupController->groupRules->lastREF; 
+}
+
 /*******************************************************************************
     layInstance() makes the field setFrame lays out (SEQ 899; the design is
     docs/setFrameInstanceRecon.md section 6a). The argument is the form's
@@ -10934,10 +10939,9 @@ Buffer 	*buffer = ::printWalk(items);
 // opDebug the $$ debug marker: an Xcode inspection point that unwraps a group and hands it back
 extern "C" GroupItem *opDebug(GroupItem *result)
 {
-GroupRules 	*ruler = GroupControl::groupController->groupRules;
 GroupItem 	*field = 0;
 GroupItem 	*lastRef = 0;
-	lastRef = ruler->lastREF;
+	lastRef = lastRefSlot();
 	field = result;
 	if ( isGROUP(result->groupBody->flags.data) )
 		result = ::unWrap(result);
@@ -11057,15 +11061,15 @@ GroupItem 	*minted = 0;
 		 return jitEmitDot(argument, target, ruler->tempField); 
 		}
 	// leadingOnly !argument means the leading-dot form ONLY -- the right of a dot is a literal tag (ruled 09-16), so a binary null right has no road (F-132)
-	if ( !argument )
-		if ( ruler->lastREF )
-			{
-			argument = target;
-			target = ruler->lastREF->getGroup();
-			if ( !target )
-				return ::refuseTopBare(argument);
-			}
-		else	::fprintf(stderr,"opDot: lastREF not set\n");
+	
+	if ( !argument ) {
+	GroupItem *dotRef = ::lastRefSlot();
+	if ( dotRef ) {
+	argument = target;
+	target = dotRef->getGroup();
+	if ( !target ) return ::refuseTopBare(argument); }
+	else ::fprintf(stderr,"opDot: lastREF not set\n"); }
+	
 	// what arrived on the right, and whether it is a groupField
 	::measureDotOperands(argument,target);
 	if ( argument )
@@ -11729,8 +11733,7 @@ extern "C" GroupItem *opLT(GroupItem *argument, GroupItem *target)
 // opLastREF the @ operator: point lastREF at the result and hand it back
 extern "C" GroupItem *opLastREF(GroupItem *result)
 {
-	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup = result;
-	GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = 6;
+	 GroupBody *atRef = ::lastRefSlot()->groupBody; atRef->gGroup = result; atRef->flags.data = 6; 
 	return result;
 }
 
@@ -11858,8 +11861,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 			iterator = result->getGroup();
 			iterator = iterator->priorInParent;
 			}
-		ruler->lastREF->groupBody->gGroup = iterator;
-		ruler->lastREF->groupBody->flags.data = 6;
+		 { GroupBody *stepRef = ::lastRefSlot()->groupBody; stepRef->gGroup = iterator; stepRef->flags.data = 6; } 
 		result->setGroup(iterator);
 		if ( !iterator )
 			result = 0;
@@ -12260,8 +12262,7 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 		else	iterator = iterator->nextInParent;
 		if ( iterator )
 			{
-			ruler->lastREF->groupBody->gGroup = iterator;
-			ruler->lastREF->groupBody->flags.data = 6;
+			 { GroupBody *stepRef = ::lastRefSlot()->groupBody; stepRef->gGroup = iterator; stepRef->flags.data = 6; } 
 			iterator->groupBody->flags.isInitialized = 1;
 			result->setGroup(iterator);
 			}
@@ -12506,13 +12507,14 @@ GroupItem 	*flagDef = 0;
 	// storeRuling an armed statement stores nothing
 	if ( ruler->refused )
 		return 0;
-	if ( !argument )
-		if ( ruler->lastREF )
-			{
-			argument = target;
-			target = ruler->lastREF->getGroup();
-			}
-		else	::fprintf(stderr,"opSetFlag: lastREF not set\n");
+	
+	if ( !argument ) {
+	GroupItem *flagRef = ::lastRefSlot();
+	if ( flagRef ) {
+	argument = target;
+	target = flagRef->getGroup(); }
+	else ::fprintf(stderr,"opSetFlag: lastREF not set\n"); }
+	
 	if ( !argument || !target )
 		{
 		::fprintf(stderr,"opSetFlag: missing operand\n");
@@ -13482,8 +13484,8 @@ GroupItem 	*action = field;
 	int actionBranchSave = GroupControl::groupController->groupRules->branchKind;
 	GroupControl::groupController->groupRules->branchKind = 0;
 	// labelIsLastREF in a rule's action lastREF is the label it fired on, as an action's is its argument; what it held is written back at the exit (Tony, 2026-12-10, ruling b)
-	GroupItem *paRef = GroupControl::groupController->groupRules->lastREF->groupBody->gGroup; int paData = GroupControl::groupController->groupRules->lastREF->groupBody->flags.data;
-	if ( label->groupBody->flags.isLabel ) GroupControl::groupController->groupRules->lastREF->setGroup(label);
+	GroupItem *paRef = ::lastRefSlot()->groupBody->gGroup; int paData = ::lastRefSlot()->groupBody->flags.data;
+	if ( label->groupBody->flags.isLabel ) ::lastRefSlot()->setGroup(label);
 	
 	// labelToLocals a rule's locals take the label's contents; isLabel fields are not cleared below
 	if ( action->groupBody->flags.isRule )
@@ -13557,7 +13559,7 @@ GroupItem 	*action = field;
 		}
 	
 	GroupControl::groupController->groupRules->branchKind = actionBranchSave;
-	GroupControl::groupController->groupRules->lastREF->groupBody->gGroup = paRef; GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = paData;
+	::lastRefSlot()->groupBody->gGroup = paRef; ::lastRefSlot()->groupBody->flags.data = paData;
 	
 	ruler->currentMETHOD->setGroup(priorMETHOD);
 	ruler->tempField = priorTempField;
@@ -14231,7 +14233,7 @@ GroupItem 	*result = 0;
 	// topHoldsNothing this run IS a file's top level on the new road: lastREF holds nothing for it (the rule's action it runs in holds its label), and is written back after (Tony, 2026-12-10, ruling a)
 	
 	if ( stmt && (void*)stmt->groupBody->gMethod == (void*)&testOP ) {
-	GroupBody *topRef = ruler->lastREF->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
+	GroupBody *topRef = ::lastRefSlot()->groupBody; GroupItem *topGroup = topRef->gGroup; int topData = topRef->flags.data;
 	topRef->gGroup = 0;
 	result = ::testOP(stmt);
 	topRef->gGroup = topGroup; topRef->flags.data = topData; }
@@ -14873,13 +14875,13 @@ GroupItem 	*capture = 0;
 GroupItem 	*ruleArg = 0;
 	// putBack a call leaves nothing behind: what lastREF held at entry is written back at the one exit (Tony, 2026-12-07 and 2026-12-10 ruling e; passthrough, the door's own spelling)
 	
-	GroupItem *raRef = ruler->lastREF->groupBody->gGroup; int raData = ruler->lastREF->groupBody->flags.data;
+	GroupItem *raRef = ::lastRefSlot()->groupBody->gGroup; int raData = ::lastRefSlot()->groupBody->flags.data;
 	
 	if ( isCoded(field->groupBody->flags.actionType) )
 		if ( !::processCode(field,field) )
 			goto exitRunAction;
 	// lastREF on entry lastREF is the argument, the action itself when there is none
-	ruler->lastREF->setGroup(argument ? argument : field);
+	 ::lastRefSlot()->setGroup(argument ? argument : field); 
 	// mint argument is a runtime-minted binding slot, never a declared attribute -- above the jitting gate because BOTH ROADS need it flagged
 	ruleArg = field->get("argument");
 	if ( !ruleArg )
@@ -14945,7 +14947,7 @@ GroupItem 	*ruleArg = 0;
 	::restoreLocalFields(field);
 exitRunAction:
 	
-	ruler->lastREF->groupBody->gGroup = raRef; ruler->lastREF->groupBody->flags.data = raData;
+	::lastRefSlot()->groupBody->gGroup = raRef; ::lastRefSlot()->groupBody->flags.data = raData;
 	
 	// refusalArm activation-scoped: a refusal ends the action that raised it and NOT its caller, which gets a testable null
 	if ( ruler->refused )
@@ -16539,3 +16541,4 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	defineKeep(null*,int)
 	floor(double)
 */
+// Ignoring declaration of unused variable ruler in method: opDebug(GroupItem*)

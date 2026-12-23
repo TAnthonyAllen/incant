@@ -3801,7 +3801,7 @@ extern int jitEmitArgBind(GroupItem argument,GroupItem action)
 extern void jitChanPushRT()
 {
     -%
-    GroupItem *chRef = GroupControl::groupController->groupRules->lastREF;
+    GroupItem *chRef = ::lastRefSlot();
     if ( gChanStkTop < GCHAN_DEPTH ) {
         gChanStkBody[gChanStkTop]  = gChanPendBody;
         gChanStkGroup[gChanStkTop] = gChanPendGroup;
@@ -3821,8 +3821,8 @@ extern void jitChanPopRT()
     -%
     if ( gChanStkTop > 0 ) {
         gChanStkTop--;
-        GroupControl::groupController->groupRules->lastREF->groupBody->gGroup     = gChanStkRef[gChanStkTop];
-        GroupControl::groupController->groupRules->lastREF->groupBody->flags.data = gChanStkRefData[gChanStkTop];
+        ::lastRefSlot()->groupBody->gGroup     = gChanStkRef[gChanStkTop];
+        ::lastRefSlot()->groupBody->flags.data = gChanStkRefData[gChanStkTop];
         if ( gChanStkBody[gChanStkTop] ) {
             gChanStkBody[gChanStkTop]->gGroup     = gChanStkGroup[gChanStkTop];
             gChanStkBody[gChanStkTop]->flags.data = gChanStkData[gChanStkTop];
@@ -4435,7 +4435,7 @@ GroupRules  ruler = groupRules;
         fflush(stdout);
         return 0; }
     //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-    GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(gJitLastAction);
+    GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(gJitLastAction);
     int r = gJitLastFn(jitBodyField(gJitLastAction));
     entRef->gGroup = entGroup; entRef->flags.data = entData;
     jitSayResult((char*)"jitRefire", r);
@@ -4762,7 +4762,7 @@ extern int jitRunAction(GroupItem action)
         gJitLastFn     = cached->fn;
         gJitLastAction = action;
         //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-        GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
+        GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(action);
         int r = gJitCompileOnly ? 0 : cached->fn(jitBodyField(action));
         entRef->gGroup = entGroup; entRef->flags.data = entData;
         jitSayResult((char*)"jitRunAction", r);
@@ -5027,7 +5027,7 @@ extern int jitRunAction(GroupItem action)
         if (::getenv("INCANT_JIT_PINS"))
             ::fprintf(stderr,"=== jitPins: %s keeps %zu ===\n", d.second.c_str(), gJitCache.back().pins.size()); }
     //  enteredAsACall a body run from here is entered as a call with no argument: lastREF is the action itself, as runAction has it, and is written back after (SEQ 863)
-    GroupBody *entRef = GroupControl::groupController->groupRules->lastREF->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; GroupControl::groupController->groupRules->lastREF->setGroup(action);
+    GroupBody *entRef = ::lastRefSlot()->groupBody; GroupItem *entGroup = entRef->gGroup; int entData = entRef->flags.data; ::lastRefSlot()->setGroup(action);
     int r = gJitCompileOnly ? 0 : fp(jitBodyField(action));
     entRef->gGroup = entGroup; entRef->flags.data = entData;
     jitSayResult((char*)"jitRunAction", r);

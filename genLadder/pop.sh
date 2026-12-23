@@ -10809,6 +10809,19 @@ _ofeq "loopAccessorT new road, @ in a for, a while, a do, and after each (a for 
 _laD () { sed -n "/^LA $1 *\$/,/^LA $2 *\$/p" "$T/la.o" | sed '1d;$d; s/ *$//' | tr '\n' '|'; }
 _ofeq "loopAccessorT AS READ: @x.y and ++x.y take y on the old road and on the new (ruled, 2026-12-16); not ruled: print \"item\" @x drops x on the old, item on the new" "$(_laD 'AS READ' 'AS READ NEW')/$(_laD 'AS READ NEW' END)" "dot 2 laTwo|bumped 10 2|item|/dot 2 laTwo|bumped 10 3|2|"
 
+#  dpRecurT lastREF step 4a (Clay's GO 2 of 2026-12-23; Tony's yes of 10:25): ROWS ONLY, the row from the Skill work. Chati's dpFind recursion: inside a for, a
+#  bare taG, listLengtH and hasMemberS read the walked member, and after the body's call of its own action returns they read the CALLER's member again. The
+#  "before" for step 4c (the slot moves into the action): these rows must read the same after it. The walker and drFind are not jittable today (-8) and run
+#  interpreted after jitter; the rows pin the lines, not which body compiled.
+run2 dpRecurT "$T/dr.o" "$T/dr.e"; check "dpRecurT runs" 0 $?
+sentinel "dpRecurT sentinel" "$T/dr.e" "DPRECURT SENTINEL"
+_drB () { sed -n "/^DR $1 *\$/,/^DR $2 *\$/p" "$T/dr.e" | grep '^before \|^after \|^found ' | sed 's/ *$//'; }
+_drB OLD NEW > "$T/dr.1"; _drB NEW COMPILED > "$T/dr.2"; _drB COMPILED END > "$T/dr.3"
+_ofeq "dpRecurT old road: before and after a recursive call in a for, the bare names read the caller's member (taG listLengtH hasMemberS)" "$(tr '\n' '|' < "$T/dr.1")" "before drA 1 1|before drA1 1 0|after drA1 1 0|after drA 1 1|before drB 1 0|after drB 1 0|before drC 1 1|before drC1 1 0|after drC1 1 0|after drC 1 1|"
+_ofeq "dpRecurT the new road's walker = the old road's, line by line (vacuity: 10 lines)" "$(grep -v '^found' "$T/dr.2" | cmp -s - "$T/dr.1" && echo same || echo differs) $(grep -vc '^found' "$T/dr.2" | tr -d ' ')" "same 10"
+_ofeq "dpRecurT after jitter = the new road interpreted, line by line (vacuity: 11 lines)" "$(cmp -s "$T/dr.2" "$T/dr.3" && echo same || echo differs) $(wc -l < "$T/dr.3" | tr -d ' ')" "same 11"
+_ofeq "dpRecurT Chati's dpFind: an empty-handed first branch, the winner in the second is found (interpreted / after jitter)" "$(grep '^found' "$T/dr.2" | tr '\n' '|')/$(grep '^found' "$T/dr.3" | tr '\n' '|')" "found drB|/found drB|"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
