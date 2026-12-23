@@ -19,6 +19,8 @@ define
     ptLine X=10.5 Y=10.5 X=30.5 Y=30.5 X=10.5 StrokE:=blue;
     ptOpenT X=10.5 Y=10.5 X=30.5 Y=30.5 X=10.5 StrokE:=blue EndPatH;
     ptTwo X=10 Y=10 X=30 FilL:=red;
+    ptXX X=10 X=30 Y=30 X=10 FilL:=red;
+    ptHomeXY HomE X=30 Y=10 Y=30 FilL:=red;
     ptBare X=10 Y=10 X=30 Y=30 X=10;
     ptNoHue X=10 Y=10 X=30 Y=30 X=10 FilL="noSuchColour";
     ptOne x=0 y=0 width=100 height=100 fill=white
@@ -34,6 +36,10 @@ define
         ptShort x=0 y=0 width=40 height=40 shape:=ptTwo;
         ptPlain x=0 y=0 width=40 height=40 shape:=ptBare;
         ptHue x=0 y=0 width=40 height=40 shape:=ptNoHue;
+    ptCorners x=0 y=0 width=40 height=40 fill=white
+        ptTwoX x=0 y=0 width=40 height=40 shape:=ptXX;
+    ptCornerH x=0 y=0 width=40 height=40 fill=white
+        ptHomeTwo x=0 y=0 width=40 height=40 shape:=ptHomeXY;
     ptForm x=0 y=0 width=200 height=100 fill:=white across
         ptLeft width=50% fill:=white shape:=ptTri;
         ptRight width=50% fill:=lightGreen;
@@ -82,6 +88,13 @@ readPDF(pdfRead);
 ptX = 50; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
 ptX = 95; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
 ptX = 150; ptY = 50; ptAt(pdfRead); pixelAt(pdfRead);
+cerr "PT-6 the point rule: X=10 X=30 Y=30 X=10 is three points: the first X is a point on its own, (10,0), then (30,30), then (10,30); inside (15,20) red":;
+drawWalk(ptCorners);
+ptX = 15; ptY = 20; ptAt(ptCorners); pixelAt(ptCorners);
+cerr "PT-7 the point rule: HomE X=30 Y=10 Y=30 is home (0,0), (30,10), (30,30): three points; inside (20,15) red, below the long edge (10,25) white":;
+drawWalk(ptCornerH);
+ptX = 20; ptY = 15; ptAt(ptCornerH); pixelAt(ptCornerH);
+ptX = 10; ptY = 25; ptAt(ptCornerH); pixelAt(ptCornerH);
 cerr "PATHT SENTINEL":;
 stop();
 
@@ -92,3 +105,6 @@ Rows are in genLadder/formsPop.sh. Every white pixel sits beside a painted one o
 as classes. PT-3's points sit on half points so a one point line covers whole pixels.
 EndPatH is written after StrokE in ptOpenT on purpose: written straight after a decimal (X=10.5 EndPatH) the number takes the
 E as an exponent's and the attribute arrives named ndPatH, with no word (measured 2026-12-22; reported, not cured here).
+PT-6 and PT-7 are the point rule's two corners (Tony, 2026-12-22 16:17; Clay's GO 1 of 2026-12-23 14:03): an X followed by a Y is one point;
+otherwise an X or a Y is a point on its own, keeping the other coordinate; every move, HomE included, is a point. Before the rule each
+template gave two points and was refused, so the rows go red on the old walk.

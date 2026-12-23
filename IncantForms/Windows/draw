@@ -9,9 +9,12 @@ define
     // so the point has no line across its base, where the shoulders' top borders and the stem take over.
     drawPoint PercenT X=18 Y=100 X=50 Y=0 X=82 Y=100 EndPatH FilL:=lightGreen StrokE:=drawOutline;
     drawTip PercenT X=26 Y=0 Y=100 X=50 FilL:=lightGreen StrokE:=drawOutline;
+    // The stamp's edge is ONE closed path, written once by drawPerfs at this file's foot: the two colours
+    // here, then an X and a Y for every corner of the perforation, in percent of the stamp's own box.
+    drawEdge PercenT FilL:=darkerGray StrokE:=drawOutline;
     draw window x=400 y=400 width=400 height=450 fill:=gray title="Drawing" closable resize down
         intro="Draw Path Example" height=50 fill:=white text align=center valign=center font:=drawTitle color:=black;
-        stamp overlay fill:=darkerGray
+        stamp overlay shape:=drawEdge
             mat across
                 west width=5%;
                 middle down
@@ -19,7 +22,6 @@ define
                     paper fill:=paleGray rounded=8;
                     south height=5%;
                 east width=5%;
-            cuts overlay;
             arrow down
                 leading height=18%;
                 point height=40% shape:=drawPoint;
@@ -32,55 +34,19 @@ define
                 above height=58%;
                 tip height=32% shape:=drawTip;
 
-    // Shared prototypes for the rectangular bites.
-    drawCut fill:=gray;
-    drawBand across;
-    drawBlank;
-    drawStack down;
-    drawPiece;
-    drawRow;
-    drawWidth code={
-        dw := new("width");
-        *dw = argument;
-        *dw :. isPercenT;
-        *drawPiece :% *dw;
-        };
-    drawHeight code={
-        dh := new("height");
-        *dh = argument;
-        *dh :. isPercenT;
-        *drawPiece :% *dh;
-        };
-    drawOffset code={
-        drawPiece := copyOf(drawBlank);
-        drawWidth(argument);
-        *drawRow +/ *drawPiece;
-        };
-    // A notch is a gray rectangle in the overlay. Frame y runs down.
-    drawCutX;
-    drawCutY;
-    drawCutW;
-    drawCutH;
-    drawNotch code={
-        dnStack := copyOf(drawStack);
-        if drawCutY > 0;
-            drawPiece := copyOf(drawBlank);
-            drawHeight(drawCutY);
-            *dnStack +/ *drawPiece;
-        drawRow := copyOf(drawBand);
-        drawPiece := *drawRow;
-        drawHeight(drawCutH);
-        if drawCutX > 0; drawOffset(drawCutX);
-        drawPiece := copyOf(drawCut);
-        drawWidth(drawCutW);
-        *drawRow +/ *drawPiece;
-        *dnStack +/ *drawRow;
-        draw.stamp.cuts +/ *dnStack;
-        };
     drawX=0;
     drawY=0;
     drawPathSpec;
-    // Only the long, inset leg of a notch takes a bite out of the frame.
+    drawCorner newRoad code={
+        dcX := new("X");
+        *dcX = drawX;
+        drawEdge +% *dcX;
+        dcY := new("Y");
+        *dcY = drawY;
+        drawEdge +% *dcY;
+        };
+    // One step of the walk: move, then write the corner. The last step comes home to the lower left,
+    // where the path began; it is not written again, the path closes itself.
     drawStep newRoad code={
         dsWay = string $argument.taG$;
         dsN := argument;
@@ -88,34 +54,23 @@ define
         if dsName == "DeptH"; dsN := *drawPathSpec[dsName];
         if dsName == "GaP"; dsN := *drawPathSpec[dsName];
         if dsName == "StridE"; dsN := *drawPathSpec[dsName];
-        dsX = drawX;
-        dsY = drawY;
         if dsWay == "RighT"; drawX += *dsN;
         if dsWay == "LefT"; drawX -= *dsN;
         if dsWay == "UP"; drawY -= *dsN;
         if dsWay == "DowN"; drawY += *dsN;
-        if dsName != "StridE"; return;
-        depthN = *drawPathSpec.DeptH;
-        drawCutX = dsX;
-        drawCutY = dsY;
-        if drawX < dsX; drawCutX = drawX;
-        if drawY < dsY; drawCutY = drawY;
-        if drawX == dsX;
-            drawCutW = depthN;
-            drawCutH = *dsN;
-            if dsX == depthN; drawCutX = 0;
-        else
-            drawCutW = *dsN;
-            drawCutH = depthN;
-            if dsY == depthN; drawCutY = 0;
-        drawNotch();
+        dsHome = 0;
+        if drawX == 0;
+            if drawY == 100; dsHome = 1;
+        if dsHome == 0; drawCorner();
         };
     // PerforatioN has setup attributes through PercenT. After that, each
     // side holds its repeat count and four ordered steps, including duplicates.
+    // The walk starts at the lower left; frame y runs down.
     drawPerfs newRoad code={
         drawPathSpec := argument;
         drawX = 0;
         drawY = 100;
+        drawCorner();
         drawing = 0;
         for attributes op in argument;
             if *op.taG == "PercenT";
@@ -156,16 +111,22 @@ geometry here includes a ten percent inset around those two paths.
 
 NEXT DRAWING PASS
 
+THE POINT RULE (Tony, 2026-12-22 16:17): An X followed by a Y is one point.
+Otherwise an X or a Y is a point on its own, keeping the other coordinate.
+Every move, HomE included, is a point.
+
 1. The two tips are closed paths since 2026-12-22 (drawPoint, drawTip,
    named with shape:=; utilities' pathWalk and the floor's displayPath).
-   They were 288 horizontal bands, 864 fields. The gray cutouts are next:
-   they still assume a plain background matching drawCut.
-   See Topics/drawing, item 5, for the proposed displayPath request.
-   Have kant resolve ordered moves and repetitions. Give Core Graphics
-   the points, fill and stroke. Save and restore the context, scale to
-   the current box and rotate around the center so one arrow definition
-   can serve a window or a small button. Here the second orientation
-   is already laid out, with no general rotate operator.
+   They were 288 horizontal bands, 864 fields.
+   The stamp's edge is one closed path since 2026-12-23 (Tony: "it should
+   end up one path, here it is stroke it"). drawPerfs walks PerforatioN
+   once, at this file's foot, and writes the template drawEdge: an X and a
+   Y for every corner, 86 of them, in percent of the stamp's box, so one
+   template serves every size. It is filled darkerGray and stroked
+   drawOutline; the bites are real holes and show whatever is behind.
+   The gray cutouts, which were right only on a gray window, are gone.
+   STILL OPEN from the first note: rotate and scale around the centre so
+   one arrow definition can serve a window or a small button.
 
 2. drawPerfs reads this template's direction groups after PercenT.
    This is not a general rule that any field with attributes repeats.
