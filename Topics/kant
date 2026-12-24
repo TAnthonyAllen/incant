@@ -7,6 +7,14 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-24 morning, seals 647 (stroke, bought: truth-newroad) and 648 (SHUTDOWN). SEQ 935.
+    TRUTH IS BUILT, NEW ROAD ONLY (the road's step 2; e38d925f, full text 7795739b): truthByValue (Instruct.rtn), asked by opIf, opWhile, opDo and testOP's !, && and ||.
+        A field standing on its own is false with no value and no list; a count false at zero; a part found there true; a holder true while it holds something; THE EMPTY HOLDER IS FALSE.
+        The old road and the parser's seats keep truthOf. One pop row moved (CT-6's new-road while, re-pinned by sentence), no forms row. Rows: incant/pop/truthT. Plain rule: docs/kantPatterns.md, 19.
+    PINNED AS READ, not ruled: a declared field attached with +% and holding nothing reads false when found there (truthT 4b); `x = f();` with f handing back an empty field leaves x holding that field's name as text, so x is true (truthT 7b; emptyStaysT's rule).
+    NEXT, the road's order: lastREF 4c, then the scaffolding sweep, then the one-road census.
+    Numbers: pop 4741 green and 59 red; canary 525; the rest as at 646.
+
 2026-12-23 morning, seals 643 (stroke, bought: lastref-door) and 644 (SHUTDOWN). SEQ 933.
     THE SPINE: the road to one road (Tony, 10:20; CLAUDE.md and parked). Its order from here: truth (ruled 10:25, built new road only), lastREF 4c, the scaffolding sweep, the one-road census.
     TRUTH IN KANT, COUNTED (docs/truthRecon.md) AND RULED (Tony, 2026-12-23 10:25, Clod's lean (c); the text is in IncantForms/WorkingOn/parked; not built, new road only): "an empty field is false everywhere" cannot be had (kant's own grammar and the forms test valueless marker words with if; kant does not start).
