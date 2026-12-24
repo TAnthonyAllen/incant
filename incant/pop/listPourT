@@ -1,0 +1,83 @@
+Start();
+include(utilities);
+include(styles);
+search FORMs cOLOr fONTs sTYLEs Utilities;
+include("IncantForms/Windows/list");
+registry(ListPourT);
+search reset ListPourT FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    lpCols
+        Name;
+        Plays zero="zip";
+        Skips zero="none";
+        Year;
+    lpPlain
+        Name;
+        Plays;
+        Skips;
+        Year;
+    lpRows
+        one
+            Name="Missing"; Plays; Skips; Year=0;
+        two
+            Name="ZeroZero"; Plays=0; Skips="0"; Year="0";
+        three
+            Name="NonzeroNo"; Plays=12; Skips="55555"; Year=666666;
+    lpNowhere;
+    lpOwn window x=0 y=0 width=600 height=fit down fill:=pageFill font:=bodyFont
+        lpBody down="*" pour:=lpRows
+            lpRow across="*" pour:=each formats:=lpNowhere height=30
+                lpCell="{each}" text;
+    lpSay code={
+        lsTwo := lpRows["two"];
+        lsOne := lpRows["one"];
+        lsP := *lsTwo["Plays"];
+        lsS := *lsTwo["Skips"];
+        lsY := *lsTwo["Year"];
+        lsE := *lsOne["Plays"];
+        lsPv = string $*lsP$;
+        lsSv = string $*lsS$;
+        lsYv = string $*lsY$;
+        lsEd = *lsE.datA;
+        lsN = lpRows.listLengtH;
+        lsC = lpCols.listLengtH;
+        cout "LP SOURCE" argument "records" lsN "columns" lsC "row two holds" lsPv lsSv lsYv "row one Plays data" lsEd:;
+        };
+    ;
+showPath.path = "/tmp/incantTest.pdf";
+viewer = 0;
+lpSay("before");
+cout "LP PASS zero":;
+listFormats := lpCols;
+listSource := lpRows;
+show(listExample);
+lpSay("after");
+cout "LP PASS plain":;
+listFormats := lpPlain;
+show(listExample);
+cout "LP PASS nowhere":;
+show(lpOwn);
+lpSay("last");
+cout "LP PASS end":;
+cerr "LISTPOURT SENTINEL":;
+stop();
+
+listPourT -- the list form pours the records themselves, and a zero is drawn as its column's zero text where the
+value becomes text (forms (b) stroke 2; Clay's GO 3 of 2026-12-24; the homes are docs/pourRecordsRecon.md's).
+Rows in genLadder/formsPop.sh. The playlist test (the outline stays with its record through a sort) is clickKeysT's.
+
+The rows read drawSpans' own lines: one for each cell that draws text, "drawn N of N" being the characters drawn.
+An empty cell draws nothing and has no line. So every text here has a length of its own:
+    headings        Name 4, Plays 5, Skips 5, Year 4
+    row one         Missing 7; Plays and Skips EMPTY (no line); Year is a zero in a column with no zero text: "0", 1
+    row two         ZeroZero 8; Plays the count 0 -> "zip" 3; Skips the text "0" -> "none" 4; Year the text "0" -> 1
+    row three       NonzeroNo 9; 12 -> 2; 55555 -> 5; 666666 -> 6 (other values pass through)
+PASS zero   listFormats pointed at lpCols: 7 1 / 8 3 4 1 / 9 2 5 6.
+PASS plain  the SIBLING: the same records, the column list with no zero=: row two reads 8 1 1 1.
+PASS nowhere a form of this file whose row says formats:=lpNowhere, a field that holds nothing. PINNED AS READ: setFrame
+            takes an attribute pointed at an empty field for a look's placeholder and refuses it by name, once a row
+            (three), so the run exits 4; the zeros are drawn as 0.
+LP SOURCE   before the first show, after it and at the end: three records, four columns, row two still holds
+            0 0 0 and row one's Plays still holds no data. The record is never written.
+
+Control (H7): tsZeroText's call taken out of typeset's {each} -- PASS zero's row two reads 8 1 1 1.

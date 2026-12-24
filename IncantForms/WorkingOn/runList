@@ -17,6 +17,6 @@ define
     ;
 runDelimit(playlistLoad);
 listFormats := columns;
-listRecords(danceSource);
+listSource := danceSource;
 show(listExample);
 stop();

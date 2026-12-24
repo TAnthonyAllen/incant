@@ -56,11 +56,21 @@ define
 registry(ClickKeysT);
 search reset ClickKeysT SortActions FORMs cOLOr fONTs sTYLEs Utilities;
 define
+    ckCols
+        Name;
+        Artist;
+        Genre;
+        Plays;
+        Skips;
     ckSource
-        one Name="Delta" Artist="Abba" Genre="Pop" Plays=3 Skips=9;
-        two Name="Alpha" Artist="Cher" Genre="Rock" Plays=1 Skips=7;
-        three Name="Charlie" Artist="Beck" Genre="Jazz" Plays=4 Skips=8;
-        four Name="Bravo" Artist="Devo" Genre="Folk" Plays=2 Skips=6;
+        one
+            Name="Delta"; Artist="Abba"; Genre="Pop"; Plays=3; Skips=9;
+        two
+            Name="Alpha"; Artist="Cher"; Genre="Rock"; Plays=1; Skips=7;
+        three
+            Name="Charlie"; Artist="Beck"; Genre="Jazz"; Plays=4; Skips=8;
+        four
+            Name="Bravo"; Artist="Devo"; Genre="Folk"; Plays=2; Skips=6;
     ckUp source:=ckSource column="Name";
     ckDown source:=ckSource column="Name" sortDescending;
     ckHeading code={
@@ -68,11 +78,15 @@ define
         ckUp.column = heading;
         ckDown.column = heading;
         if shiftKeyed;
-            listRecords(sortRecords(ckDown));
+            listSource := sortRecords(ckDown);
         else
-            listRecords(sortRecords(ckUp));
+            listSource := sortRecords(ckUp);
         cout "ORDER" heading shiftKeyed controlKeyed commandKeyed:;
-        for shownRow in listStuff; members
+        ckTracks(*listSource);
+        };
+    // handedIn an old-road for does not walk what a holder holds, so the shown result is handed to this walker
+    ckTracks code={
+        for shownRow in argument; members
             titleText := *shownRow[1];
             cout "TRACK" titleText:;
         };
@@ -101,6 +115,7 @@ define
     plWant = 0;
     plSeen = 0;
     plCount = 0;
+    plWhich = 0;
     plAt;
     plWalk code={
         for grup in argument; members
@@ -111,6 +126,7 @@ define
                 pwB = 0;
                 if *grup["border"];     pwB = *grup["border"];
                 if pwB == 2;            plCount += 1;
+                if pwB == 2;            plWhich = plSeen;
             if *grup.hasMemberS;    plWalk(*grup);
         };
     plLay code={
@@ -118,23 +134,27 @@ define
         plLaid := setFrame(plReq);
         plSeen = 0;
         plCount = 0;
+        plWhich = 0;
         plWalk(*plLaid);
-        cout "PLAYLIST" argument "cells" plSeen "outlined" plCount:;
+        cout "PLAYLIST" argument "cells" plSeen "outlined" plCount "cell" plWhich:;
         };
     plPin code={
         plWant = 11;
+        ckUp.column = "Name";
+        listSource := sortRecords(ckUp);
         plLay("fresh");
         clickField(*plAt);
         plLay("clicked");
         plLay("again");
         ckUp.column = "Artist";
-        listRecords(sortRecords(ckUp));
+        listSource := sortRecords(ckUp);
         plLay("sorted");
         unselect(listExample);
         };
     ;
 listExample.listHead +% copyOf(ckAttach.onClick);
-listRecords(sortRecords(ckUp));
+listFormats := ckCols;
+listSource := sortRecords(ckUp);
 show(listExample);
 ckClick(case00);
 ckClick(case01);
@@ -181,6 +201,12 @@ after the statement) leaves another registry current, and a physical click runs 
 script's end. So the last two clicks here carry `later`: they are done inside the loop, by point, one plain and one
 with shift, and this file's registry IS on its search list. Take ClickKeysT off the search line and every click
 here refuses by name (measured while writing this file).
+
+RESPELLED 2026-12-24 (forms (b) stroke 2, Clay's GO 3): the list form pours the records themselves. ckSource's cells are members
+(a pour works on members), ckCols is the column list the headings pour, listSource is pointed at each sorted result where
+listRecords() was called, and ckTracks walks the result handed in. The values every row read are unchanged but the playlist's:
+after the sort the outline is on cell 6, row 2's first, which is Charlie (by Beck) again: it stayed with its record.
+plPin sorts by Name first (the eleventh click left the list by Artist), so row 3 is Charlie when its cell is clicked.
 
 Control (H7): the same file run with WINDOW_CLICK_NOKEYS=1 -- every ORDER reads 0 0 0 and every click sorts
 ascending.

@@ -4,6 +4,11 @@ Clay's GO 1 of 2026-12-20 15:08 (Tony 15:07: "yes, good plan"); SEQ 922, assigne
 Every reading below is **kant**, run on trunk's binary at seal 628. The probes were scratch files outside the tree; the pour change
 was tried in a scratch COPY of `incant/utilities`, and the fleet was counted in a scratch clone. Trunk's files are unchanged.
 
+> **BUILT. Stroke 1 (cells are members; a pour follows one holder) sealed 629 on 2026-12-20. Stroke 2 (the list form onto the pour) built
+> 2026-12-24, Clay's GO 3: `listStuff`, `listNames`, `listCell` and `listRecords` are gone from `IncantForms/Windows/list`; the driver points
+> `listSource` and `listFormats`; the zero text is `tsZeroText` in `incant/utilities`, called where typeset's `{each}` finds its value, told by the
+> row's `formats:=`. Rows: `listPourT` and clickKeysT's playlist row in `genLadder/formsPop.sh`. What follows is the sizing as written, dated.**
+
 ## The one fact everything turns on
 
 A pour walks MEMBERS (`pourRepeat`, `incant/utilities`: `for grup in argument; members`). A record from `runDelimit` holds its cells as

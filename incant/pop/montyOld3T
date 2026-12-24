@@ -120,6 +120,7 @@ define
                     if tsEachHit == 1;
                         tsFound := **tsEach;
                         tsHit = 1;
+                        tsZeroText(*tsWho);
                     if tsEachHit == 0;
                         tyFt := *tsWho.taG;
                         cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;

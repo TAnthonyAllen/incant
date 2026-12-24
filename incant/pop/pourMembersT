@@ -155,7 +155,7 @@ define
     pmAttach onClick:=pmHeading;
     pmClickAt form:=listExample px=600 py=28;
     pmOrder code={
-        for shownRow in listStuff; members
+        for shownRow in argument; members
             titleText := *shownRow[1];
             cout "PM TRACK" titleText:;
         };
@@ -173,8 +173,9 @@ pmLay(pmHeld);
 pmSecond := pmShown;
 pmLay(pmTwice);
 listExample.listHead +% copyOf(pmAttach.onClick);
-listRecords(sortRecords(pmUp));
-pmOrder();
+listFormats := pmWant;
+listSource := sortRecords(pmUp);
+pmOrder(*listSource);
 show(listExample);
 windowClick(pmClickAt);
 cout "PM SOURCE AFTER records" pmRead.listLengtH:;
@@ -201,7 +202,8 @@ The query (a term finds its child by tag, attribute or member alike; Tony, 2026-
 member cells, and nothing for a name not there.
 
 CHATI'S CASES, ON A COPY: sortRecords (the frozen copy clickKeysT holds, of 2026-12-19) sorts the member-cell
-records by Artist; the list form (IncantForms/Windows/list, listRecords) shows them; a click on the second
+records by Artist; the list form (IncantForms/Windows/list) shows them, pouring the records themselves
+since 2026-12-24 (listSource pointed at the sorted result, listFormats at the column list; pmOrder is handed the result); a click on the second
 heading names its column.
 
 THE ORDER OF THIS FILE is Chati's runClickList's: the reader runs BEFORE sortRecords is defined, and DelimitedData

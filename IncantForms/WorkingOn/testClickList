@@ -1,0 +1,121 @@
+// From Groups run incant IncantForms/WorkingOn/testClickList after wiring mouse modifiers.
+// Trace only. ORDER gives column, Shift, Control, Command. AFTER should be 0 0 0.
+Start();
+windows = 2;
+show(firstLight);
+include(utilities);
+include(styles);
+include("IncantForms/WorkingOn/delimitedData");
+search FORMs cOLOr fONTs sTYLEs DelimitedData Utilities;
+include("IncantForms/Windows/list");
+registry(ListTest);
+define
+    columns
+        Name;
+        Artist;
+        Genre;
+        Plays zero="-";
+        Skips zero="-";
+    danceSource;
+    playlistLoad File="Tests/Dance.txt" reader:=tabRows wanted:=columns into:=danceSource;
+    ;
+
+runDelimit(playlistLoad);
+listFormats := columns;
+
+// Finish reading before defining column. DelimitedData has a counter by that name.
+include("IncantForms/WorkingOn/sortRecords");
+search reset ListTest SortActions FORMs cOLOr fONTs sTYLEs Utilities;
+registry(ListTest);
+define
+    // Dance.txt uses unsigned decimal text for the two counts.
+    digits
+        digit0=0;
+        digit1=1;
+        digit2=2;
+        digit3=3;
+        digit4=4;
+        digit5=5;
+        digit6=6;
+        digit7=7;
+        digit8=8;
+        digit9=9;
+    totalHere = 0;
+    oneDigit isRule dValue^=[0-9] guard='n' code={
+        dText = string $*dValue$;
+        dName = string $"digit" dText$;
+        digitValue := digits[dName];
+        totalHere *= 10;
+        totalHere += *digitValue;
+        return 1;
+        };
+    digitsHere isRule oneDigit+^ guard='n';
+    playlistCount code={
+        if argument.datA == 0; return;
+        totalHere = 0;
+        digitsHere(argument);
+        clear(argument);
+        argument = totalHere;
+        };
+    playlistCounts code={
+        for track in argument; members
+            playlistCount(*track.Plays);
+            playlistCount(*track.Skips);
+        };
+
+    ascending source:=danceSource column="Artist";
+    descending source:=danceSource column="Artist" sortDescending;
+    sortHeading code={
+        heading = string $argument.pourEntry$;
+        ascending.column = heading;
+        descending.column = heading;
+        if shiftKeyed;
+            listSource := sortRecords(descending);
+        else
+            listSource := sortRecords(ascending);
+        cout "ORDER" heading shiftKeyed controlKeyed commandKeyed:;
+        shownTracks(*listSource);
+        };
+    // An old-road for does not walk what a holder holds, so the result is handed in.
+    shownTracks code={
+        for shownRow in argument; members
+            titleText := *shownRow[1];
+            cout "TRACK" titleText:;
+        };
+    case00 form:=listExample px=100 py=28;
+    case01 form:=listExample px=100 py=28 shift;
+    case10 form:=listExample px=330 py=28 control;
+    case11 form:=listExample px=330 py=28 shift control;
+    case20 form:=listExample px=560 py=28 command;
+    case21 form:=listExample px=560 py=28 shift command;
+    case30 form:=listExample px=790 py=28;
+    case31 form:=listExample px=790 py=28 shift;
+    case40 form:=listExample px=1020 py=28;
+    case41 form:=listExample px=1020 py=28 shift;
+    attachHeading onClick:=sortHeading;
+    ;
+listExample.listHead +% copyOf(attachHeading.onClick);
+playlistCounts(danceSource);
+listSource := sortRecords(ascending);
+show(listExample);
+windowClick(case00);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case01);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case10);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case11);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case20);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case21);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case30);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case31);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case40);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+windowClick(case41);
+print "AFTER" shiftKeyed controlKeyed commandKeyed:;
+stop();
