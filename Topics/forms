@@ -102,7 +102,8 @@ SIZE (Tony, 2026-11-22, standing): forms tend to be drawn small. When something 
                  A parent that NAMES overlay places each child from its own x and y, measured from the parent (stroke 3, seal 458). A parent naming no direction stacks, as down: ruled (SEQ 627 R0).
                  isHidden and noRoom are built (seal 459): two flags. A field written isHiddeN takes no room and is not drawn; a field wholly outside its parent's box is flagged noRooM on the laid-out copy and is not drawn.
     stroke 4     DONE (seal 465). layoutFrame is utilities' field and a request's frame:=. Layout writes it as ONE WHOLE WRITE (layoutFrame = a field holding x y width height): the four values arrive and its listeners are told once; a form's listener calls redrawForm. Pinned on firstLight (resizeLightT RG-1 to RG-5): a resize reads like a fresh run. Writing one of the four alone tells nobody (resizeListenT). What calls it for real is windows, step 10.
-    not built    margin; windows, a real click from a point and bubbling are Topics/windows (2026-11-19). (fit is parked: Topics/features 33.) The mock click and selection by name are built (G1).
+    margin       BUILT (SEQ 742): margin=N, the content stands N points in from the field's edges; the box that decides noRoom stays the field's own (incant/utilities, marginIn). The draw form's frame uses it. (Corrected 2026-12-24: this line said margin was not built.)
+    not built    windows, a real click from a point and bubbling are Topics/windows (2026-11-19). (fit is parked: Topics/features 33.) The mock click and selection by name are built (G1).
     drawing      what is drawn and not drawn, and formsPop's count: Topics/drawing, State.
 
 /*****************************************************************************

@@ -61,5 +61,14 @@ copying it, `hits := runQuery(emptyRequest);`, and read `*hits.listLengtH`.
 The number reads the E as an exponent's, across the blank, and says nothing. Until it is cured, do not write a decimal
 straight before a word that starts with E: put another attribute between them.
 
+**7. An action's empty field, copied, arrives as its name.** SEEN 2026-12-24, not ruled, not cured.
+
+    x = f();            f ends in `return someEmptyField;`
+    if x;               true: x holds the text someEmptyField
+
+`=` from an empty field copies the only thing there is, the field's name (item 5's rule, and emptyStaysT's). So `x` has
+a value and reads true, on the new road's truth too (truthT row 7b pins it as read). `return;` with nothing is the
+spelling that hands back nothing.
+
 **When an answer looks odd, ask these three.** Did the line end with a sign? Is this number a real value, or a field's own
 name or the length of a word? Was the thing I set read before I set it?
