@@ -200,3 +200,21 @@ same way, from one line in `incant/utilities`, but a marked body read later with
 `kgPassTwo` has no such later door. To see which you got: `loadedFiles["kantPassTwo"]` holds the file's mark when it ran.
 With the switch on and the file missing, the include ends the run at exit 2 by the engine's could-not-open line (ruled as
 built, Tony, 2026-12-14). Measured: `docs/kantGrammarOwnRecon.md`, step 4.
+
+**19. What `if x;` asks: is there a value. On the newer grammar only** (an action marked `newRoad`, and kant's own library).
+
+    dfChild = dpFind(*grup);
+    if dfChild;     return dfChild;         // false when dpFind came back with nothing
+
+The rule (Tony, 2026-12-23), the same in `if`, `while`, `do`, `!`, `&&` and `||`, before and after `jitter;`:
+
+- a field standing on its own (declared, a local, an action's answer) is **false when it holds no value and no list**;
+- a count or a number is false at zero; the text "0" is true;
+- a field with members or attributes is true, value or not;
+- a part found in a field (`x["k"]`, an attribute written in a define) is true by being there, value or not (a marker); a part holding 0 is false, and a part that is not there is false;
+- a holder is true while it holds something, whatever that is; `*h` asks the thing it holds. A holder that holds nothing is false.
+
+Rows: `truthT`. Three things to watch, pinned as they read: a declared field that was attached to another with `+%`
+and holds nothing reads false when found there (it is still the registry's own entry); `x = f();` where f hands back an
+EMPTY FIELD leaves x holding that field's name as text, so x reads true (`return;` with nothing is the way to say "not
+found"); and on the older grammar none of this holds: there a field is true by being there (frozen until that grammar retires).

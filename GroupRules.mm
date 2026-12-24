@@ -11042,7 +11042,7 @@ GroupItem 	*cond = arms->get(2);
 	else if ( doKind ) break;
 	GroupItem *test = cond;
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
-	if ( !::truthOf(test) ) break;
+	if ( !::truthByValue(test) ) break;
 	}
 	if ( doRuler->branchKind == 3 ) return bodyResult;
 	
@@ -11540,7 +11540,7 @@ GroupItem 	*result = 0;
 	 if ( cond && (void*)cond->groupBody->gMethod == (void*)&testOP ) cond = ::testOP(cond); 
 	// condRefused a condition that refused takes neither arm: the else is a choice, and no choice was made
 	 if ( GroupControl::groupController->groupRules->refused && !GroupControl::groupController->groupRules->jitting ) return 0; 
-	if ( ::truthOf(cond) )
+	if ( truthByValue(cond) )
 		arm = thenArm;
 	else	arm = elseArm;
 	if ( !arm )
@@ -12625,7 +12625,7 @@ GroupItem 	*body = arms->get(2);
 	for (;;) {
 	GroupItem *test = cond;
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
-	if ( !::truthOf(test) ) break;
+	if ( !::truthByValue(test) ) break;
 	whileRuler->branchKind = 0;
 	bodyResult = 0;
 	if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -15793,6 +15793,12 @@ GroupItem 	*lookup = 0;
 		return 0;
 	// kindPick the per-kind member is picked here as runOPdirect picks it; without it += reached opPlusEQ, which is only the named refusal (SEQ 805)
 	 if ( op->groupBody->flags.hasMembers && !op->groupBody->flags.isUnary ) op = ::pickKindOP(op,target,argument); 
+	// truthSeats on this road !, && and || answer by truthByValue, as opIf, opWhile and opDo do; opNOT, opAND and opOR themselves stay the old road's (Tony, 2026-12-23: truth, new road only)
+	
+	if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthByValue(argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
+	if ( (void*)op->groupBody->gOp == (void*)&opAND ) return ( ::truthByValue(target) && ::truthByValue(argument) ) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
+	if ( (void*)op->groupBody->gOp == (void*)&opOR ) return ( ::truthByValue(target) || ::truthByValue(argument) ) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
+	
 	if ( op->groupBody->flags.isUnary && argument )
 		result = op->groupBody->gMethod(argument);
 	else
@@ -16029,6 +16035,30 @@ GroupItem 	*result = 0;
 		::showTree(result,"    ");
 	else	::fprintf(stderr,"    (parse FAILED)\n");
 	return ruler->trueResult;
+}
+
+// truthByValue THE NEW ROAD'S TRUTH (Tony, 2026-12-23 10:25; docs/truthRecon.md, reading 7): a field standing on its own is false when it holds no value and no list; a count is false at zero; a part found there with no value is true, a marker; a holder is true while it holds something. Asked by opIf, opWhile, opDo and testOP's !, && and ||; the old road and the parser's seats keep truthOf
+extern "C" int truthByValue(GroupItem *field)
+{
+	if ( !field )
+		return 0;
+	if ( isCOUNT(field->groupBody->flags.data) || isNUMBER(field->groupBody->flags.data) )
+		return field->groupBody->gCount != 0;
+	
+	GroupBody *b = field->groupBody;
+	if ( b->gMethod || b->gOp ) return 1;
+	if ( (b->groupList && b->groupList->listLength > 0) || (b->propertyList && b->propertyList->listLength > 0) ) return 1;
+	// emptyHolder a holder that holds nothing has no value and no list: false (pinned by truthT row 7)
+	if ( isGROUP(b->flags.data) ) return b->gGroup ? 1 : 0;
+	if ( b->flags.data ) return 1;
+	// standsAlone a local, an argument, a field with no parent and a registry's own entry stand on their own: empty is false. Anything else is a part of a field: being there is its value
+	if ( b->flags.isLocal || b->flags.isArgument ) return 0;
+	if ( !b->registry ) return field->parent ? 1 : 0;
+	if ( !b->tag ) return 0;
+	GroupItem *entry = b->registry->get(b->tag);
+	if ( entry && entry->groupBody == b ) return 0;
+	
+	return 1;
 }
 
 // truthOf THE OPERAND TRUTHINESS CONTRACT, in ONE place (Tony, 2026-08-11): absent is false, a numeric node answers by its value, any other node is true by presence

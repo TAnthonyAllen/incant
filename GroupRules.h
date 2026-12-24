@@ -624,6 +624,7 @@ extern "C" GroupItem *traitPercentMark();
 extern "C" GroupItem *traitRefMark();
 extern "C" int traitRefMarks(GroupItem *host, GroupItem *attributes);
 extern "C" GroupItem *treeOf(GroupItem *argument);
+extern "C" int truthByValue(GroupItem *field);
 extern "C" int truthOf(GroupItem *field);
 extern "C" void unMark(GroupItem *bufField);
 extern "C" GroupItem *unWrap(GroupItem *result);
