@@ -1,5 +1,10 @@
 # Truth in kant: what would move if a field's value decided its truth (2026-12-23, read-only)
 
+**2026-12-24: BUILT, on the new road only (Tony's ruling of 2026-12-23 10:25, reading 7 below; branch truth-newroad).**
+`truthByValue` (Instruct.rtn) is asked by the new road's `if`, `while`, `do`, `!`, `&&` and `||`; the old road and the
+parser's seats keep `truthOf`. Rows: `incant/pop/truthT`. The plain rule is `docs/kantPatterns.md`, pattern 19. What
+follows is the count as it was taken on 2026-12-23, with both roads changed at once.
+
 Clay's GO 1 of 2026-12-23, on Chati's request at the bar (dpFind: a recursive miss leaves `dfChild` empty, yet
 `if dfChild;` takes the arm). Nothing is built. Trunk is 516cb965. Every number below was run today: part (a) on trunk's
 binary, part (b) in a scratch clone outside the tree whose control run read exactly as banked (pop 4722 green and 59 red,

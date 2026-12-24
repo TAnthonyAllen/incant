@@ -1,0 +1,184 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(TruthT);
+define
+    tr = 0; tn = 0;
+    tvEmpty; tvZero = 0; tvOne = 1; tvStrZ = "0"; tvClr; tvKeep;
+    tvList; tvLE; tvla = 4; tvlz = 0; tvlb = 2; tvMark;
+    tvParts tvpFour=4 tvpZero=0 tvpMark;
+    tvHZ; tvHE; tvHC; tvHN;
+    tvRoot; tvA; tvA1; tvB; tvC; tvC1; tvOther = 1; describe = "win";
+    tvChild; tvHit;
+    tvANothing newRoad code={ tvQ = 1; };
+    tvAEmpty newRoad code={ return tvEmpty; };
+    tvAList newRoad code={ return tvList; };
+    tvFind newRoad code={
+        for members grup in argument;
+            if listLengtH;
+                if *grup["describe"];
+                    return grup;
+            if hasMemberS;
+                tvChild = tvFind(*grup);
+                if tvChild;
+                    return tvChild;
+        return;
+        };
+    tvGo newRoad code={
+        tvHit = tvFind(argument);
+        cerr "T found" tvHit.texT:;
+        };
+    tvNew newRoad code={
+        tr = 0; if tvEmpty; tr = 1; cerr "T row declared" tr:;
+        tvClr = 5; clear(tvClr); tr = 0; if tvClr; tr = 1; cerr "T row cleared" tr:;
+        clear(tvLE); tr = 0; if tvLE; tr = 1; cerr "T row membersCleared" tr:;
+        tr = 0; if tvAEmpty(); tr = 1; cerr "T row ansEmpty" tr:;
+        tr = 0; if tvANothing(); tr = 1; cerr "T row ansNothing" tr:;
+        tvKeep = tvAEmpty(); tr = 0; if tvKeep; tr = 1; cerr "T row ansKept" tr:;
+        tr = 0; if tvZero; tr = 1; cerr "T row zero" tr:;
+        tr = 0; if tvOne; tr = 1; cerr "T row one" tr:;
+        tr = 0; if tvStrZ; tr = 1; cerr "T row textZero" tr:;
+        tr = 0; if tvList; tr = 1; cerr "T row members" tr:;
+        tr = 0; if tvAList(); tr = 1; cerr "T row ansMembers" tr:;
+        tr = 0; if tvParts["tvpMark"]; tr = 1; cerr "T row partMarker" tr:;
+        tr = 0; if tvParts["tvpZero"]; tr = 1; cerr "T row partZero" tr:;
+        tr = 0; if tvParts["tvpFour"]; tr = 1; cerr "T row partFour" tr:;
+        tr = 0; if tvParts["noSuch"]; tr = 1; cerr "T row partMissing" tr:;
+        tr = 0; if tvList["tvMark"]; tr = 1; cerr "T row attachedEmpty" tr:;
+        tr = 0; if tvList["tvla"]; tr = 1; cerr "T row attachedFour" tr:;
+        tvHZ := tvZero; tr = 0; if tvHZ; tr = 1; cerr "T row holdZero" tr:;
+        tvHZ := tvZero; tr = 0; if *tvHZ; tr = 1; cerr "T row starHoldZero" tr:;
+        tvHE := tvEmpty; tr = 0; if tvHE; tr = 1; cerr "T row holdEmpty" tr:;
+        tvHE := tvEmpty; tr = 0; if *tvHE; tr = 1; cerr "T row starHoldEmpty" tr:;
+        tvHC := tvOne; clear(tvHC); tr = 0; if tvHC; tr = 1; cerr "T row holderCleared" tr:;
+        tr = 0; if tvHN; tr = 1; cerr "T row holderNever" tr:;
+        tr = 0; if !tvEmpty; tr = 1; cerr "T row not-declared" tr:;
+        tr = 0; if tvEmpty && tvOne; tr = 1; cerr "T row and-declared" tr:;
+        tr = 0; if tvEmpty || tvZero; tr = 1; cerr "T row or-declared" tr:;
+        tr = 0; if !tvZero; tr = 1; cerr "T row not-zero" tr:;
+        tr = 0; if tvZero && tvOne; tr = 1; cerr "T row and-zero" tr:;
+        tr = 0; if tvZero || tvZero; tr = 1; cerr "T row or-zero" tr:;
+        tr = 0; if !tvOne; tr = 1; cerr "T row not-one" tr:;
+        tr = 0; if tvOne && tvOne; tr = 1; cerr "T row and-one" tr:;
+        tr = 0; if tvOne || tvZero; tr = 1; cerr "T row or-one" tr:;
+        tr = 0; if !tvList; tr = 1; cerr "T row not-members" tr:;
+        tr = 0; if tvList && tvOne; tr = 1; cerr "T row and-members" tr:;
+        tr = 0; if tvList || tvZero; tr = 1; cerr "T row or-members" tr:;
+        tr = 0; if !tvParts["tvpMark"]; tr = 1; cerr "T row not-partMarker" tr:;
+        tr = 0; if tvParts["tvpMark"] && tvOne; tr = 1; cerr "T row and-partMarker" tr:;
+        tr = 0; if tvParts["tvpMark"] || tvZero; tr = 1; cerr "T row or-partMarker" tr:;
+        tr = 0; if !tvHZ; tr = 1; cerr "T row not-holdZero" tr:;
+        tr = 0; if tvHZ && tvOne; tr = 1; cerr "T row and-holdZero" tr:;
+        tr = 0; if tvHZ || tvZero; tr = 1; cerr "T row or-holdZero" tr:;
+        tr = 0; if !tvAEmpty(); tr = 1; cerr "T row not-ansEmpty" tr:;
+        tr = 0; if tvAEmpty() && tvOne; tr = 1; cerr "T row and-ansEmpty" tr:;
+        tr = 0; if tvAEmpty() || tvZero; tr = 1; cerr "T row or-ansEmpty" tr:;
+        };
+    tvWhile newRoad code={
+        tn = 0;
+        while argument;
+            tn = tn + 1;
+            if tn == 3;
+                break;
+        cerr "T row while" tn:;
+        };
+    tvLoc newRoad code={
+        tr = 0; if tvNever; tr = 1; cerr "T row local" tr:;
+        };
+    tvWE newRoad code={
+        tn = 0;
+        while tvEmpty;
+            tn = tn + 1;
+            if tn == 3;
+                break;
+        cerr "T row while-declared" tn:;
+        tn = 0;
+        while tvOne;
+            tn = tn + 1;
+            if tn == 3;
+                break;
+        cerr "T row while-one" tn:;
+        };
+    tvDE newRoad code={
+        tn = 0;
+        do
+            tn = tn + 1;
+            if tn == 3;
+                break;
+        while tvEmpty;
+        cerr "T row do-declared" tn:;
+        tn = 0;
+        do
+            tn = tn + 1;
+            if tn == 3;
+                break;
+        while tvOne;
+        cerr "T row do-one" tn:;
+        };
+    ;
+search TruthT Utilities UnitTests KantJitter;
+tvList +% tvla;
+tvList +% tvlz;
+tvList +% tvMark;
+tvLE +% tvlb;
+tvA1 +% tvOther;
+tvA +/ tvA1;
+tvB +% describe;
+tvC1 +% describe;
+tvC +/ tvC1;
+tvRoot +/ tvA;
+tvRoot +/ tvB;
+tvRoot +/ tvC;
+cerr "T NEW":;
+tvNew();
+tvLoc();
+tvWE();
+tvDE();
+tvGo(tvRoot);
+jitter;
+cerr "T COMPILED":;
+tvNew();
+tvLoc();
+tvWE();
+tvDE();
+tvGo(tvRoot);
+cerr "T END":;
+cerr "TRUTHT SENTINEL":;
+stop();
+
+truthT -- truth on the new road only (Clay's GO 1 of 2026-12-24; Tony's ruling of 2026-12-23 10:25; docs/truthRecon.md,
+reading 7). The road to one road, step 2. The plain rule is docs/kantPatterns.md, pattern 19.
+
+A field standing on its own (declared, a local, an action's answer) is false when it holds no value and no list. A count
+is false at zero. A part found in a field is true by being there, value or not. A field with members is true. A holder
+is true while it holds something, and *h asks what it holds. if, while, do, !, && and || all ask one function,
+truthByValue (Instruct.rtn); the old road and the parser's own seats keep truthOf.
+
+Every line is `tr = 0; if <x>; tr = 1;` and prints tr. The same bodies run again after jitter.
+
+    T NEW        the bodies interpreted
+    T COMPILED   after jitter: tvNew, tvWE, tvDE and tvGo compile; tvLoc (a kindless local), tvANothing and tvFind do not
+                 and run interpreted, as the jitter's own lines say
+
+The rows, by the order's numbers:
+    1   Chati's dpFind (tvFind) with a bare `if tvChild;`: the first branch comes back with nothing, the winner is in the second
+    2   declared, cleared, membersCleared, local, ansEmpty, ansNothing: false
+    3   zero false, one true, textZero true; members and ansMembers true
+    4   tvParts is written in the define with three parts: partMarker (no value) true, partZero false, partFour true, partMissing false
+    4b  AS READ: tvMark is a declared field attached to tvList with +%. Found there it reads false: it is still TruthT's own entry
+    5,6 holdZero and holdEmpty true; starHoldZero and starHoldEmpty false
+    7   THE EMPTY HOLDER IS FALSE: holderCleared (h := x; clear(h);) and holderNever (declared, never given anything)
+    7b  AS READ: ansKept. `x = f();` where f hands back an empty field leaves x holding that field's name as text (emptyStaysT pins
+        it), so x is true. Not truth's doing. `return;` with nothing is the way to say "not found", as tvFind does
+    8   not-, and-, or- lines: the same fields under !, && 1 and || 0
+
+No old-road rows: the old road is frozen and reads as it did (Tony, 2026-12-23 10:20).

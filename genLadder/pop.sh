@@ -701,6 +701,10 @@ _ctwant () {  # $1 id, $2 form -> the ruled value
         *) echo 3 ;;
     esac
 }
+#  RE-PINNED BY SENTENCE 2026-12-24 (truth, new road only; Tony's ruling of 2026-12-23 10:25): CT-6's NEW-ROAD while reads 0 where it read 3. The label an
+#  action hands back there holds no value and no list, and on the new road a field standing on its own with neither is false (truthByValue). Its old-road row
+#  stays 3 (the freeze), and its if rows stay 1 on both roads: `if ctX = f();` assigns, and ctX then holds the label's name as text.
+_ctwantN () { case "$1.$2" in CT-6.while) echo 0 ;; *) _ctwant "$1" "$2" ;; esac; }
 _ctn=0
 while IFS='|' read -r _id _call _what _roads; do
     for _form in if while; do
@@ -714,7 +718,7 @@ while IFS='|' read -r _id _call _what _roads; do
         _ctn=$((_ctn+1))
         if [ "$_roads" = b ]; then
             { cat "$T/ct.pre"; printf '%s\ntestOP(it1);\n%s\ncerr "CT SENTINEL":;\nstop();\n' "$_sn" "$_rp"; } > "$T/ct.$_id.$_form.nk"
-            _ofeq "callTruthT $_id new road, $_form on $_what (value / exit / sentinel)" "$(_ctrun "$T/ct.$_id.$_form.nk" $_form)" "$(_ctwant $_id $_form) x0 s1"
+            _ofeq "callTruthT $_id new road, $_form on $_what (value / exit / sentinel)" "$(_ctrun "$T/ct.$_id.$_form.nk" $_form)" "$(_ctwantN $_id $_form) x0 s1"
             _ctn=$((_ctn+1))
         fi
     done
@@ -10821,6 +10825,28 @@ _ofeq "dpRecurT old road: before and after a recursive call in a for, the bare n
 _ofeq "dpRecurT the new road's walker = the old road's, line by line (vacuity: 10 lines)" "$(grep -v '^found' "$T/dr.2" | cmp -s - "$T/dr.1" && echo same || echo differs) $(grep -vc '^found' "$T/dr.2" | tr -d ' ')" "same 10"
 _ofeq "dpRecurT after jitter = the new road interpreted, line by line (vacuity: 11 lines)" "$(cmp -s "$T/dr.2" "$T/dr.3" && echo same || echo differs) $(wc -l < "$T/dr.3" | tr -d ' ')" "same 11"
 _ofeq "dpRecurT Chati's dpFind: an empty-handed first branch, the winner in the second is found (interpreted / after jitter)" "$(grep '^found' "$T/dr.2" | tr '\n' '|')/$(grep '^found' "$T/dr.3" | tr '\n' '|')" "found drB|/found drB|"
+
+#  truthT (Clay's GO 1 of 2026-12-24; Tony's ruling of 2026-12-23 10:25; docs/truthRecon.md, reading 7): TRUTH ON THE NEW ROAD ONLY. A field standing on its
+#  own is false when it holds no value and no list; a count is false at zero; a part found there is true by being there; a holder is true while it holds
+#  something. if, while, do, !, && and || give one answer (truthByValue), and the body reads the same after jitter. No old-road rows (the freeze).
+#  H7 (run 2026-12-24, trunk's sealed binary, 3f8ba2fb): declared, cleared, membersCleared, local, ansEmpty, attachedEmpty, starHoldEmpty, holderCleared and
+#  holderNever all read 1, the two whiles 3 3, do-declared 3, and dpFind prints "found tvChild" (the miss).
+run2 truthT "$T/tv.o" "$T/tv.e"; check "truthT runs" 0 $?
+sentinel "truthT sentinel" "$T/tv.e" "TRUTHT SENTINEL"
+_tvB () { sed -n "/^T $1 *\$/,/^T $2 *\$/p" "$T/tv.e" | grep '^T row \|^T found ' | sed 's/^T row //; s/ *$//'; }
+_tvB NEW COMPILED > "$T/tv.1"; _tvB COMPILED END > "$T/tv.2"
+_tvV () { for _n in "$@"; do sed -n "s/^$_n //p" "$T/tv.1" | tr '\n' ' '; done | sed 's/ $//'; }
+_ofeq "truthT row 1, Chati's dpFind with a bare if dfChild: an empty-handed first branch, the winner in the second is found" "$(grep '^T found' "$T/tv.1")" "T found tvB"
+_ofeq "truthT row 2, false: declared with no value / set then cleared / its members cleared / a fresh local / an action's empty field / an action's nothing" "$(_tvV declared cleared membersCleared local ansEmpty ansNothing)" "0 0 0 0 0 0"
+_ofeq "truthT row 3: a count 0 false, a count 1 true, the text 0 true / members and no value true, in hand and as an action's answer" "$(_tvV zero one textZero)/$(_tvV members ansMembers)" "0 1 1/1 1"
+_ofeq "truthT row 4, a part found by x[k]: valueless true (a marker), holding 0 false, holding 4 true, not there false" "$(_tvV partMarker partZero partFour partMissing)" "1 0 1 0"
+_ofeq "truthT row 4b AS READ: a declared field attached with +% and holding nothing reads false when found there (still the registry's own entry); holding 4, true" "$(_tvV attachedEmpty attachedFour)" "0 1"
+_ofeq "truthT rows 5 and 6, a holder is true and *h asks what it holds: of a count 0, h / *h; of an empty field, h / *h" "$(_tvV holdZero starHoldZero holdEmpty starHoldEmpty)" "1 0 1 0"
+_ofeq "truthT row 7, THE EMPTY HOLDER IS FALSE: a holder cleared / a field declared and never given anything to hold" "$(_tvV holderCleared holderNever)" "0 0"
+_ofeq "truthT row 7b AS READ (emptyStaysT's rule, not truth's): x = f() where f hands back an empty field leaves x holding that field's name as text, so x is true" "$(_tvV ansKept)" "1"
+_ofeq "truthT row 8, !x / x && 1 / x || 0 agree with if: declared, zero, one, members, a marker part, a holder of 0, an action's empty field" "$(for _n in declared zero one members partMarker holdZero ansEmpty; do printf '%s ' "$(_tvV not-$_n and-$_n or-$_n | tr -d ' ')"; done | sed 's/ $//')" "100 100 011 011 011 011 100"
+_ofeq "truthT while and do: while on an empty field never enters, on 1 runs to its break / do on an empty field runs once, on 1 to its break" "$(_tvV while-declared while-one)/$(_tvV do-declared do-one)" "0 3/1 3"
+_ofeq "truthT after jitter = interpreted, line by line (vacuity: 50 lines; tvNew, tvWE, tvDE and tvGo built)" "$(cmp -s "$T/tv.1" "$T/tv.2" && echo same || echo differs) $(wc -l < "$T/tv.2" | tr -d ' ') $(grep -c '^=== jitter: tv\(New\|WE\|DE\|Go\) built 1' "$T/tv.e")" "same 50 4"
 
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
