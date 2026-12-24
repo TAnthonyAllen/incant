@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2460448 bytes  Dec 23 10:28
+  bin   2460576 bytes  Dec 24 09:36
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -995,8 +995,8 @@
 
 -- the draw form's stamp is one closed path (stampPathT).
   ok    stampPathT exit / sentinel / shown to test.pdf twice, never to output.pdf = [0 1 2 0]
-  ok    stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked = [points 86 fill yes stroke yes first 400,850 last 448,850|points 86 fill yes stroke yes first 400,850 last 448,850|]
-  ok    stampPathT SP-1 on the gray window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56) = [gray dark gray dark]
-  ok    stampPathT SP-2 on a green window the bites show the green: the same four points = [green dark green dark]
+  ok    stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked = [points 86 fill yes stroke yes first 401,849 last 448.76,849|points 86 fill yes stroke yes first 401,849 last 448.76,849|]
+  ok    stampPathT SP-1 on the kraft window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56) = [kraft ivory kraft ivory]
+  ok    stampPathT SP-2 on a green window the bites show the green: the same four points = [green ivory green ivory]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
 FORMS POP FAILED -- 890 green, see above

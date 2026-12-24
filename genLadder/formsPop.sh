@@ -793,6 +793,8 @@ _rdc () { grep -h "^=== pixelAt $1 " "$T/rd.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 >= 200 && $2 <= 80 && $3 <= 80) c = "red"
       else if ($1 <= 40 && $2 <= 110 && $3 >= 150) c = "blue"
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
+      else if ($1 == 189 && $2 == 152 && $3 == 104) c = "kraft"
+      else if ($1 == 255 && $2 == 247 && $3 == 223) c = "ivory"
       else if ($1 == 0 && $2 == 158 && $3 == 15) c = "green2"
       else if ($1 == 0 && $2 == 0 && $3 == 0) c = "black"
       else if ($1 == $2 && $2 == $3 && $1 >= 150) c = "shade"
@@ -2577,6 +2579,8 @@ _ptc () { grep -h "^=== pixelAt $1 " "$T/pt.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 >= 200 && $2 <= 80 && $3 <= 80) c = "red"
       else if ($1 <= 40 && $2 <= 110 && $3 >= 150) c = "blue"
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
+      else if ($1 == 189 && $2 == 152 && $3 == 104) c = "kraft"
+      else if ($1 == 255 && $2 == 247 && $3 == 223) c = "ivory"
       printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
 _ptl () { grep -h "^=== displayPath $1 " "$T/pt.o" | sed 's/^=== displayPath [A-Za-z]* //; s/ ===$//'; }
 _ofeq "pathT exit (it refuses on purpose) / sentinel" "$_ptx $(grep -c '^PATHT SENTINEL' "$T/pt.e")" "4 1"
@@ -2600,6 +2604,10 @@ _ofeq "pathT PT-5 the PDF read back: the triangle's centre (50,50), beside it in
 #  names it with shape:=, filled darkerGray and stroked drawOutline. The form is shown to test.pdf, never to output.pdf. Pixels are read as classes.
 #  H7 (run 2026-12-23, the form as it was at 2de09037, the gray cutouts): no displayPath stamp line, so SP-1 reads empty, and SP-2 reads
 #  "gray dark gray dark": the cutouts are gray rectangles and stay gray on a green window.
+#  RE-PINNED 2026-12-24 (Clay's GO 1 of 10:45; Chati's version of the draw form, branch draw-chati): the form changed, not the engine. The stamp
+#  stands one point in (frame margin=1), so the path's first point is 401,849 where it was 400,850 and its last 448.76,849 where it was 448,850;
+#  the window is kraft (#BD9868) and the stamp ivory (#FFF7DF) where they were gray and darkerGray. The same four points are read. The classes
+#  gray and dark stay in the reader so the 12-23 control above can still be read with it.
 echo ""
 echo "-- the draw form's stamp is one closed path (stampPathT)."
 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip stampPathT)" > "$T/sp.o" 2> "$T/sp.e"; _spx=$?
@@ -2608,11 +2616,13 @@ _spc () { grep -h "^=== pixelAt pdfRead " "$T/sp.o" | sed -n "$1,$2p" | sed 's/.
       if ($1 == 214 && $2 == 216 && $3 == 211) c = "gray"
       else if ($1 == 175 && $2 == 188 && $3 == 191) c = "dark"
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
+      else if ($1 == 189 && $2 == 152 && $3 == 104) c = "kraft"
+      else if ($1 == 255 && $2 == 247 && $3 == 223) c = "ivory"
       printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
 _ofeq "stampPathT exit / sentinel / shown to test.pdf twice, never to output.pdf" "$_spx $(grep -c '^STAMPPATHT SENTINEL' "$T/sp.e") $(grep -c '^=== show draw to /tmp/incantTest.pdf ===' "$T/sp.o") $(grep -c 'output.pdf' "$T/sp.o")" "0 1 2 0"
-_ofeq "stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked" "$(grep -h '^=== displayPath stamp ' "$T/sp.o" | sed 's/^=== displayPath stamp //; s/ ===$//' | tr '\n' '|')" "points 86 fill yes stroke yes first 400,850 last 448,850|points 86 fill yes stroke yes first 400,850 last 448,850|"
-_ofeq "stampPathT SP-1 on the gray window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56)" "$(_spc 1 4)" "gray dark gray dark"
-_ofeq "stampPathT SP-2 on a green window the bites show the green: the same four points" "$(_spc 5 8)" "green dark green dark"
+_ofeq "stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked" "$(grep -h '^=== displayPath stamp ' "$T/sp.o" | sed 's/^=== displayPath stamp //; s/ ===$//' | tr '\n' '|')" "points 86 fill yes stroke yes first 401,849 last 448.76,849|points 86 fill yes stroke yes first 401,849 last 448.76,849|"
+_ofeq "stampPathT SP-1 on the kraft window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56)" "$(_spc 1 4)" "kraft ivory kraft ivory"
+_ofeq "stampPathT SP-2 on a green window the bites show the green: the same four points" "$(_spc 5 8)" "green ivory green ivory"
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

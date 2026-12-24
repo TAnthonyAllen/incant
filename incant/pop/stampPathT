@@ -18,14 +18,14 @@ define
 search StampT FORMs UnitTests Utilities cOLOr fONTs sTYLEs;
 showPath.path = "/tmp/incantTest.pdf";
 viewer = 0;
-cerr "SP-1 the stamp's edge is one closed path: 86 points from the lower left, filled and stroked. A bite on the left edge (4,406) shows the window's gray; the edge beside it (4,370) is the stamp's darkerGray; a bite on the top edge (200,52) gray; the top right corner's run (370,56) darkerGray":;
+cerr "SP-1 the stamp's edge is one closed path: 86 points from the lower left, filled and stroked. A bite on the left edge (4,406) shows the window's kraft; the edge beside it (4,370) is the stamp's ivory; a bite on the top edge (200,52) kraft; the top right corner's run (370,56) ivory":;
 show(draw);
 readPDF(pdfRead);
 ptX = 4; ptY = 406; ptAt(pdfRead); pixelAt(pdfRead);
 ptX = 4; ptY = 370; ptAt(pdfRead); pixelAt(pdfRead);
 ptX = 200; ptY = 52; ptAt(pdfRead); pixelAt(pdfRead);
 ptX = 370; ptY = 56; ptAt(pdfRead); pixelAt(pdfRead);
-cerr "SP-2 the same form on a background that is not gray: the two bites show lightGreen, the edge is still darkerGray":;
+cerr "SP-2 the same form on a background that is not kraft: the two bites show lightGreen, the edge is still ivory":;
 draw.fill := lightGreen;
 show(draw);
 readPDF(pdfRead);
@@ -42,3 +42,10 @@ PercenT, the two colours, then an X and a Y for every corner. The stamp names it
 The form is shown to test.pdf (showPath is pointed there), never to output.pdf. The page is 400 by 450; the heading takes 50, so the
 stamp's box is 400 by 400 from y 50 and one percent is four points. A left bite is x 0 to 8, a top bite y 50 to 58.
 SP-2 is the row the gray cutouts could not pass: they were gray rectangles laid over the stamp, right only on a gray window.
+
+RE-PINNED 2026-12-24 (Clay's GO 1 of 10:45; Chati's version of the draw form, saved 14:06, Tony's leave of 10:25). The form changed, not
+the engine: the stamp stands one point inside an outer field (frame margin=1), so its box is 398 by 398 from (1,51) and its outline is
+whole; the window is kraft (#BD9868) and the stamp ivory (#FFF7DF) where they were gray and darkerGray; perforate (in the form) replaces
+drawPerfs. The path's first point moved from 400,850 to 401,849 and its last from 448,850 to 448.76,849: the one-point margin, and one
+percent now 3.98 points. The four points read are the same four; they still fall in a bite, on the edge, in a bite, on the edge.
+The 12-23 history above stands: the control and why SP-2 exists are about the cutouts, whatever the colours.
