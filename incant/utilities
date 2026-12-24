@@ -1707,6 +1707,41 @@ define
             if teHops < 32;     teAt := *teAt.parenT;
             teHops += 1;
         };
+    // zeroText where a poured value becomes text: a value that is a zero (the count 0 or the text "0") is drawn as its column's zero text when a field at or above the cell says where the formats are (formats:=aColumnList, one holder followed, as a pour follows one) and that list's entry of the cell's name holds zero=. The record is never written; an empty cell and every other value pass through. format= and missing= would be read from the same entry (the list form's notes, 2026-11-22); only zero= is built (forms (b) stroke 2, 2026-12-24)
+    tsZeroText code={
+        tzHas = *tsFound.datA;
+        if tzHas == 0;      return;
+        tzText = string $*tsFound$;
+        if tzText != "0";   return;
+        tzAt := argument;
+        tzHops = 0;
+        tzHit = 0;
+        while tzHops < 32;
+            tzLen = *tzAt.listLengtH;
+            tzHas = 0;
+            if tzLen > 0;
+                if *tzAt["formats"];    tzHas = 1;
+            if tzHas == 1;
+                tzF := *tzAt["formats"];
+                tzHit = 1;
+                tzHops = 32;
+            tzTop = *tzAt.isPointeR;
+            if tzTop == 1;      tzHops = 32;
+            if tzHops < 32;     tzAt := *tzAt.parenT;
+            tzHops += 1;
+        if tzHit == 0;      return;
+        tzList := **tzF;
+        tzHeld = *tzList.isGrouP;
+        if tzHeld == 1;
+            tzTo := **tzList;
+            tzList := *tzTo;
+        tzName = string $**tsEach.taG$;
+        tzHas = 0;
+        if *tzList[tzName];     tzHas = 1;
+        if tzHas == 0;      return;
+        tzCol := *tzList[tzName];
+        if *tzCol["zero"];      tsFound := *tzCol["zero"];
+        };
     tsLkHit = 0;
     tsLkAt;
     // lookOf the look a field was laid out under: the laidLook of the nearest field at or above the one handed in (setFrame put it on each laid-out copy's top, a held form's too); the climb stops at the top, which holds the drawing context. None found: a form drawn without setFrame
@@ -1901,6 +1936,7 @@ define
                     if tsEachHit == 1;
                         tsFound := **tsEach;
                         tsHit = 1;
+                        tsZeroText(*tsWho);
                     if tsEachHit == 0;
                         tyFt := *tsWho.taG;
                         cerr "REFUSED" tyFt "-- its text names each outside a poured field; left as written (drawSpans)":;

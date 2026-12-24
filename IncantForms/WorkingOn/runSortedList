@@ -1,0 +1,34 @@
+// From Groups run incant IncantForms/WorkingOn/runSortedList
+Start();
+include(utilities);
+include(styles);
+include("IncantForms/WorkingOn/delimitedData");
+search FORMs cOLOr fONTs sTYLEs DelimitedData Utilities;
+include("IncantForms/Windows/list");
+registry(ListTest);
+define
+    columns
+        Name;
+        Artist;
+        Genre;
+        Plays zero="-";
+        Skips zero="-";
+    danceSource;
+    playlistLoad File="Tests/Dance.txt" reader:=tabRows wanted:=columns into:=danceSource;
+    ;
+
+runDelimit(playlistLoad);
+listFormats := columns;
+
+// Finish reading before defining column. DelimitedData has a counter by that name.
+include("IncantForms/WorkingOn/sortRecords");
+search reset SortActions FORMs cOLOr fONTs sTYLEs Utilities;
+registry(ListTest);
+define
+    // Try column="Name" sortDescending. Plays and Skips still arrive as text.
+    ordering source:=danceSource column="Artist";
+    ;
+
+listSource := sortRecords(ordering);
+show(listExample);
+stop();

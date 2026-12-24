@@ -7,56 +7,22 @@ define
     listText family="Helvetica" size=12;
     listLooks
         compact bodyFont:=listText;
-    listStuff;
-    listNames;
+    // The driver points these two. listSource holds the records, listFormats the column list.
+    // Nothing is copied: the rows pour the records themselves and the headings pour the column list.
+    listSource;
     listFormats;
-    // Test presence first. A zero is a value. A missing cell has none.
-    // Replace the display field so a count need never hold a string.
-    listCell;
-    listCell listenTo:=listCell code={
-        if *listCell.datA == 0;    return;
-        if listFormats.isGrouP == 0;    return;
-        lcText = string $*listCell$;
-        if lcText != "0";    return;
-        lcName = string $*listCell.taG$;
-        lcColumn := *listFormats[lcName];
-        if lcColumn.isGrouP == 0;    return;
-        if *lcColumn["zero"];
-            listCell := new(lcName);
-            *listCell = *lcColumn["zero"];
-        };
-
-    // pourCount and pourStamp visit members. Give the display its own
-    // members, leaving the records and their queryable attributes intact.
-    listRecords;
-    listRecords listenTo:=listRecords code={
-        // A write supplies the holder. A direct call supplies a nonempty group.
-        lrSource := listRecords;
-        if argument.listLengtH;
-            lrSource := argument;
-        clear(listStuff);
-        clear(listNames);
-        for recordItem in lrSource; members
-            item := *recordItem;
-            rowItem := new("record");
-            for cell in item;
-                if listStuff.listLengtH == 0;    listNames +/ new(*cell.taG);
-                listCell := copyOf(*cell);
-                *rowItem +/ *listCell;
-            listStuff +/ *rowItem;
-        };
 
     listExample window looks:=listLooks closable resize x=40 y=40 width=1180 height=fit margin=13 down fill:=pageFill font:=bodyFont title="List"
-        listHead height=33 across="*" pour:=listNames fill:=tabFill
+        listHead height=33 across="*" pour:=listFormats fill:=tabFill
             columnLabel="{each.taG}" text valign=center color:=textColor;
-        body down="*" pour:=listStuff fill:=pageFill
-            rows across="*" pour:=each height=32
+        body down="*" pour:=listSource fill:=pageFill
+            rows across="*" pour:=each formats:=listFormats height=32
                 rowField="{each}" text valign=center color:=textColor;
     ;
 bail();
 
 Comments
-USING listExample                                          2026-12-17
+USING listExample                                          2026-12-17, respelled 2026-12-24
 
 Run incant IncantForms/WorkingOn/runList from Groups. Change the selection in
 that driver to try another set of columns. For instance, try
@@ -64,18 +30,20 @@ that driver to try another set of columns. For instance, try
     columns Name Composer Work Time Plays;
 
 Work is empty throughout this playlist. Time and Plays stay in their
-columns. For another source of records, use
+columns. The driver points the form at its data with two lines:
 
-    listRecords := mySource;
+    listFormats := columns;
+    listSource := mySource;
     show(listExample);
 
-The first record supplies the headings. Use flat data records with the
-same fields in the same order. Supply empty fields for missing values,
-as runDelimit does. Use a nonempty source. Writing listRecords again replaces
-the current table. Set listFormats first. Editing a cell in the source
-does not refresh the table. Reassign the source to rebuild it.
-The direct call listRecords(mySource); also builds the table without
-changing the source held by listRecords.
+The column list supplies the headings, in its own order. The records are
+poured as they are: each record's members are its cells, in the record's
+order, so use records with the same fields in the same order as the column
+list (runDelimit's wanted:=columns makes them so). Supply empty fields for
+missing values, as runDelimit does. A sorted or queried result is shown the
+same way: listSource := sortRecords(ordering);
+The form reads its source at every layout, so pointing listSource somewhere
+else, or changing a cell in the source, shows at the next show or click.
 Field names and counts stay out of the form.
 
 FORMATTING A COUNT
@@ -87,51 +55,50 @@ In the driver's selection, give the column its zero text.
         Plays zero="-";
         Skips zero="-";
 
-    listFormats := columns;
-    listRecords := danceSource;
-
 The same list names the columns to read and carries their display choices.
 An empty cell stays empty. A zero prints as a dash in the marked columns.
 Other values pass through. Without a zero attribute, 0 still prints as 0.
-The reader supplies text, so this first cut recognizes the count spelling
-"0" as well as kant's numeric zero. It does not parse decimal strings.
+The reader supplies text, so the count spelling "0" is recognized as well
+as kant's numeric zero. It does not parse decimal strings.
 
 The playlist has 70 missing Skips and no explicit zeroes. To try all
-three cases, add this field inside the driver's define:
+three cases, add this field inside the driver's define (cells are members):
 
     testRows
-        one Name="Missing" Plays Skips;
-        two Name="Zero" Plays=0 Skips="0";
-        three Name="Nonzero" Plays=12 Skips="3";
+        one
+            Name="Missing"; Plays; Skips;
+        two
+            Name="Zero"; Plays=0; Skips="0";
+        three
+            Name="Nonzero"; Plays=12; Skips="3";
 
-Replace the driver's listRecords(danceSource); with listRecords := testRows;
+and point the form at it with listSource := testRows;
 The second row should have two dashes. The other two show blanks and 12, 3.
 
 HOW IT WORKS
 
 down="*" repeats the row for each record. Inside that row, pour:=each
 names its record. across="*" gives each cell a share of the width.
-Writing a copy to listCell wakes its own action before the row takes
-the cell. A marked zero gets a fresh display field with the same name.
-The queryable source keeps its original values. The header uses the same
-layout and displays the names. Long text may be clipped. Only rows that
-fit are visible. Scrolling is still pending.
+The row also says where its formats are, formats:=listFormats. When a
+cell's text is made ({each}, in typeset), a value that is a zero looks in
+those formats for an entry of the cell's name; if that entry holds zero=,
+its text is drawn instead. The record is never written and a count never
+holds a string. format= and missing= would live on the same entries; only
+zero= is built. The header pours the column list and displays the names.
+Long text may be clipped. Only rows that fit are visible. Scrolling is
+still pending.
 
-FOR THE NEXT PASS
+WHAT WENT (2026-12-24, forms (b) stroke 2)
 
-Why listRecords? The current pour walks members. runDelimit supplies
-attributes. This small conversion can go when pour accepts a record's
-data fields directly. Do not pass fields carrying layout attributes as
-records. The conversion treats every child as data.
+listStuff, listNames, listCell and the action listRecords: they copied every
+cell of every record into display rows because a pour walked members and the
+reader made attributes. The reader makes members now and a pour follows one
+holder to its source (2026-12-20), so the form pours the records themselves.
+A click's outline therefore stays with its record through a sort.
 
-frameMembers in incant/utilities says REFUSING for a horizontal pour.
-Its check admits only down="*". The subsequent fillDownAcross call
-still repeats and stamps the cells. Verified in the PDF with four and
-five columns. The check and the actual behaviour disagree.
-
-See docs/sourcePourRecon.md (Nov 25), docs/setFrameInstanceRecon.md
-(Dec 16) and the Nov 22 design below. The older notes describe the
-proposal at that time, including ideas still to try.
+See docs/pourRecordsRecon.md (Dec 20), docs/sourcePourRecon.md (Nov 25),
+docs/setFrameInstanceRecon.md (Dec 16) and the Nov 22 design below. The
+older notes describe the proposal at that time, including ideas still to try.
 
 
 /*****************************************************************************

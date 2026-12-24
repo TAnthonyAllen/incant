@@ -1,0 +1,54 @@
+// Include after utilities and search SortActions. See sortShow for requests.
+// Stable insertion sort of members by one attribute. Use comparable values
+// of one kind. Missing attributes and fields without data follow all values.
+// As in runQuery, the result shares record bodies with the source.
+register(SortActions);
+define
+    sortRecords newRoad code={
+        :argument source;
+        =:argument column sortDescending;
+        answer := new("result");
+        if source.isGrouP == 0;
+            cerr "REFUSED sortRecords -- expected source:=":;
+            return *answer;
+        if column.datA == 0;
+            cerr "REFUSED sortRecords -- expected column":;
+            return *answer;
+
+        slots := new("slots");
+        missing := new("missing");
+
+        for members row in *source;
+            candidate := *row[column];
+            if candidate.isGrouP == 0;
+                *missing +/ *row;
+                continue;
+            if *candidate.datA == 0;
+                *missing +/ *row;
+                continue;
+
+            *slots +/ new("slot");
+            gap := *slots.lasT;
+
+            // Shift the holders, leaving the records where they are.
+            prior := *gap.prioR;
+            while prior.isGrouP;
+                other := **prior[column];
+                if sortDescending.datA;
+                    if *candidate <= *other; break;
+                else
+                    if *candidate >= *other; break;
+
+                *gap = *prior;
+                gap = prior;
+                prior := *gap.prioR;
+            *gap = row;
+
+        for members slot in slots;
+            *answer +/ **slot;
+        for members unkeyed in missing;
+            *answer +/ *unkeyed;
+        return *answer;
+        };
+    ;
+bail();

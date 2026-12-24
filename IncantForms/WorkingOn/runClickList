@@ -1,0 +1,83 @@
+// From Groups run incant IncantForms/WorkingOn/runClickList.
+// Click a heading to sort ascending. Shift-click for descending.
+// shiftKeyed, controlKeyed and commandKeyed are Utilities' own since 2026-12-19 (Clod, GO 1).
+Start();
+include(utilities);
+include(styles);
+include("IncantForms/WorkingOn/delimitedData");
+search FORMs cOLOr fONTs sTYLEs DelimitedData Utilities;
+include("IncantForms/Windows/list");
+registry(ListTest);
+define
+    columns
+        Name;
+        Artist;
+        Genre;
+        Plays zero="-";
+        Skips zero="-";
+    danceSource;
+    playlistLoad File="Tests/Dance.txt" reader:=tabRows wanted:=columns into:=danceSource;
+    ;
+
+runDelimit(playlistLoad);
+listFormats := columns;
+
+// Finish reading before defining column. DelimitedData has a counter by that name.
+include("IncantForms/WorkingOn/sortRecords");
+search reset ListTest SortActions FORMs cOLOr fONTs sTYLEs Utilities;
+registry(ListTest);
+define
+    // Dance.txt uses unsigned decimal text for the two counts.
+    digits
+        digit0=0;
+        digit1=1;
+        digit2=2;
+        digit3=3;
+        digit4=4;
+        digit5=5;
+        digit6=6;
+        digit7=7;
+        digit8=8;
+        digit9=9;
+    totalHere = 0;
+    oneDigit isRule dValue^=[0-9] guard='n' code={
+        dText = string $*dValue$;
+        dName = string $"digit" dText$;
+        digitValue := digits[dName];
+        totalHere *= 10;
+        totalHere += *digitValue;
+        return 1;
+        };
+    digitsHere isRule oneDigit+^ guard='n';
+    playlistCount code={
+        if argument.datA == 0; return;
+        totalHere = 0;
+        digitsHere(argument);
+        clear(argument);
+        argument = totalHere;
+        };
+    playlistCounts code={
+        for track in argument; members
+            playlistCount(*track.Plays);
+            playlistCount(*track.Skips);
+        };
+
+    ascending source:=danceSource column="Artist";
+    descending source:=danceSource column="Artist" sortDescending;
+    sortHeading code={
+        heading = string $argument.pourEntry$;
+        ascending.column = heading;
+        descending.column = heading;
+        if shiftKeyed;
+            listSource := sortRecords(descending);
+        else
+            listSource := sortRecords(ascending);
+        cout "Sorted by" heading "descending" shiftKeyed:;
+        };
+    attachHeading onClick:=sortHeading;
+    ;
+listExample.listHead +% copyOf(attachHeading.onClick);
+playlistCounts(danceSource);
+listSource := sortRecords(ascending);
+show(listExample);
+stop();
