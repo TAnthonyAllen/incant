@@ -78,7 +78,7 @@ define
     makeDisplay immediateAction=makeDisplay;
     labelSpans immediateAction;
     chainSpans immediateAction;
-    listenTo immediateAction noPrint;
+    listenTo immediateAction noPrint virtual;
     load immediateAction=loadDirectory noPrint;
     macro immediateAction=processFlags noPrint;
     merge immediateAction=processFlags noPrint;

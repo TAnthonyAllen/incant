@@ -793,8 +793,6 @@ _rdc () { grep -h "^=== pixelAt $1 " "$T/rd.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 >= 200 && $2 <= 80 && $3 <= 80) c = "red"
       else if ($1 <= 40 && $2 <= 110 && $3 >= 150) c = "blue"
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
-      else if ($1 == 189 && $2 == 152 && $3 == 104) c = "kraft"
-      else if ($1 == 255 && $2 == 247 && $3 == 223) c = "ivory"
       else if ($1 == 0 && $2 == 158 && $3 == 15) c = "green2"
       else if ($1 == 0 && $2 == 0 && $3 == 0) c = "black"
       else if ($1 == $2 && $2 == $3 && $1 >= 150) c = "shade"
@@ -2579,8 +2577,6 @@ _ptc () { grep -h "^=== pixelAt $1 " "$T/pt.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 >= 200 && $2 <= 80 && $3 <= 80) c = "red"
       else if ($1 <= 40 && $2 <= 110 && $3 >= 150) c = "blue"
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
-      else if ($1 == 189 && $2 == 152 && $3 == 104) c = "kraft"
-      else if ($1 == 255 && $2 == 247 && $3 == 223) c = "ivory"
       printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
 _ptl () { grep -h "^=== displayPath $1 " "$T/pt.o" | sed 's/^=== displayPath [A-Za-z]* //; s/ ===$//'; }
 _ofeq "pathT exit (it refuses on purpose) / sentinel" "$_ptx $(grep -c '^PATHT SENTINEL' "$T/pt.e")" "4 1"

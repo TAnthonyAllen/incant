@@ -11708,6 +11708,19 @@ _ofeq "assignListenT AL-3 control, the middleman writing a computed value" "$(gr
 _ofeq "assignListenT AL-4 a source holding only its listener list carries no list: the target keeps its own attribute" "$(grep '^AL own attribute' "$T/al.e" | xargs)" "AL own attribute: B= 3 mine= 5 B list 1"
 _ofeq "assignListenT AL-5 a source with an attribute beside its listeners: the attribute arrives, the listener list does not, the target's listener fires" "$(grep '^AL real list' "$T/al.e" | sed 's/^AL real list *//' | tr '\n' ' ' | xargs)" ": B= 4 x= 8 B list 2 C fired 1 then a write to B: C fired 2"
 
+#  twoEarsT -- TWO EARS ON ONE DEFINITION (Clay's GO 2 of 2026-12-24; Chati's find in the Skill trials). listenTo was one shared field, so of
+#  several listenTo:= on one definition only the last speaker was heard, once per ear. Cure: virtual on listenTo's line in incant/setup.
+#  H7 (run 2026-12-24, the word virtual taken off that line): TE-1 reads "0 2" and TE-2 "0 0 3"; TE-3, TE-4 and TE-5 are controls and stay green.
+_teF=$(ip twoEarsT)
+perl -e 'alarm 30; exec @ARGV' "$B" "$_teF" > "$T/te.o" 2> "$T/te.e"; _teX=$?
+_ter () { grep "^EA $1" "$T/te.e" | sed 's/.*runs *//' | tr '\n' ' ' | xargs; }
+_ofeq "twoEarsT exit status / sentinel" "$_teX $(grep -c '^TWOEARST SENTINEL' "$T/te.e")" "0 1"
+_ofeq "twoEarsT TE-1 two listenTo on one definition: the listener's runs after a write to the first speaker, then the second" "$(_ter 'two ears')" "1 2"
+_ofeq "twoEarsT TE-2 three listenTo on one definition: runs after a write to each speaker in turn" "$(_ter 'three ears')" "1 2 3"
+_ofeq "twoEarsT TE-3 control, the two listenTo written in two definitions of one field" "$(_ter 'two definitions')" "1 2"
+_ofeq "twoEarsT TE-4 control, one ear" "$(_ter 'one ear')" "1"
+_ofeq "twoEarsT TE-5 the same speaker named twice is heard twice by one write (pinned as read, not ruled)" "$(_ter 'the same speaker twice')" "2"
+
 #  copyListenT -- a copy starts with no listeners (Tony, 2026-11-25, SEQ 783). H7: copyOf's and copyDeep's takeListeners out reds CL-1, CL-2, CL-3 and CL-5; CL-4 is the control and stays green.
 _clF=$(ip copyListenT)
 perl -e 'alarm 30; exec @ARGV' "$B" "$_clF" > "$T/cl.o" 2> "$T/cl.e"; _clX=$?

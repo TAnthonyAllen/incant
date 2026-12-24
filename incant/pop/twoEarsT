@@ -1,0 +1,46 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(TwoEarsStuff);
+define
+    eaA=1; eaB=1; eaC=1;
+    twoRuns=0;
+    two=0 listenTo:=eaA listenTo:=eaB code={ twoRuns = twoRuns + 1; };
+    taA=1; taB=1; taC=1;
+    threeRuns=0;
+    three=0 listenTo:=taA listenTo:=taB listenTo:=taC code={ threeRuns = threeRuns + 1; };
+    sdA=1; sdB=1;
+    splitRuns=0;
+    split=0 listenTo:=sdA code={ splitRuns = splitRuns + 1; };
+    split listenTo:=sdB;
+    oeA=1;
+    oneRuns=0;
+    one=0 listenTo:=oeA code={ oneRuns = oneRuns + 1; };
+    ssA=1;
+    sameRuns=0;
+    same=0 listenTo:=ssA listenTo:=ssA code={ sameRuns = sameRuns + 1; };
+    ;
+eaA = 2; cerr "EA two ears, first speaker written: runs" twoRuns:;
+eaB = 2; cerr "EA two ears, second speaker written: runs" twoRuns:;
+taA = 2; cerr "EA three ears, first written: runs" threeRuns:;
+taB = 2; cerr "EA three ears, second written: runs" threeRuns:;
+taC = 2; cerr "EA three ears, third written: runs" threeRuns:;
+sdA = 2; cerr "EA two definitions, first written: runs" splitRuns:;
+sdB = 2; cerr "EA two definitions, second written: runs" splitRuns:;
+oeA = 2; cerr "EA one ear: runs" oneRuns:;
+ssA = 2; cerr "EA the same speaker twice: runs" sameRuns:;
+cerr "TWOEARST SENTINEL":;
+stop();
+
+twoEarsT -- two ears on one definition (Clay's GO 2 of 2026-12-24; measured by Chati in the Skill trials, theBar, that morning).
+THE FAULT: soldCount listenTo:=adultCount listenTo:=childCount code={...}; heard nothing from adultCount and heard childCount twice.
+With three ears the last speaker was heard three times and the first two never. Silent: no refusal, exit 0.
+THE CAUSE: listenTo is a command written as an attribute. It was one field shared by every definition, so each := on one line wrote
+over the one before, and when the commands ran at the end of the definition each read the last speaker.
+THE CURE: virtual on listenTo's line in incant/setup, as guard has it: each listenTo written gets its own copy.
+Rows are in genLadder/pop.sh. Each line prints the listener's count of runs after one write to one speaker.
+    two ears            1 then 2: each speaker heard once                 (before the cure: 0 then 2)
+    three ears          1, 2, 3                                           (before: 0, 0, 3)
+    two definitions     1 then 2, the control: it worked before the cure  (before: 1 then 2)
+    one ear             1, the control                                    (before: 1)
+    the same speaker twice   2: named twice, heard twice by one write. Pinned as read, not ruled; it read 2 before the cure too.

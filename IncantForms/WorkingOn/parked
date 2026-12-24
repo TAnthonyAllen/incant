@@ -63,11 +63,20 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
 
 CLAY, 2026-12-24 14:35: truth is sealed (647, 648). The afternoon's three orders are in incant++: Chati's draw form; two ears on
    one definition; the list form onto the pour. Next kant morning is unchanged: lastREF 4c, then the sweep.
-DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-24; IncantForms/Windows/draw below its bail, and theBar): `new`
-   AS AN EXPRESSION, `drawPaper +% new X=insetDepth;`. A kant morning, a talk, after the sweep: it is new grammar, so
-   the freeze holds the build. OPEN: does new also make X the action's local name (Tony votes yes), or only hand the field
-   back (Clay leans this way: a line that adds a field should not change what X means on the next line; x := new X=3; names
-   it when a name is wanted). Chati's two tests in draw tell the readings apart.
+RULED, NOT BUILT (Tony, 2026-12-24 14:49, "yes that works for me"; from Chati's turn at theBar and her note below draw's bail):
+   `new` AS AN EXPRESSION. If somebody asks for new X=5, they get a fresh field; if nobody asks, it sets this action's own X.
+       A := new X=5;          A holds a fresh X.
+       paper +% new X=5;      the paper gets a fresh X; the action's own X is left alone.
+       new X=5;               the action's own local X is 5, made if it was not there: a value, no star.
+   THE PROMISE in the last line: that X is the action's own whatever else is called X (a registry's entry, a form attribute).
+       Plain X = 5; keeps today's reading.
+   TONY: "paper +% X; is different from paper +% new X=5; The new is almost like a copyOf without the copying (and to my
+       mind it seems clearer)."
+   THE CATCH, for the rows and the Skill: +% shares the field (Clay read it in the engine, not run). So new X=3; paper +% X;
+       new X=97; paper +% X; should leave 97 twice. To give a field away, ask for a new one.
+   WHEN: a kant morning, after the sweep; kantGrammar only. paperCoordinate in draw is its first customer. new(tag) stays as it is.
+       Attributes on it (new caption="Adults" align=right) are in Chati's note; members are not.
+
 DOCKETED, the same bar turn (Chati, 2026-12-24), for the ear's design talk, none ruled: the speaker handed to the listening
    action; an action naming its own nested field without an earlier declaration; when a style's formatIn / formatOut fire.
 
