@@ -362,7 +362,7 @@
   ok    clickKeysT PUT BACK AFTER: the three read 0 0 0 after each of the ten clicks; the eleventh began with 7 8 9, its action saw 0 1 0, and they read 7 8 9 again = [000 000 000 000 000 000 000 000 000 000 789]
   ok    clickKeysT IN THE LOOP, after the script's end, where a physical click runs (GO 1b): the show was deferred; two clicks by point, plain then shift, each fires and sorts; the window closes and the loop ends = [1 / window loop: started, 1 open, 0 shown, 3;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 0 0 0;windowClick listExample at (560,28): columnLabel;click listExample listHead fired onClick ckHeading;ORDER Genre 1 0 0;window closed: listExample;window loop: ended, 0 open]
   ok    clickKeysT CONTROL, the keys not handed on (WINDOW_CLICK_NOKEYS=1): exit / sentinel; every action sees what the three held (0 0 0, then 7 8 9) and no click sorts descending but the last three, on 7 = [0 1 / 000 000 000 000 000 000 000 000 000 000 789 789 789 / Name: Alpha Bravo Charlie Delta; Name: Alpha Bravo Charlie Delta; Artist: Delta Charlie Alpha Bravo; Artist: Delta Charlie Alpha Bravo; Genre: Bravo Charlie Delta Alpha; Genre: Bravo Charlie Delta Alpha; Plays: Alpha Bravo Delta Charlie; Plays: Alpha Bravo Delta Charlie; Skips: Bravo Alpha Charlie Delta; Skips: Bravo Alpha Charlie Delta; Artist: Bravo Alpha Charlie Delta; Genre: Alpha Delta Charlie Bravo; Genre: Alpha Delta Charlie Bravo]
-  ok    clickKeysT THE PLAYLIST AND THE SELECTION (setFrame stroke 3a): a cell of row 3 is outlined after its click and at the next layout; after a sort NOTHING is outlined, because the list form does not pour the records: listRecords builds new display rows at every sort, so the clicked row's record is gone (cells / outlined: fresh, clicked, again, sorted) = [fresh 20 0|clicked 20 1|again 20 1|sorted 20 0|]
+  ok    clickKeysT THE PLAYLIST AND THE SELECTION (setFrame stroke 3a; the playlist test as first written): a cell of row 3 is outlined after its click and at the next layout, and after a sort by Artist THE OUTLINE IS STILL ON ITS RECORD, now in row 2: the list form pours the records themselves (cells / outlined / which cell: fresh, clicked, again, sorted) = [fresh 20 0 0|clicked 20 1 11|again 20 1 11|sorted 20 1 6|]
 
 -- a pour pours members; the reader's cells are members (pourMembersT).
   ok    pourMembersT exit / sentinel / refusals said (one, PM-7's) = [4 1 1]
@@ -375,6 +375,15 @@
   ok    pourMembersT PM-7 a holder that leads to another holder REFUSES BY NAME, naming both, and nothing is poured (the template row stays as written, as for a pour that holds no registry) = [rows 1 cells 0 labels 0 / 1]
   ok    pourMembersT PM-8 runQuery finds a member cell (a term finds its child by tag, attribute or member alike): Cher 1, a name not there 0 = [finds 1 / finds 0]
   ok    pourMembersT PM-9 CHATI'S CASES ON A COPY: sortRecords sorts the member-cell records by Artist (Abba, Beck, Cher) and the list form shows them; a click on the second heading names its column; the source still holds its 3 records = [Delta Charlie Alpha / names Artist / 1 / records 3]
+
+-- the list form pours the records; the zero text (listPourT).
+  ok    listPourT exit (4: LP-5's refusals) / sentinel / refusals said (three, LP-5's) = [4 1 3]
+  ok    listPourT LP-1 THE HEADINGS are the column list's names, in its order (Name Plays Skips Year: 4 5 5 4 characters) = [c4 c5 c5 c4]
+  ok    listPourT LP-2 THE ZERO TEXT: the count 0 draws as its column's zip (3) and the text 0 as its column's none (4); a zero in a column with no zero text draws as 0 (1); 12, 55555 and 666666 pass through (row one / two / three) = [r7 r1 r8 r3 r4 r1 r9 r2 r5 r6]
+  ok    listPourT LP-3 AN EMPTY CELL STAYS EMPTY: row one's Plays and Skips draw nothing in zero-text columns (two cells of twelve have no line: ten drawn) = [10 / r7 r1]
+  ok    listPourT LP-4 THE SIBLING: the same records under a column list with no zero= draw every zero as 0 (row two 8 1 1 1) = [c4 c5 c5 c4 r7 r1 r8 r1 r1 r1 r9 r2 r5 r6]
+  ok    listPourT LP-5 PINNED AS READ: a row whose formats names a field that holds nothing is refused by name, once a row (setFrame takes it for a look's placeholder), and its zeros draw as 0 = [l7 l1 l8 l1 l1 l1 l9 l2 l5 l6 / 3]
+  ok    listPourT LP-6 THE SOURCE IS UNCHANGED AFTER A SHOW: before, after the first show and at the end it holds 3 records and 4 columns, row two still holds 0 0 0 and row one's Plays no data = [1 / 3 / records 3 columns 4 row two holds 0 0 0 row one Plays data 0]
 -- a poured row is known by its record (rowRecordT).
   ok    rowRecordT exit / sentinel / refusals: W-2's one and P-2's one, no other = [4 1 2]
   ok    rowRecordT S-1 B AND C PRINT ALIKE, A CLICK ON C FINDS C: the third row's cell is outlined, the second's is not (record outlined, in the order poured) = [recA 0|recB 0|recC 0|recD 0|recA 0|recB 0|recC 2|recD 0|]
@@ -999,4 +1008,5 @@
   ok    stampPathT SP-1 on the kraft window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56) = [kraft ivory kraft ivory]
   ok    stampPathT SP-2 on a green window the bites show the green: the same four points = [green ivory green ivory]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 890 green, see above
+FORMS POP FAILED -- 897 green, see above
+en, see above
