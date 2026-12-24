@@ -4,136 +4,167 @@ register(FORMs);
 define
     drawOutline=#345250;
     drawTitle family="Palatino" size=18 bold;
-    // The two tips are paths: a template of drawing fields, in order, named on a field with shape:=.
-    // Percent of the field's own box, y down. A path closes itself; EndPatH leaves its stroke open,
-    // so the point has no line across its base, where the shoulders' top borders and the stem take over.
-    drawPoint PercenT X=18 Y=100 X=50 Y=0 X=82 Y=100 EndPatH FilL:=lightGreen StrokE:=drawOutline;
-    drawTip PercenT X=26 Y=0 Y=100 X=50 FilL:=lightGreen StrokE:=drawOutline;
-    // The stamp's edge is ONE closed path, written once by drawPerfs at this file's foot: the two colours
-    // here, then an X and a Y for every corner of the perforation, in percent of the stamp's own box.
-    drawEdge PercenT FilL:=darkerGray StrokE:=drawOutline;
-    draw window x=400 y=400 width=400 height=450 fill:=gray title="Drawing" closable resize down
+    drawArrow PercenT X=18 Y=58 X=50 Y=18 X=82 Y=58 X=58 Y=58 Y=82 X=42 Y=82 Y=58 FilL:=lightGreen StrokE:=drawOutline;
+    drawTip PercenT X=26 Y=58 Y=90 X=50 FilL:=lightGreen StrokE:=drawOutline;
+    drawIvory=#FFF7DF;
+    drawKraft=#BD9868;
+    drawEdge PercenT FilL:=drawIvory StrokE:=drawOutline Y=100;
+    drawPaper PercenT StrokE:=drawOutline;
+    draw window x=400 y=400 width=400 height=450 fill:=drawKraft title="Drawing" closable resize down
         intro="Draw Path Example" height=50 fill:=white text align=center valign=center font:=drawTitle color:=black;
-        stamp overlay shape:=drawEdge
-            mat across
-                west width=5%;
-                middle down
-                    north height=5%;
-                    paper fill:=paleGray rounded=8;
-                    south height=5%;
-                east width=5%;
-            arrow down
-                leading height=18%;
-                point height=40% shape:=drawPoint;
-                shaft across height=24%
-                    inset width=18%;
-                    shoulderL width=24% topBorder=1 strokeColor:=drawOutline;
-                    stem width=16% fill:=lightGreen leftBorder=1 rightBorder=1 bottomBorder=1 strokeColor:=drawOutline;
-                    shoulderR width=24% topBorder=1 strokeColor:=drawOutline;
-            rotated down
-                above height=58%;
-                tip height=32% shape:=drawTip;
+        frame margin=1
+            stamp overlay perforation:=PerforatioN
+                paper fill:=paleGray;
+                arrow shape:=drawArrow;
+                tip shape:=drawTip;
 
-    drawX=0;
-    drawY=0;
-    drawPathSpec;
-    drawCorner newRoad code={
-        dcX := new("X");
-        *dcX = drawX;
-        drawEdge +% *dcX;
-        dcY := new("Y");
-        *dcY = drawY;
-        drawEdge +% *dcY;
+    perfSpec;
+    pendingMove;
+    // Supply the renderer with relative moves. It closes the last side.
+    queueMove newRoad code={
+        if pendingMove.datA; drawEdge +% *pendingMove;
+        pendingMove := new(argument.taG);
+        key = string $argument$;
+        if *perfSpec[key];
+            *pendingMove = *perfSpec[key];
+            return;
+        *pendingMove = argument;
         };
-    // One step of the walk: move, then write the corner. The last step comes home to the lower left,
-    // where the path began; it is not written again, the path closes itself.
-    drawStep newRoad code={
-        dsWay = string $argument.taG$;
-        dsN := argument;
-        dsName = string $argument$;
-        if dsName == "DeptH"; dsN := *drawPathSpec[dsName];
-        if dsName == "GaP"; dsN := *drawPathSpec[dsName];
-        if dsName == "StridE"; dsN := *drawPathSpec[dsName];
-        if dsWay == "RighT"; drawX += *dsN;
-        if dsWay == "LefT"; drawX -= *dsN;
-        if dsWay == "UP"; drawY -= *dsN;
-        if dsWay == "DowN"; drawY += *dsN;
-        dsHome = 0;
-        if drawX == 0;
-            if drawY == 100; dsHome = 1;
-        if dsHome == 0; drawCorner();
+    paperCoordinate newRoad code={
+        pt := new(argument.taG);
+        *pt = argument;
+        drawPaper +% *pt;
         };
-    // PerforatioN has setup attributes through PercenT. After that, each
-    // side holds its repeat count and four ordered steps, including duplicates.
-    // The walk starts at the lower left; frame y runs down.
-    drawPerfs newRoad code={
-        drawPathSpec := argument;
-        drawX = 0;
-        drawY = 100;
-        drawCorner();
+    perforate newRoad code={
+        paperField := argument.paper;
+        perfSpec = argument.perforation;
         drawing = 0;
-        for attributes op in argument;
-            if *op.taG == "PercenT";
+        for attributes op in *perfSpec;
+            if taG == "PercenT";
                 drawing = 1;
                 continue;
             if drawing == 0; continue;
-            if *op.listLengtH;
-                times = *op;
-                while times > 0;
-                    for attributes part in *op;
-                        drawStep(*part);
-                    times -= 1;
+            if listLengtH == 0;
+                queueMove(*op);
                 continue;
-            drawStep(*op);
+            times = *op;
+            while times > 0;
+                for attributes part in *op;
+                    queueMove(*part);
+                times -= 1;
+        insetDepth = *perfSpec.DeptH;
+        farEdge = 100 - insetDepth;
+        X = insetDepth;
+        Y = insetDepth;
+        paperCoordinate(X);
+        paperCoordinate(Y);
+        X = farEdge;
+        paperCoordinate(X);
+        paperCoordinate(Y);
+        Y = farEdge;
+        paperCoordinate(Y);
+        X = insetDepth;
+        paperCoordinate(X);
+        fillSlot := *paperField["fill"];
+        paperInk := new("FilL");
+        *paperInk = *fillSlot;
+        drawPaper +% *paperInk;
+        *paperField -% *fillSlot;
+        edgeShape := new("shape");
+        *edgeShape := drawEdge;
+        argument +% *edgeShape;
+        paperShape := new("shape");
+        *paperShape := drawPaper;
+        *paperField +% *paperShape;
         };
     ;
-drawPerfs(PerforatioN);
+perforate(draw.frame.stamp);
 bail();
 
-DRAWING                                                     2026-12-22
+/*****************************************************************************
+        HAPS WANTS TO MAKE new ANEW · 2026-12-24
+*****************************************************************************/
+A proposal for Clay and Clod. No build requested.
 
-From Groups, Start(); show(draw); stop(); is the whole driver.
-The stash loads the form, utilities and styles. No picture file is needed.
+A QUESTION FOR CLAY. DOES new ESTABLISH A LOCAL NAME?
 
-The old stamp survives in Topics/forms. A side carries its count as
-its value and its steps as attributes. Walk them in order. PerfLefT,
-for example, has TWO UP steps and they differ. A lookup by name would
-lose a step. With the stock PerforatioN there are 20 bites in 86 steps.
-The walk starts at the lower left. Frame y increases down the page.
+Haps's second thought is that new might be kin to a scope expression.
+Scope finds a field. New creates one. In either case the next use of
+the local name depends on which statement ran last.
 
-The heading takes 50 points. The remaining box is the drawing's 100 by
-100 frame. A change of size relays out the same percentage fields.
-The old arrow started at (40,10), rose 30, went left 30, then by
-(40,50) and (40,-50), left 30 and down 30. The other path started at
-(60,20), went right 40 and up 30. The original shift (0,100) and
-rotation of -90 degrees put that triangle in the lower left. The
-geometry here includes a ten percent inset around those two paths.
+Try this in an action with a fresh drawPaper.
 
-NEXT DRAWING PASS
+    new X=3;
+    drawPaper +% X;
+    new X=97;
+    drawPaper +% X;
+    X=42;
+    print X:;
+
+What Haps would like to see under this reading
+
+    After the first add     paper has X=3. Local X names that field.
+    After the second add    paper has X=3 and X=97. Local X now names
+                            the second field. The first is still 3.
+    After X=42              paper has X=3 and X=42. The print gives 42.
+    After the action ends   the paper still has 3 and 42.
+
+The second new changes which field X names. Ordinary assignment changes
+the value of the field X names now. No star to write it, no copyOf to
+keep the first coordinate alive. The binding belongs to the action.
+A registry entry named X elsewhere should be left alone.
+
+THE TEST THAT DISTINGUISHES THE TWO READINGS
+
+    X = 47;
+    drawPaper +% new X=3;
+    drawPaper +% new X=97;
+    print X:;
+
+Both proposals give a fresh paper two independent coordinates, 3 and 97.
+Our first proposal used X solely as a tag, so we predicted 47.
+Under the scope reading, if new always establishes the local name
+even inside an expression, the print should give 97. Follow
+with X=42 and only the second coordinate should change. Clay, should the
+same rule hold wherever new appears?
+
+Today's copyOf(X=3) followed by copyOf(X=97) also leaves the author with
+97, but a subsequent X=42 leaves both copies alone. Look at the paper
+after that last assignment. The print alone cannot settle the question.
+
+WHAT THE TWO PROPOSALS SHARE
+
+    NEw lead-="new" followedBy NewGroup Attributes?;
+
+Try NEw in kantGrammar's TOKEn beside STRINGXp, after INVOKEr so
+new(argument.taG) still gets first crack. The enclosing statement
+owns the semicolon. One field, all the trimmings, hold the members.
+
+The payoff in this very file is that paperCoordinate can retire.
+
+    drawPaper +% new X=insetDepth;
+    drawPaper +% new Y=insetDepth;
+    drawPaper +% new X=farEdge;
+
+A possible refactoring of aCTionDefinE in ruleActions.rtn
+
+    define   Keep today's name lookup, binding, members and rollback.
+    new      Take the tag as written. On each execution make a fresh
+             field and return it. Skip members. Local binding is open.
+    both     Share the work of giving the field its value or reference
+             and processing its attributes.
+
+One catch for the implementer. aCTionTraiT can write the value before
+aCTionDefinE gets the field. Choose the fresh destination before that
+write. On the new road, build the instruction now and evaluate its
+operands when it runs. In new X=insetDepth, X supplies the tag and
+insetDepth gets its value from the running action.
 
 THE POINT RULE (Tony, 2026-12-22 16:17): An X followed by a Y is one point.
 Otherwise an X or a Y is a point on its own, keeping the other coordinate.
 Every move, HomE included, is a point.
 
-1. The two tips are closed paths since 2026-12-22 (drawPoint, drawTip,
-   named with shape:=; utilities' pathWalk and the floor's displayPath).
-   They were 288 horizontal bands, 864 fields.
-   The stamp's edge is one closed path since 2026-12-23 (Tony: "it should
-   end up one path, here it is stroke it"). drawPerfs walks PerforatioN
-   once, at this file's foot, and writes the template drawEdge: an X and a
-   Y for every corner, 86 of them, in percent of the stamp's box, so one
-   template serves every size. It is filled darkerGray and stroked
-   drawOutline; the bites are real holes and show whatever is behind.
-   The gray cutouts, which were right only on a gray window, are gone.
-   STILL OPEN from the first note: rotate and scale around the centre so
-   one arrow definition can serve a window or a small button.
-
-2. drawPerfs reads this template's direction groups after PercenT.
-   This is not a general rule that any field with attributes repeats.
-   A general path walker must distinguish metadata from a sequence of
-   steps and handle nested patterns and named parameters in their scope.
-
-3. Keep fitting separate. The default run on a side is 90 units:
+Keep fitting separate. The default run on a side is 90 units:
    5 * (6 + 12). Six repeats with gap 9 also fit. Keeping gap 12 and
    changing stride to 3 would do it too. Six at the original pitch
    close the path but reach 118. Check the bounds as well as closure.
@@ -142,5 +173,19 @@ Every move, HomE included, is a point.
    physical depth across unequal axes. Check the literal DowN=2 paired
    with UP=DeptH before varying depth.
 
-The former GUI path text is retained here for comparison.
-%@40 10 u~ 30 l 30, 40 50 40 -50 l 30 d: 30 T 0 100 R -90;@ 60 20 r 40 u: 30
+CHATI, 2026-12-24 after seal 648. FOR CLOD, stampPathT and formsPop.
+Four checks passed in scratch with new-road truth and these revised expectations.
+The shared tests still have the old numbers. No full fleet run.
+
+1. Exit 0, one STAMPPATHT SENTINEL, two shows to the test PDF, none to output.pdf.
+2. Both shows gave the same closed stamp path, with the one-point frame margin.
+   points 86 fill yes stroke yes first 401,849 last 448.76,849
+3. SP-1 in order: (4,406) kraft, (4,370) ivory, (200,52) kraft, (370,56) ivory.
+4. SP-2 at those same points after changing the window fill: green ivory green ivory.
+
+   kraft #BD9868  r189 g152 b104 a255
+   ivory #FFF7DF  r255 g247 b223 a255
+   green #AFD378  r175 g211 b120 a255
+
+Paper and stamp share drawOutline #345250. The default PDF matched the
+seven-point arrow trial pixel for pixel at 576 dpi. Stock PerforatioN only.
