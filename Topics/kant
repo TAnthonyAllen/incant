@@ -7,6 +7,15 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-25 morning, seals 653 (stroke, bought: loop-putback), 654 (stroke, bought: scaffold-sweep) and 655 (SHUTDOWN). SEQ 939 to 941.
+    A LOOP PUTS lastREF BACK, NEW ROAD ONLY (653; 125e53ee, full text affcc52e): while and do write back the lastREF found on entry, however the loop ends, an @ inside included; for already did.
+        Seats: opWhile and opDo, through lastRefSlot(). Six pop rows moved, all loopAccessorT's, re-pinned by one sentence. Rows: incant/pop/loopBackT. Plain rule: docs/kantPatterns.md, 20.
+        PINNED AS READ, one row (Tony's ruling (a)): under `jitter;` (the old C++ jit) a counted while or do with an @ inside still leaves it (loopBackJitterT). No cure; it retires with the old jit.
+    THE SCAFFOLDING SWEEP (654; the road's step 3; 1bd167cc, the list in a5b181d3): the monty groups' 56 old-road twin fixtures and their 102 forms rows are gone, deletions only. formsPop 795 green.
+        Left: bodyRefused, measureNewRoadCall, the mark's reader, the 'parse failed' lines, kgPassTwo, the warm-up. Named, not kept: the 13 "new road PDF = old road PDF" milestone rows.
+    BUILT, NOT BOUGHT, branch current-field (8ed06448, SEQ 941, rehearsed WOULD SEAL on trunk 1bd167cc): THE CURRENT FIELD (Clay's GO 3). A .part write to a part the current field lacks names the
+        part and the field (refuseNoPart; the line is shared, so the old road says it too); incant/pop/currentFieldT, four pop rows (4759 green on the branch); docs/kantPatterns.md, 21. Tony's buy at the next kant session.
+    lastREF step 4c is moved to after incant/grammar and the old jit retire (Clay, parked, 2026-12-25).
 2026-12-24 morning, seals 647 (stroke, bought: truth-newroad) and 648 (SHUTDOWN). SEQ 935.
     TRUTH IS BUILT, NEW ROAD ONLY (the road's step 2; e38d925f, full text 7795739b): truthByValue (Instruct.rtn), asked by opIf, opWhile, opDo and testOP's !, && and ||.
         A field standing on its own is false with no value and no list; a count false at zero; a part found there true; a holder true while it holds something; THE EMPTY HOLDER IS FALSE.
