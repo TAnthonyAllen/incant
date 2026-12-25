@@ -218,3 +218,5 @@ Rows: `truthT`. Three things to watch, pinned as they read: a declared field tha
 and holds nothing reads false when found there (it is still the registry's own entry); `x = f();` where f hands back an
 EMPTY FIELD leaves x holding that field's name as text, so x reads true (`return;` with nothing is the way to say "not
 found"); and on the older grammar none of this holds: there a field is true by being there (frozen until that grammar retires).
+
+**20. A loop puts lastREF back. On the newer grammar only.** After a `for`, a `while` or a `do`, a bare `taG` (or any bare accessor) reads what it read before the loop, however the loop ended (it ran out, a `break`, a `return`, a refusal), and an `@` written inside the loop goes with it; an `@` meant to last is written after the loop. For `do`, "before" is where the `do` starts, so a `++d` written before it has already moved it. (Tony, 2026-12-25. Rows: `loopBackT`. To watch: under `jitter;` a counted `while` or `do` with an `@` inside still leaves the `@` behind, `loopBackJitterT`, pinned as read until the old jit retires; on the older grammar `while` and `do` leave the last member, frozen.)

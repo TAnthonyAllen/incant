@@ -1,0 +1,164 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(LoopBackT);
+define
+    lbBooking; lbRowA = 1; lbRowB = 2; lbCashier = 9; lbN;
+    lbFor newRoad code={
+        @lbCashier;
+        cerr "for before" taG:;
+        lbN = 0;
+        for g in argument;
+            lbN = lbN + 1;
+        cerr "for after" taG:;
+        };
+    lbForBreak newRoad code={
+        @lbCashier;
+        cerr "forBreak before" taG:;
+        for g in argument;
+            break;
+        cerr "forBreak after" taG:;
+        };
+    lbWhile newRoad code={
+        @lbCashier;
+        cerr "while before" taG:;
+        iterate c on argument;
+        while ++c;
+            cerr "while inside" taG:;
+        cerr "while after" taG:;
+        };
+    lbDo newRoad code={
+        @lbCashier;
+        iterate d on argument;
+        ++d;
+        cerr "do before" taG:;
+        do  cerr "do inside" taG:;
+        while ++d;
+        cerr "do after" taG:;
+        };
+    lbWhileAt newRoad code={
+        @lbCashier;
+        cerr "whileAt before" taG:;
+        lbN = 0;
+        while lbN < 3;
+            lbN = lbN + 1;
+            @argument;
+            cerr "whileAt inside" taG:;
+            break;
+        cerr "whileAt after" taG:;
+        };
+    lbDoAt newRoad code={
+        @lbCashier;
+        cerr "doAt before" taG:;
+        lbN = 0;
+        do
+            lbN = lbN + 1;
+            @argument;
+            cerr "doAt inside" taG:;
+            break;
+        while lbN < 3;
+        cerr "doAt after" taG:;
+        };
+    lbRunOut newRoad code={
+        @lbCashier;
+        cerr "runOut before" taG:;
+        lbN = 0;
+        while lbN < 2;
+            lbN = lbN + 1;
+            @argument;
+        cerr "runOut after" taG:;
+        lbN = 0;
+        do
+            lbN = lbN + 1;
+            @argument;
+        while lbN < 2;
+        cerr "runOutDo after" taG:;
+        };
+    lbNested newRoad code={
+        @lbCashier;
+        cerr "nested before" taG:;
+        iterate c on argument;
+        while ++c;
+            lbN = 0;
+            while lbN < 1;
+                lbN = lbN + 1;
+                @lbCashier;
+            cerr "nested outer after inner" taG:;
+        cerr "nested after" taG:;
+        };
+    lbRefused newRoad code={
+        @lbCashier;
+        cerr "refused before" taG:;
+        iterate c on argument;
+        while ++c;
+            lbRowA.lbNoSuch = 1;
+        cerr "refused after" taG:;
+        };
+    lbAll newRoad code={
+        lbFor(argument);
+        lbForBreak(argument);
+        lbWhile(argument);
+        lbDo(argument);
+        lbWhileAt(argument);
+        lbDoAt(argument);
+        lbRunOut(argument);
+        lbNested(argument);
+        };
+    ;
+search LoopBackT Utilities UnitTests KantJitter;
+lbBooking +/ lbRowA;
+lbBooking +/ lbRowB;
+cerr "LB NEW":;
+lbAll(lbBooking);
+kwCompile(lbFor);
+kwCompile(lbForBreak);
+kwCompile(lbWhile);
+kwCompile(lbDo);
+kwCompile(lbWhileAt);
+kwCompile(lbDoAt);
+kwCompile(lbRunOut);
+kwCompile(lbNested);
+cerr "LB COMPILED":;
+lbAll(lbBooking);
+cerr "LB REFUSED":;
+lbRefused(lbBooking);
+cerr "LB END":;
+cerr "LOOPBACKT SENTINEL":;
+stop();
+
+loopBackT -- A LOOP PUTS lastREF BACK, NEW ROAD ONLY (Clay's GO 1 of 2026-12-25; Tony's suggestion; Chati's table at theBar,
+2026-12-24, CAN I HAVE MY CASHIER BACK WHEN THE LOOP ENDS?). It finishes Tony's ruling of 2026-12-07 for lastREF: nothing gets left behind.
+
+THE RULE: while and do put back the lastREF they found on entry, however the loop ends, and an @ inside the loop goes with it.
+For while, entry is before the first condition is tested. For do, entry is where the do starts: a ++d written before it has
+already moved lastREF, and that is what comes back. for already did it.
+
+Each body sets lastREF to lbCashier with @, so that putting back what was there can be told from merely going back to the
+argument (lbBooking). Chati's six lines, each a before and an after; every After equals its Before:
+
+    for             for over the booking                    cashier   cashier
+    forBreak        for with break                          cashier   cashier
+    while           while ++c through rowA and rowB         cashier   cashier     (rowB before this stroke)
+    do              do with ++d before it, while ++d        rowA      rowA        (rowB before)
+    whileAt         while with @booking then break          cashier   cashier     (booking before)
+    doAt            do with @booking then break             cashier   cashier     (booking before)
+
+and three more: runOut (a counted while and a counted do that run out with an @ inside), nested (an inner while's @ does not reach
+the outer loop's member: the outer reads its own row after the inner ends), and refused (a refusal inside the loop ends it;
+the line after the loop is not reached, the statement being refused, so the row pins the exit and that nothing after it printed).
+
+    LB NEW        interpreted, new road
+    LB COMPILED   the eight bodies compiled by the kant jitter (kwCompile), the same calls. `jitter;` is loopBackJitterT's.
+    LB REFUSED    the refusal, last, because it leaves the run at exit 4
+
+The "inside" lines show the loop still sets lastREF while it runs: the member stepped to, or what @ named.
+CONTROL (run 2026-12-25): on trunk's binary, before the stroke, the four moved Afters read rowB, rowB, booking, booking, as in Chati's table.

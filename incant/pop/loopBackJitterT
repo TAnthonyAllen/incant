@@ -1,0 +1,135 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(LoopBackJitterT);
+define
+    lbBooking; lbRowA = 1; lbRowB = 2; lbCashier = 9; lbN;
+    lbFor newRoad code={
+        @lbCashier;
+        cerr "for before" taG:;
+        lbN = 0;
+        for g in argument;
+            lbN = lbN + 1;
+        cerr "for after" taG:;
+        };
+    lbForBreak newRoad code={
+        @lbCashier;
+        cerr "forBreak before" taG:;
+        for g in argument;
+            break;
+        cerr "forBreak after" taG:;
+        };
+    lbWhile newRoad code={
+        @lbCashier;
+        cerr "while before" taG:;
+        iterate c on argument;
+        while ++c;
+            cerr "while inside" taG:;
+        cerr "while after" taG:;
+        };
+    lbDo newRoad code={
+        @lbCashier;
+        iterate d on argument;
+        ++d;
+        cerr "do before" taG:;
+        do  cerr "do inside" taG:;
+        while ++d;
+        cerr "do after" taG:;
+        };
+    lbWhileAt newRoad code={
+        @lbCashier;
+        cerr "whileAt before" taG:;
+        lbN = 0;
+        while lbN < 3;
+            lbN = lbN + 1;
+            @argument;
+            cerr "whileAt inside" taG:;
+            break;
+        cerr "whileAt after" taG:;
+        };
+    lbDoAt newRoad code={
+        @lbCashier;
+        cerr "doAt before" taG:;
+        lbN = 0;
+        do
+            lbN = lbN + 1;
+            @argument;
+            cerr "doAt inside" taG:;
+            break;
+        while lbN < 3;
+        cerr "doAt after" taG:;
+        };
+    lbRunOut newRoad code={
+        @lbCashier;
+        cerr "runOut before" taG:;
+        lbN = 0;
+        while lbN < 2;
+            lbN = lbN + 1;
+            @argument;
+        cerr "runOut after" taG:;
+        lbN = 0;
+        do
+            lbN = lbN + 1;
+            @argument;
+        while lbN < 2;
+        cerr "runOutDo after" taG:;
+        };
+    lbNested newRoad code={
+        @lbCashier;
+        cerr "nested before" taG:;
+        iterate c on argument;
+        while ++c;
+            lbN = 0;
+            while lbN < 1;
+                lbN = lbN + 1;
+                @lbCashier;
+            cerr "nested outer after inner" taG:;
+        cerr "nested after" taG:;
+        };
+    lbRefused newRoad code={
+        @lbCashier;
+        cerr "refused before" taG:;
+        iterate c on argument;
+        while ++c;
+            lbRowA.lbNoSuch = 1;
+        cerr "refused after" taG:;
+        };
+    lbAll newRoad code={
+        lbFor(argument);
+        lbForBreak(argument);
+        lbWhile(argument);
+        lbDo(argument);
+        lbWhileAt(argument);
+        lbDoAt(argument);
+        lbRunOut(argument);
+        lbNested(argument);
+        };
+    ;
+search LoopBackJitterT Utilities UnitTests KantJitter;
+lbBooking +/ lbRowA;
+lbBooking +/ lbRowB;
+cerr "LB NEW":;
+lbAll(lbBooking);
+jitter;
+cerr "LB COMPILED":;
+lbAll(lbBooking);
+cerr "LB REFUSED":;
+lbRefused(lbBooking);
+cerr "LB END":;
+cerr "LOOPBACKJITTERT SENTINEL":;
+stop();
+
+loopBackJitterT -- loopBackT's bodies (incant/pop/loopBackT; its foot has the rule and the table) with `jitter;` in place of kwCompile.
+AS READ 2026-12-25, PINNED AS READ WITH ONE ROW (Tony's ruling (a) of that day: no cure in the old jit; the row retires with it): under `jitter;` (the old C++ jit's walk, jitWalkStmt) a counted while or do is compiled as a native
+loop and never reaches opWhile / opDo, so an @ inside it is left behind: whileAt after, doAt after, runOut after and runOutDo after
+read lbBooking where the interpreted road and the kant jitter read lbCashier. A cursor loop (while ++c) is handed back and reads right.
+Clay's GO 1 said to stop if the compiled form needed the old C++ jit; this file is what was run, and Tony ruled it pinned.

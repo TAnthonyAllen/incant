@@ -11031,6 +11031,8 @@ GroupItem 	*cond = arms->get(2);
 	
 	GroupRules *doRuler = GroupControl::groupController->groupRules;
 	GroupItem *bodyResult = 0;
+	//  loopPutsBack as opWhile: entry is where the do starts, so a step written before it has already moved lastREF and that is what comes back (Tony, 2026-12-25)
+	GroupBody *lpRef = ::lastRefSlot()->groupBody; GroupItem *lpGroup = lpRef->gGroup; int lpData = lpRef->flags.data;
 	for (;;) {
 	doRuler->branchKind = 0;
 	bodyResult = 0;
@@ -11044,6 +11046,7 @@ GroupItem 	*cond = arms->get(2);
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
 	if ( !::truthByValue(test) ) break;
 	}
+	lpRef->gGroup = lpGroup; lpRef->flags.data = lpData;
 	if ( doRuler->branchKind == 3 ) return bodyResult;
 	
 	return 0;
@@ -12622,6 +12625,8 @@ GroupItem 	*body = arms->get(2);
 	
 	GroupRules *whileRuler = GroupControl::groupController->groupRules;
 	GroupItem *bodyResult = 0;
+	//  loopPutsBack the lastREF found on entry, before the first condition, is written back however the loop ends, an @ inside it included, as forWalk (Tony, 2026-12-25)
+	GroupBody *lpRef = ::lastRefSlot()->groupBody; GroupItem *lpGroup = lpRef->gGroup; int lpData = lpRef->flags.data;
 	for (;;) {
 	GroupItem *test = cond;
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
@@ -12635,6 +12640,7 @@ GroupItem 	*body = arms->get(2);
 	if ( whileKind == 2 ) { whileRuler->branchKind = 0; continue; }
 	if ( whileKind ) break;
 	}
+	lpRef->gGroup = lpGroup; lpRef->flags.data = lpData;
 	if ( whileRuler->branchKind == 3 ) return bodyResult;
 	
 	return 0;
