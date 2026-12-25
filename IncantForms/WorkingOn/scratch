@@ -5,13 +5,58 @@ Start();
 include(utilities);
 register(Operators);
 define
-    addMember   operateMethod=opAddMember  assignTier  eachOperand;
-    '+Member'   operateMethod=opAddMember  assignTier  eachOperand;
+    addMember           operateMethod=opAddMember  assignTier  eachOperand;  // +/
+    '+Member'           operateMethod=opAddMember  assignTier  eachOperand;  // +/
+    '+Property'         operateMethod=opAddProperty  assignTier;  // +<
+    addProperty         operateMethod=opAddProperty  assignTier;  // +<
+    getProperty         operateMethod=opGetProperty;  // =<
+    addAttribute        operateMethod=opAddAttribute  assignTier  eachOperand;  // +%
+    '+Attribute'        operateMethod=opAddAttribute  assignTier  eachOperand;  // +%
+    replaceMember       operateMethod=opReplaceMember  assignTier;  // :+
+    replaceAttribute    operateMethod=opReplaceAttribute  assignTier;  // :%
+    removeAttribute     operateMethod=opRemoveAttribute  assignTier;  // -%
+    '-Attribute'        operateMethod=opRemoveAttribute  assignTier;  // -%
+    getMember           operateMethod=opGetMember;  // =/
+    getAttribute        operateMethod=opGetAttribute;  // =%
     ;
 register(Practice);
 define
     addMember;
     check=2;
+    sample;
+    price=3;
+    ink=7;
+    size=4;
+    found;
+    note=11;
+    other=12;
+    testProperties code={
+        sample +Property note;
+        sample addProperty other;
+        found := sample getProperty note;
+        print *found:;
+        found := sample getProperty other;
+        print *found:;
+        };
+    testParts code={
+        sample +Member copyOf(price);
+        sample +Attribute copyOf(ink);
+        sample addAttribute size;
+        dumpField(sample);
+        price=97;
+        ink=42;
+        sample replaceMember price;
+        sample replaceAttribute ink;
+        dumpField(sample);
+        found := sample getMember price;
+        print "member "; print *found:;
+        found := sample getAttribute ink;
+        print "attribute "; print *found:;
+        sample removeAttribute size;
+        dumpField(sample);
+        sample -Attribute ink;
+        dumpField(sample);
+        };
     someList;
     testAlias code={
         someList addMember check;
@@ -21,6 +66,8 @@ define
     ;
 search Utilities list;
 testAlias();
+testParts();
+testProperties();
 stop();
 include(styles);
 include(utilities);
