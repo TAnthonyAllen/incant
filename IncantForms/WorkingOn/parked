@@ -78,7 +78,25 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, FROM
      - kant already has the careful half: `:booking customer paid;` names the parts and binds them.
      - A safe first shape: `use` for READS; a write needs its left side, or refuses when more than one field in use could take it.
        It ends with the action or the loop it was said in, as lastREF now does.
-   Tony asks what Clod thinks of `use`: a bar turn, his to take when no order is running.
+   10:04, CHATI'S ANSWER, and Clay agrees: ONE `use` at a time, and nothing to do with lastREF (Tony: more than one was rare in Tok).
+       use booking; then a name is booking's part until the action or loop ends. STILL OPEN, Clay: kant makes a local of a name it
+       does not know, so if booking lacks paid, paid = 1; would quietly make a local paid; and n = 0; must not be booking's.
+       CLAY'S OFFER: the leading dot. use booking; .paid = 1; is booking.paid = 1; and refuses by name when there is no paid, as
+       that does today. A bare name keeps today's meaning; a bare accessor (taG) stays lastREF's. Not ruled.
+   10:06, TONY: "the leading . is not unlike our missing lvalue application for lastREF". So ONE RULE, Clay's wording: an expression
+       with its left side missing gets the current field: .paid = 1;  +% paid;  taG. (Withdrawn: Clay's 10:04 split, the dot to
+       `use` and a bare taG to lastREF. Today taG IS the dot with no left side, and should stay so.)
+       AND `use` MAY ALREADY EXIST: by the 12-23 census only a call, a rule, a loop, a cursor's step and @ move lastREF; a plain
+       customer.balance does not; calls and (from 12-25) loops put it back. So @booking; holds until the next @ or step,
+       and inside a loop the member is current. Chati to try: @booking; .paid = 1; customer.balance = 0; .issued = 1; and a missing part.
+   10:09, MEASURED BY CHATI on seal 653, new road: IT WORKS TODAY. @booking; then .paid = 1; .confirmed = 1; customer.balance = 0;
+       .issued = 1; writes all three on booking and lastREF stays booking; a while with @customer and a break between them puts
+       booking back. paid absent: REFUSED = -- the left of = is nothing, not a field [line 16]; customer.paid untouched.
+       SO NO `use` COMMAND: @booking; is it. CLOSED as a design item.
+   LEFT, two small things, neither ordered:
+       (1) that refusal names no part and no field, where booking.paid = 1; names both (seal 621's rule). Same wording wanted.
+       (2) docs/kantPatterns.md gets the pattern, rows with it: Chati's four cases.
+   STILL FOR THE TALK, after the sweep: an operator starting a statement (+% paid;) under the same one rule.
 
 DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, Chati 12-24): AN OPERATOR WITH NO LEFT SIDE TAKES
    lastREF, `+% paid;` read as `*lastREF +% paid;`. TONY likes it: an incomplete expression completed by lastREF. Clay's leans, for
