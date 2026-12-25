@@ -67,6 +67,19 @@ CLAY, 2026-12-25. RULED (Tony, 09:19, "yes and 4c can move"): lastREF 4c MOVES f
    read right on both roads and compiled. Done now it is a tokall, a groups.ext line and every way in, the old jit's three
    among them; the old road's for, the top level's slot and the old jit's ways in all go away by themselves later. The door
    (4b) stays, so the move is no harder then. TODAY: GO 1 a loop puts lastREF back; GO 2 the scaffolding sweep.
+DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, FROM lastREF TO LAST RELEVANT REF): TOK'S `use` FOR KANT.
+   Several fields in use at once; a bare name goes to the last one that HAS it. Same talk as `new` and the implied left, after
+   the sweep. CLAY'S READING, for the talk:
+     - lastREF answers "which field am I on"; `use` answers "whose part is this name". Two questions; keep lastREF single.
+     - Tok decides once, from declared types. A kant field has no declared shape, so "has it" is decided as it runs: a booking
+       that happens to lack paid today would send the name on to the next field, a write included, with no word.
+     - Tok pays for it too: a second field of one type, declared later, took the first's bare names in five generated files and
+       tok said nothing (docs/objectModel.md F-O36).
+     - kant already has the careful half: `:booking customer paid;` names the parts and binds them.
+     - A safe first shape: `use` for READS; a write needs its left side, or refuses when more than one field in use could take it.
+       It ends with the action or the loop it was said in, as lastREF now does.
+   Tony asks what Clod thinks of `use`: a bar turn, his to take when no order is running.
+
 DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, Chati 12-24): AN OPERATOR WITH NO LEFT SIDE TAKES
    lastREF, `+% paid;` read as `*lastREF +% paid;`. TONY likes it: an incomplete expression completed by lastREF. Clay's leans, for
    the talk, beside `new`, after the sweep: only where the operator starts the statement (in the middle of a line the
