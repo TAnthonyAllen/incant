@@ -220,3 +220,10 @@ EMPTY FIELD leaves x holding that field's name as text, so x reads true (`return
 found"); and on the older grammar none of this holds: there a field is true by being there (frozen until that grammar retires).
 
 **20. A loop puts lastREF back. On the newer grammar only.** After a `for`, a `while` or a `do`, a bare `taG` (or any bare accessor) reads what it read before the loop, however the loop ended (it ran out, a `break`, a `return`, a refusal), and an `@` written inside the loop goes with it; an `@` meant to last is written after the loop. For `do`, "before" is where the `do` starts, so a `++d` written before it has already moved it. (Tony, 2026-12-25. Rows: `loopBackT`. To watch: under `jitter;` a counted `while` or `do` with an `@` inside still leaves the `@` behind, `loopBackJitterT`, pinned as read until the old jit retires; on the older grammar `while` and `do` leave the last member, frozen.)
+
+**21. The current field. On the newer grammar only.** When an action starts, its argument is the current field. `@x;` makes x
+current until the next `@` or the next step of a cursor. A loop or a call gives it back (pattern 20). `.part` is the current
+field's part: after `@booking;`, `.paid = 1;` writes booking's paid, and a named write between two of them
+(`customer.balance = 0;`) does not move it. With no `@` at all, `.paid = 1;` writes the argument's paid. A `.part` the
+current field lacks refuses by name, the part and the field, as `booking.part = 1;` does. No command is needed for this;
+it is what Tok's `use` was for. Rows: `incant/pop/currentFieldT`.

@@ -1,0 +1,104 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(CurrentFieldT);
+define
+    cfBooking paid=0 confirmed=0 issued=0;
+    cfCustomer balance=5;
+    cfRowA = 1; cfRowB = 2;
+    cfReset newRoad code={
+        cfBooking.paid = 0; cfBooking.confirmed = 0; cfBooking.issued = 0; cfCustomer.balance = 5;
+        };
+    cfSay newRoad code={
+        cerr argument cfBooking.paid cfBooking.confirmed cfBooking.issued cfCustomer.balance:;
+        };
+    cfThree newRoad code={
+        @cfBooking;
+        .paid = 1; .confirmed = 1; cfCustomer.balance = 0; .issued = 1;
+        };
+    cfWhile newRoad code={
+        @cfBooking;
+        .paid = 1;
+        iterate c on argument;
+        while ++c;
+            @cfCustomer;
+        .issued = 1;
+        };
+    cfInner newRoad code={
+        @cfCustomer;
+        .balance = 0;
+        };
+    cfCall newRoad code={
+        @cfBooking;
+        .paid = 1;
+        cfInner(cfCustomer);
+        .issued = 1;
+        };
+    cfArg newRoad code={
+        .paid = 1; .confirmed = 1; cfCustomer.balance = 0; .issued = 1;
+        };
+    cfMissing newRoad code={
+        @cfBooking;
+        .cfNoSuch = 1;
+        };
+    cfNamed newRoad code={
+        cfBooking.cfNoSuch = 1;
+        };
+    cfArgMissing newRoad code={
+        .cfNoSuch = 1;
+        };
+    cfRows cfRowA cfRowB;
+    cfAll newRoad code={
+        cfReset(cfBooking); cfThree(cfBooking); cfSay("three");
+        cfReset(cfBooking); cfWhile(cfRows); cfSay("while");
+        cfReset(cfBooking); cfCall(cfBooking); cfSay("call");
+        cfReset(cfBooking); cfArg(cfBooking); cfSay("arg");
+        };
+    ;
+search CurrentFieldT;
+cerr "CF NEW":;
+cfAll(cfBooking);
+kwCompile(cfThree);
+kwCompile(cfWhile);
+kwCompile(cfInner);
+kwCompile(cfCall);
+kwCompile(cfArg);
+cerr "CF COMPILED":;
+cfAll(cfBooking);
+cerr "CF REFUSED":;
+cfMissing(cfBooking);
+cfNamed(cfBooking);
+cfArgMissing(cfBooking);
+kwCompile(cfMissing);
+kwCompile(cfArgMissing);
+cerr "CF REFUSED COMPILED":;
+cfMissing(cfBooking);
+cfArgMissing(cfBooking);
+cerr "CF END":;
+cerr "CURRENTFIELDT SENTINEL":;
+stop();
+
+THE CURRENT FIELD (Clay's GO 3 of 2026-12-25; measured first by Chati on seal 653). New road only.
+
+The argument is the current field when an action starts. @x; makes x current until the next @ or cursor step. A loop or a
+call gives it back. .part is the current field's part.
+
+Each line prints paid confirmed issued of cfBooking, then cfCustomer's balance.
+  three  @cfBooking, three dot writes with a named write to cfCustomer between them: 1 1 1 0.
+  while  a dot write, a while with @cfCustomer inside it, a dot write: both land on cfBooking, 1 0 1 5.
+  call   a dot write, a call whose body does @cfCustomer and writes .balance, a dot write: 1 0 1 0.
+  arg    no @ at all, called with cfBooking: the dot writes land on the argument, 1 1 1 0.
+The same four again after kwCompile (the kant jitter): the same lines.
+
+CF REFUSED: a dot write to a part the current field lacks names the part and the field, as the named form does
+(seal 621's rule), interpreted and compiled. Before this stroke the leading-dot form said "the left of = is nothing, not a field". The file exits 4
+on purpose.
