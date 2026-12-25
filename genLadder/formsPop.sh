@@ -82,7 +82,7 @@ _ofeq () { if [ "$2" = "$3" ]; then echo "  ok    $1 = [$3]"; green=$((green+1))
 #  windowResizeT, windowOwnerT), and a pinned text took the pattern, its action last: "^X: REFUSING f -- why" reads "^REFUSED f -- why.* (X)$".
 #  Three lines put the field first where they did not: f's align=v, f's valign=v and f's fit=v read "f -- its align=v ..."; windowEdit's
 #  "form field -- why" reads "field -- in form why".
-_krx="cardsT clickT formNestT lookT looksByNameT pourEmptyT pourMembersT pourWriteT reframeT rowRecordT runLookT showPathsOldT showPathsT styleScopeT tabClickT textT textTopT windowEditT windowOkT windowPopupT"
+_krx="cardsT clickT formNestT lookT looksByNameT pourEmptyT pourMembersT pourWriteT reframeT rowRecordT runLookT showPathsT styleScopeT tabClickT textT textTopT windowEditT windowOkT windowPopupT"
 _xw () { _xwi="$1"; shift; for _xwj in "$@"; do if [ "$_xwi" = "$_xwj" ]; then echo 4; return; fi; done; echo 0; }
 fdRow () {
     if [ "$2" = "$4" ]; then echo "  ok    $1 = [$2]"; green=$((green+1))
@@ -1812,9 +1812,13 @@ INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip showQuietT)" > "$T/sq.
 rm -f "$_sqOut"; [ -f "$T/sq.keep" ] && mv "$T/sq.keep" "$_sqOut"
 _ofeq "showQuietT exit / sentinel / the form was drawn" "$_sqx $(grep -c '^SHOWQUIET SENTINEL' "$T/sq.o") $(grep -c '^=== show firstLight to ' "$T/sq.o")" "0 1 1"
 _ofeq "showQuietT show(firstLight) leaves stderr EMPTY (bytes; seal 531's ruling, its row)" "$(wc -c < "$T/sq.e" | tr -d ' ')" "0"
-echo "-- full monty step 3, group 1: drawFill, drawBorder, drawImage on the new road (montyNewT and its four old-road twins)."
+echo "-- full monty step 3, group 1: drawFill, drawBorder, drawImage on the new road (montyNewT)."
 #  Tony's dispatch of 2026-11-27 (Topics/kant, THE FULL MONTY, step 3). The three bodies are marked newRoad in incant/utilities. montyNewT shows
-#  firstLight as it is; the other four put old-road copies of all three, or of one, ahead of Utilities before the first show (the cheat pattern).
+#  firstLight as it is.
+#  THE SCAFFOLDING SWEEP (Clay's GO 2, 2026-12-25; the road to one road, step 3): the old-road twins of groups 1 to 11 (56 fixtures, 102 rows) are
+#  gone, and with them every row that ran a body on the old road or compared the two roads. What stays in each group: montyNewT's rows (each body
+#  goes through the new-road reader, by count), the armed fixtures for what firstLight never reaches, and the rows that read utilities' text.
+#  The comments below that speak of twins are the record of how each group was moved; the twins are in git before this commit.
 #  INCANT_NEWROAD_CALLS arms measureNewRoadCall (measure.twk): one line a call of an action whose body was read on kantGrammar.
 #  PER RUN: the three counts, and the PDF with /CreationDate, /ModDate and the trailer /ID blanked (output.pdf is Tony's: set aside, put back).
 #  H7 (the mark taken off drawFill in utilities, committed file, measured): montyNewT's drawFill count reads 0 and its row fails by name; the PDF rows hold.
@@ -1837,23 +1841,9 @@ for _mgB in "drawFill 1" "drawBorder 2" "drawImage 3"; do
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "16"; fi
 done
 _ofeq "montyNewT a PDF was written (anti-vacuity for the compares below)" "$([ "$_mgNewPdf" != none ] && echo 1 || echo 0)" "1"
-_mgRun montyOldT
-_ofeq "montyOldT exit / sentinel / the old copies answered: new-road calls fill border image" "$_mgx $_mgSent / $_mgCounts" "0 1 / 0 0 0"
-_ofeq "montyOldT THE MILESTONE CHECK: firstLight's PDF with the three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyFillOldT drawFill 0_16_16" "montyBorderOldT drawBorder 16_0_16" "montyImageOldT drawImage 16_16_0"; do
-    set -- $_mgB
-    _mgRun "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls fill border image" "$_mgx $_mgSent / $_mgCounts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
-#  the copies are still utilities' text, the mark aside: a body edited in utilities and not here would compare a stale twin
+#  _mgBody <file> <action>: the action's body as written, the mark aside (the rows below that read utilities' text use it)
 _mgBody () { awk -v n="$2" '$0 ~ "^    "n" (newRoad )?code=\\{$" {p=1} p {print} p && /^        \};$/ {exit}' "$1" | sed 's/ newRoad code={/ code={/'; }
-_mgDrift=0
-for _mgB in drawFill drawBorder drawImage; do
-    [ -n "$(_mgBody incant/utilities $_mgB)" ] && [ "$(_mgBody incant/utilities $_mgB)" = "$(_mgBody "$(ip montyOldT)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "montyOldT its three copies are utilities' bodies, the mark aside (bodies that differ or are missing)" "$_mgDrift" "0"
-echo "-- full monty step 3, group 2: drawWalk, drawKids, tsBoxWarn on the new road (montyNewT and four more old-road twins)."
+echo "-- full monty step 3, group 2: drawWalk, drawKids, tsBoxWarn on the new road (montyNewT)."
 #  Tony's go of 2026-11-28 on Clay's dispatch of 2026-11-27 (SEQ 803). The three bodies are marked newRoad in incant/utilities, and the filtered
 #  for loops of drawKids and tsBoxWarn are respelled for kantGrammar (for members x in y; / for attributes x in y;). The twins keep the old
 #  road's spelling (the word after the semicolon): incant/grammar reads no other. Counts in show(firstLight): drawWalk 1, drawKids 8, tsBoxWarn 1.
@@ -1870,31 +1860,13 @@ for _mgB in "drawWalk 1 1" "drawKids 2 8" "tsBoxWarn 3 1"; do
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
 done
-_m2Run montyOldT
-_ofeq "montyOldT group 1's three on the old road, group 2's three still on the new: new-road calls walk kids box" "$_m2Counts" "1 8 1"
-_m2Run montyOld2T
-_ofeq "montyOld2T exit / sentinel / the old copies answered: new-road calls walk kids box / group 1's three still on the new: fill border image" "$_mgx $_mgSent / $_m2Counts / $_mgCounts" "0 1 / 0 0 0 / 16 16 16"
-_ofeq "montyOld2T THE MILESTONE CHECK: firstLight's PDF with group 2's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyWalkOldT drawWalk 0_8_1" "montyKidsOldT drawKids 1_0_1" "montyBoxOldT tsBoxWarn 1_8_0"; do
-    set -- $_mgB
-    _m2Run "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls walk kids box" "$_mgx $_mgSent / $_m2Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
 #  the copies are still utilities' text, the mark and the loop's spelling aside (the old road's filter word goes back before the cursor to compare)
-_m2Body () { _mgBody "$1" "$2" | sed -e 's/^\(  *\)for \([A-Za-z]*\) in \(.*\); members$/\1for members \2 in \3;/' -e 's/^\(  *\)for \([A-Za-z]*\) in \(.*\); attributes$/\1for attributes \2 in \3;/'; }
-_mgDrift=0
-for _mgB in drawWalk drawKids tsBoxWarn; do
-    [ -n "$(_m2Body incant/utilities $_mgB)" ] && [ "$(_m2Body incant/utilities $_mgB)" = "$(_m2Body "$(ip montyOld2T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "montyOld2T its three copies are utilities' bodies, the mark and the loop's spelling aside (bodies that differ or are missing)" "$_mgDrift" "0"
-_ofeq "montyOld2T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three" "$(grep -c '; \(members\|attributes\)$' "$(ip montyOld2T)" | tr -d ' ') / $(for _mgB in drawWalk drawKids tsBoxWarn; do _mgBody incant/utilities $_mgB; done | grep -c '; \(members\|attributes\)$' | tr -d ' ')" "2 / 0"
 #  tsBoxWarn draws nothing, so the PDF cannot see it: its own evidence is runLookT's warning (RL-6 above), read again here with the witness armed
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$_rlF" > "$T/m2rl.o" 2> "$T/m2rl.e"; _m2x=$?
 _m2Box=$(grep -c '^NEWROADCALL tsBoxWarn$' "$T/m2rl.e" | tr -d ' ')
 if [ "$_m2Box" = "0" ]; then echo "  FAIL  runLookT tsBoxWarn NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): RL-6 measured the old road"; fail=1
 else _ofeq "runLookT tsBoxWarn on the new road still warns by name: exit / fill warnings / rounded warnings / all box warnings (RL-6's numbers)" "$_m2x $(grep -c '^drawSpans: WARNING rnBoxText -- its text names the style rnBoxy which holds the box attribute fill ' "$T/m2rl.e") $(grep -c '^drawSpans: WARNING rnBoxText -- its text names the style rnBoxy which holds the box attribute rounded ' "$T/m2rl.e") $(grep -c 'holds the box attribute' "$T/m2rl.e")" "4 1 1 2"; fi
-echo "-- full monty step 3, group 3: drawText, typeset on the new road (montyNewT and three more old-road twins; typesetT and passageT for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 3: drawText, typeset on the new road (montyNewT; typesetT and passageT for the paths firstLight never reaches)."
 #  GO 3 (Clay, approved by Tony 2026-11-28; SEQ 806), after the += cure (seal 560). The two bodies are marked newRoad in incant/utilities; neither
 #  has a loop to respell. Counts in show(firstLight): drawText 16, typeset 5.
 #  WHAT firstLight NEVER REACHES: it has no insert, so typeset's insert path ({name}, {registry.name}, a passage, its warnings, and the climb
@@ -1914,20 +1886,6 @@ for _mgB in "drawText 1 16" "typeset 2 5"; do
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
 done
-_m3Run montyOld3T
-_ofeq "montyOld3T exit / sentinel / the old copies answered: new-road calls text typeset / group 1's three still on the new: fill border image" "$_mgx $_mgSent / $_m3Counts / $_mgCounts" "0 1 / 0 0 / 16 16 16"
-_ofeq "montyOld3T THE MILESTONE CHECK: firstLight's PDF with group 3's two on the new road = with the two on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyTextOldT drawText 0_5" "montyTypesetOldT typeset 16_0"; do
-    set -- $_mgB
-    _m3Run "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls text typeset" "$_mgx $_mgSent / $_m3Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
-_mgDrift=0
-for _mgB in drawText typeset; do
-    [ -n "$(_mgBody incant/utilities $_mgB)" ] && [ "$(_mgBody incant/utilities $_mgB)" = "$(_mgBody "$(ip montyOld3T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "montyOld3T its two copies are utilities' bodies, the mark aside (bodies that differ or are missing)" "$_mgDrift" "0"
 #  the paths firstLight never reaches: typesetT (inserts, warnings) and passageT (an insert read as text), run again with the witness armed
 for _mgB in "typesetT ty 120" "passageT pg 60"; do
     set -- $_mgB
@@ -1937,7 +1895,7 @@ for _mgB in "typesetT ty 120" "passageT pg 60"; do
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m3x $(cmp -s "$T/m3.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m3.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "$(_xw "$1" $_krx) same same"; fi
 done
 _ofeq "typesetT reaches typeset's insert path on the new road: inserts in its texts / warnings by name it draws out (anti-vacuity: both more than 0)" "$([ "$(grep -c '{[A-Za-z][A-Za-z.]*}' "$(ip typesetT)")" -gt 0 ] && echo inserts || echo none) $([ "$(grep -c 'WARNING' "$T/ty.e")" -gt 0 ] && echo warnings || echo none)" "inserts warnings"
-echo "-- full monty step 3, group 4: resolveLook, mergeStyles, setLook on the new road (montyNewT and four more old-road twins; seven fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 4: resolveLook, mergeStyles, setLook on the new road (montyNewT; seven fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, agreed by Tony 2026-11-28; SEQ 809), resumed after the subscript cure (seal 562; SEQ 807 stopped on resolveLook's if *lkLook[*msName];).
 #  The three bodies are marked newRoad in incant/utilities; resolveLook's one filtered loop and mergeStyles' two are respelled for kantGrammar. The
 #  twins keep the old road's spelling. Counts in show(firstLight): resolveLook 16, mergeStyles 16, setLook 2.
@@ -1960,21 +1918,6 @@ for _mgB in "resolveLook 1 16" "mergeStyles 2 16" "setLook 3 2"; do
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
 done
-_m4Run montyOld4T
-_ofeq "montyOld4T exit / sentinel / the old copies answered: new-road calls resolve merge look / group 1's three still on the new: fill border image" "$_mgx $_mgSent / $_m4Counts / $_mgCounts" "0 1 / 0 0 0 / 16 16 16"
-_ofeq "montyOld4T THE MILESTONE CHECK: firstLight's PDF with group 4's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyResolveOldT resolveLook 0_16_2" "montyMergeOldT mergeStyles 16_0_2" "montyLookOldT setLook 16_16_0"; do
-    set -- $_mgB
-    _m4Run "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls resolve merge look" "$_mgx $_mgSent / $_m4Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
-_mgDrift=0
-for _mgB in resolveLook mergeStyles setLook; do
-    [ -n "$(_m2Body incant/utilities $_mgB)" ] && [ "$(_m2Body incant/utilities $_mgB)" = "$(_m2Body "$(ip montyOld4T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "montyOld4T its three copies are utilities' bodies, the mark and the loop's spelling aside (bodies that differ or are missing)" "$_mgDrift" "0"
-_ofeq "montyOld4T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three" "$(grep -c '; \(members\|attributes\)$' "$(ip montyOld4T)" | tr -d ' ') / $(for _mgB in resolveLook mergeStyles setLook; do _mgBody incant/utilities $_mgB; done | grep -c '; \(members\|attributes\)$' | tr -d ' ')" "3 / 0"
 #  the paths firstLight never reaches: the seven fixtures run again with the witness armed. <fixture> <its capture above> <alarm> <wants setLook: 1 or 0>
 for _mgB in "pourT pt 60 1" "styleScopeT ss 20 0" "styleMergeT sm 60 1" "lookT lk 60 1" "runLookT rl 60 1" "looksByNameT lb 60 1" "mergeNoListT mn 60 0"; do
     set -- $_mgB
@@ -1984,7 +1927,7 @@ for _mgB in "pourT pt 60 1" "styleScopeT ss 20 0" "styleMergeT sm 60 1" "lookT l
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m4x $(cmp -s "$T/m4.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m4.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "$(_xw "$1" pourT $_krx) same same"; fi
 done
 _ofeq "the seven reach what firstLight does not (anti-vacuity, each more than 0): pourT each outside a poured field / lookT a placeholder no look holds / styleScopeT a style not held / looksByNameT a held form under a look its list lacks, a look the list lacks" "$([ "$(grep -c 'names each outside a poured field' "$T/pt.e")" -gt 0 ] && echo each || echo none) $([ "$(grep -c 'and no look holds it' "$T/lk.e")" -gt 0 ] && echo noLook || echo none) $([ "$(grep -c 'its style is not held' "$T/ss.e")" -gt 0 ] && echo notHeld || echo none) $([ "$(grep -c 'is held under the look' "$T/lb.o")" -gt 0 ] && echo heldUnder || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/lb.e")" -gt 0 ] && echo lacks || echo none)" "each noLook notHeld heldUnder lacks"
-echo "-- full monty step 3, group 5: setFrame, placeForm, redrawForm on the new road (montyNewT and four more old-road twins; four fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 5: setFrame, placeForm, redrawForm on the new road (montyNewT; four fixtures for the paths firstLight never reaches)."
 #  GO 3 (Clay, agreed by Tony 2026-11-29; SEQ 810, assigned by Clod). The three bodies are marked newRoad in incant/utilities. None has a filtered
 #  for loop, so nothing is respelled and the twins differ from utilities' text by the mark alone. Counts in show(firstLight): setFrame 2 (the form,
 #  and the form its inside field holds), placeForm 1, redrawForm 1.
@@ -2011,25 +1954,6 @@ for _mgB in "setFrame 1 2" "placeForm 2 1" "redrawForm 3 1"; do
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
 done
-_m5Run montyOld5T
-_m5G4="$(grep -c '^NEWROADCALL resolveLook$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL mergeStyles$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL setLook$' "$T/mg.e" | tr -d ' ')"
-_ofeq "montyOld5T exit / sentinel / the old copies answered: new-road calls frame place redraw / group 4's three still on the new: resolve merge look" "$_mgx $_mgSent / $_m5Counts / $_m5G4" "0 1 / 0 0 0 / 16 16 2"
-_ofeq "montyOld5T THE MILESTONE CHECK: firstLight's PDF with group 5's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyFrameOldT setFrame 0_1_1" "montyPlaceOldT placeForm 2_0_1" "montyRedrawOldT redrawForm 2_1_0"; do
-    set -- $_mgB
-    _m5Run "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls frame place redraw" "$_mgx $_mgSent / $_m5Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
-_mgDrift=0
-for _mgB in setFrame placeForm redrawForm; do
-    [ -n "$(_mgBody incant/utilities $_mgB)" ] && [ "$(_mgBody incant/utilities $_mgB)" = "$(_mgBody "$(ip montyOld5T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-for _mgB in "montyFrameOldT setFrame" "montyPlaceOldT placeForm" "montyRedrawOldT redrawForm"; do
-    set -- $_mgB
-    [ "$(_mgBody incant/utilities $2)" = "$(_mgBody "$(ip "$1")" $2)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "group 5's twins: their six copies are utilities' bodies, the mark aside (copies that differ or are missing)" "$_mgDrift" "0"
 _ofeq "group 5's three bodies hold no filtered for loop in either spelling, so nothing was respelled (loops counted in utilities' three)" "$(for _mgB in setFrame placeForm redrawForm; do _mgBody incant/utilities $_mgB; done | grep -c '^ *for ' | tr -d ' ')" "0"
 #  the paths firstLight never reaches. <fixture> <alarm> <capture above, or - to run it unarmed here> <wants placeForm and redrawForm: 1 or 0>
 for _mgB in "formNestT 60 nf 1" "looksByNameT 60 lb 1" "reframeT 30 - 0" "frameStoreT 60 - 1"; do
@@ -2047,7 +1971,7 @@ for _mgB in "formNestT 60 nf 1" "looksByNameT 60 lb 1" "reframeT 30 - 0" "frameS
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed" "$_m5x $(cmp -s "$T/m5.o" "$T/$_m5base.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m5.e" | cmp -s - "$T/$_m5base.e" && echo same || echo differs)" "$(_xw "$1" $_krx) same same"; fi
 done
 _ofeq "the four reach what firstLight does not (anti-vacuity, each more than 0): reframeT a request with no form, a frame lacking a part / formNestT a form that holds itself, a field written form:=aForm directly / frameStoreT the top field laid out from its formFrames entry / looksByNameT a refused look, nothing laid out by redrawForm" "$([ "$(grep -c 'its request holds no form' "$T/m5.reframeT.e")" -gt 0 ] && echo noForm || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m5.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'holds itself, directly or through another form' "$T/m5.formNestT.e")" -gt 0 ] && echo itself || echo none) $([ "$(grep -c ' form:=descriptions;$' "$(ip formNestT)")" -gt 0 ] && echo direct || echo none) $([ "$(grep -c '^firstLight x=300 y=450 w=1200 h=800' "$T/m5.frameStoreT.o")" -gt 0 ] && echo store || echo none) $([ "$(grep -c 'its looks list holds no look' "$T/m5.looksByNameT.e")" -gt 0 ] && echo refusedLook || echo none) $([ "$(grep -c '^redrawForm: nothing laid out for' "$T/m5.looksByNameT.e")" -gt 0 ] && echo nothingLaid || echo none)" "noForm lacks itself direct store refusedLook nothingLaid"
-echo "-- full monty step 3, group 6: frameMembers, frameWhole, fillDownAcross on the new road (montyNewT and four more old-road twins; starTwoT and its twin; eight fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 6: frameMembers, frameWhole, fillDownAcross on the new road (montyNewT; starTwoT; eight fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, agreed by Tony 2026-11-29; SEQ 812, assigned by Clod), resumed after the stop on fillDownAcross line 133: a bare taG there read 1
 #  on the new road and the field's name on the old; Tony ruled the respell, argument.taG (the bare read itself is not cured: fixit
 #  newRoadBareTagInFor). The three bodies are marked newRoad in incant/utilities; frameMembers' three filtered loops and fillDownAcross' two are
@@ -2075,34 +1999,12 @@ for _mgB in "frameMembers 1 7" "frameWhole 2 1" "fillDownAcross 3 3"; do
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
     else _ofeq "montyNewT $1: calls through the new-road reader" "$_mgN" "$3"; fi
 done
-_m6Run montyOld6T
-_m6G5="$(grep -c '^NEWROADCALL setFrame$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL placeForm$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL redrawForm$' "$T/mg.e" | tr -d ' ')"
-_ofeq "montyOld6T exit / sentinel / the old copies answered: new-road calls members whole fill / group 5's three still on the new: frame place redraw" "$_mgx $_mgSent / $_m6Counts / $_m6G5" "0 1 / 0 0 0 / 2 1 1"
-_ofeq "montyOld6T THE MILESTONE CHECK: firstLight's PDF with group 6's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
-for _mgB in "montyMembersOldT frameMembers 0_1_3" "montyWholeOldT frameWhole 7_0_3" "montyFillDownOldT fillDownAcross 7_1_0"; do
-    set -- $_mgB
-    _m6Run "$1"
-    _ofeq "$1 exit / sentinel / only $2 on the old road: new-road calls members whole fill" "$_mgx $_mgSent / $_m6Counts" "0 1 / $(echo "$3" | tr '_' ' ')"
-    _ofeq "$1 $2 alone on the old road draws the same PDF as on the new" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs")" "same"
-done
-_mgDrift=0
-for _mgB in frameMembers frameWhole fillDownAcross; do
-    [ -n "$(_m2Body incant/utilities $_mgB)" ] && [ "$(_m2Body incant/utilities $_mgB)" = "$(_m2Body "$(ip montyOld6T)" $_mgB)" ] || _mgDrift=$((_mgDrift+1))
-done
-for _mgB in "montyMembersOldT frameMembers" "montyWholeOldT frameWhole" "montyFillDownOldT fillDownAcross" "starTwoOldT fillDownAcross"; do
-    set -- $_mgB
-    [ -n "$(_m2Body "$(ip "$1")" $2)" ] && [ "$(_m2Body incant/utilities $2)" = "$(_m2Body "$(ip "$1")" $2)" ] || _mgDrift=$((_mgDrift+1))
-done
-_ofeq "group 6's twins: their seven copies are utilities' bodies, the mark and the loop's spelling aside (copies that differ or are missing)" "$_mgDrift" "0"
-_ofeq "montyOld6T the twins keep the old road's loop spelling, utilities' marked bodies the new one: old-spelled loops in the twin / in utilities' three / new-spelled in utilities' three" "$(grep -c '; \(members\|attributes\)$' "$(ip montyOld6T)" | tr -d ' ') / $(for _mgB in frameMembers frameWhole fillDownAcross; do _mgBody incant/utilities $_mgB; done | grep -c '; \(members\|attributes\)$' | tr -d ' ') / $(for _mgB in frameMembers frameWhole fillDownAcross; do _mgBody incant/utilities $_mgB; done | grep -c '^ *for members ' | tr -d ' ')" "5 / 0 / 5"
 #  starTwoT: line 133, on both roads
 INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip starTwoT)" > "$T/s2.o" 2> "$T/s2.e"; _s2x=$?
-INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip starTwoOldT)" > "$T/s2o.o" 2> "$T/s2o.e"; _s2ox=$?
-sed -n '/^S2 BEFORE/,/^S2 AFTER/p' "$T/s2.o" > "$T/s2.body"; sed -n '/^S2 BEFORE/,/^S2 AFTER/p' "$T/s2o.o" > "$T/s2o.body"
+sed -n '/^S2 BEFORE/,/^S2 AFTER/p' "$T/s2.o" > "$T/s2.body"
 _ofeq "starTwoT exit / sentinel / fillDownAcross through the new-road reader (more than 0) / marked bodies refused" "$_s2x $(grep -c '^STARTWOT SENTINEL' "$T/s2.e" | tr -d ' ') $([ "$(grep -c '^NEWROADCALL fillDownAcross$' "$T/s2.e")" -gt 0 ] && echo ran || echo NEVER) $(grep -c 'is marked newRoad' "$T/s2.e" | tr -d ' ')" "0 1 ran 0"
 _ofeq "starTwoT S2-1 line 133 names the field on the new road (a bare taG read 1 there: SEQ 812)" "$(sed -n 2p "$T/s2.body")" "s2Star can only have one member when down=*"
 _ofeq "starTwoT S2-2 the layout after it is the old road's, as read on trunk before the mark (md5 of the lines from S2 BEFORE to S2 AFTER) / its lines" "$(md5 -q "$T/s2.body") $(wc -l < "$T/s2.body" | tr -d ' ')" "f43a20dd2a237854211b2452cf30419e 15"
-_ofeq "starTwoOldT exit / sentinel / fillDownAcross on the old road here: new-road calls / the same lines as starTwoT" "$_s2ox $(grep -c '^STARTWOT SENTINEL' "$T/s2o.e" | tr -d ' ') $(grep -c '^NEWROADCALL fillDownAcross$' "$T/s2o.e" | tr -d ' ') $(cmp -s "$T/s2.body" "$T/s2o.body" && [ -s "$T/s2.body" ] && echo same || echo differs)" "0 1 0 same"
 #  the paths firstLight never reaches. <fixture> <alarm> <wants frameWhole: 1 or 0>
 for _mgB in "reframeT 30 1" "pourT 60 0" "noRoomT 60 0" "pourDeriveT 60 0" "frameStoreT 60 1" "layoutQuietT 30 0" "formNestT 60 1" "cardsT 60 0"; do
     set -- $_mgB
@@ -2114,7 +2016,7 @@ for _mgB in "reframeT 30 1" "pourT 60 0" "noRoomT 60 0" "pourDeriveT 60 0" "fram
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what it reads unarmed" "$_m6x $(cmp -s "$T/m6.o" "$T/m6b.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m6.e" | cmp -s - "$T/m6b.e" && echo same || echo differs)" "$(_xw "$1" pourT $_krx) same same"; fi
 done
 _ofeq "the fixtures reach what firstLight does not (anti-vacuity, each more than 0): reframeT a field naming both down and across, a frame lacking a part / pourT pour on a field that is not down=\"*\" / noRoomT a hidden member, an overlaying parent / pourDeriveT margin, gap / frameStoreT a percent / layoutQuietT a counted direction" "$([ "$(grep -c 'names both down and across' "$T/m6.reframeT.e")" -gt 0 ] && echo both || echo none) $([ "$(grep -c 'its frame needs x, y, width and height' "$T/m6.reframeT.e")" -gt 0 ] && echo lacks || echo none) $([ "$(grep -c 'names pour and is not down' "$T/m6.pourT.e")" -gt 0 ] && echo pourNoStar || echo none) $([ "$(grep -c ' isHiddeN$' "$(ip noRoomT)")" -gt 0 ] && echo hidden || echo none) $([ "$(grep -c ' overlay$' "$(ip noRoomT)")" -gt 0 ] && echo overlay || echo none) $([ "$(grep -c 'margin=' "$(ip pourDeriveT)")" -gt 0 ] && echo margin || echo none) $([ "$(grep -c 'gap=' "$(ip pourDeriveT)")" -gt 0 ] && echo gap || echo none) $([ "$(grep -c '=[0-9]*%' "$(ip frameStoreT)")" -gt 0 ] && echo percent || echo none) $([ "$(grep -c 'down=3' "$(ip layoutQuietT)")" -gt 0 ] && echo counted || echo none)" "both lacks pourNoStar hidden overlay margin gap percent counted"
-echo "-- full monty step 3, group 7a: showForm on the new road (montyNewT and one old-road twin; showPathsT and its twin; three fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 7a: showForm on the new road (montyNewT; showPathsT; three fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, ruled by Tony 2026-11-30; SEQ 814, assigned by Clod). Group 7 is split in three; 7a is showForm alone, marked newRoad in
 #  incant/utilities. It has no for loop, so nothing is respelled. Count in show(firstLight): showForm 1.
 #  THE TWIN IS NOT A COPY. showForm is reached by its qualified name (Utilities["showForm"], from showFinish and showNow in incant/setup), so a
@@ -2134,20 +2036,14 @@ _ofeq "montyNewT (group 7a) exit / sentinel / stderr lines that are not the witn
 _mgN=$(_m7n "$T/mg.e")
 if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT showForm NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
 else _ofeq "montyNewT showForm: calls through the new-road reader" "$_mgN" "1"; fi
-_mgRun montyShowFormOldT
-_ofeq "montyShowFormOldT exit / sentinel / the mark is off utilities' showForm (0 left) / showForm on the old road: new-road calls / redrawForm, which it calls, still on the new" "$_mgx $_mgSent / $(grep '^MONTY showForm mark left' "$T/mg.o" | awk '{print $NF}') / $(_m7n "$T/mg.e") / $(grep -c '^NEWROADCALL redrawForm$' "$T/mg.e" | tr -d ' ')" "0 1 / 0 / 0 / 1"
-_ofeq "montyShowFormOldT THE MILESTONE CHECK: firstLight's PDF with showForm on the new road = with showForm on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
 _ofeq "showForm holds no for loop in either spelling, so nothing was respelled (loops counted in utilities' body) / the body is there (lines)" "$(_mgBody incant/utilities showForm | grep -c '^ *for ' | tr -d ' ') / $([ "$(_mgBody incant/utilities showForm | wc -l)" -gt 40 ] && echo there || echo MISSING)" "0 / there"
 #  showPathsT and its twin: the same lines on both roads
 rm -f /tmp/incantTest.pdf
 INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip showPathsT)" > "$T/sp.o" 2> "$T/sp.e"; _spx=$?
-INCANT_NEWROAD_CALLS=1 INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip showPathsOldT)" > "$T/spo.o" 2> "$T/spo.e"; _spox=$?
 _spb () { awk -v pg="$2" '/^SP PAGE/{b=$3; next} b==pg' "$1" | grep -v drawSpans | sed 's/^=== //; s/ *=== *$//; s/ *$//' | tr '\n' ';' | sed 's/;$//'; }
 _ofeq "showPathsT exit / sentinel / showForm through the new-road reader (three shows) / marked bodies refused" "$_spx $(grep -c '^SHOWPATHS SENTINEL' "$T/sp.e" | tr -d ' ') $(_m7n "$T/sp.e") $(grep -c 'is marked newRoad' "$T/sp.e" | tr -d ' ')" "4 1 3 0"
 _ofeq "showPathsT SP-1 A SHOW THAT LAYS NOTHING OUT (the form names a look its list does not hold): the line, nothing handed back; the refusal and redrawForm's line on stderr" "$(_spb "$T/sp.o" nolook) / $(grep -c '^REFUSED spNoLook ' "$T/sp.e" | tr -d ' ') $(grep -c '^redrawForm: nothing laid out for' "$T/sp.e" | tr -d ' ')" "show spNoLook to /tmp/incantTest.pdf;SP returned 0 / 1 1"
 _ofeq "showPathsT SP-2 windows = 1 and a form written window, INCANT_NOVIEW set: no window, the PDF, the copy handed back / SP-3 the control, windows = 0" "$(_spb "$T/sp.o" win1) / $(_spb "$T/sp.o" plain)" "show spWin to /tmp/incantTest.pdf;SP returned 1 / show spWin to /tmp/incantTest.pdf;SP returned 1"
-_ofeq "showPathsOldT exit / sentinel / showForm on the old road here: new-road calls / its stdout (Search list lines aside) and its stderr (the witness lines aside) are showPathsT's" "$_spox $(grep -c '^SHOWPATHS SENTINEL' "$T/spo.e" | tr -d ' ') $(_m7n "$T/spo.e") $(grep -v '^Search list' "$T/sp.o" > "$T/sp.oo"; grep -v '^Search list' "$T/spo.o" | cmp -s - "$T/sp.oo" && [ -s "$T/sp.oo" ] && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/sp.e" > "$T/sp.ee"; grep -v '^NEWROADCALL ' "$T/spo.e" | cmp -s - "$T/sp.ee" && echo same || echo differs)" "4 1 0 same same"
-_ofeq "the twins are showPathsT and montyNewT with the unmark call added, nothing else (lines of the live part that differ: showPathsOldT / montyShowFormOldT's unmark action is called before its show)" "$(sed '/^stop();/q' "$(ip showPathsT)" > "$T/sp.live"; sed '/^stop();/q' "$(ip showPathsOldT)" | diff "$T/sp.live" - | grep -c '^[<>]' | tr -d ' ') / $(sed '/^stop();/q' "$(ip montyShowFormOldT)" | awk '/^msUnmark\(\);/{u=NR} /^show\(firstLight\);/{s=NR} END {print (u && s && u < s) ? "before" : "NOT"}')" "1 / before"
 #  the paths firstLight never reaches, in fixtures the rows above already read: run again with the witness armed. <fixture> <capture above> <alarm> <environment>
 for _mgB in "showT sh 60 -" "viewerT vt 60 -" "windowLoopT wl 120 INCANT_NOVIEW=1,GCSTRESS=1000"; do
     set -- $_mgB
@@ -2170,7 +2066,7 @@ _ofeq "the three reach what firstLight does not (anti-vacuity, each more than 0)
 #  kgSayRoad(Utilities), after its include of kantGrammar, marks every action the registry holds there. The row counts both: no mark written, one say.
 #  What the say marks at run time is pop.sh's sayRoadT and queryT QT-H3.
 _ofeq "utilities writes no mark on an action and says newRoad once (marks written / kgSayRoad(Utilities) lines / for lines in the old filter spelling)" "$(grep -c '^    [A-Za-z]* newRoad code={' incant/utilities | tr -d ' ') $(grep -c '^kgSayRoad(Utilities);$' incant/utilities | tr -d ' ') $(grep -c '^ *for .*; *\(members\|attributes\)' incant/utilities | tr -d ' ')" "0 1 0"
-echo "-- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT and seven old-road twins; tester's shape; a show done twice; the refusals; six fixtures armed)."
+echo "-- full monty step 3, group 7b: show and its five helpers on the new road (montyNewT; tester's shape; a show done twice; the refusals; six fixtures armed)."
 #  GO 1 (Clay, 2026-12-02; Tony approved 16:30 with option a; SEQ 829, assigned by Clod). The six bodies live in incant/setup, which is read
 #  before Start and cannot carry the mark (a marked body is refused wherever kantGrammar is not loaded). incant/kantGrammar's foot sets the six
 #  marks, top-level statements with no action call. A body already built stays on the road it was built on.
@@ -2188,19 +2084,11 @@ echo "-- full monty step 3, group 7b: show and its five helpers on the new road 
 #  (montyNewT's never-ran row, five single twins, tester's shape, the twice and refuse rows, the five armed fixtures, 7a's captures, the marks row);
 #  montyShowSearchOldT, montyOld7bT, the refuse twin and the PDF rows hold.
 _m7c () { _m7o=""; for _m7b in show showCheckFiles showLoadFiles showStage showSearch showAddRegs; do _m7o="$_m7o $(grep -c "^NEWROADCALL $_m7b\$" "$1" | tr -d ' ')"; done; echo "${_m7o# }"; }
-_m7left () { grep '^MONTY [A-Za-z]* mark left' "$1" | awk '{printf "%s", $NF}'; }
 _mgRun montyNewT
 _m7New="$(_m7c "$T/mg.e")"
 case " $_m7New " in *" 0 "*) echo "  FAIL  montyNewT (group 7b) A BODY NEVER RAN ON THE NEW ROAD (show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs = $_m7New): this run measured the old road"; fail=1 ;;
 *) _ofeq "montyNewT (group 7b) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs" "$_mgx $_mgSent $_mgNoise / $_m7New" "0 1 0 / 1 1 1 1 1 2" ;; esac
 _ofeq "montyNewT (group 7b) the PDF is the one group 1's rows read" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "same"
-for _m7T in "montyShowOldT:0 1 1 1 1 2" "montyShowCheckOldT:1 0 1 1 1 2" "montyShowLoadOldT:1 1 0 1 1 2" "montyShowStageOldT:1 1 1 0 1 2" "montyShowSearchOldT:1 1 1 1 0 2" "montyShowAddRegsOldT:1 1 1 1 1 0"; do
-    _mgRun "${_m7T%%:*}"
-    _ofeq "${_m7T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls (its body 0, the other five as montyNewT) / showForm still new / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m7c "$T/mg.e") / $(_m7n "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m7T#*:} / 1 / same"
-done
-_mgRun montyOld7bT
-_ofeq "montyOld7bT all six on the old road: exit / sentinel / stderr noise / marks left / new-road calls / showForm still new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m7c "$T/mg.e") / $(_m7n "$T/mg.e")" "0 1 0 / 000000 / 0 0 0 0 0 0 / 1"
-_ofeq "montyOld7bT THE MILESTONE CHECK: firstLight's PDF with the six on the new road = with the six on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT TESTER'S SHAPE (Start(); show(firstLight); -- Tony's ruling, option a): exit / sentinel / stderr noise / show, showCheckFiles, showLoadFiles built before kantGrammar loads and old road (0 0 0); showStage, showSearch, showAddRegs new / showForm new / it draws, the PDF = montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7c "$T/mg.e") / $(_m7n "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 0 0 1 1 2 / 1 / same"
 _mgRun montyShowTwiceT
@@ -2208,8 +2096,6 @@ _ofeq "montyShowTwiceT a show done twice (the second goes through showNow): exit
 _mgRun montyShowRefuseT; cp "$T/mg.o" "$T/mr.o"; cp "$T/mg.e" "$T/mr.e"; _mrx=$_mgx
 _ofeq "montyShowRefuseT exit / sentinel / new-road calls (five shows) / marked bodies refused" "$_mrx $_mgSent / $(_m7c "$T/mr.e") / $(grep -c 'is marked newRoad' "$T/mr.e" | tr -d ' ')" "4 1 / 5 5 1 1 3 4 / 0"
 _ofeq "montyShowRefuseT on the new road, each refusal once: not in the stash (show) / a files list naming no fILEs entry (showCheckFiles) / a search list naming no registry (showAddRegs); and the shows that draw (a file named twice, a plain request)" "$(grep -c '^REFUSED show zzNoSuchForm -- not in the stash' "$T/mr.e" | tr -d ' ') $(grep -c '^REFUSED show -- its files list names zzNoSuchFile -- not in fILEs' "$T/mr.e" | tr -d ' ') $(grep -c '^REFUSED show -- its search list names zzNoSuchRegistry -- not a registry' "$T/mr.e" | tr -d ' ') / $(grep -c '^=== show firstLight to ' "$T/mr.o" | tr -d ' ')" "1 1 1 / 2"
-_mgRun montyShowRefuseOldT
-_ofeq "montyShowRefuseOldT exit / sentinel / marks left / new-road calls / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShowRefuseT's" "$_mgx $_mgSent / $(_m7left "$T/mg.o") / $(_m7c "$T/mg.e") / $(grep -v '^Search list' "$T/mr.o" > "$T/mr.oo"; grep -v '^Search list' "$T/mg.o" | grep -v '^MONTY [A-Za-z]* mark left' | cmp -s - "$T/mr.oo" && [ -s "$T/mr.oo" ] && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/mr.e" > "$T/mr.ee"; grep -v '^NEWROADCALL ' "$T/mg.e" | cmp -s - "$T/mr.ee" && [ -s "$T/mr.ee" ] && echo same || echo differs)" "4 1 / 000000 / 0 0 0 0 0 0 / same same"
 #  the paths firstLight never reaches, in fixtures the rows above already read: run again with the witness armed. <fixture path> <capture above> <alarm> <the six counts>
 for _m7B in "searchOnceT so 60 0 0 0 2 2 4" "cheatShow cs 120 1 1 1 1 1 2" "ibStashT is 60 1 1 1 1 1 2" "stashT st 60 0 0 1 1 1 2" "envT en 60 0 0 0 2 4 6"; do
     set -- $_m7B
@@ -2222,7 +2108,7 @@ for _m7B in "searchOnceT so 60 0 0 0 2 2 4" "cheatShow cs 120 1 1 1 1 1 2" "ibSt
 done
 _ofeq "group 7a's three armed captures, group 7b's bodies in them (new-road calls: show, showCheckFiles, showLoadFiles, showStage, showSearch, showAddRegs): showT / viewerT / windowLoopT / and showPathsT" "$(_m7c "$T/m7.showT.e") / $(_m7c "$T/m7.viewerT.e") / $(_m7c "$T/m7.windowLoopT.e") / $(_m7c "$T/sp.e")" "5 5 0 0 5 5 / 3 3 0 0 3 3 / 3 3 0 0 3 3 / 3 3 0 0 3 3"
 _ofeq "the three helpers hold no filtered loop in either spelling and each holds the guard both roads read (showCheckFiles / showLoadFiles / showAddRegs: filtered loops, guard lines)" "$(for _m7b in showCheckFiles showLoadFiles showAddRegs; do _m7t="$(_mgBody incant/setup $_m7b)"; printf '%s %s / ' "$(printf '%s\n' "$_m7t" | grep -c -E '^ *for (attributes|members) |^ *for .*; *(attributes|members) *$' | tr -d ' ')" "$(printf '%s\n' "$_m7t" | grep -c ':= \*grup.isAttributE;$' | tr -d ' ')"; done | sed 's| / $||')" "0 1 / 0 1 / 0 1"
-echo "-- full monty step 3, group 7c: showFinish and showNow on the new road (montyNewT, montyShowTwiceT, montyStartOnlyT; three old-road twins; montyShow7cT and its twin; the armed captures)."
+echo "-- full monty step 3, group 7c: showFinish and showNow on the new road (montyNewT, montyShowTwiceT, montyStartOnlyT; montyShow7cT; the armed captures)."
 #  GO 1 (Clay, 2026-12-03 afternoon, Tony: Clay's pick; SEQ 833, assigned by Clod). It closes group 7. Both bodies live in incant/setup, so
 #  their marks are two more top-level lines at incant/kantGrammar's foot, as 7b's six are; incant/setup writes none.
 #  WHAT REACHES EACH. showFinish is called by one line, incant/showFinish, which show queues when a form must be loaded first: the first show of
@@ -2249,20 +2135,10 @@ if [ "$(grep -c '^NEWROADCALL showNow$' "$T/mg.e" | tr -d ' ')" = "0" ]; then ec
 else _ofeq "montyShowTwiceT (group 7c) a show done twice: exit / sentinel / stderr noise / showFinish showNow (the first show finishes through showFinish, the second goes through showNow) / the PDF = montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7d "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 1 1 / same"; fi
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT (group 7c) TESTER'S SHAPE: showFinish is built after kantGrammar loads, so it is new road here too (showFinish showNow) / the PDF = montyNewT's" "$(_m7d "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "1 0 / same"
-_mgRun montyShowFinishOldT
-_ofeq "montyShowFinishOldT exit / sentinel / stderr noise / the mark left on showFinish / new-road calls showFinish showNow / the six of 7b and showForm still new / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m7d "$T/mg.e") / $(_m7c "$T/mg.e") $(_m7n "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / 0 0 / 1 1 1 1 1 2 1 / same"
-_mgRun montyShowNowOldT
-_ofeq "montyShowNowOldT (two shows) exit / sentinel / stderr noise / the mark left on showNow / new-road calls showFinish showNow / the six of 7b and showForm as montyShowTwiceT / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m7d "$T/mg.e") / $(_m7c "$T/mg.e") $(_m7n "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / 1 0 / 2 2 1 1 2 3 2 / same"
-_mgRun montyOld7cT
-_ofeq "montyOld7cT (two shows) both on the old road: exit / sentinel / stderr noise / marks left / new-road calls showFinish showNow / the six of 7b and showForm still new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m7d "$T/mg.e") / $(_m7c "$T/mg.e") $(_m7n "$T/mg.e")" "0 1 0 / 00 / 0 0 / 2 2 1 1 2 3 2"
-_ofeq "montyOld7cT THE MILESTONE CHECK: firstLight's PDF, shown twice, with showFinish and showNow on the new road = with both on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo "differs $_mgPdf / $_mgNewPdf")" "same"
 _mgRun montyShow7cT; cp "$T/mg.o" "$T/m7c.o"; cp "$T/mg.e" "$T/m7c.e"
 _m7page () { awk -v pg="$2" '/^M7 PAGE/{b=$3; next} b==pg' "$1" | grep -c "$3" | tr -d ' '; }
 _ofeq "montyShow7cT exit / sentinel / new-road calls showFinish showNow (five shows) / marked bodies refused" "$_mgx $_mgSent / $(_m7d "$T/m7c.e") / $(grep -c 'is marked newRoad' "$T/m7c.e" | tr -d ' ')" "4 1 / 2 3 / 0"
 _ofeq "montyShow7cT on the new road, each refusal once: showFinish, a file that loads and defines no form / showNow, a search list naming no registry once the form is loaded; and the pages that draw (first, again, after the refusal) and those that do not (empty, noreg)" "$(grep -c '^REFUSED show m7Empty -- its file loaded and defines no form m7Empty' "$T/m7c.e" | tr -d ' ') $(grep -c '^REFUSED show -- its search list names zzNoSuchRegistry -- not a registry; nothing drawn' "$T/m7c.e" | tr -d ' ') / $(_m7page "$T/m7c.o" first '^=== show firstLight to ') $(_m7page "$T/m7c.o" again '^=== show firstLight to ') $(_m7page "$T/m7c.o" after '^=== show firstLight to ') / $(_m7page "$T/m7c.o" empty '^=== show [A-Za-z0-9]* to ') $(_m7page "$T/m7c.o" noreg '^=== show [A-Za-z0-9]* to ')" "1 1 / 1 1 1 / 0 0"
-_mgRun montyShow7cOldT
-_ofeq "montyShow7cOldT exit / sentinel / marks left / new-road calls showFinish showNow / its stdout (Search list and mark lines aside) and its stderr (the witness aside) are montyShow7cT's" "$_mgx $_mgSent / $(_m7left "$T/mg.o") / $(_m7d "$T/mg.e") / $(grep -v '^Search list' "$T/m7c.o" > "$T/m7c.oo"; grep -v '^Search list' "$T/mg.o" | grep -v '^MONTY [A-Za-z]* mark left' | cmp -s - "$T/m7c.oo" && [ -s "$T/m7c.oo" ] && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m7c.e" > "$T/m7c.ee"; grep -v '^NEWROADCALL ' "$T/mg.e" | cmp -s - "$T/m7c.ee" && [ -s "$T/m7c.ee" ] && echo same || echo differs)" "4 1 / 00 / 0 0 / same same"
-_ofeq "the twin is montyShow7cT with the unmark action and its call added, nothing else (lines of the live part that differ) / the unmark is called before the first show" "$(sed '/^stop();/q' "$(ip montyShow7cT)" > "$T/m7c.live"; sed '/^stop();/q' "$(ip montyShow7cOldT)" | diff "$T/m7c.live" - | grep -c '^[<>]' | tr -d ' ') / $(sed '/^stop();/q' "$(ip montyShow7cOldT)" | awk '/^msUnmark\(\);/{u=NR} /show\(m7Empty\);/{s=NR} END {print (u && s && u < s) ? "before" : "NOT"}')" "14 / before"
 #  the paths firstLight never reaches, in the captures groups 7a and 7b armed above (each is already compared with its unarmed run there)
 _ofeq "the armed captures, group 7c's bodies in them (new-road calls: showFinish showNow): showT / viewerT / windowLoopT / showPathsT / ibStashT / searchOnceT / cheatShow / stashT / envT / montyShowRefuseT" "$(_m7d "$T/m7.showT.e") / $(_m7d "$T/m7.viewerT.e") / $(_m7d "$T/m7.windowLoopT.e") / $(_m7d "$T/sp.e") / $(_m7d "$T/m7b.ibStashT.e") / $(_m7d "$T/m7b.searchOnceT.e") / $(_m7d "$T/m7b.cheatShow.e") / $(_m7d "$T/m7b.stashT.e") / $(_m7d "$T/m7b.envT.e") / $(_m7d "$T/mr.e")" "0 5 / 0 3 / 0 3 / 0 3 / 1 0 / 1 0 / 1 0 / 1 0 / 2 2 / 1 2"
 _ofeq "showFinish and showNow hold no for loop, and each holds its one call through a holder, spelled with the star (loops / star calls: showFinish, showNow) / incant/showFinish is the one line that calls showFinish, show's one line the one that calls showNow" "$(for _m7b in showFinish showNow; do _m7t="$(_mgBody incant/setup $_m7b)"; printf '%s %s / ' "$(printf '%s\n' "$_m7t" | grep -c '^ *for ' | tr -d ' ')" "$(printf '%s\n' "$_m7t" | grep -c -E '\*(sfShow\(\*sfF\)|snF\(argument\));$' | tr -d ' ')"; done)$(grep -c '^showFinish();$' incant/showFinish | tr -d ' ') $(grep -c 'showNow(' incant/setup incant/utilities | awk -F: '{n+=$2} END {print n}')" "0 1 / 0 1 / 1 1"
@@ -2271,7 +2147,7 @@ _ofeq "showFinish and showNow hold no for loop, and each holds its one call thro
 #  RE-AIMED 2026-12-22 (GO 4): the eight lines at kantGrammar's foot became one, kgSayRoad(pROPERTIEs), straight after the warm-up. That it marks
 #  the eight, by name, is pop.sh's queryT QT-H1, unchanged.
 _ofeq "kantGrammar says newRoad once for pROPERTIEs (its say lines / lines that mark one entry) / incant/setup writes no mark itself" "$(grep -c '^kgSayRoad(pROPERTIEs);$' incant/kantGrammar | tr -d ' ') $(grep -c '^pROPERTIEs\["[A-Za-z]*"\] +% new("newRoad");$' incant/kantGrammar | tr -d ' ') / $(grep -c '^    [A-Za-z]* newRoad code={' incant/setup | tr -d ' ')" "1 0 / 0"
-echo "-- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 8: pourPlan, pourContrast, fitHeight on the new road (montyNewT, montyStartOnlyT; four fixtures for the paths firstLight never reaches)."
 #  GO 1 part B (Clay, 2026-12-04, on Tony's rulings of 2026-12-03; SEQ 838, assigned by Clod). The layout helpers setFrame and resolveLook call.
 #  All three live in incant/utilities, so each is marked there: a bare newRoad on its definition. Counts in show(firstLight): pourPlan 16,
 #  pourContrast 16, fitHeight 2, the same in tester's shape (utilities loads after kantGrammar there).
@@ -2299,14 +2175,6 @@ case " $_m8New " in *" 0 "*) echo "  FAIL  montyNewT (group 8) A BODY NEVER RAN 
 *) _ofeq "montyNewT (group 8) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: pourPlan, pourContrast, fitHeight / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m8New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 15 16 2 / same";; esac
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT (group 8) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (pourPlan, pourContrast, fitHeight) / the PDF = montyNewT's" "$(_m8c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "15 16 2 / same"
-for _m8T in "montyPourPlanOldT:0 16 2" "montyPourContrastOldT:15 0 2" "montyFitHeightOldT:15 16 0"; do
-    _mgRun "${_m8T%%:*}"
-    _ofeq "${_m8T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls pourPlan, pourContrast, fitHeight (its body 0, the other two as montyNewT) / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m8c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m8T##*:} / same"
-done
-_mgRun montyOld8T
-_ofeq "montyOld8T all three on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame and resolveLook, which call them, still on the new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m8c "$T/mg.e") / $(grep -c '^NEWROADCALL setFrame$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL resolveLook$' "$T/mg.e" | tr -d ' ')" "0 1 0 / 000 / 0 0 0 / 2 16"
-_ofeq "montyOld8T THE MILESTONE CHECK: firstLight's PDF with group 8's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "same"
-_ofeq "the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (montyPourPlanOldT, montyPourContrastOldT, montyFitHeightOldT, montyOld8T) / none carries a copy of a body" "$(for _m8f in montyPourPlanOldT montyPourContrastOldT montyFitHeightOldT montyOld8T; do sed '/^stop();/q' "$(ip $_m8f)" | awk '/^msUnmark\(\);/{u=NR} /^show\(firstLight\);/{s=NR} END {printf "%s ", (u && s && u < s) ? "before" : "NOT"}'; done)/ $(for _m8f in montyPourPlanOldT montyPourContrastOldT montyFitHeightOldT montyOld8T; do sed '/^stop();/q' "$(ip $_m8f)"; done | grep -c '^    \(pourPlan\|pourContrast\|fitHeight\) ' | tr -d ' ')" "before before before before / 0"
 #  the paths firstLight never reaches. <fixture> <alarm>
 for _mgB in "pourT 60" "pourDeriveT 90" "colorListT 60" "pourWriteT 60"; do
     set -- $_mgB
@@ -2318,7 +2186,7 @@ for _mgB in "pourT 60" "pourDeriveT 90" "colorListT 60" "pourWriteT 60"; do
 done
 _ofeq "the fixtures reach what firstLight does not (anti-vacuity, each more than 0): firstLight names none of the three / pourT a pour, color:=contrast / pourDeriveT height=fit, the cap said by name / colorListT height=fit / pourWriteT a pour" "$(grep -c 'pour:=\|:=contrast\|height=fit' IncantForms/Windows/firstLight | tr -d ' ') / $([ "$(grep -c 'pour:=' "$(ip pourT)")" -gt 0 ] && echo pour || echo none) $([ "$(grep -c 'color:=contrast' "$(ip pourT)")" -gt 0 ] && echo contrast || echo none) / $([ "$(grep -c 'height=fit' "$(ip pourDeriveT)")" -gt 0 ] && echo fit || echo none) $([ "$(grep -c 'names height=fit and 1 of its members name no height of their own; it takes the cap' "$T/m8.pourDeriveT.e")" -gt 0 ] && echo cap || echo none) / $([ "$(grep -c 'height=fit' IncantForms/Windows/colorList)" -gt 0 ] && echo fit || echo none) / $([ "$(grep -c 'pour:=' "$(ip pourWriteT)")" -gt 0 ] && echo pour || echo none)" "0 / pour contrast / fit cap / fit / pour"
 _ofeq "pourPlan, fitHeight and pourContrast hold no for loop; no filtered spelling of either kind in the three (plain loops: pourPlan fitHeight pourContrast / the guard's two lines in pourPlan / filtered loops in the three)" "$(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b | grep -c '^ *for [A-Za-z]* in [^;]*;$' | tr -d ' '; done | xargs) / $(_mgBody incant/utilities pourPlan | grep -c -E '^ *(ppM := \*grup\.isMembeR;|if \*ppM == 0; +continue;)$' | tr -d ' ') / $(for _m8b in pourPlan fitHeight pourContrast; do _mgBody incant/utilities $_m8b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "0 0 0 / 0 / 0"
-echo "-- full monty step 3, group 9: setLookByName, lookFirst, tsLookFind on the new road (montyNewT, montyStartOnlyT; four old-road twins; four fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 9: setLookByName, lookFirst, tsLookFind on the new road (montyNewT, montyStartOnlyT; four fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, 2026-12-04, approved by Tony 10:05; SEQ 841, assigned by Clod). The look helpers: setLook calls setLookByName, which calls
 #  lookFirst; typeset calls tsLookFind. All three live in incant/utilities, so each is marked there: a bare newRoad on its definition.
 #  Counts in show(firstLight): setLookByName 2, lookFirst 1, tsLookFind 1, the same in tester's shape. Thirty-two of the 39 are marked.
@@ -2344,14 +2212,6 @@ case " $_m9New " in *" 0 "*) echo "  FAIL  montyNewT (group 9) A BODY NEVER RAN 
 *) _ofeq "montyNewT (group 9) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: setLookByName, lookFirst, tsLookFind / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m9New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 2 1 1 / same";; esac
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT (group 9) TESTER'S SHAPE: utilities loads after kantGrammar, so all three are new road here too (setLookByName, lookFirst, tsLookFind) / the PDF = montyNewT's" "$(_m9c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "2 1 1 / same"
-for _m9T in "montyLookByNameOldT:0 1 1" "montyLookFirstOldT:2 0 1" "montyTsLookFindOldT:2 1 0"; do
-    _mgRun "${_m9T%%:*}"
-    _ofeq "${_m9T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls setLookByName, lookFirst, tsLookFind (its body 0, the other two as montyNewT) / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m9c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m9T##*:} / same"
-done
-_mgRun montyOld9T
-_ofeq "montyOld9T all three on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setLook and typeset, which call them, still on the new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m9c "$T/mg.e") / $(grep -c '^NEWROADCALL setLook$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL typeset$' "$T/mg.e" | tr -d ' ')" "0 1 0 / 000 / 0 0 0 / 2 5"
-_ofeq "montyOld9T THE MILESTONE CHECK: firstLight's PDF with group 9's three on the new road = with the three on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "same"
-_ofeq "the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (montyLookByNameOldT, montyLookFirstOldT, montyTsLookFindOldT, montyOld9T) / none carries a copy of a body" "$(for _m9f in montyLookByNameOldT montyLookFirstOldT montyTsLookFindOldT montyOld9T; do sed '/^stop();/q' "$(ip $_m9f)" | awk '/^msUnmark\(\);/{u=NR} /^show\(firstLight\);/{s=NR} END {printf "%s ", (u && s && u < s) ? "before" : "NOT"}'; done)/ $(for _m9f in montyLookByNameOldT montyLookFirstOldT montyTsLookFindOldT montyOld9T; do sed '/^stop();/q' "$(ip $_m9f)"; done | grep -c '^    \(setLookByName\|lookFirst\|tsLookFind\) ' | tr -d ' ')" "before before before before / 0"
 #  the paths firstLight never reaches. <fixture> <alarm> <which of the three it must reach: all, or ts for tsLookFind alone>
 for _mgB in "looksByNameT 60 all" "lookCopyT 60 all" "runLookT 60 ts" "windowEditT 120 ts"; do
     set -- $_mgB
@@ -2364,7 +2224,7 @@ for _mgB in "looksByNameT 60 all" "lookCopyT 60 all" "runLookT 60 ts" "windowEdi
 done
 _ofeq "the fixtures reach what firstLight does not (anti-vacuity): looksByNameT a look asked by name, a name refused, a held form's own default said / lookCopyT tsLookFind more often than its forms are laid out (the climb) / firstLight's own show asks no look" "$([ "$(grep -c 'look=' "$(ip looksByNameT)")" -gt 0 ] && echo asked || echo none) $(grep -c '^REFUSED .* holds no look by that name' "$T/m9.looksByNameT.e" | tr -d ' ') $(grep -c 'it uses its own default' "$T/m9.looksByNameT.o" | tr -d ' ') / $([ "$(grep -c '^NEWROADCALL tsLookFind$' "$T/m9.lookCopyT.e")" -gt "$(grep -c '^NEWROADCALL lookFirst$' "$T/m9.lookCopyT.e")" ] && echo more || echo NOT) / $(sed '/^stop();/q' "$(ip montyNewT)" | grep -c 'look=' | tr -d ' ')" "asked 1 1 / more / 0"
 _ofeq "lookFirst holds one for loop, the plain one with the member guard both roads read; setLookByName holds none; tsLookFind's loop is a while; no filtered spelling of either kind in the three (plain for loops: lookFirst setLookByName tsLookFind / the guard's two lines in lookFirst / filtered loops in the three)" "$(for _m9b in lookFirst setLookByName tsLookFind; do _mgBody incant/utilities $_m9b | grep -c '^ *for [A-Za-z]* in [^;]*;$' | tr -d ' '; done | xargs) / $(_mgBody incant/utilities lookFirst | grep -c -E '^ *(lfM := \*grup\.isMembeR;|if \*lfM == 0; +continue;)$' | tr -d ' ') / $(for _m9b in lookFirst setLookByName tsLookFind; do _mgBody incant/utilities $_m9b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "1 0 0 / 2 / 0"
-echo "-- full monty step 3, group 10: the picks -- cardsPick, cpBars, cpCards, selectionPick, describePick, popupEachOn on the new road (montyNewT, montyStartOnlyT; seven old-road twins; five fixtures for the paths firstLight never reaches)."
+echo "-- full monty step 3, group 10: the picks -- cardsPick, cpBars, cpCards, selectionPick, describePick, popupEachOn on the new road (montyNewT, montyStartOnlyT; five fixtures for the paths firstLight never reaches)."
 #  GO 1 (Clay, 2026-12-07 morning; Tony's ruling of 2026-12-05 16:18, "group 10 first"; SEQ 849, assigned by Clod). The picks: setFrame calls
 #  cardsPick, selectionPick, describePick and popupEachOn on every laid-out copy, and cardsPick calls cpBars and cpCards, which call
 #  themselves down the copy. All six live in incant/utilities, so each is marked there: a bare newRoad on its definition.
@@ -2401,15 +2261,6 @@ case " $_m10New " in *" 0 "*) echo "  FAIL  montyNewT (group 10) A BODY NEVER RA
 *) _ofeq "montyNewT (group 10) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: $_m10names / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m10New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 2 7 7 2 2 2 / same";; esac
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT (group 10) TESTER'S SHAPE: utilities loads after kantGrammar, so all six are new road here too / the PDF = montyNewT's" "$(_m10c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "2 7 7 2 2 2 / same"
-for _m10T in "montyCardsPickOldT:0 7 7 2 2 2" "montyCpBarsOldT:2 0 7 2 2 2" "montyCpCardsOldT:2 7 0 2 2 2" "montySelectionPickOldT:2 7 7 0 2 2" "montyDescribePickOldT:2 7 7 2 0 2" "montyPopupEachOnOldT:2 7 7 2 2 0"; do
-    _mgRun "${_m10T%%:*}"
-    _ofeq "${_m10T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls $_m10names (its body 0, the other five as montyNewT) / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m10c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m10T##*:} / same"
-done
-_mgRun montyOld10T
-_ofeq "montyOld10T all six on the old road: exit / sentinel / stderr noise / marks left / new-road calls / setFrame, which calls four of them, still on the new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m10c "$T/mg.e") / $(grep -c '^NEWROADCALL setFrame$' "$T/mg.e" | tr -d ' ')" "0 1 0 / 000000 / 0 0 0 0 0 0 / 2"
-_ofeq "montyOld10T THE MILESTONE CHECK: firstLight's PDF with group 10's six on the new road = with the six on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "same"
-_m10twins="montyCardsPickOldT montyCpBarsOldT montyCpCardsOldT montySelectionPickOldT montyDescribePickOldT montyPopupEachOnOldT montyOld10T"
-_ofeq "the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (the six single twins, montyOld10T) / none carries a copy of a body" "$(for _m10f in $_m10twins; do sed '/^stop();/q' "$(ip $_m10f)" | awk '/^msUnmark\(\);/{u=NR} /^show\(firstLight\);/{s=NR} END {printf "%s ", (u && s && u < s) ? "before" : "NOT"}'; done)/ $(for _m10f in $_m10twins; do sed '/^stop();/q' "$(ip $_m10f)"; done | grep -c '^    \(cardsPick\|cpBars\|cpCards\|selectionPick\|describePick\|popupEachOn\) ' | tr -d ' ')" "before before before before before before before / 0"
 #  the paths firstLight never reaches. <fixture> <alarm>; every one must reach all six through the new-road reader
 for _mgB in "cardsT 60" "tabClickT 60" "windowSelectT 120" "windowDescribeT 120" "popupAttrT 120"; do
     set -- $_mgB
@@ -2421,7 +2272,7 @@ for _mgB in "cardsT 60" "tabClickT 60" "windowSelectT 120" "windowDescribeT 120"
 done
 _ofeq "the fixtures reach what firstLight does not (anti-vacuity): cardsT a tab bar, the three tab refusals said / tabClickT a mock click (clickShow) / windowSelectT a mock click and a click from a point in one run, the help box describing the selected field / windowDescribeT clicks from a point, described / popupAttrT a popup told its each, twice / firstLight names no tabs, cards or describe" "$([ "$(grep -c 'tabs:=' "$(ip cardsT)")" -gt 0 ] && echo bar || echo none) $(grep -c '^REFUSED .* -- the tab' "$T/m10.cardsT.e" | tr -d ' ') / $([ "$(sed '/^stop();/q' "$(ip tabClickT)" | grep -c 'clickShow(')" -gt 0 ] && echo mock || echo none) / $([ "$(sed '/^stop();/q' "$(ip windowSelectT)" | grep -c '[^A-Za-z]click(')" -gt 0 ] && echo mock || echo none) $([ "$(sed '/^stop();/q' "$(ip windowSelectT)" | grep -c 'windowClick(')" -gt 0 ] && echo point || echo none) $([ "$(grep -c '^=== describe .* shows the description of' "$T/m10.windowSelectT.o")" -gt 0 ] && echo described || echo none) / $([ "$(sed '/^stop();/q' "$(ip windowDescribeT)" | grep -c 'windowClick(')" -gt 0 ] && echo point || echo none) $([ "$(grep -c '^=== describe .* shows the description of' "$T/m10.windowDescribeT.o")" -gt 0 ] && echo described || echo none) / $(grep -c "^PQ-EACH the popup's each is pq" "$T/m10.popupAttrT.o" | tr -d ' ') / $(grep -c 'tabs:=\|cards\|describe' IncantForms/Windows/firstLight | tr -d ' ')" "bar 3 / mock / mock point described / point described / 2 / 0"
 _ofeq "cpBars and cpCards hold one for loop each, the plain one with the member guard both roads read; the other four hold none; no filtered spelling of either kind in the six (plain for loops: $_m10names / the guard's two lines in cpBars, in cpCards / filtered loops in the six)" "$(for _m10b in $_m10names; do _mgBody incant/utilities $_m10b | grep -c '^ *for [A-Za-z]* in [^;]*;$' | tr -d ' '; done | xargs) / $(_mgBody incant/utilities cpBars | grep -c -E '^ *(cbM := \*grup\.isMembeR;|if \*cbM == 0; +continue;)$' | tr -d ' ') $(_mgBody incant/utilities cpCards | grep -c -E '^ *(ccM := \*grup\.isMembeR;|if \*ccM == 0; +continue;)$' | tr -d ' ') / $(for _m10b in $_m10names; do _mgBody incant/utilities $_m10b; done | grep -c -E '; (members|attributes)$|^ *for (members|attributes) ' | tr -d ' ')" "0 1 1 0 0 0 / 2 2 / 0"
-echo "-- full monty step 3, group 11, the last two: drawOver, showPathRoot on the new road (montyNewT, montyStartOnlyT; three old-road twins; two fixtures for the arms firstLight never takes)."
+echo "-- full monty step 3, group 11, the last two: drawOver, showPathRoot on the new road (montyNewT, montyStartOnlyT; two fixtures for the arms firstLight never takes)."
 #  GO 1 (Clay, 2026-12-09 09:45; Tony: "yes", 09:40; SEQ 853, assigned by Clod). The last two of the 39. Both live in incant/utilities, so each
 #  is marked there: a bare newRoad on its definition. Forty are marked: thirty-two in utilities, eight at kantGrammar's foot.
 #  Counts in show(firstLight): drawOver 7, showPathRoot 1, the recon's numbers (docs/fullMontyRecon.md), the same in tester's shape.
@@ -2445,15 +2296,6 @@ case " $_m11New " in *" 0 "*) echo "  FAIL  montyNewT (group 11) A BODY NEVER RA
 *) _ofeq "montyNewT (group 11) exit / sentinel / stderr lines that are not the witness / calls through the new-road reader: $_m11names / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise / $_m11New / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 7 1 / same";; esac
 _mgRun montyStartOnlyT
 _ofeq "montyStartOnlyT (group 11) TESTER'S SHAPE: utilities loads after kantGrammar, so both are new road here too / the PDF = montyNewT's" "$(_m11c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "7 1 / same"
-for _m11T in "montyDrawOverOldT:0 1" "montyShowPathRootOldT:7 0"; do
-    _mgRun "${_m11T%%:*}"
-    _ofeq "${_m11T%%:*} exit / sentinel / stderr noise / the mark left on its body / new-road calls $_m11names (its body 0, the other as montyNewT) / the PDF against montyNewT's" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m11c "$T/mg.e") / $([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "0 1 0 / 0 / ${_m11T##*:} / same"
-done
-_mgRun montyOld11T
-_ofeq "montyOld11T both on the old road: exit / sentinel / stderr noise / marks left / new-road calls / drawKids and showForm, which call them, still on the new" "$_mgx $_mgSent $_mgNoise / $(_m7left "$T/mg.o") / $(_m11c "$T/mg.e") / $(grep -c '^NEWROADCALL drawKids$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL showForm$' "$T/mg.e" | tr -d ' ')" "0 1 0 / 00 / 0 0 / 8 1"
-_ofeq "montyOld11T THE MILESTONE CHECK: firstLight's PDF with group 11's two on the new road = with the two on the old road, byte for byte (dates and trailer ID blanked)" "$([ "$_mgPdf" = "$_mgNewPdf" ] && [ "$_mgPdf" != none ] && echo same || echo differs)" "same"
-_m11twins="montyDrawOverOldT montyShowPathRootOldT montyOld11T"
-_ofeq "the twins are montyNewT with the unmark action and its call added, nothing else: the call comes before the show (the two single twins, montyOld11T) / none carries a copy of a body" "$(for _m11f in $_m11twins; do sed '/^stop();/q' "$(ip $_m11f)" | awk '/^msUnmark\(\);/{u=NR} /^show\(firstLight\);/{s=NR} END {printf "%s ", (u && s && u < s) ? "before" : "NOT"}'; done)/ $(for _m11f in $_m11twins; do sed '/^stop();/q' "$(ip $_m11f)"; done | grep -c '^    \(drawOver\|showPathRoot\) ' | tr -d ' ')" "before before before / 0"
 #  the arms firstLight never takes. <fixture> <alarm>; each must reach both through the new-road reader
 for _mgB in "windowClimbT 120" "envT 60"; do
     set -- $_mgB
