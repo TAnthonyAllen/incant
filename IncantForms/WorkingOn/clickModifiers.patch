@@ -1,0 +1,63 @@
+--- a/guiHost.mm
++++ b/guiHost.mm
+@@ -800,7 +800,7 @@
+     top left as pixelAt counts; it makes a mouse-up event at that point and
+     sends it to the view's own mouseUp, so the real road is the one tested.
+ ***************************************************************************/
+-static void windowClickAt(Layout *view, NSPoint inView)
++static void windowClickAt(Layout *view, NSPoint inView, NSEventModifierFlags flags)
+ {
+     GroupItem *top = view->base;
+     if ( !top ) return;
+@@ -830,10 +830,26 @@
+         fprintf(stderr, "windowClick: REFUSING %s -- no clickField in Utilities\n", top->groupBody->tag);
+         return; }
+     WindowRecord *clicked = windowOf(view);
++    // Optional Utilities counts are live only during this click, including nested dispatch.
++    struct Modifier { const char *name; NSEventModifierFlags mask; GroupItem *field; int saved; };
++    Modifier keys[] = {
++        {"shiftKeyed", NSEventModifierFlagShift, nullptr, 0},
++        {"controlKeyed", NSEventModifierFlagControl, nullptr, 0},
++        {"commandKeyed", NSEventModifierFlagCommand, nullptr, 0}
++    };
++    for (auto &key : keys) {
++        key.field = utilities->get((char *)key.name);
++        if (!key.field) continue;
++        key.saved = key.field->getCount();
++        key.field->setCount((flags & key.mask) ? 1 : 0);
++    }
++    bool wasClicking = gClicking;
+     gClicking = true;
+     gEditAsked.set = false;
+     runUnder(clicked ? clicked->held[2] : 0, hit, clicker);
+-    gClicking = false;
++    gClicking = wasClicking;
++    for (auto &key : keys)
++        if (key.field) key.field->setCount(key.saved);
+     //  clickRedraws a window that knows its request lays out again after the click (clickShow's kin), so what the click changed, and the selection, show
+     windowRelay(view);
+     //  openAfterTheLayout an editor asked for during the click opens now, on the copy the click's layout made
+@@ -906,7 +922,7 @@
+ @implementation Layout (Events)
+ - (void)mouseUp:(NSEvent *)event
+ {
+-    windowClickAt(self, [self convertPoint:[event locationInWindow] fromView:nil]);
++    windowClickAt(self, [self convertPoint:[event locationInWindow] fromView:nil], [event modifierFlags]);
+ }
+ - (BOOL)performKeyEquivalent:(NSEvent *)event
+ {
+@@ -927,9 +943,13 @@
+         return 0; }
+     @autoreleasepool {
+         NSPoint inView = NSMakePoint(px->getNumber(), [w->view bounds].size.height - py->getNumber());
++        NSEventModifierFlags flags = 0;
++        if (request->get((char *)"shift"))   flags |= NSEventModifierFlagShift;
++        if (request->get((char *)"control")) flags |= NSEventModifierFlagControl;
++        if (request->get((char *)"command")) flags |= NSEventModifierFlagCommand;
+         NSEvent *up = [NSEvent mouseEventWithType:NSEventTypeLeftMouseUp
+                                          location:[w->view convertPoint:inView toView:nil]
+-                                    modifierFlags:0 timestamp:0 windowNumber:[[w->view window] windowNumber]
++                                    modifierFlags:flags timestamp:0 windowNumber:[[w->view window] windowNumber]
+                                           context:nil eventNumber:0 clickCount:1 pressure:0];
+         [w->view mouseUp:up];
+     }

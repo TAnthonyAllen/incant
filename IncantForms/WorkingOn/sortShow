@@ -1,0 +1,57 @@
+// From Groups run incant IncantForms/WorkingOn/sortShow. Expect seven rows lines and sort failures 0.
+Start();
+include(unitTests);
+include(utilities);
+include(queryFile);
+include("IncantForms/WorkingOn/sortRecords");
+search reset SortActions UnitTests Utilities;
+registry(SortExample);
+define
+    songs
+        first Artist="Ella" Plays=2;
+        blank Artist="Nina" Plays;
+        absent Artist="Sarah";
+        second Artist="Louis" Plays=10;
+        third Artist="Ella" Plays=0;
+        fourth Artist="Billie" Plays=2;
+    up source:=songs column="Plays" sortAscending;
+    down source:=songs column="Plays" sortDescending;
+    names source:=songs column="Artist";
+    noSongs;
+    emptyCase source:=noSongs column="Artist";
+    ella isQuery Artist="Ella";
+    findElla query:=ella source:=songs;
+    found;
+    byPlays source:=found column="Plays";
+    failures=0;
+    expected;
+    checkOrder newRoad code={
+        actual = string $"rows"$;
+        for members song in argument;
+            name := *song.taG;
+            actual = string $actual "/" name$;
+        print actual:;
+        if actual != expected;
+            failures += 1;
+            cerr "FAILED expected" expected:;
+        };
+    ;
+
+expected = "rows/third/first/fourth/second/blank/absent";
+checkOrder(sortRecords(up));
+expected = "rows/second/first/fourth/third/blank/absent";
+checkOrder(sortRecords(down));
+expected = "rows/fourth/first/third/second/blank/absent";
+checkOrder(sortRecords(names));
+expected = "rows";
+checkOrder(sortRecords(emptyCase));
+
+found = runQuery(findElla);
+expected = "rows/third/first";
+checkOrder(sortRecords(byPlays));
+expected = "rows/first/third";
+checkOrder(found);
+expected = "rows/first/blank/absent/second/third/fourth";
+checkOrder(songs);
+print "sort failures" failures:;
+stop();

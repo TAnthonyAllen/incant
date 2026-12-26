@@ -1,0 +1,39 @@
+// From Groups run incant IncantForms/WorkingOn/cheatQueryShow
+Start();
+include(unitTests);
+include(utilities);
+include(queryFile);
+include("IncantForms/WorkingOn/cheatQuery");
+registry(QueryExample);
+define
+    songs
+        first Artist="Ella" Plays=2;
+        second Artist="Louis" Plays=2;
+        third Artist="Ella" Plays=5;
+    byElla isQuery Artist="Ella";
+    request query:=byElla source:=songs;
+    original;
+    revised;
+    again;
+    showHits code={
+        for song in argument;
+            hitName := *song.taG; print hitName:;
+        };
+    ;
+// Same request and compiled body. Only the search order changes.
+search reset UnitTests Utilities;
+print "Utilities":;
+original = runQuery(request);
+showHits(original);
+search reset QueryCheat UnitTests Utilities;
+print "QueryCheat":;
+revised = runQuery(request);
+showHits(revised);
+search reset UnitTests Utilities;
+print "Utilities again":;
+again = runQuery(request);
+showHits(again);
+search reset QueryCheat UnitTests Utilities;
+cerr "CHEAT hits" queryCheatHits:;
+if queryCheatHits != 1; cerr "FAILED expected exactly one cheat call":;
+stop();

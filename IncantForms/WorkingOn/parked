@@ -67,13 +67,48 @@ CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-26 11:05; read this one first). THE MO
    RULED today: the old jit retires BEFORE incant/grammar (next entry); an operator's takes line says its left may be missing,
    and a bare = refuses (the missing-left entry below); neither is built.
    The wiki page What Is Incant was edited in place for Tony, with notes to Chati in a comment at its foot.
-   NEXT KANT MORNING: step 5, stroke 1 (below, PARKED FOR ITS ORDER). NEXT FORMS SESSION: no order; candidates in the 12-24 handoff.
+   NEXT KANT MORNING: step 5, stroke 1 (below, PARKED FOR ITS ORDER). NEXT FORMS SESSION: POUR LINES (below, RULED
+   2026-12-26 16:18, PARKED FOR ITS ORDER), stroke 1 first.
+
+RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-only look is GO 1 of 16:22, in incant++): POUR LINES, A MANUSCRIPT
+   THAT BUILDS ITS FORM. Tony's design, with Chati (theBar, CHATI 2026-12-26; its @name spelling is REPLACED by what follows).
+   It goes ahead of the help box (first by the ruling of 2026-11-23, docs/typesetGrowsFormRecon.md 5a); both need stroke 1.
+   THE NOTATION. A colon means "goes into", no colon means "comes from".
+     {prose:}         alone on a line, a POUR LINE: what follows goes into a fresh deep copy of prose, appended to the sheet
+     {term: kant}     a run, as today            {totalMinutes}   an insert, as today, even alone on a line
+     literal          on the receiving field: print what arrives as written, indentation and braces included
+   THE RULES.
+     - A pour line finds a standalone form field through the search list, never a style of that name. The same name twice makes
+       two members. End of input ends the last pour. Blank lines next to a pour line are dropped; inner ones are kept.
+     - A name not found refuses, with the name and the manuscript line, inside a literal field too.
+     - In a literal field a line that is only {{prose:} prints {prose:}. Any other {{ there is left alone.
+     - A literal line never wraps: too wide, it is cut, with a warning that names it.
+     - The form says how wide, the text says how tall. A height that is written down is honoured, and overflow is said.
+     - Forms that do not use this are unchanged. pour:=aRegistry keeps its meaning; composePage is only a suggested name.
+   THREE STROKES, each its own buy:
+     1. THE MEASURE (the recon's section 6, step 1, with its proof), and lineHeight= on a style: points, baseline to baseline.
+     2. literal. (It also answers Topics/typesetting plan 9: no way existed to draw a text unread.)
+     3. POUR LINES. Width is known first and the sheet fills from the top, so one pass should do; say so if it does not.
+   THE EXAM: /Users/anthony/Documents/Codex/2026-12-26/st/outputs/pour-lines (opening.txt, demo.txt, readingFields, readOpening).
+     The ABT AI wrote both manuscripts from kant/references/pouring.md there. Copy the four into WorkingOn when stroke 1 opens. The
+     drawing in article.pdf is Chati's own preview program, NOT kant: a picture of what is wanted, not a pin. Then narrow the
+     sheet: prose wraps and what is below moves down. A tall sheet will do; pages are later.
+     Its spacing (more above a heading than below) is in no definition: use one even gap= on the sheet for the first build.
+   NOT NOW: pages, links, pictures. To try once stroke 3 is in: {rehearsal} where the wiki has its picture, the real form in the text.
+   STYLE WILL GROW (Tony, 16:18: "we will have to add stuff to style to deal with stuff a fussy typesetter (is there any other
+     kind) will want to do"). Clay's lean: one word at a time, when a manuscript needs it, each with a row; none ahead of need.
+     The list so far, NOT RULED, not ordered: space above and below; a hanging indent (the wiki's bullets need it); keep with
+     what follows (when pages come). lineHeight is the first, in stroke 1.
 
 RULED (Tony, 2026-12-26 11:03, "yes" to Clay's lean; the census's one open question): THE OLD C++ JIT RETIRES BEFORE incant/grammar.
    WHY: jitter; and testing() compile only bodies built on the old grammar, so the grammar cannot go while the ladder stands.
      - During step 5 a body handed to the old jit stays on the old road. Nothing of the ladder's moves.
      - Step 7b, before step 8: the ladder and the jit fixtures retire BY MAPPING, row by row: covered on the new road or by the
        kant jitter (name the row), needs a new row there first, or goes, with why. The map is read before anything is deleted.
+       CHATI, 11:07, and Clay agrees: be protective of the 239 rows; the old jit may have outlived its use, what was learned
+       testing it has not. SO THE MAP STARTS FROM KEEP: each row is read for the QUESTION it asks, not the jit it asks it of.
+       A question about kant (what an answer should be) moves to the new road, and is green there or pinned as a fixit,
+       before the old row goes. Only a question about the old jit's own workings goes, with its why written down.
        To settle in it: the frozen C++ new-road walk is the kant jitter's yardstick; does it go too, or stay a while?
      - THE COST, accepted: from 7b until kantJit is on by default, kant runs interpreted (kantJit ships 0 today).
      - lastREF 4c still waits until both have retired.

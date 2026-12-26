@@ -1,0 +1,47 @@
+// Load after queryFile. From a separate registry, search reset QueryCheat UnitTests Utilities;
+// Only runQuery is shadowed. querySigns, queryBuild and queryLeaf stay in Utilities.
+register(QueryCheat);
+define
+    queryCheatHits = 0;
+    runQuery newRoad code={
+        queryCheatHits += 1;
+        cerr "CHEAT runQuery" argument.taG:;
+
+        :argument query source;
+        answer := new("result");
+        if query.isGrouP == 0;
+            cerr "REFUSED runQuery -- the request" argument.taG "holds no query (query:=)":;
+            return *answer;
+        if source.isGrouP == 0;
+            cerr "REFUSED runQuery -- the request" argument.taG "holds no source (source:=)":;
+            return *answer;
+
+        terms = *query;
+        records = *source;
+        sizeOfQuery = querySigns(*terms);
+        if sizeOfQuery == 0;  return *answer;
+
+        // queryLeaf shares this call with the compiled body, once per run.
+        bodyName = string $"queryBody" sizeOfQuery$;
+        callRecord := new("queryCall");
+        *callRecord +% q = terms,
+                       at,
+                       i = 0,
+                       n = sizeOfQuery,
+                       key = bodyName;
+
+        matches := *terms =< bodyName;
+        if matches.isGrouP == 0;
+            queryBuild(*callRecord);
+            matches := *terms =< bodyName;
+
+        for grup in records;
+            if *grup.isMembeR == 0;  continue;
+            if *grup.isGrouP == 1;   continue;
+            at = grup;
+            i = 0;
+            if *matches(*callRecord);  *answer +/ *grup;
+        return *answer;
+        };
+    ;
+bail();
