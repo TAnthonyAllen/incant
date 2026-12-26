@@ -1,0 +1,131 @@
+# The one-road census (2026-12-26, read-only; the road's step 4; Clay's GO 1, SEQ 942 assigned by Clod)
+
+Trunk 4fe9a9f0 (seal 656). Nothing in the tree changed. Measured in a scratch clone (`~/Library/Caches/incantCensus`) with a
+tap in its generated `GroupRules.mm` only: every body build, drive and push logged; then the three fleets run three times:
+PLAIN (log only), TRY (every unmarked body built on kantGrammar first, silenced, then read on the old road as today) and
+USE (a body that builds on kantGrammar is used: step 5 as it would be). 1,893 process runs in each pass.
+
+## Summary
+
+- **Step 5 is mostly there.** Of 1,868 distinct unmarked bodies the fleets build, **1,758 build on kantGrammar (94%) and 110 refuse.**
+  Of the library's 58 unmarked bodies that the fleets reach, 54 build; the 4 that refuse are one spelling (a trailing `members`).
+- **Building is not the cost; answering the same is.** Used, the built bodies turn **pop 4754 green to 4269** (92 more fixtures red),
+  **the ladder 239 green to 52**, **formsPop 795 to 778**. Three causes carry almost all of it: the old C++ jit cannot compile a
+  new-road body; nine fixtures crash (exit 139); bodies that push text to the old rules (`StatemenT()`) read differently.
+- **The finding that needs a ruling: the old jit.** `jitter;` and `testing()` compile old-road bodies. Flip the default and the whole
+  ladder and 31 jit fixtures in pop go red. The road retires the old jit AFTER incant/grammar; step 5 has to keep those bodies on
+  the old road (a way back per body) or retire the ladder by mapping first.
+- **My order of attack:** by groups, behind a switch that ships off, with an `oldRoad` mark as the way back. First stroke: the
+  switch and the mark, about fifteen engine lines, no row moved.
+
+## (1) What incant/grammar still reads (RUN: the PLAIN pass; READ where it says so)
+
+| kind | count (run) |
+|---|---|
+| action bodies built on the old road, kantGrammar loaded, unmarked | 5,406 builds, **1,869 distinct bodies** (about 1,810 in fixtures, 58 in library files, split by name) |
+| action bodies built before kantGrammar is loaded in that run (the bootstrap: kgBindAll, kgBindAction, kgBindOne, kgSayRoad, kpAll, kpGo, kpRule, kpAct) | 19,184 builds, **8 distinct**, every run |
+| action bodies in runs that never load kantGrammar (Start-only: show, showCheckFiles, showLoadFiles and fixtures' own) | 984 builds, 63 distinct, 48 runs |
+| rule actions (always the old road; step 7) | 6,920 builds, 152 distinct |
+| for scale: bodies marked newRoad | 12,006 builds, 380 distinct |
+| a file's top level: fixture and driver files | 2,613 pushes, **1,915 distinct files**, 6.5 MB |
+| a file's top level: library files, each run: setup, stash, grammar, utilities, forms, kantGrammar; some runs: unitTests 868, generate 357, styles 11, directives 4, kantPassTwo 2 | 16,300 pushes |
+| pushed text and text handed to an old rule by kant (`define` 31,678 drives, `StatemenT` 28,235, `Search` 4,455, `Start` 2,541) | about 67,000 drives |
+| body drives: old `BlocK` 97,016; new `STARt` 73,751 | |
+| the parser incantation's generated rules driven by name (NumbeR, QuotE, StringXP, ANYorNum, tsText and the rest) | about 420,000 drives |
+
+READ, not run: `code={` in the live part of each library file: utilities 117 (all said newRoad by one line), kantJitter 36, generate 53
+(reference only), unitTests 34, kantGrammar 24, setup 8, lookup 7, tutorial 7, the Windows forms 18 (draw's 3 marked), parser 4,
+kantPassTwo 4, query 4 (marked). Fixtures: 480 files, 376 with a body, 2,474 bodies, 245 mark words.
+The known three, as run: the parser incantation's four bodies build on kantGrammar in most runs and refuse in some (they are
+among 11 bodies that built in one run and failed in another: the build depends on what the run loaded); kantJitter's own bodies
+were reached unmarked twice only (both build); the bootstrap is the eight above, not three.
+
+## (2) Step 5 tried in scratch
+
+**Build:** 1,868 distinct bodies tried; 1,758 build, 110 refuse (5,396 builds: 5,058 and 338). The refusals, by spelling:
+
+| count | the refusal | one example |
+|---|---|---|
+| 42 | a trailing `attributes` / `members` on a `for` (the filter goes before the cursor on the new road) | printDefinition, tsfCount, tsfLine (unitTests); a frameMembers body |
+| 17 | a keyword inside an expression | kO1 (a generated case file) |
+| 15 | the left of `=`, `+=`, `-=`, `*=`, `/=` is an instruct (a negate, a `<`, a `+`), not a field | vt1 (valueTargetT), ofAct (opEqFoldT) |
+| 11 | a list of adjacent operands is not built on the new road yet | woAct (listOperandsT) |
+| 8 | an operator takes two and was given one (`=`, `%`, `*`, `+`, `==`) | cfBad (compileFloorT), ttO1 (takesTwoT) |
+| 5 | `If`: its EXPRESSIOn or its ELSe handed up nothing | aonWalkRules (anyOrNumT), esSemi (fixit elseSemicolonCrash) |
+| 4 | the parse stopped with no word | cfAfter (compileFloorT) |
+| 3 | a define in a body (refused on both roads) | dbOne (defineBodyT) |
+| 5 | one each: an empty subscript; a < b < c; an operator in a prefix position; `+%` with an operand that is nothing; a rule-door line | oF, E2, UT, frStation1, ctReEmit |
+
+All but 4 of the 110 are fixture bodies, and most of those fixtures ask about the refusal itself.
+
+**Build and answer differently, as far as the fleets show** (USE against PLAIN; TRY against PLAIN is the noise of trying: 19 pop
+rows, no forms or ladder row):
+
+| what | rows |
+|---|---|
+| pop | 4754 green to 4269; fixtures with a red row 28 to 120 |
+| the ladder | 239 green to 52; 120 red, the rest not reached. Every rung that compiles a body |
+| formsPop | 795 to 778: refusalsT 14, windowGcT 4 (a crash) |
+| printPop, decodePop | unmoved |
+
+By cause, read off the rows, not chased:
+1. **The old C++ jit on a new-road body**: the ladder, and 31 jit-named fixtures in pop (jitValueTargetT 26 rows and the rest).
+2. **Crashes, exit 139**: exprPinT (102 rows), opMixT (34), numCompareT, baselineTests, baselineTestsNew, holdCallT, notifyT, warmupT,
+   gcOffMainT, and windowGcT in forms. Each is a new-road defect to find before the flip.
+3. **A body that hands text to an old rule** (`StatemenT()` after a push): redefineCodeT, defineKeepT (22), defineNotEndedT (18),
+   attrEmptiedT, unknownNameT, refusalsT say "a rule called with no argument". It is step 6's matter met early.
+4. **The roads differ on purpose or by a known gap**: loopAccessorT, shortCircT (69 rows: `false && X` as an assignment's right side
+   reads differently, interpreted and compiled), replaceFlagT (`:%`), traitFlagsT, the kind tables. Each wants a look.
+
+The PLAIN pass reads pop 4754 green and 64 red against the bank's 4759 and 59: the tap unbuffers stdout, which moves five rows.
+The passes are compared with each other, not with the bank.
+
+## (3) The spellings only one road takes
+
+| spelling | old | new | my lean |
+|---|---|---|---|
+| `for x in y; members` (trailing filter) | takes | refuses, naming the cure | respell the kant: 42 bodies, 4 in the library |
+| `f +% a b c`, a list of adjacent operands | takes (ruled, SEQ 399) | refuses | teach kantGrammar: it is a ruled spelling |
+| a keyword form inside an expression | takes, by accident | refuses | leave refused; the fixtures that ask it go with the old road |
+| `-x += 1`, `a < b += 1` (a write to an expression) | builds something | refuses | leave refused |
+| an operator with one operand | varies | refuses by name | leave refused |
+| `StatemenT();` on pushed text, called bare in a body | takes | builds, then refuses at run time | teach, at step 6, with the top level |
+| `for members x in y`, `f()` with no argument, truth by value, a loop giving lastREF back | no | yes | nothing owed: the new road's own (READ from ergoCensus.md and the seals, not run today) |
+
+## (4) The rows
+
+| | pop (4,818 rows) | formsPop (796) | ladder (239) |
+|---|---|---|---|
+| rows whose label names the old road | 551 | 3 | not counted (3 script lines) |
+| of them, naming both roads ("old = new") | 131, in 39 fixtures | 4 | not counted |
+| at step 5, with the way back | they stay: 526 of the 551 stayed green in USE because their fixtures put the body on its road themselves | stay | all stay only if compiled bodies keep the old road |
+| at step 5, re-pinned or cured | about 485 rows in 92 fixtures move if nothing is done; with the old jit's bodies kept back and the crashes cured, my GUESS, not measured, is under 150 rows in about 40 fixtures, re-pinned by sentence or given the way back | 17 | 0 |
+| at step 6 | the six pushed-text fixtures above, and every fixture's own top level (1,915 files) | refusalsT | 0 |
+| go at step 8 | the 551, the 13 milestone rows' kin, the twins left | 3 | the ladder, with the old jit |
+
+The 13 "new road PDF = old road PDF" milestone rows went with the sweep (seal 654); none is left to count.
+
+## (5) My order of attack for step 5
+
+1. **The switch and the way back** (first stroke, small): a pROPERTIEs word, off as shipped; on, an unmarked body is read on
+   kantGrammar once kantGrammar is loaded; a body marked `oldRoad` stays, and so does a body handed to the old jit. A refusal names
+   the action, with no fallback (Tony's ruling of 2026-11-20 for marked bodies). About fifteen lines in processCode; rows: the
+   switch off moves nothing; one fixture for on, off and the mark.
+2. **The crashes**, one stroke each or together: nine fixtures, new-road defects, cured on the new road (the freeze allows it).
+3. **The library**: respell the four trailing-`members` bodies; then unitTests, generate's readers, the Windows forms, tutorial, by
+   one say each (`kgSayRoad`), as utilities was done.
+4. **The fixtures by cause**: the old-road-question fixtures take the `oldRoad` mark (they go at step 8); the rest are re-pinned by
+   sentence, a cause at a time.
+5. **Turn the switch on by default**; the mark's reader and the newRoad marks retire.
+
+Not one flip: 92 fixtures would move at once with four causes mixed. The way back at every stage is the switch.
+
+**Open, for Tony and Clay:** the old jit. Keep compiled bodies on the old road until the jitter's turn (then incant/grammar
+cannot retire at step 8 while the ladder stands), or retire the ladder by mapping before step 8.
+
+## How it was measured
+
+The tap: `censusPatch.py` on the clone's `GroupRules.mm` (processCode, driveStep, pushInput, runRefused), armed by
+`INCANT_CENSUS`. A tried build is silenced (stdout and stderr to a file, the refused mark and the rEFUSALs registry put back).
+What it does not cover: `compileIn` called from kant (counted as drives only); a body no fleet reaches; names a failed try may
+have left in an action. The clone and the logs are scratch and are not kept.
