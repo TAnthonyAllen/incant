@@ -14134,6 +14134,12 @@ extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
 	GroupItem *lop = asked ? asked->get(1) : 0, *base = 0, *part = 0;
 	void *g = lop ? (void*)lop->groupBody->gOp : 0;
 	if ( g == (void*)&opDot || g == (void*)&opGet ) { base = asked->get(2); part = asked->get(3); }
+	// leadingDot a dot with one operand has its part first, and its field is the one lastREF holds: .paid = 1; names the part and the field as booking.paid = 1; does (Tony and Clay, 2026-12-25)
+	GroupItem *current = 0;
+	if ( g == (void*)&opDot && base && !part ) {
+	GroupItem *ref = ::lastRefSlot();
+	current = ref ? ref->getGroup() : 0;
+	if ( current ) { part = base; base = current; } }
 	if ( !base || !part ) {
 	// shortWords nothing was asked of a field, so there is no part to name: the write says so as refuseValueTarget does, the step and the negate as +/ does
 	if ( does[0] == 'w' ) ::snprintf(why,sizeof(why),"the left of %s is nothing, not a field",sign);
@@ -14143,7 +14149,8 @@ extern "C" int refuseNoPart(GroupItem *op, GroupItem *value, GroupItem *asked)
 	// nearestName a base that is itself a dot or a subscript is named by its own last part: in a.b.noSuch it is b that was asked
 	GroupItem *bop = base->get(1);
 	void *bg = bop ? (void*)bop->groupBody->gOp : 0;
-	if ( (bg == (void*)&opDot || bg == (void*)&opGet) && base->get(3) ) ::strlcpy(who,::lookupName(base->get(3)),sizeof(who));
+	if ( current ) ::strlcpy(who,current->groupBody->tag ? current->groupBody->tag : "(no field)",sizeof(who));
+	else if ( (bg == (void*)&opDot || bg == (void*)&opGet) && base->get(3) ) ::strlcpy(who,::lookupName(base->get(3)),sizeof(who));
 	// starredBase the new road's star is an instruct with no tag of its own, so it is spelled here; the old road's acU is callTextOf's
 	else if ( bop && (void*)bop->groupBody->gMethod == (void*)&opDeref && base->get(2) ) ::snprintf(who,sizeof(who),"*%s",base->get(2)->groupBody->tag);
 	else ::callTextOf(base,who);
