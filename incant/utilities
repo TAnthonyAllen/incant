@@ -1923,6 +1923,9 @@ define
                 tyHops = 0;
                 while tyHops < 32;
                     tyIsTop = *tyTop.isPointeR;
+                    // topBeforeADisplay a measure runs before the top holds a display; the laid-out copy's top carries laidForm, and that is the form the insert names a field of
+                    if measureAt > 0;
+                        if *tyTop["laidForm"];      tyIsTop = 1;
                     if tyIsTop == 1;    tyHops = 32;
                     if tyIsTop == 0;    tyTop := *tyTop.parenT;
                     tyHops += 1;
@@ -2156,7 +2159,11 @@ define
                         tyOpen = 0;
                     tyUnit := *tyBack.nexT;
         };
-    textReq field source font color align valign italic spans runs;
+    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount;
+    // measureMode drawText hands the floor measureAt as the request's measure: 0 draws, a width in points measures and paints nothing
+    measureAt = 0;
+    textNeeds = 0;
+    textLines = 0;
     imageReq field source fit;
     pathReq field points fill stroke open;
     pathPoints;
@@ -2221,6 +2228,8 @@ define
         textReq.align = 0;
         textReq.valign = 0;
         textReq.italic = 0;
+        textReq.lineHeight = 0;
+        dtLineH = 0;
         dtItalic = 0;
         dtFont = 0;
         dtColor = 0;
@@ -2250,13 +2259,22 @@ define
                 if *dtCur["italic"];
                     textReq.italic := *dtCur["italic"];
                     dtItalic = 1;
+            // lineHeightInherits baseline to baseline in points (pour lines stroke 1, 2026-12-26); a style's arrives merged, and the nearest field naming it decides
+            if dtLineH == 0;
+                if *dtCur["lineHeight"];
+                    textReq.lineHeight := *dtCur["lineHeight"];
+                    dtLineH = 1;
             dtTop = *dtCur.isPointeR;
             if dtTop == 1;      dtHops = 32;
+            // topBeforeADisplay a measure runs before the top holds a display; the laid-out copy's top carries laidForm, and the climb ends there
+            if measureAt > 0;
+                if *dtCur["laidForm"];      dtHops = 32;
             if dtFont == 1;
                 if dtColor == 1;
                     if dtAlign == 1;
                         if dtValign == 1;
-                            if dtItalic == 1;   dtHops = 32;
+                            if dtItalic == 1;
+                                if dtLineH == 1;    dtHops = 32;
             // climbUp the walk goes on to the enclosing field (style is scoped to the subtree, 2026-11-03)
             dtCur := *dtCur.parenT;
             dtHops += 1;
@@ -2274,7 +2292,33 @@ define
                 typeset(*dtSrc);
                 textReq.spans := tsOut;
                 textReq.runs = tsRunCount;
+            textReq.measure = measureAt;
             drawSpans(textReq);
+        };
+    /***************************************************************************
+        measureText -- the height a field's text needs (pour lines stroke 1,
+        2026-12-26). The field is one of a laid-out copy: its styles are merged
+        and its look is the layout's. The width is the field's own, or measureAt
+        when the caller wrote one first. Nothing is painted and no display is
+        needed; drawText fills the request as it does for a draw and the floor
+        counts the lines by the loop that draws them. The answer is left in
+        textNeeds (whole points, the inset included) and textLines; a field
+        with no text needs 0.
+    ***************************************************************************/
+    measureText code={
+        mtSelf := argument;
+        if measureAt == 0;
+            if *mtSelf["width"];    measureAt = *mtSelf["width"];
+        textNeeds = 0;
+        textLines = 0;
+        if measureAt == 0;      cerr "REFUSED" argument.taG "-- it has no width to measure its text at (measureText)":;
+        if measureAt > 0;
+            textReq.needs = 0;
+            textReq.lineCount = 0;
+            drawText(*mtSelf);
+            textNeeds = textReq.needs;
+            textLines = textReq.lineCount;
+        measureAt = 0;
         };
     /***************************************************************************
         drawImage -- forms step 8 (Tony, 2026-11-10, SEQ 609). A field with an
