@@ -122,6 +122,8 @@ Not one flip: 92 fixtures would move at once with four causes mixed. The way bac
 
 **Open, for Tony and Clay:** the old jit. Keep compiled bodies on the old road until the jitter's turn (then incant/grammar
 cannot retire at step 8 while the ladder stands), or retire the ladder by mapping before step 8.
+**RULED 2026-12-26 11:03, before** (Tony, "yes" to Clay's lean): the old C++ jit retires BEFORE incant/grammar, by mapping, as
+step 7b; during step 5 a body handed to the old jit stays on the old road. The map starts from keep (`IncantForms/WorkingOn/parked`).
 
 ## How it was measured
 

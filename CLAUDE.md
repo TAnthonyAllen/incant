@@ -3385,6 +3385,8 @@ This widens the tester paragraph below (Clod adds a scaffold, leaves his lines a
 ⚠⚠ **THE ROAD TO ONE ROAD IS THE KANT MORNINGS' SPINE, AND IT CARRIES A FREEZE. Tony, standing, 2026-12-23 10:20.** The
 steps, their order and the full text are in `IncantForms/WorkingOn/parked`, "THE ROAD TO ONE ROAD"; the road ends when
 `incant/grammar` retires. Until Tony says otherwise:
+- **Step 7b (Tony, ruled 2026-12-26 11:03): the old C++ jit retires BEFORE `incant/grammar`, by mapping,** row by row, the
+  map starting from keep; during step 5 a body handed to the old jit stays on the old road. Step 8 (`incant/grammar` retires) follows it.
 - **No new cure on the old road.** A fix lands on the new road; the old road is left as it reads, unless it crashes a row
   the fleet needs. **No new old-road twin rows.**
 - **Old-jit fixits retire by mapping only**, no cures.

@@ -1,0 +1,113 @@
+# Pour lines: how I would attack it (SEQ 943, assigned by Clod, 2026-12-26)
+
+Clay's GO 1 of 2026-12-26 16:22, a read-only look. The design is ruled (Tony, 2026-12-26 16:18; `IncantForms/WorkingOn/parked`,
+POUR LINES). No engine change, no branch, no build. "Read" means read in the source on trunk at seal 657; "measured" means
+run today on that binary, in a scratch folder, with the trial's four files copied there.
+
+## Summary
+
+- **Three strokes is right, in the ruled order.** Nothing in the code fights the design. The sheet fills in one pass.
+- **The month-old measure recon still reads true**, with one piece done since (the look) and one thing it missed: the text
+  pre-pass cannot find the form's top before a display exists, so an insert is not found (measured). That is a small kant
+  cure inside stroke 1.
+- **The four trial files load today with no word said** except that `composePage` is not there (exit 4). `lineHeight=` and
+  `literal` are accepted and do nothing. Every font loads, bold included. No name of ours collides.
+- **The text reaches a field whole, except a line's leading spaces** (measured): kant drops them when it reads a line, and
+  kant cannot build a text of spaces to put them back. So the piece that cuts the manuscript at its pour lines is a
+  small C++ method; everything else is kant.
+- **Three rulings needed**, at the foot. None blocks stroke 1's measure.
+
+## 1. The measure
+
+**The recon's pieces, today (read):**
+
+| piece | then | today |
+|---|---|---|
+| A. measure without drawing | not built | **still not built.** `drawSpans` refuses a field with no display and writes nothing back (`GroupDraw.twk` 641-645, 915). Its line breaking asks Core Text with no drawing context (805), so a measure and a draw break the same lines by construction. |
+| B. the text half of `drawText`, callable from layout | inside `drawText` | **still inside it** (`incant/utilities` 2204-2278); only the draw walk calls it. |
+| C. the look | waited on popups stroke 0 | **done** (seal 540): the laid-out copy keeps its look. During a layout the shared look fields are this layout's own, so a measure inside layout resolves a run correctly (measured: `{term: field}` gave one run). |
+
+**New, measured:** called before any display, `typeset` does not find `{name}` in the form ("no field of that name"). Its
+climb to the top stops at the field that holds the display, and before a draw no field does. Cure: find the top by
+`laidForm`, which `setFrame` already writes. Kant, a few lines, with a row.
+
+**`lineHeight=`, its seat.** A style's `lineHeight=26` already arrives on the field as an attribute after `mergeStyles`
+(measured: 26 on prose, 36 on the title). So: `drawText` climbs for it as it does for font, puts it in the request,
+and `drawSpans` uses it in place of the font's own line height. No form in the tree names it, so no row moves.
+
+**A line holding a taller run.** Today the line moves down by the difference (`GroupDraw.twk` 867). My lean, needs
+ruling 1: with `lineHeight` written, baselines stay exactly that far apart and nothing moves; without it, today's
+behaviour. The first line stays where it is today (inset plus the font's ascent). One blank line between paragraphs
+is one `lineHeight`.
+
+**The proof** is the recon's, unchanged: at three widths the measured height draws every character and one point less
+cuts the last line; measured lines equal drawn lines; H7. Plus baseline distances read from the PDF for `lineHeight`.
+
+## 2. literal
+
+**Seat: the floor, with `typeset` skipped** (my lean, ruling 2). `drawText` sees `literal` on the field and hands the
+text over unread; `drawSpans` cuts it at line ends only and draws each line as written. Indents, runs of spaces, braces
+and tabs are then exact by construction, because nothing took them apart. The other seat, inside `typeset`, would have
+to count every gap and rebuild it, and its grammar reads a tab as a space.
+
+- **Indents and tabs:** kept as written. A tab goes to Core Text's own stops; where those are is to be measured when built. The trial's files hold no tab.
+- **The cut:** a line wider than the frame is clipped at the frame (that clip exists) and warned by field and line.
+- **The 48 paragraphs:** a literal field does not use the paragraph table, so the limit does not apply to it. Prose keeps it; the trial's longest prose member is 10.
+- **`{{prose:}`:** un-doubled where pour lines are read, not in the floor (ruling 3).
+
+## 3. Pour lines
+
+**Who reads and splits.** `composePage(reading)`, in kant: it reads the file, has it cut at its pour lines, finds each
+named field through the search list, and hangs the list on the sheet. Refusals happen there, before any layout.
+
+**The line number.** Measured: a small kant grammar counted the wiki's 94 lines exactly and told pour lines from
+text (blank lines need their own rule or they are skipped; a line as one piece needs `maxLimit` above its default 100).
+The cut itself goes to C++ for the indent's sake; it numbers each piece, so the refusal reads
+`REFUSED opening.txt -- line 17 names example, and no form field of that name is found (composePage)`, exit 4.
+
+**Where the members are made:** not by writing the sheet. In the resolve pass of each layout, on the laid-out instance,
+where poured rows are made today (`pourPlan`): one fresh instance for each piece, its text set, appended. The sheet's
+definition gains one holder and no members, so composing twice or resizing never doubles them.
+
+**One pass: yes.** `width=100%` is still a percent until `frameMembers`, but that loop settles a member's width before it
+reads its height (`incant/utilities` 1001-1031). The measure goes between the two: a pour member with no height written
+takes the height its text needs. A written height is honoured. No second pass, no wishes.
+The one case this does not cover is the sheet itself written `height=fit`: that sum runs before widths are known. A tall
+sheet avoids it, as ruled.
+
+**Overflow:** the first member whose foot passes the sheet is said by name and manuscript line (kant, in layout).
+
+## 4. The four files as written (measured)
+
+- Not kant today: `composePage` only. `lineHeight=` and `literal` are taken as plain attributes and ignored.
+- Fonts: Palatino 30 bold, 22 bold, 18, 18 bold and Menlo 11 all load; bold on a font is read (`Stylish.twk` 167).
+- Names: none of `paper prose example term reading bookTitle sectionHead` or the faces is defined by setup, utilities, the grammars or styles.
+- `paper` has no `gap=`; the ruling adds one.
+- Through `getFile` and a grammar: curly quotes, bullets, braces and inner runs of spaces arrive whole (the joined text equals the file but for leading spaces). Drawn from a field, the quotes and the bullet draw.
+- `getFile` is once a field (a second call reads the text as a file name), so `composePage` reads through a field of its own.
+- A title 40 points high drew no line of its 30-point face: heights must come from the measure, as designed.
+
+## 5. The strokes
+
+| stroke | what | C++ | kant | rows |
+|---|---|---|---|---|
+| 1 | the measure; `lineHeight=`; the top found before a display | about 40 lines in `drawSpans` | about 40 | about 10, a new fixture, formsPop |
+| 2 | literal | about 30 | about 10 | about 8: indent, spaces, braces, the cut, tabs as read |
+| 3 | pour lines: the cut, `composePage`, the members, the measure in layout, overflow said | about 40 (the cut) | about 120 | about 12: the demo, the wiki, a narrowed sheet, the two refusals, same name twice |
+
+Stroke 1 folds the floor's two line loops into one that can also count without painting (a shape pass).
+
+**What I would not do:** pages, flow, a sheet that grows, the help box and `height=fit` on any text field (the same
+measure, a small stroke after), space above and below, hanging indents, tab stops, writing an edited member back to
+the manuscript, re-reading the file when it changes.
+
+**For `docs/languageGaps.md`:** kant cannot keep a text's leading spaces or build a text of spaces; "the text between
+two marks, whole" would make the cut kant too.
+
+## Rulings needed
+
+1. With `lineHeight` written, a taller run does not move its line. (Lean: yes.)
+2. literal's seat is the floor, reading line ends only; this bends "the floor parses nothing". (Lean: yes.)
+3. `{{prose:}` is un-doubled only where a manuscript is read; a literal field written in a form draws as written. (Lean: yes.)
+
+Also for a word, not a ruling: overflow is said as a warning, exit 0, as a cut text is today.
