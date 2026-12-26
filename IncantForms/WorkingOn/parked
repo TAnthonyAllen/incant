@@ -61,7 +61,32 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-25 10:35; read this one first). THE MORNING: a loop puts lastREF back (653); the
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-26 11:05; read this one first). THE MORNING: current-field bought (656); the one-road
+   census read (docs/oneRoadRecon.md, eff7d61c): 1,758 of 1,868 unmarked bodies build on kantGrammar, 54 of the library's 58;
+   used, about 485 pop rows move, from three causes (the old jit, ten crashing fixtures, text pushed to the old rules).
+   RULED today: the old jit retires BEFORE incant/grammar (next entry); an operator's takes line says its left may be missing,
+   and a bare = refuses (the missing-left entry below); neither is built.
+   The wiki page What Is Incant was edited in place for Tony, with notes to Chati in a comment at its foot.
+   NEXT KANT MORNING: step 5, stroke 1 (below, PARKED FOR ITS ORDER). NEXT FORMS SESSION: no order; candidates in the 12-24 handoff.
+
+RULED (Tony, 2026-12-26 11:03, "yes" to Clay's lean; the census's one open question): THE OLD C++ JIT RETIRES BEFORE incant/grammar.
+   WHY: jitter; and testing() compile only bodies built on the old grammar, so the grammar cannot go while the ladder stands.
+     - During step 5 a body handed to the old jit stays on the old road. Nothing of the ladder's moves.
+     - Step 7b, before step 8: the ladder and the jit fixtures retire BY MAPPING, row by row: covered on the new road or by the
+       kant jitter (name the row), needs a new row there first, or goes, with why. The map is read before anything is deleted.
+       To settle in it: the frozen C++ new-road walk is the kant jitter's yardstick; does it go too, or stay a while?
+     - THE COST, accepted: from 7b until kantJit is on by default, kant runs interpreted (kantJit ships 0 today).
+     - lastREF 4c still waits until both have retired.
+
+PARKED FOR ITS ORDER, the next kant morning's first (Clay, 2026-12-26; Clod's order of attack, census section 5): STEP 5, STROKE 1,
+   THE SWITCH AND THE WAY BACK. A pROPERTIEs word, off as shipped. On: an unmarked body is read on kantGrammar once kantGrammar
+   is loaded; a body marked oldRoad stays, and so does a body handed to the old jit; a body that does not build refuses by name,
+   no fallback. Rows: off moves nothing; one fixture for on, off and the mark. A try-and-buy.
+   THEN, each its own order: the crashes (new-road defects, cured on the new road); the library's four trailing members
+   respelled and its registries moved by one say each; the fixtures by cause; the switch on.
+   Clay's leans on the census's section 3 are Clod's: respell trailing members, teach f +% a b c (already ruled), leave the rest refused.
+
+CLAY'S HANDOFF (Clay, 2026-12-25 10:35; read and done). THE MORNING: a loop puts lastREF back (653); the
    scaffolding sweep bought (the road's step 3). GO 3 (the current field written down; .paid = 1;'s refusal names who) is left on
    its branch for Tony's buy: read its report first. Tony is cooking Christmas dinner; no afternoon session is assumed.
    NEXT KANT MORNING: step 4, the ONE-ROAD CENSUS, read-only (its text is below, DOCKETED 2026-12-20). Then the one design talk:
@@ -217,10 +242,11 @@ ADOPTED, STANDING (Tony, 2026-12-23 10:20: "I am the third violin and Chati is s
    THE ROAD TO ONE ROAD. The kant mornings' spine until incant/grammar retires.
    THE STEPS, in order (each its own order and buy):
        1. lastREF step 4: 4a, 4b DONE (643); 4c MOVED to after step 8 (Tony, 12-25).    2. Truth: DONE (647), new road only.
-       3. The scaffolding sweep.                                  4. The one-road census, read-only.
+       3. The scaffolding sweep: DONE (654).                     4. The one-road census: DONE (docs/oneRoadRecon.md).
        5. The new road the default for every body (option b).    6. A file's top level on kantGrammar.
-       7. kantGrammar's own rule actions and the bootstrap three. 8. incant/grammar retires; the old-road twins go.
-       Then, the jitter's turn: saving what it makes; kantJit on by default; the old jit retires.
+       7. kantGrammar's own rule actions and the bootstrap three. 7b. The old jit and its ladder retire by
+          mapping (RULED, Tony, 2026-12-26).   8. incant/grammar retires; the old-road twins go.
+       Then, the jitter's turn: saving what it makes; kantJit on by default. (The old jit is gone by then: 7b.)
    NOT UNTIL TONY SAYS (the freeze):
        - No new cure on the old road. A fix lands on the new road; the old road is left as it reads, unless it crashes
          a row the fleet needs. No new old-road twin rows.

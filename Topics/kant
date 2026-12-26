@@ -7,6 +7,16 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-26 morning, seals 656 (stroke, bought: current-field) and 657 (SHUTDOWN). SEQ 941, 942.
+    THE CURRENT FIELD IS BOUGHT (656; 4fe9a9f0, full text 8ed06448): a .part write to a part the current field lacks names the part and the field (refuseNoPart; shared, so the old road says it too).
+        Rows: incant/pop/currentFieldT, four. Plain rule: docs/kantPatterns.md, 21. pop 4759 green and 59 red.
+    THE ONE-ROAD CENSUS (the road's step 4; read-only; docs/oneRoadRecon.md, eff7d61c): step 5 tried in a scratch clone. 1,758 of 1,868 distinct unmarked bodies build on kantGrammar; 110 refuse
+        (a trailing members on a for, 42, four in the library). Used, about 485 pop rows move, the ladder 239 green to 52, formsPop 795 to 778: the old C++ jit cannot compile a new-road body,
+        ten fixtures crash (exit 139), bodies that push text to StatemenT() differ. The bootstrap is eight bodies, not three.
+    RULED (Tony, 2026-12-26 11:03; text in IncantForms/WorkingOn/parked): THE OLD C++ JIT RETIRES BEFORE incant/grammar, as step 7b, the ladder and the jit fixtures by mapping, row by row;
+        during step 5 a body handed to the old jit stays on the old road. From 7b until kantJit is on by default kant runs interpreted. lastREF 4c waits for both.
+    RULED, not built (Tony, 10:24 and 10:28; parked): a bare `= 5;` refuses; an operator's takes line in setup says its left may be missing (takes="left? right").
+    NEXT, parked for its order, not a go: STEP 5, STROKE 1, the switch and the way back (a pROPERTIEs word, off as shipped; an oldRoad mark; no fallback). Then the crashes, the library, the fixtures by cause, the switch on.
 2026-12-25 morning, seals 653 (stroke, bought: loop-putback), 654 (stroke, bought: scaffold-sweep) and 655 (SHUTDOWN). SEQ 939 to 941.
     A LOOP PUTS lastREF BACK, NEW ROAD ONLY (653; 125e53ee, full text affcc52e): while and do write back the lastREF found on entry, however the loop ends, an @ inside included; for already did.
         Seats: opWhile and opDo, through lastRefSlot(). Six pop rows moved, all loopAccessorT's, re-pinned by one sentence. Rows: incant/pop/loopBackT. Plain rule: docs/kantPatterns.md, 20.
