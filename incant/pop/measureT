@@ -136,8 +136,9 @@ MS-1, MS-2, MS-3  the proof at three widths (240, 400, 578). The sheet is laid o
       said and drawn: every character is drawn, in as many lines as the measure counted. Then one point less: the last line is cut.
       The text is two paragraphs of the wiki with three {term: } runs. At 578 the field's style says lineHeight=26, so the
       measure and the draw both use it.
-MS-4  {msName} in a text names a field of the form. Before a display exists the climb to the form's top ends at the laid-out
-      copy's top (laidForm), so the measure counts the inserted text: 26 characters, no warning. The draw reads the same.
+MS-4  {msName} in a text names a field of the form. The measure runs before a display exists and still counts the inserted
+      text: 26 characters, no warning (left as written it would be 18). The draw reads the same. This pins what the measure
+      relies on; no code was added for it (two stops written for it were taken out again: the row read the same without them).
 MS-5  baselines from the PDF. Three fields hold lines that each begin with H (no descender), so the last ink row of each H is its
       baseline. msSet (lineHeight=26): every distance is 26, and the third line, which holds a 30-point H, is not moved.
       msOwn (no lineHeight): the font's own distance, and the third line is moved down by the taller run, as before this stroke.

@@ -1923,9 +1923,6 @@ define
                 tyHops = 0;
                 while tyHops < 32;
                     tyIsTop = *tyTop.isPointeR;
-                    // topBeforeADisplay a measure runs before the top holds a display; the laid-out copy's top carries laidForm, and that is the form the insert names a field of
-                    if measureAt > 0;
-                        if *tyTop["laidForm"];      tyIsTop = 1;
                     if tyIsTop == 1;    tyHops = 32;
                     if tyIsTop == 0;    tyTop := *tyTop.parenT;
                     tyHops += 1;
@@ -2266,9 +2263,6 @@ define
                     dtLineH = 1;
             dtTop = *dtCur.isPointeR;
             if dtTop == 1;      dtHops = 32;
-            // topBeforeADisplay a measure runs before the top holds a display; the laid-out copy's top carries laidForm, and the climb ends there
-            if measureAt > 0;
-                if *dtCur["laidForm"];      dtHops = 32;
             if dtFont == 1;
                 if dtColor == 1;
                     if dtAlign == 1;
