@@ -85,7 +85,9 @@ RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-onl
      - A literal line never wraps: too wide, it is cut, with a warning that names it.
      - The form says how wide, the text says how tall. A height that is written down is honoured, and overflow is said.
      - Forms that do not use this are unchanged. pour:=aRegistry keeps its meaning; composePage is only a suggested name.
-   THREE STROKES, each its own buy:
+     - RULED after Clod's look (Tony, 16:34; docs/pourLinesRecon.md): with lineHeight written a taller run does not move its line;
+       literal's seat is the drawing floor, reading line ends only; {{prose:} is un-doubled only where a manuscript is read.
+   THREE STROKES, each its own buy (stroke 1 is GO 1 of 16:36, in incant++):
      1. THE MEASURE (the recon's section 6, step 1, with its proof), and lineHeight= on a style: points, baseline to baseline.
      2. literal. (It also answers Topics/typesetting plan 9: no way existed to draw a text unread.)
      3. POUR LINES. Width is known first and the sheet fills from the top, so one pass should do; say so if it does not.
