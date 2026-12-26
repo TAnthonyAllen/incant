@@ -62,6 +62,16 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-26 afternoon, seals 658 (stroke, bought: pour-measure) and 659 (SHUTDOWN). SEQ 943 (the look), 944 (stroke 1). Clay's GO 1 of 16:22 and GO 1 of 16:36.
+   POUR LINES is ruled (Tony, 16:18; IncantForms/WorkingOn/parked): a plain text file builds its form, {prose:} alone on a line. Three strokes: the measure with lineHeight=, literal, pour lines.
+   STROKE 1 IS BOUGHT (658). measureText(field) (incant/utilities) leaves textNeeds and textLines: the height the field's text needs at its width, nothing painted, no display,
+   counted by the floor's own draw loop (drawSpans, request slot measure = a width). lineHeight= (points, baseline to baseline) on a field or from a style; with it written a
+   taller run does not move its line. Fixture incant/pop/measureT, eleven formsPop rows (795 -> 806 green). Driver to look at: IncantForms/WorkingOn/pourMeasureShow.
+   RULED for strokes 2 and 3 (Tony, 16:34): literal's seat is the drawing floor, reading line ends only; {{prose:} is un-doubled only where a manuscript is read; overflow is a warning at exit 0.
+   NEXT, not ordered: stroke 2, literal. The plan and sizes: docs/pourLinesRecon.md (its "typeset cannot find the top before a display" is corrected there: my probe, not the engine).
+   SAID, not built: the valign block counts lines without the tall-run move the draw loop applies, so a centred or bottom text holding a taller run is placed by a count that is short.
+   A field holds many paragraphs (a blank line starts one; 48 at most); only a pour line starts a new field (Tony's question of the afternoon).
+
 2026-12-24 afternoon, seals 649 (bought: draw-chati), 650 (bought: two-ears), 651 (bought: list-pour) and 652 (SHUTDOWN). SEQ 936, 937, 938. Clay's GO 1, 2, 3.
     THE DRAW FORM IS CHATI'S VERSION (649): margin=1 on the frame so the stamp's outline is whole, ivory on kraft, the arrow one seven-point path, the paper a path. No engine change. stampPathT's three rows re-pinned by sentence. Full text: 5f394ec5.
     TWO EARS ON ONE DEFINITION (650): several listenTo:= on one definition are each heard once; listenTo is virtual in incant/setup (one word). pop.sh's twoEarsT, six rows. Full text: 6a7e5261.

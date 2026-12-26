@@ -4,7 +4,7 @@
 *****************************************************************************/
 ONE LINE: typesetting pours text into the frames a form lays out. Built: plain text in one field (forms step 5); paragraphs, {styleName: text} runs and {name} inserts, taken apart and styled by a kant pre-pass and painted by the floor from a span list (T1 and T2, seal 471; T3, seal 473).
 
-2026-12-26: POUR LINES is RULED and not built (Tony, 16:18; IncantForms/WorkingOn/parked): a manuscript that builds its form, {prose:} alone on a line; three strokes, the measure with lineHeight=, literal, pour lines. Clod's read-only look: docs/pourLinesRecon.md (SEQ 943): three strokes is right, one pass, the cut in C++ because kant drops a line's leading spaces; three rulings asked. It goes ahead of the help box.
+2026-12-26, seal 658: POUR LINES is ruled (Tony, 16:18; IncantForms/WorkingOn/parked) and its stroke 1 is BOUGHT: measureText and lineHeight= (fixture incant/pop/measureT; the dated entry atop Topics/forms' notes has the detail). Strokes 2 (literal) and 3 (pour lines) are ruled, not ordered; the plan is docs/pourLinesRecon.md. They go ahead of the help box.
 
 /*****************************************************************************
     Description (as ruled 2026-11-03 to 2026-11-11, Tony)
