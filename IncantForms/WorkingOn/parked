@@ -117,12 +117,26 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, FROM
        (2) docs/kantPatterns.md gets the pattern, rows with it: Chati's four cases.
    STILL FOR THE TALK, after the sweep: an operator starting a statement (+% paid;) under the same one rule.
 
-DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-25; theBar, Chati 12-24): AN OPERATOR WITH NO LEFT SIDE TAKES
+RULED 2026-12-26 (at this entry's foot), not built; was DOCKETED (Tony and Chati, 2026-12-25; theBar, Chati 12-24): AN OPERATOR WITH NO LEFT SIDE TAKES
    lastREF, `+% paid;` read as `*lastREF +% paid;`. TONY likes it: an incomplete expression completed by lastREF. Clay's leans, for
    the talk, beside `new`, after the sweep: only where the operator starts the statement (in the middle of a line the
    refusal stays: it was put there for slips such as x &= y); an operator that is also a prefix (- ! * @ ++ --) keeps its
    prefix meaning; plain = to be argued, since a dropped name would then write the current field with no word. The seat
    is there: kantGrammar's notAPrefix refusal. It needs today's GO 1 first: with it, whose field it writes is certain.
+
+   RULED (Tony, 2026-12-26 10:24): a bare  = 5;  refuses, "definitely". And: "We need a way to tell an operator it accepts a
+       missing lvalue (takes/leaves ...)."
+   RULED (Tony, 2026-12-26 10:28, "ruled"; Clay's sketch, Chati for it 10:27). NOT BUILT; no order; it waits until the census is read:
+     - The operator says so on its own line in setup:  '+%' ... takes="left? right";  the ? is "may be missing", as in a grammar
+       rule. No takes line means the left is needed, as today. The operator's line is the authority (Chati); "parts yes, values
+       no" is only the guide for who gets one: . +% +/ -% :% :+ yes;  = += -= *= /= := no.
+     - WHERE. Not "only at a statement's start" for all, as Clay first had it: that would break  pa = .taG;  (pass1SeqT) and the
+       bare accessor, which kantGrammar turns into a dot with no left side anywhere. So: an operator that only reads (the dot)
+       may leave its left out anywhere; one that writes its left may do so only where it starts the statement. assignTier
+       already tells them apart (the dot has none, the other five do), so no new word is needed.
+     - THE SEAT: kantGrammar's notAPrefix test, where the dot is let through by name today. New road only. Read, not tried.
+     - REFUSALS from the same line (Chati; a direction, its wording not ruled): "takes" says which operand is missing, so one say can serve every operator.
+       It cannot say that an operand is there but of the wrong kind; that needs kinds, a later thing (takesLeavesRecon.md, 3).
 
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-24 15:50; read this one first). THE DAY: truth on the new road (647), Chati's draw
    form (649), two ears on one definition (650); the list form onto the pour is built on branch list-pour, Clay leans buy; at
