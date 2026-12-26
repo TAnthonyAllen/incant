@@ -1,0 +1,145 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    msFace family="Palatino" size=18;
+    msTerm family="Palatino" size=18 bold;
+    msBig family="Palatino" size=30;
+    ;
+register(sTYLEs);
+define
+    msOpen lineHeight=26;
+    msBad lineHeight=tall;
+    term font:=msTerm;
+    big font:=msBig;
+    ;
+register(FORMs);
+define
+    msA window down x=0 y=0 width=240 height=2000 fill:=white color:=black font:=msFace
+        msAp="Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.\n\nWe call the language {term: kant} for short. A program written in kant is an {term: incantation}." text;
+    msB window down x=0 y=0 width=400 height=2000 fill:=white color:=black font:=msFace
+        msBp="Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.\n\nWe call the language {term: kant} for short. A program written in kant is an {term: incantation}." text;
+    msC window down x=0 y=0 width=578 height=2000 fill:=white color:=black font:=msFace
+        msCp="Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.\n\nWe call the language {term: kant} for short. A program written in kant is an {term: incantation}." text style:=msOpen;
+    msIns window down x=0 y=0 width=300 height=200 fill:=white color:=black font:=msFace
+        msName="Moonlight Sonata" text height=40;
+        msUses="Tonight: {msName}." text height=60;
+    msLines window across x=0 y=0 width=240 height=200 fill:=white color:=black font:=msFace
+        msSet="H\nH\nH {big: H}\nH" text width=80 style:=msOpen;
+        msOwn="H\nH\nH {big: H}\nH" text width=80;
+        msZero="H\nH" text width=80 style:=msBad;
+    ;
+register(MeasureT);
+define
+    msX = 0;
+    msY = 0;
+    msX0 = 0;
+    msX1 = 0;
+    msAt code={
+        px = msX;
+        py = msY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        };
+    msBand newRoad code={
+        msY = 0;
+        while msY < 200;
+            msX = msX0;
+            while msX < msX1;
+                msAt(argument);
+                pixelAt(argument);
+                msX += 1;
+            msY += 1;
+        };
+    pdfRead path="/tmp/incantTest.pdf";
+    msReq form frame look path="/tmp/incantTest.pdf";
+    msLaid;
+    msNeeds = 0;
+    msLess = 0;
+    msEach newRoad code={
+        for members grup in argument;
+            measureText(*grup);
+        };
+    msMeasure newRoad code={
+        msReq.form := argument;
+        msLaid := setFrame(msReq);
+        msTop = *msLaid.isPointeR;
+        cerr "MS top holds a display" msTop:;
+        msEach(*msLaid);
+        msNeeds = textNeeds;
+        msLess = textNeeds - 1;
+        cerr "MS measured" argument.taG "needs" msNeeds "lines" textLines:;
+        };
+    ;
+search MeasureT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+msReq.frame = 0;
+msReq.look = 0;
+cerr "MS-1 at 240 wide: measured before any display, then drawn in a sheet exactly that high, then one point less":;
+cout "MS STEP A measure":;
+msMeasure(msA);
+cout "MS STEP A exact":;
+msA.height = msNeeds;
+redrawForm(msReq);
+cout "MS STEP A less":;
+msA.height = msLess;
+redrawForm(msReq);
+cerr "MS-2 at 400 wide":;
+cout "MS STEP B measure":;
+msMeasure(msB);
+cout "MS STEP B exact":;
+msB.height = msNeeds;
+redrawForm(msReq);
+cout "MS STEP B less":;
+msB.height = msLess;
+redrawForm(msReq);
+cerr "MS-3 at 578 wide, lineHeight=26 from a style":;
+cout "MS STEP C measure":;
+msMeasure(msC);
+cout "MS STEP C exact":;
+msC.height = msNeeds;
+redrawForm(msReq);
+cout "MS STEP C less":;
+msC.height = msLess;
+redrawForm(msReq);
+cerr "MS-4 an insert names a field of the form, measured before any display, then drawn":;
+cout "MS STEP I measure":;
+msMeasure(msIns);
+cout "MS STEP I draw":;
+redrawForm(msReq);
+cerr "MS-5 baselines read from the PDF: lineHeight=26, the font's own, and lineHeight=0 refused":;
+cout "MS STEP L draw":;
+msReq.form := msLines;
+redrawForm(msReq);
+readPDF(pdfRead);
+cout "MS BAND set":;
+msX0 = 5; msX1 = 12; msBand(pdfRead);
+cout "MS BAND own":;
+msX0 = 85; msX1 = 92; msBand(pdfRead);
+cout "MS BAND zero":;
+msX0 = 165; msX1 = 172; msBand(pdfRead);
+cout "MS BAND end":;
+cerr "MEASURET SENTINEL":;
+stop();
+
+measureT -- pour lines stroke 1 (Clay's GO 1 of 2026-12-26 16:36; Tony's rulings of 16:18 and 16:34): the measure and lineHeight=.
+Rows in genLadder/formsPop.sh.
+
+The measure: measureText (incant/utilities) asks the drawing floor for the height a field's text needs at the field's width. It
+paints nothing and needs no display; the floor counts the lines by the loop that draws them.
+
+MS-1, MS-2, MS-3  the proof at three widths (240, 400, 578). The sheet is laid out and its one text field measured BEFORE any
+      display exists (the top holds none: "MS top holds a display 0"). Then the sheet is written exactly as high as the measure
+      said and drawn: every character is drawn, in as many lines as the measure counted. Then one point less: the last line is cut.
+      The text is two paragraphs of the wiki with three {term: } runs. At 578 the field's style says lineHeight=26, so the
+      measure and the draw both use it.
+MS-4  {msName} in a text names a field of the form. The measure runs before a display exists and still counts the inserted
+      text: 26 characters, no warning (left as written it would be 18). The draw reads the same. This pins what the measure
+      relies on; no code was added for it (two stops written for it were taken out again: the row read the same without them).
+MS-5  baselines from the PDF. Three fields hold lines that each begin with H (no descender), so the last ink row of each H is its
+      baseline. msSet (lineHeight=26): every distance is 26, and the third line, which holds a 30-point H, is not moved.
+      msOwn (no lineHeight): the font's own distance, and the third line is moved down by the taller run, as before this stroke.
+      msZero (lineHeight=0): refused by name, drawn at the font's own distance.

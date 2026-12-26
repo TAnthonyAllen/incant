@@ -31,6 +31,11 @@ run today on that binary, in a scratch folder, with the trial's four files copie
 climb to the top stops at the field that holds the display, and before a draw no field does. Cure: find the top by
 `laidForm`, which `setFrame` already writes. Kant, a few lines, with a row.
 
+**CORRECTED 2026-12-26, in stroke 1 (SEQ 944): that was my probe, not the engine.** Through `measureText`, the road the
+stroke built, `{name}` is found before a display with no cure at all: the two stops written for it were taken out and
+fixture measureT's MS-4 read the same (26 characters, no warning). The probe called `typeset` by hand from a driver
+whose search list put the forms first; what differed there was not chased. Read the summary's second bullet with this.
+
 **`lineHeight=`, its seat.** A style's `lineHeight=26` already arrives on the field as an attribute after `mergeStyles`
 (measured: 26 on prose, 36 on the title). So: `drawText` climbs for it as it does for font, puts it in the request,
 and `drawSpans` uses it in place of the font's own line height. No form in the tree names it, so no row moves.

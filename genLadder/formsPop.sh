@@ -2482,6 +2482,38 @@ _ofeq "stampPathT exit / sentinel / shown to test.pdf twice, never to output.pdf
 _ofeq "stampPathT SP-1 the path handed to the floor, each show: 86 points from the lower left, filled and stroked" "$(grep -h '^=== displayPath stamp ' "$T/sp.o" | sed 's/^=== displayPath stamp //; s/ ===$//' | tr '\n' '|')" "points 86 fill yes stroke yes first 401,849 last 448.76,849|points 86 fill yes stroke yes first 401,849 last 448.76,849|"
 _ofeq "stampPathT SP-1 on the kraft window: a left bite (4,406), the edge beside it (4,370), a top bite (200,52), the top right run (370,56)" "$(_spc 1 4)" "kraft ivory kraft ivory"
 _ofeq "stampPathT SP-2 on a green window the bites show the green: the same four points" "$(_spc 5 8)" "green ivory green ivory"
+#  ⚑ measureT -- POUR LINES STROKE 1, THE MEASURE AND lineHeight= (Tony's rulings of 2026-12-26 16:18 and 16:34; Clay's GO 1 of 16:36; branch
+#  pour-measure). measureText (utilities) asks the floor for the height a field's text needs at its width: nothing painted, no display, the
+#  lines counted by the loop that draws them, the answer written back into the request. lineHeight= (points, baseline to baseline) comes from the
+#  field or a style; with it written a taller run does not move its line.
+#  THE PROOF, at three widths: the sheet is laid out and measured before any display exists, then written exactly that high and drawn (every
+#  character, as many lines as measured), then one point less (the last line is cut). Baselines are read from the PDF as the last ink row of an H.
+#  H7 (run 2026-12-26 on the committed fixture, each change alone, then put back): see the commit; the reds are named there.
+echo ""
+echo "-- the measure and lineHeight (measureT)."
+_msF=$(ip measureT)
+perl -e 'alarm 30; exec @ARGV' "$B" "$_msF" > "$T/ms.o" 2> "$T/ms.e"; _msx=$?
+#  _mss <step> <what>: the floor's line between "MS STEP <step> <what>" and the next mark, cut down to its numbers
+_mss () { awk -v a="$1" -v b="$2" '$1 == "MS" && $2 == "STEP" { on = ($3 == a && $4 == b); next } on && $1 == "===" && ($2 == "measureSpans" || $2 == "drawSpans")' "$T/ms.o" | sed -n "${3:-1}p" |
+    sed 's/^=== measureSpans [A-Za-z]* width [0-9]* \(lines [0-9]*\) characters \([0-9]* of [0-9]*\) \(needs [0-9]*\) ===$/\1 \3 characters \2/; s/^=== drawSpans .* \(lines [0-9]* drawn [0-9]* of [0-9]*\) next \([a-z]*\) .*/\1 next \2/'; }
+_msn () { echo "$1" | sed 's/^lines \([0-9]*\) .*/\1/'; }
+#  _msb <band>: the distances between the last ink rows of the H that starts each line, in the band of pixels after "MS BAND <band>"
+_msb () { awk -v band="$1" '
+    $1 == "MS" && $2 == "BAND" { on = ($3 == band); next }
+    on && $1 == "===" && $2 == "pixelAt" { split($4, c, /[(,)]/); y = c[3] + 0; if ($6 " " $7 " " $8 " " $9 != "r255 g255 b255 a255") ink[y] = 1; if (y > my) my = y }
+    END { out = ""; for (y = 0; y <= my + 1; y++) { if (ink[y]) last = y; else if (y > 0 && ink[y - 1]) { if (had) out = out (out == "" ? "" : " ") (last - prev); prev = last; had = 1 } } print out }' "$T/ms.o"; }
+_ofeq "measureT exit (it refuses on purpose, once) / sentinel / refusals" "$_msx $(grep -c '^MEASURET SENTINEL' "$T/ms.e") $(grep -c 'REFUS' "$T/ms.e")" "4 1 1"
+_ofeq "measureT MS-0 every measure ran before the top held a display (four sheets)" "$(grep -c '^MS top holds a display 0' "$T/ms.e")" "4"
+_ofeq "measureT MS-1 at 240 wide: measured / drawn in a sheet exactly that high / one point less" "$(_mss A measure) / $(_mss A exact) / $(_mss A less)" "lines 11 needs 246 characters 280 of 280 / lines 11 drawn 280 of 280 next end / lines 10 drawn 254 of 280 next space"
+_ofeq "measureT MS-2 at 400 wide" "$(_mss B measure) / $(_mss B exact) / $(_mss B less)" "lines 7 needs 167 characters 280 of 280 / lines 7 drawn 280 of 280 next end / lines 6 drawn 246 of 280 next space"
+_ofeq "measureT MS-3 at 578 wide, lineHeight=26 from a style" "$(_mss C measure) / $(_mss C exact) / $(_mss C less)" "lines 5 needs 158 characters 280 of 280 / lines 5 drawn 280 of 280 next end / lines 4 drawn 268 of 280 next space"
+_ofeq "measureT MS-1..3 measured lines = drawn lines, compared here, each width" "$(for _w in A B C; do [ -n "$(_mss $_w measure)" ] && [ "$(_msn "$(_mss $_w measure)")" = "$(_msn "$(_mss $_w exact)")" ] && printf 'same ' || printf 'differ '; done)" "same same same "
+_ofeq "measureT MS-3 lineHeight in the measure: five lines and the blank line between the two paragraphs are 5 x 26 more than one line of the same face needs (msName, 28)" "$(( $(_mss C measure | sed 's/.*needs \([0-9]*\) .*/\1/') - $(_mss I measure 1 | sed 's/.*needs \([0-9]*\) .*/\1/') ))" "130"
+_ofeq "measureT MS-4 an insert names a field of the form, before any display: measured with the inserted text (26; left as written it is 18) / drawn / no warning" "$(_mss I measure 2) / $(_mss I draw 2) / $(grep -c 'no field of that name' "$T/ms.e")" "lines 1 needs 28 characters 26 of 26 / lines 1 drawn 26 of 26 next end / 0"
+_ofeq "measureT MS-5 baselines from the PDF, lineHeight=26: every distance 26, the line holding a 30-point H not moved" "$(_msb set)" "26 26 26"
+_ofeq "measureT MS-5 no lineHeight: the font's own distance, and the line holding the taller run moved down, as before" "$(_msb own)" "20 30 20"
+_ofeq "measureT MS-5 lineHeight=tall is refused by name and the font's own distance is used" "$(grep -c '^REFUSED msZero -- its lineHeight is not a number of points above 0' "$T/ms.e") / $(_msb zero)" "1 / 20"
+
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
