@@ -1,0 +1,67 @@
+// From Groups run: incant IncantForms/WorkingOn/pourMeasureShow     (branch pour-measure, or trunk once it is bought)
+Start();
+include(unitTests);
+include(utilities);
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    readingFace family="Palatino" size=18;
+    termFace family="Palatino" size=18 bold;
+    noteFace family="Helvetica" size=11;
+    ;
+register(sTYLEs);
+define
+    openLines lineHeight=26;
+    term font:=termFace;
+    ;
+register(FORMs);
+define
+    measured window down x=40 y=40 width=650 height=560 margin=36 gap=10 fill:=white color:=black
+        wideNote="578 points wide, drawn at its measured height:" text height=20 font:=noteFace;
+        wide="Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.\n\nWe call the language {term: kant} for short. A program written in kant is an {term: incantation}." text height=400 font:=readingFace style:=openLines fill:=paleGray;
+        narrowNote="300 points wide, the same text, drawn at its measured height:" text height=20 font:=noteFace;
+        narrow="Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.\n\nWe call the language {term: kant} for short. A program written in kant is an {term: incantation}." text width=300 height=400 font:=readingFace style:=openLines fill:=paleGray;
+    ;
+register(PourMeasureShow);
+define
+    pmReq form frame look;
+    pmLaid;
+    pmWideNeeds = 0;
+    pmNarrowNeeds = 0;
+    pmEach newRoad code={
+        for members grup in argument;
+            pmName = string $*grup.taG$;
+            if pmName == "wide";
+                measureText(*grup);
+                pmWideNeeds = textNeeds;
+                cerr "wide: measured" textLines "lines, needs" textNeeds "points":;
+            if pmName == "narrow";
+                measureText(*grup);
+                pmNarrowNeeds = textNeeds;
+                cerr "narrow: measured" textLines "lines, needs" textNeeds "points":;
+        };
+    pmWrite newRoad code={
+        for members grup in argument;
+            pmName = string $*grup.taG$;
+            if pmName == "wide";    *grup.height = pmWideNeeds;
+            if pmName == "narrow";  *grup.height = pmNarrowNeeds;
+        };
+    pmGo newRoad code={
+        pmLaid := setFrame(pmReq);
+        pmEach(*pmLaid);
+        pmWrite(measured);
+        };
+    ;
+search PourMeasureShow FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+pmReq.form := measured;
+pmReq.frame = 0;
+pmReq.look = 0;
+pmGo();
+show(measured);
+stop();
+
+pourMeasureShow -- Clod's scratch driver for pour lines stroke 1 (2026-12-26). Two prose fields hold the same two paragraphs of
+What Is Incant?, with lineHeight=26 from a style and three {term: } runs. The sheet is laid out once, each field's text is
+measured at its width (measureText, before anything is drawn), the measured height is written on the field, and the sheet is
+shown. Each gray box is exactly as high as its text needs. The numbers are on stderr.
