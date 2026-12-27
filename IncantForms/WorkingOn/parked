@@ -62,6 +62,8 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 08:40, for Clay's restart; read this one first, then docs/wakeup.md, then Clod response).
+   SINCE THEN (09:25): stroke 1 bought (one-road-switch). The crashes were ONE fault, the old jit handed a new-road body, and the way back
+     cured it. GO 1 in incant++ is now stroke 2, unitTests onto the new road.
    THIS IS A KANT MORNING. GO 1 in incant++ is step 5, stroke 1, the switch and the way back; Tony starts it with "go". Read its report
      for one thing above all: are the crashing fixtures one fault or several? They are stroke 2.
    THE ROAD: steps 2 to 4 done; 5 begins today; 7b (the old jit retires by mapping, start from keep) before 8. The freeze holds.
@@ -101,6 +103,10 @@ RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-onl
      1. THE MEASURE (the recon's section 6, step 1, with its proof), and lineHeight= on a style: points, baseline to baseline.
      2. literal. (It also answers Topics/typesetting plan 9: no way existed to draw a text unread.)
      3. POUR LINES. Width is known first and the sheet fills from the top, so one pass should do; say so if it does not.
+        BEFORE IT IS ORDERED, a short read-only look: IS PRINT ITS FRONT DOOR (next entry), in composePage's place? At the least the
+        action takes a text in hand as well as a file.
+        THE TEST OF DONE (Tony, 2026-12-27 09:17: the user "does not need to know anything about how it is doing what it is doing to
+        take advantage"): the driver is the form, the words and show. A line in it about measuring means it is not finished.
    THE EXAM: /Users/anthony/Documents/Codex/2026-12-26/st/outputs/pour-lines (opening.txt, demo.txt, readingFields, readOpening).
      The ABT AI wrote both manuscripts from kant/references/pouring.md there. Copy the four into WorkingOn when stroke 1 opens. The
      drawing in article.pdf is Chati's own preview program, NOT kant: a picture of what is wanted, not a pin. Then narrow the
@@ -114,6 +120,20 @@ RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-onl
        (maxParas, seal 466), not a design: retire it when that code is next open.
      The list so far, NOT RULED, not ordered: space above and below; a hanging indent (the wiki's bullets need it); keep with
      what follows (when pages come). lineHeight is the first, in stroke 1.
+
+DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRINTING A FORM INTO EXISTENCE): printTO(aForm). Print into a
+   form; the form keeps the manuscript; the pour lines do the rest. Tony, 09:17: "if print can fire a {typeset action} we are getting
+   pretty close to what that working out will get us to." After the pour lines; its look comes before stroke 3 (above).
+   CLAY'S LEANS, none checked against the code but where it says so:
+     - printTO(0) ends the manuscript and refuses a bad name; show lays it out. The form keeps the TEXT, so a resize never runs the program.
+     - {name()} in a text: PRINT runs it, once, as the words go in; the typesetter sees the answer and never runs an action (lefty).
+       {name} without parentheses stays a lookup. Open: how print knows to read braces; today it passes them through. Only for a form?
+     - What an action RETURNS is data: a {prose:} inside it prints as written. What an action PRINTS is manuscript, pour lines obeyed.
+       Still open: a field printed by name (print *piece.description) whose text holds a pour line; it could be either.
+     - A text file printed into the form takes the same road, so composePage may not be needed: one thing to learn, print.
+     - printTO of a plain text field needs no pour line. A number's format: the item's own for now; the receiving field's say is open.
+   READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
+     and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 
 RULED (Tony, 2026-12-26 11:03, "yes" to Clay's lean; the census's one open question): THE OLD C++ JIT RETIRES BEFORE incant/grammar.
    WHY: jitter; and testing() compile only bodies built on the old grammar, so the grammar cannot go while the ladder stands.
