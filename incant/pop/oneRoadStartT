@@ -1,0 +1,25 @@
+Start();
+registry(OneRoadStartT);
+define
+    orsSrc at1=1;
+    orsSrc
+        m1=11;
+        m2=12;
+    orsN = 0;
+    orsBody code={
+        orsN = 0;
+        for orsX in orsSrc; members
+            orsN = orsN + 1;
+        cerr "ORS ran" orsN:;
+        };
+    ;
+search OneRoadStartT;
+oneRoad = 1;
+orsBody();
+cerr "ORS switch" oneRoad:;
+cerr "ONEROADSTARTT SENTINEL":;
+stop();
+
+oneRoadStartT -- oneRoadT's other half (step 5, stroke 1): the switch is on and kantGrammar is NOT loaded (a Start-only
+file, as the bootstrap show is). The body is read on the old grammar, with no word said: its spelling,
+`for x in y; members`, builds there only. The second line shows the switch really was on.
