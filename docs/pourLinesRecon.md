@@ -60,6 +60,12 @@ to count every gap and rebuild it, and its grammar reads a tab as a space.
 - **The 48 paragraphs:** a literal field does not use the paragraph table, so the limit does not apply to it. Prose keeps it; the trial's longest prose member is 10.
 - **`{{prose:}`:** un-doubled where pour lines are read, not in the floor (ruling 3).
 
+**BUILT 2026-12-27, stroke 2 (SEQ 947, branch pour-literal), as leaned, and four things measured there:**
+- **The word.** `literal` was free: no field, command or grammar word of that spelling in setup, the two grammars, utilities or the forms file (the engine's flag is spelled `isLiteraL` in kant, a different name). It is a plain attribute, read on the field itself; a style's `literal` arrives merged, as `lineHeight=` does. It is not climbed for: a sheet that says literal does not make its members literal.
+- **Tabs.** A tab goes to Core Text's own stops, every 28 points from the text's left edge (read from the PDF: an H after one tab starts 28 points in). Nothing sets tab stops.
+- **A line end at the very end** ends its line and starts none; two leave one blank last line. A blank line, inner or last, is a line in the measure and in the draw.
+- **Without literal, typeset already keeps line ends and indents** (since the editing strokes), so the wiki's rehearsal example draws alike both ways. What literal adds is: braces are characters, runs of spaces inside a line stay, blank lines are counted as lines, nothing wraps, nothing is looked up, and the 48-paragraph limit is not used.
+
 ## 3. Pour lines
 
 **Who reads and splits.** `composePage(reading)`, in kant: it reads the file, has it cut at its pour lines, finds each
