@@ -7,6 +7,20 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-27 morning, seals 660 (stroke, bought: one-road-switch), 661 (stroke, bought: unittests-newroad) and 662 (SHUTDOWN). SEQ 945, 946. THE ROAD'S STEP 5 HAS BEGUN.
+    STROKE 1, THE SWITCH AND THE WAY BACK (660; d3aa8c14, full text 06cf94ad): pROPERTIEs' oneRoad, 0 as shipped. On, an action's body with no mark is read on kantGrammar once kantGrammar has joined
+        loadedFiles; a body that does not build refuses by name, no fallback; a body already built stays where it was built; a rule's action is never switched (step 7); kantJit still compiles marked bodies only.
+        THE WAY BACK: the mark oldRoad; and a body the old C++ jit takes, told when it is built by the emit walk running (testing(), a callee it inlines) or by jitter; being on. Seat: processCode, beside the newRoad mark's reader.
+        Rows: incant/pop/oneRoadT and oneRoadStartT, eight. A switched body met LATER by the old jit is named NOT JITTABLE (or a degrade line as a callee) and runs interpreted, right answers: no crash, nothing owed.
+    STROKE 2, unitTests ONTO THE NEW ROAD (661; 40398d1c, full text d75d9d30): printDefinition, tsfCount and tsfLine are marked newRoad BY HAND (a say is not there where unitTests loads before utilities)
+        and their four loops are `for members x in y;` / `for attributes x in y;`. Switch off, no row moved. Row: baselineTests with the witness (17 14 14).
+    MEASURED WITH THE SWITCH ON (docs/oneRoadRecon.md, sections 6 and 7; scratch): pop 244 rows move, formsPop 66, the ladder 2 (JPl). THE CENSUS'S CRASHES WERE ONE FAULT, the old jit handed a new-road
+        body, and the way back removed it; shortCircT's 69 rows were the old jit too. By cause: pushed text handed to StatemenT() 96 rows (step 6 met early); a trailing members / attributes in FIXTURE bodies 75
+        (30 bodies); the other refusals in fixture bodies 53; answers differently or not placed 83, in 43 fixtures (not read). One crash in a control only: warmupT WU-4's kantGrammar without its warm-up.
+    NEXT, parked for its order (Clay, 10:00; IncantForms/WorkingOn/parked): stroke 3, two parts: a read-only placing of the 43 fixtures, then the trailing members in fixture bodies (respell and mark; a
+        fixture whose question is the old spelling takes oldRoad instead).
+    Left as found, Tony's: IncantForms/Windows/tree's two trailing-members loops (110, 127).
+    Numbers: pop 4768 green and 59 red; canary 525; the rest as at 659.
 2026-12-26 morning, seals 656 (stroke, bought: current-field) and 657 (SHUTDOWN). SEQ 941, 942.
     THE CURRENT FIELD IS BOUGHT (656; 4fe9a9f0, full text 8ed06448): a .part write to a part the current field lacks names the part and the field (refuseNoPart; shared, so the old road says it too).
         Rows: incant/pop/currentFieldT, four. Plain rule: docs/kantPatterns.md, 21. pop 4759 green and 59 red.

@@ -61,7 +61,19 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 08:40, for Clay's restart; read this one first, then docs/wakeup.md, then Clod response).
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 10:00, at the morning shutdown; read this one first).
+   THE MORNING: one-road-switch bought (660). unittests-newroad built and read by Clay, who leans buy; it waits on Tony's word. No library body the
+     fleets reach refuses with the switch on. Rows that still move, switch on: pop 244, formsPop 66, the ladder 2 (docs/oneRoadRecon.md 7).
+     The crashes and shortCircT were the old jit; the hole does not crash. All three are closed.
+   NEXT KANT MORNING, PARKED FOR ITS ORDER: STEP 5, STROKE 3, two parts.
+     (1) READ-ONLY, FIRST: the 43 fixtures (80 + 3 rows) that answer differently or are not placed. Place each: a new-road defect, a
+         difference already ruled, or a row that asks about the old road. A defect is named, not cured. It is the one line nobody has read.
+     (2) A try-and-buy: the trailing members in fixture bodies (75 rows, 19 fixtures, 30 bodies): respell and mark, as unitTests was. A fixture
+         whose QUESTION is the old spelling takes oldRoad instead and is not respelled.
+     Not in it: the pushed text (96 rows; step 6), the other refusing bodies.
+   NEXT FORMS SESSION: pour lines stroke 2, literal (its rulings are given; docs/pourLinesRecon.md section 2). Unchanged by the print talk.
+
+CLAY'S HANDOFF (Clay, 2026-12-27 08:40; read and done).
    SINCE THEN (09:25): stroke 1 bought (one-road-switch). The crashes were ONE fault, the old jit handed a new-road body, and the way back
      cured it. GO 1 in incant++ is now stroke 2, unitTests onto the new road.
    THIS IS A KANT MORNING. GO 1 in incant++ is step 5, stroke 1, the switch and the way back; Tony starts it with "go". Read its report
@@ -132,6 +144,14 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
        Still open: a field printed by name (print *piece.description) whose text holds a pour line; it could be either.
      - A text file printed into the form takes the same road, so composePage may not be needed: one thing to learn, print.
      - printTO of a plain text field needs no pour line. A number's format: the item's own for now; the receiving field's say is open.
+   TONY'S SPELLING, later the same morning (theBar, Haps, 2026-12-27, PRINTING AND TYPSETTING COMBINED; an idea, not ruled):
+       print typeset(manuscript);   the styled manuscript, to a form or a pdf          print manuscript;   the plain text, as today
+       printTO(target);             says where, and the target decides what shape it wants
+     He asks: "What does typeset return that print knows how to handle?" CLAY'S LEAN: A FORM, its pour lines read and its members made, NOT YET
+     LAID OUT, because only the target knows the width. It is a field, so print has something it can hand on: a form as target takes it in as
+     members, a pdf makes a page of it, stdout prints its words. This answers "how does print know to read braces": it does not, typeset
+     does, because it was asked to. So a computed text printed without typeset( ) is data, as written.
+     To look at with it: typeset is already an action in utilities with a job of its own; can it be this one, or is a second name wanted?
    READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
      and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 

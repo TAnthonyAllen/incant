@@ -3387,6 +3387,7 @@ steps, their order and the full text are in `IncantForms/WorkingOn/parked`, "THE
 `incant/grammar` retires. Until Tony says otherwise:
 - **Step 7b (Tony, ruled 2026-12-26 11:03): the old C++ jit retires BEFORE `incant/grammar`, by mapping,** row by row, the
   map starting from keep; during step 5 a body handed to the old jit stays on the old road. Step 8 (`incant/grammar` retires) follows it.
+- **Step 5's switch (seal 660, 2026-12-27): pROPERTIEs' `oneRoad`, 0 as shipped.** On, an unmarked action body is read on kantGrammar once kantGrammar is loaded and refuses by name if it does not build; the mark `oldRoad`, and a body the old jit takes, keep the old grammar. The measurements are `docs/oneRoadRecon.md` sections 6 and 7.
 - **No new cure on the old road.** A fix lands on the new road; the old road is left as it reads, unless it crashes a row
   the fleet needs. **No new old-road twin rows.**
 - **Old-jit fixits retire by mapping only**, no cures.
