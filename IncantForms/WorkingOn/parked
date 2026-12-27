@@ -61,7 +61,17 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-26 11:05; read this one first). THE MORNING: current-field bought (656); the one-road
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 08:40, for Clay's restart; read this one first, then docs/wakeup.md, then Clod response).
+   THIS IS A KANT MORNING. GO 1 in incant++ is step 5, stroke 1, the switch and the way back; Tony starts it with "go". Read its report
+     for one thing above all: are the crashing fixtures one fault or several? They are stroke 2.
+   THE ROAD: steps 2 to 4 done; 5 begins today; 7b (the old jit retires by mapping, start from keep) before 8. The freeze holds.
+   YESTERDAY AFTERNOON (forms): POUR LINES ruled, and stroke 1 bought (658, the measure and lineHeight=). NEXT FORMS SESSION: stroke 2,
+     literal; its rulings are given and docs/pourLinesRecon.md section 2 is the order's text. Then stroke 3; the exam is the wiki page.
+   RULED, NOT BUILT, NO ORDER: takes="left? right" and a bare = refuses (12-26); new as an expression (12-24). They wait on step 5.
+   WITH CHATI: the wiki page (opening.txt in her pour-lines folder is the text to edit); What Is a Form? as the next manuscript, if Tony
+     likes; and she is asked to end a write-up with "Tony, open this:" and the full path.
+
+CLAY'S HANDOFF (Clay, 2026-12-26 11:05; read and done). THE MORNING: current-field bought (656); the one-road
    census read (docs/oneRoadRecon.md, eff7d61c): 1,758 of 1,868 unmarked bodies build on kantGrammar, 54 of the library's 58;
    used, about 485 pop rows move, from three causes (the old jit, ten crashing fixtures, text pushed to the old rules).
    RULED today: the old jit retires BEFORE incant/grammar (next entry); an operator's takes line says its left may be missing,
@@ -87,7 +97,7 @@ RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-onl
      - Forms that do not use this are unchanged. pour:=aRegistry keeps its meaning; composePage is only a suggested name.
      - RULED after Clod's look (Tony, 16:34; docs/pourLinesRecon.md): with lineHeight written a taller run does not move its line;
        literal's seat is the drawing floor, reading line ends only; {{prose:} is un-doubled only where a manuscript is read.
-   THREE STROKES, each its own buy (stroke 1 is GO 1 of 16:36, in incant++):
+   THREE STROKES, each its own buy (stroke 1 is BOUGHT, seal 658; 2 is next):
      1. THE MEASURE (the recon's section 6, step 1, with its proof), and lineHeight= on a style: points, baseline to baseline.
      2. literal. (It also answers Topics/typesetting plan 9: no way existed to draw a text unread.)
      3. POUR LINES. Width is known first and the sheet fills from the top, so one pass should do; say so if it does not.
@@ -99,6 +109,9 @@ RULED (Tony, 2026-12-26 16:18, "Lets do it"), PARKED FOR ITS ORDER (its read-onl
    NOT NOW: pages, links, pictures. To try once stroke 3 is in: {rehearsal} where the wiki has its picture, the real form in the text.
    STYLE WILL GROW (Tony, 16:18: "we will have to add stuff to style to deal with stuff a fussy typesetter (is there any other
      kind) will want to do"). Clay's lean: one word at a time, when a manuscript needs it, each with a row; none ahead of need.
+     DOCKETED (Chati, 12-26; Tony passed it on), not ruled, not built: paragraphGap= on a style, the space between paragraphs apart
+       from lineHeight, once we have lived with stroke 1. And the 48 paragraphs a field are a plain fixed array in drawSpans
+       (maxParas, seal 466), not a design: retire it when that code is next open.
      The list so far, NOT RULED, not ordered: space above and below; a hanging indent (the wiki's bullets need it); keep with
      what follows (when pages come). lineHeight is the first, in stroke 1.
 
@@ -115,7 +128,7 @@ RULED (Tony, 2026-12-26 11:03, "yes" to Clay's lean; the census's one open quest
      - THE COST, accepted: from 7b until kantJit is on by default, kant runs interpreted (kantJit ships 0 today).
      - lastREF 4c still waits until both have retired.
 
-PARKED FOR ITS ORDER, the next kant morning's first (Clay, 2026-12-26; Clod's order of attack, census section 5): STEP 5, STROKE 1,
+MOVED TO GO ORDERS (incant++) 2026-12-27 08:40 as GO 1 (Clay, 2026-12-26; Clod's order of attack, census section 5): STEP 5, STROKE 1,
    THE SWITCH AND THE WAY BACK. A pROPERTIEs word, off as shipped. On: an unmarked body is read on kantGrammar once kantGrammar
    is loaded; a body marked oldRoad stays, and so does a body handed to the old jit; a body that does not build refuses by name,
    no fallback. Rows: off moves nothing; one fixture for on, off and the mark. A try-and-buy.
