@@ -176,16 +176,7 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
          printTO today; cerr and cout never follow, as today. The putting back sits in the call, where lastREF is put back (seal lastref-putback).
        printTO stays until its last user is respelled (kantJitter, the parser, the tutorial, some twenty fixtures), then retires.
        WHY: two faults on record come of the switch left on, a warning swallowed into generated code and an early return (designDocs 244; below).
-   PARKED FOR ITS ORDER, after literal is bought: THE LOOK BEFORE STROKE 3 (read-only; no build). What do the four lines cost, and do they fit?
-     (1) typeset(manuscript): the name is taken in utilities by the pre-pass. Can one action do both by what it is handed, or is a second name
-         wanted? Who calls it today, by count.
-     (2) print handed a form: what does it do today, and where would it learn to fire one? Does show do all of it already? On the new road only?
-         A form among other items (print "a" typeset(m) "b";): what should that be? A lean, not a build.
-     (3) The first pour line names the sheet; every later one adds a member; a form with no text after it arrives furnished. Does the recon's
-         section 3 hold with that, and what if the first pour line is a text field and not a form?
-     (4) The manuscript is a text in hand or a File= field. Leading spaces: do they arrive whole from a text built in kant? Run it.
-     (5) into= on a form: where show decides today, what a named PDF costs, and what windows = 0 does to a form whose into names a window.
-     Then stroke 3 again: its size, and whether composePage is still wanted at all.
+   THE LOOK BEFORE STROKE 3 (read-only) moved to Go orders (incant++) 2026-12-27 15:50 as GO 1.
    READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
      and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 
