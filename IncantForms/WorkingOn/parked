@@ -162,6 +162,30 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
      THE REST IS LATER, none ruled: {twoColumns:} as a form entered and left, text flowing on through several fields, text round a picture,
        the printed face of a live form, who owns an embedded form's state at a resize. docs/typesetGrowsFormRecon.md is the November look.
      A chapter title for the design book, Tony's words: "typesetting in a bottle labeled Print" (chapter 2, when it is next rewritten).
+   RULED (Tony, 2026-12-27 15:26, "yes"; not built; over what is above where they differ). FOUR LINES:
+       the manuscript names its paper; the paper says where it goes; typeset builds it and hands it over; print fires it and returns nothing.
+     HIS WORDS: typeset takes "the first pour line"; "print has to run typeset at run time, like any print statement"; "where things go is the
+     target's business. However, I do not like printTO ... where it go should be determined by the form field, maybe as an into attribute?"
+     into= ON A FORM goes with stroke 3 and its look. Not written, all is as today: a form written window opens in a window, else its PDF
+       (Tony, 2026-11-22), and windows = 0; sends all to PDF. into="article.pdf" names the file. No form on file changes. The word reads free.
+     DOCKETED behind step 5 of the road, a gap filler, new road only: into ON AN ACTION AND ON A PRINT, "and completely take over the job done
+       by printTO" (Tony, 15:23). On an action (15:25): "a good way to keep printTO functionality while constraining its worse tendencies in
+       that user no longer has to worry about turning it off".
+         writeCode into:=codeBuffer code={ ... };     its prints go there; the redirect ends when the action ends, however it ends.
+       CLAY'S LEANS: the nearest into wins (a print's own, then its action's, then the caller's); an action it calls follows along, as under
+         printTO today; cerr and cout never follow, as today. The putting back sits in the call, where lastREF is put back (seal lastref-putback).
+       printTO stays until its last user is respelled (kantJitter, the parser, the tutorial, some twenty fixtures), then retires.
+       WHY: two faults on record come of the switch left on, a warning swallowed into generated code and an early return (designDocs 244; below).
+   PARKED FOR ITS ORDER, after literal is bought: THE LOOK BEFORE STROKE 3 (read-only; no build). What do the four lines cost, and do they fit?
+     (1) typeset(manuscript): the name is taken in utilities by the pre-pass. Can one action do both by what it is handed, or is a second name
+         wanted? Who calls it today, by count.
+     (2) print handed a form: what does it do today, and where would it learn to fire one? Does show do all of it already? On the new road only?
+         A form among other items (print "a" typeset(m) "b";): what should that be? A lean, not a build.
+     (3) The first pour line names the sheet; every later one adds a member; a form with no text after it arrives furnished. Does the recon's
+         section 3 hold with that, and what if the first pour line is a text field and not a form?
+     (4) The manuscript is a text in hand or a File= field. Leading spaces: do they arrive whole from a text built in kant? Run it.
+     (5) into= on a form: where show decides today, what a named PDF costs, and what windows = 0 does to a form whose into names a window.
+     Then stroke 3 again: its size, and whether composePage is still wanted at all.
    READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
      and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 

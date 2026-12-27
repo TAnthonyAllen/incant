@@ -2156,7 +2156,7 @@ define
                         tyOpen = 0;
                     tyUnit := *tyBack.nexT;
         };
-    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount;
+    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount literal;
     // measureMode drawText hands the floor measureAt as the request's measure: 0 draws, a width in points measures and paints nothing
     measureAt = 0;
     textNeeds = 0;
@@ -2282,6 +2282,11 @@ define
             dtTopText = *dtSrc.isPointeR;
             if dtHeld == 1;     dtHas = 0;
             if dtTopText == 1;  dtHas = 0;
+            // literalUnread literal on the field: typeset is skipped and the floor draws the text as written, cut at line ends only (pour lines stroke 2; Tony, 2026-12-26 16:34). The field's own word, or its style's, merged; it is not climbed for
+            textReq.literal = 0;
+            if *dtSelf["literal"];
+                textReq.literal = 1;
+                dtHas = 0;
             if dtHas != 0;
                 typeset(*dtSrc);
                 textReq.spans := tsOut;

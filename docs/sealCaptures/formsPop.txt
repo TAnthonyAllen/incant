@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2460688 bytes  Dec 26 16:39
+  bin   2461152 bytes  Dec 27 15:28
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -918,5 +918,20 @@
   ok    measureT MS-5 baselines from the PDF, lineHeight=26: every distance 26, the line holding a 30-point H not moved = [26 26 26]
   ok    measureT MS-5 no lineHeight: the font's own distance, and the line holding the taller run moved down, as before = [20 30 20]
   ok    measureT MS-5 lineHeight=tall is refused by name and the font's own distance is used = [1 / 20]
+
+-- literal: a text drawn as written (literalT).
+  ok    literalT exit / sentinel / refusals (nothing refuses: braces in a literal text are characters) = [0 1 0]
+  ok    literalT LT-1 nine lines drawn as nine, every character, typeset not asked (no word about ltA on stderr) = [lines 9 drawn 52 of 52 next end literal / 0]
+  ok    literalT LT-2 indent: H alone starts at column 0 (4); after four spaces it starts four characters in (30) and ends where the fifth character of 'H   H' ends (36) = [1:4-9 2:30-36 3:4-36]
+  ok    literalT LT-3 braces are characters: '{n} {t: x} {{' is 13 wide (ends 88), '{prose:}' 8 (56), '{{prose:}' 9 (62), nothing un-doubled or looked up = [4:4-88 5:4-56 6:4-62]
+  ok    literalT LT-4 a blank line is a line with no ink; a tab, as read, takes the H to 28 points in (Core Text's own stop); the last line is back at column 0 = [7:blank 8:32-37 9:4-9]
+  ok    literalT LT-5 the cut: a line wider than its 120-point frame is not wrapped (3 lines) and is warned by field and line, exit 0 = [lines 3 drawn 40 of 40 next end literal / 1]
+  ok    literalT LT-5 by pixel, the wide line's rows from 100 to 300: its last ink column / ink in the frame's last 8 columns (more than 0) / ink past the frame = [119 some 0]
+  ok    literalT LT-6 the same text with no literal is read by typeset as before: three warnings, 7 lines, 32 characters / literal from a style: drawn literal = [3 lines 7 drawn 32 of 32 next end paragraphs 2 of 2 runs 2 / lines 2 drawn 9 of 9 next end literal]
+  ok    literalT LT-7 line ends, measured: 'a b' is 2 lines; a line end at the very end adds none (2, the same height); two add one blank line (3); a blank line inside is a line (3) = [lines 2 needs 35/lines 2 needs 35/lines 3 needs 49/lines 3 needs 49/]
+  ok    literalT LT-7 the draw counts the same lines as the measure, each of the four = [same same same same ]
+  ok    literalT LT-8 lineHeight=14: measured before any display / drawn in a sheet exactly that high / one point less cuts the last line = [lines 6 needs 91 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal]
+  ok    literalT LT-9 the font's own line height: the same three = [lines 6 needs 85 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal]
+  ok    literalT LT-8, LT-9 every measure ran before the top held a display (three sheets) = [3]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 806 green, see above
+FORMS POP FAILED -- 819 green, see above
