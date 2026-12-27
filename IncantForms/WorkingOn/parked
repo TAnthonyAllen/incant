@@ -61,7 +61,15 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 10:00, at the morning shutdown; read this one first).
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 16:00, at the afternoon shutdown; read this one first, then docs/wakeup.md).
+   THE AFTERNOON (forms): literal bought (663); Tony's four lines (15:26) and his eight rulings (15:58) make print typeset(manuscript); the
+     whole driver; the look is docs/pourLinesRecon.md section 6. All of it is under printTO(aForm), below.
+   NEXT FORMS SESSION: pour lines stroke 3a. Its text is below, PARKED FOR ITS ORDER.
+   NEXT KANT MORNING: step 5, stroke 3 (the text is in the 10:00 handoff, next). The 43 unread fixtures come first.
+   WITH CHATI: ask three fresh ABT AIs, told nothing, what they expect `print aForm;` to do. If they say "shows the form", ruling 2 wants
+     another look before 3b is ordered.
+
+CLAY'S HANDOFF (Clay, 2026-12-27 10:00, at the morning shutdown; its NEXT KANT MORNING still stands).
    THE MORNING: one-road-switch bought (660). unittests-newroad built and read by Clay, who leans buy; it waits on Tony's word. No library body the
      fleets reach refuses with the switch on. Rows that still move, switch on: pop 244, formsPop 66, the ladder 2 (docs/oneRoadRecon.md 7).
      The crashes and shortCircT were the old jit; the hole does not crash. All three are closed.
@@ -176,7 +184,30 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
          printTO today; cerr and cout never follow, as today. The putting back sits in the call, where lastREF is put back (seal lastref-putback).
        printTO stays until its last user is respelled (kantJitter, the parser, the tutorial, some twenty fixtures), then retires.
        WHY: two faults on record come of the switch left on, a warning swallowed into generated code and an early return (designDocs 244; below).
-   THE LOOK BEFORE STROKE 3 (read-only) moved to Go orders (incant++) 2026-12-27 15:50 as GO 1.
+   THE LOOK BEFORE STROKE 3 is done (SEQ 948; docs/pourLinesRecon.md section 6).
+   RULED (Tony, 2026-12-27 15:58, "yes to all"; Clod's eight, his leans and Clay's; not built):
+     1. The pre-pass is renamed and typeset becomes the manuscript's action.
+     2. print fires only a form typeset handed over; any other form printed still prints its name.
+     3. That seat is printWalk, which the old road's print reaches too: a new feature in shared code, not an old-road cure.
+     4. A typeset form among other print items is refused by name. (Clay: a bare line end after it, print typeset(m):; is not an item.)
+     5. A first pour line that is not a form, or text before any pour line, is refused by line. No default paper.
+     6. Text after a pour line that names a form with members is refused by line.
+     7. into= names a file, read where path= is; path= stays; window stays the word for a window.
+     8. Stroke 3 is cut in two: 3a with show(typeset(m)), then 3b for print and into=.
+   PARKED FOR ITS ORDER, the next forms session's first: POUR LINES STROKE 3a, typeset(manuscript), a try-and-buy; the recon's section 6 is the
+     text: the cut, the sheet from the first pour line, the members, the measure in layout, the refusals by manuscript line, overflow said,
+     the pre-pass renamed. About 40 C++, 110 kant, 12 rows. No standing row moves.
+     THE EXAM: the wiki page. Its manuscript opens with {paper:} now (opening.txt and demo.txt have no such line: add it to the copies in
+       WorkingOn, tell Chati). Then narrow the paper: prose wraps and what is below moves down. The same name twice makes two members.
+     THE TEST OF DONE: the driver is the definitions, the manuscript and show(typeset(manuscript)); not a line in it about measuring.
+     3b (print fires it, into=) is not in it.
+   THE ABT AI ON into (Chati, theBar, 2026-12-27, INTO, THREE UNINFORMED OPINIONS): three fresh sittings, told no rules, 24 answers of 24 alike,
+     and alike with the leans above: the nearest wins, a called action follows, the caller's comes back. (One model three times, as Chati
+     says.) For the docketed into on actions and prints it adds two things, neither ruled:
+       - THE ORDER WHOLE: the print statement's, then the form's own, then the action's, then its callers', nearest first.
+       - A print's into directs what it PRINTS, not what its operands do on the way: f() in the line prints hello to the action's paper, and
+         the 42 it returns goes where the print says. So the print's into is taken up after its items are worked out, not before.
+     The same order may answer design book chapter 2's open question, how the field's, the target's and this printing's styles get along.
    READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
      and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 

@@ -62,6 +62,17 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-27 afternoon, seals 663 (stroke, bought: pour-literal) and 664 (SHUTDOWN). SEQ 947 (stroke 2), 948 (the look). Clay's GO 1 of 15:20 and GO 1 of 15:50.
+   STROKE 2 IS BOUGHT (663). literal on a field (its own word, or its style's, merged; not inherited from an enclosing field): drawText skips typeset and the floor
+   (drawSpans, request slot literal = 1) cuts the text at line ends only. Indents, runs of spaces, tabs and braces stay; nothing is looked up, nothing refuses. A line never
+   wraps: too wide, it is cut at the frame and warned by field and line, exit 0. The 48 paragraphs do not apply. measureText counts the same lines. A line end at the very
+   end starts no line; blank lines are lines. Tabs, as read: Core Text's stops, every 28 points. Fixture incant/pop/literalT, thirteen formsPop rows (806 -> 819 green).
+   Driver to look at: IncantForms/WorkingOn/pourLiteralShow. FOUND: without literal, typeset already keeps line ends and indents; literal's difference is braces, inner
+   runs of spaces, blank lines as lines, no wrap, no lookup.
+   THE LOOK BEFORE STROKE 3 (docs/pourLinesRecon.md section 6): Tony's four lines of 15:26 fit. RULED (Tony, 15:58, "yes to all"; the eight are in parked): the pre-pass is
+   renamed and typeset becomes the manuscript's action; print fires only a form typeset handed over (today a form printed prints its name, both roads); the seat is
+   printWalk; into= names a file where path= is read; stroke 3 is two: 3a typeset(manuscript) shown with show, 3b print and into=. composePage is not wanted.
+   NEXT, parked for its order: stroke 3a. NOT DONE, not ordered: editing a literal field; tab stops.
 2026-12-26 afternoon, seals 658 (stroke, bought: pour-measure) and 659 (SHUTDOWN). SEQ 943 (the look), 944 (stroke 1). Clay's GO 1 of 16:22 and GO 1 of 16:36.
    POUR LINES is ruled (Tony, 16:18; IncantForms/WorkingOn/parked): a plain text file builds its form, {prose:} alone on a line. Three strokes: the measure with lineHeight=, literal, pour lines.
    STROKE 1 IS BOUGHT (658). measureText(field) (incant/utilities) leaves textNeeds and textLines: the height the field's text needs at its width, nothing painted, no display,
