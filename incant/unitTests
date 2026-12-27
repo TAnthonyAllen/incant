@@ -188,17 +188,17 @@ define
         examine the value of argument by putting a break in opDebug() while
         debugging. incant does not have a debugger like xcode ... yet.
     ***************************************************************************/
-    printDefinition code={
+    printDefinition newRoad code={
         if datA != 0;  print ~$taG "=" argument$;
         else    print ~$taG$;
         if hasAttributeS;
-            for grup in argument; attributes
+            for attributes grup in argument;
                 if datA != 0;
                     print $_taG "=" grup$;
                 else    print $_taG$;
         if hasMemberS;
             print :;
-            for grup in argument; members
+            for members grup in argument;
                 print +;
                 printDefinition(*grup);
                 print ,-;
@@ -281,9 +281,9 @@ define
     ***************************************************************************/
     tsfNone;
     tsfAll;
-    tsfCount code={
+    tsfCount newRoad code={
         if argument.listLengtH;
-            for grup in argument; members
+            for members grup in argument;
                 ++tsfAll;
                 tsfFull = 0;
                 if *grup["x"];
@@ -295,7 +295,7 @@ define
                     ++tsfNone;
                 tsfCount(*grup);
         };
-    tsfLine code={
+    tsfLine newRoad code={
         :argument x y width height;
         if argument["x"];       tx = string $"x=" x;
         else                    tx = "x=-";
@@ -308,7 +308,7 @@ define
         print ~taG tx ty tw th:;
         if argument.listLengtH;
             print +;
-            for grup in argument; members
+            for members grup in argument;
                 tsfLine(*grup);
             print $-;
         };
