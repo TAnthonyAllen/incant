@@ -163,3 +163,50 @@ kantGrammar WITHOUT its warm-up call, ends exit 139 with the switch on. Not look
   redefineCodeT 12, attrEmptiedT 10, unknownNameT, redefineLocalsT, defineBodyT, collectStmtT: "a rule called with no
   argument"); and the roads' own differences (dotChainT's `a.*b`, refuseLastT's three old-road refusals, callTruthT,
   ruleResultT, ifElseShapeT, loopAccessorT, valueTargetT, sayRoadT, the kind tables).
+
+## (7) Stroke 2 measured: unitTests onto the new road (2026-12-27, branch unittests-newroad; Clay's GO 1 of 09:25)
+
+**How the three bodies get there with the switch off: the mark, by hand** (`printDefinition newRoad code={`, tsfCount, tsfLine),
+not a say and not a both-roads spelling. A say (kgSayRoad) is not there yet where unitTests loads before utilities; a
+both-roads spelling would be a plain `for` with a test inside, less plain than what is there. The mark is read at the first
+call, so load order is no matter. **Measured cost, switch off: no row moves** in pop, the ladder or formsPop (the five pop
+files that include unitTests with neither utilities nor kantGrammar never call the three; no jit row moved).
+
+**Switch on, the fleets once and the 577-file sweep again:**
+
+| | stroke 1 | stroke 2 |
+|---|---|---|
+| pop rows that move | 271 | **244** |
+| formsPop | 113 | **66** |
+| the ladder | 2 | 2 |
+
+Of the 21 fixtures that refused on the library alone, **20 are back**; replaceFlagT still moves (it answers differently).
+No library body refuses now. No new crash (the same two exits, 134 and 139, on and off).
+
+**The rows that still move, by cause** (a fixture is placed by what its own stderr says in the sweep; counts are rows):
+
+| cause | pop rows (fixtures) | formsPop rows (fixtures) |
+|---|---|---|
+| pushed text handed to `StatemenT()`: "a rule called with no argument" (step 6 met early) | 82 (10): defineKeepT 22, defineNotEndedT 18, redefineCodeT 12, attrEmptiedT 10, unknownNameT 5, defineBodyT 5, heldFieldEndT 3, upToSetT 3, redefineLocalsT 3, attrEmptiedKT 1 | 14 (1): refusalsT |
+| a fixture body refuses: a trailing members / attributes on a for (30 bodies) | 26 (8): noRoomT 8, forMembersT 6, and six with 2 | 49 (11): pourMembersT 10, rowRecordT 7, climbT 7, clickKeysT, layOrderT, mergeNoListT, pourEmptyT, pourDeriveT 4 each, envT 2, noRoomT 2, pourT 1 |
+| a fixture body refuses: a keyword inside an expression (11 bodies) | 20 (6): kindLiftT 9, kindJ1T 5, ctlStampT 2, iterT1m 2, iterT1, iterT3 | |
+| a fixture body refuses: the left of an assignment is an instruct (9) | 15 (3): valueTargetT 8, opEqFoldT 5, refuseScopeT 2 | |
+| a fixture body refuses: a list of adjacent operands (6) | 6 (2): exprPinT 4, postfixT 2; and the ladder's 2 (JPl) | |
+| a fixture body refuses: an operator given one operand (7) | 6 (3): takesTwoT 3, compileFloorT 2, percentT 1 | |
+| a fixture body refuses: If handed up nothing (4); others, one each (6) | 6 (4): queryT 3, chainTruthT, emptyCallT, unaryNoTargetT | |
+| builds and answers differently, or not placed by the sweep | 80 (43): reference 6, loopAccessorT 5, replaceFlagT 5, plusUnwrapT 4, traitFlagsT 4, callTruthT 3, dotChain 3, refuseLastT 3, warmupT 3, the rest 1 or 2 | 3 (1): cheatShow |
+| oneRoadT's own switch-off rows | 3 | |
+
+The last-but-one line is the one not read: 43 fixtures with a row or two each. Four pop rows are not printed at all with
+the switch on (iterT3's exit row, the short-circuit pair, a dot row, the marked-bodies foot).
+
+**shortCircT does not move** (86 rows green on and off). The census's 69 were the old jit: the file calls `jitter;` or
+`testing()` 43 times, and those bodies are kept back now.
+
+**The hole** (a body first called plainly, switch on, then met by the old jit): it does NOT end at exit 139. Measured:
+after `jitter;` the old jit says `=== jitter: X NOT JITTABLE (compile returned -2) -- it runs interpreted from now on ===`
+and the answers are right; as a callee of a `testing()`'d body it is a named degrade line ("a call of a new-road action
+from an old-road body") and its statement runs at run time, right answer. The 139 in oneRoadT's H7 is a body built on
+kantGrammar DURING the old jit's walk, which the way back prevents. So a refusal by name is already there and costs nothing.
+
+Left as found, Tony's: IncantForms/Windows/tree has two trailing-members loops (lines 110 and 127).
