@@ -1,0 +1,146 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    ltMono family="Menlo" size=11;
+    ;
+register(sTYLEs);
+define
+    ltCode literal font:=ltMono lineHeight=14;
+    ;
+register(FORMs);
+define
+    ltPage window down x=0 y=0 width=300 height=200 fill:=white color:=black font:=ltMono
+        ltA="H\n    H\nH   H\n{n} {t: x} {{\n{prose:}\n{{prose:}\n\n\tH\nH" text literal lineHeight=14 height=140;
+        ltW="short\nHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH\nend" text literal lineHeight=14 width=120 height=50;
+    ltTwin window down x=0 y=0 width=300 height=200 fill:=white color:=black font:=ltMono
+        ltPlain="H\n    H\nH   H\n{n} {t: x} {{\n{prose:}\n{{prose:}\n\n\tH\nH" text lineHeight=14 height=140;
+        ltStyled="H {n}\n  H" text style:=ltCode height=40;
+    ltEnds window down x=0 y=0 width=300 height=400 fill:=white color:=black font:=ltMono
+        ltEndNone="a\nb" text literal lineHeight=14 height=60;
+        ltEndOne="a\nb\n" text literal lineHeight=14 height=60;
+        ltEndTwo="a\nb\n\n" text literal lineHeight=14 height=60;
+        ltEndInner="a\n\nb" text literal lineHeight=14 height=60;
+    ltP window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=ltMono
+        ltPp="define\n    first = 1;\n\n    second {x} = 2;\n    ;\nlast();" text literal lineHeight=14;
+    ltQ window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=ltMono
+        ltQp="define\n    first = 1;\n\n    second {x} = 2;\n    ;\nlast();" text literal;
+    ;
+register(LiteralT);
+define
+    ltX = 0;
+    ltY = 0;
+    ltX0 = 0;
+    ltX1 = 0;
+    ltY0 = 0;
+    ltY1 = 0;
+    ltAt code={
+        px = ltX;
+        py = ltY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        };
+    ltBand newRoad code={
+        ltY = ltY0;
+        while ltY < ltY1;
+            ltX = ltX0;
+            while ltX < ltX1;
+                ltAt(argument);
+                pixelAt(argument);
+                ltX += 1;
+            ltY += 1;
+        };
+    pdfRead path="/tmp/incantTest.pdf";
+    ltReq form frame look path="/tmp/incantTest.pdf";
+    ltLaid;
+    ltNeeds = 0;
+    ltLess = 0;
+    ltEach newRoad code={
+        for members grup in argument;
+            measureText(*grup);
+        };
+    ltMeasure newRoad code={
+        ltReq.form := argument;
+        ltLaid := setFrame(ltReq);
+        ltTop = *ltLaid.isPointeR;
+        cerr "LT top holds a display" ltTop:;
+        ltEach(*ltLaid);
+        ltNeeds = textNeeds;
+        ltLess = textNeeds - 1;
+        };
+    ;
+search LiteralT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
+ltReq.frame = 0;
+ltReq.look = 0;
+cerr "LT-1 to LT-4 a literal field drawn, then read from the PDF by pixel":;
+cout "LT STEP page draw":;
+ltReq.form := ltPage;
+redrawForm(ltReq);
+readPDF(pdfRead);
+cout "LT BAND lines":;
+ltX0 = 0; ltX1 = 100; ltY0 = 0; ltY1 = 132; ltBand(pdfRead);
+cout "LT BAND wide":;
+ltX0 = 100; ltX1 = 300; ltY0 = 158; ltY1 = 172; ltBand(pdfRead);
+cout "LT BAND end":;
+cerr "LT-5 the same text with no literal, and literal from a style":;
+cout "LT STEP twin draw":;
+ltReq.form := ltTwin;
+redrawForm(ltReq);
+cerr "LT-6 line ends: none at the end, one, two, and a blank line inside":;
+cout "LT STEP ends measure":;
+ltMeasure(ltEnds);
+cout "LT STEP ends draw":;
+redrawForm(ltReq);
+cerr "LT-7 measured before any display, drawn in a sheet exactly that high, then one point less; lineHeight=14":;
+cout "LT STEP P measure":;
+ltMeasure(ltP);
+cout "LT STEP P exact":;
+ltP.height = ltNeeds;
+redrawForm(ltReq);
+cout "LT STEP P less":;
+ltP.height = ltLess;
+redrawForm(ltReq);
+cerr "LT-8 the same with the font's own line height":;
+cout "LT STEP Q measure":;
+ltMeasure(ltQ);
+cout "LT STEP Q exact":;
+ltQ.height = ltNeeds;
+redrawForm(ltReq);
+cout "LT STEP Q less":;
+ltQ.height = ltLess;
+redrawForm(ltReq);
+cout "LT STEP end":;
+cerr "LITERALT SENTINEL":;
+stop();
+
+literalT -- pour lines stroke 2 (Clay's GO 1 of 2026-12-27 15:20; Tony's rulings of 2026-12-26 16:34): literal.
+Rows in genLadder/formsPop.sh.
+
+literal on a field (its own word, or its style's, which arrives merged) means: print the text as written. drawText does not
+call typeset; the drawing floor cuts the text at line ends and reads nothing else. So an indent, a run of spaces, a tab and a
+brace are the text's own characters. Nothing is looked up and nothing refuses. A line never wraps.
+
+The page is Menlo 11 with lineHeight=14 and is read back from the PDF by pixel. A character is 6.62 points wide and the text
+starts 4 points in, so the character in column k starts at 4 + 6.62k; line n's ink lies in rows 4 + 14(n-1) up to 4 + 14n.
+
+LT-1  ltA's nine lines are drawn as nine lines, all 52 characters; typeset says nothing about it.
+LT-2  indent and runs of spaces. Line 1 is H. Line 2 is four spaces and H: its ink starts four characters in. Line 3 is
+      H, three spaces, H: its second H ends in the same column as line 2's.
+LT-3  braces. Line 4 is {n} {t: x} {{ (an insert, a run and a doubled brace to typeset; here 13 characters). Line 5 is
+      {prose:} and line 6 is {{prose:}: a pour line inside a literal field prints as written, and so does the doubled one
+      (ruling 3: it is un-doubled only where a manuscript is read, which is stroke 3). 8 and 9 characters wide.
+LT-4  line 7 is blank and has no ink. Line 8 is a tab and H: as read, the H stands 28 points in, Core Text's own first
+      stop; nothing here sets tab stops. Line 9 is H again at column 0.
+LT-5  ltW is 120 points wide and its second line is 30 characters (about 199 points). It is not wrapped (3 lines), it is
+      cut at the frame (ink up to column 119, none from 120 on), and the warning names the field and the line. Exit 0.
+LT-6  ltPlain holds ltA's text with no literal: typeset reads it as it always did (three warnings, 7 lines). ltStyled has
+      no literal of its own; its style ltCode says literal, and it is drawn literal.
+LT-7  line ends. "a, b" is two lines. A line end at the very end of the text ends its line and starts none: the same two
+      lines and the same height. Two line ends at the end leave one blank last line (three lines). A blank line inside
+      is a line. The draw counts what the measure counted.
+LT-8, LT-9  the proof stroke 1 used, for a literal field, with lineHeight=14 and with the font's own: measured before any
+      display exists, drawn in a sheet exactly that high (every character), and one point less cuts the last line.

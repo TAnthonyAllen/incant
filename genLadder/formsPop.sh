@@ -2514,6 +2514,42 @@ _ofeq "measureT MS-5 baselines from the PDF, lineHeight=26: every distance 26, t
 _ofeq "measureT MS-5 no lineHeight: the font's own distance, and the line holding the taller run moved down, as before" "$(_msb own)" "20 30 20"
 _ofeq "measureT MS-5 lineHeight=tall is refused by name and the font's own distance is used" "$(grep -c '^REFUSED msZero -- its lineHeight is not a number of points above 0' "$T/ms.e") / $(_msb zero)" "1 / 20"
 
+#  ⚑ literalT -- POUR LINES STROKE 2, literal (Clay's GO 1 of 2026-12-27 15:20; Tony's rulings 2 and 3 of 2026-12-26 16:34; branch pour-literal).
+#  literal on a field (its own word, or its style's): drawText skips typeset and the floor draws the text as written, cut at line ends only.
+#  Nothing is looked up and nothing refuses; a line never wraps; a line wider than the frame is cut at the frame and warned by field and line.
+#  The measure counts the same lines. The page is read back from the PDF by pixel: Menlo 11 (a character is 6.62 points wide), lineHeight=14,
+#  the text 4 points in, so line n's ink is in rows 4 + 14(n-1) up to 4 + 14n, and a character in column k starts at 4 + 6.62k.
+#  H7 (run 2026-12-27 on the committed fixture, each change alone, then put back): see the commit; the reds are named there.
+echo ""
+echo "-- literal: a text drawn as written (literalT)."
+_ltF=$(ip literalT)
+perl -e 'alarm 30; exec @ARGV' "$B" "$_ltF" > "$T/lt.o" 2> "$T/lt.e"; _ltx=$?
+#  _lts <step> <what> [n]: the floor's n-th line between "LT STEP <step> <what>" and the next mark, cut down to its numbers
+_lts () { awk -v a="$1" -v b="$2" '$1 == "LT" && $2 == "STEP" { on = ($3 == a && $4 == b); next } on && $1 == "===" && ($2 == "measureSpans" || $2 == "drawSpans")' "$T/lt.o" | sed -n "${3:-1}p" |
+    sed 's/^=== measureSpans [A-Za-z]* width [0-9]* \(lines [0-9]*\) characters \([0-9]* of [0-9]*\) \(needs [0-9]*\)\( literal\)* ===$/\1 \3 characters \2\4/; s/^=== drawSpans .* \(lines [0-9]* drawn [0-9]* of [0-9]*\) next \([a-z]*\) valign top align left\(.*\) ===$/\1 next \2\3/'; }
+#  _ltl <line> ...: the first and last ink column of each asked line of ltA, from the band after "LT BAND lines"; a line with no ink says blank
+_ltl () { awk -v want=" $* " '
+    $1 == "LT" && $2 == "BAND" { on = ($3 == "lines"); next }
+    on && $1 == "===" && $2 == "pixelAt" { split($4, c, /[(,)]/); x = c[2] + 0; y = c[3] + 0; if (y < 4) next; b = int((y - 4) / 14) + 1; seen[b] = 1
+        if ($6 " " $7 " " $8 " " $9 != "r255 g255 b255 a255") { if (!(b in lo) || x < lo[b]) lo[b] = x; if (!(b in hi) || x > hi[b]) hi[b] = x } }
+    END { out = ""; for (b = 1; b <= 9; b++) if (index(want, " " b " ")) out = out (out == "" ? "" : " ") b ":" (!(b in seen) ? "unread" : (b in lo) ? lo[b] "-" hi[b] : "blank"); print out }' "$T/lt.o"; }
+_ofeq "literalT exit / sentinel / refusals (nothing refuses: braces in a literal text are characters)" "$_ltx $(grep -c '^LITERALT SENTINEL' "$T/lt.e") $(grep -c 'REFUS' "$T/lt.e")" "0 1 0"
+_ofeq "literalT LT-1 nine lines drawn as nine, every character, typeset not asked (no word about ltA on stderr)" "$(_lts page draw 1) / $(grep -c 'ltA' "$T/lt.e")" "lines 9 drawn 52 of 52 next end literal / 0"
+_ofeq "literalT LT-2 indent: H alone starts at column 0 (4); after four spaces it starts four characters in (30) and ends where the fifth character of 'H   H' ends (36)" "$(_ltl 1 2 3)" "1:4-9 2:30-36 3:4-36"
+_ofeq "literalT LT-3 braces are characters: '{n} {t: x} {{' is 13 wide (ends 88), '{prose:}' 8 (56), '{{prose:}' 9 (62), nothing un-doubled or looked up" "$(_ltl 4 5 6)" "4:4-88 5:4-56 6:4-62"
+_ofeq "literalT LT-4 a blank line is a line with no ink; a tab, as read, takes the H to 28 points in (Core Text's own stop); the last line is back at column 0" "$(_ltl 7 8 9)" "7:blank 8:32-37 9:4-9"
+_ofeq "literalT LT-5 the cut: a line wider than its 120-point frame is not wrapped (3 lines) and is warned by field and line, exit 0" "$(_lts page draw 2) / $(grep -c '^drawSpans: WARNING ltW -- line 2 is wider than its frame and is cut at the frame; a literal line does not wrap (1 such)$' "$T/lt.e")" "lines 3 drawn 40 of 40 next end literal / 1"
+_ofeq "literalT LT-5 by pixel, the wide line's rows from 100 to 300: its last ink column / ink in the frame's last 8 columns (more than 0) / ink past the frame" "$(awk '
+    $1 == "LT" && $2 == "BAND" { on = ($3 == "wide"); next }
+    on && $1 == "===" && $2 == "pixelAt" { split($4, c, /[(,)]/); x = c[2] + 0; n++; if ($6 " " $7 " " $8 " " $9 != "r255 g255 b255 a255") { if (x > hi) hi = x; if (x >= 120) past++; if (x >= 112 && x < 120) edge++ } }
+    END { print (n ? hi : "unread"), (edge > 0 ? "some" : "none"), past + 0 }' "$T/lt.o")" "119 some 0"
+_ofeq "literalT LT-6 the same text with no literal is read by typeset as before: three warnings, 7 lines, 32 characters / literal from a style: drawn literal" "$(grep -c '^drawSpans: WARNING ltPlain' "$T/lt.e") $(_lts twin draw 1) / $(_lts twin draw 2)" "3 lines 7 drawn 32 of 32 next end paragraphs 2 of 2 runs 2 / lines 2 drawn 9 of 9 next end literal"
+_ofeq "literalT LT-7 line ends, measured: 'a b' is 2 lines; a line end at the very end adds none (2, the same height); two add one blank line (3); a blank line inside is a line (3)" "$(for _n in 1 2 3 4; do _lts ends measure $_n | sed 's/ characters.*//'; done | tr '\n' '/')" "lines 2 needs 35/lines 2 needs 35/lines 3 needs 49/lines 3 needs 49/"
+_ofeq "literalT LT-7 the draw counts the same lines as the measure, each of the four" "$(for _n in 1 2 3 4; do [ -n "$(_lts ends measure $_n)" ] && [ "$(_lts ends measure $_n | sed 's/ needs.*//')" = "$(_lts ends draw $_n | sed 's/ drawn.*//')" ] && printf 'same ' || printf 'differ '; done)" "same same same same "
+_ofeq "literalT LT-8 lineHeight=14: measured before any display / drawn in a sheet exactly that high / one point less cuts the last line" "$(_lts P measure) / $(_lts P exact) / $(_lts P less)" "lines 6 needs 91 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal"
+_ofeq "literalT LT-9 the font's own line height: the same three" "$(_lts Q measure) / $(_lts Q exact) / $(_lts Q less)" "lines 6 needs 85 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal"
+_ofeq "literalT LT-8, LT-9 every measure ran before the top held a display (three sheets)" "$(grep -c '^LT top holds a display 0' "$T/lt.e")" "3"
+
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

@@ -484,6 +484,14 @@ extern "C" GroupItem *displayPath(GroupItem *request)
     into at that width and writes back needs = the height in whole points a
     frame must have for all of them to be drawn, and lineCount. Its stdout
     line is measureSpans.
+    LITERAL: literal = 1 (pour lines stroke 2, the ruling of 2026-12-26). The
+    text is drawn as written: kant hands it over unread, with no span list,
+    and the floor cuts it at line ends only. A line is never wrapped, indented
+    or trimmed, so indents, runs of spaces, tabs and braces are the text's
+    own; a blank line is a line; a line end at the very end ends its line and
+    starts none. A line wider than the frame is cut at the frame and warned
+    by field and line number. The paragraph table and its limit of 48 are not
+    used. A measure counts the same lines. Both stdout lines end in literal.
 *****************************************************************************/
 extern "C" GroupItem *drawSpans(GroupItem *request)
 {
@@ -520,6 +528,9 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	int measuring = measureWide > 0;
 	GroupItem *needsSlot = request->get("needs"), *countSlot = request->get("lineCount");
 	if (measuring) { if (needsSlot) needsSlot->setCount(0); if (countSlot) countSlot->setCount(0); }
+	//  literalAsked literal = 1 (pour lines stroke 2, Tony's ruling of 2026-12-26 16:34): the text is drawn as written. kant did not read it; the floor cuts it at line ends and reads nothing else
+	GroupItem *literalSlot = request->get("literal");
+	int literal = (literalSlot && isCOUNT(literalSlot->groupBody->flags.data) && literalSlot->getCount() != 0);
 	char *text = source->getText();
 	if (!text || !*text) return request;
 	CGContextRef ctx = 0;
@@ -675,7 +686,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	CGColorRelease(baseColour);
 	CGColorSpaceRelease(runSpace);
 	if (dropped) ::fprintf(stderr,"drawSpans: WARNING %s -- more than 48 paragraphs; the rest are not drawn\n", field->groupBody->tag);
-	if (!nParas) { if (slanted) CFRelease(slanted); return request; }
+	if (!nParas && !literal) { if (slanted) CFRelease(slanted); return request; }
 	//  unboundedWhenMeasuring a measure has the asked width and no foot, so every line is counted
 	NSRect  framed = measuring ? NSMakeRect(0, 0, measureWide, 10000000) : ::getFrame(field);
 	CGFloat inset = 4;
@@ -693,6 +704,11 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	int lines = 0, tooWide = 0, clipped = 0;
 	long drawn = 0, total = 0;
 	for (int p = 0; p < nParas; p++) total += [paras[p].str length];
+	//  literalCut one line for each line end; a line end at the very end of the text ends its line and starts none, so a blank last line is two line ends
+	NSString *literalText = literal ? [NSString stringWithUTF8String:text] : nil;
+	NSMutableArray *literalLines = literalText ? [NSMutableArray arrayWithArray:[literalText componentsSeparatedByString:@"\n"]] : nil;
+	if ([literalLines count] > 1 && ![[literalLines lastObject] length]) [literalLines removeLastObject];
+	if (literal) total = [literalText length];
 	//  lineBreak the characters of the line that starts here: a word boundary that fits the width, or a whole word with no space to break at
 	auto lineBreak = [&](Para &pa, CFIndex from) -> CFIndex {
 	CFIndex len = [pa.str length];
@@ -724,6 +740,8 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	at += lineBreak(pa, at);
 	fit++; inPara++;
 	line0 += lineH; } }
+	//  literalBlock a literal text's block is its lines that fit, blank ones counted
+	for (NSUInteger i = 0; i < [literalLines count] && line0 + desc <= bottom; i++) { fit++; line0 += lineH; }
 	if (fit) {
 	CGFloat spare = (framed.size.height - 2 * inset) - ((fit - 1) * lineH + asc + desc);
 	if (spare > 0) baseline += (valignKind == 1) ? spare / 2 : spare; } }
@@ -798,6 +816,35 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	//  afterABreak the text stopped at a line break: what follows is a line not begun
 	if ([pa.str characterAtIndex:start - 1] == '\n') next = "line"; } }
 	}
+	//  literalLines each line is one typeset line in the field's font, never wrapped and never indented or trimmed: indents, runs of spaces, tabs and braces are the text's own.
+	//  A blank line is a line. A line wider than the frame is cut by the frame's clip and counted for the warning below
+	int wideLines = 0, firstWide = 0;
+	if (literal) {
+	NSDictionary *plain = @{ (id)kCTFontAttributeName: (id)ct, (id)kCTForegroundColorFromContextAttributeName: @YES };
+	long at = 0;
+	NSUInteger count = [literalLines count];
+	for (NSUInteger i = 0; i < count; i++) {
+	NSString *one = [literalLines objectAtIndex:i];
+	if (baseline + desc > bottom) { clipped = 1; next = "line"; break; }
+	if ([one length]) {
+	NSAttributedString *as = [[NSAttributedString alloc] initWithString:one attributes:plain];
+	CTLineRef line = CTLineCreateWithAttributedString((CFAttributedStringRef)as);
+	double lineWide = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
+	if (lineWide - CTLineGetTrailingWhitespaceWidth(line) > width) { if (!wideLines) firstWide = (int)i + 1; wideLines++; }
+	CGFloat offset = 0;
+	if (alignKind == 1 || alignKind == 2) {
+	offset = CTLineGetPenOffsetForFlush(line, alignKind == 1 ? 0.5 : 1.0, width);
+	if (offset < 0) offset = 0; }
+	if (ctx) {
+	CGContextSetTextPosition(ctx, x0 + offset, baseline);
+	CTLineDraw(line, ctx); }
+	CFRelease(line);
+	[as release]; }
+	lines++;
+	at += [one length] + 1;
+	drawn = at > total ? total : at;
+	foot = baseline + desc + inset - framed.origin.y;
+	baseline += lineH; } }
 	if (ctx) CGContextRestoreGState(ctx);
 	int paraCount = nParas;
 	for (int p = 0; p < nParas; p++) { CFRelease(paras[p].ts); [paras[p].as release]; }
@@ -806,10 +853,13 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	int needs = (int)ceil(foot);
 	if (needsSlot) needsSlot->setCount(needs);
 	if (countSlot) countSlot->setCount(lines);
-	::printf("=== measureSpans %s width %g lines %d characters %ld of %ld needs %d ===\n", field->groupBody->tag, measureWide, lines, drawn, total, needs);
+	::printf("=== measureSpans %s width %g lines %d characters %ld of %ld needs %d%s ===\n", field->groupBody->tag, measureWide, lines, drawn, total, needs, literal ? " literal" : "");
 	::fflush(stdout);
 	if (slanted) CFRelease(slanted);
 	return request; }
+	//  literalWide a literal line never wraps: the first one cut by the frame is named by its number, with how many there are
+	if (wideLines)
+	::fprintf(stderr,"drawSpans: WARNING %s -- line %d is wider than its frame and is cut at the frame; a literal line does not wrap (%d such)\n", field->groupBody->tag, firstWide, wideLines);
 	if (drawn < total || tooWide)
 	::fprintf(stderr,"drawSpans: WARNING %s -- %s; %ld of %ld characters drawn\n", field->groupBody->tag,
 	tooWide ? "a word wider than its frame is clipped at the frame" : "its text does not fit its frame", drawn, total);
@@ -819,7 +869,8 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	int slant = (CTFontGetSymbolicTraits(ct) & kCTFontItalicTrait) ? 1 : 0;
 	//  typesetSuffix paragraphs and runs are said only when the text has more than one paragraph or any run, so every other line reads as it did
 	char typeset[64] = "";
-	if (paraCount > 1 || runCount) ::snprintf(typeset, sizeof typeset, " paragraphs %d of %d runs %d", parasDrawn, paraCount, runCount);
+	if (literal) ::snprintf(typeset, sizeof typeset, " literal");
+	else if (paraCount > 1 || runCount) ::snprintf(typeset, sizeof typeset, " paragraphs %d of %d runs %d", parasDrawn, paraCount, runCount);
 	::printf("=== drawSpans %s font %s %g %d color r%d g%d b%d lines %d drawn %ld of %ld next %s valign %s align %s%s%s ===\n",
 	field->groupBody->tag, [(NSString*)family UTF8String], (double)CTFontGetSize(ct), bold,
 	(int)lrint(cr * 255), (int)lrint(cg * 255), (int)lrint(cb * 255), lines, drawn, total, next, valign, align, slant ? " italic" : "", typeset);
