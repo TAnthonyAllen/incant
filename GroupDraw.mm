@@ -598,7 +598,8 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	CGColorSpaceRef runSpace = CGColorSpaceCreateDeviceRGB();
 	CGFloat baseComps[4] = {cr, cg, cb, ca};
 	CGColorRef baseColour = CGColorCreate(runSpace, baseComps);
-	for (GroupItem *paraNode = (spanList && spanList->groupBody->groupList) ? spanList->nextGroup(0) : 0; paraNode; paraNode = paraNode->nextInParent) {
+	//  literalHasNoSpans a literal text is never joined from spans, whatever the request holds
+	for (GroupItem *paraNode = (!literal && spanList && spanList->groupBody->groupList) ? spanList->nextGroup(0) : 0; paraNode; paraNode = paraNode->nextInParent) {
 	if (!paraNode->groupBody->groupList) continue;
 	if (nParas >= maxParas) { dropped = 1; break; }
 	Para pa; pa.ts = 0; pa.styled = 0;
