@@ -10867,6 +10867,13 @@ _ofeq "oneRoadT THE OLD JIT'S BODIES STAY: testing() compiles its body and the c
 _orE="$T/orOff.e"
 _ofeq "oneRoadT OFF, AS SHIPPED: the same file without the switch line -- the new road's spelling fails on the old grammar (parse failed lines naming orOn / its line), the body that refused above runs there, no body of the file is read on kantGrammar, nothing is refused" "$(grep -c '^ERROR processCode: orOn parse failed' "$T/orOff.e") $(grep -c '^OR on' "$T/orOff.e") / $(grep '^OR refuse ran' "$T/orOff.e" | sed 's/ *$//') / $(grep -c '^NEWROADCALL or' "$T/orOff.e") / $(grep -c '^REFUSED' "$T/orOff.e")" "1 0 / OR refuse ran 3 / 0 / 0"
 _ofeq "oneRoadStartT ON, kantGrammar NOT LOADED (a Start-only file): the body is read on the old grammar with no word said (exit / sentinel / its line, the old spelling / the switch reads 1 / refusals / witness lines)" "$_orSX $(grep -c '^ONEROADSTARTT SENTINEL' "$T/orS.e") / $(grep '^ORS ran' "$T/orS.e" | sed 's/ *$//') / $(grep '^ORS switch' "$T/orS.e" | sed 's/ *$//') / $(grep -c '^REFUSED' "$T/orS.e") / $(grep -c '^NEWROADCALL' "$T/orS.e")" "0 1 / ORS ran 2 / ORS switch 1 / 0 / 0"
+#  unitTests ONTO THE NEW ROAD (step 5, stroke 2; Clay's GO 1 of 2026-12-27 09:25). printDefinition, tsfCount and tsfLine carry the mark newRoad and their four
+#  loops are spelled `for members x in y;` / `for attributes x in y;`, which builds on kantGrammar only: the spelling and the road moved together. Marked by
+#  hand, not by a say: many files include unitTests before utilities, where kgSayRoad is not there yet; the mark is read at the first call. baselineTests
+#  reaches all three. H7 (run, 2026-12-27): with the three marks out the bodies fail on the old grammar and the counts read 0 0 0.
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip baselineTests)" > "$T/utn.o" 2> "$T/utn.e"; _utnX=$?
+_orE="$T/utn.e"
+_ofeq "unitTests on the new road: baselineTests with the witness armed, exit / calls of printDefinition, tsfCount and tsfLine read from a new-road chain / refusals / parse failed lines" "$_utnX / $(_orW printDefinition tsfCount tsfLine) / $(grep -c '^REFUSED' "$T/utn.e") / $(grep -c 'parse failed' "$T/utn.e")" "0 / 17 14 14 / 0 / 0"
 #  dpRecurT lastREF step 4a (Clay's GO 2 of 2026-12-23; Tony's yes of 10:25): ROWS ONLY, the row from the Skill work. Chati's dpFind recursion: inside a for, a
 #  bare taG, listLengtH and hasMemberS read the walked member, and after the body's call of its own action returns they read the CALLER's member again. The
 #  "before" for step 4c (the slot moves into the action): these rows must read the same after it. The walker and drFind are not jittable today (-8) and run
