@@ -131,3 +131,35 @@ The tap: `censusPatch.py` on the clone's `GroupRules.mm` (processCode, driveStep
 `INCANT_CENSUS`. A tried build is silenced (stdout and stderr to a file, the refused mark and the rEFUSALs registry put back).
 What it does not cover: `compileIn` called from kant (counted as drives only); a body no fleet reaches; names a failed try may
 have left in an action. The clone and the logs are scratch and are not kept.
+
+## (6) Stroke 1 measured: the switch on, the old jit's bodies kept back (2026-12-27, branch one-road-switch; Clay's GO 1)
+
+Scratch: `oneRoad=1` written into `incant/setup` for the runs and put back; the three fleets once; then every file in
+`incant/pop` and `incant/pop/jit` (577) run once with the switch on and once off, exits and stderr kept.
+Unlike the census's USE pass, a body that does not build REFUSES here (no fallback), so the refusing bodies count too.
+
+| | off (as shipped) | on |
+|---|---|---|
+| pop | 4767 green, 59 red | 4495 green, 330 red: **271 rows in about 80 fixtures** (three are oneRoadT's own switch-off rows) |
+| the ladder | 239 green | 237 green, 2 red (JPl: its body `jitJPlI` is a list of adjacent operands, refused) |
+| formsPop | 806 green, 1 red | 693 green, 114 red: **113 rows in 31 fixtures** |
+
+My guess of under 150 pop rows was wrong: it left out the bodies that refuse.
+
+**The crashes are one fault, and the way back removes it.** None of the census's crashing fixtures crashes now. In the
+577-file sweep the only exits 134 and 139 are gcOffMainT and xpLocT, which read the same with the switch off. The
+fault was the old C++ jit handed a new-road body: with the two old-jit tests taken out of processCode (oneRoadT's
+H7), `testing()` on a switched body ends exit 139. One crash is left, of another kind: warmupT WU-4's control, a scratch
+kantGrammar WITHOUT its warm-up call, ends exit 139 with the switch on. Not looked into; no shipped file is in that state.
+
+**What moves the rows, by the sweep** (38 files change exit: 35 from 0 to 4, upToSetT 0 to 3, dotChainT and refuseLastT 4 to 0):
+- **Three library bodies refuse, all in incant/unitTests, all a trailing members / attributes on a for**: printDefinition
+  (in 76 runs), tsfLine (51), tsfCount (4). 21 fixtures refuse on these alone (baselineTests, baselineTestsNew, descT,
+  drawFieldsT, frameStoreT, layoutQuietT, lookCopyT, replaceFlagT, resizeT, resizeLightT, shadowT, starTwoT and others).
+- **73 fixture bodies refuse** (42 files): a trailing members / attributes 30, a keyword inside an expression 11, a list of
+  adjacent operands 6, the left of an assignment is an instruct 9, an operator given one operand 7, `If` handed nothing 4,
+  one each for the rest. Section (2)'s table, smaller.
+- **Bodies that build and answer differently**: pushed text handed to `StatemenT()` (defineKeepT 22 rows, defineNotEndedT 18,
+  redefineCodeT 12, attrEmptiedT 10, unknownNameT, redefineLocalsT, defineBodyT, collectStmtT: "a rule called with no
+  argument"); and the roads' own differences (dotChainT's `a.*b`, refuseLastT's three old-road refusals, callTruthT,
+  ruleResultT, ifElseShapeT, loopAccessorT, valueTargetT, sayRoadT, the kind tables).
