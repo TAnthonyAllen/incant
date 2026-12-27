@@ -115,6 +115,72 @@ the manuscript, re-reading the file when it changes.
 **For `docs/languageGaps.md`:** kant cannot keep a text's leading spaces or build a text of spaces; "the text between
 two marks, whole" would make the cut kant too.
 
+## 6. The look before stroke 3: the four lines (SEQ 948, assigned by Clod, 2026-12-27)
+
+Clay's GO 1 of 2026-12-27 15:50, read-only. Tony's four lines of 15:26: the manuscript names its paper; the paper says where
+it goes (`into=`); typeset builds it and hands it over; print fires it and returns nothing. "Read" is the source on trunk at
+seal 663; "measured" is a scratch run today. No branch, no build.
+
+**Summary: they fit, and they make stroke 3 smaller in kant, not larger.** `composePage` is not wanted. One piece touches
+code both roads share (print's seat), so it needs a word under the freeze.
+
+**(1) The name `typeset`.** Read: it is an action in `incant/utilities` (line 1821), the pre-pass that takes a field's text
+apart into paragraphs and runs. It has ONE caller in the whole tree, `drawText`; no fixture, form or driver calls it. No row
+names it in a compared value (the 36 mentions in formsPop are labels and the fixture name typesetT). One action cannot do
+both by what it is handed: both jobs are handed a field holding a text, and what tells them apart is the caller. **Lean: the
+pre-pass takes a second name (`typesetRuns`), one call site and its header, and `typeset` becomes the action Tony writes.**
+
+**(2) print handed a form.** Measured, both roads, top level and in an action: `print aForm:;` prints the form's NAME, and
+`print "a" give() "b":;` where give returns a form prints `a aForm b`. A field with members and no value prints its tag,
+which many prints rely on. So print cannot fire "any form": **it fires only what typeset handed over, known by a mark
+typeset puts on it** (lean). `print lkForm;` then reads as today and no standing row moves.
+- Where: `printWalk` (Instruct.rtn 1149), the one walk all three sinks share. An item carrying the mark is not appended; it is fired through `showForm`. About 15 lines of C++.
+- `show` already does all of the firing: `showForm` (utilities 3638) lays out, decides window or PDF, writes the path, opens the viewer. So `show(typeset(manuscript));` needs nothing from print at all.
+- Not new road only as it falls out: `printWalk` is run-time C++ that both roads' print statements reach. The new road cannot do it at build time, because what an item holds is known only when it runs.
+- A form among other items (`print "a" typeset(m) "b";`). Lean: refused by name, exit 4: "a typeset form is printed on its own". Firing it and sending `a b` to stdout would be two answers from one statement.
+
+**(3) The first pour line names the sheet.** Section 3 holds, and gets simpler. typeset takes a deep copy of the form the first
+pour line names (`copyDeep` exists) and appends one deep copy per later pour line, its text set. The sheet's definition is
+never written; the members are made once, when typeset runs, not at each layout; a resize lays out the same furnished copy,
+so nothing doubles and the manuscript is not read again. What stays in layout is the measure: a member typeset made, with no
+height written, takes the height its text needs, between the width and the height in `frameMembers` (read again: lines
+997-1031 settle the width first). typeset marks the members it makes, so a heightless text field in any other form shares
+room as today. Refusals are said by typeset, with the manuscript line, before any layout.
+- A later pour line that names a form with members (`{rehearsal:}`) appends a deep copy of it, furnished. Lean: text after it, before the next pour line, is refused by line ("rehearsal is not a text field").
+- The first pour line names a text field, or text comes before any pour line. Lean: refused by name and line ("a manuscript's first pour line names its sheet"). No default paper.
+
+**(4) The manuscript: a text in hand or a `File=` field.** Measured:
+- Through `getFile` on a `File=` field the text arrives whole: leading spaces, blank lines, braces.
+- A text written in kant as one quoted piece keeps its leading spaces and blank lines (`"first\n    four in\n\n  two in"`).
+- A text BUILT in kant from pieces keeps the spaces inside a piece, but a piece that is only spaces is no text: `string $"a\n" indent "b"$` with `indent = "    "` printed the word quoteBody where the indent was. So an indent has to ride in the same piece as its line. This is the known gap (kant has no text of spaces), not a new one.
+- The cut at pour lines stays a small C++ method (section 3): reading a line through a grammar still drops its indent.
+
+**(5) `into=` on a form.** Read: `showForm` decides. A form written `window` opens a window when `windows` is on and
+`INCANT_NOVIEW` is not set; otherwise it is drawn to a PDF at the form's own `path=`, else `IncantForms/PDF/output.pdf`.
+- A named PDF costs nothing new: `path="article.pdf"` does it today (43 files in the tree write `path=`). `into="article.pdf"` is three lines in `showForm`: read `into` where `path` is read. The word `into` is free.
+- `windows = 0;` sends every form to its PDF, as today; with `into` written, to that file.
+- "into names a window": nothing spells that today; the word `window` on the form does. Lean: `window` stays that word, and `into=` names a file only. A form saying both opens its window when windows are on, and `into` is where its PDF goes when they are off.
+
+**Stroke 3 again.** Two strokes, each its own buy:
+
+| stroke | what | C++ | kant | rows |
+|---|---|---|---|---|
+| 3a | `typeset(manuscript)`: the cut, the sheet from the first pour line, the members, the refusals by line; the measure in layout; overflow said; the pre-pass renamed. The driver is `show(typeset(manuscript));` | about 40 (the cut) | about 110 | about 12 |
+| 3b | print fires what typeset made; `into=` | about 15 (`printWalk`) | about 5 | about 5 |
+
+Against section 5's estimate: no `composePage`, no holder on the sheet, no members made in the resolve pass. 3a alone passes
+the exam (the wiki page) with a one-statement driver; 3b makes that statement `print typeset(manuscript);`.
+
+**Rulings needed, each to answer yes or no (my lean is yes to all):**
+1. The pre-pass is renamed and `typeset` becomes the manuscript's action.
+2. print fires only a form that typeset handed over; any other form printed still prints its name.
+3. That seat is `printWalk`, which the old road's print reaches too. It is a new feature in shared code, not a cure on the old road.
+4. A typeset form among other print items is refused by name.
+5. A manuscript whose first pour line is not a form, or that has text before any pour line, is refused by line. No default paper.
+6. Text after a pour line that names a form with members is refused by line.
+7. `into=` names a file and is read where `path=` is; `path=` stays; `window` stays the word for a window.
+8. Stroke 3 is cut in two: 3a with `show(typeset(m))`, then 3b for print and `into=`.
+
 ## Rulings needed
 
 1. With `lineHeight` written, a taller run does not move its line. (Lean: yes.)
