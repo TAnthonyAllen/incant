@@ -152,6 +152,16 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
      members, a pdf makes a page of it, stdout prints its words. This answers "how does print know to read braces": it does not, typeset
      does, because it was asked to. So a computed text printed without typeset( ) is data, as written.
      To look at with it: typeset is already an action in utilities with a job of its own; can it be this one, or is a second name wanted?
+     CLOD, at theBar the same day, says NOTHING: the target does the typesetting, print manuscript stays the one verb; and printTO should be a
+     stack. NOT SETTLED: Tony (10:12) "the jury is still out", weighing both. It must be settled before stroke 3, not before literal.
+     THE MANUSCRIPT NAMES ITS OWN SHEET (Tony and Chati, theBar, 2026-12-27, TYPESETTING IN A BOTTLE LABELLED PRINT; not ruled): its first
+     pour line is {paper:}, a form; typeset takes a copy and furnishes it. CLAY'S LEAN: yes, and it goes in stroke 3. It leaves the driver one
+     statement, print typeset(manuscript); and it leans the return toward a FORM, for somebody has to hand on the sheet that was made.
+       One rule, no nesting: the FIRST pour line may name the sheet; every later one appends a member to that sheet. So {rehearsal:}, a
+       form with no text after it, is a member that arrives furnished, and nothing has to "get back out".
+     THE REST IS LATER, none ruled: {twoColumns:} as a form entered and left, text flowing on through several fields, text round a picture,
+       the printed face of a live form, who owns an embedded form's state at a resize. docs/typesetGrowsFormRecon.md is the November look.
+     A chapter title for the design book, Tony's words: "typesetting in a bottle labeled Print" (chapter 2, when it is next rewritten).
    READ in Commands.rtn (printToBuffer): one target at a time, so an action that uses printTO itself ends the form's printing with no word;
      and a form handed to it today turns printing off if a buffer is open, else says "ignored", exit 0.
 
