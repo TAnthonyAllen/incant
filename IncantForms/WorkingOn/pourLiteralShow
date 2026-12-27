@@ -1,0 +1,61 @@
+// From Groups run: incant IncantForms/WorkingOn/pourLiteralShow     (branch pour-literal, or trunk once it is bought)
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    fixedFace family="Menlo" size=11;
+    readingFace family="Palatino" size=18;
+    ;
+register(sTYLEs);
+define
+    code font:=fixedFace lineHeight=17 fill:=paleGray;
+    ;
+register(FORMs);
+define
+    literalShow window down x=40 y=40 width=1240 height=380 margin=24 gap=12 fill:=white color:=black font:=readingFace
+        said across height=30 gap=24
+            saidLeft="Here’s the complete definition of a rehearsal form." text;
+            saidRight="The same two texts without literal." text;
+        wiki across height=150 gap=24
+            example=(rehearsal window down width=360 height=108 fill:=wall x=40 y=40
+    heading="Rehearsal" text height=36 font:=headerFont align=center valign=center;
+    program across height=36 margin=4
+        label="Piece" text width=100 align=center valign=center;
+        title="Moonlight" text editable rounded fill:=white valign=center;
+    duration across height=36 margin=4
+        caption="Minutes" text width=100 align=center valign=center;
+        minutes="5" text editable rounded fill:=white valign=center;
+#) text literal style:=code;
+            exampleRead=(rehearsal window down width=360 height=108 fill:=wall x=40 y=40
+    heading="Rehearsal" text height=36 font:=headerFont align=center valign=center;
+    program across height=36 margin=4
+        label="Piece" text width=100 align=center valign=center;
+        title="Moonlight" text editable rounded fill:=white valign=center;
+    duration across height=36 margin=4
+        caption="Minutes" text width=100 align=center valign=center;
+        minutes="5" text editable rounded fill:=white valign=center;
+#) text style:=code;
+        braces across height=110 gap=24
+            demo=({{prose:}
+{term: lamp}
+{totalMinutes}
+{{
+'.'     operateMethod=opDot;
+#) text literal style:=code;
+            demoRead=({{prose:}
+{term: lamp}
+{totalMinutes}
+{{
+'.'     operateMethod=opDot;
+#) text style:=code;
+    ;
+show(literalShow);
+stop();
+
+pourLiteralShow -- Clod's scratch driver for pour lines stroke 2, literal (2026-12-27). The left column's fields say literal
+and are printed as written; the right column holds the same texts on fields that do not, so typeset reads them.
+Top: the wiki's rehearsal form in Menlo 11, under the wiki's own line of prose. The two sides draw alike: typeset has kept
+line ends and indents since the editing strokes. Below: the brace lines of Chati's demo.txt and one line of the wiki's
+glimpse of setup, where the two sides differ: braces and a run of spaces.
