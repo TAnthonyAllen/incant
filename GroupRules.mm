@@ -15775,7 +15775,9 @@ GroupItem 	*argument = field->get(3);
 		}
 	// ownMethod an instruct is known by its METHOD being testOP, not by its tag: run it; any other operand goes as it is (SEQ 428)
 	// flagIsAName a :. takes its flag by name, as runAccAssign does on the old road
-	 if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
+	// logicSkip the right side of && and || waits for the left's answer: it is run in truthSeats below, or not at all (Tony's buy of 2026-12-28, A1)
+	 bool logicSkip = ( (void*)op->groupBody->gOp == (void*)&opAND || (void*)op->groupBody->gOp == (void*)&opOR ); 
+	 if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( !logicSkip && argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
 GroupItem 	*target = field->get(2);
 GroupItem 	*lookup = 0;
 	 if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) { lookup = target; target = ::testOP(target); } 
@@ -15815,8 +15817,12 @@ GroupItem 	*lookup = 0;
 	// truthSeats on this road !, && and || answer by truthByValue, as opIf, opWhile and opDo do; opNOT, opAND and opOR themselves stay the old road's (Tony, 2026-12-23: truth, new road only)
 	
 	if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthByValue(argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
-	if ( (void*)op->groupBody->gOp == (void*)&opAND ) return ( ::truthByValue(target) && ::truthByValue(argument) ) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
-	if ( (void*)op->groupBody->gOp == (void*)&opOR ) return ( ::truthByValue(target) || ::truthByValue(argument) ) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
+	if ( logicSkip ) {
+	bool isOr = ( (void*)op->groupBody->gOp == (void*)&opOR ), left = ::truthByValue(target);
+	if ( left == isOr ) return isOr ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
+	if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument);
+	argument = ::followArgument(argument);
+	return ::truthByValue(argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
 	
 	if ( op->groupBody->flags.isUnary && argument )
 		result = op->groupBody->gMethod(argument);

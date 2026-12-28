@@ -10909,6 +10909,31 @@ _ofeq "truthT row 8, !x / x && 1 / x || 0 agree with if: declared, zero, one, me
 _ofeq "truthT while and do: while on an empty field never enters, on 1 runs to its break / do on an empty field runs once, on 1 to its break" "$(_tvV while-declared while-one)/$(_tvV do-declared do-one)" "0 3/1 3"
 _ofeq "truthT after jitter = interpreted, line by line (vacuity: 50 lines; tvNew, tvWE, tvDE and tvGo built)" "$(cmp -s "$T/tv.1" "$T/tv.2" && echo same || echo differs) $(wc -l < "$T/tv.2" | tr -d ' ') $(grep -c '^=== jitter: tv\(New\|WE\|DE\|Go\) built 1' "$T/tv.e")" "same 50 4"
 
+#  logicSkipT (Clay's GO 1 of 2026-12-28 11:25; A1 of docs/oneRoadRecon.md section 8): && AND || SKIP THEIR RIGHT SIDE ON THE NEW ROAD. One seat, testOP
+#  (GroupActions.rtn, logicSkip): the right operand of && and || is run only when the left's answer asks for it. Each shape is one body written twice, O marked
+#  oldRoad and N marked newRoad; a row reads "ran:answer" per shape (ran is the sum of the operands that ran: 1, 10, 100) on the old road, the new road, and the
+#  new road after the statement jitter, and wants all three equal to the pin. H7 (run 2026-12-28, the cure taken out, rebuilt): see the stroke's commit.
+run2 logicSkipT "$T/ls.o" "$T/ls.e"; check "logicSkipT runs" 0 $?
+sentinel "logicSkipT sentinel" "$T/ls.e" "LOGICSKIPT SENTINEL"
+grep '^LS-.* O ' "$T/ls.e" | sed 's/ O / /' > "$T/ls.O"
+sed -n '/^LS BEFORE/,/^LS AFTER/p' "$T/ls.e" | grep '^LS-.* N ' | sed 's/ N / /' > "$T/ls.N"
+sed -n '/^LS AFTER/,$p' "$T/ls.e" | grep '^LS-.* N ' | sed 's/ N / /' > "$T/ls.J"
+_lsV () { for _n in $2; do sed -n "s/^LS-$_n item \([0-9]*\) *\$/i\1/p; s/^LS-$_n ran \([0-9]*\) answer \([0-9]*\) *\$/\1:\2/p" "$T/ls.$1" | tr '\n' ' '; done | sed 's/ $//'; }
+_lsRow () { _ofeq "logicSkipT LS-$(echo $1 | sed 's/ /, /g') $2: old road / new road / new road after jitter" "$(_lsV O "$1") / $(_lsV N "$1") / $(_lsV J "$1")" "$3 / $3 / $3"; }
+_lsRow "1 2 3 4" "if: f && x skips, t && x runs, t || x skips, f || x runs" "1:0 11:1 1:1 11:1"
+_lsRow "5 6" "while" "1:0 2:2"
+_lsRow "7 8" "do ... while" "1:1 1:2"
+_lsRow "9 10 11 12" "the right of =" "1:0 1:1 11:1 11:0"
+_lsRow "13 14" "an argument" "1:0 1:1"
+_lsRow "15 16" "inside a for, two passes" "2:0 2:2"
+_lsRow "17 18 19" "a && b && c stops at the first false" "1:0 11:0 111:1"
+_lsRow "20 21 22" "a || b || c stops at the first true" "1:1 11:1 111:0"
+_lsRow "23 24 25 26" "the two mixed, read left to right" "101:1 101:1 111:0 111:0"
+_lsRow "27 28 29" "a ++ on the right is not made when skipped (29 the control: it is made)" "0:0 0:1 1:1"
+_lsRow "30 31" "a lookup past a miss on the right is not made: no refusal" "0:0 0:1"
+_lsRow "32 33" "a print item (the item, then what ran)" "i0 1:0 i1 1:0"
+_ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it could: REFUSED lines / N bodies built / handed back whole (LS-30 and LS-31, a lookup two parts deep)" "$(grep -c '^REFUSED' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N built 1 called 1 ===' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N not jittable, called 1 interpreted ===' "$T/ls.e")" "0 / 31 / 2"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
