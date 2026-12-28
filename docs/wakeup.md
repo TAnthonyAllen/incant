@@ -5,6 +5,7 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
+Seal 668 (forms), SEQ 951 (assigned by Clod), 2026-12-28, STROKE, bought (Tony: "bought: pour-typeset"): pour-typeset on trunk
 **667, 2026-12-28 midday, topic: kant, SHUTDOWN after stroke seals 665 and 666 (Tony: "bought: logic-skip, then shutdown").** Nothing more bought. The morning: step 5 stroke 3, first part. Read-only, the fixtures that answer differently with the switch on were placed (docs/oneRoadRecon.md section 8: A 7, B 5, C 15, D 10; five new-road defects named; five differences waiting for Tony's yes or no). 665: the trailing members / attributes in fixture bodies respelled and marked newRoad. 666: A1 cured, && and || skip their right side on the new road (testOP, one seat; fixture logicSkipT). pop 4783 green, 59 red; formsPop 819 green, 1 red; ladder exit 0; canary 525. dirCheck 116 directives, 108 inject, 8 parked dark, = its capture. Switch on, in scratch, before 666: pop 221 rows move, formsPop 20, ladder 2. Next for kant: A3 (return argument;), sized small, not ordered.
 Seal 666 (kant), SEQ 950 (assigned by Clod), 2026-12-28, STROKE, bought (Tony: "bought: logic-skip"): logic-skip on trunk
 Seal 665 (kant), SEQ 949 (assigned by Clod), 2026-12-28, STROKE, bought (Tony: "bought: fixtures-members"): fixtures-members on trunk

@@ -57,6 +57,7 @@ define
     getFile immediateAction;
     searchSave immediateAction;
     canOpen immediateAction;
+    pourCut immediateAction;
     searchRestore immediateAction;
     getLine immediateAction=getMarkLineAt;
     getType immediateAction;
@@ -444,6 +445,8 @@ define
     // onItsWay the files show has queued in this call, a fact of its own (SEQ 726 R2): show never writes loadedFiles
     queuedFiles;
     showPending;
+    // formInHand 1 when the deferred show was handed a form that is defined: showFinish draws that form, not FORMs' entry of its name. A form typeset built is in no registry (pour lines stroke 3a)
+    showHeld = 0;
     showSaved;
     showFormNow;
     showSearchUse;
@@ -480,6 +483,12 @@ define
             if lfGo == 1;           include(*lfEnt);
         };
     show code={
+        // handedNothing a call that refused hands back 0 and has said why, by name (typeset): show says nothing more and shows nothing
+        swTag = string $argument.taG$;
+        swNothing = 0;
+        if swTag == "TOKEn";
+            if argument == 0;   swNothing = 1;
+        if swNothing == 1;      return 0;
         swArg := argument;
         // byRequest a field holding form= is a request: its form names the form; its searchNames:= or fileNames:= replaces that member of environment.forShow for this call (SEQ 724 R2; search:= would write onto the search command)
         swReq = 0;
@@ -541,6 +550,9 @@ define
                 cerr "REFUSED show" swN "-- the stash entry" swN "names" swPath "and no such file opens":;
                 return 0;
         showPending = swN;
+        showHeld = 0;
+        if swReq == 0;
+            if swDef == 1;      showHeld = 1;
         showSaved := searchSave(0);
         cout "=== show" swN "deferred: what it needs loads after this statement, then it draws ===":;
         include(showFinishFile);
@@ -600,12 +612,14 @@ define
         showSearch();
         sfHas = 0;
         if FORMs[sfN];      sfHas = 1;
+        if showHeld == 1;   sfHas = 3;
         if swBad == 1;      sfHas = 2;
         // formOutsideArm bound here, not inside the arm: a := made inside an if arm holds nothing (measured SEQ 687, again SEQ 688)
         sfF := FORMs[sfN];
         // byQualifiedName as in showNow
         sfShow := Utilities["showForm"];
         if sfHas == 1;      *sfShow(*sfF);
+        if sfHas == 3;      *sfShow(*showFormNow);
         if sfHas == 0;      cerr "REFUSED show" sfN "-- its file loaded and defines no form" sfN:;
         searchRestore(*showSaved);
         return 0;

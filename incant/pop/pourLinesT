@@ -1,0 +1,212 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    plFace family="Palatino" size=18;
+    plMono family="Menlo" size=11;
+    ;
+register(sTYLEs);
+define
+    plCode lineHeight=14 literal;
+    plOnlyStyle lineHeight=20;
+    ;
+register(FORMs);
+define
+    plPaper down x=0 y=0 width=400 height=1200 margin=20 gap=10 fill:=white color:=black font:=plFace;
+    plSlim down x=0 y=0 width=240 height=1200 margin=20 gap=10 fill:=white color:=black font:=plFace;
+    plShort down x=0 y=0 width=400 height=150 margin=20 gap=10 fill:=white color:=black font:=plFace path="/tmp/incantTest.pdf";
+    plHead text width=100%;
+    plProse text width=100%;
+    plLit text width=100% font:=plMono style:=plCode;
+    plOwn text width=100% font:=plMono literal lineHeight=14;
+    plFixed text width=100% height=50;
+    plCard across height=40
+        plCardA="left" text;
+        plCardB="right" text;
+    plTwo down x=0 y=0 width=400 height=200 font:=plFace
+        plTwoA="one line" text;
+        plTwoB="one line" text;
+    ;
+register(PourLinesT);
+define
+    plHand=({plPaper:}
+
+{plHead:}
+Which way
+
+{plProse:}
+First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider.
+
+Second paragraph.
+
+
+{plLit:}
+{{plProse:}
+    four in
+{plNo}
+{{
+
+{plProse:}
+Last.
+{plFixed:}
+fixed
+{plCard:}
+#);
+    plFile File="incant/pop/pourLinesT.txt";
+    plNarrow=({plSlim:}
+{plProse:}
+First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider.
+{plOwn:}
+{{plOwn:}
+{{plOwn:} x
+#);
+    plOver=({plShort:}
+{plProse:}
+one
+{plProse:}
+First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider. And again, so that it is past the foot.
+{plProse:}
+three
+#);
+    plR1=({plPaper:}
+{plNowhere:}
+words
+#);
+    plR2=({plPaper:}
+{plLit:}
+x
+{plGhost:}
+#);
+    plR3=({plProse:}
+words
+#);
+    plR4=(words first
+{plPaper:}
+#);
+    plR5=({plPaper:}
+{plCard:}
+
+stray words
+#);
+    plR6=({plPaper:}
+{plOnlyStyle:}
+x
+#);
+    plR7 File="incant/pop/noSuchManuscript.txt";
+    plR8;
+    plR9=({plPaper:}
+{plA1:}
+{plA2:}
+{plProse:}
+fine
+#);
+    plReq form frame look path="/tmp/incantTest.pdf";
+    plWin x=0 y=0 width=300 height=1200;
+    plSheet;
+    plTwice;
+    plLaid;
+    plCount = 0;
+    plMembers newRoad code={
+        plCount = 0;
+        for members grup in argument;
+            plG := *grup;
+            plT = string $*grup.taG$;
+            plL = 0;
+            if *plG["pourLine"];    plL = *plG["pourLine"];
+            plCount += 1;
+            cerr "PL member" plCount plT "line" plL:;
+        cerr "PL members" plCount "of" argument.taG:;
+        };
+    plPlaces newRoad code={
+        for members grup in argument;
+            plG := *grup;
+            plT = string $*grup.taG$;
+            plY = *plG["y"];
+            plH = *plG["height"];
+            plW = *plG["width"];
+            cerr "PL placed" plT "y" plY "height" plH "width" plW:;
+        };
+    plTexts newRoad code={
+        for members grup in argument;
+            plT = string $*grup.taG$;
+            cout "PL TEXT" plT:;
+            cout *grup:;
+            cout "PL TEXT END":;
+        };
+    plShown newRoad code={
+        show(typeset(argument));
+        };
+    plLay newRoad code={
+        plReq.form := argument;
+        plLaid := setFrame(plReq);
+        plPlaces(*plLaid);
+        };
+    ;
+search PourLinesT sTYLEs FORMs UnitTests Utilities cOLOr fONTs list;
+plReq.frame = 0;
+plReq.look = 0;
+cerr "PL-1 a text in hand: the sheet from the first pour line, a member for each later one":;
+cout "PL STEP hand":;
+plSheet := typeset(plHand);
+plMembers(*plSheet);
+plTexts(*plSheet);
+cerr "PL-2 twice gives two sheets; the definition is not written":;
+cout "PL STEP twice":;
+plTwice := typeset(plHand);
+plMembers(*plTwice);
+plMembers(*plSheet);
+plMembers(plPaper);
+cerr "PL-3 the same manuscript from a File":;
+cout "PL STEP file":;
+plSheet := typeset(plFile);
+plMembers(*plSheet);
+plTexts(*plSheet);
+cerr "PL-4 laid out: a text member with no height takes what its text needs":;
+cout "PL STEP lay":;
+plLay(*plSheet);
+cerr "PL-5 the same furnished sheet laid out again in a 300-point frame, as a resize does":;
+cout "PL STEP resize":;
+plReq.frame := plWin;
+plLay(*plSheet);
+plMembers(*plSheet);
+plReq.frame = 0;
+cerr "PL-6 a narrower sheet, and literal by the field's own word":;
+cout "PL STEP narrow":;
+plSheet := typeset(plNarrow);
+plTexts(*plSheet);
+plLay(*plSheet);
+cerr "PL-7 a form typeset did not make shares its room as before":;
+cout "PL STEP two":;
+plLay(plTwo);
+cerr "PL-8 overflow is a warning":;
+cout "PL STEP over":;
+show(typeset(plOver));
+cerr "PL-9 the refusals":;
+cout "PL STEP refused":;
+show(typeset(plR1));
+show(typeset(plR2));
+show(typeset(plR3));
+show(typeset(plR4));
+show(typeset(plR5));
+show(typeset(plR6));
+show(typeset(plR7));
+show(typeset(plR8));
+show(typeset(plR9));
+cout "PL STEP inAction":;
+cerr "PL-10 the same statement inside an action":;
+plShown(plR1);
+cout "PL STEP end":;
+cerr "POURLINEST SENTINEL":;
+stop();
+bail();
+
+pourLinesT -- pour lines stroke 3a, typeset(manuscript) (Clay's GO 1 of 2026-12-28 15:25; Tony's rulings of 2026-12-26 16:18 and
+2026-12-27 15:26 and 15:58; branch pour-typeset). The rows are in genLadder/formsPop.sh, which says what each one reads.
+A manuscript is a text; a line that is only {name:} is a pour line. The first names the sheet, a form, and typeset hands back a
+furnished deep copy of it; each later one appends a deep copy of the field it names, holding the text up to the next pour line.
+plHand is the text in hand and plFile the same text in incant/pop/pourLinesT.txt. sTYLEs holds plOnlyStyle and is ahead of FORMs on
+the search list here: a pour line never finds a style. The run exits 4: the refusals are on purpose.

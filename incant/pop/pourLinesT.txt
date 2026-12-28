@@ -1,0 +1,22 @@
+{plPaper:}
+
+{plHead:}
+Which way
+
+{plProse:}
+First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider.
+
+Second paragraph.
+
+
+{plLit:}
+{{plProse:}
+    four in
+{plNo}
+{{
+
+{plProse:}
+Last.
+{plFixed:}
+fixed
+{plCard:}

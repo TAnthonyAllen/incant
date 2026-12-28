@@ -1874,13 +1874,15 @@ echo "-- full monty step 3, group 3: drawText, typeset on the new road (montyNew
 #  road by the fleet's own rows above (typesetT, passageT, the text rows), which pass with the marks on; the rows here prove those two files went
 #  through the new-road reader, and that arming the witness changes nothing they print.
 #  H7 (typeset's mark taken off in utilities, committed file, measured): montyNewT's typeset row fails by name; the PDF rows hold.
+#  Re-aimed by name (pour lines stroke 3a, 2026-12-28): that pre-pass is typesetRuns now (Tony's ruling 1 of 2026-12-27 15:58), so the
+#  witness lines counted here are NEWROADCALL typesetRuns. The counts are the same 5; typeset is the manuscript's action and is not asked here.
 _m3Run () {                     # _m3Run <fixture>: as _mgRun, and sets _m3Counts "text typeset"
     _mgRun "$1"
-    _m3Counts="$(grep -c '^NEWROADCALL drawText$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL typeset$' "$T/mg.e" | tr -d ' ')"
+    _m3Counts="$(grep -c '^NEWROADCALL drawText$' "$T/mg.e" | tr -d ' ') $(grep -c '^NEWROADCALL typesetRuns$' "$T/mg.e" | tr -d ' ')"
 }
 _m3Run montyNewT
 _ofeq "montyNewT (group 3) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read" "$_mgx $_mgSent $_mgNoise $([ "$_mgPdf" = "$_mgNewPdf" ] && echo same || echo differs)" "0 1 0 same"
-for _mgB in "drawText 1 16" "typeset 2 5"; do
+for _mgB in "drawText 1 16" "typesetRuns 2 5"; do
     set -- $_mgB
     _mgN=$(echo "$_m3Counts" | awk -v c="$2" '{print $c}')
     if [ "$_mgN" = "0" ]; then echo "  FAIL  montyNewT $1 NEVER RAN ON THE NEW ROAD (0 calls through the new-road reader): this run measured the old road"; fail=1
@@ -1890,7 +1892,7 @@ done
 for _mgB in "typesetT ty 120" "passageT pg 60"; do
     set -- $_mgB
     INCANT_NEWROAD_CALLS=1 perl -e 'alarm '"$3"'; exec @ARGV' "$B" "$(ip "$1")" > "$T/m3.o" 2> "$T/m3.e"; _m3x=$?
-    _m3T=$(grep -c '^NEWROADCALL typeset$' "$T/m3.e" | tr -d ' '); _m3D=$(grep -c '^NEWROADCALL drawText$' "$T/m3.e" | tr -d ' ')
+    _m3T=$(grep -c '^NEWROADCALL typesetRuns$' "$T/m3.e" | tr -d ' '); _m3D=$(grep -c '^NEWROADCALL drawText$' "$T/m3.e" | tr -d ' ')
     if [ "$_m3T" = "0" ] || [ "$_m3D" = "0" ]; then echo "  FAIL  $1 typeset or drawText NEVER RAN ON THE NEW ROAD (typeset $_m3T, drawText $_m3D): its rows above measured the old road"; fail=1
     else _ofeq "$1 with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read" "$_m3x $(cmp -s "$T/m3.o" "$T/$2.o" && echo same || echo differs) $(grep -v '^NEWROADCALL ' "$T/m3.e" | cmp -s - "$T/$2.e" && echo same || echo differs)" "$(_xw "$1" $_krx) same same"; fi
 done
@@ -2349,7 +2351,7 @@ _ofeq "montyJitT ROW 1: firstLight's PDF with the forty marked bodies one show r
 #  re-pinned by sentence, group 10 (SEQ 849): the six picks are marked and one show reaches all six, so thirty-seven; tester's shape thirty-four; two shows thirty-eight
 #  re-pinned by sentence, group 11 (SEQ 853): drawOver and showPathRoot are marked and one show reaches both, so thirty-nine; tester's shape thirty-six; two shows forty
 #  re-pinned by sentence, form-path (2026-12-22, Clay's GO 1 of 15:45): drawPath is in utilities, so marked by the say, and the walk calls it for every field, so forty; tester's shape thirty-seven; two shows forty-one. pathWalk and pathTake are not reached: firstLight names no shape.
-_mjWant="cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset"
+_mjWant="cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typesetRuns"
 _mjNames () { grep -o '^=== compileIR: kw_[A-Za-z]* COMPILED' "$1" | sed 's/^=== compileIR: kw_//; s/ COMPILED//' | sort | xargs; }
 if [ "$(grep -c '^=== compileIR: kw_' "$T/mj.e" | tr -d ' ')" = "0" ]; then echo "  FAIL  montyJitT NOTHING WAS COMPILED (0 compileIR lines): this run measured the door switched off"; fail=1
 else _ofeq "montyJitT NOTES ON: the door says one compileIR line per body, exactly the forty marked bodies one show reaches, by name" "$(_mjNames "$T/mj.e")" "$_mjWant"; fi
@@ -2549,6 +2551,49 @@ _ofeq "literalT LT-7 the draw counts the same lines as the measure, each of the 
 _ofeq "literalT LT-8 lineHeight=14: measured before any display / drawn in a sheet exactly that high / one point less cuts the last line" "$(_lts P measure) / $(_lts P exact) / $(_lts P less)" "lines 6 needs 91 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal"
 _ofeq "literalT LT-9 the font's own line height: the same three" "$(_lts Q measure) / $(_lts Q exact) / $(_lts Q less)" "lines 6 needs 85 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal"
 _ofeq "literalT LT-8, LT-9 every measure ran before the top held a display (three sheets)" "$(grep -c '^LT top holds a display 0' "$T/lt.e")" "3"
+
+#  ⚑ pourLinesT, pourShowT -- POUR LINES STROKE 3a, typeset(manuscript) (Clay's GO 1 of 2026-12-28 15:25; Tony's rulings of 2026-12-26 16:18 and
+#  2026-12-27 15:26 and 15:58; branch pour-typeset). A manuscript is a text in hand or a File= field. A line that is only {name:} is a pour line:
+#  the first names the sheet, a form, and typeset hands back a furnished deep copy of it; each later one appends a deep copy of the field it
+#  names, its text the lines up to the next pour line. pourCut (Commands.rtn) cuts and finds; typeset (incant/utilities) builds and refuses; in
+#  layout only the measure is new (frameMembers): a text member typeset made, with no height written, takes the height its text needs.
+#  The pre-pass that was called typeset is typesetRuns. H7 (2026-12-28, each change alone on the committed tree, then put back): the commit.
+echo ""
+echo "-- pour lines: typeset(manuscript) (pourLinesT, pourShowT)."
+_plF=$(ip pourLinesT)
+perl -e 'alarm 60; exec @ARGV' "$B" "$_plF" > "$T/pl.o" 2> "$T/pl.e"; _plx=$?
+#  _plE <n>: stderr between the line that starts "PL-<n> " and the next "PL-" line.  _plO <step>: stdout between "PL STEP <step>" and the next step
+_plE () { awk -v a="PL-$1" '$1 ~ /^PL-[0-9]+$/ { on = ($1 == a); next } on' "$T/pl.e"; }
+_plO () { awk -v a="$1" '$1 == "PL" && $2 == "STEP" { on = ($3 == a); next } on' "$T/pl.o"; }
+#  _plM <n>: the members step n listed, "name line ..." then the count and the sheet.  _plT <step> <k>: the k-th member's text in a step, its lines joined by |
+_plM () { _plE "$1" | awk '$1 == "PL" && $2 == "member" { printf "%s %s ", $4, $6 } $1 == "PL" && $2 == "members" { printf "/ %s of %s ", $3, $5 }' | sed 's/ $//'; }
+_plT () { _plO "$1" | awk -v k="$2" '$1 == "PL" && $2 == "TEXT" && $3 == "END" { on = 0; next } $1 == "PL" && $2 == "TEXT" { n++; on = (n == k); first = 1; next } on { sub(/ +$/, ""); printf "%s%s", (first ? "" : "|"), $0; first = 0 } END { print "" }'; }
+#  _plP <n> <column>: that column (y, height or width) of every member step n placed, in order
+_plP () { _plE "$1" | awk -v c="$2" '$1 == "PL" && $2 == "placed" { for (i = 4; i < NF; i += 2) if ($i == c) printf "%s ", $(i + 1) }' | sed 's/ $//'; }
+_plN () { _plO "$1" | awk '$1 == "===" && $2 == "measureSpans" { for (i = 4; i < NF; i++) if ($i == "needs") printf "%s %s ", $3, $(i + 1) }' | sed 's/ $//'; }
+_ofeq "pourLinesT exit (it refuses on purpose) / sentinel / REFUSED lines (nine manuscripts, one of them saying two, and one again inside an action)" "$_plx $(grep -c '^POURLINEST SENTINEL' "$T/pl.e") $(grep -c '^REFUSED' "$T/pl.e")" "4 1 11"
+_ofeq "pourLinesT PL-1 a text in hand: the sheet is a copy of the form its first pour line names, with a member for each later pour line, each knowing its manuscript line; plProse twice is two members" "$(_plM 1)" "plHead 3 plProse 6 plLit 12 plProse 18 plFixed 20 plCard 22 / 6 of plPaper"
+_ofeq "pourLinesT PL-1 the texts: blank lines next to a pour line dropped and the inner one kept / into a literal field, {{plProse:} alone on its line arrives {plProse:}, the indent whole, {plNo} and {{ as written / a form arrives furnished, no text" "$(_plT hand 2) / $(_plT hand 3) / $(_plT hand 6)" "First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider.||Second paragraph. / {plProse:}|    four in|{plNo}|{{ / plCard"
+_ofeq "pourLinesT PL-2 typeset twice: the second sheet's members / the first sheet's still / the definition's own (never written)" "$(_plM 2 | grep -o '/ [0-9]* of plPaper' | sed 's/^\/ \([0-9]*\) .*/\1/' | tr '\n' ' ' | sed 's/ $//')" "6 6 0"
+_ofeq "pourLinesT PL-3 the same manuscript through File=: its members / its six texts against the text in hand's (compared here; anti-vacuity: the text is not empty)" "$(_plM 3) / $([ -n "$(_plT file 3)" ] && [ "$(for _k in 1 2 3 4 5 6; do _plT file $_k; done)" = "$(for _k in 1 2 3 4 5 6; do _plT hand $_k; done)" ] && echo same || echo differ)" "plHead 3 plProse 6 plLit 12 plProse 18 plFixed 20 plCard 22 / 6 of plPaper / same"
+_ofeq "pourLinesT PL-4 laid out at 360 wide: the four text members with no height are measured, each once (name, needs) / every member's height: the measured ones as measured, plFixed its written 50 and never measured, plCard its 40" "$(_plN lay) / $(_plP 4 height)" "plHead 28 plProse 108 plLit 63 plProse 28 / 28 108 63 28 50 40"
+_ofeq "pourLinesT PL-4 the members stack from the top: each y is the one before plus its height plus the gap of 10 (checked here) / the y's" "$(_plE 4 | awk '$2 == "placed" { if (n && $5 != y + h + 10) bad = 1; y = $5; h = $7; n++ } END { print (n == 6 && !bad) ? "stacked" : "not stacked" }') / $(_plP 4 y)" "stacked / 20 58 176 249 287 347"
+_ofeq "pourLinesT PL-5 the same furnished sheet laid out again in a 300-point frame, as a resize does: measured again at 260 (prose 108 -> 127) / what is below moved down 19 / still six members, none doubled" "$(_plN resize) / $(_plP 5 y) / $(_plM 5 | sed 's/.*\/ //')" "plHead 28 plProse 127 plLit 63 plProse 28 / 20 58 195 268 306 366 / 6 of plPaper"
+_ofeq "pourLinesT PL-6 a narrower sheet (200 wide): measured / literal by the field's own word: {{plOwn:} alone loses a brace, {{plOwn:} x is left alone" "$(_plN narrow) / $(_plT narrow 2)" "plProse 108 plOwn 35 / {plOwn:}|{{plOwn:} x"
+_ofeq "pourLinesT PL-7 a form typeset did not make: its two text fields with no height share the room as before (heights) / measured in layout: none" "$(_plP 7 height) / $(_plO two | grep -c measureSpans)" "100 100 / 0"
+_ofeq "pourLinesT PL-8 overflow is a warning naming the first member past the foot and its manuscript line, said once, exit 0 for it (no REFUSED in the step) / the form is still shown: members drawn (the one wholly past the foot is not)" "$(_plE 8 | grep -c '^typeset: WARNING plShort -- its member plProse from line 4 of the manuscript is the first to pass its foot, by 16 points; the sheet does not grow $') $(_plE 8 | grep -c 'WARNING') $(_plE 8 | grep -c REFUSED) / $(_plO over | grep -c '^=== show plShort') $(_plO over | grep -c '^=== drawSpans')" "1 1 0 / 1 2"
+_plR () { _plE 9 | grep -c "^REFUSED $1 $"; }
+_ofeq "pourLinesT PL-9 a name not found, by manuscript line" "$(_plR 'plR1 -- line 2 names plNowhere and no form field of that name is found (typeset)')" "1"
+_ofeq "pourLinesT PL-9 a name not found inside a literal field too" "$(_plR 'plR2 -- line 4 names plGhost and no form field of that name is found (typeset)')" "1"
+_ofeq "pourLinesT PL-9 a style of that name is never found (plOnlyStyle is in sTYLEs, which is ahead of FORMs on this search list; a style and a form field of ONE name is not asked: defining the field wrote onto the style, measured 2026-12-28)" "$(_plR 'plR6 -- line 2 names plOnlyStyle and no form field of that name is found (typeset)')" "1"
+_ofeq "pourLinesT PL-9 a first pour line that names a text field" "$(_plR "plR3 -- line 1 names plProse which is a text field; a manuscript's first pour line names its sheet, a form (typeset)")" "1"
+_ofeq "pourLinesT PL-9 text before any pour line" "$(_plR "plR4 -- line 1 is text before any pour line; a manuscript's first pour line names its sheet (typeset)")" "1"
+_ofeq "pourLinesT PL-9 text after a form with members, by the text's own line" "$(_plR 'plR5 -- line 4 is text after the pour line for plCard which is not a text field; text goes into a field that says text (typeset)')" "1"
+_ofeq "pourLinesT PL-9 a File that does not open / a manuscript with no text" "$(_plR 'plR7 -- its File names incant/pop/noSuchManuscript.txt and no such file opens (typeset)') / $(_plR "plR8 -- it holds no pour line; a manuscript's first pour line names its sheet (typeset)")" "1 / 1"
+_ofeq "pourLinesT PL-9 every bad line of one manuscript is said (plR9: lines 2 and 3)" "$(_plE 9 | grep '^REFUSED plR9 ' | sed 's/.*-- line \([0-9]*\) names \([A-Za-z0-9]*\) .*/\1 \2/' | tr '\n' ' ' | sed 's/ $//')" "2 plA1 3 plA2"
+_ofeq "pourLinesT PL-9, PL-10 before any layout: after a refusal show is handed nothing, says nothing and shows nothing (show lines, measures, REFUSED show) / inside an action the same statement refuses the same way" "$(_plO refused | grep -c '^=== show') $(_plO refused | grep -c measureSpans) $(grep -c '^REFUSED show' "$T/pl.e") / $(_plE 10 | grep -c '^REFUSED plR1 -- line 2 names plNowhere') $(_plO inAction | grep -c '^=== show')" "0 0 0 / 1 0"
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip pourShowT)" > "$T/ps.o" 2> "$T/ps.e"; _psx=$?
+_ofeq "pourShowT the whole driver is show(typeset(manuscript)): exit / sentinel / refusals / show deferred, then showed / it drew the form it was handed: both members measured and drawn (FORMs' psPaper has none)" "$_psx $(grep -c '^POURSHOWT SENTINEL' "$T/ps.e") $(grep -c REFUSED "$T/ps.e") / $(grep -c '^=== show psPaper deferred' "$T/ps.o") $(grep -c '^=== show psPaper to ' "$T/ps.o") / $(grep -c '^=== measureSpans psProse' "$T/ps.o") $(grep -c '^=== drawSpans psProse' "$T/ps.o")" "0 1 0 / 1 1 / 2 2"
 
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,

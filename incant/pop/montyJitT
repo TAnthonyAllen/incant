@@ -81,7 +81,7 @@ mjBody(setLook);
 mjBody(resolveLook);
 mjBody(mergeStyles);
 mjBody(tsBoxWarn);
-mjBody(typeset);
+mjBody(typesetRuns);
 mjBody(drawWalk);
 mjBody(drawText);
 mjBody(drawImage);

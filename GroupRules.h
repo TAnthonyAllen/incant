@@ -527,6 +527,7 @@ extern "C" GroupItem *parseUpTo(GroupItem *field);
 extern "C" GroupItem *pickKindOP(GroupItem *op, GroupItem *target, GroupItem *arg);
 extern "C" GroupItem *plusEQshapeRefusal(char *kind, GroupItem *argument, GroupItem *target);
 extern "C" GroupItem *popInputField(GroupItem *input);
+extern "C" GroupItem *pourCut(GroupItem *source);
 extern "C" void printField(GroupItem *field, char *format, Buffer *buffer);
 extern "C" int printFormatKind(GroupItem *format);
 extern "C" int printFormatted(GroupItem *field, char *format, Buffer *buffer);

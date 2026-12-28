@@ -181,6 +181,41 @@ the exam (the wiki page) with a one-statement driver; 3b makes that statement `p
 7. `into=` names a file and is read where `path=` is; `path=` stays; `window` stays the word for a window.
 8. Stroke 3 is cut in two: 3a with `show(typeset(m))`, then 3b for print and `into=`.
 
+## 7. Stroke 3a as built (SEQ 951, assigned by Clod, 2026-12-28; branch `pour-typeset`)
+
+Clay's GO 1 of 2026-12-28 15:25. Measured on the branch's binary.
+
+**What does what.**
+- `pourCut(manuscript)` (C++, `Commands.rtn`): reads the text, or the file a `File=` attribute names (the manuscript field is
+  never written, so it is cut twice alike); cuts at each line that is only `{name:}`; finds each name in the current registry
+  and then the search list, skipping `sTYLEs`; drops blank lines next to a pour line and keeps inner ones; un-doubles a line
+  that is only `{{name:}` when the field found says `literal` (its own word or its style's). It hands back one piece a pour
+  line: name, line, the field found, the words, the words' first line.
+- `typeset(manuscript)` (kant, `incant/utilities`): deep-copies the form the first pour line names, appends a deep copy for
+  each later one with its text set, marks each with `pourLine` (its manuscript line), says every refusal, hands the sheet back.
+- `frameMembers`: a member carrying `pourLine` that says `text` and has no height takes `measureText`'s answer at the width
+  just settled. One pass, as section 3 expected. The first such member past the foot of its sheet is said, a warning.
+- `show` (`incant/setup`): two small things section 6 did not see. A driver that has not loaded `unitTests` gets a deferred
+  show, and the deferred half looked the form up again by name in `FORMs`, so it drew the bare definition, not the furnished
+  copy: it now draws the form it was handed. And handed the nothing a refused call returns, it said a second refusal about a
+  field called TOKEn: it now says nothing.
+
+**What "a form" and "a text field" mean here:** a text field is one that says `text`. The first pour line must name a field
+that does not; text after a pour line must go into one that does. So text straight after `{paper:}` is refused like text
+after `{rehearsal:}`.
+
+**The size, against the estimate (about 40 C++, 110 kant, 12 rows):** C++ 73 lines of code, kant about 105, rows 21. The C++
+is past the estimate by more than half. What the estimate left out: reading the file here (so the manuscript field stays as
+it is and twice works), the lookup that skips styles, and the un-doubling, which has to know the field found. It is whole.
+
+**Section 6 was wrong in one place:** "no row names it in a compared value". Three formsPop rows count the witness line
+`NEWROADCALL typeset`, and three fixtures hand the action `typeset` to the jitter by name (montyJitStartT, montyJitT,
+kgSwapT). All were re-aimed to `typesetRuns`; their values are the same.
+
+**The exam** (`IncantForms/WorkingOn/readOpening`, `readingFields`, `opening.txt`, `demo.txt`): the wiki page is sixteen
+members, 2,876 points high at 650 wide with `gap=12`; on the trial's 720-point paper the first member past the foot is the
+prose from manuscript line 28. The paper in the copy is 2,900 high for the look.
+
 ## Rulings needed
 
 1. With `lineHeight` written, a taller run does not move its line. (Lean: yes.)

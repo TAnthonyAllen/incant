@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2461152 bytes  Dec 27 15:28
+  bin   2461888 bytes  Dec 28 15:57
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -720,7 +720,7 @@
 -- full monty step 3, group 3: drawText, typeset on the new road (montyNewT; typesetT and passageT for the paths firstLight never reaches).
   ok    montyNewT (group 3) exit / sentinel / stderr lines that are not the witness / the PDF is the one group 1's rows read = [0 1 0 same]
   ok    montyNewT drawText: calls through the new-road reader = [16]
-  ok    montyNewT typeset: calls through the new-road reader = [5]
+  ok    montyNewT typesetRuns: calls through the new-road reader = [5]
   ok    typesetT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    passageT with the witness armed: exit / its stdout and its stderr (the witness lines aside) are what its own rows above read = [0 same same]
   ok    typesetT reaches typeset's insert path on the new road: inserts in its texts / warnings by name it draws out (anti-vacuity: both more than 0) = [inserts warnings]
@@ -842,17 +842,17 @@
 -- full monty step 4: the kant jitter at the reader's door (montyJitT, montyJitStartT, jitDoorNoJitterT, jitDoorPrintT, jitWarmT).
   ok    montyJitT exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line = [0 1 0]
   ok    montyJitT ROW 1: firstLight's PDF with the forty marked bodies one show reaches compiled = montyNewT's (the door off), byte for byte = [same]
-  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the forty marked bodies one show reaches, by name = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitT NOTES ON: the door says one compileIR line per body, exactly the forty marked bodies one show reaches, by name = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showPathRoot showSearch showStage tsBoxWarn tsLookFind typesetRuns]
   ok    montyJitT each of the forty carries the KanT mark after the show / bodies whose compiled function ran no statement = [40 / 0]
   ok    montyJitT the nine show bodies one show reaches are among them (the callee cure: the kind pass walked show's calls and ran none) = [9 0]
   ok    montyJitT no compiled body went through the chain walk: witness lines naming one of the forty / witness lines at all (kantGrammar's own bodies) = [0 / more than 0]
   ok    montyJitStartT (tester's shape) NOTES OFF: exit / sentinel / stderr lines that are not the witness -- stderr is empty with kantJit on = [0 1 0]
   ok    montyJitStartT ROW 1 in tester's shape: the PDF = montyNewT's, byte for byte = [same]
-  ok    montyJitStartT thirty-seven carry the KanT mark after the show: the forty less the bootstrap three = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showAddRegs showFinish showForm showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitStartT thirty-seven carry the KanT mark after the show: the forty less the bootstrap three = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName showAddRegs showFinish showForm showPathRoot showSearch showStage tsBoxWarn tsLookFind typesetRuns]
   ok    montyJitStartT the bootstrap three are not compiled (show, showCheckFiles, showLoadFiles: old road in this shape) = [show showCheckFiles showLoadFiles]
   ok    montyJitStartT the bootstrap three still go through the old reader, and no compiled body through the chain walk: witness lines naming one of the forty / witness lines at all = [0 / more than 0]
   ok    montyJitTwiceT (group 7c, kantJit on, two shows) exit / sentinel / stderr lines that are no MJ line, no compileIR line and no witness line / the PDF = montyNewT's (the door off), byte for byte = [0 1 0 / same]
-  ok    montyJitTwiceT all forty-one marked bodies compile, by name: montyJitT's forty and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showPathRoot showSearch showStage tsBoxWarn tsLookFind typeset]
+  ok    montyJitTwiceT all forty-one marked bodies compile, by name: montyJitT's forty and showNow / none refused by the door = [cardsPick cpBars cpCards describePick drawBorder drawFill drawImage drawKids drawOver drawPath drawText drawWalk fillDownAcross fitHeight frameMembers frameWhole lookFirst mergeStyles placeForm popupEachOn pourContrast pourPlan redrawForm resolveLook selectionPick setFrame setLook setLookByName show showAddRegs showCheckFiles showFinish showForm showLoadFiles showNow showPathRoot showSearch showStage tsBoxWarn tsLookFind typesetRuns]
   ok    montyJitTwiceT showFinish and showNow carry the KanT mark and each compiled function ran statements (more than 0) / witness lines naming a compiled body, witness lines at all / compiles refused = [showFinish 1 ran showNow 1 ran / 0 more than 0 / 0]
   ok    jitDoorNoJitterT the switch on with kantJitter not loaded: exit / sentinel / refused by name / compiled / a PDF written = [4 1 / 1 / 0 / none]
   ok    jitDoorPrintT a marked body first built while print is redirected: exit / sentinel / compiled there, and said nothing (notes off) / the buffer holds all three lines / none reached stdout = [0 1 / 1 0 / JP BUFFER HOLDS [ JP before JP inside 3 JP after ] / 0]
@@ -933,5 +933,28 @@
   ok    literalT LT-8 lineHeight=14: measured before any display / drawn in a sheet exactly that high / one point less cuts the last line = [lines 6 needs 91 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal]
   ok    literalT LT-9 the font's own line height: the same three = [lines 6 needs 85 characters 56 of 56 literal / lines 6 drawn 56 of 56 next end literal / lines 5 drawn 49 of 56 next line literal]
   ok    literalT LT-8, LT-9 every measure ran before the top held a display (three sheets) = [3]
+
+-- pour lines: typeset(manuscript) (pourLinesT, pourShowT).
+  ok    pourLinesT exit (it refuses on purpose) / sentinel / REFUSED lines (nine manuscripts, one of them saying two, and one again inside an action) = [4 1 11]
+  ok    pourLinesT PL-1 a text in hand: the sheet is a copy of the form its first pour line names, with a member for each later pour line, each knowing its manuscript line; plProse twice is two members = [plHead 3 plProse 6 plLit 12 plProse 18 plFixed 20 plCard 22 / 6 of plPaper]
+  ok    pourLinesT PL-1 the texts: blank lines next to a pour line dropped and the inner one kept / into a literal field, {{plProse:} alone on its line arrives {plProse:}, the indent whole, {plNo} and {{ as written / a form arrives furnished, no text = [First paragraph, long enough to wrap for certain when the sheet is two hundred points wide and no wider.||Second paragraph. / {plProse:}|    four in|{plNo}|{{ / plCard]
+  ok    pourLinesT PL-2 typeset twice: the second sheet's members / the first sheet's still / the definition's own (never written) = [6 6 0]
+  ok    pourLinesT PL-3 the same manuscript through File=: its members / its six texts against the text in hand's (compared here; anti-vacuity: the text is not empty) = [plHead 3 plProse 6 plLit 12 plProse 18 plFixed 20 plCard 22 / 6 of plPaper / same]
+  ok    pourLinesT PL-4 laid out at 360 wide: the four text members with no height are measured, each once (name, needs) / every member's height: the measured ones as measured, plFixed its written 50 and never measured, plCard its 40 = [plHead 28 plProse 108 plLit 63 plProse 28 / 28 108 63 28 50 40]
+  ok    pourLinesT PL-4 the members stack from the top: each y is the one before plus its height plus the gap of 10 (checked here) / the y's = [stacked / 20 58 176 249 287 347]
+  ok    pourLinesT PL-5 the same furnished sheet laid out again in a 300-point frame, as a resize does: measured again at 260 (prose 108 -> 127) / what is below moved down 19 / still six members, none doubled = [plHead 28 plProse 127 plLit 63 plProse 28 / 20 58 195 268 306 366 / 6 of plPaper]
+  ok    pourLinesT PL-6 a narrower sheet (200 wide): measured / literal by the field's own word: {{plOwn:} alone loses a brace, {{plOwn:} x is left alone = [plProse 108 plOwn 35 / {plOwn:}|{{plOwn:} x]
+  ok    pourLinesT PL-7 a form typeset did not make: its two text fields with no height share the room as before (heights) / measured in layout: none = [100 100 / 0]
+  ok    pourLinesT PL-8 overflow is a warning naming the first member past the foot and its manuscript line, said once, exit 0 for it (no REFUSED in the step) / the form is still shown: members drawn (the one wholly past the foot is not) = [1 1 0 / 1 2]
+  ok    pourLinesT PL-9 a name not found, by manuscript line = [1]
+  ok    pourLinesT PL-9 a name not found inside a literal field too = [1]
+  ok    pourLinesT PL-9 a style of that name is never found (plOnlyStyle is in sTYLEs, which is ahead of FORMs on this search list; a style and a form field of ONE name is not asked: defining the field wrote onto the style, measured 2026-12-28) = [1]
+  ok    pourLinesT PL-9 a first pour line that names a text field = [1]
+  ok    pourLinesT PL-9 text before any pour line = [1]
+  ok    pourLinesT PL-9 text after a form with members, by the text's own line = [1]
+  ok    pourLinesT PL-9 a File that does not open / a manuscript with no text = [1 / 1]
+  ok    pourLinesT PL-9 every bad line of one manuscript is said (plR9: lines 2 and 3) = [2 plA1 3 plA2]
+  ok    pourLinesT PL-9, PL-10 before any layout: after a refusal show is handed nothing, says nothing and shows nothing (show lines, measures, REFUSED show) / inside an action the same statement refuses the same way = [0 0 0 / 1 0]
+  ok    pourShowT the whole driver is show(typeset(manuscript)): exit / sentinel / refusals / show deferred, then showed / it drew the form it was handed: both members measured and drawn (FORMs' psPaper has none) = [0 1 0 / 1 1 / 2 2]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 819 green, see above
+FORMS POP FAILED -- 840 green, see above

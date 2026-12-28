@@ -13197,6 +13197,100 @@ extern "C" GroupItem *popInputField(GroupItem *input)
 	return input;
 }
 
+/*******************************************************************************
+    pourCut -- a manuscript cut at its pour lines (pour lines stroke 3a; Tony's
+    rulings of 2026-12-26 16:18 and 2026-12-27 15:58). The argument holds the
+    text, or a File= attribute naming the file it is in; the file is read here
+    and the argument is never written, so the same manuscript is cut twice
+    alike. A pour line is a line that is only {name:}, from its first column.
+    The answer lists one piece for each pour line, in order: name, line (the
+    pour line's number in the manuscript), to (a holder to the field of that
+    name, found in the current registry and then the search list, never in
+    sTYLEs; left out when none is found), and words (the text up to the next
+    pour line) with textLine, its first line's number. Blank lines next to a
+    pour line are dropped and inner ones kept; a line arrives whole, its
+    leading spaces too. Text ahead of the first pour line is a piece with no
+    name. Where the field found says literal (its own word or its style's), a
+    line that is only {{name:} loses one brace. A File that does not open
+    leaves the attribute unread, holding the path. kant's typeset (utilities)
+    reads the answer, builds the sheet and says every refusal.
+*******************************************************************************/
+extern "C" GroupItem *pourCut(GroupItem *source)
+{
+GroupItem 	*cut = new GroupItem("pourCut");
+	
+	char *text = 0, *owned = 0;
+	GroupItem *fileAt = source ? source->get((char*)"File") : 0;
+	if ( fileAt ) {
+	char *path = fileAt->getText(), rooted[2048];
+	FILE *in = path ? ::fopen(path,"r") : 0;
+	if ( !in && path && *path != '/' ) { ::snprintf(rooted,sizeof rooted,"%s/%s",::incantRoot(),path); in = ::fopen(rooted,"r"); }
+	if ( in ) {
+	::fseek(in,0,SEEK_END); long size = ::ftell(in); ::fseek(in,0,SEEK_SET);
+	owned = (char*)::malloc(size + 1);
+	size = (long)::fread(owned,1,size,in); owned[size] = 0; ::fclose(in);
+	text = owned; }
+	else {
+	GroupItem *unread = new GroupItem((char*)"unread");
+	unread->setText(::copyString(path ? path : (char*)"")); cut->addAttribute(unread); } }
+	else if ( source && source->groupBody->flags.data ) text = source->getText();
+	GroupItem *piece = 0;
+	std::string words;
+	int literal = 0, lineNo = 0, textLine = 0, blanks = 0;
+	auto count = [](const char *tag,int value) { GroupItem *made = new GroupItem((char*)tag); made->setCount(value); return made; };
+	auto close = [&]() {
+	if ( piece && textLine ) {
+	GroupItem *held = new GroupItem((char*)"words");
+	held->setText(::copyString((char*)words.c_str()));
+	piece->addAttribute(held); piece->addAttribute(count("textLine",textLine)); }
+	words.clear(); textLine = 0; blanks = 0; };
+	for ( char *at = text; at && *at; ) {
+	char *end = ::strchr(at,'\n');
+	size_t length = end ? (size_t)(end - at) : ::strlen(at), used = length, n = 1;
+	lineNo++;
+	while ( used && (at[used - 1] == ' ' || at[used - 1] == '\t' || at[used - 1] == '\r') ) used--;
+	//  theShape {name:} and nothing else on the line; doubled is the same shape one brace in
+	int doubled = used > 4 && at[0] == '{' && at[1] == '{';
+	if ( doubled ) n = 2;
+	size_t nameAt = n;
+	while ( n < used && (::isalnum((unsigned char)at[n]) || at[n] == '_') ) n++;
+	int shaped = used > 3 && at[0] == '{' && n > nameAt && n + 2 == used && at[n] == ':' && at[n + 1] == '}';
+	if ( shaped && !doubled ) {
+	close();
+	std::string name(at + 1,n - 1);
+	piece = new GroupItem((char*)"piece");
+	GroupItem *named = new GroupItem((char*)"name");
+	named->setText(::copyString((char*)name.c_str()));
+	piece->addAttribute(named); piece->addAttribute(count("line",lineNo));
+	GroupRules *ruler = GroupControl::groupController->groupRules;
+	GroupItem *found = 0, *registri = ruler->currentRegistry;
+	if ( registri && ::strcmp(registri->groupBody->tag,"sTYLEs") ) found = registri->get((char*)name.c_str());
+	for ( registri = 0; !found && (registri = ruler->searchList->next(registri)); )
+	if ( ::strcmp(registri->groupBody->tag,"sTYLEs") ) found = registri->get((char*)name.c_str());
+	literal = 0;
+	if ( found ) {
+	GroupItem *to = new GroupItem((char*)"to"), *style = found->get((char*)"style");
+	to->setGroup(found); piece->addAttribute(to);
+	if ( style && isGROUP(style->groupBody->flags.data) ) style = style->getGroup();
+	literal = found->get((char*)"literal") || (style && style->get((char*)"literal")); }
+	cut->addMember(piece); }
+	else if ( !used ) { if ( textLine ) blanks++; }
+	else {
+	if ( !piece ) { piece = new GroupItem((char*)"piece"); piece->addAttribute(count("line",lineNo)); cut->addMember(piece); }
+	if ( textLine ) words.append(blanks + 1,'\n');
+	else textLine = lineNo;
+	blanks = 0;
+	//  oneBraceLess only where a manuscript is read, only into a literal field, only a line that is nothing else (Tony, 2026-12-26 16:34)
+	size_t skip = (literal && shaped && doubled) ? 1 : 0;
+	size_t keep = length; if ( keep && at[keep - 1] == '\r' ) keep--;
+	words.append(at + skip,keep - skip); }
+	at = end ? end + 1 : at + length; }
+	close();
+	if ( owned ) ::free(owned);
+	
+	return cut;
+}
+
 // printField print the field passed in to the buffer passed in, in its data type's default format, or in the format handed in
 extern "C" void printField(GroupItem *field, char *format, Buffer *buffer)
 {

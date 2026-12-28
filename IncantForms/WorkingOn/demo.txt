@@ -1,0 +1,17 @@
+{paper:}
+{sectionHead:}
+Which way does the text go?
+
+{prose:}
+Read these four lines as a pour line, a styled run, an insert on its own line and a pair of opening braces.
+
+{example:}
+{{prose:}
+{term: lamp}
+{totalMinutes}
+{{
+
+{prose:}
+The first line starts a fresh paragraph field. The second puts {term: lamp} in bold. The third would read the value of totalMinutes if the form supplied it. The last line shows two ordinary braces.
+
+In a literal example, double the opening brace to show a whole pour line. Other pairs stay as written. A genuine pour line still ends the example, just as it did here.
