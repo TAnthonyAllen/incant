@@ -62,6 +62,18 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-28 afternoon, seals 668 (stroke, bought: pour-typeset) and 669 (SHUTDOWN). SEQ 951 (stroke 3a). Clay's GO 1 of 15:25.
+   STROKE 3a IS BOUGHT (668). typeset(manuscript) (incant/utilities) builds a page from a plain text: a text in hand or a File= field; a line that is only {name:} is a
+   pour line. The first names the sheet, a form, and typeset hands back a furnished deep copy; each later one appends a deep copy of the field it names, holding the text
+   up to the next pour line. No definition is written; twice gives two sheets. The driver is the definitions, the manuscript and show(typeset(manuscript)).
+   pourCut (Commands.rtn) cuts and finds (the search list, never sTYLEs; {{name:} alone is un-doubled into a literal field). The pre-pass that was typeset is typesetRuns.
+   In layout (frameMembers) only the measure: a text member typeset made, with no height written, takes the height its text needs; a written height is honoured.
+   Overflow is a warning naming the first member past the foot, exit 0. Refused by manuscript line, exit 4: a name not found; a first pour line that names a text field;
+   text before any pour line; text after a field that does not say text; a File that does not open; no pour line. A text field is one that says text.
+   show (incant/setup): a deferred show draws the form it was handed; handed nothing by a refused call, it says nothing.
+   Fixtures incant/pop/pourLinesT and pourShowT, 21 formsPop rows (819 -> 840 green). As built: docs/pourLinesRecon.md section 7.
+   Driver to look at: IncantForms/WorkingOn/readOpening (the wiki page; readingFields, opening.txt, demo.txt beside it). It needs 2,876 points at 650 wide.
+   NEXT, not ordered: 3b (print fires a typeset form, into=). MET, not asked: a style and a form field of one name (defining the field wrote onto the style).
 2026-12-27 afternoon, seals 663 (stroke, bought: pour-literal) and 664 (SHUTDOWN). SEQ 947 (stroke 2), 948 (the look). Clay's GO 1 of 15:20 and GO 1 of 15:50.
    STROKE 2 IS BOUGHT (663). literal on a field (its own word, or its style's, merged; not inherited from an enclosing field): drawText skips typeset and the floor
    (drawSpans, request slot literal = 1) cuts the text at line ends only. Indents, runs of spaces, tabs and braces stay; nothing is looked up, nothing refuses. A line never

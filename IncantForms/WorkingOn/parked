@@ -61,7 +61,23 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-28 12:00, at the morning shutdown; read this one first, then docs/wakeup.md).
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-28 16:20, at the afternoon shutdown; read this one first, then docs/wakeup.md).
+   THE AFTERNOON (forms): pour lines stroke 3a built (pour-typeset, SEQ 951), read and looked at by Clay, who leans buy: What Is Incant? sets itself
+     from opening.txt; the driver is the definitions, the manuscript and show(typeset(manuscript)). It waits on Tony's word.
+   NEXT KANT MORNING: A3, then the order under RULED 11:27, below (Clod: the five Ds are ruled there, yes to all).
+   DECIDED (Tony, 2026-12-28 16:20, after his rounds with Chati and the ABT AIs): PRINT WITH TYPESET AND FORMS IS "NOT WORTH BOTHERING WITH YET";
+     "typeset/form is clearly (output.pdf is proof of pudding)". So stroke 3b, the printMode try, into= and the print little language all REST: no
+     order, no try, until there is a customer. show(typeset(manuscript)); is the spelling. printTO stays as it is. The rulings and notes below are
+     kept for that day, not as work (of the eight, 2, 3, 4 and 7 rest; 1, 5, 6 and 8's 3a are built).
+     "print/styles might be worth considering": what print and typesetting share without page layout, expression evaluation, interpolation, formatting,
+     the interpretation of values, perhaps styles (Chati). Design book chapter 2 holds it. "My take, it waits until we got a customer."
+   NEXT FORMS SESSION, Clay's proposal, not ruled: finish the wiki page, for it IS a customer: {rehearsal:} live in the text first (no engine work
+     expected), then the words the fussy typesetter needs, one at a time (next entry).
+   THE FUSSY TYPESETTER'S LIST, seen on the page, none ordered: more space above a heading than below; a hanging indent for the bullets; the
+     space between paragraphs (a whole line today). And {rehearsal:} for the line "Rehearsal form showing Moonlight ...", which stands where the
+     wiki had its picture: rehearsal defined as a form in readingFields, and the live form is in the text. That one needs no engine work to try.
+
+CLAY'S HANDOFF (Clay, 2026-12-28 12:00, at the morning shutdown; read, its kant part still stands).
    THE MORNING (kant, step 5): the 43 placed (docs/oneRoadRecon.md section 8); fixtures-members bought (665); logic-skip built and read by Clay,
      who leans buy (A1, && and || skip their right side; section 10). Switch on: pop 221 rows move, formsPop 20, the ladder 2.
    CLOD: the five Ds are RULED, not waiting: Tony, 11:27, yes to all five; the text is in the next entry.
@@ -223,7 +239,7 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
        WorkingOn, tell Chati). Then narrow the paper: prose wraps and what is below moves down. The same name twice makes two members.
      THE TEST OF DONE: the driver is the definitions, the manuscript and show(typeset(manuscript)); not a line in it about measuring.
      3b (print fires it, into=) is not in it.
-   DOCKETED, an offline try and buy, not ruled (Chati for Tony, theBar, 2026-12-27, WHAT DOES LEFTY KNOW ABOUT PRINTING HIMSELF?): printMode, an
+   AT REST until a customer (Tony, 2026-12-28 16:20). Was: an offline try and buy, not ruled (Chati for Tony, theBar, 2026-12-27, WHAT DOES LEFTY KNOW ABOUT PRINTING HIMSELF?): printMode, an
      attribute holding the action that prints a field: manuscript printMode:=typeset;  rehearsal printMode:=show;  print lefty manuscript
      rehearsal;  gives 43, a typeset page and a window. Print knows nothing of typesetting or forms; the field does. By directives, in scratch.
      WHERE IT GOES (Clay, 2026-12-28): after 3a, BEFORE 3b is ordered, for it may BE 3b. Ruling 2 has print fire only what typeset marked, by a
@@ -255,6 +271,12 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
          should ask for it (printMode). (b) into=pdf names a KIND of place; ruling 7 has into= name a file. One or the other, or both by rule.
          (c) `print x=5 y;` could be an assignment among the items: only words of that registry, only before the first item, are options.
          (d) a field of the user's own called mode or literal, printed first. (e) mode=form beside typeset(manuscript): one job, two spellings.
+     publish (Chati and Tony, an ABT exercise, 2026-12-28 15:17; off the docket): settings in a field, publication mode="typeset" into:=pdf;  brought
+       into the action by :publication;  read by its prints, gone when it ends. It is into ON AN ACTION by another road, and :field a b; is
+       there today with its names written out. CLAY'S READING: (a) its trial rules have a helper print to ORDINARY output; the three untaught readers of
+       12-27 all had the called action FOLLOW its caller, and so does printTO, whose job Tony wants kept. To rule before into on an action is built;
+       lean, follow. (b) closeFile(*into) at the end is printTO(0) again: what the action opened, the action's end should close. (c) mode and into
+       are plain names: any action with a local called mode would print otherwise without meaning to. (d) fireAttributes is an idea of its own.
    THE ABT AI ON into (Chati, theBar, 2026-12-27, INTO, THREE UNINFORMED OPINIONS): three fresh sittings, told no rules, 24 answers of 24 alike,
      and alike with the leans above: the nearest wins, a called action follows, the caller's comes back. (One model three times, as Chati
      says.) For the docketed into on actions and prints it adds two things, neither ruled:
