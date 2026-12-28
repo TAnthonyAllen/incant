@@ -36,7 +36,7 @@ define
         nrAt(argument);
         pixelAt(argument);
         };
-    nrLine code={
+    nrLine newRoad code={
         :argument x y width height;
         if argument["x"];       tx = string $"x=" x;
         else                    tx = "x=-";
@@ -51,7 +51,7 @@ define
         print ~taG tx ty tw th "hidden" nh "noRoom" nr:;
         if argument.listLengtH;
             print +;
-            for grup in argument; members
+            for members grup in argument;
                 nrLine(*grup);
             print $-;
         };

@@ -98,8 +98,8 @@ define
     loTag;
     loDepth = 0;
     // loDump every field below argument: its name, frame, whether it is outlined, its poured member
-    loDump code={
-        for grup in argument; members
+    loDump newRoad code={
+        for members grup in argument;
             ldX = *grup["x"];  ldY = *grup["y"];  ldW = *grup["width"];  ldH = *grup["height"];
             ldB = 0;
             if *grup["border"];     ldB = *grup["border"];
@@ -117,8 +117,8 @@ define
     loWant = 0;
     loSeen = 0;
     loName = "loCell";
-    loFindNth code={
-        for grup in argument; members
+    loFindNth newRoad code={
+        for members grup in argument;
             lfT = string $*grup.taG$;
             if lfT == loName;
                 loSeen += 1;
@@ -145,8 +145,8 @@ define
         lsLaid := setFrame(loReq);
         loFillSay(*lsLaid["loBody"]);
         };
-    loFillSay code={
-        for grup in argument; members
+    loFillSay newRoad code={
+        for members grup in argument;
             lsA := *grup["loOwnFill"];
             lsB := *grup["loVia"];
             lsAf := *lsA["fill"];

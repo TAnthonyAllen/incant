@@ -22,7 +22,7 @@ define
         =:argument x y width height;
         cerr "CHEAT frame" argument.taG sfFrom "x" x "y" y "w" width "h" height:;
         };
-    frameMembers code={
+    frameMembers newRoad code={
         // cheatWitness this copy is the cheat's, and says so on every call
         cheatHits = cheatHits + 1;
         cerr "CHEAT frameMembers" argument.taG:;
@@ -62,7 +62,7 @@ define
    /***************************************************************************
                  Create frame and set width and height
     ***************************************************************************/
-        for grup in argument; members
+        for members grup in argument;
             // hiddenTakesNoRoom an isHidden member is not sized, so it joins no share
             fmHid = *grup.isHiddeN;
             if fmHid == 0;
@@ -118,7 +118,7 @@ define
              Set x and y in frame
     ***************************************************************************/
         // fromTheParent under an overlaying parent a child's declared x and y are measured from the parent's origin (R4); under down or across they are not read, as before
-        for grup in argument; members
+        for members grup in argument;
             fmHid = *grup.isHiddeN;
             if fmHid == 0;
                 =:grup width height x y;
@@ -145,7 +145,7 @@ define
                     if across.datA == 0;    pY += height;
                 if laysOver == 0;
                     if across.datA != 0;    pX += width;
-        for grup in argument; members
+        for members grup in argument;
             fmSkip = *grup.isHiddeN;
             fmGone = *grup.noRooM;
             if fmGone == 1;     fmSkip = 1;

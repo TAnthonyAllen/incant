@@ -42,7 +42,7 @@ define
     clReqAcross form:=clAcross;
     clWant;
     clWord;
-    climb code={
+    climb newRoad code={
         clName = argument.taG;
         if clName == clWant;
             clCur := argument;
@@ -55,7 +55,7 @@ define
                 clHops += 1;
             print :;
         if hasMemberS;
-            for grup in argument; members
+            for members grup in argument;
                 climb(*grup);
         };
     clRun code={

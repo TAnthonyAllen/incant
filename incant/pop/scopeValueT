@@ -48,7 +48,7 @@ define
         else                    print "SV-10 held group has data":;
         print "SV-11 its neighbour still reads" width:;
         };
-    viaCursor code={
+    viaCursor oldRoad code={
         for grup in argument; members
             =:grup height;
             print "SV-9" taG height:;

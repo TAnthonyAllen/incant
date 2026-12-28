@@ -44,8 +44,8 @@ define
         rrLaid := setFrame(rrReq);
         rrRowsIn(*rrLaid["rrBody"]);
         };
-    rrRowsIn code={
-        for grup in argument; members
+    rrRowsIn newRoad code={
+        for members grup in argument;
             rwE := *grup["each"];
             rwC := *grup["rrCell"];
             rwN = string $**rwE.taG$;
@@ -58,8 +58,8 @@ define
     rrWant = 0;
     rrSeen = 0;
     rrName = "rrCell";
-    rrFindNth code={
-        for grup in argument; members
+    rrFindNth newRoad code={
+        for members grup in argument;
             rfT = string $*grup.taG$;
             if rfT == rrName;
                 rrSeen += 1;
@@ -103,8 +103,8 @@ define
     rrSame code={
         rrSameIn(registries["RrThree"]);
         };
-    rrSameIn code={
-        for grup in argument; members
+    rrSameIn newRoad code={
+        for members grup in argument;
             rsmN = string $*grup.taG$;
             rsmV = string $*grup$;
             cout "RR" rrTag rsmN "[" rsmV "]":;

@@ -43,9 +43,9 @@ define
         cerr "RH-3 the same registry said twice: rhOwn [" ooT "]":;
         };
     rhN = 0;
-    rhCount code={
+    rhCount newRoad code={
         rhN = 0;
-        for grup in argument; members
+        for members grup in argument;
             rhN += 1;
         };
     ;

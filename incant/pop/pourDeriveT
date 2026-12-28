@@ -59,9 +59,9 @@ define
         pdL := showForm(argument);
         tsfLine(*pdL);
         };
-    pdDefn code={
+    pdDefn newRoad code={
         pdN = 0;
-        for grup in argument; members
+        for members grup in argument;
             pdN += 1;
         pdHasPour = 0;
         if argument["pour"];    pdHasPour = 1;

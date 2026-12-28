@@ -14,7 +14,7 @@ define
         for srY in srList; attributes
             srSeen = srSeen + 10;
         };
-    srBuilt code={
+    srBuilt oldRoad code={
         for srZ in srList; attributes
             srSeen = srSeen + 100;
         };
@@ -23,7 +23,7 @@ srBuilt();
 cerr "SR-0 built before the say, old spelling:" srSeen:;
 kgSayRoad(SayRoad);
 define
-    srLate code={
+    srLate oldRoad code={
         for srW in srList; attributes
             srSeen = srSeen + 1000;
         };

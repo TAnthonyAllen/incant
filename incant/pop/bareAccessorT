@@ -68,7 +68,7 @@ define
         baW = -listLengtH;
         print "after a prefix" baW:;
         };
-    baWalkO code={
+    baWalkO oldRoad code={
         for g in argument;
             print "all" taG:;
         for g in argument; members
