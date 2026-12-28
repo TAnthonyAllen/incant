@@ -1,0 +1,26 @@
+register(fONTs);
+define
+    fixedFace family="Menlo" size=11;
+    bookFace family="Palatino" size=30 bold;
+    sectionFace family="Palatino" size=22 bold;
+    readingFace family="Palatino" size=18;
+    termFace family="Palatino" size=18 bold;
+    ;
+register(sTYLEs);
+define
+    codeLines lineHeight=17;
+    closeLines lineHeight=36;
+    sectionLines lineHeight=29;
+    openLines lineHeight=26;
+    term font:=termFace;
+    ;
+register(FORMs);
+define
+    paper window down x=40 y=40 width=650 height=2900 margin=36 gap=12 fill:=white color:=black;
+    example text width=100% font:=fixedFace style:=codeLines literal fill:=paleGray;
+    bookTitle text width=100% font:=bookFace style:=closeLines;
+    sectionHead text width=100% font:=sectionFace style:=sectionLines;
+    prose text width=100% font:=readingFace style:=openLines;
+    ;
+bail();
+Proposed lineHeight is the baseline distance in points.

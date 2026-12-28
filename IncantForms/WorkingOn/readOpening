@@ -1,0 +1,14 @@
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+include("IncantForms/WorkingOn/readingFields");
+register(Driver);
+define
+    manuscript File="IncantForms/WorkingOn/opening.txt";
+    ;
+show(typeset(manuscript));
+stop();
+bail();
+From Groups run: incant IncantForms/WorkingOn/readOpening
+The driver is the definitions (readingFields), the manuscript (opening.txt) and show(typeset(manuscript)).

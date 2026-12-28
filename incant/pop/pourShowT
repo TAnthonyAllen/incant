@@ -1,0 +1,29 @@
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    psFace family="Palatino" size=18;
+    ;
+register(FORMs);
+define
+    psPaper down x=0 y=0 width=300 height=300 margin=10 gap=10 fill:=white color:=black font:=psFace path="/tmp/incantTest.pdf";
+    psProse text width=100%;
+    ;
+register(Driver);
+define
+    psWords=({psPaper:}
+{psProse:}
+One.
+{psProse:}
+Two.
+#);
+    ;
+show(typeset(psWords));
+cerr "POURSHOWT SENTINEL":;
+stop();
+bail();
+pourShowT -- pour lines stroke 3a: the whole driver is the definitions, the manuscript and show(typeset(manuscript)).
+unitTests is not loaded here, so show defers: it loads what is missing after its statement and then draws. What it draws
+is the form it was handed, the furnished copy, which is in no registry; FORMs' psPaper has no members. Rows: formsPop.sh.

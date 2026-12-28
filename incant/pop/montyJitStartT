@@ -35,7 +35,7 @@ msOne(setLook);
 msOne(resolveLook);
 msOne(mergeStyles);
 msOne(tsBoxWarn);
-msOne(typeset);
+msOne(typesetRuns);
 msOne(drawWalk);
 msOne(drawText);
 msOne(drawImage);

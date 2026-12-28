@@ -150,13 +150,13 @@ define
         selection all meet real rows. Each row is marked with the member it is
         for: an attribute each holding that member. Under a row, each stands
         for its member (P2): fill:=each (any attribute holding each) is
-        re-pointed at the member (resolveLook), and typeset's inserts read it -- {each} the
+        re-pointed at the member (resolveLook), and typesetRuns' inserts read it -- {each} the
         member's value, {each.taG} its name, {aRegistry.each} that registry's
         entry of the member's name, nothing when it has none. color:=contrast
         (P3) is pourContrast, below. The definition is never written.
         Refused by name: pour on a field that is not down="*" (frameMembers);
         a pour that holds no registry, or an empty one; each outside a poured
-        field (resolveLook, and typeset for an insert). A registry not on the
+        field (resolveLook, and typesetRuns for an insert). A registry not on the
         search list is refused at define, as any := is.
     ***************************************************************************/
     psField;
@@ -969,6 +969,9 @@ define
         fmGap = 0;
         if argument["gap"];     fmGap = argument["gap"];
         fmGapN = 0;
+        // footOfTheRoom where the members' room ends, for overflowSaid below
+        fmEnd = pY + pHeight;
+        fmOver = 0;
         // overlayNamed a parent that names overlay (and neither down nor across) overlays its children: each fills the parent's box unless it declares its own width, height, x or y. A parent naming no direction stacks them, as down does: the old GUI's default, and what descriptions and unitTests' sample rely on (SEQ 626 W3; the default is Tony's to re-rule)
         laysOver    = 0;
         if overlay.datA != 0;
@@ -1018,6 +1021,18 @@ define
                     if across.datA == 0;
                         if fmGapN > 0;      headRoom -= fmGap;
                         fmGapN += 1;
+                // textSaysHowTall a member typeset made (it carries pourLine), a text field with no height written, takes the height its text needs at the width just settled (pour lines stroke 3a; Tony, 2026-12-26 16:18: the form says how wide, the text says how tall). A written height is honoured, and no other field is measured
+                fmPs := *grup;
+                fmPoured = 0;
+                if *fmPs["pourLine"];
+                    if *fmPs["text"];   fmPoured = 1;
+                if height.datA != 0;    fmPoured = 0;
+                if width.datA == 0;     fmPoured = 0;
+                if fmPoured == 1;
+                    measureAt = width;
+                    measureText(*fmPs);
+                    height = textNeeds;
+                    *grup :% copyOf(height);
                 if height.datA != 0;
                     headRoom    -= height;
                 or across.datA != 0;
@@ -1078,6 +1093,18 @@ define
                 if placeY >= boxB;      fmOut = 1;
                 if fmFoot <= boxY;      fmOut = 1;
                 if fmOut == 1;          *grup :. noRooM;
+                // overflowSaid the first member typeset made whose foot passes the room's is said by name and manuscript line: a warning, and the run goes on (pour lines stroke 3a; the sheet does not grow)
+                fmPl := *grup;
+                fmPast = 0;
+                if fmOver == 0;
+                    if *fmPl["pourLine"];
+                        if fmFoot > fmEnd;  fmPast = 1;
+                if fmPast == 1;
+                    fmOver = 1;
+                    fmBy = fmFoot - fmEnd;
+                    fmLn = *fmPl["pourLine"];
+                    fmNm = string $*grup.taG$;
+                    cerr "typeset: WARNING" argument.taG "-- its member" fmNm "from line" fmLn "of the manuscript is the first to pass its foot, by" fmBy "points; the sheet does not grow":;
                 if laysOver == 0;
                     if across.datA == 0;    pY += height;
                     if across.datA == 0;    pY += fmGap;
@@ -1229,7 +1256,7 @@ define
         selectionPick(*sfLaid);
         describePick(*sfLaid);
         fitHeight(*sfLaid);
-        // lookOnTheCopy the copy's top keeps the look this layout resolved through, as laidLook: a holder to the look, or the word none (popups stroke 0, F-158; Tony, 2026-11-23). typeset reads it at draw (tsLookFind). Written after mergeStyles, which would read an empty look as a placeholder, and before frameMembers, where a held form's layout moves the shared look fields
+        // lookOnTheCopy the copy's top keeps the look this layout resolved through, as laidLook: a holder to the look, or the word none (popups stroke 0, F-158; Tony, 2026-11-23). typesetRuns reads it at draw (tsLookFind). Written after mergeStyles, which would read an empty look as a placeholder, and before frameMembers, where a held form's layout moves the shared look fields
         sfLk := new("laidLook");
         if lkHas == 1;      *sfLk := *lkLook;
         if lkHas == 0;      *sfLk = "none";
@@ -1360,7 +1387,7 @@ define
         };
     /***************************************************************************
         resolveLook -- placeholders through the look (SEQ 652 R2, R3). argument
-        is a field on a laid-out copy, or a run's own copy of its style (typeset).
+        is a field on a laid-out copy, or a run's own copy of its style (typesetRuns).
         Its attributes are re-pointed; nothing under it is walked. rlSays is the
         word the refusal opens with: setFrame's, or drawSpans' for a run.
     ***************************************************************************/
@@ -1784,7 +1811,9 @@ define
                 cerr "drawSpans: WARNING" bwField "-- its text names the style" tsRunName "which holds the box attribute" bwTag "-- a run takes font, color, italic and space only":;
         };
     /***************************************************************************
-        typeset -- typesetting T1 (2026-11-12; Clay's pre-pass design, Tony's go).
+        typesetRuns -- typesetting T1 (2026-11-12; Clay's pre-pass design, Tony's go).
+        Named typeset until pour lines stroke 3a (Tony's ruling 1 of 2026-12-27
+        15:58): typeset is now the manuscript's action, below measureText.
         The kant pre-pass: it takes a field's text apart into paragraphs and
         spans and resolves each span's style, and the floor (drawSpans) only
         measures, breaks lines and paints. argument is the field whose own
@@ -1818,7 +1847,7 @@ define
         name and is left as written. This replaces T3's "nothing inside it is
         read as a mark".
     ***************************************************************************/
-    typeset code={
+    typesetRuns code={
         tyTree := tsText(argument);
         clear(tsOut);
         clear(tsRuns);
@@ -2272,7 +2301,7 @@ define
             // climbUp the walk goes on to the enclosing field (style is scoped to the subtree, 2026-11-03)
             dtCur := *dtCur.parenT;
             dtHops += 1;
-        // prePass kant's typeset builds the span list from a source that holds its own string; the floor refuses every other source by name, as it did (typesetting T1, 2026-11-12)
+        // prePass kant's typesetRuns builds the span list from a source that holds its own string; the floor refuses every other source by name, as it did (typesetting T1, 2026-11-12)
         textReq.spans = 0;
         textReq.runs = 0;
         if dtDraw == 1;
@@ -2282,13 +2311,13 @@ define
             dtTopText = *dtSrc.isPointeR;
             if dtHeld == 1;     dtHas = 0;
             if dtTopText == 1;  dtHas = 0;
-            // literalUnread literal on the field: typeset is skipped and the floor draws the text as written, cut at line ends only (pour lines stroke 2; Tony, 2026-12-26 16:34). The field's own word, or its style's, merged; it is not climbed for
+            // literalUnread literal on the field: typesetRuns is skipped and the floor draws the text as written, cut at line ends only (pour lines stroke 2; Tony, 2026-12-26 16:34). The field's own word, or its style's, merged; it is not climbed for
             textReq.literal = 0;
             if *dtSelf["literal"];
                 textReq.literal = 1;
                 dtHas = 0;
             if dtHas != 0;
-                typeset(*dtSrc);
+                typesetRuns(*dtSrc);
                 textReq.spans := tsOut;
                 textReq.runs = tsRunCount;
             textReq.measure = measureAt;
@@ -2318,6 +2347,105 @@ define
             textNeeds = textReq.needs;
             textLines = textReq.lineCount;
         measureAt = 0;
+        };
+    tmSheet;
+    tmWho;
+    tmBad = 0;
+    tmHave = 0;
+    tmNamed = 0;
+    /***************************************************************************
+        typeset -- a manuscript builds its form (pour lines stroke 3a; Tony's
+        rulings of 2026-12-26 16:18 and 2026-12-27 15:26 and 15:58). argument
+        holds the text, or a File= attribute naming its file. A line that is
+        only {name:} is a pour line. The first names the sheet, a form:
+        typeset takes a deep copy of it. Each later one appends a deep copy of
+        the field it names, its text the lines up to the next pour line; a
+        form named there arrives furnished, with no text after it. The answer
+        is the furnished copy, for show. No definition is written, so twice
+        gives two sheets. Each member made here carries pourLine, its line in
+        the manuscript: frameMembers measures a text member that has it and no
+        height, and says the first one past the sheet's foot.
+        pourCut (Commands.rtn) cuts the text and finds the fields: through the
+        search list, never a style. REFUSED, each by manuscript line, and then
+        nothing is handed back: a name not found; text before any pour line; a
+        first pour line that names a text field; text after a pour line whose
+        field is not a text field; a File that does not open; no pour line.
+        A text field is one that says text.
+    ***************************************************************************/
+    typesetSheet code={
+        tmSheet := copyDeep(argument);
+        tmHave = 1;
+        };
+    typesetPiece code={
+        tpP := argument;
+        tpLine = *tpP["line"];
+        tpIsNamed = 0;
+        if *tpP["name"];    tpIsNamed = 1;
+        tpHas = 0;
+        if *tpP["words"];   tpHas = 1;
+        if tpIsNamed == 0;
+            cerr "REFUSED" tmWho "-- line" tpLine "is text before any pour line; a manuscript's first pour line names its sheet (typeset)":;
+            tmBad = 1;
+            return;
+        tpNa := *tpP["name"];
+        tpNm = string $*tpNa$;
+        tmNamed += 1;
+        tpFound = 0;
+        if *tpP["to"];      tpFound = 1;
+        if tpFound == 0;
+            cerr "REFUSED" tmWho "-- line" tpLine "names" tpNm "and no form field of that name is found (typeset)":;
+            tmBad = 1;
+            return;
+        tpTo := *tpP["to"];
+        tpIsText = 0;
+        if **tpTo["text"];  tpIsText = 1;
+        if tmNamed == 1;
+            if tpIsText == 1;
+                cerr "REFUSED" tmWho "-- line" tpLine "names" tpNm "which is a text field; a manuscript's first pour line names its sheet, a form (typeset)":;
+                tmBad = 1;
+                return;
+            typesetSheet(**tpTo);
+        if tpIsText == 0;
+            if tpHas == 1;
+                tpAt = *tpP["textLine"];
+                cerr "REFUSED" tmWho "-- line" tpAt "is text after the pour line for" tpNm "which is not a text field; text goes into a field that says text (typeset)":;
+                tmBad = 1;
+                return;
+        if tmNamed == 1;    return;
+        if tmHave == 0;     return;
+        tpM := copyDeep(**tpTo);
+        tpW := *tpP["words"];
+        if tpHas == 1;      *tpM = *tpW;
+        tpMk := new("pourLine");
+        *tpMk = tpLine;
+        *tpM :% *tpMk;
+        *tmSheet +/ *tpM;
+        };
+    // listAsArgument the walk takes its list as argument: for grup in *x reads the star as text (measured SEQ 724)
+    typesetPieces code={
+        for members grup in argument;
+            typesetPiece(*grup);
+        };
+    typeset code={
+        tmWho = string $argument.taG$;
+        tmBad = 0;
+        tmHave = 0;
+        tmNamed = 0;
+        tmCut := pourCut(argument);
+        tmUnA := *tmCut["unread"];
+        tmUn = 0;
+        if *tmCut["unread"];    tmUn = 1;
+        if tmUn == 1;
+            tmPath = string $*tmUnA$;
+            cerr "REFUSED" tmWho "-- its File names" tmPath "and no such file opens (typeset)":;
+            return 0;
+        typesetPieces(*tmCut);
+        if tmNamed == 0;
+            if tmBad == 0;
+                cerr "REFUSED" tmWho "-- it holds no pour line; a manuscript's first pour line names its sheet (typeset)":;
+                tmBad = 1;
+        if tmBad == 1;      return 0;
+        return *tmSheet;
         };
     /***************************************************************************
         drawImage -- forms step 8 (Tony, 2026-11-10, SEQ 609). A field with an

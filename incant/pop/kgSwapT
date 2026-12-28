@@ -226,7 +226,7 @@ define
         koAction(cardsPick);
         koAction(tsLookFind);
         koAction(tsBoxWarn);
-        koAction(typeset);
+        koAction(typesetRuns);
         koAction(drawWalk);
         koAction(drawText);
         koAction(drawImage);
