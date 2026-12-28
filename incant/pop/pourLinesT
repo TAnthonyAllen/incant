@@ -13,7 +13,6 @@ register(sTYLEs);
 define
     plCode lineHeight=14 literal;
     plOnlyStyle lineHeight=20;
-    plProse lineHeight=24;
     ;
 register(FORMs);
 define
@@ -209,5 +208,5 @@ pourLinesT -- pour lines stroke 3a, typeset(manuscript) (Clay's GO 1 of 2026-12-
 2026-12-27 15:26 and 15:58; branch pour-typeset). The rows are in genLadder/formsPop.sh, which says what each one reads.
 A manuscript is a text; a line that is only {name:} is a pour line. The first names the sheet, a form, and typeset hands back a
 furnished deep copy of it; each later one appends a deep copy of the field it names, holding the text up to the next pour line.
-plHand is the text in hand and plFile the same text in incant/pop/pourLinesT.txt. sTYLEs holds a style called plProse and is
-ahead of FORMs on the search list here: a pour line never finds a style. The run exits 4: the refusals are on purpose.
+plHand is the text in hand and plFile the same text in incant/pop/pourLinesT.txt. sTYLEs holds plOnlyStyle and is ahead of FORMs on
+the search list here: a pour line never finds a style. The run exits 4: the refusals are on purpose.
