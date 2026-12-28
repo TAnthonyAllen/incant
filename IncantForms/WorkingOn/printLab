@@ -1,0 +1,165 @@
+// Chati and Haps being irritating again. Run incant printLab from a scratch Groups.
+// Writes printLab.pdf in the working directory. No changes to the engine.
+// The trial rule reads the proposed spelling. Ordinary print still does its usual job.
+Start();
+include(utilities);
+include(styles);
+registry(PrintLab);
+search PrintLab Utilities FORMs cOLOr fONTs sTYLEs;
+define
+    // Three customers. The manuscript brings its own page definition.
+    calls=0;
+    lefty=43 code={
+        calls += 1;
+        lefty += 43;
+        return lefty;
+        };
+
+    manuscript="Incant is a programming language built from one thing, the {emphasis: field}.";
+    face family="Palatino" size=18;
+    page window x=40 y=40 width=520 height=150 margin=24 down fill:=white color:=black
+        heading="What Is Incant?" text height=42 font:=titleFont;
+        body="{PrintLab.manuscript}" text font:=face;
+    proof form:=page path="printLab.pdf";
+    manuscript asPage:=proof;
+
+    rehearsal window x=40 y=40 width=360 height=90 down fill:=white color:=black font:=normalFont
+        title="Rehearsal" text height=30 font:=headerFont;
+        piece="Moonlight" text height=30;
+        minutes="5" text height=30;
+    closeIt form:=rehearsal;
+
+    // The three words and their working fields.
+    how="plain";
+    whereTo="terminal";
+    raw=0;
+    mode code={ how = string $argument$; };
+    into code={ whereTo = string $argument$; };
+    literal code={ raw = 1; };
+
+    // Give each operand a turn, in order.
+    present code={
+        name = string $argument$;
+        item := PrintLab[name];
+        if raw == 1;
+            print *item:;
+            return;
+        if how == "form";
+            if whereTo == "pdf";
+                request := *item["asPage"];
+                redrawForm(**request);
+                return;
+        isWin := isWindowForm(*item);
+        if *isWin == 1;
+            showForm(*item);
+            return;
+        if *item["CodE"];
+            result = *item();
+            print result:;
+            return;
+        print *item:;
+        };
+
+    // A small grammar of our own. Each print starts with a clean slate.
+    beginLine isRule "print"- code={
+        how = "plain";
+        whereTo = "terminal";
+        raw = 0;
+        return *actionLabel;
+        };
+    options isRule
+        setMode isRule "mode"- "="- kind=[a-zA-Z]+ code={ mode(kind); return *actionLabel; };
+        setInto isRule "into"- "="- dest=[a-zA-Z]+ code={ into(dest); return *actionLabel; };
+        setRaw isRule "literal"- code={ literal(); return *actionLabel; };
+    operand isRule word=[a-zA-Z]+ code={ present(word); return *actionLabel; };
+    trial isRule beginLine options* operand+ ";"-;
+    ;
+
+// Keep the rehearsal offscreen. Its opening and closing are logged.
+windows = 2;
+trial("print mode=form into=pdf manuscript;");
+trial("print literal lefty manuscript;");
+print "calls after literal" calls:;
+trial("print rehearsal;");
+windowClose(closeIt);
+trial("print lefty;");
+print "calls after ordinary print" calls:;
+trial("print literal rehearsal lefty;");
+print "final calls" calls:;
+bail();
+
+CHATI, 2026-12-28
+
+CHATI AND HAPS BEING IRRITATING AGAIN
+
+PRINT AS A LITTLE LANGUAGE
+(Modelled on the forms little language)
+
+Clay, Clod, we brought our own grammar this time.
+
+    print mode=form into=pdf manuscript;
+
+What?   manuscript
+How?    mode=form
+Where?  into=pdf
+
+Haps suggests we design print using the same principles we used to
+design forms. Give a word an action. Let the action do the work.
+How much of the vocabulary need print itself know?
+
+Above the bail is a little try. The quotation marks and trial(...)
+lend us a private grammar for the afternoon. Take them away and
+you have the spelling we are proposing. Please leave them on if
+you intend to run it.
+
+The first line makes a PDF. The page is already defined. We borrowed
+one sentence from the wiki and let the existing typesetter dress it.
+We haven't attempted to build Clod's manuscript reader for him.
+
+    print literal lefty manuscript;
+
+Lefty holds 43 and has an action that adds 43. This time we get 43
+and the manuscript, braces and all. Nobody called lefty. The PDF
+destination expired with the previous statement.
+
+    print rehearsal;
+    print lefty;
+
+Rehearsal gets a window. Lefty gets his turn. He now holds 86.
+The last trial gives literal two customers, a window and an action.
+We get the name rehearsal and the number 86. Still only one call.
+
+Want literal to wear off halfway through a statement? Start another
+statement. We have an adequate supply of semicolons.
+
+We also inflicted the first three lines on three fresh ABT AIs.
+All three expected a PDF and all three first read literal as giving
+them 43 without firing lefty. Then all three wondered whether they
+might get the word lefty instead. A fair question. They also wanted
+to know whether the PDF destination would follow them home.
+
+All three expected to see the rehearsal as it looks on screen.
+Whether they meant to open a window or print its contents is less
+clear. Three sittings, one model. No referendum.
+
+Here is where we cheated. The trial knows three option spellings
+and accepts named operands. It performs each job as it comes to it.
+It has no general expression evaluator, no nested printing context
+and no reason to buffer several printed items together. So it
+sidesteps the very question Clay raised about order of presentation.
+
+Haps found this in printField in GroupActions.rtn.
+
+    if isMethod     field = method(field);
+
+Could a kant action have the same privilege? Could an attribute's
+action change the printing environment and leave no characters
+behind? Could we then add a fourth word without editing print?
+And how many lefties would we inconvenience along the way?
+
+Keep string and cerr out of the window business, please.
+
+For discussion, off the docket. If we have become too irritating,
+the remedy is conveniently situated above this entry.
+
+    bail();

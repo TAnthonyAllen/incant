@@ -62,7 +62,18 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 16:00, at the afternoon shutdown; read this one first, then docs/wakeup.md).
-   SINCE THEN (2026-12-28 10:45): GO 1 in incant++ is step 5, stroke 3. Chati's printMode try is docketed between 3a and 3b, below.
+   SINCE THEN (2026-12-28 11:30): step 5, stroke 3's first part is bought (fixtures-members). GO 1 in incant++ is A1, && and || skip their right
+     side on the new road. Chati's printMode try is docketed between 3a and 3b, below.
+   RULED (Tony, 2026-12-28 11:27, "yes" to all five; the Ds of docs/oneRoadRecon.md section 8; new road only; not built):
+     D1. if x["name"]; is true when the thing is there, a value or not: a registry's entry and an action's local too (his truth ruling of
+         2026-12-23 carried on; truthT 4b was pinned as read and is re-pinned by it).
+     D2. A holder handed to a call or returned is the holder itself; what it holds is written *h.
+     D3. A lookup that finds nothing prints nothing.
+     D4. An if, while or do with no statement refuses by name, as the old road does.
+     D5. print a, ++x:; bumps x and prints it; two signs before a name are never the indent. (-- the same.)
+   NEXT KANT MORNINGS, PARKED FOR THEIR ORDERS, in this order: A3 (return argument; hands back a field named argument); then D1, D4 and D5 with
+     A4 (a.*b refuses by name), small ones that may share a stroke; then A2 (isList with no list). D2 and D3 are today's reading: rows only.
+     Then the fixtures that ask about the old road take oldRoad (section 8, C), and the refusing bodies are looked at by cause.
    THE AFTERNOON (forms): literal bought (663); Tony's four lines (15:26) and his eight rulings (15:58) make print typeset(manuscript); the
      whole driver; the look is docs/pourLinesRecon.md section 6. All of it is under printTO(aForm), below.
    NEXT FORMS SESSION: pour lines stroke 3a. Its text is below, PARKED FOR ITS ORDER.
@@ -222,6 +233,18 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
          string and cerr always give text, so a form can still be named while debugging. It would CHANGE RULING 2 for forms written window.
        COUNT FIRST, in the try: how many prints today are handed a form written window and rely on its name? If the fleet leans on it, say so.
          And a form may need a way to say no (printMode=0, or whatever falls out).
+     PRINT AS A LITTLE LANGUAGE (Chati and Tony, 2026-12-28; IncantForms/WorkingOn/printLab, her own grammar in kant, no engine change; "for
+       discussion, off the docket"): print mode=form into=pdf manuscript;  print literal lefty manuscript;  options first, then the items; each
+       option word has an action, and every print starts clean. Design book chapter 3, a word and a list of expressions, brought to print.
+       CLAY'S READING, not ruled. TAKE: option words live in a registry, each with its action, so a fourth is added without touching print; they
+         stand before the first item and end with the statement; literal means on a print what it means on a form, take it as it is, run and
+         read nothing. This is the shape for the docketed into on a print, and for the printMode try, whose word on a FIELD and on a STATEMENT
+         should be one word.
+       TO SETTLE: (a) her plain `print lefty;` RUNS lefty (86). Kant's does not today: print fires a C++ method (printField, isMethod), never a
+         kant action; lefty bare prints what he holds. If every print ran its field's action, that is every print of an action in the tree. A field
+         should ask for it (printMode). (b) into=pdf names a KIND of place; ruling 7 has into= name a file. One or the other, or both by rule.
+         (c) `print x=5 y;` could be an assignment among the items: only words of that registry, only before the first item, are options.
+         (d) a field of the user's own called mode or literal, printed first. (e) mode=form beside typeset(manuscript): one job, two spellings.
    THE ABT AI ON into (Chati, theBar, 2026-12-27, INTO, THREE UNINFORMED OPINIONS): three fresh sittings, told no rules, 24 answers of 24 alike,
      and alike with the leans above: the nearest wins, a called action follows, the caller's comes back. (One model three times, as Chati
      says.) For the docketed into on actions and prints it adds two things, neither ruled:
