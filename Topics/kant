@@ -7,6 +7,13 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-28 morning, SEQ 949 (assigned by Clod), NOT SEALED: step 5 stroke 3, the fixtures, first part. Trunk unchanged but for docs; branch fixtures-members waits for Tony's buy.
+    PART 1, READ-ONLY (docs/oneRoadRecon.md section 8): the fixtures that build and answer differently with the switch on, placed. A 7, B 5, C 15, D 10 by fixture file.
+        DEFECTS NAMED, NONE CURED: A1 on the new road && and || do not skip their right side (as shipped, any body marked newRoad; no fleet row asks it);
+        A2 a field flagged isList with no list; A3 return argument hands back a field named argument; A4 a.*b says nothing; A5 no warm-up, switch on, exit 139 (a control).
+        FIVE DIFFERENCES NOT RULED (Tony's): D1 a found part with no value in an if; D2 a holder handed to a call or returned; D3 a miss in a print; D4 an if with no statement; D5 ++x as a print item.
+    PART 2, THE BRANCH (section 9): trailing members / attributes in fixture bodies respelled and marked newRoad (14 files, 21 bodies); five fixtures took oldRoad. Switch off, no row moves. Rehearsed: WOULD SEAL.
+    PART 3, switch on in scratch: pop 221 rows move (was 244), formsPop 20 (66), ladder 2 (2). Left: a define inside an action, section 8's fixtures, and makeFieldList (delimitedData, a library body).
 2026-12-27 morning, seals 660 (stroke, bought: one-road-switch), 661 (stroke, bought: unittests-newroad) and 662 (SHUTDOWN). SEQ 945, 946. THE ROAD'S STEP 5 HAS BEGUN.
     STROKE 1, THE SWITCH AND THE WAY BACK (660; d3aa8c14, full text 06cf94ad): pROPERTIEs' oneRoad, 0 as shipped. On, an action's body with no mark is read on kantGrammar once kantGrammar has joined
         loadedFiles; a body that does not build refuses by name, no fallback; a body already built stays where it was built; a rule's action is never switched (step 7); kantJit still compiles marked bodies only.
