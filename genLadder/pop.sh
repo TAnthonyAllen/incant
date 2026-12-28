@@ -10912,7 +10912,7 @@ _ofeq "truthT after jitter = interpreted, line by line (vacuity: 50 lines; tvNew
 #  logicSkipT (Clay's GO 1 of 2026-12-28 11:25; A1 of docs/oneRoadRecon.md section 8): && AND || SKIP THEIR RIGHT SIDE ON THE NEW ROAD. One seat, testOP
 #  (GroupActions.rtn, logicSkip): the right operand of && and || is run only when the left's answer asks for it. Each shape is one body written twice, O marked
 #  oldRoad and N marked newRoad; a row reads "ran:answer" per shape (ran is the sum of the operands that ran: 1, 10, 100) on the old road, the new road, and the
-#  new road after the statement jitter, and wants all three equal to the pin. H7 (run 2026-12-28, the cure taken out, rebuilt): see the stroke's commit.
+#  new road after the statement jitter, and wants all three equal to the pin. H7 (run 2026-12-28 on trunk's sealed binary, d3fd90ba, which has no cure): the twelve value rows all red, the new road reading 11 or 111 where the old reads 1, and four refusals from LS-30 and LS-31.
 run2 logicSkipT "$T/ls.o" "$T/ls.e"; check "logicSkipT runs" 0 $?
 sentinel "logicSkipT sentinel" "$T/ls.e" "LOGICSKIPT SENTINEL"
 grep '^LS-.* O ' "$T/ls.e" | sed 's/ O / /' > "$T/ls.O"
