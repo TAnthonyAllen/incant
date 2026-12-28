@@ -210,3 +210,73 @@ from an old-road body") and its statement runs at run time, right answer. The 13
 kantGrammar DURING the old jit's walk, which the way back prevents. So a refusal by name is already there and costs nothing.
 
 Left as found, Tony's: IncantForms/Windows/tree has two trailing-members loops (lines 110 and 127).
+
+## (8) Stroke 3, part 1: the fixtures that build and answer differently, placed (2026-12-28, read-only; Clay's GO 1 of 10:45; SEQ 949 assigned by Clod)
+
+Trunk dfcdbb44. Nothing in the tree changed. Measured in two scratch overlays of the tree (every file a link, `incant/setup`
+a copy with `oneRoad=1` in one and as shipped in the other), pop once in each with every row's files kept: **off 4768 green
+and 59 red, as banked; on 4527 green and 299 red**, the same 244 rows as section 7. Then each fixture below run both ways
+and read, with a small probe where the cause was not plain. A probe marked "as shipped" ran with the switch OFF in a body
+marked newRoad: what it shows is true on trunk today.
+
+**The letters:** A, a new-road defect; B, a difference already ruled; C, a row that asks about the old road (it takes
+oldRoad and goes at step 8); D, a difference nobody has ruled.
+
+**The count, by fixture file: A 7, B 5, C 15, D 10; five more are not their own difference** (three follow another cause,
+two never moved). Section 7 said 43: its list went by the first word of a row's label, so dotChainT counted twice.
+
+### A: new-road defects (named, not cured)
+
+| defect | fixtures (rows) | what was read |
+|---|---|---|
+| **A1. `&&` and `||` do not skip their right side.** | shortCircuitT (1; the "short-circuit" pair, not printed) | As shipped: `if f && loud();` with f 0 runs loud; `if t || loud();` runs loud; `if f && ++n;` bumps n; `if f && bag.noSuch.deeper;` refuses on the right side. The same in a `while` and on the right of `=`. The old road skips. No fleet row asks the new road this: shortCircT's bodies are all unmarked. incant/utilities has no line with a call after `&&` or `||`. |
+| **A2. A field flagged `isList` that holds no list.** | replaceFlagT (5), flagNearT (1) | `twoAttrs isList;` then `twoAttrs +% copyOf(vv);` in a body: "nextGroup: ERROR twoAttrs does not contain a list", then REFUSED vv, Operator +%, an operand that is nothing; the action ends there. Without the flag the same line works. `l := cD.listLengtH;` on such a field reads 20 where the old road reads 0. |
+| **A3. `return argument;` hands back a field named argument, not the caller's field.** | prefixDotT (2), argWriteT (1), and two of loopAccessorT's five rows | As shipped: `-echo(pw).seven` refuses "instruct has no part named seven"; `@echo(x)` reads "argument"; `r = read(holder);` reads the held field's name with no value. The old road reads -7, x's own tag, 99. |
+| **A4. `a.*b` says nothing.** | dotChainT (4: DC-9's three and "runs") | The old road refuses it by name (the ruling of 2026-09-17: write `a[*b]`). The new road builds it, reads nothing, prints the receiver's own name, exit 0. |
+| **A5. A kantGrammar without its warm-up call ends at exit 139 with the switch on.** | warmupT (3) | The control only (WU-4, WU-H7): a scratch kantGrammar with the warm-up call taken out. With the switch off it refuses by name, exit 4. No shipped file is in that state. Not looked into further. |
+
+### B: already ruled
+
+| fixture (rows) | the ruling | one line |
+|---|---|---|
+| plusUnwrapT (4) | Tony, 2026-12-19, seal 625: operands side by side under `+%`, "no hidden unwrap" | The old road's list arm unwraps a holder one level (SEQ 399); the new road attaches the holder, and the star is written out. |
+| traitFlagsT (4) | Tony, 2026-12-23, seal 647: a holder is true while it holds something | `tfA := hasAttributeS; if tfA;` is always true now; the fixture wants `*tfA` or the test written straight. |
+| clearHolderT (2) | SEQ 561 R3, 2026-11-08: `clear(h)` empties the holder | The rows pin the old road's "today: target emptied"; the new road does what the rule says. |
+| baselineTestsNew (2), and baselineTests' formatTest row | Tony, 2026-11-18 (docs/fixIts.md, the format question): a body takes the format FIRST | unitTests' formatTest is written format-after; on the new road `#12s` pads the item after it. |
+| retProbe (1; the "bare return" row) | A3 of SEQ 509: a bare return hands back nothing | The row pins the old road handing back the statement before (44). |
+
+### C: the row asks about the old road
+
+| fixture (rows) | one line |
+|---|---|
+| loopAccessorT (5) | One body written twice, O unmarked and N marked; three rows compare them. The other two are A3 (its helper laEcho is `return argument;`). |
+| callTruthT (3), ruleResultT (2), ifElseShapeT (1), holdCallT (1), listOperandsT (1) | Each row is labelled old road and pins the old road's answer beside a new-road twin that is green. |
+| kwExprT (2) | KO-2 pins the old road's parse failure on a keyword inside an expression; the new road refuses it by name. |
+| whileOpT, ifOpT, forOpT, doOpT (1 each) | The control "the old road's WhilE, a refused body in an action" (`qa qb + 1`): refused naming xl1. The new road refuses the body by name instead. |
+| unaryClassT (1) | Its body holds two prefixes on one name, an old-road question (bear-trap 52); the new road refuses the body (a list of adjacent operands). |
+| kgSwapT (2) | Counts new-road call lines in a run it expects to have none; with the switch on every body is one. |
+| emptyStaysT (1) | ES-5 is the old C++ jit's answer (its two bodies are no longer handed to it); goes at step 7b. |
+| ruleExprT (1) | RE-6 counts EXPRESSIOn's fires, 2; its helper fId is read on kantGrammar now, so 3. The value is the same. Re-pinned by a sentence at the flip, or fId takes oldRoad. |
+
+### D: not ruled (both answers, and my lean)
+
+| | fixtures (rows) | old road | new road | my lean |
+|---|---|---|---|---|
+| **D1.** `if x["name"];` where what is found is a registry's entry or an action's local, with no value | reference (6), newLocalT (2), compileInT (1) | true: it is there | false: it holds nothing (truthT 4b, pinned as read) | TRUE. A subscript in an if asks "is it there". The reference table prints 1 row of 33 otherwise. |
+| **D2.** a holder handed to a call (`dumpField(h)`) or returned (`return h;`) | ruleThisT (1), ruleReturnT (1), newReturnKindT (1) | what it holds | the holder itself | Keep the new road's (the star law: write `*h`), once A3 is cured. |
+| **D3.** a lookup that finds nothing, printed | dotNameT (1), pointerT (1) | prints 0 | prints nothing | Keep the new road's. |
+| **D4.** `if x; ;` `while x; ;` `do; while x;` (no statement) | refuseLastT (3) | refuses by name, exit 4 (seal 635) | runs, says nothing, exit 0 | The new road refuses too. |
+| **D5.** `++x` as a print item (`print a, ++x, ++x:;`) | baselineTests (2; with formatTest above) | bumps x and prints it (4 5) | reads the two signs as print's indent, prints x as it was (3 3), and leaves the indent two deeper for the rest of the run | The new road bumps, or refuses; it does not indent. |
+
+### Not their own difference
+
+| fixture (rows) | why |
+|---|---|
+| scopeValueNewT (2) | Compared line by line with scopeValueT, whose body refuses on a trailing members. Back with part 2. |
+| the marked-bodies foot (1) | Follows sayRoadT's refusing body (a trailing members). Back with part 2. |
+| collectStmtT (1) | Pushed text handed to `StatemenT()`: step 6's. |
+| acceptStartT (1), chanT (1) | Never moved. Their labels carry a number that differs from run to run (an address; a count of binds). |
+| cheatShow (formsPop, 3) | Its own body frameMembers is a trailing members: one more fixture for part 2. |
+
+**The four pop rows not printed with the switch on:** iterT3's exit row (its body refuses: a keyword inside an expression),
+the short-circuit pair (A1), the dot row (D3), the marked-bodies foot (above).
