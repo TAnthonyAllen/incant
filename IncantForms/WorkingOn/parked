@@ -62,6 +62,7 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-27 16:00, at the afternoon shutdown; read this one first, then docs/wakeup.md).
+   SINCE THEN (2026-12-28 10:45): GO 1 in incant++ is step 5, stroke 3. Chati's printMode try is docketed between 3a and 3b, below.
    THE AFTERNOON (forms): literal bought (663); Tony's four lines (15:26) and his eight rulings (15:58) make print typeset(manuscript); the
      whole driver; the look is docs/pourLinesRecon.md section 6. All of it is under printTO(aForm), below.
    NEXT FORMS SESSION: pour lines stroke 3a. Its text is below, PARKED FOR ITS ORDER.
@@ -201,6 +202,18 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
        WorkingOn, tell Chati). Then narrow the paper: prose wraps and what is below moves down. The same name twice makes two members.
      THE TEST OF DONE: the driver is the definitions, the manuscript and show(typeset(manuscript)); not a line in it about measuring.
      3b (print fires it, into=) is not in it.
+   DOCKETED, an offline try and buy, not ruled (Chati for Tony, theBar, 2026-12-27, WHAT DOES LEFTY KNOW ABOUT PRINTING HIMSELF?): printMode, an
+     attribute holding the action that prints a field: manuscript printMode:=typeset;  rehearsal printMode:=show;  print lefty manuscript
+     rehearsal;  gives 43, a typeset page and a window. Print knows nothing of typesetting or forms; the field does. By directives, in scratch.
+     WHERE IT GOES (Clay, 2026-12-28): after 3a, BEFORE 3b is ordered, for it may BE 3b. Ruling 2 has print fire only what typeset marked, by a
+       mark of its own. printMode:=show written by typeset on the form it hands over is that mark, in plain sight, and print then needs no
+       special case. A form that does not carry it prints its name, as ruled. It would reopen ruling 4 (a form among other items).
+     READ in the code by Clay, for the try and for 3b either way:
+       - printWalk is shared by print, cerr, cout AND string. So the firing cannot sit in printWalk as it is (ruling 3's seat): string typeset(m)
+         would open a window. The same trap as Chati's appendGroup, which the jitter's prints also call. It has to know its sink is print.
+       - print gathers its line and writes it at the end, so a window or an action's own print comes out BEFORE the text to its left.
+       - An action that prints its own field with print would call itself for ever. The try should say how that is stopped.
+       - What does the action hand back: a text to go in the line, or nothing because it did the job itself? The card wants one answer.
    THE ABT AI ON into (Chati, theBar, 2026-12-27, INTO, THREE UNINFORMED OPINIONS): three fresh sittings, told no rules, 24 answers of 24 alike,
      and alike with the leans above: the nearest wins, a called action follows, the caller's comes back. (One model three times, as Chati
      says.) For the docketed into on actions and prints it adds two things, neither ruled:
