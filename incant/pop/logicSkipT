@@ -1,0 +1,565 @@
+Start();
+include(utilities);
+include(unitTests);
+search reset stack Grokking UnitTests Utilities list;
+register(LogicSkipT);
+define
+    lsHits = 0;
+    lsA = 0;
+    lsN = 0;
+    lsP = 0;
+    lsZ = 0;
+    lsU = 1;
+    lsBag
+        here=1;
+    lsList one=1 two=2;
+    T1 newRoad code={ lsHits = lsHits + 1; return 1; };
+    F1 newRoad code={ lsHits = lsHits + 1; return 0; };
+    T10 newRoad code={ lsHits = lsHits + 10; return 1; };
+    F10 newRoad code={ lsHits = lsHits + 10; return 0; };
+    T100 newRoad code={ lsHits = lsHits + 100; return 1; };
+    F100 newRoad code={ lsHits = lsHits + 100; return 0; };
+    lsSame newRoad code={ if argument == 0; return 0; return 1; };
+    ls1O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10();
+            lsA = 1;
+        cerr "LS-1 O" "ran" lsHits "answer" lsA:;
+        };
+    ls1N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10();
+            lsA = 1;
+        cerr "LS-1 N" "ran" lsHits "answer" lsA:;
+        };
+    ls2O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && T10();
+            lsA = 1;
+        cerr "LS-2 O" "ran" lsHits "answer" lsA:;
+        };
+    ls2N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && T10();
+            lsA = 1;
+        cerr "LS-2 N" "ran" lsHits "answer" lsA:;
+        };
+    ls3O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10();
+            lsA = 1;
+        cerr "LS-3 O" "ran" lsHits "answer" lsA:;
+        };
+    ls3N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10();
+            lsA = 1;
+        cerr "LS-3 N" "ran" lsHits "answer" lsA:;
+        };
+    ls4O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10();
+            lsA = 1;
+        cerr "LS-4 O" "ran" lsHits "answer" lsA:;
+        };
+    ls4N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10();
+            lsA = 1;
+        cerr "LS-4 N" "ran" lsHits "answer" lsA:;
+        };
+    ls5O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        while F1() && T10();
+            lsA = lsA + 1;
+            lsP = lsP + 1;
+            if lsP > 1;
+                break;
+        cerr "LS-5 O" "ran" lsHits "answer" lsA:;
+        };
+    ls5N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        while F1() && T10();
+            lsA = lsA + 1;
+            lsP = lsP + 1;
+            if lsP > 1;
+                break;
+        cerr "LS-5 N" "ran" lsHits "answer" lsA:;
+        };
+    ls6O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        while T1() || T10();
+            lsA = lsA + 1;
+            lsP = lsP + 1;
+            if lsP > 1;
+                break;
+        cerr "LS-6 O" "ran" lsHits "answer" lsA:;
+        };
+    ls6N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        while T1() || T10();
+            lsA = lsA + 1;
+            lsP = lsP + 1;
+            if lsP > 1;
+                break;
+        cerr "LS-6 N" "ran" lsHits "answer" lsA:;
+        };
+    ls7O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        do
+            lsP = lsP + 1;
+            if lsP > 1;     break;
+        while F1() && T10();
+        lsA = lsP;
+        cerr "LS-7 O" "ran" lsHits "answer" lsA:;
+        };
+    ls7N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        do
+            lsP = lsP + 1;
+            if lsP > 1;     break;
+        while F1() && T10();
+        lsA = lsP;
+        cerr "LS-7 N" "ran" lsHits "answer" lsA:;
+        };
+    ls8O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        do
+            lsP = lsP + 1;
+            if lsP > 1;     break;
+        while T1() || F10();
+        lsA = lsP;
+        cerr "LS-8 O" "ran" lsHits "answer" lsA:;
+        };
+    ls8N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsP = 0;
+        do
+            lsP = lsP + 1;
+            if lsP > 1;     break;
+        while T1() || F10();
+        lsA = lsP;
+        cerr "LS-8 N" "ran" lsHits "answer" lsA:;
+        };
+    ls9O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = F1() && T10();
+        cerr "LS-9 O" "ran" lsHits "answer" lsA:;
+        };
+    ls9N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = F1() && T10();
+        cerr "LS-9 N" "ran" lsHits "answer" lsA:;
+        };
+    ls10O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = T1() || T10();
+        cerr "LS-10 O" "ran" lsHits "answer" lsA:;
+        };
+    ls10N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = T1() || T10();
+        cerr "LS-10 N" "ran" lsHits "answer" lsA:;
+        };
+    ls11O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = T1() && T10();
+        cerr "LS-11 O" "ran" lsHits "answer" lsA:;
+        };
+    ls11N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = T1() && T10();
+        cerr "LS-11 N" "ran" lsHits "answer" lsA:;
+        };
+    ls12O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = F1() || F10();
+        cerr "LS-12 O" "ran" lsHits "answer" lsA:;
+        };
+    ls12N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = F1() || F10();
+        cerr "LS-12 N" "ran" lsHits "answer" lsA:;
+        };
+    ls13O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = lsSame(F1() && T10());
+        cerr "LS-13 O" "ran" lsHits "answer" lsA:;
+        };
+    ls13N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = lsSame(F1() && T10());
+        cerr "LS-13 N" "ran" lsHits "answer" lsA:;
+        };
+    ls14O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = lsSame(T1() || T10());
+        cerr "LS-14 O" "ran" lsHits "answer" lsA:;
+        };
+    ls14N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        lsA = lsSame(T1() || T10());
+        cerr "LS-14 N" "ran" lsHits "answer" lsA:;
+        };
+    ls15O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        for lsE in lsList;
+            if F1() && T10();
+                lsA = lsA + 1;
+        cerr "LS-15 O" "ran" lsHits "answer" lsA:;
+        };
+    ls15N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        for lsE in lsList;
+            if F1() && T10();
+                lsA = lsA + 1;
+        cerr "LS-15 N" "ran" lsHits "answer" lsA:;
+        };
+    ls16O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        for lsE in lsList;
+            if T1() || T10();
+                lsA = lsA + 1;
+        cerr "LS-16 O" "ran" lsHits "answer" lsA:;
+        };
+    ls16N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        for lsE in lsList;
+            if T1() || T10();
+                lsA = lsA + 1;
+        cerr "LS-16 N" "ran" lsHits "answer" lsA:;
+        };
+    ls17O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10() && T100();
+            lsA = 1;
+        cerr "LS-17 O" "ran" lsHits "answer" lsA:;
+        };
+    ls17N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10() && T100();
+            lsA = 1;
+        cerr "LS-17 N" "ran" lsHits "answer" lsA:;
+        };
+    ls18O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && F10() && T100();
+            lsA = 1;
+        cerr "LS-18 O" "ran" lsHits "answer" lsA:;
+        };
+    ls18N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && F10() && T100();
+            lsA = 1;
+        cerr "LS-18 N" "ran" lsHits "answer" lsA:;
+        };
+    ls19O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && T10() && T100();
+            lsA = 1;
+        cerr "LS-19 O" "ran" lsHits "answer" lsA:;
+        };
+    ls19N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && T10() && T100();
+            lsA = 1;
+        cerr "LS-19 N" "ran" lsHits "answer" lsA:;
+        };
+    ls20O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10() || T100();
+            lsA = 1;
+        cerr "LS-20 O" "ran" lsHits "answer" lsA:;
+        };
+    ls20N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10() || T100();
+            lsA = 1;
+        cerr "LS-20 N" "ran" lsHits "answer" lsA:;
+        };
+    ls21O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10() || T100();
+            lsA = 1;
+        cerr "LS-21 O" "ran" lsHits "answer" lsA:;
+        };
+    ls21N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10() || T100();
+            lsA = 1;
+        cerr "LS-21 N" "ran" lsHits "answer" lsA:;
+        };
+    ls22O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || F10() || F100();
+            lsA = 1;
+        cerr "LS-22 O" "ran" lsHits "answer" lsA:;
+        };
+    ls22N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || F10() || F100();
+            lsA = 1;
+        cerr "LS-22 N" "ran" lsHits "answer" lsA:;
+        };
+    ls23O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10() || T100();
+            lsA = 1;
+        cerr "LS-23 O" "ran" lsHits "answer" lsA:;
+        };
+    ls23N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() && T10() || T100();
+            lsA = 1;
+        cerr "LS-23 N" "ran" lsHits "answer" lsA:;
+        };
+    ls24O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10() && T100();
+            lsA = 1;
+        cerr "LS-24 O" "ran" lsHits "answer" lsA:;
+        };
+    ls24N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() || T10() && T100();
+            lsA = 1;
+        cerr "LS-24 N" "ran" lsHits "answer" lsA:;
+        };
+    ls25O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && F10() || F100();
+            lsA = 1;
+        cerr "LS-25 O" "ran" lsHits "answer" lsA:;
+        };
+    ls25N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if T1() && F10() || F100();
+            lsA = 1;
+        cerr "LS-25 N" "ran" lsHits "answer" lsA:;
+        };
+    ls26O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10() && F100();
+            lsA = 1;
+        cerr "LS-26 O" "ran" lsHits "answer" lsA:;
+        };
+    ls26N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if F1() || T10() && F100();
+            lsA = 1;
+        cerr "LS-26 N" "ran" lsHits "answer" lsA:;
+        };
+    ls27O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsZ && ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-27 O" "ran" lsHits "answer" lsA:;
+        };
+    ls27N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsZ && ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-27 N" "ran" lsHits "answer" lsA:;
+        };
+    ls28O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU || ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-28 O" "ran" lsHits "answer" lsA:;
+        };
+    ls28N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU || ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-28 N" "ran" lsHits "answer" lsA:;
+        };
+    ls29O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU && ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-29 O" "ran" lsHits "answer" lsA:;
+        };
+    ls29N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU && ++lsN;
+            lsA = 1;
+        lsHits = lsN;
+        cerr "LS-29 N" "ran" lsHits "answer" lsA:;
+        };
+    ls30O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsZ && lsBag.noSuch.deeper;
+            lsA = 1;
+        cerr "LS-30 O" "ran" lsHits "answer" lsA:;
+        };
+    ls30N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsZ && lsBag.noSuch.deeper;
+            lsA = 1;
+        cerr "LS-30 N" "ran" lsHits "answer" lsA:;
+        };
+    ls31O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU || lsBag.noSuch.deeper;
+            lsA = 1;
+        cerr "LS-31 O" "ran" lsHits "answer" lsA:;
+        };
+    ls31N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        if lsU || lsBag.noSuch.deeper;
+            lsA = 1;
+        cerr "LS-31 N" "ran" lsHits "answer" lsA:;
+        };
+    ls32O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        cerr "LS-32 O" "item", F1() && T10():;
+        cerr "LS-32 O" "ran" lsHits "answer" lsA:;
+        };
+    ls32N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        cerr "LS-32 N" "item", F1() && T10():;
+        cerr "LS-32 N" "ran" lsHits "answer" lsA:;
+        };
+    ls33O oldRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        cerr "LS-33 O" "item", T1() || T10():;
+        cerr "LS-33 O" "ran" lsHits "answer" lsA:;
+        };
+    ls33N newRoad code={
+        lsHits = 0; lsA = 0; lsN = 0;
+        cerr "LS-33 N" "item", T1() || T10():;
+        cerr "LS-33 N" "ran" lsHits "answer" lsA:;
+        };
+    ;
+cerr "LS BEFORE":;
+ls1O();
+ls1N();
+ls2O();
+ls2N();
+ls3O();
+ls3N();
+ls4O();
+ls4N();
+ls5O();
+ls5N();
+ls6O();
+ls6N();
+ls7O();
+ls7N();
+ls8O();
+ls8N();
+ls9O();
+ls9N();
+ls10O();
+ls10N();
+ls11O();
+ls11N();
+ls12O();
+ls12N();
+ls13O();
+ls13N();
+ls14O();
+ls14N();
+ls15O();
+ls15N();
+ls16O();
+ls16N();
+ls17O();
+ls17N();
+ls18O();
+ls18N();
+ls19O();
+ls19N();
+ls20O();
+ls20N();
+ls21O();
+ls21N();
+ls22O();
+ls22N();
+ls23O();
+ls23N();
+ls24O();
+ls24N();
+ls25O();
+ls25N();
+ls26O();
+ls26N();
+ls27O();
+ls27N();
+ls28O();
+ls28N();
+ls29O();
+ls29N();
+ls30O();
+ls30N();
+ls31O();
+ls31N();
+ls32O();
+ls32N();
+ls33O();
+ls33N();
+jitter;
+cerr "LS AFTER":;
+ls1N();
+ls2N();
+ls3N();
+ls4N();
+ls5N();
+ls6N();
+ls7N();
+ls8N();
+ls9N();
+ls10N();
+ls11N();
+ls12N();
+ls13N();
+ls14N();
+ls15N();
+ls16N();
+ls17N();
+ls18N();
+ls19N();
+ls20N();
+ls21N();
+ls22N();
+ls23N();
+ls24N();
+ls25N();
+ls26N();
+ls27N();
+ls28N();
+ls29N();
+ls30N();
+ls31N();
+ls32N();
+ls33N();
+cerr "LOGICSKIPT SENTINEL":;
+stop();
+
+logicSkipT -- && and || skip their right side on the new road (A1 of docs/oneRoadRecon.md section 8; Clay's GO 1 of 2026-12-28 11:25).
+
+`f && x` with f false does not run x; `t || x` with t true does not run x. Does not run is whole: no call, no ++, no lookup,
+no refusal. Each shape is one body written twice, O marked oldRoad and N marked newRoad, and pop.sh asks that the two lines agree
+and equal the pinned line. After the statement jitter every N body runs again: the same lines, or the row is red.
+
+T1, T10, T100 answer 1 and F1, F10, F100 answer 0; each adds its number to lsHits, so "ran" says which operands ran
+(11 = the first two). "answer" is what the expression did: the arm ran (1), the passes made, or the value stored.
+
+LS-1..4    if               LS-5,6   while            LS-7,8   do ... while       LS-9..12  the right of =
+LS-13,14   an argument      LS-15,16 inside a for (two passes)
+LS-17..19  a && b && c      LS-20..22 a || b || c     LS-23..26 the two mixed, read left to right as the old road reads them
+LS-27..29  a ++ on the right: "ran" is the bumped field (29 is the control: the left is true, so it bumps)
+LS-30,31   a lookup two parts past a miss on the right: skipped, so no refusal and exit 0
+LS-32,33   a print item

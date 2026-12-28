@@ -318,3 +318,29 @@ unknownNameT, opEqFoldT, kindJ1T, exprPinT); section 8's A, B, C and D fixtures 
 **formsPop's 20:** refusalsT 14 (a define inside an action); pourMembersT 6, a body I did not own: `makeFieldList` in
 IncantForms/WorkingOn/delimitedData is a LIBRARY body with a trailing members (not a fixture, so not respelled here).
 **The ladder's 2:** JPl, as stroke 2.
+
+## (10) A1 cured on the new road: && and || skip their right side (2026-12-28; branch `logic-skip`; Clay's GO 1 of 11:25; SEQ 950 assigned by Clod)
+
+**One seat, in the ops; none in the builder.** `testOP` (GroupActions.rtn, `logicSkip`) used to run an instruct's right
+operand before it looked at the op. For `&&` and `||` it now waits: the left runs, its truth (truthByValue, unchanged) is
+read, and the right is run only if `&&` saw true or `||` saw false. The answer when both run is what it was.
+
+**Rows:** `incant/pop/logicSkipT`, 33 shapes, each written on both roads and run again after `jitter;`: if, while,
+do ... while, the right of =, an argument, inside a for, a print item, the two chains and the two mixed, a `++` and a lookup
+past a miss on the right. All agree: old road, new road, new road compiled. 15 pop rows (4783 green, 59 red).
+**H7:** on trunk's sealed binary, without the cure, the twelve value rows are all red.
+**The kant jitter:** it never builds `&&` or `||` natively (its native expressions are + - * /); the statement is run by
+testOP inside the compiled body, so it takes the cure with no change. 31 of the fixture's 33 bodies were built; two (a lookup
+two parts deep) were handed back whole by name, and answer the same.
+**Standing pins:** none moved, in pop, the ladder or formsPop.
+
+**The read: shipped bodies on the new road that hold && or ||.** `incant/utilities`: one line (listRules,
+`if !length || grup IN listed;`). `incant/query`: queryBuild writes `return queryLeaf(a) && queryLeaf(a) ...` as text and
+compiles it; queryLeaf counts its calls in the call record, and runQuery sets that count to 0 before each candidate, so a
+skipped leaf is not missed. (`incant/kantGrammar` has four `&&` lines, plain compares, in rule actions, which stay on the
+old road.) **None leaned on the right side running.**
+
+**A3 sized (`return argument;`), not started:** no shipped body on the new road says `return argument;` (utilities,
+kantGrammar, kantJitter, kantPassTwo, query, queryFile, Controls, Windows, tutorial, IBkant, delimitedData: none). In the
+fleet: prefixDotT (2 rows), argWriteT (1), loopAccessorT (2) with the switch on. The cure looks like one seat where a
+new-road return hands back its value: follow the argument binding there, as testOP already does for operands.
