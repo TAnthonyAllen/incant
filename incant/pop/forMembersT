@@ -35,11 +35,11 @@ define
             ft := *fmX.taG;
             print "FM-2" ft:;
         };
-    oldRoad code={
+    fmOld oldRoad code={
         for grup in fmSrc; members
             ft := *grup.taG; print "FM-0" ft:;
         };
-    oldRoadAttrs code={
+    fmOldAttrs oldRoad code={
         for grup in fmSrc; attributes
             ft := *grup.taG; print "FM-0a" ft:;
         };
@@ -100,8 +100,8 @@ define
         m3=13;
     ;
 cerr "FM oldRoad runs first, interpreted":;
-oldRoad();
-oldRoadAttrs();
+fmOld();
+fmOldAttrs();
 fmNew(fwdMembers);
 fmNew(backAttrs);
 fmNew(cursorAttrs);
@@ -133,14 +133,14 @@ other word there refuses by its own name, and nothing falls back. The old road's
 (`for x in y; members`) refuses on the new road with a line naming the new spelling. Stroke 3b (2026-11-20) rules
 `for attributes x in y;` the same shape. Rows prefixed FM-.
 
-FM-0   the old road's `for x in y; members`, interpreted (oldRoad): the oracle for FM-1.
+FM-0   the old road's `for x in y; members`, interpreted (fmOld, marked oldRoad): the oracle for FM-1.
 FM-1   members only, first to last: the same tags as FM-0.
 FM-2   members only, last to first.
 FM-4   the plain for walks the whole list, attributes included (control: unchanged by the stroke).
 FM-5   a plain for whose block starts on the next line still builds (yesterday's skipper trap does not arm: the
        members shapes fail before any newline is crossed).
 FM-10  a members loop whose block starts on the next line, with continue and break.
-FM-0a  the old road's `for x in y; attributes`, interpreted (oldRoadAttrs): the oracle for FM-6.
+FM-0a  the old road's `for x in y; attributes`, interpreted (fmOldAttrs, marked oldRoad): the oracle for FM-6.
 FM-3   attributes only, last to first (stroke 3b).
 FM-6   `for attributes x in y;` (stroke 3b, Tony 2026-11-20): attributes only, first to last, the same tags as FM-0a.
 FM-11  a cursor named attributesX is a cursor: the plain walk.

@@ -280,3 +280,41 @@ two never moved). Section 7 said 43: its list went by the first word of a row's 
 
 **The four pop rows not printed with the switch on:** iterT3's exit row (its body refuses: a keyword inside an expression),
 the short-circuit pair (A1), the dot row (D3), the marked-bodies foot (above).
+
+## (9) Stroke 3, part 2: the trailing members / attributes in fixture bodies (2026-12-28; branch `fixtures-members`, not bought)
+
+**Respelled (`for members x in y;`) and marked newRoad: 14 files, 21 bodies, 23 loops.** clickKeysT (ckTracks, plWalk), climbT
+(climb), envT (envList), kgOnceT (koLoaded), layOrderT (loDump, loFindNth, loFillSay), mergeNoListT (mnKids), noRoomT (nrLine),
+pourDeriveT (pdDefn), pourEmptyT (peSay, peFill), pourMembersT (pmWalk, pmOrder), pourT (ptDefCount), registryHomeT (rhCount),
+rowRecordT (rrRowsIn, rrFindNth, rrSameIn), and IncantForms/WorkingOn/cheat (frameMembers, three loops; cheatShow's rows).
+
+**The question is the old spelling: marked oldRoad, not respelled (5 fixtures, 7 bodies).** bareAccessorT (baWalkO, the old-road
+twin of baWalkN), scopeValueT (viaCursor, the old-road half that scopeValueNewT is compared with), newRoadMarkT (nmBadOld, the
+unmarked control), sayRoadT (srBuilt and srLate, "built on the old road" and "defined after the say"), forMembersT (its two
+oracle bodies, renamed fmOld and fmOldAttrs: they were named oldRoad and oldRoadAttrs, and the mark is that word).
+
+**Left as they are, on purpose.** Bodies whose row is the REFUSAL of the trailing spelling: forMembersT's trailing (FM-9),
+newRoadMarkT's nmBad, sayRoadT's srBad. oneRoadT, oneRoadStartT and kgSwapT: the switch's own fixtures. describeT and lateAttrT
+do not load kantGrammar, so the switch does not reach them; they did not move and wait for step 8.
+
+**Switch off (the tree, the branch): pop 4768 green and 59 red, formsPop 819 green and 1 red. No row moves and no pin changed.**
+(Two labels carry a number that changes by itself: an address, and the count of fixture names.)
+
+**Switch on, in scratch, the fleets once:**
+
+| | stroke 2 | now |
+|---|---|---|
+| pop rows that move | 244 | 221 |
+| formsPop rows that move | 66 | 20 |
+| ladder rows that move | 2 | 2 |
+
+Fewer pop rows went than section 7's 75 because the five oldRoad fixtures and the three refusal bodies were never going to
+move, and some of the 75 were counted under two causes.
+
+**By cause, pop's 221:** a define inside an action (defineKeepT 22, defineNotEndedT 18, redefineCodeT 12, defineBodyT 5,
+redefineLocalsT 3 and kin: the "other refusing bodies", about 120 rows with attrEmptiedT, kindLiftT, valueTargetT, optFlagsT,
+unknownNameT, opEqFoldT, kindJ1T, exprPinT); section 8's A, B, C and D fixtures (about 75 rows); the switch's own fixtures
+(oneRoadT 3, kgSwapT 2, sayRoadT's control 1); pushed text (collectStmtT 1).
+**formsPop's 20:** refusalsT 14 (a define inside an action); pourMembersT 6, a body I did not own: `makeFieldList` in
+IncantForms/WorkingOn/delimitedData is a LIBRARY body with a trailing members (not a fixture, so not respelled here).
+**The ladder's 2:** JPl, as stroke 2.

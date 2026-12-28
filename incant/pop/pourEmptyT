@@ -42,10 +42,10 @@ define
     wordsRequest query:=words source:=PeSource;
     none isQuery kind="nosuchkind";
     noneRequest query:=none source:=PeSource;
-    peSay code={
+    peSay newRoad code={
         peN = 0;
         peXs = "at";
-        for grup in argument; members
+        for members grup in argument;
             peN += 1;
             psOne = *grup["x"];
             peXs = string $peXs$ "," $psOne$;
@@ -57,9 +57,9 @@ define
         peSay(*plLaid["peBody"]);
         cerr "PE" argument.taG "height" plH "rows" peN "x" peXs:;
         };
-    peFill code={
+    peFill newRoad code={
         clear(PeRows);
-        for grup in argument; members
+        for members grup in argument;
             PeRows +/ copyOf(*grup);
         };
     peAsk code={

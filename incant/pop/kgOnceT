@@ -17,9 +17,9 @@ define
         koM := *koS.listLengtH;
         cerr "KO terms FOr" koL "STARt" koM:;
         };
-    koLoaded code={
+    koLoaded newRoad code={
         koN = 0;
-        for grup in loadedFiles; attributes
+        for attributes grup in loadedFiles;
             koT = string $*grup.taG$;
             if koT == "kantGrammar";    koN = koN + 1;
         cerr "KO loadedFiles entries named kantGrammar" koN:;

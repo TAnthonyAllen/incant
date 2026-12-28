@@ -8,8 +8,8 @@ cout "EN PAGE files":;
 show(rqFiles);
 search EnvT FORMs Utilities cOLOr fONTs sTYLEs list;
 define
-    envList code={
-        for grup in loadedFiles; attributes
+    envList newRoad code={
+        for attributes grup in loadedFiles;
             glN = string $*grup.taG$;
             cout "loaded" glN:;
         };

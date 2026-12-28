@@ -19,8 +19,8 @@ define
         if *mnH["strokeColor"];     mnV = *mnH["strokeColor"];
         print "MN" mnT "length" mnL "strokeColor" mnV:;
         };
-    mnKids code={
-        for grup in argument; members
+    mnKids newRoad code={
+        for members grup in argument;
             mnRead(*grup);
         };
     ;

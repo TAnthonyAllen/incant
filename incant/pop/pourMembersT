@@ -114,8 +114,8 @@ define
     pmRows = 0;
     pmCells = 0;
     pmLabels = 0;
-    pmWalk code={
-        for grup in argument; members
+    pmWalk newRoad code={
+        for members grup in argument;
             pwT = string $*grup.taG$;
             if pwT == "pmRow";      pmRows += 1;
             if pwT == "pmCell";     pmCells += 1;
@@ -154,8 +154,8 @@ define
         };
     pmAttach onClick:=pmHeading;
     pmClickAt form:=listExample px=600 py=28;
-    pmOrder code={
-        for shownRow in argument; members
+    pmOrder newRoad code={
+        for members shownRow in argument;
             titleText := *shownRow[1];
             cout "PM TRACK" titleText:;
         };
