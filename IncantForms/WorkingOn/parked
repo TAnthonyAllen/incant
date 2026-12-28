@@ -214,6 +214,14 @@ DOCKETED, design, not ruled, not built (Tony and Chati, 2026-12-27; theBar, PRIN
        - print gathers its line and writes it at the end, so a window or an action's own print comes out BEFORE the text to its left.
        - An action that prints its own field with print would call itself for ever. The try should say how that is stopped.
        - What does the action hand back: a text to go in the line, or nothing because it did the job itself? The card wants one answer.
+     THE ABT AIs ON IT (Chati, by Tony in chat, 2026-12-28 10:47). `print aForm;` cold: two say text on the console, one a printer, none a window.
+       Shown a definition that says window: six of six, over two experiments, expect the window. With printMode:=show written: the window, and
+       some call it redundant. `s = string aForm;`: three of three, text, and no window opens.
+       CHATI'S IDEA, not ruled: the attribute window itself supplies printMode:=show; nobody writes it on a window.
+       CLAY'S LEAN, for the try: yes. A form written window is shown by print; what typeset hands over is shown; any other field prints as today;
+         string and cerr always give text, so a form can still be named while debugging. It would CHANGE RULING 2 for forms written window.
+       COUNT FIRST, in the try: how many prints today are handed a form written window and rely on its name? If the fleet leans on it, say so.
+         And a form may need a way to say no (printMode=0, or whatever falls out).
    THE ABT AI ON into (Chati, theBar, 2026-12-27, INTO, THREE UNINFORMED OPINIONS): three fresh sittings, told no rules, 24 answers of 24 alike,
      and alike with the leans above: the nearest wins, a called action follows, the caller's comes back. (One model three times, as Chati
      says.) For the docketed into on actions and prints it adds two things, neither ruled:
