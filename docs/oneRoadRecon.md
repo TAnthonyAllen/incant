@@ -441,3 +441,17 @@ or an entry found by name).
 - The question under both is Tony's: is `++ x`, with a space, the indent (SEQ 469) or the bump (the old road)?
 - Seen on the way, context only, no row red: `print "text" --:;` takes the `--` as a postfix on the quoted text on the
   new road and shortens the text itself, again on each run.
+
+**D4, one more shape (Clay's check of 2026-12-29 10:47; it was so).** An empty statement hands up no slot, so on the new
+road `if x; ; else foo;` put the else in the then arm: x true ran foo, x false ran nothing, and nothing was said. The
+same with `if x; ; or y; foo;`, and with the or's statement empty (`if x; a; or y; ; else foo;`: x false and y true ran
+foo). The old road refuses by name when the arm whose statement is missing is the one taken, and otherwise runs the
+other arm. **Cured:** an if or an or with no statement and an else or an or after it refuses by name (`REFUSED If`, or
+`ELSEIf` for an or), when the body is built, as A4's does, so the body is refused whole and neither arm runs. With
+nothing after it (`if x; ;`) it is still opIf's, when it runs. **The seat is ruleOpOf** (ruleActions.rtn, emptyThen), the
+C++ helper kantGrammar's default action asks for its operator (Tony's pick, 2026-12-29). Built first as seven lines of
+kant in that default action, it moved the action's walk-line counts in 39 standing rows (ruleDoorT 11, ruleForT 12,
+ruleIfT 15, termCountT 1; what SEQ 867 re-pinned); in ruleOpOf no row moves. Rows: the three shapes and a control in
+fourSmallT, two pop rows; pop 4810 green, the same 59 red. H7: with trunk's kantGrammar and binary the three bodies
+build and say nothing. Seen on the way, context only: `if argument;` in a new-road action called with 0 is true (the
+argument is a holder), on trunk too.

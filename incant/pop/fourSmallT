@@ -117,7 +117,7 @@ A4: a.*b in a body refuses by name with the cure, when the body is built, so fsD
 build and neither of its lines prints. fsCure is the cure a[*b] (7) and a star after a dot's operand as times (14).
 D4, the empty statement before an else or an or (Clay's check of 2026-12-29 10:47): `if x; ; else foo;`, `if x; ; or y; foo;` and
 `if x; a; or y; ; else foo;`. The empty statement hands up no slot, so before the cure the else arrived as the then arm and ran
-when the condition was TRUE. The builder (OPERATOr, emptyThen) now refuses each by name when the body is built, so fsEmptyElse,
+when the condition was TRUE. ruleOpOf (C++, emptyThen), which the default action asks for its operator, now refuses each by name when the body is built, so fsEmptyElse,
 fsEmptyOr and fsOrEmpty do not build and none of their lines print. fsGood is the control: a good if / or / else reads
 5 5, 6 7 and, with the or false too, 7 7.
 Everything is run again after jitter; a body the C++ jitter will not take runs interpreted, and says so.

@@ -14818,6 +14818,20 @@ extern "C" GroupItem *ruleOpOf(GroupItem *label)
 {
 GroupItem 	*rule = 0;
 GroupItem 	*hold = 0;
+GroupItem 	*slot = 0;
+int 		sawStatement = 0;
+int 		sawElse = 0;
+	// emptyThen an if or an or with an empty statement and an else or an or after it refuses by name: the empty statement hands up no slot, so the else would arrive in opIf as the then arm and run when the condition is TRUE (Clay's check, 2026-12-29; Tony's D4, and his pick of this seat). With nothing after it opIf sees the missing arm itself, when it runs
+	if ( label && label->groupBody->groupList )
+		while ( slot = label->next(slot) )
+			{
+			if ( ::compare(slot->groupBody->tag,"STATEMENt") == 0 )
+				sawStatement = 1;
+			if ( ::compare(slot->groupBody->tag,"ELSe") == 0 )
+				sawElse = 1;
+			}
+	if ( sawElse && !sawStatement )
+		return ::refuse(label,"the condition parsed but its governed statement is MISSING: an `if <cond>;` or an `or <cond>;` with no statement at all, before an else or an or");
 	if ( label && label->groupBody->flags.isLabel )
 		rule = label->labelOf;
 	if ( rule )
