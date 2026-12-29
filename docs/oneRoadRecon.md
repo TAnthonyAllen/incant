@@ -345,7 +345,7 @@ kantGrammar, kantJitter, kantPassTwo, query, queryFile, Controls, Windows, tutor
 fleet: prefixDotT (2 rows), argWriteT (1), loopAccessorT (2) with the switch on. The cure looks like one seat where a
 new-road return hands back its value: follow the argument binding there, as testOP already does for operands.
 
-## (11) A3 on the new road: `return argument;` hands back the caller's field (2026-12-29; branch `return-argument`, NOT BOUGHT, stopped at the order's stop; Clay's GO 1 of 09:17; SEQ 952 assigned by Clod)
+## (11) A3 on the new road: `return argument;` hands back the caller's field (2026-12-29; branch `return-argument`; Clay's GO 1 of 09:17 and of 09:46; SEQ 952 assigned by Clod)
 
 **One seat interpreted: `opReturnValue`** (Instruct.rtn, `returnedArgument`). A returned argument was followed to the
 caller's field only when that field held a plain value and no parts (the ruling of 2026-11-19, so a returned 0 reads
@@ -372,8 +372,9 @@ of a field that holds a COUNT hands back the bare count: the count rides the com
 10, 12 and 13 still fail after `jitter;`, with two refusals. On trunk today `return bag;` of a NAMED field holding a
 count loses its parts compiled in the same way, with no argument in sight. A field holding text, a list and a holder are
 cured compiled too (RA-5, 14, 16 to 19). The seat is in the C++ statement jitter's return channel, which the freeze covers.
-Pinned as read in one row; the fork is Tony's: (a) leave it, as the counted loop under `jitter;` was left (seal 653);
-(b) cure it there, a field on the new road leaves a compiled function as its node, count or not.
+**RULED (Tony, 2026-12-29 09:45): (a). It is LEFT, pinned as read in the one row, no cure; it goes when the C++ jitter
+goes (step 7b),** as the counted loop under `jitter;` was left (seal 653). (The other answer, a cure in that return
+channel so a field leaves a compiled function as its node, was not taken.)
 
 **Switch off:** no standing pin moved. pop 4796 green (4783 + 13) and the same 59 red; the ladder passed; formsPop 840
 green and its one red. Canary 526. No directive anchor on opReturnValue.

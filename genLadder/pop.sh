@@ -10939,6 +10939,8 @@ _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it cou
 #  oldRoad and N marked newRoad; a row reads the value per shape on the old road, the new road, and the new road after `jitter;`. What comes back is runAction's
 #  copy of the field on both roads: its name, its value and its parts (the caller's own parts, so a write through the call arrives), not its body (RA-15).
 #  D2 (Tony, 2026-12-28 11:27): a holder handed in comes back as the holder, and what it holds is written with the star; RA-6 and RA-7 are D2's, not a defect.
+#  RULED (Tony, 2026-12-29 09:45, (a)): after jitter; a compiled body that returns a field holding a number hands back the bare number. LEFT, pinned as read in the
+#  one row marked AS READ below, no cure; it goes when the C++ jitter goes (the road's step 7b).
 #  H7 (run 2026-12-29 on trunk's sealed binary, 112120d2, which has no cure): the N column of the parts, the minus, the @, the if, the loop, the write and the list rows is red (a field named argument comes back), with ten refusals.
 run2 returnArgT "$T/ra.o" "$T/ra.e"; check "returnArgT runs" 4 $?
 sentinel "returnArgT sentinel" "$T/ra.e" "RETURNARGT SENTINEL"
