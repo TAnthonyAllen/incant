@@ -73,7 +73,7 @@ bail();
    show (incant/setup): a deferred show draws the form it was handed; handed nothing by a refused call, it says nothing.
    Fixtures incant/pop/pourLinesT and pourShowT, 21 formsPop rows (819 -> 840 green). As built: docs/pourLinesRecon.md section 7.
    Driver to look at: IncantForms/WorkingOn/readOpening (the wiki page; readingFields, opening.txt, demo.txt beside it). It needs 2,876 points at 650 wide.
-   NEXT, not ordered: 3b (print fires a typeset form, into=). MET, not asked: a style and a form field of one name (defining the field wrote onto the style).
+   NEXT was written as 3b (print fires a typeset form, into=). DATED 2026-12-29: the print half is set aside (Tony, 2026-12-28 16:20); next on forms is the alongside pour, parked for its order. MET, not asked: a style and a form field of one name (defining the field wrote onto the style).
 2026-12-27 afternoon, seals 663 (stroke, bought: pour-literal) and 664 (SHUTDOWN). SEQ 947 (stroke 2), 948 (the look). Clay's GO 1 of 15:20 and GO 1 of 15:50.
    STROKE 2 IS BOUGHT (663). literal on a field (its own word, or its style's, merged; not inherited from an enclosing field): drawText skips typeset and the floor
    (drawSpans, request slot literal = 1) cuts the text at line ends only. Indents, runs of spaces, tabs and braces stay; nothing is looked up, nothing refuses. A line never

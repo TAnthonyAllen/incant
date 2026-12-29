@@ -7,6 +7,22 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-29 morning, seals 670 (stroke, bought: return-argument), 671 (stroke, bought: four-small) and 672 (SHUTDOWN). SEQ 952, 953 (assigned by Clod). STEP 5, STROKE 3, GOING ON.
+    670, A3: on the new road `return argument;` hands back the caller's field (opReturnValue follows the binding one step, whatever it holds). A holder comes back as the holder (D2).
+        What any call hands back is runAction's copy on both roads: name, value, the caller's own parts; `echo(x) is x` says no. Fixture returnArgT.
+        RULED (Tony, 09:45, (a)): after jitter; a compiled body returning a field that holds a number hands back the bare number. LEFT, pinned as read; it goes with the C++ jitter (step 7b).
+    671, THREE OF THE FOUR SMALL ONES, new road only. Fixture fourSmallT.
+        D1: a thing found by x[k] is true when it is there, a value or not (truthAsked, asked by opIf, opWhile, opDo and testOP's !, && and ||). truthT 4b re-pinned 0 1 -> 1 1.
+        D4: an if, a while or a do with no statement refuses by name when it runs (opIf, opWhile, opDo). An if or an or with an empty statement and an else or an or after it
+            refuses when the body is BUILT (ruleOpOf, C++; before, the else arrived as the then arm and ran when the condition was true: Clay's check).
+            MIND: a statement added to kantGrammar's default action (OPERATOr) moves its walk-line counts in 39 rows (ruleDoorT, ruleForT, ruleIfT, termCountT), as at SEQ 867.
+        A4: a.*b refuses by name with the cure a[*b], when the body is built (kantGrammar, dotStar).
+    D5 SPLIT OFF, NOT BUILT: print a, ++x:; prints x unbumped (++ is two indent shortcuts, tried before the expression). A rule cannot look three characters ahead on the new road
+        (< on a rule still advances; ! on a term broke kantGrammar's load). The way: in makePrint, a shortcut that is exactly ++ or -- and is followed by an expression becomes its prefix.
+        WAITS FOR TONY: print ++ qa:; with a space: the indent (SEQ 469 R2; shortcutOpT SC-15, SC-16) or the bump (the old road)? Clay's lean and Clod's: the bump.
+    SWITCH ON, IN SCRATCH: pop 280 red at the morning's start, 255 now; nothing red that was not. SEEN, context only: print "text" --:; shortens the quoted text itself on the new road;
+        if argument; in a new-road action called with 0 is true (the argument is a holder).
+    Full text: docs/oneRoadRecon.md sections 11 and 12; merges ebc0dcfa, c18dfefe.
 2026-12-28 morning, seals 665 (stroke, bought: fixtures-members), 666 (stroke, bought: logic-skip) and 667 (SHUTDOWN). SEQ 949, 950 (assigned by Clod). STEP 5, STROKE 3, FIRST PART.
     THE PLACING, READ-ONLY (docs/oneRoadRecon.md section 8): the fixtures that build and answer differently with the switch on. A 7, B 5, C 15, D 10 by fixture file.
         DEFECTS NAMED: A1 && and || did not skip their right side (CURED, 666); A2 a field flagged isList with no list (+% refuses, listLengtH reads 20);
