@@ -10942,26 +10942,26 @@ _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it cou
 #  refuse by name (opIf, opWhile, opDo). A4: a.*b refuses by name with the cure when the body is built (kantGrammar, dotStar), so that body does not build.
 #  D5 (print a, ++x:;) was split off and has no row here. Each value row reads the new road, then the new road after jitter.
 #  H7 (run 2026-12-29): on trunk's sealed binary (ebc0dcfa) entry, local, not-entry, and-left, and-right, or-left, or-right, while-entry and do-entry read
-#  0 0 1 0 0 0 0 0 1 and no if, while or do refuses; with trunk's kantGrammar fsDotStar builds, says nothing and both its lines print.
-run2 fourSmallT "$T/fs.o" "$T/fs.e"; check "fourSmallT runs" 4 $?
-sentinel "fourSmallT sentinel" "$T/fs.e" "FOURSMALLT SENTINEL"
-sed -n '/^FS BEFORE/,/^FS AFTER/p' "$T/fs.e" > "$T/fs.N"; sed -n '/^FS AFTER/,$p' "$T/fs.e" > "$T/fs.J"
-_fsV () { _f=$1; shift; for _n in "$@"; do _v=$(sed -n "s/^FS $_n \([^ ]*\) *\$/\1/p" "$T/fs.$_f"); printf '%s ' "${_v:-none}"; done | sed 's/ $//'; }
-_fsRow () { _l=$1; _w=$2; shift 2; _ofeq "fourSmallT $_l: new road / after jitter" "$(_fsV N "$@") / $(_fsV J "$@")" "$_w / $_w"; }
-_fsRow "D1 if x[k], found with no value: a registry's own entry, an action's local, a marker part, a part by count" "1 1 1 1" "if entry" "if local" "if marker" "if byCount"
-_fsRow "D1 if x[k]: a miss false, a found count 0 false, a found 4 true / a plain field on its own, and the entry by its own name, still false" "0 0 1 0 0" "if miss" "if zero" "if four" "if plain" "if plainEntry"
-_fsRow "D1 !x[k]: the entry 0, a miss 1, a found count 0 gives 1" "0 1 1" "not entry" "not miss" "not zero"
-_fsRow "D1 && and ||: the entry on the left, on the right, a miss on the right, the entry with a 0 / or: left, right, a miss" "1 1 0 0 1 1 0" "and left" "and right" "and miss" "and nil" "or left" "or right" "or miss"
-_fsRow "D1 while x[k] (the entry: runs to its break at 2; a miss: never) / do ... while x[k] (a marker until pass 3; a miss: one pass)" "2 0 3 1" "while entry" "while miss" "do entry" "do miss"
-_fsR () { grep -c "^REFUSED $2 *\$" "$T/fs.$1"; }
-_fsIf='if -- the condition parsed but its governed statement is MISSING: an `if <cond>;` with no statement at all (opIf)'
-_fsWh='while -- the loop parsed but its body StatemenT is MISSING from the label (opWhile)'
-_fsDo='do -- the loop parsed but its body StatemenT is MISSING from the label (opDo)'
-_ofeq "fourSmallT D4 refused by name, once each, if while do: new road / after jitter" "$(_fsR N "$_fsIf") $(_fsR N "$_fsWh") $(_fsR N "$_fsDo") / $(_fsR J "$_fsIf") $(_fsR J "$_fsWh") $(_fsR J "$_fsDo")" "1 1 1 / 1 1 1"
-_ofeq "fourSmallT D4 the action goes on after each refusal (the three after lines) and the control with its statements counts to 9: new road / after jitter" "$(grep -c '^FS no[A-Za-z]* after' "$T/fs.N") $(_fsV N control) / $(grep -c '^FS no[A-Za-z]* after' "$T/fs.J") $(_fsV J control)" "3 9 / 3 9"
-_ofeq "fourSmallT A4 a.*b refused by name with the cure, once / its body refused as one that does not build / neither of its lines printed" "$(grep -c '^REFUSED \. -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a\[\*b\], not a\.\*b *$' "$T/fs.e") / $(grep -c '^REFUSED fsDotStar -- is marked newRoad, and its body does not build on kantGrammar' "$T/fs.e") / $(grep -c '^FS dotStar' "$T/fs.e")" "1 / 1 / 0"
-_fsRow "A4 the cure a[*b] reads the part, and a star after a dot's operand is still times" "7 14" cure times
-_ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, and A4's two" "$(grep -c '^REFUSED' "$T/fs.e")" "8"
+#  0 0 1 0 0 0 0 0 1 (want 1 1 0 1 1 1 1 2 3) and no if, while or do refuses; with trunk's kantGrammar fsDotStar builds, says nothing and both its lines print.
+run2 fourSmallT "$T/f4.o" "$T/f4.e"; check "fourSmallT runs" 4 $?
+sentinel "fourSmallT sentinel" "$T/f4.e" "FOURSMALLT SENTINEL"
+sed -n '/^FS BEFORE/,/^FS AFTER/p' "$T/f4.e" | grep -v 'is marked newRoad' > "$T/f4.N"; sed -n '/^FS AFTER/,$p' "$T/f4.e" > "$T/f4.J"
+_f4V () { _f=$1; shift; for _n in "$@"; do _v=$(sed -n "s/^FS $_n \([^ ]*\) *\$/\1/p" "$T/f4.$_f"); printf '%s ' "${_v:-none}"; done | sed 's/ $//'; }
+_f4Row () { _l=$1; _w=$2; shift 2; _ofeq "fourSmallT $_l: new road / after jitter" "$(_f4V N "$@") / $(_f4V J "$@")" "$_w / $_w"; }
+_f4Row "D1 if x[k], found with no value: a registry's own entry, an action's local, a marker part, a part by count" "1 1 1 1" "if entry" "if local" "if marker" "if byCount"
+_f4Row "D1 if x[k]: a miss false, a found count 0 false, a found 4 true / a plain field on its own, and the entry by its own name, still false" "0 0 1 0 0" "if miss" "if zero" "if four" "if plain" "if plainEntry"
+_f4Row "D1 !x[k]: the entry 0, a miss 1, a found count 0 gives 1" "0 1 1" "not entry" "not miss" "not zero"
+_f4Row "D1 && and ||: the entry on the left, on the right, a miss on the right, the entry with a 0 / or: left, right, a miss" "1 1 0 0 1 1 0" "and left" "and right" "and miss" "and nil" "or left" "or right" "or miss"
+_f4Row "D1 while x[k] (the entry: runs to its break at 2; a miss: never) / do ... while x[k] (the entry until pass 3; a miss: one pass)" "2 0 3 1" "while entry" "while miss" "do entry" "do miss"
+_f4R () { grep -c "^REFUSED $2 *\$" "$T/f4.$1"; }
+_f4If='if -- the condition parsed but its governed statement is MISSING: an `if <cond>;` with no statement at all (opIf)'
+_f4Wh='while -- the loop parsed but its body StatemenT is MISSING from the label (opWhile)'
+_f4Do='do -- the loop parsed but its body StatemenT is MISSING from the label (opDo)'
+_ofeq "fourSmallT D4 refused by name, once each, if while do: new road / after jitter" "$(_f4R N "$_f4If") $(_f4R N "$_f4Wh") $(_f4R N "$_f4Do") / $(_f4R J "$_f4If") $(_f4R J "$_f4Wh") $(_f4R J "$_f4Do")" "1 1 1 / 1 1 1"
+_ofeq "fourSmallT D4 the action goes on after each refusal (the three after lines) and the control with its statements counts to 9: new road / after jitter" "$(grep -c '^FS no[A-Za-z]* after' "$T/f4.N") $(_f4V N control) / $(grep -c '^FS no[A-Za-z]* after' "$T/f4.J") $(_f4V J control)" "3 9 / 3 9"
+_ofeq "fourSmallT A4 a.*b refused by name with the cure, once / its body refused as one that does not build / neither of its lines printed" "$(grep -c '^REFUSED \. -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a\[\*b\], not a\.\*b *$' "$T/f4.e") / $(grep -c '^REFUSED fsDotStar -- is marked newRoad, and its body does not build on kantGrammar' "$T/f4.e") / $(grep -c '^FS dotStar' "$T/f4.e")" "1 / 1 / 0"
+_f4Row "A4 the cure a[*b] reads the part, and a star after a dot's operand is still times" "7 14" cure times
+_ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, and A4's two" "$(grep -c '^REFUSED' "$T/f4.e")" "8"
 
 #  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
 #  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked
@@ -12226,9 +12226,11 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  THE FLIP (SEQ 889, 2026-12-15): baseN.err's setFrame, twice, LEFT the bank (10 lines to 9): with kgPassTwo on setFrame builds after parser(Start).
 #  lop.e is listOperandsT's (four, refused on purpose: LO-6b and LO-9 read them; SEQ 913).
 #  sr.e is sayRoadT's (srBad, once, refused on purpose: its own row reads it; GO 4, 2026-12-22).
+#  f4.e is fourSmallT's (fsDotStar, once, refused on purpose: a.*b in its body; its own A4 row reads it; SEQ 953).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
 _nrBank='dbo.e dbGoodN 1
 dbo.e dbInN 1
+f4.e fsDotStar 1
 lop.e loAfter 1
 lop.e loInner 1
 lop.e loNoOp 1

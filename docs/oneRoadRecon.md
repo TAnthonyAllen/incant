@@ -390,3 +390,54 @@ refuses): the same three ops, a line each. A4 (`a.*b` refuses by name): kantGram
 becomes deref; a few lines of kant, the old road's sentence. D5 (`++x` as a print item): kantGrammar's print item, where
 the two signs are read as an indent; kant, and the one whose size I am least sure of. They sit as two pairs that share
 no file: D1 with D4 (the condition ops), A4 with D5 (the grammar). One stroke is fair; D5 is the one to split off if it grows.
+
+## 12. Three of the four small ones, built; D5 split off (2026-12-29, SEQ 953, assigned by Clod)
+
+Branch `four-small`; Clay's GO 2 of 2026-12-29; Tony's yes of 2026-12-28 11:27. New road only: `incant/grammar` and the
+old jit are untouched.
+
+**D1, a thing found by `x[k]` is true when it is there.** One helper, `truthAsked` (Instruct.rtn, beside truthByValue):
+it is told what was asked as well as the answer, and when the question was a subscript and the thing found holds no
+value it is true. Everything else is truthByValue's, unchanged: a miss is false, a found count is false at zero, a plain
+field on its own keeps the rule of 2026-12-23. It is asked by opIf, opWhile, opDo and testOP's `!`, `&&` and `||`. So a
+registry's own entry and an action's local, found by name, are true (they read false before: found, but "a plain field
+with no value").
+
+**The count first (the order's):** with the switch off exactly one standing row moved, truthT 4b, the row pinned as read
+on 2026-12-24. Re-pinned 0 1 to 1 1 by one sentence: a declared field attached with `+%` is there.
+(I built D1 before I counted; the count is of the built branch against the bank, and it came out as the order expected.)
+
+**D4, an if, a while or a do with no statement refuses by name** (opIf, opWhile, opDo; refusedSay, so exit 4), and the
+action goes on, as on the old road. An empty statement builds nothing, so for a `do` the condition arrives alone in the
+first place; opDo reads that as the missing statement.
+
+**A4, `a.*b` refuses by name with the cure** (`a[*b]`), the old road's sentence, in kantGrammar's builder where a dot's
+right side is looked at (dotStar). As every refusal the builder makes, it is said when the body is BUILT, and the body
+is then refused as one that does not build; the old road says it when the statement runs and goes on to the next. A
+star after a dot's operand (`a.b * 2`) is still times.
+
+**Rows:** `incant/pop/fourSmallT`, 12 pop rows, each value read on the new road and again after `jitter;`. H7: on
+trunk's sealed binary the nine D1 values that matter read 0 0 1 0 0 0 0 0 1 and nothing refuses; with trunk's
+kantGrammar the `a.*b` body builds, says nothing and both its lines print. Switch off: pop 4808 green (4796 + 12), the
+same 59 red; the ladder passed; formsPop 840 green and its one red. Canary 527 (truthAsked). No directive anchor on
+opIf, opWhile, opDo or testOP.
+
+**Switch on, in scratch:** pop 266 red before, 255 now; no row red on the branch only. The eleven: dotChainT's four
+(DC-9, `a.*b`: A4), refuseLastT's two (D4), newLocalT AL-1h's two and compileInT CI-2 and reference's two (D1: a local
+or an entry found by name).
+
+**D5 (`print a, ++x:;`) is split off, not built.** What I found:
+- A print item is tried as a shortcut before it is tried as an expression, and `++` is two indent shortcuts, so
+  `print a, ++x:;` prints x unbumped and moves the indent twice. The old road reads 4 (shortcutTest, C++: a run of
+  exactly two characters that is an operator is not a shortcut).
+- The cure has to look three characters ahead (two signs and a letter) and then let EXPRESSIOn read the whole item, so
+  the prefix binds as it does anywhere else. In the grammar that is a lookahead on a RULE, and on the new road a rule
+  reference does not hold its place: `<` on it still advanced (the item then read "pX"), and `!` on a term broke
+  kantGrammar's own load. A set term can look one character ahead and no more.
+- So it is one of: (a) a match test on the shortcut's set term in C++, the shape of SEQ 462 (a few lines, not kant);
+  (b) in makePrint, kant only, about twenty lines: a shortcut that is exactly `++` or `--` and is followed by an
+  expression item becomes that item's prefix. (b) cannot see the space, so `print ++ qa:;` would bump too: shortcutOpT
+  SC-15 and SC-16 (Tony, SEQ 469 R2: 2 and 2) would move to the old road's 3 and 1.
+- The question under both is Tony's: is `++ x`, with a space, the indent (SEQ 469) or the bump (the old road)?
+- Seen on the way, context only, no row red: `print "text" --:;` takes the `--` as a postfix on the quoted text on the
+  new road and shortens the text itself, again on each run.

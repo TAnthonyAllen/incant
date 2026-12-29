@@ -17,7 +17,7 @@ define
     fsTen=10
         fsSeven=7;
     fsKey = "fsSeven";
-    fsWhich = "fsMark";
+    fsWhich = "fsEntry";
     fsH;
     fsLocals newRoad code={ fsLoc; fsLocV = 4; return 1; };
     fsIf newRoad code={
@@ -65,8 +65,8 @@ define
         };
     fsDo newRoad code={
         fsN = 0;
-        fsWhich = "fsMark";
-        do fsDoStep(); while fsBag[fsWhich];
+        fsWhich = "fsEntry";
+        do fsDoStep(); while FourSmallT[fsWhich];
         cerr "FS do entry" fsN:;
         fsN = 0;
         do  fsN = fsN + 1; while FourSmallT["fsNope"];
