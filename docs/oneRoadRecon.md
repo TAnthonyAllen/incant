@@ -344,3 +344,48 @@ old road.) **None leaned on the right side running.**
 kantGrammar, kantJitter, kantPassTwo, query, queryFile, Controls, Windows, tutorial, IBkant, delimitedData: none). In the
 fleet: prefixDotT (2 rows), argWriteT (1), loopAccessorT (2) with the switch on. The cure looks like one seat where a
 new-road return hands back its value: follow the argument binding there, as testOP already does for operands.
+
+## (11) A3 on the new road: `return argument;` hands back the caller's field (2026-12-29; branch `return-argument`, NOT BOUGHT, stopped at the order's stop; Clay's GO 1 of 09:17; SEQ 952 assigned by Clod)
+
+**One seat interpreted: `opReturnValue`** (Instruct.rtn, `returnedArgument`). A returned argument was followed to the
+caller's field only when that field held a plain value and no parts (the ruling of 2026-11-19, so a returned 0 reads
+false); a field with parts, a list or a holder went back as the binding, a field named argument. Now the binding is
+always followed, one step. Where the caller handed in a holder, the holder comes back (D2). `incant/grammar` and the old
+road are untouched.
+
+**What "the caller's field" is, measured:** `runAction` hands every call's answer back as a copy, on both roads: the
+field's name, its value, and its parts, which are the caller's own parts (so `++echo(bag).up;` arrives at the caller).
+Its body is new, so `echo(x) is x` says no on both roads (RA-15, pinned as read).
+
+**Rows:** `incant/pop/returnArgT`, 19 shapes, each on both roads and again after `jitter;`; 13 pop rows. A plain field,
+a count, a call inside a call, a part read through the call, the minus, `@` on the call, a holder, a list, a return from
+inside an if and from inside a loop, a write through the call. **H7** (trunk's sealed binary, 112120d2): the new road
+reads a field named argument or refuses on the part, minus, `@`, two-call, if, loop, write and list shapes; ten refusals.
+
+**D2's rows, not a defect:** RA-6 (`g := echo(h); **g` reads 99; the old road, which hands back what the holder holds,
+reads nothing) and RA-7 (`echo(h) is h`: yes on the new road, no on the old). `r = echo(h);` reads 99 on both, because
+`=` from a holder reads what it holds.
+
+**THE STOP: the compiled form is a second seat, and it is not the argument's.** After `jitter;` a compiled body's return
+of a field that holds a COUNT hands back the bare count: the count rides the compiled function's integer
+(`jitStmtRTValueRT`, `countOrNode`) and is boxed fresh on the way out, so the field's name and parts are gone. RA-2, 3, 4,
+10, 12 and 13 still fail after `jitter;`, with two refusals. On trunk today `return bag;` of a NAMED field holding a
+count loses its parts compiled in the same way, with no argument in sight. A field holding text, a list and a holder are
+cured compiled too (RA-5, 14, 16 to 19). The seat is in the C++ statement jitter's return channel, which the freeze covers.
+Pinned as read in one row; the fork is Tony's: (a) leave it, as the counted loop under `jitter;` was left (seal 653);
+(b) cure it there, a field on the new road leaves a compiled function as its node, count or not.
+
+**Switch off:** no standing pin moved. pop 4796 green (4783 + 13) and the same 59 red; the ladder passed; formsPop 840
+green and its one red. Canary 526. No directive anchor on opReturnValue.
+
+**Switch on, in scratch (pop, the overlay of section 8):** trunk's binary 280 red, the branch 266. The 14 are the five
+waiting rows (prefixDotT 2, argWriteT 1, loopAccessorT 2) and nine of returnArgT's own; no row is red on the branch
+only. Left of the three fixtures: nothing of prefixDotT or argWriteT; loopAccessorT's three rows that compare its O body
+with its N body (section 8, C).
+
+**D1, D4, D5, A4 sized by reading only.** D1 (`if x["name"];` true when found): one helper beside truthByValue, asked by
+opIf, opWhile, opDo and testOP's `!`, `&&`, `||`; about ten lines of C++. D4 (an if, while or do with no statement
+refuses): the same three ops, a line each. A4 (`a.*b` refuses by name): kantGrammar's builder, where a `*` after a dot
+becomes deref; a few lines of kant, the old road's sentence. D5 (`++x` as a print item): kantGrammar's print item, where
+the two signs are read as an indent; kant, and the one whose size I am least sure of. They sit as two pairs that share
+no file: D1 with D4 (the condition ops), A4 with D5 (the grammar). One stroke is fair; D5 is the one to split off if it grows.
