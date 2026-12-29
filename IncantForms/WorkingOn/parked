@@ -61,6 +61,47 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
+PARKED FOR THE NEXT FORMS SESSION, ITS FIRST ORDER (Clay, 2026-12-29 09:50; Tony: "yes, work for the next forms session"). NOT A GO: Clay moves it to incant++
+   when that session opens. THE ALONGSIDE POUR: TEXT THAT GOES ON IN ANOTHER FIELD. TWO PARTS: a read-only sizing, then a try-and-buy.
+   RULED (Tony, 2026-12-29 10:03, "yes"): receives and continues are how a form pours text onward. receives:= names the field in the form that takes the
+     text; continues:= names the field where what does not fit goes on. Not ruled: a to f below, and a word for bold.
+   PART TWO, THE BUILD: the smallest first stroke the sizing names, one wrapper and one continuation, the break settled in layout so a resize moves it.
+     If the sizing comes out larger than small C++ and kant for the rest, or a to c will not settle as leaned: stop and report before building.
+   WHERE IT CAME FROM: Chati's theBar entry of 2026-12-28 and IncantForms/PDF/Chati.pdf (rehearsal live in the wiki page, prose beside it, the rest below; all
+     in her driver). Tony asked whether a form field wrapped round the two would do it; Chati then proposed two attributes:
+       receives := sideProse;    where text poured into this form goes
+       continues := prose;       where the words that do not fit go on
+     so the manuscript is {illustratedRehearsal:} and the text, with nothing said about sizes.
+   WHAT CLAY READ IN THE CODE (not run):
+     - A band, across height=108, holding rehearsal, a spacer and prose, is laid out side by side today; prose gets the width left over.
+     - typeset refuses text after a form's pour line (typesetPiece), and measures only the members it made itself (pourLine, in frameMembers).
+     - drawSpans knows where it stopped (drawn of total, the paragraph, next) and says it on stdout and in the warning; it hands none of it back.
+     - The warning is issued at the draw, when frames are final. The stopping place is wanted in layout: measureText, given a height as well as a width.
+     - drawn counts the finished text (marks gone, inserts filled in), so the manuscript cannot be cut there. The next field would take the same spans and
+       a place to start: piece E of docs/typesetGrowsFormRecon.md section 2.
+   THE LOOK, for Clod: is that reading right, by running it; the size of each piece, C++ and kant apart: (1) the measure takes a height and answers where it
+     stops; (2) a draw and a measure that start part-way; (3) receives and continues in typeset and layout. The smallest first stroke, and its rows.
+   TO SETTLE, with Clod's lean on each:
+     a. typeset works on deep copies: receives := sideProse must reach the copy's sideProse, not the definition's.
+     b. A chain that comes back to itself refuses by name.
+     c. Ruled 2026-11-23: a continuation is named by the form, and typesetting adds only pages. If continues names a field outside the band (prose), typeset
+        adds a copy of it to the sheet after the band. Is that inside the ruling? Clay's lean: yes, the form named it.
+     d. The names are free: Clay searched setup, both grammars, utilities, unitTests, styles and the engine sources, 2026-12-29; only prose uses them.
+     e. A continuation that is itself a form with a receives and a continues: columns and changing layouts. Not the first stroke; say what would stand in its way.
+     f. Separate PDF pages are not in it: the PDF opens one page.
+   THE EXAM: What Is Incant? as Chati.pdf shows it, with her arrange action gone from the driver.
+   ADDED 2026-12-29 10:05: CHATI HAS TRIED IT, in a scratch copy of utilities, no C++; read by Clay, the page looked at, not run. Her files (read them before the look):
+     ~/Documents/Codex/2026-12-26/st/outputs/wikiBand (README.md, band.patch, fields, readWiki); IncantForms/PDF/Chati.pdf is its page.
+     SHOWN: {illustratedRehearsal:} and the text; the driver is show(typeset(manuscript)); layout finds the side width; the same prepared spans go on below in
+       another font, size and line spacing; plain words take the new field's look and a styled run keeps its own. rehearsal at 410 moves the break by itself.
+     A SPECIMEN, NOT A PATCH TO TAKE IN. What Clay read in it:
+       - The break is settled inside typeset (bandPour calls setFrame on the sheet so far), so it is fixed before layout: a resized window keeps the old break.
+         It belongs in layout, where a poured height is settled now (frameMembers, textSaysHowTall). This is the main thing the build must do differently.
+       - It finds the stop by measuring trial prefixes; item (1) of the look replaces that with one measure. One wrapper, one continuation, two shared lists.
+     SEEN ON THE PAGE, a gap, not ruled: term is font:=termFace, Palatino bold 18, so in a 14-point field the term stands at 18. That is the style doing as it is
+       told. italic= bends to its surroundings; there is no such word for bold. A style's bold, taken from the field's own font, is the word wanted. Clod: size it.
+   This takes the place of "finish the wiki page" as the next forms proposal in the handoff below; {rehearsal:} live in the text is already shown to work.
+
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-28 16:20, at the afternoon shutdown; read this one first, then docs/wakeup.md).
    THE AFTERNOON (forms): pour lines stroke 3a built (pour-typeset, SEQ 951), read and looked at by Clay, who leans buy: What Is Incant? sets itself
      from opening.txt; the driver is the definitions, the manuscript and show(typeset(manuscript)). It waits on Tony's word.
