@@ -10945,7 +10945,7 @@ _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it cou
 #  0 0 1 0 0 0 0 0 1 (want 1 1 0 1 1 1 1 2 3) and no if, while or do refuses; with trunk's kantGrammar fsDotStar builds, says nothing and both its lines print.
 run2 fourSmallT "$T/f4.o" "$T/f4.e"; check "fourSmallT runs" 4 $?
 sentinel "fourSmallT sentinel" "$T/f4.e" "FOURSMALLT SENTINEL"
-sed -n '/^FS BEFORE/,/^FS AFTER/p' "$T/f4.e" | grep -v 'is marked newRoad' > "$T/f4.N"; sed -n '/^FS AFTER/,$p' "$T/f4.e" > "$T/f4.J"
+sed -n '/^FS BEFORE/,/^FS AFTER/p' "$T/f4.e" | grep -v 'is marked newRoad' > "$T/f4.N"; sed -n '/^FS AFTER/,$p' "$T/f4.e" | grep -v 'is marked newRoad' > "$T/f4.J"
 _f4V () { _f=$1; shift; for _n in "$@"; do _v=$(sed -n "s/^FS $_n \([^ ]*\) *\$/\1/p" "$T/f4.$_f"); printf '%s ' "${_v:-none}"; done | sed 's/ $//'; }
 _f4Row () { _l=$1; _w=$2; shift 2; _ofeq "fourSmallT $_l: new road / after jitter" "$(_f4V N "$@") / $(_f4V J "$@")" "$_w / $_w"; }
 _f4Row "D1 if x[k], found with no value: a registry's own entry, an action's local, a marker part, a part by count" "1 1 1 1" "if entry" "if local" "if marker" "if byCount"
