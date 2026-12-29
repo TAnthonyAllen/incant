@@ -1,0 +1,67 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    tsFace family="Palatino" size=18;
+    tsSmall family="Helvetica" size=14;
+    ;
+register(FORMs);
+define
+    tsPaper down x=0 y=0 width=400 height=600 margin=20 gap=10 fill:=white color:=black font:=tsFace path="/tmp/incantTest.pdf";
+    tsProse text width=100% font:=tsSmall;
+    tsBand across height=60
+        tsBox width=120 fill:=paleGray;
+        tsGut width=12;
+        tsSide="You can see the shape of the window in the indentation. A heading and two rows run down the page. A label and an editing box sit across each row." text;
+    ;
+register(TopLevelSetFrameCrash);
+define
+    tsM=({tsPaper:}
+{tsBand:}
+{tsProse:}
+after
+#);
+    tsReq form frame look;
+    tsLaid;
+    ;
+search TopLevelSetFrameCrash sTYLEs FORMs UnitTests Utilities cOLOr fONTs list;
+cerr "ANCHOR topLevelSetFrameCrash -- a typeset sheet laid out by setFrame at the file's top level":;
+tsReq.frame = 0;
+tsReq.look = 0;
+tsS := typeset(tsM);
+tsReq.form := *tsS;
+fixTopLevelSetFrameCrashHere = 0;
+cerr "PIN the next statement is  tsLaid := setFrame(tsReq);  at top level (want: the sentinel below; today: the run ends here, exit 139)":;
+tsLaid := setFrame(tsReq);
+cerr "SENTINEL topLevelSetFrameCrash reached the foot":;
+stop();
+
+LANE:  forms
+BLAST: DISJOINT
+OWNER: Clod     (Tony, 2026-12-29, buying alongside-pour: "File the top-level setFrame crash (exit 139) as a fixit, not chased.")
+SEVERITY: a crash with nothing said -- exit 139, no refusal, no line. Narrow: no fleet fixture and no form driver calls
+setFrame from a file's top level; they call it from an action, or go through show.
+
+topLevelSetFrameCrash -- at a file's top level,  x := setFrame(request);  on a sheet typeset made ends the run at exit 139
+with nothing said. Found 2026-12-29 (SEQ 954, the alongside pour's sizing) in a probe, and bisected to that one statement by
+removing later lines. Measured in kant, at top level, on the binaries of 2026-12-29 (trunk's and the alongside-pour build).
+
+Measured beside it, the same day:
+  - The same layout from inside a newRoad action (request.form := argument; laid := setFrame(request);) runs, on this sheet.
+  - A plainer sheet does not crash and is still wrong. With tsBand out of the manuscript and the form (the sheet and tsProse
+    only), the same top-level statement is refused under the wrong name and the run goes on to its sentinel, exit 4:
+    "REFUSED tsText -- a call to a name with nothing to call -- not a rule, an action or a method". tsText is the
+    manuscript, which that statement does not name. So the crash here may be that refusal's path meeting a deeper sheet.
+What was NOT varied, so nothing is claimed about it: a form that typeset did not make; setFrame(request) with no := in
+front; the old road. No backtrace was taken.
+
+NEXT: OPEN -- no cause is known. What would generate one, cheapest first:
+  1. The backtrace (run under a pty, or lldb batch): which frame dies.
+  2. The plainer sheet's refusal: why a top-level setFrame call is read as a call to the manuscript's name. It says by name
+     where the statement went wrong, which the crash does not.
+  3. The variations above, one at a time.
+  Taken: the SENTINEL line prints, exit 0. Not taken (today): the run ends after the PIN line, exit 139.
