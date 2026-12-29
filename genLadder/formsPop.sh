@@ -2601,7 +2601,12 @@ _ofeq "pourShowT the whole driver is show(typeset(manuscript)): exit / sentinel 
 #  BREAKS IS SETTLED IN LAYOUT (pourHeads, incant/utilities), so a resize moves it. The floor (drawSpans) answers where it stopped and starts
 #  part-way; its trace lines say so: measureSpans <field> ... high <h> stop <paragraph> <character>, and ... from <paragraph> <character>.
 #  alBand is a box 120 wide, a gutter of 12 and alSide, across, 60 high, on a sheet 400 wide with a margin of 20: alSide is 228 wide.
-#  H7 (run 2026-12-29 on the committed tree, each change alone, then put back): see the commit; the reds are named there.
+#  H7 (run 2026-12-29 at 690f2df3, each change alone in incant/utilities, the twenty rows read, then put back from git and the md5 checked):
+#  pourHeads not called from frameMembers: 12 red (every break row, AL-5 and AL-12); the field that goes on not started part-way: 9 red (every
+#  break row); the measure handed no height: 9 red, the same nine; the first field not hushed: 2 red (the WARNING count and AL-1 drawn); nothing
+#  left and not hidden: AL-5 alone; after the layout refusal not hidden: AL-12 alone; each of the four typeset refusals unsaid: its own AL-11
+#  row and the REFUSED count. AL-9 and AL-10 went red under none of these: they pin what typeset and the floor did before this stroke.
+#  The floor itself (drawSpans) was not rebuilt broken; the controls remove each use of it.
 echo ""
 echo "-- the alongside pour: receives and continues (alongsideT)."
 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip alongsideT)" > "$T/al.o" 2> "$T/al.e"; _alx=$?
@@ -2652,7 +2657,7 @@ _ofeq "alongsideT AL-1 placed: the band at 20, 60 high; alTail below it after th
 #  the rest of the run stands in the run's Palatino 18 bold (the floor moves a line holding a taller run down by the difference).
 _alRunAt=$(printf '%s' 'Plain words to start, then ' | wc -c | tr -d ' '); _alRunLen=$(printf '%s' 'a styled run that is long enough to be cut by the foot of the side field' | wc -c | tr -d ' ')
 _alStop=$(_alS styled m | sed 's/.*m alSide [0-9/]* needs [0-9]* stop 0 \([0-9]*\) .*/\1/')
-_ofeq "alongsideT AL-2 a break in a styled run: the stop / it is inside the run (after its start at $_alRunAt and before its end, checked here) / every word once / alTail's two lines need 45, not AL-1's 36: the rest of the run keeps its own 18-point face in the 14-point field" "$_alStop / $([ "$_alStop" -gt "$_alRunAt" ] && [ "$_alStop" -lt $((_alRunAt + _alRunLen)) ] && echo inside || echo OUTSIDE) / $(_alOnce styled) / $(_alS styled m | sed 's/.*m alTail [0-9/]* needs \([0-9]*\) .*/\1/')" "53 / inside / once / pairs 1 / 45"
+_ofeq "alongsideT AL-2 a break in a styled run: the stop / it is inside the run (after its start at $_alRunAt and before its end, checked here) / every word once / alTail's two lines need 45, not AL-1's 36: the rest of the run keeps its own 18-point face in the 14-point field" "$_alStop / $([ "$_alStop" -gt "$_alRunAt" ] 2>/dev/null && [ "$_alStop" -lt $((_alRunAt + _alRunLen)) ] && echo inside || echo OUTSIDE) / $(_alOnce styled) / $(_alS styled m | sed 's/.*m alTail [0-9/]* needs \([0-9]*\) .*/\1/')" "53 / inside / once / pairs 1 / 45"
 _ofeq "alongsideT AL-3 a break between two paragraphs: alSide draws its one line and stops before the second paragraph (stop 1 0, next paragraph) / alTail starts that paragraph at its top: two lines, 36 points, no blank line above them" "$(_alS paras m) / $(_alS paras d | sed 's/ | d alTail.*//')" "m alSide 14/82 needs 28 stop 1 0 | m alTail 68/68 needs 36 from 1 0 / d alSide Palatino 18 14/82 next paragraph"
 #  the insert {alBox} is filled in before anything is counted: the finished text is 115 characters, which is what alSide is handed
 _alFin=$(printf '%s' 'The box says twelve and so do we, with enough words after it to pass the foot of the side field and to go on below.' | wc -c | tr -d ' ')

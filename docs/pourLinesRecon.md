@@ -282,7 +282,9 @@ paragraphs; an insert before the break; all of it fits; a narrower and a wider s
 one sheet; twice typeset; no continues; each refusal. "Every word drawn once" is checked in the script from the drawn lines.
 
 **The exam.** `IncantForms/WorkingOn/wikiBand/readWiki`: Chati's trial files as she wrote them, on stock utilities, no patch; the page goes
-to `IncantForms/PDF/output.pdf`. The side text stops at character 88, after "down", inside the bold run, as her trial's did at 360.
+to `IncantForms/PDF/output.pdf`. The side text stops at character 88 of 308, after "down", inside the bold run; the continuation draws the other 220.
+
+**H7** is beside the rows in `genLadder/formsPop.sh`: ten changes, each alone, each red where it should be.
 
 ## Rulings needed
 
