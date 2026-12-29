@@ -81,17 +81,29 @@ define
         do fsN = fsN + 1; while fsN < 9;
         cerr "FS control" fsN:;
         };
+    fsEmptyElse newRoad code={ cerr "FS emptyElse ran":; if fsOne; ; else fsR = 7; };
+    fsEmptyOr newRoad code={ cerr "FS emptyOr ran":; if fsOne; ; or fsOne; fsR = 7; };
+    fsOrEmpty newRoad code={ cerr "FS orEmpty ran":; if fsNil; fsR = 5; or fsOne; ; else fsR = 7; };
+    fsGoodIf newRoad code={
+        fsR = 0; if argument == 1; fsR = 5; or fsOne; fsR = 6; else fsR = 7;
+        fsN = 0; if argument == 1; fsN = 5; else fsN = 7;
+        cerr "FS good" argument fsR fsN:;
+        return 1;
+        };
+    fsGood newRoad code={ fsGoodIf(1); fsGoodIf(0); fsOne = 0; fsGoodIf(0); fsOne = 1; };
     fsCure newRoad code={ fsH := fsKey; fsR = fsTen[*fsH]; cerr "FS cure" fsR:; fsR = fsTen.fsSeven * 2; cerr "FS times" fsR:; };
     fsDotStar newRoad code={ fsH := fsKey; cerr "FS dotStar before":; fsR = fsTen.*fsH; cerr "FS dotStar after" fsR:; };
     ;
 fsLocals();
 cerr "FS BEFORE":;
-fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure();
+fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure(); fsGood();
+fsEmptyElse(); fsEmptyOr(); fsOrEmpty();
 cerr "FS CALLING dotStar":;
 fsDotStar();
 jitter;
 cerr "FS AFTER":;
-fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure();
+fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure(); fsGood();
+fsEmptyElse(); fsEmptyOr(); fsOrEmpty();
 cerr "FOURSMALLT SENTINEL -- reached the foot":;
 stop();
 
@@ -103,5 +115,10 @@ D4: an if, a while and a do with no statement refuse by name (opIf, opWhile, opD
 goes on, so each "after" prints. fsHasAll is the control: all three with their statements refuse nothing and count to 9.
 A4: a.*b in a body refuses by name with the cure, when the body is built, so fsDotStar is refused as a body that does not
 build and neither of its lines prints. fsCure is the cure a[*b] (7) and a star after a dot's operand as times (14).
+D4, the empty statement before an else or an or (Clay's check of 2026-12-29 10:47): `if x; ; else foo;`, `if x; ; or y; foo;` and
+`if x; a; or y; ; else foo;`. The empty statement hands up no slot, so before the cure the else arrived as the then arm and ran
+when the condition was TRUE. The builder (OPERATOr, emptyThen) now refuses each by name when the body is built, so fsEmptyElse,
+fsEmptyOr and fsOrEmpty do not build and none of their lines print. fsGood is the control: a good if / or / else reads
+5 5, 6 7 and, with the or false too, 7 7.
 Everything is run again after jitter; a body the C++ jitter will not take runs interpreted, and says so.
 D5 (print a, ++x:;) is not here: it was split off, section 12 says why.

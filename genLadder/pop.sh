@@ -10961,7 +10961,13 @@ _ofeq "fourSmallT D4 refused by name, once each, if while do: new road / after j
 _ofeq "fourSmallT D4 the action goes on after each refusal (the three after lines) and the control with its statements counts to 9: new road / after jitter" "$(grep -c '^FS no[A-Za-z]* after' "$T/f4.N") $(_f4V N control) / $(grep -c '^FS no[A-Za-z]* after' "$T/f4.J") $(_f4V J control)" "3 9 / 3 9"
 _ofeq "fourSmallT A4 a.*b refused by name with the cure, once / its body refused as one that does not build / neither of its lines printed" "$(grep -c '^REFUSED \. -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a\[\*b\], not a\.\*b *$' "$T/f4.e") / $(grep -c '^REFUSED fsDotStar -- is marked newRoad, and its body does not build on kantGrammar' "$T/f4.e") / $(grep -c '^FS dotStar' "$T/f4.e")" "1 / 1 / 0"
 _f4Row "A4 the cure a[*b] reads the part, and a star after a dot's operand is still times" "7 14" cure times
-_ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, and A4's two" "$(grep -c '^REFUSED' "$T/f4.e")" "8"
+#  THE EMPTY STATEMENT BEFORE AN ELSE OR AN OR (Clay's check of 2026-12-29 10:47): the empty statement hands up no slot, so the else arrived in opIf as the then
+#  arm. Before the cure (H7, trunk's kantGrammar, run 2026-12-29): all three bodies build, nothing is said, and with the condition true the else's 7 is written.
+#  The refusal is the builder's (OPERATOr, emptyThen), said when the body is built, as A4's is; each body is called before and after jitter, so each refuses twice.
+_f4E='if -- the condition parsed but its governed statement is MISSING: an `if <cond>;` or an `or <cond>;` with no statement at all, before an else or an or'
+_ofeq "fourSmallT D4 an empty statement before an else or an or refused by name (three bodies, each called twice) / each body refused as one that does not build: emptyElse, emptyOr, orEmpty / none of their lines printed" "$(grep -c "^REFUSED $_f4E *\$" "$T/f4.e") / $(for _n in fsEmptyElse fsEmptyOr fsOrEmpty; do grep -c "^REFUSED $_n -- is marked newRoad, and its body does not build on kantGrammar" "$T/f4.e"; done | tr '\n' ' ' | sed 's/ $//') / $(grep -c '^FS \(emptyElse\|emptyOr\|orEmpty\) ran' "$T/f4.e")" "6 / 2 2 2 / 0"
+_ofeq "fourSmallT D4 the control, a good if / or / else, argument 1, 0, and 0 with the or false too: new road / after jitter" "$(grep '^FS good' "$T/f4.N" | sed 's/^FS good //; s/ *$//' | tr '\n' '|') / $(grep '^FS good' "$T/f4.J" | sed 's/^FS good //; s/ *$//' | tr '\n' '|')" "1 5 5|0 6 7|0 7 7| / 1 5 5|0 6 7|0 7 7|"
+_ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, A4's two, and the empty-statement three, two lines each, twice" "$(grep -c '^REFUSED' "$T/f4.e")" "20"
 
 #  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
 #  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked
@@ -12226,11 +12232,14 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  THE FLIP (SEQ 889, 2026-12-15): baseN.err's setFrame, twice, LEFT the bank (10 lines to 9): with kgPassTwo on setFrame builds after parser(Start).
 #  lop.e is listOperandsT's (four, refused on purpose: LO-6b and LO-9 read them; SEQ 913).
 #  sr.e is sayRoadT's (srBad, once, refused on purpose: its own row reads it; GO 4, 2026-12-22).
-#  f4.e is fourSmallT's (fsDotStar, once, refused on purpose: a.*b in its body; its own A4 row reads it; SEQ 953).
+#  f4.e is fourSmallT's (fsDotStar, once: a.*b in its body; fsEmptyElse, fsEmptyOr and fsOrEmpty, twice each: an empty statement before an else or an or; all refused on purpose, its own rows read them; SEQ 953).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
 _nrBank='dbo.e dbGoodN 1
 dbo.e dbInN 1
 f4.e fsDotStar 1
+f4.e fsEmptyElse 2
+f4.e fsEmptyOr 2
+f4.e fsOrEmpty 2
 lop.e loAfter 1
 lop.e loInner 1
 lop.e loNoOp 1
