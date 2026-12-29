@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2461888 bytes  Dec 28 15:57
+  bin   2461984 bytes  Dec 29 15:31
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -956,5 +956,27 @@
   ok    pourLinesT PL-9 every bad line of one manuscript is said (plR9: lines 2 and 3) = [2 plA1 3 plA2]
   ok    pourLinesT PL-9, PL-10 before any layout: after a refusal show is handed nothing, says nothing and shows nothing (show lines, measures, REFUSED show) / inside an action the same statement refuses the same way = [0 0 0 / 1 0]
   ok    pourShowT the whole driver is show(typeset(manuscript)): exit / sentinel / refusals / show deferred, then showed / it drew the form it was handed: both members measured and drawn (FORMs' psPaper has none) = [0 1 0 / 1 1 / 2 2]
+
+-- the alongside pour: receives and continues (alongsideT).
+  ok    alongsideT exit (it refuses on purpose) / sentinel / REFUSED lines (four manuscripts and one layout) / WARNING lines (the one field with no continues) = [4 1 5 1]
+  ok    alongsideT AL-1 typeset: the band, then a copy of the field continues names, then what the manuscript goes on to / the copy that goes on holds the text WHOLE, not cut (compared here with the manuscript's line; anti-vacuity: it is not empty) = [alBand alTail alProse / 3 of alPaper / whole]
+  ok    alongsideT AL-1 a break in plain words, settled in layout: alSide measured at its 228 by 60 stops at character 50 of 143 / alTail is measured from there (93 left, two lines, 36 points) = [m alSide 50/143 needs 48 stop 0 50 | m alTail 93/93 needs 36 from 0 50]
+  ok    alongsideT AL-1 drawn: alSide in the sheet's Palatino 18 draws 50 and stops at a space; alTail in its own Helvetica 14 starts at 50 and draws the other 93 / every word once (checked here) / nothing is warned: the text went on = [d alSide Palatino 18 50/143 next space | d alTail Helvetica 14 93/93 next end from 0 50 / once / pairs 1 / 0]
+  ok    alongsideT AL-1 placed: the band at 20, 60 high; alTail below it after the gap of 10, as high as its measure; alProse after that (90 + 36 + 10) = [alBand hidden 0 y 20 height 60 | alTail hidden 0 y 90 height 36 | alProse hidden 0 y 136 height 28]
+  ok    alongsideT AL-2 a break in a styled run: the stop / it is inside the run (after its start at 27 and before its end, checked here) / every word once / alTail's two lines need 45, not AL-1's 36: the rest of the run keeps its own 18-point face in the 14-point field = [53 / inside / once / pairs 1 / 45]
+  ok    alongsideT AL-3 a break between two paragraphs: alSide draws its one line and stops before the second paragraph (stop 1 0, next paragraph) / alTail starts that paragraph at its top: two lines, 36 points, no blank line above them = [m alSide 14/82 needs 28 stop 1 0 | m alTail 68/68 needs 36 from 1 0 / d alSide Palatino 18 14/82 next paragraph]
+  ok    alongsideT AL-4 an insert before the break: the place to start counts the finished text (alSide's of = the text with twelve filled in, counted here: 115) / drawn / every word once = [115 / d alSide Palatino 18 52/115 next space | d alTail Helvetica 14 63/63 next end from 0 52 / once / pairs 1]
+  ok    alongsideT AL-5 all of it fits: alSide draws all 6 / the field that would go on is hidden, with no room and no gap: alProse stands where it would have (20 + 60 + 10) / it is never measured and never drawn (alTail lines in the step) / nothing warned = [d alSide Palatino 18 6/6 next end / alBand hidden 0 y 20 height 60 | alTail hidden 1 y alY height alH | alProse hidden 0 y 90 height 28 / 0 / 0]
+  ok    alongsideT AL-6 the same text on a narrower sheet (330) and a wider one (560): the break moved (31, then 96; 50 at 400) / every word once on each = [31 96 / once / pairs 1 / once / pairs 1]
+  ok    alongsideT AL-7 ONE furnished sheet laid out in a 300-point frame and then a 600-point one, as a resize does: the break moves with the frame (stop 23, then 104) and alTail's height with it (50, then 22) / the sheet itself is not written: still three members = [m alSide 23/143 needs 48 stop 0 23 | m alTail 120/120 needs 50 from 0 23 / m alSide 104/143 needs 48 stop 0 104 | m alTail 39/39 needs 22 from 0 104 / alTail hidden 0 y 90 height 50 | alTail hidden 0 y 90 height 22 / alBand alTail alProse / 3 of alPaper]
+  ok    alongsideT AL-8 two wrappers on one sheet: each text goes on in its own copy, from its own stop (48 of 90, then 50 of 123) / every word once, both pairs = [d alSide Palatino 18 48/90 next space | d alTail Helvetica 14 42/42 next end from 0 48 | d alSide Palatino 18 50/123 next space | d alTail Helvetica 14 73/73 next end from 0 50 / once once / pairs 2]
+  ok    alongsideT AL-9 twice typeset gives two sheets, three members each / the definitions are not written: alPaper has no members and alBand's own alSide still has no text (it reads its name) = [alBand alTail alProse / 3 of alPaper alBand alTail alProse / 3 of alPaper / 0 of alPaper / alSide]
+  ok    alongsideT AL-10 receives with no continues: the field takes the text, and what does not fit is cut and warned as before (the warning) / drawn / no REFUSED in the step = [1 / d alLoneSide Palatino 18 61/115 next space / 0]
+  ok    alongsideT AL-11 a receives that names no field in the form, by manuscript line = [1]
+  ok    alongsideT AL-11 a receives that names a field which does not say text = [1]
+  ok    alongsideT AL-11 a continues that names no text field = [1]
+  ok    alongsideT AL-11 a chain back to itself: continues names the field it receives in = [1]
+  ok    alongsideT AL-11 after each of the four show is handed nothing and shows nothing (show lines, trace lines in the step) = [0 0]
+  ok    alongsideT AL-12 a wrapper whose height is its neighbours' to settle (across, no height, on a sheet that stacks down) is refused by name in layout / the field that would go on is hidden, so nothing is said twice (alTail lines in the step; the wrapper's own field is still drawn: anti-vacuity) = [1 / 0 1]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 840 green, see above
+FORMS POP FAILED -- 860 green, see above
