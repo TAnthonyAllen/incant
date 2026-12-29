@@ -62,7 +62,11 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
-2026-12-29 afternoon, SEQ 955 (assigned by Clod). Clay's GO 1 of 16:17. BOLD IS A STYLE WORD, AS italic IS. Branch bold-word, NOT BOUGHT when this was written.
+2026-12-29 afternoon, seal 675, SHUTDOWN after stroke seals 673 (the alongside pour) and 674 (bold), the two entries below. Tony: "bought: bold-word, then shutdown".
+   HELD: bold is not on the list of form attributes above (italic virtual; is). Clay is holding it for the next forms session, where the list catches up as one small
+   stroke (his count: bold, receives, continues, literal, lineHeight, gap, margin), with the two count rows re-pinned once (drawFieldsT DF-1; pop's reference count line).
+   In Clod's lane from this afternoon: incant/fixits/topLevelSetFrameCrash. A page Tony is asked to open goes to a name no fleet script writes.
+2026-12-29 afternoon, SEQ 955 (assigned by Clod). Clay's GO 1 of 16:17. BOLD IS A STYLE WORD, AS italic IS. BOUGHT (seal 674, merge 3b50404d).
    bold on a field or in a style draws the text in the bold face of whatever font and size it stands in; bold=off turns it off, a bold font's too (Tony, 16:06).
    Seat for seat as italic: the nearest field naming it (drawText), the open runs' styles (typesetRuns, tsSpan.bold), the face by trait (drawSpans). bold on a font
    entry is not touched. No bold face: warned by name, drawn as it is. Rows: incant/pop/boldT (formsPop, 10). As built: docs/pourLinesRecon.md section 9.
