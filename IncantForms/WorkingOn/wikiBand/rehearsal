@@ -1,0 +1,10 @@
+define
+  rehearsal window down width=360 height=108 fill:=wall font:=normalFont
+      heading="Rehearsal" text height=36 font:=headerFont align=center valign=center;
+      program across height=36 margin=4
+          label="Piece" text width=100 align=center valign=center;
+          title="Moonlight" text editable rounded fill:=white valign=center;
+      duration across height=36 margin=4
+          caption="Minutes" text width=100 align=center valign=center;
+          minutes="5" text editable rounded fill:=white valign=center;
+  ;

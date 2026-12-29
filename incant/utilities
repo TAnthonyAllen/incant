@@ -933,7 +933,97 @@ define
          layout does not stop. noRoom is written on the laid-out copy only, so
          every run decides it afresh.
     ***************************************************************************/
+    /***************************************************************************
+        pourHeads -- where a text that goes on breaks (the alongside pour;
+        Tony's ruling of 2026-12-29 10:03). Called by frameMembers, before it
+        places anything, for a sheet typeset marked pourOnward. For each
+        member that pours (typesetOnward): its size is worked out as
+        frameMembers will; a scratch copy is laid out at that size to learn
+        the frame its receiving field will get; the text is measured in that
+        frame (measureText with a height), and the field keeps its spans and
+        where it stopped (drawText, headKeeps). The member typeset made to go
+        on, the next one marked pourTail, is linked to that field
+        (pouredFrom); when nothing is left for it, it is hidden: no room, no
+        gap, nothing drawn. After a refusal here it is hidden too. All of this is on the laid-out copy, so every
+        layout decides the break afresh. A pouring member needs its width and
+        height settled without its neighbours: written, a percent, or the
+        parent's own (its width under down, its height under across).
+    ***************************************************************************/
+    pourHeads code={
+        =:argument across width height;
+        phAcross = 0;
+        if across.datA != 0;    phAcross = 1;
+        phPW = width;
+        phPH = height;
+        phPar := argument;
+        phM = 0;
+        if *phPar["margin"];    phM = *phPar["margin"];
+        phPW -= phM * 2;
+        phPH -= phM * 2;
+        phHas = 0;
+        for members grup in argument;
+            phG := *grup;
+            phTail = 0;
+            if *phG["pourTail"];    phTail = 1;
+            if phHas == 0;          phTail = 0;
+            // refusedGoesNowhere the member that would go on after a refused one is hidden: its text is the whole text, and drawn it would say everything twice
+            if phTail == 1;
+                if phHas == 2;      *grup :. isHiddeN;
+            if phTail == 1;
+                if phHas == 1;
+                    phLk := new("pouredFrom");
+                    *phLk := *phHd;
+                    *grup :% *phLk;
+                    phMore = *phHd["pourMore"];
+                    if phMore == 0;     *grup :. isHiddeN;
+            if phTail == 1;     phHas = 0;
+            phPours = 0;
+            if *phG["pours"];       phPours = 1;
+            if phPours == 1;
+                phTag = string $*grup.taG$;
+                phNa := *phG["pours"];
+                pnWant = string $*phNa$;
+                =:grup width height x y;
+                phW = 0;
+                phH = 0;
+                if width.isPercenT;     phW = phPW * width / 100;
+                or width.datA != 0;     phW = width;
+                or phAcross == 0;       phW = phPW;
+                if height.isPercenT;    phH = phPH * height / 100;
+                or height.datA != 0;    phH = height;
+                or phAcross == 1;       phH = phPH;
+                phOk = 1;
+                if phW == 0;    phOk = 0;
+                if phH == 0;    phOk = 0;
+                if phOk == 0;   cerr "REFUSED" phTag "-- its text goes on in another field, and its own width and height are not settled before its neighbours'; write both, so where the text breaks is known (setFrame)":;
+                if phOk == 0;   phHas = 2;
+                if phOk == 1;
+                    phS := copyDeep(*grup);
+                    width = phW;
+                    *phS :% copyOf(width);
+                    height = phH;
+                    *phS :% copyOf(height);
+                    x = 0;
+                    *phS :% copyOf(x);
+                    y = 0;
+                    *phS :% copyOf(y);
+                    frameMembers(*phS);
+                    pnHit = 0;
+                    pourFind(*phS);
+                    phSc := *pnFound;
+                    phRW = *phSc["width"];
+                    phRH = *phSc["height"];
+                    pnHit = 0;
+                    pourFind(*grup);
+                    phHd := *pnFound;
+                    measureAt = phRW;
+                    measureHigh = phRH;
+                    measureText(*phHd);
+                    phHas = 1;
+        };
     frameMembers code={
+        // textGoesOn a sheet typeset marked: where its poured text breaks is settled first (pourHeads; the alongside pour)
+        if argument["pourOnward"];  pourHeads(argument);
         =:argument across down overlay width height x y;
         // oneDirection a field names down or across, never both (G3 item 1, Tony 2026-11-21): refused by name, its members are not laid out. A grid is a row level: down on the field, across on the one row it holds, the height on the row
         fmBoth = 0;
@@ -2185,9 +2275,11 @@ define
                         tyOpen = 0;
                     tyUnit := *tyBack.nexT;
         };
-    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount literal;
+    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount literal high fromPara fromAt stopPara stopAt remains hushed;
     // measureMode drawText hands the floor measureAt as the request's measure: 0 draws, a width in points measures and paints nothing
     measureAt = 0;
+    // measureWithin a measure may also be given a height, measureHigh: it then stops where a frame that high would, and says where (the alongside pour)
+    measureHigh = 0;
     textNeeds = 0;
     textLines = 0;
     imageReq field source fit;
@@ -2316,12 +2408,61 @@ define
             if *dtSelf["literal"];
                 textReq.literal = 1;
                 dtHas = 0;
-            if dtHas != 0;
-                typesetRuns(*dtSrc);
-                textReq.spans := tsOut;
-                textReq.runs = tsRunCount;
+            // goesOnHere (the alongside pour; Tony, 2026-12-29 10:03) a field layout linked to the one before it (pouredFrom) takes that field's kept spans and starts where it stopped; nothing is parsed for it. A literal field is not linked
+            textReq.fromPara = 0;
+            textReq.fromAt = 0;
+            textReq.hushed = 0;
+            textReq.remains = 0;
+            textReq.stopPara = 0;
+            textReq.stopAt = 0;
+            dtTail = 0;
+            if *dtSelf["pouredFrom"];   dtTail = 1;
+            if textReq.literal == 1;    dtTail = 0;
+            dtHead = 0;
+            if *dtSelf["pourHead"];     dtHead = 1;
+            if textReq.literal == 1;    dtHead = 0;
+            if dtHas == 0;              dtHead = 0;
+            if dtTail == 1;
+                dtFromA := *dtSelf["pouredFrom"];
+                dtHd := **dtFromA;
+                dtFp = *dtHd["pourPara"];
+                dtFa = *dtHd["pourAt"];
+                dtFr = *dtHd["pourRuns"];
+                textReq.spans := *dtHd["pourSpans"];
+                textReq.runs = dtFr;
+                textReq.fromPara = dtFp;
+                textReq.fromAt = dtFa;
+            if dtTail == 0;
+                if dtHas != 0;
+                    typesetRuns(*dtSrc);
+                    textReq.spans := tsOut;
+                    textReq.runs = tsRunCount;
+            // headIsHushed a field whose text goes on elsewhere is not warned for what does not fit it
+            if dtHead == 1;     textReq.hushed = 1;
             textReq.measure = measureAt;
+            textReq.high = measureHigh;
             drawSpans(textReq);
+            // headKeeps what the next field needs is kept on this one, by a measure and by a draw alike: its own copy of the spans (tsOut is cleared by the next text drawn), the runs, where it stopped, and whether anything is left
+            if dtHead == 1;
+                dtKeep := copyDeep(tsOut);
+                dtKs := new("pourSpans");
+                *dtKs := *dtKeep;
+                *dtSelf :% *dtKs;
+                dtKr := new("pourRuns");
+                *dtKr = tsRunCount;
+                *dtSelf :% *dtKr;
+                dtKn = textReq.stopPara;
+                dtKp := new("pourPara");
+                *dtKp = dtKn;
+                *dtSelf :% *dtKp;
+                dtKn = textReq.stopAt;
+                dtKa := new("pourAt");
+                *dtKa = dtKn;
+                *dtSelf :% *dtKa;
+                dtKn = textReq.remains;
+                dtKm := new("pourMore");
+                *dtKm = dtKn;
+                *dtSelf :% *dtKm;
         };
     /***************************************************************************
         measureText -- the height a field's text needs (pour lines stroke 1,
@@ -2347,6 +2488,7 @@ define
             textNeeds = textReq.needs;
             textLines = textReq.lineCount;
         measureAt = 0;
+        measureHigh = 0;
         };
     tmSheet;
     tmWho;
@@ -2375,6 +2517,101 @@ define
     typesetSheet code={
         tmSheet := copyDeep(argument);
         tmHave = 1;
+        };
+    pnWant;
+    pnFound;
+    pnHit = 0;
+    // pourFind the first field named pnWant under argument, any depth: pnHit says whether, pnFound holds it. The caller clears pnHit
+    pourFind code={
+        for members grup in argument;
+            if pnHit == 0;
+                pnTag = string $*grup.taG$;
+                if pnTag == pnWant;
+                    pnFound := *grup;
+                    pnHit = 1;
+            if pnHit == 0;
+                if *grup.hasMemberS;    pourFind(*grup);
+        };
+    /***************************************************************************
+        typesetOnward -- the alongside pour (Tony's ruling of 2026-12-29 10:03):
+        receives and continues are how a form pours text onward. A form that
+        says receives:=aField takes the text after its pour line into its field
+        of that name (found on the copy, by name, at any depth). With
+        continues:=another, a copy of that field follows the form on the sheet
+        and takes what does not fit. It holds the same text, whole: nothing is
+        cut here. WHERE THE TEXT BREAKS IS LAYOUT'S (pourHeads), so a resize
+        moves it. Marks left for layout and the draw: pours on the form (the
+        receiving field's name), pourHead on that field, pourTail on the copy
+        that goes on, pourOnward on the sheet. With no continues the field
+        just takes the text: what does not fit is cut and warned, as before.
+        REFUSED by manuscript line: a receives naming no field in the form, or
+        one that does not say text; a continues that names no text field, or
+        the receiving field itself.
+    ***************************************************************************/
+    typesetOnward code={
+        toP := argument;
+        toLine = *toP["line"];
+        toNa := *toP["name"];
+        toNm = string $*toNa$;
+        toTo := *toP["to"];
+        toW := *toP["words"];
+        toRa := **toTo["receives"];
+        toRn = string $**toRa.taG$;
+        toM := copyDeep(**toTo);
+        pnWant = toRn;
+        pnHit = 0;
+        pourFind(*toM);
+        if pnHit == 0;
+            cerr "REFUSED" tmWho "-- line" toLine "names" toNm "whose receives names" toRn "and it holds no field of that name (typeset)":;
+            tmBad = 1;
+            return;
+        toSide := *pnFound;
+        toOk = 0;
+        if *toSide["text"];     toOk = 1;
+        if toOk == 0;
+            cerr "REFUSED" tmWho "-- line" toLine "names" toNm "whose receives names" toRn "which does not say text; text goes into a field that says text (typeset)":;
+            tmBad = 1;
+            return;
+        toGoes = 0;
+        if **toTo["continues"];     toGoes = 1;
+        if toGoes == 1;
+            toCa := **toTo["continues"];
+            toCn = string $**toCa.taG$;
+            toCd := **toCa;
+            toOk = 0;
+            if *toCd["text"];       toOk = 1;
+            if toOk == 0;
+                cerr "REFUSED" tmWho "-- line" toLine "names" toNm "whose continues names" toCn "which is not a text field; text goes on in a field that says text (typeset)":;
+                tmBad = 1;
+                return;
+            if toCn == toRn;
+                cerr "REFUSED" tmWho "-- line" toLine "names" toNm "whose continues names" toCn "the field it receives in; text does not go on in the field it started in (typeset)":;
+                tmBad = 1;
+                return;
+        *toSide = *toW;
+        toMk := new("pourLine");
+        *toMk = toLine;
+        *toM :% *toMk;
+        *tmSheet +/ *toM;
+        if toGoes == 1;
+            toMk := new("pours");
+            *toMk = toRn;
+            *toM :% *toMk;
+            toMk := new("pourHead");
+            *toMk = toLine;
+            *toSide :% *toMk;
+            toC := copyDeep(*toCd);
+            *toC = *toW;
+            toMk := new("pourLine");
+            *toMk = toLine;
+            *toC :% *toMk;
+            toMk := new("pourTail");
+            *toMk = toLine;
+            *toC :% *toMk;
+            *tmSheet +/ *toC;
+            toMk := new("pourOnward");
+            *toMk = 1;
+            *tmSheet :% *toMk;
         };
     typesetPiece code={
         tpP := argument;
@@ -2405,6 +2642,16 @@ define
                 tmBad = 1;
                 return;
             typesetSheet(**tpTo);
+        // poursOnward a form that says receives takes the text after its pour line (the alongside pour); the sheet itself does not
+        tpTakes = 0;
+        if **tpTo["receives"];  tpTakes = 1;
+        if tpIsText == 1;       tpTakes = 0;
+        if tpHas == 0;          tpTakes = 0;
+        if tmNamed == 1;        tpTakes = 0;
+        if tmHave == 0;         tpTakes = 0;
+        if tpTakes == 1;
+            typesetOnward(*tpP);
+            return;
         if tpIsText == 0;
             if tpHas == 1;
                 tpAt = *tpP["textLine"];

@@ -492,6 +492,15 @@ extern "C" GroupItem *displayPath(GroupItem *request)
     starts none. A line wider than the frame is cut at the frame and warned
     by field and line number. The paragraph table and its limit of 48 are not
     used. A measure counts the same lines. Both stdout lines end in literal.
+    ONWARD (the alongside pour, 2026-12-29; Tony's ruling of 10:03). A text
+    that goes on in another field is one span list read by two calls. Each
+    call answers where it stopped: remains = 1 when text is left, and then
+    stopPara and stopAt, a paragraph of the span list and a character in it.
+    The next call is handed those as fromPara and fromAt and starts there,
+    at the top of its own frame, in its own font. A measure takes high =,
+    a height in points, and then stops where a frame that high would. hushed
+    = 1 leaves out the does-not-fit warning: the text goes on elsewhere.
+    Not for a literal text.
 *****************************************************************************/
 extern "C" GroupItem *drawSpans(GroupItem *request)
 {
@@ -527,6 +536,11 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	double measureWide = pointsOf(request->get("measure"));
 	int measuring = measureWide > 0;
 	GroupItem *needsSlot = request->get("needs"), *countSlot = request->get("lineCount");
+	//  onwardAsked where to start and what to answer (the alongside pour): a slot that is absent or holds no count reads 0, and nothing is written back to a slot that is absent
+	double measureHigh = pointsOf(request->get("high"));
+	int fromPara = (int)pointsOf(request->get("fromPara")), quiet = pointsOf(request->get("hushed")) != 0;
+	long fromAt = (long)pointsOf(request->get("fromAt")), stopAt = 0;
+	int stopPara = 0;
 	if (measuring) { if (needsSlot) needsSlot->setCount(0); if (countSlot) countSlot->setCount(0); }
 	//  literalAsked literal = 1 (pour lines stroke 2, Tony's ruling of 2026-12-26 16:34): the text is drawn as written. kant did not read it; the floor cuts it at line ends and reads nothing else
 	GroupItem *literalSlot = request->get("literal");
@@ -689,7 +703,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	if (dropped) ::fprintf(stderr,"drawSpans: WARNING %s -- more than 48 paragraphs; the rest are not drawn\n", field->groupBody->tag);
 	if (!nParas && !literal) { if (slanted) CFRelease(slanted); return request; }
 	//  unboundedWhenMeasuring a measure has the asked width and no foot, so every line is counted
-	NSRect  framed = measuring ? NSMakeRect(0, 0, measureWide, 10000000) : ::getFrame(field);
+	NSRect  framed = measuring ? NSMakeRect(0, 0, measureWide, measureHigh > 0 ? measureHigh : 10000000) : ::getFrame(field);
 	CGFloat inset = 4;
 	CGFloat x0 = framed.origin.x + inset, width = framed.size.width - 2 * inset;
 	CGFloat bottom = framed.origin.y + framed.size.height - inset;
@@ -705,6 +719,13 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	int lines = 0, tooWide = 0, clipped = 0;
 	long drawn = 0, total = 0;
 	for (int p = 0; p < nParas; p++) total += [paras[p].str length];
+	//  startPartWay the characters before the start are another field's: they are not drawn here and not counted here
+	if (fromPara < 0 || literal) fromPara = 0;
+	if (fromPara > nParas) fromPara = nParas;
+	if (fromAt < 0 || literal) fromAt = 0;
+	if (fromPara < nParas && fromAt > (long)[paras[fromPara].str length]) fromAt = [paras[fromPara].str length];
+	for (int p = 0; p < fromPara; p++) total -= [paras[p].str length];
+	if (fromPara < nParas) total -= fromAt;
 	//  literalCut one line for each line end; a line end at the very end of the text ends its line and starts none, so a blank last line is two line ends
 	NSString *literalText = literal ? [NSString stringWithUTF8String:text] : nil;
 	NSMutableArray *literalLines = literalText ? [NSMutableArray arrayWithArray:[literalText componentsSeparatedByString:@"\n"]] : nil;
@@ -729,10 +750,10 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	if (valignKind && !measuring) {
 	int fit = 0, full = 0;
 	CGFloat line0 = baseline;
-	for (int p = 0; p < nParas && !full; p++) {
+	for (int p = fromPara; p < nParas && !full; p++) {
 	Para &pa = paras[p];
-	CFIndex len = [pa.str length], at = 0;
-	int inPara = 0;
+	CFIndex len = [pa.str length], at = (p == fromPara) ? fromAt : 0;
+	int inPara = at > 0;
 	if (p && fit) { line0 += lineH; fit++; }
 	while (at < len) {
 	if (inPara) while (at < len && [pa.str characterAtIndex:at] == ' ') at++;
@@ -761,10 +782,12 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	//  afterLastWord what follows the last word drawn: a space, the end of the text, more of the same word, or a paragraph not begun
 	const char *next = "end";
 	int parasDrawn = 0;
-	for (int p = 0; p < nParas && !clipped; p++) {
+	for (int p = fromPara; p < nParas && !clipped; p++) {
 	Para &pa = paras[p];
-	CFIndex len = [pa.str length], start = 0;
-	int inPara = 0;
+	CFIndex first = (p == fromPara) ? fromAt : 0;
+	CFIndex len = [pa.str length], start = first;
+	//  midParagraph a start inside a paragraph is the start of a wrapped line
+	int inPara = first > 0;
 	//  blankLineBetween one line's height stands between two paragraphs
 	if (p && lines) baseline += lineH;
 	while (start < len) {
@@ -804,10 +827,11 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	foot = baseline + desc + inset - framed.origin.y;
 	baseline += lineH;
 	}
-	drawn += start;
-	if (inPara) parasDrawn++;
+	drawn += start - first;
+	if (start > first) parasDrawn++;
 	if (start < len) {
 	clipped = 1;
+	stopPara = p; stopAt = start;
 	//  a paragraph none of which was drawn: the text stopped at the blank line before it
 	if (!start) next = "paragraph";
 	else {
@@ -849,19 +873,28 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	if (ctx) CGContextRestoreGState(ctx);
 	int paraCount = nParas;
 	for (int p = 0; p < nParas; p++) { CFRelease(paras[p].ts); [paras[p].as release]; }
+	//  whereItStopped answered by a draw and by a measure alike, so the field that goes on starts where this one ended
+	{ GroupItem *moreSlot = request->get("remains"), *paraSlot = request->get("stopPara"), *atSlot = request->get("stopAt");
+	if (moreSlot) moreSlot->setCount((clipped && !literal) ? 1 : 0);
+	if (paraSlot) paraSlot->setCount(stopPara);
+	if (atSlot)   atSlot->setCount(stopAt); }
+	char onward[96] = "";
+	if (fromPara || fromAt) ::snprintf(onward, sizeof onward, " from %d %ld", fromPara, fromAt);
 	//  measureAnswer the height is in whole points, rounded up, so one point less cuts the last line
 	if (measuring) {
 	int needs = (int)ceil(foot);
 	if (needsSlot) needsSlot->setCount(needs);
 	if (countSlot) countSlot->setCount(lines);
-	::printf("=== measureSpans %s width %g lines %d characters %ld of %ld needs %d%s ===\n", field->groupBody->tag, measureWide, lines, drawn, total, needs, literal ? " literal" : "");
+	char within[96] = "";
+	if (measureHigh > 0) ::snprintf(within, sizeof within, " high %g stop %d %ld", measureHigh, stopPara, stopAt);
+	::printf("=== measureSpans %s width %g lines %d characters %ld of %ld needs %d%s%s%s ===\n", field->groupBody->tag, measureWide, lines, drawn, total, needs, literal ? " literal" : "", onward, within);
 	::fflush(stdout);
 	if (slanted) CFRelease(slanted);
 	return request; }
 	//  literalWide a literal line never wraps: the first one cut by the frame is named by its number, with how many there are
 	if (wideLines)
 	::fprintf(stderr,"drawSpans: WARNING %s -- line %d is wider than its frame and is cut at the frame; a literal line does not wrap (%d such)\n", field->groupBody->tag, firstWide, wideLines);
-	if (drawn < total || tooWide)
+	if ((drawn < total && !quiet) || tooWide)
 	::fprintf(stderr,"drawSpans: WARNING %s -- %s; %ld of %ld characters drawn\n", field->groupBody->tag,
 	tooWide ? "a word wider than its frame is clipped at the frame" : "its text does not fit its frame", drawn, total);
 	int bold = (CTFontGetSymbolicTraits(ct) & kCTFontBoldTrait) ? 1 : 0;
@@ -872,9 +905,9 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	char typeset[64] = "";
 	if (literal) ::snprintf(typeset, sizeof typeset, " literal");
 	else if (paraCount > 1 || runCount) ::snprintf(typeset, sizeof typeset, " paragraphs %d of %d runs %d", parasDrawn, paraCount, runCount);
-	::printf("=== drawSpans %s font %s %g %d color r%d g%d b%d lines %d drawn %ld of %ld next %s valign %s align %s%s%s ===\n",
+	::printf("=== drawSpans %s font %s %g %d color r%d g%d b%d lines %d drawn %ld of %ld next %s valign %s align %s%s%s%s ===\n",
 	field->groupBody->tag, [(NSString*)family UTF8String], (double)CTFontGetSize(ct), bold,
-	(int)lrint(cr * 255), (int)lrint(cg * 255), (int)lrint(cb * 255), lines, drawn, total, next, valign, align, slant ? " italic" : "", typeset);
+	(int)lrint(cr * 255), (int)lrint(cg * 255), (int)lrint(cb * 255), lines, drawn, total, next, valign, align, slant ? " italic" : "", typeset, onward);
 	::fflush(stdout);
 	CFRelease(family);
 	if (slanted) CFRelease(slanted);

@@ -1,0 +1,19 @@
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+include("IncantForms/WorkingOn/wikiBand/fields");
+register(Driver);
+define
+    manuscript File="IncantForms/WorkingOn/wikiBand/article.txt";
+    ;
+windows = 0;
+show(typeset(manuscript));
+stop();
+bail();
+From Groups run: INCANT_NOVIEW=1 incant IncantForms/WorkingOn/wikiBand/readWiki     then open IncantForms/PDF/output.pdf
+The exam for the alongside pour (Clay's GO 1 of 2026-12-29 15:23). What Is Incant? with the rehearsal form live beside the prose.
+These are Chati's trial files (fields, article.txt, rehearsal, why.txt and this driver), as she wrote them for her wrapper trial,
+run here on stock utilities: no patch. One change: the page goes to IncantForms/PDF/output.pdf, so her Chati.pdf is left as it is.
+The wrapper is illustratedRehearsal in fields: across, 108 high, receives:=sideProse continues:=continuation. The manuscript says
+{illustratedRehearsal:} and the text, and nothing about sizes; the driver is show(typeset(manuscript)).

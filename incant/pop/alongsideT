@@ -1,0 +1,245 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    alFace family="Palatino" size=18;
+    alSmall family="Helvetica" size=14;
+    alBold family="Palatino" size=18 bold;
+    ;
+register(sTYLEs);
+define
+    alTerm font:=alBold;
+    ;
+register(FORMs);
+define
+    alPaper down x=0 y=0 width=400 height=900 margin=20 gap=10 fill:=white color:=black font:=alFace path="/tmp/incantTest.pdf";
+    alSlim down x=0 y=0 width=330 height=900 margin=20 gap=10 fill:=white color:=black font:=alFace path="/tmp/incantTest.pdf";
+    alWide down x=0 y=0 width=560 height=900 margin=20 gap=10 fill:=white color:=black font:=alFace path="/tmp/incantTest.pdf";
+    alProse text width=100%;
+    alTail text width=100% font:=alSmall;
+    alBox="twelve" text width=120 fill:=paleGray;
+    alGut width=12;
+    alSide text;
+    alRule height=2 fill:=black;
+    alBand across height=60 receives:=alSide continues:=alTail;
+    alLoneBox width=120 fill:=paleGray;
+    alLoneSide text;
+    alLone across height=60 receives:=alLoneSide;
+    alB1Side text;
+    alBad1 across height=60 receives:=alSide continues:=alTail;
+    alB2Box width=120;
+    alBad2 across height=60 receives:=alB2Box continues:=alTail;
+    alB3Side text;
+    alBad3 across height=60 receives:=alB3Side continues:=alRule;
+    alB4Side text;
+    alBad4 across height=60 receives:=alB4Side continues:=alB4Side;
+    alB5Side text;
+    alBad5 across receives:=alB5Side continues:=alTail;
+    ;
+alBand +/ alBox;
+alBand +/ alGut;
+alBand +/ alSide;
+alLone +/ alLoneBox;
+alLone +/ alLoneSide;
+alBad1 +/ alB1Side;
+alBad2 +/ alB2Box;
+alBad3 +/ alB3Side;
+alBad4 +/ alB4Side;
+alBad5 +/ alB5Side;
+register(AlongsideT);
+define
+    alPlain=({alPaper:}
+{alBand:}
+Plain words, enough of them to pass the foot of a side field sixty points high for certain, and then to run on below it for a line or two more.
+{alProse:}
+After.
+#);
+    alStyled=({alPaper:}
+{alBand:}
+Plain words to start, then {alTerm: a styled run that is long enough to be cut by the foot of the side field} and plain words again to the end.
+{alProse:}
+After.
+#);
+    alParas=({alPaper:}
+{alBand:}
+One line only.
+
+A second paragraph, which starts below the side field and not in it.
+{alProse:}
+After.
+#);
+    alInsert=({alPaper:}
+{alBand:}
+The box says {alBox} and so do we, with enough words after it to pass the foot of the side field and to go on below.
+{alProse:}
+After.
+#);
+    alFits=({alPaper:}
+{alBand:}
+Short.
+{alProse:}
+After.
+#);
+    alNarrow=({alSlim:}
+{alBand:}
+Plain words, enough of them to pass the foot of a side field sixty points high for certain, and then to run on below it for a line or two more.
+{alProse:}
+After.
+#);
+    alBroad=({alWide:}
+{alBand:}
+Plain words, enough of them to pass the foot of a side field sixty points high for certain, and then to run on below it for a line or two more.
+{alProse:}
+After.
+#);
+    alTwo=({alPaper:}
+{alBand:}
+The first of two, with enough words to pass the foot of its side field and go on below it.
+{alBand:}
+The second of two, and it is the longer one, with enough words to pass the foot of its own side field and go on below that.
+{alProse:}
+After.
+#);
+    alAlone=({alPaper:}
+{alLone:}
+Plain words, enough of them to pass the foot of a side field sixty points high for certain, and then nowhere to go.
+{alProse:}
+After.
+#);
+    alR1=({alPaper:}
+{alBad1:}
+words
+#);
+    alR2=({alPaper:}
+{alBad2:}
+words
+#);
+    alR3=({alPaper:}
+{alBad3:}
+words
+#);
+    alR4=({alPaper:}
+{alBad4:}
+words
+#);
+    alR5=({alPaper:}
+{alBad5:}
+Plain words, enough of them to pass the foot of a side field sixty points high for certain.
+#);
+    alReq form frame look path="/tmp/incantTest.pdf";
+    alWin x=0 y=0 width=300 height=900;
+    alBig x=0 y=0 width=600 height=900;
+    alSheet;
+    alTwice;
+    alLaid;
+    alCount = 0;
+    alMembers newRoad code={
+        alCount = 0;
+        for members grup in argument;
+            alT = string $*grup.taG$;
+            alCount += 1;
+            cerr "AL member" alCount alT:;
+        cerr "AL members" alCount "of" argument.taG:;
+        };
+    alPlaces newRoad code={
+        for members grup in argument;
+            alG := *grup;
+            alT = string $*grup.taG$;
+            alHid = *grup.isHiddeN;
+            alY = *alG["y"];
+            alH = *alG["height"];
+            cerr "AL placed" alT "hidden" alHid "y" alY "height" alH:;
+        };
+    alTexts newRoad code={
+        for members grup in argument;
+            alT = string $*grup.taG$;
+            cout "AL TEXT" alT:;
+            cout *grup:;
+            cout "AL TEXT END":;
+        };
+    alLay newRoad code={
+        alReq.form := argument;
+        alLaid := setFrame(alReq);
+        alPlaces(*alLaid);
+        };
+    ;
+search AlongsideT sTYLEs FORMs UnitTests Utilities cOLOr fONTs list;
+alReq.frame = 0;
+alReq.look = 0;
+cerr "AL-1 a break in plain words":;
+cout "AL STEP plain":;
+alSheet := typeset(alPlain);
+alMembers(*alSheet);
+alTexts(*alSheet);
+alLay(*alSheet);
+show(typeset(alPlain));
+cerr "AL-2 a break in a styled run":;
+cout "AL STEP styled":;
+show(typeset(alStyled));
+cerr "AL-3 a break between two paragraphs":;
+cout "AL STEP paras":;
+show(typeset(alParas));
+cerr "AL-4 an insert before the break":;
+cout "AL STEP insert":;
+show(typeset(alInsert));
+cerr "AL-5 all of it fits":;
+cout "AL STEP fits":;
+alSheet := typeset(alFits);
+alLay(*alSheet);
+show(typeset(alFits));
+cerr "AL-6 a narrower and a wider sheet":;
+cout "AL STEP narrow":;
+show(typeset(alNarrow));
+cout "AL STEP broad":;
+show(typeset(alBroad));
+cerr "AL-7 one furnished sheet laid out in two frames, as a resize does":;
+cout "AL STEP resizeSmall":;
+alSheet := typeset(alPlain);
+alReq.frame := alWin;
+alLay(*alSheet);
+cout "AL STEP resizeBig":;
+alReq.frame := alBig;
+alLay(*alSheet);
+alMembers(*alSheet);
+alReq.frame = 0;
+cerr "AL-8 two wrappers on one sheet":;
+cout "AL STEP two":;
+show(typeset(alTwo));
+cerr "AL-9 twice typeset gives two sheets":;
+cout "AL STEP twice":;
+alSheet := typeset(alPlain);
+alTwice := typeset(alPlain);
+alMembers(*alSheet);
+alMembers(*alTwice);
+alMembers(alPaper);
+alTexts(alBand);
+cerr "AL-10 no continues: cut and warned":;
+cout "AL STEP alone":;
+show(typeset(alAlone));
+cerr "AL-11 the refusals":;
+cout "AL STEP refused":;
+show(typeset(alR1));
+show(typeset(alR2));
+show(typeset(alR3));
+show(typeset(alR4));
+cerr "AL-12 a wrapper with no height of its own":;
+cout "AL STEP unsettled":;
+show(typeset(alR5));
+cout "AL STEP end":;
+cerr "ALONGSIDET SENTINEL":;
+stop();
+bail();
+
+alongsideT -- the alongside pour, text that goes on in another field (Clay's GO 1 of 2026-12-29 15:23; Tony's ruling of 10:03:
+receives and continues are how a form pours text onward; branch alongside-pour). The rows are in genLadder/formsPop.sh, which
+says what each one reads.
+alBand is the wrapper: a box 120 wide, a gutter of 12 and alSide, across, 60 high; receives:=alSide, continues:=alTail. The text
+after {alBand:} goes into the copy's alSide; a copy of alTail follows the band on the sheet and takes what does not fit, in its
+own font (Helvetica 14, the sheet's is Palatino 18). Where the text breaks is settled in layout: the trace lines say it,
+measureSpans alSide ... high 60 stop <paragraph> <character>, and measureSpans / drawSpans alTail ... from <paragraph> <character>.
+The members are added with +/ after the define, so receives:= names a field that is already defined.
+The run exits 4: the refusals are on purpose.

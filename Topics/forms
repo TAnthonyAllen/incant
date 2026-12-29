@@ -62,6 +62,16 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-29 afternoon, SEQ 954 (assigned by Clod). Clay's GO 1 of 15:23. THE ALONGSIDE POUR, branch alongside-pour, NOT BOUGHT when this was written.
+   A form that says receives:=aField takes the text after its pour line into that field of its copy; with continues:=another a copy of that field follows it on the sheet
+   and takes what does not fit, in its own look (Tony's ruling of 10:03). The manuscript says {wrapper:} and the text, nothing of sizes. Nothing is cut and nothing is
+   parsed twice: the second field is handed the first one's prepared spans and a place to start. WHERE THE TEXT BREAKS IS SETTLED IN LAYOUT (pourHeads, called first by
+   frameMembers), on the laid-out copy, so a resize moves it. All of it fits: the field that would go on is hidden, no room, no gap. No continues: cut and warned as before.
+   The floor (drawSpans) answers where it stopped (high, stopPara, stopAt, remains), starts part-way (fromPara, fromAt) and does not warn the first field (hushed).
+   Refused: in typeset by manuscript line (receives names no field in the form; one that does not say text; continues names no text field; continues names the receiving
+   field); in layout a pouring member whose size is its neighbours' to settle. NOT IN IT: a continuation that is itself a form, PDF pages, a literal text going on, bold
+   from the field's font (sized). As built, and what stands in the way of each: docs/pourLinesRecon.md section 8. Rows: incant/pop/alongsideT (formsPop, 20).
+   The exam: IncantForms/WorkingOn/wikiBand/readWiki (Chati's trial files on stock utilities), the page at IncantForms/PDF/output.pdf.
 2026-12-28 afternoon, seals 668 (stroke, bought: pour-typeset) and 669 (SHUTDOWN). SEQ 951 (stroke 3a). Clay's GO 1 of 15:25.
    STROKE 3a IS BOUGHT (668). typeset(manuscript) (incant/utilities) builds a page from a plain text: a text in hand or a File= field; a line that is only {name:} is a
    pour line. The first names the sheet, a form, and typeset hands back a furnished deep copy; each later one appends a deep copy of the field it names, holding the text

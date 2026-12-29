@@ -2594,6 +2594,86 @@ _ofeq "pourLinesT PL-9 every bad line of one manuscript is said (plR9: lines 2 a
 _ofeq "pourLinesT PL-9, PL-10 before any layout: after a refusal show is handed nothing, says nothing and shows nothing (show lines, measures, REFUSED show) / inside an action the same statement refuses the same way" "$(_plO refused | grep -c '^=== show') $(_plO refused | grep -c measureSpans) $(grep -c '^REFUSED show' "$T/pl.e") / $(_plE 10 | grep -c '^REFUSED plR1 -- line 2 names plNowhere') $(_plO inAction | grep -c '^=== show')" "0 0 0 / 1 0"
 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip pourShowT)" > "$T/ps.o" 2> "$T/ps.e"; _psx=$?
 _ofeq "pourShowT the whole driver is show(typeset(manuscript)): exit / sentinel / refusals / show deferred, then showed / it drew the form it was handed: both members measured and drawn (FORMs' psPaper has none)" "$_psx $(grep -c '^POURSHOWT SENTINEL' "$T/ps.e") $(grep -c REFUSED "$T/ps.e") / $(grep -c '^=== show psPaper deferred' "$T/ps.o") $(grep -c '^=== show psPaper to ' "$T/ps.o") / $(grep -c '^=== measureSpans psProse' "$T/ps.o") $(grep -c '^=== drawSpans psProse' "$T/ps.o")" "0 1 0 / 1 1 / 2 2"
+#  ⚑ alongsideT -- THE ALONGSIDE POUR, TEXT THAT GOES ON IN ANOTHER FIELD (Clay's GO 1 of 2026-12-29 15:23; Tony's ruling of 10:03: receives and
+#  continues are how a form pours text onward; branch alongside-pour). A form that says receives:=aField takes the text after its pour line into
+#  that field of its copy; with continues:=another a copy of that field follows it on the sheet and takes what does not fit, in its own look. The
+#  text is never cut: both fields hold it whole, and the second is handed the first one's prepared spans and a place to start. WHERE THE TEXT
+#  BREAKS IS SETTLED IN LAYOUT (pourHeads, incant/utilities), so a resize moves it. The floor (drawSpans) answers where it stopped and starts
+#  part-way; its trace lines say so: measureSpans <field> ... high <h> stop <paragraph> <character>, and ... from <paragraph> <character>.
+#  alBand is a box 120 wide, a gutter of 12 and alSide, across, 60 high, on a sheet 400 wide with a margin of 20: alSide is 228 wide.
+#  H7 (run 2026-12-29 at 690f2df3, each change alone in incant/utilities, the twenty rows read, then put back from git and the md5 checked):
+#  pourHeads not called from frameMembers: 12 red (every break row, AL-5 and AL-12); the field that goes on not started part-way: 9 red (every
+#  break row); the measure handed no height: 9 red, the same nine; the first field not hushed: 2 red (the WARNING count and AL-1 drawn); nothing
+#  left and not hidden: AL-5 alone; after the layout refusal not hidden: AL-12 alone; each of the four typeset refusals unsaid: its own AL-11
+#  row and the REFUSED count. AL-9 and AL-10 went red under none of these: they pin what typeset and the floor did before this stroke.
+#  The floor itself (drawSpans) was not rebuilt broken; the controls remove each use of it.
+echo ""
+echo "-- the alongside pour: receives and continues (alongsideT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip alongsideT)" > "$T/al.o" 2> "$T/al.e"; _alx=$?
+#  _alE <n>: stderr between the line that starts "AL-<n> " and the next "AL-" line.  _alO <step>: stdout between "AL STEP <step>" and the next step
+_alE () { awk -v a="AL-$1" '$1 ~ /^AL-[0-9]+$/ { on = ($1 == a); next } on' "$T/al.e"; }
+_alO () { awk -v a="$1" '$1 == "AL" && $2 == "STEP" { on = ($3 == a); next } on' "$T/al.o"; }
+#  _alS <step> [m|d]: the step's trace lines for the receiving field and the one that goes on, each cut down to what a row reads:
+#  m or d (measured or drawn), the field, the font when drawn, characters done/of, needs, stop, from, next; joined by " | "
+_alS () { _alO "$1" | awk -v want="$2" '
+    $2 == "measureSpans" || $2 == "drawSpans" {
+        if ($3 !~ /^al(Side|Tail|LoneSide|B5Side)$/) next
+        k = ($2 == "measureSpans") ? "m" : "d"
+        if (want != "" && want != k) next
+        out = k " " $3
+        for (i = 4; i <= NF; i++) {
+            if ($i == "font") out = out " " $(i + 1) " " $(i + 2)
+            if ($i == "characters" || $i == "drawn") out = out " " $(i + 1) "/" $(i + 3)
+            if ($i == "needs") out = out " needs " $(i + 1)
+            if ($i == "stop") out = out " stop " $(i + 1) " " $(i + 2)
+            if ($i == "from") out = out " from " $(i + 1) " " $(i + 2)
+            if ($i == "next") out = out " next " $(i + 1) }
+        printf "%s%s", (n++ ? " | " : ""), out }
+    END { print "" }'; }
+#  _alOnce <step>: every word drawn once, checked here from the drawn lines: for each alSide line and the alTail line after it, what the second
+#  was handed is what the first left (its of = the first's of less the first's done), it starts where the first stopped (paragraph 0: from 0 <done>),
+#  and it drew all of that. Prints "once" for each pair that holds, "NOT ONCE" for one that does not, and the pairs counted
+_alOnce () { _alO "$1" | awk '
+    $2 == "drawSpans" && ($3 == "alSide" || $3 == "alTail") {
+        done = ""; of = ""; fp = ""; fa = ""
+        for (i = 4; i <= NF; i++) { if ($i == "drawn") { done = $(i + 1); of = $(i + 3) } if ($i == "from") { fp = $(i + 1); fa = $(i + 2) } }
+        if ($3 == "alSide") { hd = done; ho = of; have = 1; next }
+        if (!have) next
+        have = 0; pairs++
+        ok = (of == ho - hd && done == of && (fp != 0 || fa == hd))
+        printf "%s ", (ok ? "once" : "NOT ONCE") }
+    END { printf "/ pairs %d\n", pairs }'; }
+_alP () { _alE "$1" | awk '$1 == "AL" && $2 == "placed" { printf "%s%s hidden %s y %s height %s", (n++ ? " | " : ""), $3, $5, $7, $9 } END { print "" }'; }
+_alM () { _alE "$1" | awk '$1 == "AL" && $2 == "member" { printf "%s ", $4 } $1 == "AL" && $2 == "members" { printf "/ %s of %s ", $3, $5 }' | sed 's/ $//'; }
+_alR () { grep -cxF "REFUSED $1 " "$T/al.e"; }
+_alText='Plain words, enough of them to pass the foot of a side field sixty points high for certain, and then to run on below it for a line or two more.'
+_ofeq "alongsideT exit (it refuses on purpose) / sentinel / REFUSED lines (four manuscripts and one layout) / WARNING lines (the one field with no continues)" "$_alx $(grep -c '^ALONGSIDET SENTINEL' "$T/al.e") $(grep -c '^REFUSED' "$T/al.e") $(grep -c 'WARNING' "$T/al.e")" "4 1 5 1"
+_ofeq "alongsideT AL-1 typeset: the band, then a copy of the field continues names, then what the manuscript goes on to / the copy that goes on holds the text WHOLE, not cut (compared here with the manuscript's line; anti-vacuity: it is not empty)" "$(_alM 1) / $(_alO plain | awk '$1 == "AL" && $2 == "TEXT" && $3 == "END" { on = 0 } on { sub(/ +$/, ""); print } $1 == "AL" && $2 == "TEXT" && $3 == "alTail" { on = 1 }' | { IFS= read -r _l; [ -n "$_l" ] && [ "$_l" = "$_alText" ] && echo whole || echo "NOT WHOLE: $_l"; })" "alBand alTail alProse / 3 of alPaper / whole"
+_ofeq "alongsideT AL-1 a break in plain words, settled in layout: alSide measured at its 228 by 60 stops at character 50 of 143 / alTail is measured from there (93 left, two lines, 36 points)" "$(_alS plain m | sed 's/ | m alSide.*//')" "m alSide 50/143 needs 48 stop 0 50 | m alTail 93/93 needs 36 from 0 50"
+_ofeq "alongsideT AL-1 drawn: alSide in the sheet's Palatino 18 draws 50 and stops at a space; alTail in its own Helvetica 14 starts at 50 and draws the other 93 / every word once (checked here) / nothing is warned: the text went on" "$(_alS plain d) / $(_alOnce plain) / $(_alE 1 | grep -c WARNING)" "d alSide Palatino 18 50/143 next space | d alTail Helvetica 14 93/93 next end from 0 50 / once / pairs 1 / 0"
+_ofeq "alongsideT AL-1 placed: the band at 20, 60 high; alTail below it after the gap of 10, as high as its measure; alProse after that (90 + 36 + 10)" "$(_alP 1)" "alBand hidden 0 y 20 height 60 | alTail hidden 0 y 90 height 36 | alProse hidden 0 y 136 height 28"
+#  the run opens at character 27 (after "Plain words to start, then ") and is 72 characters long: the stop at 53 is inside it. Plain words take the
+#  look of the field they land in and a styled run keeps its own: alTail's two lines need 45 points here and 36 in AL-1, because the line that holds
+#  the rest of the run stands in the run's Palatino 18 bold (the floor moves a line holding a taller run down by the difference).
+_alRunAt=$(printf '%s' 'Plain words to start, then ' | wc -c | tr -d ' '); _alRunLen=$(printf '%s' 'a styled run that is long enough to be cut by the foot of the side field' | wc -c | tr -d ' ')
+_alStop=$(_alS styled m | sed 's/.*m alSide [0-9/]* needs [0-9]* stop 0 \([0-9]*\) .*/\1/')
+_ofeq "alongsideT AL-2 a break in a styled run: the stop / it is inside the run (after its start at $_alRunAt and before its end, checked here) / every word once / alTail's two lines need 45, not AL-1's 36: the rest of the run keeps its own 18-point face in the 14-point field" "$_alStop / $([ "$_alStop" -gt "$_alRunAt" ] 2>/dev/null && [ "$_alStop" -lt $((_alRunAt + _alRunLen)) ] && echo inside || echo OUTSIDE) / $(_alOnce styled) / $(_alS styled m | sed 's/.*m alTail [0-9/]* needs \([0-9]*\) .*/\1/')" "53 / inside / once / pairs 1 / 45"
+_ofeq "alongsideT AL-3 a break between two paragraphs: alSide draws its one line and stops before the second paragraph (stop 1 0, next paragraph) / alTail starts that paragraph at its top: two lines, 36 points, no blank line above them" "$(_alS paras m) / $(_alS paras d | sed 's/ | d alTail.*//')" "m alSide 14/82 needs 28 stop 1 0 | m alTail 68/68 needs 36 from 1 0 / d alSide Palatino 18 14/82 next paragraph"
+#  the insert {alBox} is filled in before anything is counted: the finished text is 115 characters, which is what alSide is handed
+_alFin=$(printf '%s' 'The box says twelve and so do we, with enough words after it to pass the foot of the side field and to go on below.' | wc -c | tr -d ' ')
+_ofeq "alongsideT AL-4 an insert before the break: the place to start counts the finished text (alSide's of = the text with twelve filled in, counted here: $_alFin) / drawn / every word once" "$(_alS insert d | sed 's/.*d alSide Palatino 18 [0-9]*\/\([0-9]*\) .*/\1/') / $(_alS insert d) / $(_alOnce insert)" "$_alFin / d alSide Palatino 18 52/115 next space | d alTail Helvetica 14 63/63 next end from 0 52 / once / pairs 1"
+_ofeq "alongsideT AL-5 all of it fits: alSide draws all 6 / the field that would go on is hidden, with no room and no gap: alProse stands where it would have (20 + 60 + 10) / it is never measured and never drawn (alTail lines in the step) / nothing warned" "$(_alS fits d) / $(_alP 5) / $(_alO fits | grep -c ' alTail ') / $(_alE 5 | grep -c WARNING)" "d alSide Palatino 18 6/6 next end / alBand hidden 0 y 20 height 60 | alTail hidden 1 y alY height alH | alProse hidden 0 y 90 height 28 / 0 / 0"
+_ofeq "alongsideT AL-6 the same text on a narrower sheet (330) and a wider one (560): the break moved (31, then 96; 50 at 400) / every word once on each" "$(_alS narrow d | sed 's/.*d alSide Palatino 18 \([0-9]*\)\/.*/\1/') $(_alS broad d | sed 's/.*d alSide Palatino 18 \([0-9]*\)\/.*/\1/') / $(_alOnce narrow) / $(_alOnce broad)" "31 96 / once / pairs 1 / once / pairs 1"
+_ofeq "alongsideT AL-7 ONE furnished sheet laid out in a 300-point frame and then a 600-point one, as a resize does: the break moves with the frame (stop 23, then 104) and alTail's height with it (50, then 22) / the sheet itself is not written: still three members" "$(_alS resizeSmall m) / $(_alS resizeBig m) / $(_alP 7 | sed 's/alBand[^|]*| //g; s/ | alProse[^|]*//g; s/| alTail/ | alTail/; s/  */ /g') / $(_alM 7)" "m alSide 23/143 needs 48 stop 0 23 | m alTail 120/120 needs 50 from 0 23 / m alSide 104/143 needs 48 stop 0 104 | m alTail 39/39 needs 22 from 0 104 / alTail hidden 0 y 90 height 50 | alTail hidden 0 y 90 height 22 / alBand alTail alProse / 3 of alPaper"
+_ofeq "alongsideT AL-8 two wrappers on one sheet: each text goes on in its own copy, from its own stop (48 of 90, then 50 of 123) / every word once, both pairs" "$(_alS two d) / $(_alOnce two)" "d alSide Palatino 18 48/90 next space | d alTail Helvetica 14 42/42 next end from 0 48 | d alSide Palatino 18 50/123 next space | d alTail Helvetica 14 73/73 next end from 0 50 / once once / pairs 2"
+_ofeq "alongsideT AL-9 twice typeset gives two sheets, three members each / the definitions are not written: alPaper has no members and alBand's own alSide still has no text (it reads its name)" "$(_alM 9) / $(_alO twice | awk '$1 == "AL" && $2 == "TEXT" && $3 == "END" { on = 0 } on { sub(/ +$/, ""); print } $1 == "AL" && $2 == "TEXT" && $3 == "alSide" { on = 1 }')" "alBand alTail alProse / 3 of alPaper alBand alTail alProse / 3 of alPaper / 0 of alPaper / alSide"
+_ofeq "alongsideT AL-10 receives with no continues: the field takes the text, and what does not fit is cut and warned as before (the warning) / drawn / no REFUSED in the step" "$(_alE 10 | grep -c '^drawSpans: WARNING alLoneSide -- its text does not fit its frame; 61 of 115 characters drawn$') / $(_alS alone d) / $(_alE 10 | grep -c REFUSED)" "1 / d alLoneSide Palatino 18 61/115 next space / 0"
+_ofeq "alongsideT AL-11 a receives that names no field in the form, by manuscript line" "$(_alR 'alR1 -- line 2 names alBad1 whose receives names alSide and it holds no field of that name (typeset)')" "1"
+_ofeq "alongsideT AL-11 a receives that names a field which does not say text" "$(_alR 'alR2 -- line 2 names alBad2 whose receives names alB2Box which does not say text; text goes into a field that says text (typeset)')" "1"
+_ofeq "alongsideT AL-11 a continues that names no text field" "$(_alR 'alR3 -- line 2 names alBad3 whose continues names alRule which is not a text field; text goes on in a field that says text (typeset)')" "1"
+_ofeq "alongsideT AL-11 a chain back to itself: continues names the field it receives in" "$(_alR 'alR4 -- line 2 names alBad4 whose continues names alB4Side the field it receives in; text does not go on in the field it started in (typeset)')" "1"
+_ofeq "alongsideT AL-11 after each of the four show is handed nothing and shows nothing (show lines, trace lines in the step)" "$(_alO refused | grep -c '^=== show') $(_alO refused | grep -c 'Spans')" "0 0"
+_ofeq "alongsideT AL-12 a wrapper whose height is its neighbours' to settle (across, no height, on a sheet that stacks down) is refused by name in layout / the field that would go on is hidden, so nothing is said twice (alTail lines in the step; the wrapper's own field is still drawn: anti-vacuity)" "$(_alR "alBad5 -- its text goes on in another field, and its own width and height are not settled before its neighbours'; write both, so where the text breaks is known (setFrame)") / $(_alO unsettled | grep -c ' alTail ') $(_alO unsettled | grep -c 'drawSpans alB5Side ')" "1 / 0 1"
 
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,

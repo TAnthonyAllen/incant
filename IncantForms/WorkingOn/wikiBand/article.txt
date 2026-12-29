@@ -1,0 +1,86 @@
+{paper:}
+{bookTitle:}
+What Is Incant?
+
+{prose:}
+Incant is a programming language built from one thing, the {term: field}. A field can hold a value, contain other fields and carry an action. Even the rules that tell Incant how to read a program are fields.
+
+We call the language {term: kant} for short. A program written in kant is an {term: incantation}.
+
+{why:}
+
+{sectionHead:}
+A little language for the job at hand
+
+{prose:}
+Here’s the complete definition of a rehearsal form.
+
+{listing:}
+
+{illustratedRehearsal:}
+You can see the shape of the window in the indentation. A {term: heading and two rows run down the page}. A label and an editing box sit across each row.
+
+The box marked Minutes {term: is} the field called {term: minutes}. An action listening to that field hears the edit. There’s no need to go back to the window to fetch the answer.
+
+{prose:}
+What Is a Form? follows a rehearsal from the first sketch to a working calculator.
+
+Drawing has a little language of its own. Even {term: print} has some of that flavor. Suppose an action has just worked out how long six pieces will take.
+
+{example:}
+print pieces "pieces take" totalMinutes "minutes":;
+
+{prose:}
+There’s one for typesetting too. It already handles paragraphs and styled text inside a form.
+
+{sectionHead:}
+How much kant does Incant have to know to get started?
+
+{prose:}
+You’ve just read a form. How did Incant know how to read it? It starts out knowing just enough to define a field. A handful of rules written in C++ give Incant that much of a start. Then it reads its own setup file.
+
+First come commands, then operators. A little farther along, setup loads the grammar. Here’s a glimpse of each.
+
+{example:}
+include=loadInputFromFile immediateAction;
+
+'.'     operateMethod=opDot;
+
+PrinT   print- followedBy PRINTing- stuff=PrintXP+ SemI- defer;
+
+{prose:}
+The first field gives us the command that loads the grammar. The second gives the dots in {term: rehearsal.duration.minutes} their meaning. The third describes a print statement. A rule can have an action of its own. When the time comes to run the statement, the print action has the {term: stuff} the rule collected.
+
+The interesting part is that the same machinery is available to anyone writing an incantation. {term: You can give kant new words and teach it how to read them.}
+
+{sectionHead:}
+What happens when an AI learns kant?
+
+{prose:}
+Eventually, we’d like kant to be able to call on an AI. Which AI? Take your pick.
+
+For now, we’re finding out how best to teach an AI to write kant. We give a fresh assistant a short guide called a Skill and a job to do. Then we run what it writes.
+
+That simple exercise gave us an unexpected feedback loop. When the AI trips, we have three questions.
+
+• {term: The AI.} Did it overlook something it had been taught?
+
+• {term: The language.} Did the AI write something so natural that we ought to ask why kant won’t accept it?
+
+• {term: The lesson.} Did we leave something important for the reader to guess?
+
+Two assistants once gave us different solutions to the same problem. Both left out the line that loaded the grammar their programs needed. We’d shown that line in the examples. We’d never said what it was doing there. That time we changed the lesson.
+
+The interesting cases are the ones where we can’t tell at first which of the three needs work. Sometimes it’s all three. We set out to teach an AI to write better kant and found a way to make kant itself better.
+
+{sectionHead:}
+Where is Incant headed?
+
+{prose:}
+Incant already takes care of garbage collection. It has a just-in-time compiler too, though the interpreter still does most of the work.
+
+Who’s writing the next version of that compiler? In part, kant itself.
+
+Remember the handful of rules Incant needed to get started? Today, more and more of Incant is written in kant, including part of its own compiler. That gives us a particularly demanding customer for every improvement we make to the language. Incant gets to use it to write the next piece of itself.
+
+{term: The train is building itself and the track it runs on as it runs.}

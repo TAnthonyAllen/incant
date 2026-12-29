@@ -216,6 +216,76 @@ kgSwapT). All were re-aimed to `typesetRuns`; their values are the same.
 members, 2,876 points high at 650 wide with `gap=12`; on the trial's 720-point paper the first member past the foot is the
 prose from manuscript line 28. The paper in the copy is 2,900 high for the look.
 
+## 8. The alongside pour as built (SEQ 954, assigned by Clod, 2026-12-29; branch `alongside-pour`)
+
+Clay's GO 1 of 2026-12-29 15:23. Tony's ruling of 10:03: receives and continues are how a form pours text onward.
+
+**Part one, the sizing, run.** Clay's reading held on trunk's binary: a band laid across gives its side text the width left over; the floor
+stopped it at 43 of 145 characters and warned at the draw; typeset refused the text after the band ("line 21 is text after the pour line for
+illustratedRehearsal which is not a text field"). The three pieces, as estimated before the build and as they came out:
+
+| piece | estimated | as built |
+|---|---|---|
+| C++, the measure given a height answers where it stops | 10 lines | about 12 (`high`, `stopPara`, `stopAt`, `remains`) |
+| C++, a measure and a draw that start part-way | 15 lines | about 18 (`fromPara`, `fromAt`; the valign count starts there too) |
+| C++, the head is not warned | 2 to 5 lines | 2 (`hushed`) |
+| kant, typeset | 25 lines | about 75 (typesetOnward, pourFind, the arm in typesetPiece) |
+| kant, layout | 35 lines | about 60 (pourHeads; one line in frameMembers) |
+| kant, draw and measure | 30 lines | about 50 (drawText; measureHigh) |
+
+The C++ is inside the order's limit (about 35 lines of code and a paragraph of comment, one function, `drawSpans`). **The kant came out about
+twice my estimate.** Most of the difference is marks: an attribute written from an action is three statements (new, =, :%), and there are
+eleven of them. Points a to c settled as leaned: (a) receives:= reaches the copy's field by name; (b) a chain back to itself is refused;
+(c) a field continues names outside the band is copied onto the sheet after the band.
+
+**How it works.**
+- **typeset** (`typesetOnward`, incant/utilities). A form that says `receives:=aField` takes the text after its pour line into that field of
+  its copy, found by name at any depth. With `continues:=another`, a copy of that field follows it on the sheet. Both hold the text whole;
+  nothing is cut. Marks: `pours` on the form's copy, `pourHead` on the receiving field, `pourTail` on the copy that goes on, `pourOnward` on
+  the sheet. With no continues the field just takes the text, and what does not fit is cut and warned as before.
+- **layout** (`pourHeads`, called first by `frameMembers` for a sheet marked `pourOnward`). For each pouring member it works out the member's
+  size as frameMembers will, lays out a scratch copy at that size to learn the receiving field's frame, measures the text in that frame
+  (`measureText` with `measureHigh`), and the field keeps its spans and where it stopped. The next member marked `pourTail` is linked to it
+  (`pouredFrom`); with nothing left it is hidden: no room, no gap, nothing drawn. All of it is on the laid-out copy, so every layout decides
+  the break afresh. **This is what the specimen did not do: its break was fixed in typeset.**
+- **draw** (`drawText`). The receiving field is drawn as any text is, not warned for what does not fit, and keeps its spans and its stop
+  again. The field that goes on parses nothing: it is handed those spans and the place to start, and resolves its own font, colour and line
+  height. A plain span has no font of its own, so it takes the field's; a styled run carries its own.
+- **the floor** (`drawSpans`). A place in the text is a paragraph of the span list and a character in that paragraph's finished string
+  (marks gone, inserts filled in). The string is the same whatever the font, so one field's stop is the next one's start.
+
+**Refused by name.** In typeset, by manuscript line, nothing handed back: a receives naming no field in the form; one that does not say
+text; a continues that names no text field; a continues that names the receiving field. In layout: a pouring member whose width or height
+is its neighbours' to settle (across with no height on a sheet that stacks down), and then the member that would go on is hidden, so the
+text is not said twice.
+
+**Not in it, and seen.**
+- **A literal text does not pour onward.** The floor's stop is not answered for literal lines; a literal receiving field is cut and warned
+  as before and the field that would go on is hidden. Not asked for; said here.
+- **A continuation that is itself a form (columns, changing layouts).** What stands in the way, in the order I would meet it: (1) a field
+  would be both the one that goes on and the one that receives, so it must pass the first field's spans along and keep its own stop; small.
+  (2) `pourHeads` pairs a pouring member with the next member of the same sheet; a chain needs each link's frame before the next is
+  measured, which is a loop over the chain with a scratch layout per link; medium. (3) The real one: how many copies a chain needs is known
+  only in layout, when the frames are known, and typeset builds the member list before layout. Layout adds no member today, and the ruling
+  of 2026-11-23 says typesetting adds only pages. Columns of a fixed count do not meet this; "the same layout again until the text ends"
+  does. (4) Refusing a chain that comes back to itself becomes a walk of the chain, not one comparison.
+- **PDF pages**: not in it.
+- **Bold that takes the font of the field it lands in, sized, not built.** A style word `bold`, as `italic=` is: in kant a `bold` slot on
+  `tsSpan` filled from the open runs' styles where italic is (about 10 lines); in the floor the same call that makes the italic face, with
+  the bold trait, for the field and for a span (about 12 lines). `term` would then be `bold` in place of `font:=termFace`, and in a 14-point
+  field it would stand at 14. Seen on the exam page: the bold run in the continuation is Palatino 18 in a Helvetica 14 line, as its style says.
+- **Met, not chased:** at a file's top level `x := setFrame(request);` on a typeset sheet ended the run at exit 139 with nothing said; the
+  same two statements inside an action run. The fleet's fixtures all call setFrame from an action.
+
+**Rows.** `incant/pop/alongsideT`, twenty formsPop rows (840 -> 860 green): a break in plain words, in a styled run, between two
+paragraphs; an insert before the break; all of it fits; a narrower and a wider sheet; one furnished sheet in two frames; two wrappers on
+one sheet; twice typeset; no continues; each refusal. "Every word drawn once" is checked in the script from the drawn lines.
+
+**The exam.** `IncantForms/WorkingOn/wikiBand/readWiki`: Chati's trial files as she wrote them, on stock utilities, no patch; the page goes
+to `IncantForms/PDF/output.pdf`. The side text stops at character 88 of 308, after "down", inside the bold run; the continuation draws the other 220.
+
+**H7** is beside the rows in `genLadder/formsPop.sh`: ten changes, each alone, each red where it should be.
+
 ## Rulings needed
 
 1. With `lineHeight` written, a taller run does not move its line. (Lean: yes.)
