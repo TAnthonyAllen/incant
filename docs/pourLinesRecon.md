@@ -270,7 +270,7 @@ text is not said twice.
   of 2026-11-23 says typesetting adds only pages. Columns of a fixed count do not meet this; "the same layout again until the text ends"
   does. (4) Refusing a chain that comes back to itself becomes a walk of the chain, not one comparison.
 - **PDF pages**: not in it.
-- **Bold that takes the font of the field it lands in, sized, not built.** A style word `bold`, as `italic=` is: in kant a `bold` slot on
+- **Bold that takes the font of the field it lands in: built since, section 9.** As sized then: A style word `bold`, as `italic=` is: in kant a `bold` slot on
   `tsSpan` filled from the open runs' styles where italic is (about 10 lines); in the floor the same call that makes the italic face, with
   the bold trait, for the field and for a span (about 12 lines). `term` would then be `bold` in place of `font:=termFace`, and in a 14-point
   field it would stand at 14. Seen on the exam page: the bold run in the continuation is Palatino 18 in a Helvetica 14 line, as its style says.
@@ -285,6 +285,31 @@ one sheet; twice typeset; no continues; each refusal. "Every word drawn once" is
 to `IncantForms/PDF/output.pdf`. The side text stops at character 88 of 308, after "down", inside the bold run; the continuation draws the other 220.
 
 **H7** is beside the rows in `genLadder/formsPop.sh`: ten changes, each alone, each red where it should be.
+
+## 9. Bold is a style word, as built (SEQ 955, assigned by Clod, 2026-12-29; branch `bold-word`)
+
+Clay's GO 1 of 2026-12-29 16:17; Tony's ruling of 16:06. `bold` on a field or in a style draws the text in the bold face of whatever font
+and size it stands in; `bold=off` turns it off, a bold font's too. Seat for seat as italic:
+
+- **a field** (`drawText`, boldInherits): the nearest field naming bold decides; it goes to the floor as `textReq.bold`.
+- **a run** (`typesetRuns`): the open runs' styles, outermost first, fill `tsSpan.bold`.
+- **the floor** (`drawSpans`, boldTrait): the face by trait, after italic, so the two together are the bold italic face. Said on: the trait
+  goes on. Said off: it comes off. Unsaid: the font stands as it is, which is how `bold` on a font entry is left alone. A family with no bold
+  face is warned by name and drawn as it is. About 22 lines of C++.
+
+The measure and the draw go through the same loop with the same faces, so they cannot disagree; the rows check it anyway. A run's face is
+not in the trace, so the run rows read where one sentence stops in a side field that goes on (section 8): plain 59, bold 52, italic 65.
+
+`term bold;` takes the place of `term font:=termFace;` in the exam (`IncantForms/WorkingOn/wikiBand/fields`). The exam's page is
+`IncantForms/PDF/whatIsIncant.pdf`, a name no fleet script writes (gitignored).
+
+**One seat left out, for a ruling:** `italic virtual;` stands in FORMs' list of form attributes (`Topics/forms`); `bold virtual;` does not.
+Bold works without it. With it, two standing rows move by one each, both counts of that list: formsPop's drawFieldsT DF-1 (FORMs holds
+76 entries, then 77) and pop's reference count line (attributes with no fact 1, then 2: the reference form has no fact for bold). The
+order says a standing row that moves stops the stroke, so the line is out and the question is in the report.
+
+**One thing the seat-for-seat build carries over from italic:** a field that says bold over a run whose style holds its own font makes that
+run bold too (the field's word reaches every span that does not say otherwise). Italic does the same.
 
 ## Rulings needed
 

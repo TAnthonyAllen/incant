@@ -1798,7 +1798,7 @@ define
     tsBoxNames fill border topBorder bottomBorder leftBorder rightBorder strokeColor rounded shadow opacity;
     tsRunName;
     tsRuns;
-    tsSpan space font color italic indent;
+    tsSpan space font color italic bold indent;
     tsOut;
     tsRunCount;
     tsWho;
@@ -1898,7 +1898,7 @@ define
             if tsBoxNames[*bwTag];      bwHit = 1;
             if bwHit == 1;
                 bwField := *tsWho.taG;
-                cerr "drawSpans: WARNING" bwField "-- its text names the style" tsRunName "which holds the box attribute" bwTag "-- a run takes font, color, italic and space only":;
+                cerr "drawSpans: WARNING" bwField "-- its text names the style" tsRunName "which holds the box attribute" bwTag "-- a run takes font, color, italic, bold and space only":;
         };
     /***************************************************************************
         typesetRuns -- typesetting T1 (2026-11-12; Clay's pre-pass design, Tony's go).
@@ -2140,6 +2140,7 @@ define
                 tsSpan.font = 0;
                 tsSpan.color = 0;
                 tsSpan.italic = 0;
+                tsSpan.bold = 0;
                 tsSpan.space = 0;
                 tsSpan.indent = 0;
                 tySpace = 0;
@@ -2163,6 +2164,7 @@ define
                             if **tyEs["font"];      tsSpan.font := **tyEs["font"];
                             if **tyEs["color"];     tsSpan.color := **tyEs["color"];
                             if **tyEs["italic"];    tsSpan.italic := **tyEs["italic"];
+                            if **tyEs["bold"];      tsSpan.bold := **tyEs["bold"];
                             if **tyEs["space"];     tySpace = tyPos;
                         tyE := *tyE.nexT;
                     tyD = tyD + 1;
@@ -2275,7 +2277,7 @@ define
                         tyOpen = 0;
                     tyUnit := *tyBack.nexT;
         };
-    textReq field source font color align valign italic spans runs lineHeight measure needs lineCount literal high fromPara fromAt stopPara stopAt remains hushed;
+    textReq field source font color align valign italic bold spans runs lineHeight measure needs lineCount literal high fromPara fromAt stopPara stopAt remains hushed;
     // measureMode drawText hands the floor measureAt as the request's measure: 0 draws, a width in points measures and paints nothing
     measureAt = 0;
     // measureWithin a measure may also be given a height, measureHigh: it then stops where a frame that high would, and says where (the alongside pour)
@@ -2346,9 +2348,11 @@ define
         textReq.align = 0;
         textReq.valign = 0;
         textReq.italic = 0;
+        textReq.bold = 0;
         textReq.lineHeight = 0;
         dtLineH = 0;
         dtItalic = 0;
+        dtBold = 0;
         dtFont = 0;
         dtColor = 0;
         dtAlign = 0;
@@ -2377,6 +2381,11 @@ define
                 if *dtCur["italic"];
                     textReq.italic := *dtCur["italic"];
                     dtItalic = 1;
+            // boldInherits a style word as italic is (Tony, 2026-12-29): the nearest field naming bold decides
+            if dtBold == 0;
+                if *dtCur["bold"];
+                    textReq.bold := *dtCur["bold"];
+                    dtBold = 1;
             // lineHeightInherits baseline to baseline in points (pour lines stroke 1, 2026-12-26); a style's arrives merged, and the nearest field naming it decides
             if dtLineH == 0;
                 if *dtCur["lineHeight"];
@@ -2389,7 +2398,8 @@ define
                     if dtAlign == 1;
                         if dtValign == 1;
                             if dtItalic == 1;
-                                if dtLineH == 1;    dtHops = 32;
+                                if dtBold == 1;
+                                    if dtLineH == 1;    dtHops = 32;
             // climbUp the walk goes on to the enclosing field (style is scoped to the subtree, 2026-11-03)
             dtCur := *dtCur.parenT;
             dtHops += 1;

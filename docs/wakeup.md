@@ -5,6 +5,7 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
+Seal 674 (forms), SEQ 955 (assigned by Clod), 2026-12-29, STROKE, bought (Tony: "bought: bold-word"): bold is a style word on trunk
 Seal 673 (forms), SEQ 954 (assigned by Clod), 2026-12-29, STROKE, bought (Tony: "bought: alongside-pour"): the alongside pour on trunk
 **672, 2026-12-29 midday, topic: kant, SHUTDOWN after stroke seals 670 and 671 (Tony: "bought: four-small, then shutdown").** Nothing more bought. The morning, the road's step 5: 670 `return argument;` hands back the caller's field on the new road (A3; the compiled count-field return LEFT by Tony's ruling (a), it goes with the C++ jitter, step 7b); 671 three of the four small ones (D1 a thing found by `x[k]` is true by being there; D4 an if, while or do with no statement refuses, an empty statement before an else or an or too; A4 `a.*b` refuses with the cure). D5 (`print a, ++x:;`) split off, waiting for Tony's answer on `print ++ qa:;` with a space (Clay's lean and Clod's: the bump, built in makePrint). dirCheck: 116 directives, 108 inject, 8 parked dark, = its capture; tree retokked bare, byte-identical. pop 4810 green 59 red, ladder exit 0, formsPop 840 green 1 red, canary 527. Lane 40. Each in `Topics/kant`, top, and `docs/oneRoadRecon.md` sections 11 and 12.
 Seal 671 (kant), SEQ 953 (assigned by Clod), 2026-12-29, STROKE, bought (Tony: "bought: four-small"): four-small on trunk

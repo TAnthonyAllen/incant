@@ -13,11 +13,11 @@ define
     closeLines lineHeight=36;
     sectionLines lineHeight=29;
     openLines lineHeight=26;
-    term font:=termFace;
+    term bold;
     ;
 register(FORMs);
 define
-    paper path="IncantForms/PDF/output.pdf" window down x=40 y=40 width=650 height=3100 margin=36 gap=12 fill:=white color:=black;
+    paper path="IncantForms/PDF/whatIsIncant.pdf" window down x=40 y=40 width=650 height=3100 margin=36 gap=12 fill:=white color:=black;
     example text width=100% font:=fixedFace style:=codeLines literal fill:=paleGray;
     bookTitle text width=100% font:=bookFace style:=closeLines;
     sectionHead text width=100% font:=sectionFace style:=sectionLines;
