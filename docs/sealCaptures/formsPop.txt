@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2461984 bytes  Dec 29 15:31
+  bin   2462112 bytes  Dec 29 16:22
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -978,5 +978,17 @@
   ok    alongsideT AL-11 a chain back to itself: continues names the field it receives in = [1]
   ok    alongsideT AL-11 after each of the four show is handed nothing and shows nothing (show lines, trace lines in the step) = [0 0]
   ok    alongsideT AL-12 a wrapper whose height is its neighbours' to settle (across, no height, on a sheet that stacks down) is refused by name in layout / the field that would go on is hidden, so nothing is said twice (alTail lines in the step; the wrapper's own field is still drawn: anti-vacuity) = [1 / 0 1]
+
+-- bold, a style word (boldT).
+  ok    boldT exit / sentinel / REFUSED lines / does-not-fit warnings (every field shows its text) = [0 1 0 0]
+  ok    boldT BD-1 a field that says bold, beside the same text with none: the faces drawn (family, size, bold) = [Palatino 18 1 | Palatino 18 0]
+  ok    boldT BD-1 bold inherits: from an enclosing field two levels up; from a held style = [Palatino 18 1 | Palatino 18 1]
+  ok    boldT BD-1 bold=off both ways: under a field that says bold; on a field whose FONT is bold (off wins) / the control: that font with nothing said stays bold = [Palatino 18 0 | Palatino 18 0 | Palatino 18 1]
+  ok    boldT BD-1 bold stands in whatever font and size the field has (Helvetica 14) / with italic it is the bold italic face = [Helvetica 14 1 | Palatino 18 1 italic]
+  ok    boldT BD-1 a font with no bold face (Zapfino): the field is warned by name once and drawn as it is / a run in it is warned (once a span) / both still draw all their text = [1 Zapfino 12 0 / 3 / 2]
+  ok    boldT BD-1 the box-attribute warning's words take bold in = [1]
+  ok    boldT BD-2..8 where the same sentence stops in the side field: plain 59 / the whole of it in a bold run 52 / plain words in a field that says bold 52 / a bold=off run in that field 59 / a bold run over the break 52 / the same run by a style holding a bold font 52 / a bold italic run 52 / an italic run 65. Bold is wider and moves the break, the same from a run and from the field; off puts it back = [59 52 52 59 52 52 52 65]
+  ok    boldT BD-2..8 the measure and the draw count with the same face, in all eight: the side field draws what its measure stopped at, the next field starts there and measures and draws the rest, 140 in all = [agree agree agree agree agree agree agree agree]
+  ok    boldT BD-6, BD-7 a bold run that goes on in the Helvetica 14 field is bold in THAT field's font: its two lines need 36 points, as plain words do (BD-2) / the same run by a style holding the Palatino 18 bold font needs 45: it kept its own = [36 36 / 45]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 860 green, see above
+FORMS POP FAILED -- 870 green, see above

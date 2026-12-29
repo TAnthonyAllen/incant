@@ -118,3 +118,4 @@ IncantForms/PDF/output.pdf
 IncantForms/PDF/test.pdf
 # docs/sealCaptures/*.pdf: the form captures (genLadder/pdfCaptures.sh, SEQ 684) embed Tony's own pictures; kept on disk, never tracked (Tony, 2026-11-17: no pictures in the repo)
 docs/sealCaptures/*.pdf
+IncantForms/PDF/whatIsIncant.pdf

@@ -2674,6 +2674,39 @@ _ofeq "alongsideT AL-11 a continues that names no text field" "$(_alR 'alR3 -- l
 _ofeq "alongsideT AL-11 a chain back to itself: continues names the field it receives in" "$(_alR 'alR4 -- line 2 names alBad4 whose continues names alB4Side the field it receives in; text does not go on in the field it started in (typeset)')" "1"
 _ofeq "alongsideT AL-11 after each of the four show is handed nothing and shows nothing (show lines, trace lines in the step)" "$(_alO refused | grep -c '^=== show') $(_alO refused | grep -c 'Spans')" "0 0"
 _ofeq "alongsideT AL-12 a wrapper whose height is its neighbours' to settle (across, no height, on a sheet that stacks down) is refused by name in layout / the field that would go on is hidden, so nothing is said twice (alTail lines in the step; the wrapper's own field is still drawn: anti-vacuity)" "$(_alR "alBad5 -- its text goes on in another field, and its own width and height are not settled before its neighbours'; write both, so where the text breaks is known (setFrame)") / $(_alO unsettled | grep -c ' alTail ') $(_alO unsettled | grep -c 'drawSpans alB5Side ')" "1 / 0 1"
+#  ⚑ boldT -- BOLD IS A STYLE WORD, AS italic IS (Clay's GO 1 of 2026-12-29 16:17; Tony's ruling of 16:06; branch bold-word). bold on a field or in
+#  a style draws the text in the bold face of whatever font and size it stands in; bold=off turns it off, a bold font's too. Seat for seat as
+#  italic: on a field the nearest field naming it decides (drawText, boldInherits); in a run the open runs' styles, outermost first (typesetRuns);
+#  the floor makes the face by trait (drawSpans, boldTrait). bold on a font entry is not touched. A FIELD's face is in the trace: font <family>
+#  <size> <1 if bold>. A RUN's face is not, so the run rows read where the text stops: the manuscripts bdM1 to bdM8 hold one sentence of 140
+#  characters, poured into a side field 250 by 60 that goes on in bdTail (Helvetica 14); a wider face takes fewer characters before the foot.
+echo ""
+echo "-- bold, a style word (boldT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip boldT)" > "$T/bd.o" 2> "$T/bd.e"; _bdx=$?
+_bdO () { awk -v a="$1" '$1 == "BD" && $2 == "STEP" { on = ($3 == a); next } on' "$T/bd.o"; }
+#  _bdf <field>...: each field's drawn face from the fields step: the bold digit, and " italic" when the trace says so
+_bdf () { for _n in "$@"; do _bdO fields | awk -v n="$_n" '$2 == "drawSpans" && $3 == n { printf "%s %s %s%s", $5, $6, $7, ($0 ~ / italic( |$)/ || $0 ~ / italic ===/) ? " italic" : "" }'; printf ' | '; done | sed 's/ | $//'; }
+#  _bdStop <step>: where the side field's measure stopped.  _bdAgree <step>: "agree" when the measure and the draw count with the same face:
+#  the side field draws exactly the characters its measure stopped at, the tail starts there, measures and draws all the rest, and the two make 140
+_bdStop () { _bdO "$1" | awk '$2 == "measureSpans" && $3 ~ /^bdSide/ { for (i = 4; i < NF; i++) if ($i == "stop") print $(i + 2) }'; }
+_bdAgree () { _bdO "$1" | awk '
+    function val(k,   i) { for (i = 4; i < NF; i++) if ($i == k) return $(i + 1); return "" }
+    $2 == "measureSpans" && $3 ~ /^bdSide/ { for (i = 4; i < NF; i++) if ($i == "stop") ms = $(i + 2) }
+    $2 == "measureSpans" && $3 == "bdTail" { mt = val("characters"); for (i = 4; i < NF; i++) if ($i == "from") mf = $(i + 2) }
+    $2 == "drawSpans" && $3 ~ /^bdSide/ { ds = val("drawn") }
+    $2 == "drawSpans" && $3 == "bdTail" { dt = val("drawn"); for (i = 4; i < NF; i++) if ($i == "from") df = $(i + 2) }
+    END { print (ms != "" && ms > 0 && ms == ds && mf == ms && df == ms && mt == dt && ds + dt == 140) ? "agree" : "DISAGREE " ms "/" ds "/" mf "/" df "/" mt "/" dt }'; }
+_bdNeeds () { _bdO "$1" | awk '$2 == "measureSpans" && $3 == "bdTail" { for (i = 4; i < NF; i++) if ($i == "needs") print $(i + 1) }'; }
+_ofeq "boldT exit / sentinel / REFUSED lines / does-not-fit warnings (every field shows its text)" "$_bdx $(grep -c '^BOLDT SENTINEL' "$T/bd.e") $(grep -c '^REFUSED' "$T/bd.e") $(grep -c 'does not fit' "$T/bd.e")" "0 1 0 0"
+_ofeq "boldT BD-1 a field that says bold, beside the same text with none: the faces drawn (family, size, bold)" "$(_bdf bdOwn bdPlain)" "Palatino 18 1 | Palatino 18 0"
+_ofeq "boldT BD-1 bold inherits: from an enclosing field two levels up; from a held style" "$(_bdf bdKid bdStKid)" "Palatino 18 1 | Palatino 18 1"
+_ofeq "boldT BD-1 bold=off both ways: under a field that says bold; on a field whose FONT is bold (off wins) / the control: that font with nothing said stays bold" "$(_bdf bdOff bdFontOff bdFontOn)" "Palatino 18 0 | Palatino 18 0 | Palatino 18 1"
+_ofeq "boldT BD-1 bold stands in whatever font and size the field has (Helvetica 14) / with italic it is the bold italic face" "$(_bdf bdSmallOn bdTwo)" "Helvetica 14 1 | Palatino 18 1 italic"
+_ofeq "boldT BD-1 a font with no bold face (Zapfino): the field is warned by name once and drawn as it is / a run in it is warned (once a span) / both still draw all their text" "$(grep -c '^drawSpans: WARNING bdNone -- its font has no bold face; drawn as it is$' "$T/bd.e") $(_bdf bdNone) / $(grep -c '^drawSpans: WARNING bdNoneRun -- the font of a run has no bold face; drawn as it is$' "$T/bd.e") / $(_bdO fields | grep -c 'drawSpans bdNone.* drawn \([0-9]*\) of \1 ')" "1 Zapfino 12 0 / 3 / 2"
+_ofeq "boldT BD-1 the box-attribute warning's words take bold in" "$(grep -c '^drawSpans: WARNING bdBoxRun -- its text names the style bdBoxed which holds the box attribute fill -- a run takes font, color, italic, bold and space only $' "$T/bd.e")" "1"
+_ofeq "boldT BD-2..8 where the same sentence stops in the side field: plain 59 / the whole of it in a bold run 52 / plain words in a field that says bold 52 / a bold=off run in that field 59 / a bold run over the break 52 / the same run by a style holding a bold font 52 / a bold italic run 52 / an italic run 65. Bold is wider and moves the break, the same from a run and from the field; off puts it back" "$(for _s in m1 m2 m3 m4 m5 m6 m7 m8; do printf '%s ' "$(_bdStop $_s)"; done | sed 's/ $//')" "59 52 52 59 52 52 52 65"
+_ofeq "boldT BD-2..8 the measure and the draw count with the same face, in all eight: the side field draws what its measure stopped at, the next field starts there and measures and draws the rest, 140 in all" "$(for _s in m1 m2 m3 m4 m5 m6 m7 m8; do printf '%s ' "$(_bdAgree $_s)"; done | sed 's/ $//')" "agree agree agree agree agree agree agree agree"
+_ofeq "boldT BD-6, BD-7 a bold run that goes on in the Helvetica 14 field is bold in THAT field's font: its two lines need 36 points, as plain words do (BD-2) / the same run by a style holding the Palatino 18 bold font needs 45: it kept its own" "$(_bdNeeds m5) $(_bdNeeds m1) / $(_bdNeeds m6)" "36 36 / 45"
 
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,

@@ -1,0 +1,129 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    bdFace family="Palatino" size=18;
+    bdHeavy family="Palatino" size=18 bold;
+    bdSmall family="Helvetica" size=14;
+    bdZapf family="Zapfino" size=12;
+    ;
+register(sTYLEs);
+define
+    bdStrong bold;
+    bdWeak bold=off;
+    bdBoth bold italic;
+    bdSlant italic;
+    bdOldTerm font:=bdHeavy;
+    bdHeld bold font:=bdFace;
+    bdBoxed bold fill:=paleGray;
+    ;
+register(FORMs);
+define
+    bdPaper down x=0 y=0 width=400 height=900 margin=20 gap=10 fill:=white color:=black font:=bdFace path="/tmp/incantTest.pdf";
+    bdProse text width=100%;
+    bdTail text width=100% font:=bdSmall;
+    bdBox width=110 fill:=paleGray;
+    bdSide text;
+    bdSideB text bold;
+    bdBand across height=60 receives:=bdSide continues:=bdTail;
+    bdBandB across height=60 receives:=bdSideB continues:=bdTail;
+    bdFields down x=0 y=0 width=400 height=600 margin=20 gap=6 fill:=white color:=black font:=bdFace path="/tmp/incantTest.pdf"
+        bdOwn="A field that says bold" text height=30 bold;
+        bdPlain="A field that says bold" text height=30;
+        bdDad down height=26 bold
+            bdMid down height=26
+                bdKid="inherits" text height=30;
+        bdStyled down height=26 style:=bdHeld
+            bdStKid="from a style" text height=30;
+        bdOffDad down height=26 bold
+            bdOff="off under a bold field" text height=30 bold=off;
+        bdFontOff="a bold font and bold=off" text height=30 font:=bdHeavy bold=off;
+        bdFontOn="a bold font, nothing said" text height=30 font:=bdHeavy;
+        bdSmallOn="bold in another font and size" text height=30 font:=bdSmall bold;
+        bdTwo="bold and italic" text height=30 bold italic;
+        bdNone="no bold face" text height=90 font:=bdZapf bold;
+        bdNoneRun="{bdStrong: no bold face} in a run" text height=90 font:=bdZapf;
+        bdBoxRun="{bdBoxed: a run whose style holds a box attribute}" text height=30;
+    ;
+bdBand +/ bdBox;
+bdBand +/ bdSide;
+bdBandB +/ bdBox;
+bdBandB +/ bdSideB;
+register(BoldT);
+define
+    bdM1=({bdPaper:}
+{bdBand:}
+Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.
+#);
+    bdM2=({bdPaper:}
+{bdBand:}
+{bdStrong: Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.}
+#);
+    bdM3=({bdPaper:}
+{bdBandB:}
+Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.
+#);
+    bdM4=({bdPaper:}
+{bdBandB:}
+{bdWeak: Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.}
+#);
+    bdM5=({bdPaper:}
+{bdBand:}
+Words enough to pass {bdStrong: the foot of a side field sixty points high, whatever face they stand in, and then to go on} below it for a while longer.
+#);
+    bdM6=({bdPaper:}
+{bdBand:}
+Words enough to pass {bdOldTerm: the foot of a side field sixty points high, whatever face they stand in, and then to go on} below it for a while longer.
+#);
+    bdM7=({bdPaper:}
+{bdBand:}
+{bdBoth: Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.}
+#);
+    bdM8=({bdPaper:}
+{bdBand:}
+{bdSlant: Words enough to pass the foot of a side field sixty points high, whatever face they stand in, and then to go on below it for a while longer.}
+#);
+    ;
+search BoldT sTYLEs FORMs UnitTests Utilities cOLOr fONTs list;
+cerr "BD-1 fields":;
+cout "BD STEP fields":;
+show(bdFields);
+cerr "BD-2 plain words in a plain field":;
+cout "BD STEP m1":;
+show(typeset(bdM1));
+cerr "BD-3 the whole text in a bold run, in a plain field":;
+cout "BD STEP m2":;
+show(typeset(bdM2));
+cerr "BD-4 plain words in a field that says bold":;
+cout "BD STEP m3":;
+show(typeset(bdM3));
+cerr "BD-5 the whole text in a bold=off run, in a field that says bold":;
+cout "BD STEP m4":;
+show(typeset(bdM4));
+cerr "BD-6 a bold run that goes on in a field of another font and size":;
+cout "BD STEP m5":;
+show(typeset(bdM5));
+cerr "BD-7 the same run with a style that holds a bold font, as term was":;
+cout "BD STEP m6":;
+show(typeset(bdM6));
+cerr "BD-8 bold and italic in a run, and italic alone":;
+cout "BD STEP m7":;
+show(typeset(bdM7));
+cout "BD STEP m8":;
+show(typeset(bdM8));
+cout "BD STEP end":;
+cerr "BOLDT SENTINEL":;
+stop();
+bail();
+
+boldT -- bold is a style word, as italic is (Clay's GO 1 of 2026-12-29 16:17; Tony's ruling of 16:06; branch bold-word). The rows are in
+genLadder/formsPop.sh, which says what each one reads.
+bold on a field or in a style draws the text in the bold face of whatever font and size it stands in; bold=off turns it off, a bold
+font's too. On a field the nearest field naming it decides (drawText); in a run the open runs' styles, outermost first (typesetRuns);
+the floor makes the face by trait (drawSpans). The floor's trace says a field's face: font <family> <size> <1 if bold>.
+A run's face is not in the trace, so the run rows read where the text stops: a side field 250 by 60 takes fewer characters of a wider
+face. The manuscripts bdM1 to bdM8 hold the same sentence.

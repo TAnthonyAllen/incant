@@ -587,12 +587,12 @@ String      value;
     afresh on every call (utilities): field:= the field (frame and display),
     source:= the field whose own string is the text, spans:= the span list
     kant's typeset built from that text, runs = how many runs it opened, and
-    font:= color:= align:= valign:= italic:= as kant resolved them for the
+    font:= color:= align:= valign:= italic:= bold:= as kant resolved them for the
     field. A slot written `= 0` holds no group and means none: the font is
     then Helvetica 12, the colour black.
     THE FLOOR RESOLVES NOTHING AND PARSES NOTHING. The span list is
     paragraphs, each a list of spans; a span is its text plus the font,
-    colour and italic kant resolved for it (a slot at 0 means the field's)
+    colour, italic and bold kant resolved for it (a slot at 0 means the field's)
     and space: 0 for none, 1 for a gap after it, 2 for a line break after
     it, or a holder to a width in points (a style's space); and indent, the
     spaces the text puts before the span when it starts a line. The source
@@ -730,6 +730,18 @@ extern GroupItem drawSpans(GroupItem request)
         else {
             italic = 0;
             ::fprintf(stderr,"drawSpans: WARNING %s -- its font has no italic face; drawn upright\n", field->groupBody->tag); } }
+    //  boldTrait bold is a style word as italic is (Tony, 2026-12-29): the nearest field naming it decides; bold=off takes the trait off even a bold font, anything else puts it on; unsaid (-1) the font stands as it is. A family with no bold face warns by name and is drawn as it is
+    auto saysOn = [&](GroupItem *node) -> int {
+        if (!node) return -1;
+        unsigned int d = node->groupBody->flags.data;
+        char *word = (isSTRING(d) || isTOKEN(d)) ? node->getText() : 0;
+        return !(word && !::strcmp(word,"off")); };
+    int boldSaid = saysOn(heldBy(request->get("bold")));
+    CTFontRef heavy = 0;
+    if (boldSaid >= 0) {
+        heavy = CTFontCreateCopyWithSymbolicTraits(ct, 0, NULL, boldSaid ? kCTFontBoldTrait : 0, kCTFontBoldTrait);
+        if (heavy) ct = heavy;
+        else { if (boldSaid) ::fprintf(stderr,"drawSpans: WARNING %s -- its font has no bold face; drawn as it is\n", field->groupBody->tag); boldSaid = -1; } }
     //  spansOnly typesetting T1 (2026-11-12): kant's typeset split the text into paragraphs and spans and resolved each span's style; the floor
     //  joins a paragraph's spans into one attributed string, a space after each span that carries one, and breaks and paints it
     //  fixedRoom a plain array: 48 paragraphs; text past that is dropped with a warning (this generated file carries no container header)
@@ -751,7 +763,7 @@ extern GroupItem drawSpans(GroupItem request)
         if (nParas >= maxParas) { dropped = 1; break; }
         Para pa; pa.ts = 0; pa.styled = 0;
         for (GroupItem *span = paraNode->nextGroup(0); span; span = span->nextInParent)
-            if (slotOf(span,"font") || slotOf(span,"color") || slotOf(span,"italic")) pa.styled = 1;
+            if (slotOf(span,"font") || slotOf(span,"color") || slotOf(span,"italic") || slotOf(span,"bold")) pa.styled = 1;
         //  ownColour a paragraph holding a styled span carries the field's colour as its own attribute: drawing a coloured span leaves the context's fill colour changed, and text that takes its colour from the context would then be drawn in the span's
         NSDictionary *plain = pa.styled ? @{ (id)kCTFontAttributeName: (id)ct, (id)kCTForegroundColorAttributeName: (id)baseColour }
                                         : @{ (id)kCTFontAttributeName: (id)ct, (id)kCTForegroundColorFromContextAttributeName: @YES };
@@ -764,8 +776,10 @@ extern GroupItem drawSpans(GroupItem request)
             if (!pieceStr) continue;
             NSMutableDictionary *attrs = [NSMutableDictionary dictionaryWithDictionary:plain];
             GroupItem *spanFontNode = slotOf(span,"font"), *spanColorNode = slotOf(span,"color"), *spanItalic = slotOf(span,"italic");
-            if (spanFontNode || spanItalic) {
-                //  spanFace the span's font, or the field's upright one; italic as the span says, else as the field does
+            int wantBold = saysOn(slotOf(span,"bold"));
+            if (wantBold < 0) wantBold = boldSaid;
+            if (spanFontNode || spanItalic || wantBold >= 0) {
+                //  spanFace the span's font, or the field's upright one; italic as the span says, else as the field does; bold the same way, after it, in the face and size it stands in
                 CTFontRef face = spanFontNode ? (CTFontRef)::getFont(spanFontNode) : 0;
                 if (!face) face = (CTFontRef)font;
                 int wantItalic = italic;
@@ -778,7 +792,12 @@ extern GroupItem drawSpans(GroupItem request)
                 if (made) { attrs[(id)kCTFontAttributeName] = (id)made; CFRelease(made); }
                 else {
                     attrs[(id)kCTFontAttributeName] = (id)face;
-                    if (wantItalic) ::fprintf(stderr,"drawSpans: WARNING %s -- the font of a run has no italic face; drawn upright\n", field->groupBody->tag); } }
+                    if (wantItalic) ::fprintf(stderr,"drawSpans: WARNING %s -- the font of a run has no italic face; drawn upright\n", field->groupBody->tag); }
+                if (wantBold >= 0) {
+                    CTFontRef stood = (CTFontRef)attrs[(id)kCTFontAttributeName];
+                    CTFontRef thick = CTFontCreateCopyWithSymbolicTraits(stood, 0, NULL, wantBold ? kCTFontBoldTrait : 0, kCTFontBoldTrait);
+                    if (thick) { attrs[(id)kCTFontAttributeName] = (id)thick; CFRelease(thick); }
+                    else if (wantBold) ::fprintf(stderr,"drawSpans: WARNING %s -- the font of a run has no bold face; drawn as it is\n", field->groupBody->tag); } }
             if (spanColorNode) {
                 char *value = spanColorNode->getText();
                 NSColor *rc = (value && *value == '#') ? ::setColor(spanColorNode) : ::getColor(value);
@@ -834,7 +853,7 @@ extern GroupItem drawSpans(GroupItem request)
     CGColorRelease(baseColour);
     CGColorSpaceRelease(runSpace);
     if (dropped) ::fprintf(stderr,"drawSpans: WARNING %s -- more than 48 paragraphs; the rest are not drawn\n", field->groupBody->tag);
-    if (!nParas && !literal) { if (slanted) CFRelease(slanted); return request; }
+    if (!nParas && !literal) { if (slanted) CFRelease(slanted); if (heavy) CFRelease(heavy); return request; }
     //  unboundedWhenMeasuring a measure has the asked width and no foot, so every line is counted
     NSRect  framed = measuring ? NSMakeRect(0, 0, measureWide, measureHigh > 0 ? measureHigh : 10000000) : ::getFrame(field);
     CGFloat inset = 4;
@@ -1022,7 +1041,7 @@ extern GroupItem drawSpans(GroupItem request)
         if (measureHigh > 0) ::snprintf(within, sizeof within, " high %g stop %d %ld", measureHigh, stopPara, stopAt);
         ::printf("=== measureSpans %s width %g lines %d characters %ld of %ld needs %d%s%s%s ===\n", field->groupBody->tag, measureWide, lines, drawn, total, needs, literal ? " literal" : "", onward, within);
         ::fflush(stdout);
-        if (slanted) CFRelease(slanted);
+        if (slanted) CFRelease(slanted); if (heavy) CFRelease(heavy);
         return request; }
     //  literalWide a literal line never wraps: the first one cut by the frame is named by its number, with how many there are
     if (wideLines)
@@ -1043,7 +1062,7 @@ extern GroupItem drawSpans(GroupItem request)
         (int)lrint(cr * 255), (int)lrint(cg * 255), (int)lrint(cb * 255), lines, drawn, total, next, valign, align, slant ? " italic" : "", typeset, onward);
     ::fflush(stdout);
     CFRelease(family);
-    if (slanted) CFRelease(slanted);
+    if (slanted) CFRelease(slanted); if (heavy) CFRelease(heavy);
     %-
     return request;
 }
