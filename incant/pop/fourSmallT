@@ -1,0 +1,107 @@
+Start();
+include(utilities);
+include(unitTests);
+search reset stack Grokking UnitTests Utilities list;
+register(FourSmallT);
+define
+    fsOne = 1;
+    fsNil = 0;
+    fsR = 0;
+    fsN = 0;
+    fsEntry;
+    fsPlain;
+    fsBag
+        fsMark;
+        fsZero=0;
+        fsFour=4;
+    fsTen=10
+        fsSeven=7;
+    fsKey = "fsSeven";
+    fsWhich = "fsMark";
+    fsH;
+    fsLocals newRoad code={ fsLoc; fsLocV = 4; return 1; };
+    fsIf newRoad code={
+        fsR = 0; if FourSmallT["fsEntry"]; fsR = 1; cerr "FS if entry" fsR:;
+        fsR = 0; if fsLocals["fsLoc"]; fsR = 1; cerr "FS if local" fsR:;
+        fsR = 0; if fsBag["fsMark"]; fsR = 1; cerr "FS if marker" fsR:;
+        fsR = 0; if fsBag[1]; fsR = 1; cerr "FS if byCount" fsR:;
+        fsR = 0; if FourSmallT["fsNope"]; fsR = 1; cerr "FS if miss" fsR:;
+        fsR = 0; if fsBag["fsZero"]; fsR = 1; cerr "FS if zero" fsR:;
+        fsR = 0; if fsBag["fsFour"]; fsR = 1; cerr "FS if four" fsR:;
+        fsR = 0; if fsPlain; fsR = 1; cerr "FS if plain" fsR:;
+        fsR = 0; if fsEntry; fsR = 1; cerr "FS if plainEntry" fsR:;
+        };
+    fsNot newRoad code={
+        fsR = 0; if !FourSmallT["fsEntry"]; fsR = 1; cerr "FS not entry" fsR:;
+        fsR = 0; if !FourSmallT["fsNope"]; fsR = 1; cerr "FS not miss" fsR:;
+        fsR = 0; if !fsBag["fsZero"]; fsR = 1; cerr "FS not zero" fsR:;
+        };
+    fsAnd newRoad code={
+        fsR = 0; if FourSmallT["fsEntry"] && fsOne; fsR = 1; cerr "FS and left" fsR:;
+        fsR = 0; if fsOne && FourSmallT["fsEntry"]; fsR = 1; cerr "FS and right" fsR:;
+        fsR = 0; if fsOne && FourSmallT["fsNope"]; fsR = 1; cerr "FS and miss" fsR:;
+        fsR = 0; if FourSmallT["fsEntry"] && fsNil; fsR = 1; cerr "FS and nil" fsR:;
+        };
+    fsOr newRoad code={
+        fsR = 0; if FourSmallT["fsEntry"] || fsNil; fsR = 1; cerr "FS or left" fsR:;
+        fsR = 0; if fsNil || FourSmallT["fsEntry"]; fsR = 1; cerr "FS or right" fsR:;
+        fsR = 0; if fsNil || FourSmallT["fsNope"]; fsR = 1; cerr "FS or miss" fsR:;
+        };
+    fsWhile newRoad code={
+        fsN = 0;
+        while FourSmallT["fsEntry"];
+            fsN = fsN + 1;
+            if fsN == 2; break;
+        cerr "FS while entry" fsN:;
+        fsN = 0;
+        while FourSmallT["fsNope"];
+            fsN = fsN + 1;
+            if fsN == 2; break;
+        cerr "FS while miss" fsN:;
+        };
+    fsDoStep newRoad code={
+        fsN = fsN + 1;
+        if fsN == 3; fsWhich = "fsNope";
+        };
+    fsDo newRoad code={
+        fsN = 0;
+        fsWhich = "fsMark";
+        do fsDoStep(); while fsBag[fsWhich];
+        cerr "FS do entry" fsN:;
+        fsN = 0;
+        do  fsN = fsN + 1; while FourSmallT["fsNope"];
+        cerr "FS do miss" fsN:;
+        };
+    fsNoIf newRoad code={ cerr "FS noIf before":; if fsOne; ; cerr "FS noIf after":; };
+    fsNoWhile newRoad code={ cerr "FS noWhile before":; while fsNil; ; cerr "FS noWhile after":; };
+    fsNoDo newRoad code={ cerr "FS noDo before":; do ; while fsNil; cerr "FS noDo after":; };
+    fsHasAll newRoad code={
+        fsN = 0; if fsOne; fsN = 5;
+        while fsN < 7; fsN = fsN + 1;
+        do fsN = fsN + 1; while fsN < 9;
+        cerr "FS control" fsN:;
+        };
+    fsCure newRoad code={ fsH := fsKey; fsR = fsTen[*fsH]; cerr "FS cure" fsR:; fsR = fsTen.fsSeven * 2; cerr "FS times" fsR:; };
+    fsDotStar newRoad code={ fsH := fsKey; cerr "FS dotStar before":; fsR = fsTen.*fsH; cerr "FS dotStar after" fsR:; };
+    ;
+fsLocals();
+cerr "FS BEFORE":;
+fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure();
+cerr "FS CALLING dotStar":;
+fsDotStar();
+jitter;
+cerr "FS AFTER":;
+fsIf(); fsNot(); fsAnd(); fsOr(); fsWhile(); fsDo(); fsNoIf(); fsNoWhile(); fsNoDo(); fsHasAll(); fsCure();
+cerr "FOURSMALLT SENTINEL -- reached the foot":;
+stop();
+
+What this asks (Clay's GO 2 of 2026-12-29; Tony's yes of 2026-12-28 11:27; docs/oneRoadRecon.md section 12). New road only.
+D1: a thing found by x[k] is true when it is there, a value or not: a registry's own entry (fsEntry), an action's local
+(fsLoc), a marker part, a part found by count. A miss is false; a found count is false at zero. A plain field standing on
+its own keeps the rule of 2026-12-23 (fsPlain and fsEntry by name are false). if, !, &&, ||, while and do ask the same way.
+D4: an if, a while and a do with no statement refuse by name (opIf, opWhile, opDo) and the run ends at exit 4; the action
+goes on, so each "after" prints. fsHasAll is the control: all three with their statements refuse nothing and count to 9.
+A4: a.*b in a body refuses by name with the cure, when the body is built, so fsDotStar is refused as a body that does not
+build and neither of its lines prints. fsCure is the cure a[*b] (7) and a star after a dot's operand as times (14).
+Everything is run again after jitter; a body the C++ jitter will not take runs interpreted, and says so.
+D5 (print a, ++x:;) is not here: it was split off, section 12 says why.

@@ -10901,7 +10901,9 @@ _ofeq "truthT row 1, Chati's dpFind with a bare if dfChild: an empty-handed firs
 _ofeq "truthT row 2, false: declared with no value / set then cleared / its members cleared / a fresh local / an action's empty field / an action's nothing" "$(_tvV declared cleared membersCleared local ansEmpty ansNothing)" "0 0 0 0 0 0"
 _ofeq "truthT row 3: a count 0 false, a count 1 true, the text 0 true / members and no value true, in hand and as an action's answer" "$(_tvV zero one textZero)/$(_tvV members ansMembers)" "0 1 1/1 1"
 _ofeq "truthT row 4, a part found by x[k]: valueless true (a marker), holding 0 false, holding 4 true, not there false" "$(_tvV partMarker partZero partFour partMissing)" "1 0 1 0"
-_ofeq "truthT row 4b AS READ: a declared field attached with +% and holding nothing reads false when found there (still the registry's own entry); holding 4, true" "$(_tvV attachedEmpty attachedFour)" "0 1"
+#  RE-PINNED 2026-12-29 (Tony's yes of 2026-12-28 11:27, D1; Clay's GO 2): 0 1 -> 1 1. A thing found by x[k] is true by being there, and a declared field
+#  attached with +% is there, whoever's entry it also is (truthAsked, Instruct.rtn). This was the row pinned AS READ on 2026-12-24.
+_ofeq "truthT row 4b: a declared field attached with +% and holding nothing is true when found there (it is there); holding 4, true" "$(_tvV attachedEmpty attachedFour)" "1 1"
 _ofeq "truthT rows 5 and 6, a holder is true and *h asks what it holds: of a count 0, h / *h; of an empty field, h / *h" "$(_tvV holdZero starHoldZero holdEmpty starHoldEmpty)" "1 0 1 0"
 _ofeq "truthT row 7, THE EMPTY HOLDER IS FALSE: a holder cleared / a field declared and never given anything to hold" "$(_tvV holderCleared holderNever)" "0 0"
 _ofeq "truthT row 7b AS READ (emptyStaysT's rule, not truth's): x = f() where f hands back an empty field leaves x holding that field's name as text, so x is true" "$(_tvV ansKept)" "1"
@@ -10933,6 +10935,33 @@ _lsRow "27 28 29" "a ++ on the right is not made when skipped (29 the control: i
 _lsRow "30 31" "a lookup past a miss on the right is not made: no refusal" "0:0 0:1"
 _lsRow "32 33" "a print item (the item, then what ran)" "i0 1:0 i1 1:0"
 _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it could: REFUSED lines / N bodies built / handed back whole (LS-30 and LS-31, a lookup two parts deep)" "$(grep -c '^REFUSED' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N built 1 called 1 ===' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N not jittable, called 1 interpreted ===' "$T/ls.e")" "0 / 31 / 2"
+
+#  fourSmallT (Clay's GO 2 of 2026-12-29; Tony's yes of 2026-12-28 11:27; SEQ 953, assigned by Clod; docs/oneRoadRecon.md section 12): THREE OF THE FOUR SMALL
+#  ONES, NEW ROAD ONLY. D1: a thing found by x[k] is true when it is there, a value or not (truthAsked, asked by opIf, opWhile, opDo and testOP's !, && and ||);
+#  a miss stays false, a found count is false at zero, a plain field on its own keeps the rule of 2026-12-23. D4: an if, a while and a do with no statement
+#  refuse by name (opIf, opWhile, opDo). A4: a.*b refuses by name with the cure when the body is built (kantGrammar, dotStar), so that body does not build.
+#  D5 (print a, ++x:;) was split off and has no row here. Each value row reads the new road, then the new road after jitter.
+#  H7 (run 2026-12-29): on trunk's sealed binary (ebc0dcfa) entry, local, not-entry, and-left, and-right, or-left, or-right, while-entry and do-entry read
+#  0 0 1 0 0 0 0 0 1 and no if, while or do refuses; with trunk's kantGrammar fsDotStar builds, says nothing and both its lines print.
+run2 fourSmallT "$T/fs.o" "$T/fs.e"; check "fourSmallT runs" 4 $?
+sentinel "fourSmallT sentinel" "$T/fs.e" "FOURSMALLT SENTINEL"
+sed -n '/^FS BEFORE/,/^FS AFTER/p' "$T/fs.e" > "$T/fs.N"; sed -n '/^FS AFTER/,$p' "$T/fs.e" > "$T/fs.J"
+_fsV () { _f=$1; shift; for _n in "$@"; do _v=$(sed -n "s/^FS $_n \([^ ]*\) *\$/\1/p" "$T/fs.$_f"); printf '%s ' "${_v:-none}"; done | sed 's/ $//'; }
+_fsRow () { _l=$1; _w=$2; shift 2; _ofeq "fourSmallT $_l: new road / after jitter" "$(_fsV N "$@") / $(_fsV J "$@")" "$_w / $_w"; }
+_fsRow "D1 if x[k], found with no value: a registry's own entry, an action's local, a marker part, a part by count" "1 1 1 1" "if entry" "if local" "if marker" "if byCount"
+_fsRow "D1 if x[k]: a miss false, a found count 0 false, a found 4 true / a plain field on its own, and the entry by its own name, still false" "0 0 1 0 0" "if miss" "if zero" "if four" "if plain" "if plainEntry"
+_fsRow "D1 !x[k]: the entry 0, a miss 1, a found count 0 gives 1" "0 1 1" "not entry" "not miss" "not zero"
+_fsRow "D1 && and ||: the entry on the left, on the right, a miss on the right, the entry with a 0 / or: left, right, a miss" "1 1 0 0 1 1 0" "and left" "and right" "and miss" "and nil" "or left" "or right" "or miss"
+_fsRow "D1 while x[k] (the entry: runs to its break at 2; a miss: never) / do ... while x[k] (a marker until pass 3; a miss: one pass)" "2 0 3 1" "while entry" "while miss" "do entry" "do miss"
+_fsR () { grep -c "^REFUSED $2 *\$" "$T/fs.$1"; }
+_fsIf='if -- the condition parsed but its governed statement is MISSING: an `if <cond>;` with no statement at all (opIf)'
+_fsWh='while -- the loop parsed but its body StatemenT is MISSING from the label (opWhile)'
+_fsDo='do -- the loop parsed but its body StatemenT is MISSING from the label (opDo)'
+_ofeq "fourSmallT D4 refused by name, once each, if while do: new road / after jitter" "$(_fsR N "$_fsIf") $(_fsR N "$_fsWh") $(_fsR N "$_fsDo") / $(_fsR J "$_fsIf") $(_fsR J "$_fsWh") $(_fsR J "$_fsDo")" "1 1 1 / 1 1 1"
+_ofeq "fourSmallT D4 the action goes on after each refusal (the three after lines) and the control with its statements counts to 9: new road / after jitter" "$(grep -c '^FS no[A-Za-z]* after' "$T/fs.N") $(_fsV N control) / $(grep -c '^FS no[A-Za-z]* after' "$T/fs.J") $(_fsV J control)" "3 9 / 3 9"
+_ofeq "fourSmallT A4 a.*b refused by name with the cure, once / its body refused as one that does not build / neither of its lines printed" "$(grep -c '^REFUSED \. -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a\[\*b\], not a\.\*b *$' "$T/fs.e") / $(grep -c '^REFUSED fsDotStar -- is marked newRoad, and its body does not build on kantGrammar' "$T/fs.e") / $(grep -c '^FS dotStar' "$T/fs.e")" "1 / 1 / 0"
+_fsRow "A4 the cure a[*b] reads the part, and a star after a dot's operand is still times" "7 14" cure times
+_ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, and A4's two" "$(grep -c '^REFUSED' "$T/fs.e")" "8"
 
 #  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
 #  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked

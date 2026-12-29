@@ -174,7 +174,8 @@ The rows, by the order's numbers:
     2   declared, cleared, membersCleared, local, ansEmpty, ansNothing: false
     3   zero false, one true, textZero true; members and ansMembers true
     4   tvParts is written in the define with three parts: partMarker (no value) true, partZero false, partFour true, partMissing false
-    4b  AS READ: tvMark is a declared field attached to tvList with +%. Found there it reads false: it is still TruthT's own entry
+    4b  tvMark is a declared field attached to tvList with +%. Found there it reads TRUE: it is there (Tony's yes of 2026-12-28 11:27, D1; re-pinned
+        2026-12-29). Until then it read false, as TruthT's own entry with no value, and was pinned as read.
     5,6 holdZero and holdEmpty true; starHoldZero and starHoldEmpty false
     7   THE EMPTY HOLDER IS FALSE: holderCleared (h := x; clear(h);) and holderNever (declared, never given anything)
     7b  AS READ: ansKept. `x = f();` where f hands back an empty field leaves x holding that field's name as text (emptyStaysT pins
