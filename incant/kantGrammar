@@ -605,6 +605,12 @@ define
                                 dotR := *dotOp.nexT;
                                 if dotR.datA != 0;
                                     if *dotR.instructTypE == 0;     bindIs = 3;
+                                    // dotStar a star on the right of a dot refuses by name with the cure, the old road's wording (refuseDotUnaryOp); without this the statement did nothing and said nothing (Tony, 2026-12-28 11:27, A4)
+                                    if *dotR.taG == "*";
+                                        cerr "REFUSED . -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a[*b], not a.*b":;
+                                        refusalSaid = 1;
+                                        clear(*actionLabel);
+                                        return *actionLabel;
                     if bindIs == 0;
                         if npre > 0;    bindIs = 1;
                     if bindIs == 1;

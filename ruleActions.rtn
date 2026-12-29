@@ -1438,7 +1438,17 @@ String      name = item.text;
 extern GroupItem ruleOpOf(GroupItem label)
 {
 GroupItem   rule,
-            hold;
+            hold,
+            slot;
+int         sawStatement,
+            sawElse;
+    // emptyThen an if or an or with an empty statement and an else or an or after it refuses by name: the empty statement hands up no slot, so the else would arrive in opIf as the then arm and run when the condition is TRUE (Clay's check, 2026-12-29; Tony's D4, and his pick of this seat). With nothing after it opIf sees the missing arm itself, when it runs
+    if label && label.groupList
+        while slot = label.next(slot) {
+            if slot.tag eq "STATEMENt"  sawStatement = 1;
+            if slot.tag eq "ELSe"       sawElse = 1; }
+    if sawElse && !sawStatement
+        return refuse(label,"the condition parsed but its governed statement is MISSING: an `if <cond>;` or an `or <cond>;` with no statement at all, before an else or an or");
     if label && label.isLabel   rule = label.labelOf;
     if rule     hold = rule.getProperty("opDeclared");
     if hold     return hold.group;

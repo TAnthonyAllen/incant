@@ -11023,6 +11023,12 @@ extern "C" GroupItem *opDo(GroupItem *arms)
 {
 GroupItem 	*body = arms->get(1);
 GroupItem 	*cond = arms->get(2);
+	// noStatement a do with no statement refuses by name, as the old road's aCTionDO does (Tony, 2026-12-28 11:27, D4); an empty statement builds nothing, so the condition arrives alone, in the first place
+	if ( body && !cond )
+		{
+		::refusedSay("opDo","do","the loop parsed but its body StatemenT is MISSING from the label");
+		return 0;
+		}
 	if ( !cond || !body )
 		return 0;
 	// captureCond a := as the condition is always true: refused by name with the cure (Tony, 2026-11-19)
@@ -11044,7 +11050,7 @@ GroupItem 	*cond = arms->get(2);
 	else if ( doKind ) break;
 	GroupItem *test = cond;
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
-	if ( !::truthByValue(test) ) break;
+	if ( !::truthAsked(cond,test) ) break;
 	}
 	lpRef->gGroup = lpGroup; lpRef->flags.data = lpData;
 	if ( doRuler->branchKind == 3 ) return bodyResult;
@@ -11535,15 +11541,22 @@ extern "C" GroupItem *opIf(GroupItem *arms)
 GroupItem 	*cond = arms->get(1);
 GroupItem 	*thenArm = arms->get(2);
 GroupItem 	*elseArm = arms->get(3);
+GroupItem 	*asked = arms->get(1);
 GroupItem 	*arm = 0;
 GroupItem 	*result = 0;
+	// noStatement an if with no statement refuses by name, as the old road's aCTionIF does (Tony, 2026-12-28 11:27, D4)
+	if ( cond && !thenArm )
+		{
+		::refusedSay("opIf","if","the condition parsed but its governed statement is MISSING: an `if <cond>;` with no statement at all");
+		return 0;
+		}
 	// captureCond a := as the condition is always true: refused by name with the cure (Tony, 2026-11-19)
 	if ( ::refuseCaptureCond(cond,"if") )
 		return 0;
 	 if ( cond && (void*)cond->groupBody->gMethod == (void*)&testOP ) cond = ::testOP(cond); 
 	// condRefused a condition that refused takes neither arm: the else is a choice, and no choice was made
 	 if ( GroupControl::groupController->groupRules->refused && !GroupControl::groupController->groupRules->jitting ) return 0; 
-	if ( truthByValue(cond) )
+	if ( truthAsked(asked,cond) )
 		arm = thenArm;
 	else	arm = elseArm;
 	if ( !arm )
@@ -12617,6 +12630,12 @@ extern "C" GroupItem *opWhile(GroupItem *arms)
 {
 GroupItem 	*cond = arms->get(1);
 GroupItem 	*body = arms->get(2);
+	// noStatement a while with no statement refuses by name, as the old road's aCTionWhilE does (Tony, 2026-12-28 11:27, D4)
+	if ( cond && !body )
+		{
+		::refusedSay("opWhile","while","the loop parsed but its body StatemenT is MISSING from the label");
+		return 0;
+		}
 	if ( !cond || !body )
 		return 0;
 	// captureCond a := as the condition is always true: refused by name with the cure (Tony, 2026-11-19)
@@ -12630,7 +12649,7 @@ GroupItem 	*body = arms->get(2);
 	for (;;) {
 	GroupItem *test = cond;
 	if ( (void*)cond->groupBody->gMethod == (void*)&testOP ) test = ::testOP(cond);
-	if ( !::truthByValue(test) ) break;
+	if ( !::truthAsked(cond,test) ) break;
 	whileRuler->branchKind = 0;
 	bodyResult = 0;
 	if ( (void*)body->groupBody->gMethod == (void*)&testOP ) bodyResult = ::testOP(body);
@@ -14799,6 +14818,20 @@ extern "C" GroupItem *ruleOpOf(GroupItem *label)
 {
 GroupItem 	*rule = 0;
 GroupItem 	*hold = 0;
+GroupItem 	*slot = 0;
+int 		sawStatement = 0;
+int 		sawElse = 0;
+	// emptyThen an if or an or with an empty statement and an else or an or after it refuses by name: the empty statement hands up no slot, so the else would arrive in opIf as the then arm and run when the condition is TRUE (Clay's check, 2026-12-29; Tony's D4, and his pick of this seat). With nothing after it opIf sees the missing arm itself, when it runs
+	if ( label && label->groupBody->groupList )
+		while ( slot = label->next(slot) )
+			{
+			if ( ::compare(slot->groupBody->tag,"STATEMENt") == 0 )
+				sawStatement = 1;
+			if ( ::compare(slot->groupBody->tag,"ELSe") == 0 )
+				sawElse = 1;
+			}
+	if ( sawElse && !sawStatement )
+		return ::refuse(label,"the condition parsed but its governed statement is MISSING: an `if <cond>;` or an `or <cond>;` with no statement at all, before an else or an or");
 	if ( label && label->groupBody->flags.isLabel )
 		rule = label->labelOf;
 	if ( rule )
@@ -15910,13 +15943,13 @@ GroupItem 	*lookup = 0;
 	 if ( op->groupBody->flags.hasMembers && !op->groupBody->flags.isUnary ) op = ::pickKindOP(op,target,argument); 
 	// truthSeats on this road !, && and || answer by truthByValue, as opIf, opWhile and opDo do; opNOT, opAND and opOR themselves stay the old road's (Tony, 2026-12-23: truth, new road only)
 	
-	if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthByValue(argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
+	if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthAsked(field->get(3) ? field->get(3) : field->get(2),argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
 	if ( logicSkip ) {
-	bool isOr = ( (void*)op->groupBody->gOp == (void*)&opOR ), left = ::truthByValue(target);
+	bool isOr = ( (void*)op->groupBody->gOp == (void*)&opOR ), left = ::truthAsked(field->get(2),target);
 	if ( left == isOr ) return isOr ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
 	if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument);
 	argument = ::followArgument(argument);
-	return ::truthByValue(argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
+	return ::truthAsked(field->get(3),argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
 	
 	if ( op->groupBody->flags.isUnary && argument )
 		result = op->groupBody->gMethod(argument);
@@ -16154,6 +16187,17 @@ GroupItem 	*result = 0;
 		::showTree(result,"    ");
 	else	::fprintf(stderr,"    (parse FAILED)\n");
 	return ruler->trueResult;
+}
+
+// truthAsked the truth of a condition's answer, told what was asked (Tony, 2026-12-28 11:27, D1): a subscript asks "is it there", so a thing found by x[k] with no value is true wherever it lives, a registry's own entry and an action's local too; a miss is nothing and stays false, a found count is false at zero, and every other question is truthByValue's
+extern "C" int truthAsked(GroupItem *asked, GroupItem *value)
+{
+	
+	if ( value && asked && (void*)asked->groupBody->gMethod == (void*)&testOP && !value->groupBody->flags.data ) {
+	GroupItem *askOp = asked->get(1);
+	if ( askOp && (void*)askOp->groupBody->gOp == (void*)&opGet ) return 1; }
+	
+	return ::truthByValue(value);
 }
 
 // truthByValue THE NEW ROAD'S TRUTH (Tony, 2026-12-23 10:25; docs/truthRecon.md, reading 7): a field standing on its own is false when it holds no value and no list; a count is false at zero; a part found there with no value is true, a marker; a holder is true while it holds something. Asked by opIf, opWhile, opDo and testOP's !, && and ||; the old road and the parser's seats keep truthOf

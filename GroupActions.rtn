@@ -2049,13 +2049,13 @@ GroupItem   target = field[2],
     -% if ( op->groupBody->flags.hasMembers && !op->groupBody->flags.isUnary ) op = ::pickKindOP(op,target,argument); %-
     // truthSeats on this road !, && and || answer by truthByValue, as opIf, opWhile and opDo do; opNOT, opAND and opOR themselves stay the old road's (Tony, 2026-12-23: truth, new road only)
     -%
-    if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthByValue(argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
+    if ( (void*)op->groupBody->gMethod == (void*)&opNOT ) return ::truthAsked(field->get(3) ? field->get(3) : field->get(2),argument ? argument : target) ? 0 : GroupControl::groupController->groupRules->trueResult;
     if ( logicSkip ) {
-        bool isOr = ( (void*)op->groupBody->gOp == (void*)&opOR ), left = ::truthByValue(target);
+        bool isOr = ( (void*)op->groupBody->gOp == (void*)&opOR ), left = ::truthAsked(field->get(2),target);
         if ( left == isOr ) return isOr ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult;
         if ( argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument);
         argument = ::followArgument(argument);
-        return ::truthByValue(argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
+        return ::truthAsked(field->get(3),argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
     %-
     if op.isUnary && argument   result = op.method(argument);
     or op.isUnary               result = op.method(target);

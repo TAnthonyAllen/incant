@@ -5,6 +5,7 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
+Seal 671 (kant), SEQ 953 (assigned by Clod), 2026-12-29, STROKE, bought (Tony: "bought: four-small"): four-small on trunk
 Seal 670 (kant), SEQ 952 (assigned by Clod), 2026-12-29, STROKE, bought (Tony: "bought: return-argument"): return-argument on trunk
 **669, 2026-12-28 afternoon, topic: forms, SHUTDOWN after stroke seal 668 (Tony: "bought: pour-typeset, then shutdown").** Nothing more bought. The afternoon: pour lines stroke 3a, typeset(manuscript), bought (668, merge 1376ac5e). dirCheck: 116 directives, 108 inject, 8 parked dark, = its capture; tree retokked bare, byte-identical. pop 4783 green 59 red, ladder exit 0, formsPop 840 green 1 red, canary 526. Next on forms, not ordered: 3b (print, into=). Recorded atop Topics/forms.
 Seal 668 (forms), SEQ 951 (assigned by Clod), 2026-12-28, STROKE, bought (Tony: "bought: pour-typeset"): pour-typeset on trunk
