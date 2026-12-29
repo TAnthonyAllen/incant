@@ -10934,6 +10934,33 @@ _lsRow "30 31" "a lookup past a miss on the right is not made: no refusal" "0:0 
 _lsRow "32 33" "a print item (the item, then what ran)" "i0 1:0 i1 1:0"
 _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it could: REFUSED lines / N bodies built / handed back whole (LS-30 and LS-31, a lookup two parts deep)" "$(grep -c '^REFUSED' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N built 1 called 1 ===' "$T/ls.e") / $(grep -c '^=== jitter: ls[0-9]*N not jittable, called 1 interpreted ===' "$T/ls.e")" "0 / 31 / 2"
 
+#  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
+#  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked
+#  oldRoad and N marked newRoad; a row reads the value per shape on the old road, the new road, and the new road after `jitter;`. What comes back is runAction's
+#  copy of the field on both roads: its name, its value and its parts (the caller's own parts, so a write through the call arrives), not its body (RA-15).
+#  D2 (Tony, 2026-12-28 11:27): a holder handed in comes back as the holder, and what it holds is written with the star; RA-6 and RA-7 are D2's, not a defect.
+#  RULED (Tony, 2026-12-29 09:45, (a)): after jitter; a compiled body that returns a field holding a number hands back the bare number. LEFT, pinned as read in the
+#  one row marked AS READ below, no cure; it goes when the C++ jitter goes (the road's step 7b).
+#  H7 (run 2026-12-29 on trunk's sealed binary, 112120d2, which has no cure): the N column of the parts, the minus, the @, the if, the loop, the write and the list rows is red (a field named argument comes back), with ten refusals.
+run2 returnArgT "$T/ra.o" "$T/ra.e"; check "returnArgT runs" 4 $?
+sentinel "returnArgT sentinel" "$T/ra.e" "RETURNARGT SENTINEL"
+grep '^RA-.* O ' "$T/ra.e" | sed 's/ O / /' > "$T/ra.O"
+sed -n '/^RA BEFORE/,/^RA AFTER/p' "$T/ra.e" | grep '^RA-.* N ' | sed 's/ N / /' > "$T/ra.N"
+sed -n '/^RA AFTER/,$p' "$T/ra.e" | grep '^RA-.* N ' | sed 's/ N / /' > "$T/ra.J"
+_raV () { for _n in $2; do _v=$(sed -n "s/^RA-$_n value \(.*[^ ]\) *\$/\1/p" "$T/ra.$1"); printf '%s ' "${_v:-none}"; done | sed 's/ $//'; }
+_raRow () { _ofeq "returnArgT RA-$(echo $1 | sed 's/ /, /g') $2: old road / new road / new road after jitter" "$(_raV O "$1") / $(_raV N "$1") / $(_raV J "$1")" "$3 / $3 / $3"; }
+_raRow "1 8 9" "a plain field, a count, a call inside a call" "7 5 7"
+_raRow "16" "a field with parts (a text), a part read through the call" "7"
+_ofeq "returnArgT RA-18 ++ through the call arrives at the caller's own part (3 before; the compiled run bumps it once more): old road / new road / after jitter" "$(_raV O 18) / $(_raV N 18) / $(_raV J 18)" "4 / 4 / 5"
+_raRow "11 19" "a return from inside an if, from inside a loop" "7 7"
+_raRow "14 5" "a list's length through the call; r = echo(holder)" "3 99"
+_ofeq "returnArgT RA-17 @ on the call reads the caller's own field, old road / new road / after jitter" "$(_raV O 17) / $(_raV N 17) / $(_raV J 17)" "raTextO / raTextN / raTextN"
+_ofeq "returnArgT RA-2, 3, 4, 10, 12, 13, a field with parts holding a COUNT, interpreted: old road = new road (the part, the minus, @, two calls, the loop, the write)" "$(_raV O "2 3 10 12 13") $(_raV O 4) / $(_raV N "2 3 10 12 13") $(_raV N 4)" "7 -7 7 7 4 raBagO / 7 -7 7 7 4 raBagN"
+_ofeq "returnArgT RA-6, 7 ARE D2's: a holder comes back as the holder, so **g reads what it holds and echo(h) is h; the old road hands back what it holds (old / new / after jitter)" "$(_raV O "6 7") / $(_raV N "6 7") / $(_raV J "6 7")" "raR 0 / 99 1 / 99 1"
+_ofeq "returnArgT RA-15 AS READ, both roads: echo(x) is x says no, what a call hands back is a copy (old / new / after jitter)" "$(_raV O 15) / $(_raV N 15) / $(_raV J 15)" "0 / 0 / 0"
+_ofeq "returnArgT AS READ, NOT CURED (the old C++ jit's return, the freeze): after jitter a compiled body that returns a field holding a COUNT hands back the bare count, so its parts and name are gone: RA-2 3 4 10 12 13, and the two refusals" "$(_raV J "2 3 4 10 12 13") / $(sed -n '/^RA AFTER/,$p' "$T/ra.e" | grep -c '^REFUSED')" "raR none argument raR raR none / 2"
+_ofeq "returnArgT nothing refused before jitter, and the bodies the statement jitter built: REFUSED lines / raEchoN, raLoopN built" "$(sed -n '/^RA BEFORE/,/^RA AFTER/p' "$T/ra.e" | grep -c '^REFUSED') / $(grep -c '^=== jitter: ra\(Echo\|Loop\)N built 1' "$T/ra.e")" "0 / 2"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.

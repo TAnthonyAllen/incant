@@ -1,0 +1,283 @@
+Start();
+include(utilities);
+include(unitTests);
+search reset stack Grokking UnitTests Utilities list;
+register(ReturnArgT);
+define
+    raPlain = 7;
+    raLeaf = 99;
+    raOther = 3;
+    raR = 0;
+    raBagO=10
+        raSeven=7;
+        raUp=3;
+    raBagN=10
+        raSeven=7;
+        raUp=3;
+    raTextO="hello"
+        raSeven=7;
+        raUp=3;
+    raTextN="hello"
+        raSeven=7;
+        raUp=3;
+    raListO one=1 two=2 three=3;
+    raListN one=1 two=2 three=3;
+    raEchoO oldRoad code={ return argument; };
+    raEchoN newRoad code={ return argument; };
+    raIfO oldRoad code={
+        if argument.raSeven == 7;
+            return argument;
+        return raOther;
+        };
+    raIfN newRoad code={
+        if argument.raSeven == 7;
+            return argument;
+        return raOther;
+        };
+    raLoopO oldRoad code={
+        raN = 0;
+        while raN < 3;
+            ++raN;
+            if raN == 2;
+                return argument;
+        return raOther;
+        };
+    raLoopN newRoad code={
+        raN = 0;
+        while raN < 3;
+            ++raN;
+            if raN == 2;
+                return argument;
+        return raOther;
+        };
+    ra1O oldRoad code={
+        raR = raEchoO(raPlain);
+        cerr "RA-1 O" "value" raR:;
+        };
+    ra1N newRoad code={
+        raR = raEchoN(raPlain);
+        cerr "RA-1 N" "value" raR:;
+        };
+    ra2O oldRoad code={
+        raR = raEchoO(raBagO).raSeven;
+        cerr "RA-2 O" "value" raR:;
+        };
+    ra2N newRoad code={
+        raR = raEchoN(raBagN).raSeven;
+        cerr "RA-2 N" "value" raR:;
+        };
+    ra3O oldRoad code={
+        raR = -raEchoO(raBagO).raSeven;
+        cerr "RA-3 O" "value" raR:;
+        };
+    ra3N newRoad code={
+        raR = -raEchoN(raBagN).raSeven;
+        cerr "RA-3 N" "value" raR:;
+        };
+    ra4O oldRoad code={
+        @raEchoO(raBagO);
+        cerr "RA-4 O" "value" taG:;
+        };
+    ra4N newRoad code={
+        @raEchoN(raBagN);
+        cerr "RA-4 N" "value" taG:;
+        };
+    ra5O oldRoad code={
+        raHO := raLeaf;
+        raR = raEchoO(raHO);
+        cerr "RA-5 O" "value" raR:;
+        };
+    ra5N newRoad code={
+        raHN := raLeaf;
+        raR = raEchoN(raHN);
+        cerr "RA-5 N" "value" raR:;
+        };
+    ra6O oldRoad code={
+        raHO := raLeaf;
+        raGO := raEchoO(raHO);
+        raR = **raGO;
+        cerr "RA-6 O" "value" raR:;
+        };
+    ra6N newRoad code={
+        raHN := raLeaf;
+        raGN := raEchoN(raHN);
+        raR = **raGN;
+        cerr "RA-6 N" "value" raR:;
+        };
+    ra7O oldRoad code={
+        raHO := raLeaf;
+        raR = 0;
+        if raEchoO(raHO) is raHO;
+            raR = 1;
+        cerr "RA-7 O" "value" raR:;
+        };
+    ra7N newRoad code={
+        raHN := raLeaf;
+        raR = 0;
+        if raEchoN(raHN) is raHN;
+            raR = 1;
+        cerr "RA-7 N" "value" raR:;
+        };
+    ra8O oldRoad code={
+        raR = raEchoO(5);
+        cerr "RA-8 O" "value" raR:;
+        };
+    ra8N newRoad code={
+        raR = raEchoN(5);
+        cerr "RA-8 N" "value" raR:;
+        };
+    ra9O oldRoad code={
+        raR = raEchoO(raEchoO(raPlain));
+        cerr "RA-9 O" "value" raR:;
+        };
+    ra9N newRoad code={
+        raR = raEchoN(raEchoN(raPlain));
+        cerr "RA-9 N" "value" raR:;
+        };
+    ra10O oldRoad code={
+        raR = raEchoO(raEchoO(raBagO)).raSeven;
+        cerr "RA-10 O" "value" raR:;
+        };
+    ra10N newRoad code={
+        raR = raEchoN(raEchoN(raBagN)).raSeven;
+        cerr "RA-10 N" "value" raR:;
+        };
+    ra11O oldRoad code={
+        raR = raIfO(raBagO).raSeven;
+        cerr "RA-11 O" "value" raR:;
+        };
+    ra11N newRoad code={
+        raR = raIfN(raBagN).raSeven;
+        cerr "RA-11 N" "value" raR:;
+        };
+    ra12O oldRoad code={
+        raR = raLoopO(raBagO).raSeven;
+        cerr "RA-12 O" "value" raR:;
+        };
+    ra12N newRoad code={
+        raR = raLoopN(raBagN).raSeven;
+        cerr "RA-12 N" "value" raR:;
+        };
+    ra13O oldRoad code={
+        ++raEchoO(raBagO).raUp;
+        cerr "RA-13 O" "value" raBagO.raUp:;
+        };
+    ra13N newRoad code={
+        ++raEchoN(raBagN).raUp;
+        cerr "RA-13 N" "value" raBagN.raUp:;
+        };
+    ra14O oldRoad code={
+        raR = raEchoO(raListO).listLengtH;
+        cerr "RA-14 O" "value" raR:;
+        };
+    ra14N newRoad code={
+        raR = raEchoN(raListN).listLengtH;
+        cerr "RA-14 N" "value" raR:;
+        };
+    ra15O oldRoad code={
+        raR = 0;
+        if raEchoO(raBagO) is raBagO;
+            raR = 1;
+        cerr "RA-15 O" "value" raR:;
+        };
+    ra15N newRoad code={
+        raR = 0;
+        if raEchoN(raBagN) is raBagN;
+            raR = 1;
+        cerr "RA-15 N" "value" raR:;
+        };
+    ra16O oldRoad code={
+        raR = raEchoO(raTextO).raSeven;
+        cerr "RA-16 O" "value" raR:;
+        };
+    ra16N newRoad code={
+        raR = raEchoN(raTextN).raSeven;
+        cerr "RA-16 N" "value" raR:;
+        };
+    ra17O oldRoad code={
+        @raEchoO(raTextO);
+        cerr "RA-17 O" "value" taG:;
+        };
+    ra17N newRoad code={
+        @raEchoN(raTextN);
+        cerr "RA-17 N" "value" taG:;
+        };
+    ra18O oldRoad code={
+        ++raEchoO(raTextO).raUp;
+        cerr "RA-18 O" "value" raTextO.raUp:;
+        };
+    ra18N newRoad code={
+        ++raEchoN(raTextN).raUp;
+        cerr "RA-18 N" "value" raTextN.raUp:;
+        };
+    ra19O oldRoad code={
+        raR = raLoopO(raTextO).raSeven;
+        cerr "RA-19 O" "value" raR:;
+        };
+    ra19N newRoad code={
+        raR = raLoopN(raTextN).raSeven;
+        cerr "RA-19 N" "value" raR:;
+        };
+    ;
+cerr "RA BEFORE":;
+ra1O();
+ra1N();
+ra2O();
+ra2N();
+ra3O();
+ra3N();
+ra4O();
+ra4N();
+ra5O();
+ra5N();
+ra6O();
+ra6N();
+ra7O();
+ra7N();
+ra8O();
+ra8N();
+ra9O();
+ra9N();
+ra10O();
+ra10N();
+ra11O();
+ra11N();
+ra12O();
+ra12N();
+ra13O();
+ra13N();
+ra14O();
+ra14N();
+ra15O();
+ra15N();
+ra16O();
+ra16N();
+ra17O();
+ra17N();
+ra18O();
+ra18N();
+ra19O();
+ra19N();
+jitter;
+cerr "RA AFTER":;
+ra1N();
+ra2N();
+ra3N();
+ra4N();
+ra5N();
+ra6N();
+ra7N();
+ra8N();
+ra9N();
+ra10N();
+ra11N();
+ra12N();
+ra13N();
+ra14N();
+ra15N();
+ra16N();
+ra17N();
+ra18N();
+ra19N();
+cerr "RETURNARGT SENTINEL -- reached the foot":;
+stop();
