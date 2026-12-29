@@ -2680,6 +2680,11 @@ _ofeq "alongsideT AL-12 a wrapper whose height is its neighbours' to settle (acr
 #  the floor makes the face by trait (drawSpans, boldTrait). bold on a font entry is not touched. A FIELD's face is in the trace: font <family>
 #  <size> <1 if bold>. A RUN's face is not, so the run rows read where the text stops: the manuscripts bdM1 to bdM8 hold one sentence of 140
 #  characters, poured into a side field 250 by 60 that goes on in bdTail (Helvetica 14); a wider face takes fewer characters before the foot.
+#  H7 (run 2026-12-29 at 16f9f80a, each change alone, the ten rows read, then put back from git, rebuilt, md5 checked, ten green again):
+#  the field's bold not handed to the floor (kant): 6 red, every field row and the stops (m3 reads 59); a run's style not filling the span's bold
+#  (kant): the stops (m2, m5, m7 read as plain or italic) and the run warning; the floor reading off as on: the bold=off row and the stops (m4
+#  reads 52); the floor not giving a span the bold face: the stops (m2 to m5, m7) and the run warning. Red under none: the exit row, the
+#  warning's words, the agree row (the measure and the draw are one loop) and the 36 / 45 row, whose own control is its second number.
 echo ""
 echo "-- bold, a style word (boldT)."
 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip boldT)" > "$T/bd.o" 2> "$T/bd.e"; _bdx=$?
