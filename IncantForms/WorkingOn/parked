@@ -61,7 +61,24 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-30 11:24, at the morning's end; read this one first, then docs/wakeup.md).
+CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-30 14:58, before the afternoon's restart; read this one first, then docs/wakeup.md).
+   (2026-12-30 15:03: APPROVED by Tony, 15:02, and MOVED TO GO ORDERS as GO 1, whose text governs. CORRECTED there: gap and margin are on the list already; five are missing, not seven.
+     The comments question below is ANSWERED by Chati: a defined action keeps its comments, argument.CodE holds the whole text.)
+   THIS AFTERNOON IS FORMS. No order is written. PUT THIS TO TONY FIRST, Clay's proposal, not ruled: GO 1, small, THE ATTRIBUTE LIST CATCHES UP (Topics/forms;
+     bold, receives, continues, literal, lineHeight, gap, margin, each virtual and with its fact in the reference form; two counts re-pinned once: drawFieldsT DF-1
+     and pop's reference count line). Then the wiki page's spacing, one at a time: more space above a heading than below; a hanging indent for the bullets;
+     the space between paragraphs. The page: IncantForms/PDF/whatIsIncant.pdf, made by IncantForms/WorkingOn/wikiBand/readWiki.
+   A GAP FILLER SEEN TODAY, not ordered: drawText's seven find blocks (font to lineHeight) are one shape; one helper that takes the name would replace them (shape
+     pass on older code). Rows that answer for it: italicT, boldT, alongsideT, typesetT.
+   TONY AND CHATI'S SIDE WORK, NOT ON THE DOCKET: IncantForms/WorkingOn/inspectorLab, a working copy; Windows/inspector is not touched until they are ready. Their
+     account is below inspector's bail. The word list idea: drawText.words puts back drawText exactly; the open question is a word that names code and shares the
+     action's locals. Clay said: yes, it should; and headings as comments in the live action would leave no copy to drift (not checked: does a defined action
+     keep its comments). THE FOLDER IS MOVING: at 14:58 drawText.words, words and importWords.py were gone from it (they are in git at seal 678) and testHeading
+     was new; read it as it stands. Clod leaves the folder alone.
+   A page Tony is asked to look at goes to a name the fleet does not write, never output.pdf. Tony's gym is this evening: send him at the shutdown.
+   KANT: the 11:24 entry, next, stands; oldroad-fixtures was bought after it.
+
+CLAY'S HANDOFF (Clay, 2026-12-30 11:24, at the morning's end; read, its kant part still stands).
    THE MORNING (kant, step 5): plusplus-print bought (676). oldroad-fixtures built, read by Clay, who leans buy (677 if bought); it waits on Tony's word, then the
      morning's shutdown. RULED (Tony, 09:26): ++ alone in a print bumps, ,++ glued indents.
    WHAT IS LEFT WITH THE SWITCH ON (docs/oneRoadRecon.md section 14): pop 151 rows, formsPop 20, the ladder 2. Step 6 has 83 of the 151, one cause, pushed text.
