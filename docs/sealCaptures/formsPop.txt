@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2462112 bytes  Dec 29 16:22
+  bin   2462240 bytes  Dec 30 09:47
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -459,7 +459,7 @@
 
 -- the drawing fields in FORMs (drawFieldsT).
   ok    drawFieldsT exit / sentinel = [0 1]
-  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 42 form attributes, 7 unparked drawing entries and this file's three = [87]
+  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 43 form attributes, 7 unparked drawing entries and this file's three = [88]
   ok    drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined = [1 1]
   ok    drawFieldsT DF-3 width= and WidtH= are each field's own (100, 300); dfShared=, not virtual, is the registry's one field (300, 300) = [dfA width 100 dfB width 300 dfA WidtH 100 dfB WidtH 300 dfA dfShared 300 dfB dfShared 300]
   ok    drawFieldsT DF-4 the registry's width, fill and WidtH keep no value; dfShared holds the last write = [1 1 1 1]
@@ -990,5 +990,19 @@
   ok    boldT BD-2..8 where the same sentence stops in the side field: plain 59 / the whole of it in a bold run 52 / plain words in a field that says bold 52 / a bold=off run in that field 59 / a bold run over the break 52 / the same run by a style holding a bold font 52 / a bold italic run 52 / an italic run 65. Bold is wider and moves the break, the same from a run and from the field; off puts it back = [59 52 52 59 52 52 52 65]
   ok    boldT BD-2..8 the measure and the draw count with the same face, in all eight: the side field draws what its measure stopped at, the next field starts there and measures and draws the rest, 140 in all = [agree agree agree agree agree agree agree agree]
   ok    boldT BD-6, BD-7 a bold run that goes on in the Helvetica 14 field is bold in THAT field's font: its two lines need 36 points, as plain words do (BD-2) / the same run by a style holding the Palatino 18 bold font needs 45: it kept its own = [36 36 / 45]
+-- spaceAbove, more room above a field than below it (spaceAboveT).
+  ok    spaceAboveT exit / sentinel / REFUSED lines / WARNING lines = [0 1 0 0]
+  ok    spaceAboveT SA-1 gap=12: the first member takes none (0); a plain member 12 below (32); spaceAbove=24 adds to the gap, 36 (88); a style's spaceAbove=10, 22 (130); then 12 (162) = [0 32 88 130 162]
+  ok    spaceAboveT SA-1 the open member takes what is left and the stack ends at the foot (162 + 238 = 400) = [238]
+  ok    spaceAboveT SA-2 a hidden first member: the next is the first shown and takes none (0); a hidden member's spaceAbove takes no room, the one after stands 36 below (56) = [0 56 / 2]
+  ok    spaceAboveT SA-3 height=fit counts it: 20 + 12 + 24 + 20 = [76 / 0 56]
+  ok    spaceAboveT SA-4 under across it does nothing: both at y 0, side by side (x) = [0 0 / 0 50]
+  ok    spaceAboveT SA-5 a repeated member (down="*", gap=4, spaceAbove=8, 20 high in 100): three fit, 32 apart = [0 32 64]
+  ok    spaceAboveT SA-6 a resize (600 high): the same places, and the open member takes the new room (438) = [0 32 88 130 162 / 438]
+  ok    spaceAboveT SA-7 the control, no spaceAbove written: 12 between, as before = [0 32 64 / 336]
+-- describe, each field's own (describeOwnT).
+  ok    describeOwnT exit / sentinel / REFUSED lines = [0 1 0]
+  ok    describeOwnT DQ-1 two fields of one form, two describe texts: each reads its own; neither is utilities' describe, nor the other's, nor carries the action's code = [dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carries the action's code 0 ; utilities' describe holds a value 0]
+  ok    describeOwnT DQ-2 after an action body writes a bare describe: the same (the body's is its own local) = [dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carries the action's code 0 ; utilities' describe holds a value 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 870 green, see above
+FORMS POP FAILED -- 882 green, see above

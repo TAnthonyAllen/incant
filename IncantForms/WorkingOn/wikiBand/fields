@@ -20,7 +20,7 @@ define
     paper path="IncantForms/PDF/whatIsIncant.pdf" window down x=40 y=40 width=650 height=3100 margin=36 gap=12 fill:=white color:=black;
     example text width=100% font:=fixedFace style:=codeLines literal fill:=paleGray;
     bookTitle text width=100% font:=bookFace style:=closeLines;
-    sectionHead text width=100% font:=sectionFace style:=sectionLines;
+    sectionHead text width=100% font:=sectionFace style:=sectionLines spaceAbove=24;
     prose text width=100% font:=readingFace style:=openLines;
     ;
 include("IncantForms/WorkingOn/wikiBand/rehearsal");

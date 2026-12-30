@@ -12080,6 +12080,7 @@ else echo "  FAIL  gcOffMainT MISSING"; fail=1; fi
 #  RE-PINNED SEQ 958: bold, lineHeight, literal, receives and continues joined the form attributes and the facts (the attribute list catches up; Clay's GO 1 of 2026-12-30, SEQ 958): bold, lineHeight and literal in the text group, receives and continues in layout, so rows 37 of 38 facts; the two controls unchanged.
 #  RE-PINNED SEQ 959: shape, formats, editable, onEdit and looks joined the form attributes and the facts (six more names, stroke ONE; Tony's ruling of 2026-12-30 15:28, Clay's GO 1 of 15:41, SEQ 959): shape in box, formats in text, looks in layout, editable and onEdit in action, so rows 42 of 43 facts; the two controls unchanged.
 #  RE-PINNED SEQ 959, stroke TWO: describe joined them (text group), so rows 43 of 44 facts.
+#  RE-PINNED SEQ 960: spaceAbove joined the form attributes and the facts (Tony's ruling of 2026-12-30 15:38, Clay's GO 1 of 16:18, SEQ 960) (layout group), so rows 44 of 45 facts.
 _rfF=${REF_FILE:-IncantForms/WorkingOn/reference}
 if [ -f "$_rfF" ]; then
 perl -e 'alarm 60; exec @ARGV' "$B" "$_rfF" > "$T/rf.o" 2> "$T/rf.e"; echo $? > "$T/rf.x"
@@ -12089,8 +12090,8 @@ _ofeq "reference the groups in order: style its own group, typeset (no attribute
 _ofeq "reference one heading line a group, byte for byte (6 groups)" "$(grep -c -F -x "$_rfHead" "$T/rf.o")" "6"
 _ofeq "reference the fill row, byte for byte (the widest value: one space before the next column)" "$(grep '^fill ' "$T/rf.o")" "fill          a held colour (fill:=wall), or #rrggbb  no         built            paints the field's box "
 _ofeq "reference the style group holds style and nothing else" "$(awk '/^style $/{on=1;next} on&&/^$/{on=0} on&&!/^name /{print $1}' "$T/rf.o" | tr '\n' ' ')" "style "
-_ofeq "reference every row's columns start where the heading's do (rows, misaligned)" "$(awk -v h="$_rfHead" '$0==h{on=1;next} /^$/{on=0} on{n++; if (substr($0,14,1)!=" "||substr($0,15,1)==" "||substr($0,54,1)!=" "||substr($0,55,1)==" "||substr($0,65,1)!=" "||substr($0,66,1)==" "||substr($0,82,1)!=" "||substr($0,83,1)==" ") bad++} END{printf "%d %d", n, bad}' "$T/rf.o")" "43 0"
-_ofeq "reference the count line: rows, facts, and the two controls counted" "$(grep '^REFERENCE rows' "$T/rf.e")" "REFERENCE rows 43 of 44 facts; facts with no attribute 1 ; attributes with no fact 1 ; drawing fields skipped 23 "
+_ofeq "reference every row's columns start where the heading's do (rows, misaligned)" "$(awk -v h="$_rfHead" '$0==h{on=1;next} /^$/{on=0} on{n++; if (substr($0,14,1)!=" "||substr($0,15,1)==" "||substr($0,54,1)!=" "||substr($0,55,1)==" "||substr($0,65,1)!=" "||substr($0,66,1)==" "||substr($0,82,1)!=" "||substr($0,83,1)==" ") bad++} END{printf "%d %d", n, bad}' "$T/rf.o")" "44 0"
+_ofeq "reference the count line: rows, facts, and the two controls counted" "$(grep '^REFERENCE rows' "$T/rf.e")" "REFERENCE rows 44 of 45 facts; facts with no attribute 1 ; attributes with no fact 1 ; drawing fields skipped 23 "
 _ofeq "reference the two controls are named (ghost has no attribute, lonely has no fact)" "$(grep -c '^CHECK a fact with no attribute in FORMs: ghost' "$T/rf.e") $(grep -c '^CHECK a form attribute with no fact: lonely' "$T/rf.e")" "1 1"
 else echo "  FAIL  reference MISSING ($_rfF)"; fail=1; fi
 

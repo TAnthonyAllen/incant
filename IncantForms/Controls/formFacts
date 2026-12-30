@@ -36,6 +36,7 @@ define
     fit group="box" values="none ruled" inherits="no" status="parked" does="how an image or text is fitted to the frame";
     margin group="layout" values="points" inherits="no" status="built" does="stands the field's content that many points in from its edges";
     gap group="layout" values="points" inherits="no" status="built" does="on a field that stacks its members down, the space between one and the next";
+    spaceAbove group="layout" values="points" inherits="no" status="built" does="on a member of a field that stacks down, that many more points above it, over the gap; the first member shown takes none";
     pour group="layout" values="a held registry (pour:=cOLOr)" inherits="no" status="built" does="on a down=* field, one row a member of the registry: derived from what the member is, or a written template row copied, each standing for its member";
     bold group="text" values="bare, or off" inherits="yes" status="built" does="draws the text in the bold face of the font and size it stands in";
     lineHeight group="text" values="points" inherits="yes" status="built" does="the distance from one baseline to the next; with it written a taller run does not move its line";
