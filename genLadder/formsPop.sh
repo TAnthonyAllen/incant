@@ -2736,6 +2736,16 @@ _ofeq "spaceAboveT SA-5 a repeated member (down=\"*\", gap=4, spaceAbove=8, 20 h
 _ofeq "spaceAboveT SA-6 a resize (600 high): the same places, and the open member takes the new room (438)" "$(_say SA-6) / $(grep '^SA-6 saE ' "$T/sa.e" | awk '{print $NF}')" "0 32 88 130 162 / 438"
 _ofeq "spaceAboveT SA-7 the control, no spaceAbove written: 12 between, as before" "$(_say SA-7) / $(grep '^SA-7 snC ' "$T/sa.e" | awk '{print $NF}')" "0 32 64 / 336"
 
+#  ⚑ describeOwnT -- describe is a form attribute, so each field's is its own (SEQ 959; the row is Clay's GO 1 of 2026-12-30 16:18, item (a)).
+#  Before describe was virtual on the list, a form's describe= wrote utilities' ONE describe field: DQ-1 read FORM-B FORM-B with 1 1 1,
+#  and a body's bare describe = "BODY" made both read BODY (measured 2026-12-30, the probe of SEQ 959).
+echo "-- describe, each field's own (describeOwnT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip describeOwnT)" > "$T/dq.o" 2> "$T/dq.e"; _dqx=$?
+_dqWant="dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carries the action's code 0 ; utilities' describe holds a value 0"
+_ofeq "describeOwnT exit / sentinel / REFUSED lines" "$_dqx $(grep -c '^DESCRIBEOWN SENTINEL' "$T/dq.e") $(grep -c '^REFUSED' "$T/dq.e")" "0 1 0"
+_ofeq "describeOwnT DQ-1 two fields of one form, two describe texts: each reads its own; neither is utilities' describe, nor the other's, nor carries the action's code" "$(grep '^DQ-1 ' "$T/dq.e" | sed 's/^DQ-1 //; s/ *$//')" "$_dqWant"
+_ofeq "describeOwnT DQ-2 after an action body writes a bare describe: the same (the body's is its own local)" "$(grep '^DQ-2 ' "$T/dq.e" | sed 's/^DQ-2 //; s/ *$//')" "$_dqWant"
+
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no

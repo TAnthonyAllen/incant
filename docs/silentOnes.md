@@ -80,5 +80,19 @@ After a name, a `++` or `--` that has another name after it is built as an opera
 lost with no word. The old road is no better here (`++x ++y` prints 5 and leaves 5 5). Put a comma and a space between the
 two items. `incant/pop/printBumpT` pins it as read (twoBumps).
 
+**9. A form named like a form attribute is lost at its define.** SEEN 2026-12-30, not ruled, not cured.
+
+    register(FORMs);
+    define
+        fit x=0 y=0 width=200 height=100 down      a form named fit, as gap, width, fill and the rest of the list would be
+            aRow height=20;
+        ;
+    show(fit);          REFUSED show fit -- not in the stash ...
+
+The define says nothing, and FORMs' fit is still the bare attribute, with no members. The first word is show's, and it
+points at the stash, not at the name. A plainly named form with the same body shows. It is true of every name on the
+list of form attributes (`Topics/forms`, above its `bail();`). Until it is ruled, give a form a name that is not on that
+list: `Windows/fit` names its form fitExample, `Windows/cards` names its carded.
+
 **When an answer looks odd, ask these three.** Did the line end with a sign? Is this number a real value, or a field's own
 name or the length of a word? Was the thing I set read before I set it?

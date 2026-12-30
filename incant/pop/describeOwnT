@@ -1,0 +1,47 @@
+Start();
+include(styles);
+include(utilities);
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    dqForm width=300 height=200 down
+        dqA="one" height=50 describe="FORM-A";
+        dqB="two" height=50 describe="FORM-B";
+    ;
+register(DescribeOwnT);
+define
+    dqRead code={
+        uD := Utilities["describe"];
+        uHas = *uD.datA;
+        fA := dqForm["dqA"];
+        fB := dqForm["dqB"];
+        aD := *fA["describe"];
+        aT = *aD;
+        bD := *fB["describe"];
+        bT = *bD;
+        sameU = 0;
+        if *aD is *uD;  sameU = 1;
+        sameB = 0;
+        if *aD is *bD;  sameB = 1;
+        hasCode = 0;
+        if *aD["CodE"];     hasCode = 1;
+        cerr argument "dqA" aT "dqB" bT "; dqA's is utilities'" sameU "; dqA's is dqB's" sameB "; carries the action's code" hasCode "; utilities' describe holds a value" uHas:;
+        };
+    dqBody code={
+        describe = "BODY";
+        };
+    ;
+search DescribeOwnT FORMs cOLOr fONTs sTYLEs Utilities;
+dqRead("DQ-1");
+dqBody();
+dqRead("DQ-2");
+cerr "DESCRIBEOWN SENTINEL":;
+stop();
+
+describeOwnT -- describe is a form attribute, virtual on the list in Topics/forms (SEQ 959, 2026-12-30; the row was ordered in
+Clay's GO 1 of 16:18). Two fields of one form write two describe texts.
+DQ-1  each reads its own (FORM-A, FORM-B); neither is utilities' describe (the action), neither is the other's, neither
+      carries the action's code; utilities' describe holds no value.
+DQ-2  after an action body writes a bare describe = "BODY": the same line. The body's describe is its own local.
+BEFORE SEQ 959 (measured then, with describe off the list): DQ-1 read FORM-B FORM-B, 1 1 1, and DQ-2 read BODY BODY.
+H7: take describe virtual; off the list and both rows go red that way.
