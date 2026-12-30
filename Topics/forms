@@ -48,6 +48,7 @@ define
     space virtual; fill virtual; border virtual; topBorder virtual; bottomBorder virtual; leftBorder virtual; rightBorder virtual;
     strokeColor virtual; font virtual; color virtual; align virtual; valign virtual; italic virtual; rounded virtual;
     shadow virtual; opacity virtual; style virtual; text virtual; image virtual; fit virtual; onClick virtual; pour virtual; margin virtual; gap virtual;
+    bold virtual; lineHeight virtual; literal virtual; receives virtual; continues virtual;
     PoinT isRule toX=NumbeR toY=NumbeR;
     ArC isRule from=PoinT to=PoinT RadiuS=NumbeR;
     CurvE isRule target=PoinT control1=PoinT control2=PoinT;
@@ -62,9 +63,12 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-30 afternoon, SEQ 958 (assigned by Clod). Clay's GO 1 of 15:03. THE ATTRIBUTE LIST CATCHES UP. Branch attribute-list.
+   bold, lineHeight, literal, receives and continues are on the list of form attributes above, each virtual, each with its fact in IncantForms/Controls/formFacts:
+   bold, lineHeight and literal in the text group, receives and continues in layout (beside pour). The list is 36. No engine change. Re-pinned by one sentence:
+   formsPop's drawFieldsT DF-1 (81) and pop's reference count line and row count (37 of 38 facts; 37 0). The HELD note about bold is out.
+   LOOKED AT, NOT ADDED, Tony's to rule: shape, formats, each, and the others utilities reads off a form field that the list lacks (the commit has the lines).
 2026-12-29 afternoon, seal 675, SHUTDOWN after stroke seals 673 (the alongside pour) and 674 (bold), the two entries below. Tony: "bought: bold-word, then shutdown".
-   HELD: bold is not on the list of form attributes above (italic virtual; is). Clay is holding it for the next forms session, where the list catches up as one small
-   stroke (his count: bold, receives, continues, literal, lineHeight, gap, margin), with the two count rows re-pinned once (drawFieldsT DF-1; pop's reference count line).
    In Clod's lane from this afternoon: incant/fixits/topLevelSetFrameCrash. A page Tony is asked to open goes to a name no fleet script writes.
 2026-12-29 afternoon, SEQ 955 (assigned by Clod). Clay's GO 1 of 16:17. BOLD IS A STYLE WORD, AS italic IS. BOUGHT (seal 674, merge 3b50404d).
    bold on a field or in a style draws the text in the bold face of whatever font and size it stands in; bold=off turns it off, a bold font's too (Tony, 16:06).
