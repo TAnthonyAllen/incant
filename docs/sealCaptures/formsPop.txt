@@ -459,7 +459,7 @@
 
 -- the drawing fields in FORMs (drawFieldsT).
   ok    drawFieldsT exit / sentinel = [0 1]
-  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 41 form attributes, 7 unparked drawing entries and this file's three = [86]
+  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 42 form attributes, 7 unparked drawing entries and this file's three = [87]
   ok    drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined = [1 1]
   ok    drawFieldsT DF-3 width= and WidtH= are each field's own (100, 300); dfShared=, not virtual, is the registry's one field (300, 300) = [dfA width 100 dfB width 300 dfA WidtH 100 dfB WidtH 300 dfA dfShared 300 dfB dfShared 300]
   ok    drawFieldsT DF-4 the registry's width, fill and WidtH keep no value; dfShared holds the last write = [1 1 1 1]

@@ -86,7 +86,7 @@ THINGS WORTH KNOWING
 - The picture paths are absolute paths on Tony's Mac (/Users/anthony/Pictures/...), so the form won't find them on
   any other machine, and pictures can't move into the repo (ruled 2026-11-17). Absolute paths are a project-wide issue
   still to be addressed; forms is where it bites first.
-- describe= on a form currently overwrites the describe field in utilities. Tony's fix, not yet built, is to make
-  describe virtual, so each form's describe value is its own.
+- describe is virtual on the list of form attributes since 2026-12-30 (SEQ 959), so each form's describe value is its
+  own. Before that, describe= on a form overwrote the one describe field in utilities (Tony's fix, as he wrote it here).
 
 TO FIRE IT: the lines are in Topics/forms, under "Firing a form by hand".

@@ -49,7 +49,7 @@ define
     strokeColor virtual; font virtual; color virtual; align virtual; valign virtual; italic virtual; rounded virtual;
     shadow virtual; opacity virtual; style virtual; text virtual; image virtual; fit virtual; onClick virtual; pour virtual; margin virtual; gap virtual;
     bold virtual; lineHeight virtual; literal virtual; receives virtual; continues virtual;
-    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual;
+    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual; describe virtual;
     PoinT isRule toX=NumbeR toY=NumbeR;
     ArC isRule from=PoinT to=PoinT RadiuS=NumbeR;
     CurvE isRule target=PoinT control1=PoinT control2=PoinT;
@@ -64,6 +64,12 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-30 afternoon, SEQ 959 (assigned by Clod). Clay's GO 1 of 15:41; Tony's ruling of 15:28. SIX MORE NAMES ON THE LIST. Branch six-names.
+   shape (box), formats (text), looks (layout), editable and onEdit (action), and, its own commit, describe (text): each virtual above, each with its fact. The list is 42.
+   describe: before, every form's describe= was utilities' ONE describe field (the last write won, and a body's bare describe wrote it too); now each field's is its own
+   and a bare describe in a body is that body's local. No row moved but the counts (DF-1 87; 43 of 44 facts), and the describe-click fixtures read byte for byte the same.
+   NOT ON THE LIST, by the same ruling: each, selectFill, path, zero, outlineOver. tabs, card, cards: looked at, not added (the commit).
+   TO KNOW: a form NAMED like a listed attribute (fit, gap) is not defined, with no word at the define; show then refuses it as "not in the stash".
 2026-12-30 afternoon, SEQ 958 (assigned by Clod). Clay's GO 1 of 15:03. THE ATTRIBUTE LIST CATCHES UP. Branch attribute-list.
    bold, lineHeight, literal, receives and continues are on the list of form attributes above, each virtual, each with its fact in IncantForms/Controls/formFacts:
    bold, lineHeight and literal in the text group, receives and continues in layout (beside pour). The list is 36. No engine change. Re-pinned by one sentence:

@@ -1247,7 +1247,8 @@ _ofeq "drawFieldsT exit / sentinel" "$_dfx $(grep -c '^DRAWFIELDS SENTINEL' "$T/
 #  RE-PINNED SEQ 742: margin and gap joined them (pour stage 2, D3 and D4), 29 -> 31, so 76.
 #  RE-PINNED SEQ 958: bold, lineHeight, literal, receives and continues joined the form attributes and the facts (the attribute list catches up; Clay's GO 1 of 2026-12-30, SEQ 958), 31 -> 36, so 81.
 #  RE-PINNED SEQ 959: shape, formats, editable, onEdit and looks joined the form attributes and the facts (six more names, stroke ONE; Tony's ruling of 2026-12-30 15:28, Clay's GO 1 of 15:41, SEQ 959), 36 -> 41, so 86.
-_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 41 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "86"
+#  RE-PINNED SEQ 959, stroke TWO: describe joined them (each form's describe= is now its own, not utilities' one describe field), 41 -> 42, so 87.
+_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 42 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "87"
 _ofeq "drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined" "$(grep -c '^	LinE function=CGContextAddLineToPoint signature=v:pdY;' "$T/df.o") $(grep -c '^	X;' "$T/df.o")" "1 1"
 #  DF-3 / DF-4 (Tony, 2026-11-12, rulings 1 and then 3 of the next dispatch): every FORMs field a form writes is virtual, the drawing fields included, so each
 #  write is the writing field's own copy and the registry's definition keeps no value. The control is dfShared, defined in the fixture and NOT virtual: the same

@@ -21,6 +21,7 @@ define
     leftBorder group="box" values="bare, or a width" inherits="no" status="built" does="strokes the left side only";
     rightBorder group="box" values="bare, or a width" inherits="no" status="built" does="strokes the right side only";
     strokeColor group="box" values="a held colour, or #rrggbb" inherits="no" status="built" does="the border's colour; black when none is named";
+    describe group="text" values="text (describe=\"...\"), or bare" inherits="no" status="built" does="the field shows this text; when a field of the form is selected, the first field carrying describe shows that field's entry in dESCRIPTIONs";
     font group="text" values="a held font (font:=titleFont)" inherits="yes" status="built" does="the font the field's text is set in";
     color group="text" values="a held colour, or #rrggbb" inherits="yes" status="built" does="the colour of the field's text";
     align group="text" values="left center right justify" inherits="yes" status="built" does="where each line of text sits across";
