@@ -1,0 +1,57 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(IsListHeldSpreadAtBuild);
+define
+    vv=7;
+    ww=8;
+    ihList isList;
+    ihInto;
+    l = 0;
+    n = 0;
+    ihFill code={ ihList +% copyOf(vv); ihList +% copyOf(ww); };
+    ihRead newRoad code={
+        l = ihList.listLengtH; cerr "PIN listLengtH of the flagged field, which holds two (want 2; today a name, l):" l:;
+        n = 0;
+        for attributes g in ihList; n = n + 1;
+        cerr "PIN a loop over its attributes ran (want 2; today 0):" n:;
+        ihInto +% ihList;
+        l = ihInto.listLengtH; cerr "PIN after ihInto +% ihList; ihInto holds (want 2, the two items, as the old road; today 1):" l:;
+        };
+    ;
+cerr "ANCHOR isListHeldSpreadAtBuild -- a field flagged isList that holds a list, named in a new-road body built after that":;
+ihFill();
+fixIsListHeldSpreadAtBuildHere = 0;
+ihRead();
+cerr "SENTINEL isListHeldSpreadAtBuild reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-30 09:47, Tony approved 09:46: "FILE A FIXIT for the wider case, not cured")
+SEVERITY: silent, wrong answers, no word. Narrow: only a field whose define writes isList by hand; two fixtures do
+(replaceFlagT, flagNearT) and no shipped line. The old road's own lists are made in C++ and never pass through the builder.
+
+isListHeldSpreadAtBuild -- on the new road, a field flagged isList that HOLDS a list is replaced by its items in any
+statement built after that. Found 2026-12-30 (SEQ 956, A2 of docs/oneRoadRecon.md section 8) while sizing A2. Measured in
+kant, new road, in an action body, on the plusplus-print build.
+
+The mechanism, read and then run: kantGrammar's builder attaches every operand of a statement to the instruct it is
+building with +% (kgInst +% *target; miArgs +% *x; printItems +% *cur; about forty sites). +% is opAddAttribute, and its
+list arm walks an argument flagged isList and attaches each ITEM in its place. So the instruct for ihList.listLengtH holds
+vv and ww where ihList should stand. A body is built once, at its first call, so what matters is whether the field holds
+a list THEN: ihFill runs first here, on the old road, and ihRead is built after.
+Cured the same day, one line (opAddAttribute, flaggedNoList): a flagged field that holds NO list attaches as itself
+(fleet: incant/pop/listFlagT). This file is what that line does not reach.
+Seen beside it: a new-road body saying clear(ihList), built after the list is there, clears the two items and leaves the list.
+What was NOT varied: +/ and the other list arms as the builder's attach (the builder uses +%); a list made by the old
+road's juxtaposition (xl1) handed to a new-road body.
+
+NEXT: BEST GUESS -- two candidates, neither ruled, neither a recommendation.
+  1. The builder's +% is the seat (Clay). An attach that never spreads, used by the builder for its operands: a second
+     operator or a helper, and about forty lines of kantGrammar respelled. Grade: sound by reading; the cost is the respell
+     and the walk-line counts it moves (ruleDoorT, ruleForT, ruleIfT, termCountT, as at SEQ 867). Promoted by a ruling.
+  2. isList written by hand in a define refuses on the new road (it is the old road's own mark). Grade: smaller, and it
+     ends the question rather than answering it; killed if a form or a library needs a hand-made list operand.
+  Taken: the three PINs read 2, 2 and 2. Not taken (today): a name, 0 and 1.

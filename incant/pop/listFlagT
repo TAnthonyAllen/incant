@@ -1,0 +1,56 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(ListFlagT);
+define
+    vv=7;
+    ww=8;
+    lfFlag isList;
+    lfLoop isList;
+    lfPlain;
+    lfInto;
+    l = 0;
+    n = 0;
+    lfRead newRoad code={
+        l = lfFlag.listLengtH; cerr "LF len flagged" l:;
+        l = lfPlain.listLengtH; cerr "LF len plain" l:;
+        n = 0; for attributes g in lfLoop; n = n + 1;
+        cerr "LF loop attributes" n:;
+        n = 0; for members g in lfLoop; n = n + 1;
+        cerr "LF loop members" n:;
+        n = 0; for g in lfLoop; n = n + 1;
+        cerr "LF loop all" n:;
+        };
+    lfAttach newRoad code={
+        lfFlag +% copyOf(vv);
+        l = lfFlag.listLengtH; cerr "LF attached flagged" l:;
+        lfFlag +% copyOf(ww);
+        l = lfFlag.listLengtH; cerr "LF attached twice" l:;
+        lfPlain +% copyOf(vv);
+        l = lfPlain.listLengtH; cerr "LF attached plain" l:;
+        lfInto +% lfLoop;
+        l = lfInto.listLengtH; cerr "LF flagged as the operand" l lfInto[1].taG:;
+        };
+    ;
+cerr "LF BEFORE":;
+lfRead(); lfAttach();
+clear(lfFlag); clear(lfPlain); clear(lfInto);
+jitter;
+cerr "LF AFTER":;
+lfRead(); lfAttach();
+cerr "LISTFLAGT SENTINEL -- reached the foot":;
+stop();
+
+What this asks (Clay's GO 1 of 2026-12-30 09:47, pick 2; docs/oneRoadRecon.md section 8, A2, and section 13). New road only.
+A field flagged isList in its define that holds no list. The new road's builder attaches every operand of a statement with +%, and +% has a
+list arm: an operand flagged isList was walked and its items attached in its place. With no list that printed "nextGroup: ERROR ... does not
+contain a list" when the body was built and dropped the operand from the statement: x.listLengtH lost its left side and read lastREF's
+(the 20 of section 8), and x +% y had no target ("an operand that is nothing").
+The cure is one line: opAddAttribute's list arm asks for a list as well as the flag, so a flagged field with no list attaches as the field it is.
+Rows: listLengtH reads 0, flagged and plain alike; a loop over the flagged field runs no times (attributes, members, all); +% attaches to it
+(1, then 2; the plain sibling 1); given as the operand of +% it is attached itself (lfInto holds 1, named lfLoop); no nextGroup line, nothing refused.
+Run again after jitter;, with the three fields emptied first, at the file's top level: a new-road body that said clear(lfFlag) would be built
+after lfFlag holds a list and would meet the fixit below (it cleared the two items and left the list).
+NOT CURED, a fixit (incant/fixits/isListHeldSpreadAtBuild): a flagged field that HOLDS a list is still replaced by its items in any new-road
+statement built after that. Here lfFlag gets its list only after every body that names it is built, so these rows do not meet it.

@@ -10693,7 +10693,8 @@ GroupRules 	*ruler = GroupControl::groupController->groupRules;
 	if ( !target )
 		return ::refuse(argument,"Operator +% -- a target that is nothing");
 	// listHolderUnwraps a list entry that is a holder attaches its CONTENT, one level -- a dated exception to the star law (Tony, 2026-10-22, SEQ 399); the list arm only
-	if ( isLIST(argument->groupBody->flags.binType) )
+	// flaggedNoList a field flagged isList that holds no list attaches as the field it is: the new road's builder attaches every operand with +%, and walking nothing dropped the operand from its statement (A2, 2026-12-30)
+	if ( isLIST(argument->groupBody->flags.binType) && argument->groupBody->groupList )
 		while ( grup = argument->next(grup) )
 			if ( isGROUP(grup->groupBody->flags.data) && grup->getGroup() )
 				target->addAttribute(grup->getGroup());
@@ -15801,6 +15802,14 @@ extern "C" void setTargetFlag(RuleStuff *stuff, GroupItem *field)
 	::measureTargetAgree(stuff, computed, field);
 	if ( computed ) stuff->isTarget = 1;
 	
+}
+
+// shortcutBumpTest the new road's SHORTCUt match test: a run that is exactly ++ or -- is no shortcut, so EXPRESSIOn reads the item and the name is bumped; every other run, :+ and :- and $$ among them, stays shortcuts (Tony, 2026-12-30; SEQ 599 A3 stands)
+extern "C" GroupItem *shortcutBumpTest(GroupItem *group)
+{
+	if ( group->groupBody->gCount == 2 && (::compare(group->getText(),"++") == 0 || ::compare(group->getText(),"--") == 0) )
+		return 0;
+	return group;
 }
 
 // shortcutTest the new grammar's SHORTCUt match test: a two-character operator is not a shortcut, so it fails the match (null); no mark -- SHORTCUt's kant action builds printShortcut (SEQ 462)

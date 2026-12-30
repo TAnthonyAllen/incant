@@ -455,3 +455,60 @@ ruleIfT 15, termCountT 1; what SEQ 867 re-pinned); in ruleOpOf no row moves. Row
 fourSmallT, two pop rows; pop 4810 green, the same 59 red. H7: with trunk's kantGrammar and binary the three bodies
 build and say nothing. Seen on the way, context only: `if argument;` in a new-road action called with 0 is true (the
 argument is a holder), on trunk too.
+
+## 13. `++` in a print (D5), and a field flagged isList with no list (A2) (2026-12-30, SEQ 956, assigned by Clod)
+
+Branch `plusplus-print`; Clay's GO 1 of 2026-12-30 09:29 and 09:47; Tony's ruling of 09:26 and his two picks of 09:46.
+New road only: `incant/grammar` and the old jit are untouched.
+
+**D5, the ruling (Tony, 2026-12-30 09:26):** ambiguity from shortcuts is gated by the comma. `++ qa` bumps qa, space or
+not; `,++ qa`, the comma glued to the signs, is shortcuts and indents. `--` the same; cerr, cout and string too.
+
+**The seat is the grammar, as SEQ 462 had it.** SHORTCUt's term names a second rule, `SHORTCUTs=[-+~`$_:,]+`, which
+carries a C++ match test as its ruleMethod. A run the test fails is no shortcut, so PRINTXp goes on to EXPRESSIOn and the
+whole item is read there: the prefix binds as it does anywhere else (`++x + 1` is the bump, then the sum; `++x.y` bumps
+y). Section 12's two obstacles (a rule reference that does not hold its place; `!` on a term) do not arise: nothing looks
+ahead, the run itself is tested.
+
+**The test is `shortcutBumpTest`, `++` and `--` only (Tony's pick (b)).** Built first with the old road's own test
+(`shortcutTest`: any run of two that is an operator), which needs no new C++. The count first, as ordered: no shipped
+print line, on either road, has `++`, `--`, `$$`, `:+` or `:-` as a run of its own (read over every kant file, quoted
+text taken out; unitTests' xpTest is the one shipped line with `, ++result`, an old-road body). But two standing rows
+moved that pin a ruling: prefixOpT PX-44 and PX-45, `:- qv` and `:+ qv` as a print item, shortcuts on the new road by
+Tony's SEQ 599 A3 (2026-11-10), refused by name with the whole test. So the refusal is kept to `++` and `--`: seven
+lines in ruleActions.rtn beside shortcutTest, which the old road keeps. `:+`, `:-` and `$$` read as they did.
+
+**Rows:** `incant/pop/printBumpT`, 15 pop rows, each case on the new road and again after `jitter;`: the item, the names
+after it, and the indent. Re-pinned by one sentence (Tony, 2026-12-30: ++ alone bumps, ,++ glued indents): shortcutOpT
+SC-15 and SC-16 (2 and 2 to 3 and 1), and prefixOpT PX-52 and PX-56, which pin the same two statements a second time
+(new road print item 3 and 3 to 2 and 4). warmupT WU-3's expected count is read off kantGrammar's text, one for each
+`ruleMethod=`; it no longer counts a ruleMethod that is a C++ test. H7: the sealed binary of seal 675 with trunk's
+kantGrammar reads 2 2 2, "9 3", 4, 7 and 92, and the indent climbs two at each `++`.
+
+**Pinned as read, not ruled: `print ++x ++y:;` prints 6 only** and leaves x 4 and y 6. After an operand, a `++` with
+another operand after it is built as an operator between the two (the rule of 2026-11-12: "an operand next keeps the old
+reading"), and the left value is lost with no word. `x ++ y` reads the same way and did before today. The old road
+prints 5 and leaves 5 5. `docs/silentOnes.md`, 8.
+
+**A2, the cause.** kantGrammar's builder attaches every operand of a statement to the instruct it is building with `+%`.
+`+%` is opAddAttribute, and its list arm walks an argument flagged isList and attaches each item in its place (the old
+road's list of operands side by side is such a field, made in C++). A field whose define writes `isList` carries the
+same flag. With no list the walk printed "nextGroup: ERROR ... does not contain a list" when the body was BUILT and
+attached nothing, so the operand was gone from its statement: `x.listLengtH` had no left side and read lastREF's (the
+20 of section 8, 11 in my probe: an honest number, of another field), and `x +% y` had no target ("an operand that is
+nothing"; the action ended there).
+
+**The cure, one line (Tony's pick):** opAddAttribute's list arm asks for a list as well as the flag (Instruct.rtn,
+flaggedNoList). A flagged field with no list attaches as the field it is. It is shared C++; no old-road row moved.
+Rows: `incant/pop/listFlagT`, 7 pop rows, new road and after `jitter;`: listLengtH 0; a loop over it runs no times;
+`+%` attaches to it (1, then 2); as the operand of `+%` it is attached itself; no nextGroup line, nothing refused. H7:
+on the sealed binary the flagged listLengtH reads 11, nine nextGroup lines print and the first `+%` refuses, exit 4.
+
+**Not cured, filed (`incant/fixits/isListHeldSpreadAtBuild`, Clay's order):** a flagged field that HOLDS a list is still
+replaced by its items in any new-road statement built after that: listLengtH reads a name, a loop over it runs no
+times, `clear(x)` clears the items and leaves the list. Only a define that writes isList by hand makes one: two fixtures
+(replaceFlagT, flagNearT), no shipped line. The seat to look at is the builder's `+%`.
+
+**Switch on, in scratch** (two trees, `oneRoad=1` in a copy of `incant/setup`; trunk with seal 674's binary, the branch
+with its own): pop 255 red before, 247 now; no row red on the branch only. The eight: baselineTests' two (xpTest's
+`, ++result, ++result` reads 4 5 again: D5), flagNearT's one and replaceFlagT's five (A2).

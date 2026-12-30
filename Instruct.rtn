@@ -133,7 +133,8 @@ GroupRules  ruler = groupRules;
     if !argument    return refuse(target,"Operator +% -- an operand that is nothing");
     if !target      return refuse(argument,"Operator +% -- a target that is nothing");
     // listHolderUnwraps a list entry that is a holder attaches its CONTENT, one level -- a dated exception to the star law (Tony, 2026-10-22, SEQ 399); the list arm only
-    if argument.isLIST
+    // flaggedNoList a field flagged isList that holds no list attaches as the field it is: the new road's builder attaches every operand with +%, and walking nothing dropped the operand from its statement (A2, 2026-12-30)
+    if argument.isLIST && argument.groupList
         while grup = argument.next(grup)
             if grup.isGROUP && grup.group   target +% grup.group;
             else                            target +% grup;

@@ -70,5 +70,15 @@ straight before a word that starts with E: put another attribute between them.
 a value and reads true, on the new road's truth too (truthT row 7b pins it as read). `return;` with nothing is the
 spelling that hands back nothing.
 
+**8. A second `++` in one print item takes the value before it.** SEEN 2026-12-30, not ruled, not cured. New road.
+
+    print ++x ++y:;         prints y only (6); x is bumped too (4), and its value is not printed
+    print x ++ y:;          the same: y is bumped and printed, x is not printed
+    print ++x, ++y:;        fine: 4 6
+
+After a name, a `++` or `--` that has another name after it is built as an operator BETWEEN the two, and the left value is
+lost with no word. The old road is no better here (`++x ++y` prints 5 and leaves 5 5). Put a comma and a space between the
+two items. `incant/pop/printBumpT` pins it as read (twoBumps).
+
 **When an answer looks odd, ask these three.** Did the line end with a sign? Is this number a real value, or a field's own
 name or the length of a word? Was the thing I set read before I set it?
