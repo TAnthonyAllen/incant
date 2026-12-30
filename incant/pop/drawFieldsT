@@ -25,7 +25,7 @@ incant/utilities loads. SEQ 629, 2026-11-12; virtual since SEQ 630 and SEQ 631, 
 
 DF-1  FORMs holds the 35 drawing fields, the 28 form attributes, the 7 unparked drawing entries (PoinT, ArC and the five
       perforation templates; CurvE the rule is a second mention of CurvE the field) and the three defined here (73).
-      DATED: the form attributes are 36 since SEQ 958 (2026-12-30), so FORMs holds 81; formsPop.sh's DF-1 row has each re-pin.
+      DATED: the form attributes are 36 since SEQ 958 (2026-12-30), so FORMs holds 81, and 41 since SEQ 959 (the same day), so 86; formsPop.sh's DF-1 row has each re-pin.
       (utilities loads Topics/forms; including it here as well would define every field twice.)
 DF-2  LinE carries its Core Graphics function and signature, once; X is there.
 DF-3  every field in FORMs that forms write is virtual, so each write is the writing field's own copy: width 100 and

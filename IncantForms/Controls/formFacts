@@ -41,6 +41,11 @@ define
     literal group="text" values="bare" inherits="no" status="built" does="draws the field's text as written: nothing is looked up, a line ends only where the text's does, and one wider than the frame is cut and warned";
     receives group="layout" values="a field of the form (receives:=aField)" inherits="no" status="built" does="on a form a manuscript's pour line names: the text after that line goes into this field";
     continues group="layout" values="a text field (continues:=another)" inherits="no" status="built" does="with receives: a copy of that field follows the form on the sheet and takes the text that does not fit";
+    shape group="box" values="a held template (shape:=drawArrow)" inherits="no" status="built" does="draws the template's path in the field's box, after its fill and image and under its border";
+    formats group="text" values="a held list (formats:=listFormats)" inherits="yes" status="built" does="on a poured row: a cell whose value is a zero draws its column's zero text (zero= on the list's entry of that name)";
+    looks group="layout" values="a held list of looks (looks:=aList)" inherits="no" status="built" does="on a form: the looks a request may ask for by name (look=dark); the first is the default";
+    editable group="action" values="bare" inherits="no" status="built" does="a click on the field in a window opens the editor on its text; what is typed is written into the form's definition";
+    onEdit group="action" values="a held action (onEdit:=name)" inherits="no" status="built" does="the action fired once when an edit of the field ends and writes; never at a click";
     onClick group="action" values="a held action (onClick:=name)" inherits="no" status="mock click only" does="the action a click on the field fires";
     viewer group="show" values="1 or 0, in pROPERTIEs (viewer = 0;)" inherits="no" status="built" does="show opens the PDF it wrote to IncantForms/PDF/output.pdf in the system's default viewer, in the background; never another path; the shell's INCANT_NOVIEW turns it off too";
     ;
