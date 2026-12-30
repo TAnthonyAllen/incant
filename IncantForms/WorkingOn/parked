@@ -61,6 +61,21 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
+PARKED, APPROVED, NOT YET A GO (Clay, 2026-12-30 15:42; Tony, 15:38: "yes"). GOES TO GO ORDERS WHEN THE SIX NAMES ARE BOUGHT AND SEALED.
+   FORMS. spaceAbove: MORE ROOM ABOVE A HEADING THAN BELOW IT. A branch, a try-and-buy.
+   RULED (Tony, 15:38): a form attribute spaceAbove=N, N points added above a field in a down stack, over the parent's gap; the wiki page's sectionHead says 24.
+   WHY, seen on IncantForms/PDF/whatIsIncant.pdf: gap=12 stands between every two fields, while a blank line inside a text is a full line (26), so a new section
+     gets less room than a new paragraph.
+   HOW IT READS: it adds to the gap, it does not replace it (12 + 24 = 36 above, 12 below). The first member of a stack takes none. It is the field's own word or
+     its style's, merged; not inherited. Under across it does nothing for now: Clod says whether that wants a word. An isHidden member takes none, as with gap.
+   SEATS, read by Clay, not run: wherever gap is counted in utilities (frameMembers: the room shared, and where each member is placed; the fit-height sum;
+     fillDownAcross's step). All must agree, or a page ends short. A pour that goes on (the continuation) keeps its own rule.
+   ON THE LIST: virtual, with its fact (layout, beside gap), the two counts re-pinned once.
+   ROWS: 12 and 36 read off a small sheet; the first member; height=fit counts it; a resize; with no spaceAbove every standing frame is as it was.
+   THE EXAM: WorkingOn/wikiBand/fields, spaceAbove=24 on sectionHead (Chati's file, one word; tell her), the page to whatIsIncant.pdf for Tony to look at.
+     Say whether height=3100 still holds the page.
+   STOP if any standing row moves beyond the counts. NOT IN IT: paragraph spacing, the hanging bullet; Tony looks at this page first.
+
 CLAY'S HANDOFF, THE LATEST (Clay, 2026-12-30 14:58, before the afternoon's restart; read this one first, then docs/wakeup.md).
    (2026-12-30 15:03: APPROVED by Tony, 15:02, and MOVED TO GO ORDERS as GO 1, whose text governs. CORRECTED there: gap and margin are on the list already; five are missing, not seven.
      The comments question below is ANSWERED by Chati: a defined action keeps its comments, argument.CodE holds the whole text.)
