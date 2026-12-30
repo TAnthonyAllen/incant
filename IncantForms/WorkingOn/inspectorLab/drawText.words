@@ -1,0 +1,168 @@
+drawText
+    resolveLook
+        selectSource
+            textReq.field := argument;
+            dtG = argument.isGrouP;
+            if dtG == 1;    textReq.source := *argument;
+            else            textReq.source := argument;
+            // sourceHeld the same choice kept in a local, for the pre-pass below: a slot of textReq cannot be starred through a dot
+            if dtG == 1;    dtSrc := *argument;
+            else            dtSrc := argument;
+            // describeShown a field with a describe attribute shows that attribute's text (SEQ 608 R2)
+            dtSelf := argument;
+            if *dtSelf["describe"];     textReq.source := *dtSelf["describe"];
+            if *dtSelf["describe"];     dtSrc := *dtSelf["describe"];
+            // imageText an image field's text is its description, never drawn over the image (SEQ 608 R2)
+            dtDraw = 1;
+            if *dtSelf["image"];        dtDraw = 0;
+        resetLook
+            textReq.font = 0;
+            textReq.color = 0;
+            textReq.align = 0;
+            textReq.valign = 0;
+            textReq.italic = 0;
+            textReq.bold = 0;
+            textReq.lineHeight = 0;
+            dtLineH = 0;
+            dtItalic = 0;
+            dtBold = 0;
+            dtFont = 0;
+            dtColor = 0;
+            dtAlign = 0;
+            dtValign = 0;
+        walkParents
+            dtCur := argument;
+            dtHops = 0;
+            while dtHops < 32;
+                findFont
+                    if dtFont == 0;
+                        if *dtCur["font"];
+                            textReq.font := *dtCur["font"];
+                            dtFont = 1;
+                findColor
+                    if dtColor == 0;
+                        if *dtCur["color"];
+                            textReq.color := *dtCur["color"];
+                            dtColor = 1;
+                findAlign
+                    if dtAlign == 0;
+                        if *dtCur["align"];
+                            textReq.align := *dtCur["align"];
+                            dtAlign = 1;
+                findValign
+                    if dtValign == 0;
+                        if *dtCur["valign"];
+                            textReq.valign := *dtCur["valign"];
+                            dtValign = 1;
+                findItalic
+                    // italicInherits a text property (SEQ 624): the nearest field naming italic decides
+                    if dtItalic == 0;
+                        if *dtCur["italic"];
+                            textReq.italic := *dtCur["italic"];
+                            dtItalic = 1;
+                findBold
+                    // boldInherits a style word as italic is (Tony, 2026-12-29): the nearest field naming bold decides
+                    if dtBold == 0;
+                        if *dtCur["bold"];
+                            textReq.bold := *dtCur["bold"];
+                            dtBold = 1;
+                findLineHeight
+                    // lineHeightInherits baseline to baseline in points (pour lines stroke 1, 2026-12-26); a style's arrives merged, and the nearest field naming it decides
+                    if dtLineH == 0;
+                        if *dtCur["lineHeight"];
+                            textReq.lineHeight := *dtCur["lineHeight"];
+                            dtLineH = 1;
+                checkStop
+                    dtTop = *dtCur.isPointeR;
+                    if dtTop == 1;      dtHops = 32;
+                    if dtFont == 1;
+                        if dtColor == 1;
+                            if dtAlign == 1;
+                                if dtValign == 1;
+                                    if dtItalic == 1;
+                                        if dtBold == 1;
+                                            if dtLineH == 1;    dtHops = 32;
+                climbUp
+                    // climbUp the walk goes on to the enclosing field (style is scoped to the subtree, 2026-11-03)
+                    dtCur := *dtCur.parenT;
+                    dtHops += 1;
+    clearSpans
+        // prePass kant's typesetRuns builds the span list from a source that holds its own string; the floor refuses every other source by name, as it did (typesetting T1, 2026-11-12)
+        textReq.spans = 0;
+        textReq.runs = 0;
+    drawIfText
+        if dtDraw == 1;
+            prepareText
+                checkSource
+                    tsWho := argument;
+                    dtHas = *dtSrc.datA;
+                    dtHeld = *dtSrc.isGrouP;
+                    dtTopText = *dtSrc.isPointeR;
+                    if dtHeld == 1;     dtHas = 0;
+                    if dtTopText == 1;  dtHas = 0;
+                checkLiteral
+                    // literalUnread literal on the field: typesetRuns is skipped and the floor draws the text as written, cut at line ends only (pour lines stroke 2; Tony, 2026-12-26 16:34). The field's own word, or its style's, merged; it is not climbed for
+                    textReq.literal = 0;
+                    if *dtSelf["literal"];
+                        textReq.literal = 1;
+                        dtHas = 0;
+                checkContinuation
+                    // goesOnHere (the alongside pour; Tony, 2026-12-29 10:03) a field layout linked to the one before it (pouredFrom) takes that field's kept spans and starts where it stopped; nothing is parsed for it. A literal field is not linked
+                    textReq.fromPara = 0;
+                    textReq.fromAt = 0;
+                    textReq.hushed = 0;
+                    textReq.remains = 0;
+                    textReq.stopPara = 0;
+                    textReq.stopAt = 0;
+                    dtTail = 0;
+                    if *dtSelf["pouredFrom"];   dtTail = 1;
+                    if textReq.literal == 1;    dtTail = 0;
+                    dtHead = 0;
+                    if *dtSelf["pourHead"];     dtHead = 1;
+                    if textReq.literal == 1;    dtHead = 0;
+                    if dtHas == 0;              dtHead = 0;
+                reuseSpans
+                    if dtTail == 1;
+                        dtFromA := *dtSelf["pouredFrom"];
+                        dtHd := **dtFromA;
+                        dtFp = *dtHd["pourPara"];
+                        dtFa = *dtHd["pourAt"];
+                        dtFr = *dtHd["pourRuns"];
+                        textReq.spans := *dtHd["pourSpans"];
+                        textReq.runs = dtFr;
+                        textReq.fromPara = dtFp;
+                        textReq.fromAt = dtFa;
+                makeSpans
+                    if dtTail == 0;
+                        if dtHas != 0;
+                            typesetRuns(*dtSrc);
+                            textReq.spans := tsOut;
+                            textReq.runs = tsRunCount;
+            callFloor
+                // headIsHushed a field whose text goes on elsewhere is not warned for what does not fit it
+                if dtHead == 1;     textReq.hushed = 1;
+                textReq.measure = measureAt;
+                textReq.high = measureHigh;
+                drawSpans(textReq);
+            keepStop
+                // headKeeps what the next field needs is kept on this one, by a measure and by a draw alike: its own copy of the spans (tsOut is cleared by the next text drawn), the runs, where it stopped, and whether anything is left
+                if dtHead == 1;
+                    dtKeep := copyDeep(tsOut);
+                    dtKs := new("pourSpans");
+                    *dtKs := *dtKeep;
+                    *dtSelf :% *dtKs;
+                    dtKr := new("pourRuns");
+                    *dtKr = tsRunCount;
+                    *dtSelf :% *dtKr;
+                    dtKn = textReq.stopPara;
+                    dtKp := new("pourPara");
+                    *dtKp = dtKn;
+                    *dtSelf :% *dtKp;
+                    dtKn = textReq.stopAt;
+                    dtKa := new("pourAt");
+                    *dtKa = dtKn;
+                    *dtSelf :% *dtKa;
+                    dtKn = textReq.remains;
+                    dtKm := new("pourMore");
+                    *dtKm = dtKn;
+                    *dtSelf :% *dtKm;

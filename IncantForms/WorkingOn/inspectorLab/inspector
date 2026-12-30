@@ -1,0 +1,281 @@
+include(utilities);
+include(styles);
+include("IncantForms/WorkingOn/inspectorLab/words");
+search FORMs Utilities cOLOr fONTs sTYLEs;
+register(Lab);
+define
+    expanded;
+    rootField;
+    labTrace = 0;
+    selfSnapshot;
+    trail="r";
+    depth=0;
+    rowNo=0;
+    firstRow=0;
+    rowCount=16;
+    rowText;
+    rowKind=0;
+    isOpen=0;
+    asAttribute=0;
+    showBranch=0;
+    displayRow newRoad code={
+        isOpen = 0;
+        if expanded[trail];    isOpen = 1;
+        rowNo += 1;
+        visible = rowNo - firstRow;
+        if visible < 1; return;
+        if visible > rowCount; return;
+        slotName = string $"slot", visible$;
+        slot := inspectorLab[slotName];
+        padText = "  ";
+        n = 0;
+        while n < depth;
+            padText = string $padText, "   "$;
+            n += 1;
+        if showBranch == 1;
+            if isOpen == 1; rowText = string $rowText, " ▾"$;
+            else            rowText = string $rowText, " ▸"$;
+        if asAttribute == 1; *slot :% copyOf(attrPaint.color);
+        else                 *slot :% copyOf(wordPaint.color);
+        *slot = string $padText, rowText$;
+        rowKey = string $trail$;
+        *slot :% copyOf(rowKey);
+        kind = rowKind;
+        *slot :% copyOf(kind);
+        if labTrace == 1;         print "ROW", slotName, trail, *slot:;
+        };
+    inspectNode newRoad code={
+        savedTrail = trail;
+        savedDepth = depth;
+        attrN = 0;
+        memberN = 0;
+        for attributes entry in argument;
+            attrN += 1;
+        for members entry in argument;
+            memberN += 1;
+        rowText = string $argument.taG$;
+        valueKind = argument.datA;
+        if valueKind == 13; rowText = string $rowText, " = ", argument$;
+        if valueKind == 5; rowText = string $rowText, " = ", argument$;
+        if valueKind == 9; rowText = string $rowText, " = ", argument$;
+        isLink = argument.isGrouP;
+        if isLink == 1; rowText = string $rowText, " → ", *argument.taG$;
+        rowKind = attrN + memberN;
+        if isLink == 1; rowKind = 1;
+        if depth >= 20; rowKind = 0;
+        if argument["labCodeLine"];
+            rowText = string $argument$;
+            rowKind = 0;
+        showBranch = 0;
+        if rowKind > 0;
+            if isLink == 0; showBranch = 1;
+        displayRow();
+        if rowKind == 0; return;
+        if isOpen == 0; return;
+        depth = savedDepth + 1;
+        if isLink == 1;
+            trail = string $savedTrail, "r"$;
+            asAttribute = 0;
+            inspectNode(*argument);
+            depth = savedDepth;
+            trail = savedTrail;
+            return;
+        idx = 0;
+        for attributes entry in argument;
+            idx += 1;
+            trail = string $savedTrail, "a", idx$;
+            depth = savedDepth + 1;
+            asAttribute = 1;
+            inspectNode(*entry);
+        idx = 0;
+        for members entry in argument;
+            idx += 1;
+            trail = string $savedTrail, "m", idx$;
+            depth = savedDepth + 1;
+            asAttribute = 0;
+            inspectNode(*entry);
+        depth = savedDepth;
+        trail = savedTrail;
+        };
+    paintTree newRoad code={
+        z = 1;
+        while z <= rowCount;
+            slotName = string $"slot", z$;
+            slot := inspectorLab[slotName];
+            *slot = " ";
+            kind = 0;
+            *slot :% copyOf(kind);
+            z += 1;
+        rowNo = 0;
+        trail = "r";
+        depth = 0;
+        asAttribute = 0;
+        inspectNode(*rootField);
+        lo = firstRow + 1;
+        hi = firstRow + rowCount;
+        if hi > rowNo; hi = rowNo;
+        inspectorLab.labNav.counter = string $lo, " – ", hi, " of ", rowNo$;
+        };
+    inspect newRoad code={
+        rootField := argument;
+        firstRow = 0;
+        clear(expanded);
+        expanded +% new("r");
+        paintTree();
+        };
+    labReq form;
+    refreshLab newRoad code={
+        labReq.form := inspectorLab;
+        windowLay(labReq);
+        };
+    previousRows newRoad code={
+        if firstRow == 0; return;
+        firstRow -= rowCount;
+        paintTree();
+        refreshLab();
+        };
+    nextRows newRoad code={
+        nextAt = firstRow + rowCount;
+        if nextAt >= rowNo; return;
+        firstRow = nextAt;
+        paintTree();
+        refreshLab();
+        };
+    openWords newRoad code={
+        inspect(Specimen["drawText"]);
+        refreshLab();
+        };
+    openAction newRoad code={
+        inspect(Utilities["drawText"]);
+        refreshLab();
+        };
+    openSelf newRoad code={
+        inspect(*selfSnapshot);
+        refreshLab();
+        };
+    foldRow newRoad code={
+        k = argument.kind;
+        key = string $argument.rowKey$;
+        if labTrace == 1;         print "FOLD", key, k:;
+        if k == 0; return;
+        wasOpen = 0;
+        if expanded[key]; wasOpen = 1;
+        if wasOpen == 1; expanded -% expanded[key];
+        else             expanded +% new(key);
+        paintTree();
+        labReq.form := inspectorLab;
+        windowLay(labReq);
+        };
+    ;
+search Lab;
+register(cOLOr);
+define
+    amberInk=#a34015;
+    deepInk=#163c3c;
+    softInk=#ecf5f1;
+    linen=#f6f7f4;
+    ;
+register(fONTs);
+define
+    labMono family="Menlo" size=13;
+    labLabel family="Helvetica" size=14 bold;
+    ;
+register(FORMs);
+define
+    attrPaint color:=amberInk;
+    wordPaint color:=deepInk;
+    inspectorLab window closable title="kant Inspector" down x=70 y=60 width=820 height=604 fill:=white path="IncantForms/PDF/Chati.pdf"
+        labTitle="kant   /   Inspector" height=50 text font:=titleFont fill:=deepInk color:=white align=center valign=center;
+        labSources across height=38
+            wordsView="drawText   ·   words" text onClick:=openWords align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+            actionView="drawText   ·   live action" text onClick:=openAction align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+            selfView="Inspector itself" text onClick:=openSelf align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+        slot1 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot2 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot3 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot4 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot5 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot6 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot7 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot8 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot9 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot10 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot11 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot12 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot13 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot14 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        slot15 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
+        slot16 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
+        labNav height=36 across
+            backRows="‹   Previous" text align=center valign=center onClick:=previousRows font:=labLabel fill:=softInk color:=deepInk;
+            counter text align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+            forwardRows="Next   ›" text align=center valign=center onClick:=nextRows font:=labLabel fill:=softInk color:=deepInk;
+    ;
+search Lab FORMs Utilities cOLOr fONTs sTYLEs;
+selfSnapshot := copyDeep(inspectorLab);
+bail();
+
+CHATI AND HAPS — WHAT WE ARE TRYING IN INSPECTOR LAB
+
+Clay, can we give a reader a short account of an action and let the reader decide
+how much of the implementation to see? And can we use that same account to put
+the action back together?
+
+From Groups, run
+
+    incant IncantForms/WorkingOn/inspectorLab/demo
+
+Open resolveLook, then walkParents, then findFont. You are now inside the loop
+that looks up the enclosing fields for a font. Next takes you to the rest of the
+code. Fold resolveLook and you are back at the big picture.
+
+TWO drawTexts
+
+The first button shows Specimen["drawText"]. We took the body of drawText from
+utilities and gave its parts names. In drawText.words a word on a line of its
+own introduces an indented body. The body can hold more words, ordinary kant
+statements, or both. We kept the while and if lines where the reader can see
+what repeats and what is conditional. That is why the tree differs a little
+from our original four-word sketch at theBar.
+
+The second button shows Utilities["drawText"], the field kant actually runs.
+Try following this. The live field does not acquire findFont as a member just
+because we gave four of its lines that name.
+
+For this trial importWords.py turns drawText.words into the kant definitions
+in words. That step is already done. The sourceLine attributes are ours.
+A code line is a field whose value is the line to display. Inspector suppresses
+its housekeeping name. We reassemble from drawText.words, since words has
+already split long lines for display and changed comment marks.
+
+ONE INSPECTOR
+
+inspect takes a field. inspectNode visits its attributes first, then its members.
+One click opens both lists. Colour tells them apart. The path to an occurrence
+holds its place in the expansion list, so opening a reference here need not open
+it elsewhere. We follow references on demand and stop at depth 20. paintTree
+fills a page of 16 rows. The third button inspects a snapshot taken before we
+filled those rows. Inspecting the changing rows themselves made Inspector
+report what it had just written about itself. The snake was quick off the mark.
+
+WHAT WE LEARNED BY PUTTING IT BACK TOGETHER
+
+In a separate scratch trial we removed the word headings and their indentation
+and recovered the original drawText body exactly. We then kept the headings as
+kant comments. italicT, boldT, alongsideT and typesetT gave identical traces
+and identical rendered pages to the original.
+
+Making just findFont a separate action exposed a dependency. It needs the field
+we are examining, and the enclosing loop needs to know when to quit looking
+for a font. Pass the field but ignore the answer and a parent's Palatino 14
+can replace the heading's Palatino 24. This call restored agreement in all four
+fixtures, with findFont writing textReq.font and returning 1 on a hit, 0 otherwise.
+
+    if dtFont == 0;
+        dtFont = findFont(*dtCur);
+
+That is the question we would like to keep open. Can a word give a piece of
+code a name and a place in the tree while sharing the enclosing action's locals?
+A reader may want to open a word without the programmer having to open a new
+scope. Inspector lets us try the reading part today. It neither edits nor runs
+the word list. The original Windows/inspector and utilities are untouched.

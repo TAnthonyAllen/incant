@@ -7,6 +7,17 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-30 morning, seals 676 (stroke, bought: plusplus-print), 677 (stroke, bought: oldroad-fixtures) and 678 (SHUTDOWN). SEQ 956, 957 (assigned by Clod). STEP 5 GOING ON.
+    676, D5: in a print, cerr, cout or string item, ++ or -- standing as a run of its own bumps the name after it, space or not; ,++ glued to the comma is shortcuts (Tony, 09:26:
+        ambiguity from shortcuts is gated by the comma). Seat: kantGrammar's SHORTCUt names the rule SHORTCUTs, whose match test is shortcutBumpTest (C++, ++ and -- only; :+ :- $$ stay
+        shortcuts, SEQ 599 A3). Fixture printBumpT. Re-pinned by that sentence: shortcutOpT SC-15, SC-16; prefixOpT PX-52, PX-56. Pinned as read, not ruled: print ++x ++y prints y only (silentOnes 8).
+    676, A2: opAddAttribute's list arm asks for a list as well as the flag; a field flagged isList with no list attaches as itself. Fixture listFlagT.
+        NOT CURED, filed: incant/fixits/isListHeldSpreadAtBuild (a flagged field that HOLDS a list is replaced by its items in a new-road statement built after that; the builder's +% is the seat).
+    677: 24 fixtures' old-road bodies carry the mark oldRoad, nothing respelled; they go at step 8 (emptyStaysT ES-5 at 7b). pop.sh marks the old-road copy for callTruthT, ruleResultT, ifElseShapeT.
+        New rows, new road: holderMissT (D2, D3, clear(h)). ruleExprT RE-6 is re-pinned at the flip, not marked. Seen, not looked into: a RULE's body given oldRoad refuses.
+    WHAT IS LEFT WITH THE SWITCH ON (scratch; docs/oneRoadRecon.md section 14): pop 151 rows beyond the bank, formsPop 20, the ladder 2. Step 6 (pushed text to StatemenT()) 83 and 14;
+        bodies that refuse, 45 rows in 14 fixtures; the format written after its item 6; traitFlagsT 4; D3's pins 2; warmupT 3; ruleExprT 1; about the switch itself 7 (step 8).
+    NEXT, not ordered: the 14 refusing fixtures, each body read, then oldRoad or a respell; the small ones; then step 6, a read-only look first.
 2026-12-29 morning, seals 670 (stroke, bought: return-argument), 671 (stroke, bought: four-small) and 672 (SHUTDOWN). SEQ 952, 953 (assigned by Clod). STEP 5, STROKE 3, GOING ON.
     670, A3: on the new road `return argument;` hands back the caller's field (opReturnValue follows the binding one step, whatever it holds). A holder comes back as the holder (D2).
         What any call hands back is runAction's copy on both roads: name, value, the caller's own parts; `echo(x) is x` says no. Fixture returnArgT.
