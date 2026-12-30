@@ -49,7 +49,7 @@ define
     strokeColor virtual; font virtual; color virtual; align virtual; valign virtual; italic virtual; rounded virtual;
     shadow virtual; opacity virtual; style virtual; text virtual; image virtual; fit virtual; onClick virtual; pour virtual; margin virtual; gap virtual;
     bold virtual; lineHeight virtual; literal virtual; receives virtual; continues virtual;
-    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual; describe virtual;
+    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual; describe virtual; spaceAbove virtual;
     PoinT isRule toX=NumbeR toY=NumbeR;
     ArC isRule from=PoinT to=PoinT RadiuS=NumbeR;
     CurvE isRule target=PoinT control1=PoinT control2=PoinT;

@@ -114,6 +114,11 @@ define
             target = *grup[tARGET];
             if target.isPercenT;    target = argument[tARGET] * target / 100;
             if target.datA != 0;    pValue -= target;
+            fdSIs = 0;
+            fdSF := *grup;
+            fdSL = *fdSF.listLengtH;
+            if fdSL > 0;
+                if *fdSF["spaceAbove"];  fdSIs = *fdSF["spaceAbove"];
         // bareHasNoCount a bare down or across holds no number: its value reads as its own name, and comparing that with 0 printed a warning for every such field at every layout (tester's 16 lines a run; SEQ 745). The count is compared only when the direction holds one, and "*" only when it does not
         fdDirAt := argument[dIRECTion];
         fdDirKind = *fdDirAt.datA;
@@ -132,6 +137,8 @@ define
             fdStep = target;
             if dIRECTion == "down";
                 if argument["gap"];     fdStep = target + argument["gap"];
+                // spaceAboveInTheStep a repeated member that names spaceAbove costs it at every step after the first, as it costs the gap
+                fdStep = fdStep + fdSIs;
             valueCount = pValue / fdStep;
             if valueCount * fdStep > pValue;    --valueCount;
         // repeatInPlace the repeats are instances added to the field itself, so every member keeps the field as its parent and each copy owns its children (SEQ 653). A bare down or across adds nothing. The old way rebuilt the list in a scratch field from shallow copies: a member's children climbed to the scratch field, and the copies shared one set of children, all laid out where the last one fell.
@@ -831,6 +838,14 @@ define
             faHid = *grup.isHiddeN;
             if faHid == 0;
                 fhN += 1;
+                // spaceAboveCounts the member's own word or its style's (merged), read where it is used in each of the four seats: an action of its own would be one more body compiled at every show. Every shown member after the first adds its spaceAbove to what the stack needs (Tony, 2026-12-30)
+                if fhN > 1;
+                    fa2Is = 0;
+                    fa2F := *grup;
+                    fa2L = *fa2F.listLengtH;
+                    if fa2L > 0;
+                        if *fa2F["spaceAbove"];  fa2Is = *fa2F["spaceAbove"];
+                    fhSum = fhSum + fa2Is;
                 faHas = 0;
                 faL = *grup.listLengtH;
                 if faL > 0;
@@ -1059,6 +1074,8 @@ define
         fmGap = 0;
         if argument["gap"];     fmGap = argument["gap"];
         fmGapN = 0;
+        fmShown = 0;
+        fmPlaced = 0;
         // footOfTheRoom where the members' room ends, for overflowSaid below
         fmEnd = pY + pHeight;
         fmOver = 0;
@@ -1111,6 +1128,17 @@ define
                     if across.datA == 0;
                         if fmGapN > 0;      headRoom -= fmGap;
                         fmGapN += 1;
+                // spaceAboveTakesRoom spaceAbove=N on a member of a down stack: N more points above it, over the gap; the first member shown takes none, nor does one under across or an overlay (Tony, 2026-12-30 15:38)
+                fmSIs = 0;
+                fmSF := *grup;
+                fmSL = *fmSF.listLengtH;
+                if fmSL > 0;
+                    if *fmSF["spaceAbove"];  fmSIs = *fmSF["spaceAbove"];
+                if across.datA != 0;    fmSIs = 0;
+                if laysOver == 1;       fmSIs = 0;
+                if fmShown == 0;        fmSIs = 0;
+                headRoom -= fmSIs;
+                fmShown += 1;
                 // textSaysHowTall a member typeset made (it carries pourLine), a text field with no height written, takes the height its text needs at the width just settled (pour lines stroke 3a; Tony, 2026-12-26 16:18: the form says how wide, the text says how tall). A written height is honoured, and no other field is measured
                 fmPs := *grup;
                 fmPoured = 0;
@@ -1164,6 +1192,17 @@ define
             fmHid = *grup.isHiddeN;
             if fmHid == 0;
                 =:grup width height x y;
+                // spaceAbovePlaced the same points the sizing loop took, put above the member
+                fmPIs = 0;
+                fmPF := *grup;
+                fmPL = *fmPF.listLengtH;
+                if fmPL > 0;
+                    if *fmPF["spaceAbove"];  fmPIs = *fmPF["spaceAbove"];
+                if across.datA != 0;    fmPIs = 0;
+                if laysOver == 1;       fmPIs = 0;
+                if fmPlaced == 0;       fmPIs = 0;
+                pY += fmPIs;
+                fmPlaced += 1;
                 placeY = pY;
                 placeX = pX;
                 if laysOver == 1;

@@ -1248,7 +1248,8 @@ _ofeq "drawFieldsT exit / sentinel" "$_dfx $(grep -c '^DRAWFIELDS SENTINEL' "$T/
 #  RE-PINNED SEQ 958: bold, lineHeight, literal, receives and continues joined the form attributes and the facts (the attribute list catches up; Clay's GO 1 of 2026-12-30, SEQ 958), 31 -> 36, so 81.
 #  RE-PINNED SEQ 959: shape, formats, editable, onEdit and looks joined the form attributes and the facts (six more names, stroke ONE; Tony's ruling of 2026-12-30 15:28, Clay's GO 1 of 15:41, SEQ 959), 36 -> 41, so 86.
 #  RE-PINNED SEQ 959, stroke TWO: describe joined them (each form's describe= is now its own, not utilities' one describe field), 41 -> 42, so 87.
-_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 42 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "87"
+#  RE-PINNED SEQ 960: spaceAbove joined the form attributes and the facts (Tony's ruling of 2026-12-30 15:38, Clay's GO 1 of 16:18, SEQ 960), 42 -> 43, so 88.
+_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 43 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "88"
 _ofeq "drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined" "$(grep -c '^	LinE function=CGContextAddLineToPoint signature=v:pdY;' "$T/df.o") $(grep -c '^	X;' "$T/df.o")" "1 1"
 #  DF-3 / DF-4 (Tony, 2026-11-12, rulings 1 and then 3 of the next dispatch): every FORMs field a form writes is virtual, the drawing fields included, so each
 #  write is the writing field's own copy and the registry's definition keeps no value. The control is dfShared, defined in the fixture and NOT virtual: the same
@@ -2715,6 +2716,25 @@ _ofeq "boldT BD-1 the box-attribute warning's words take bold in" "$(grep -c '^d
 _ofeq "boldT BD-2..8 where the same sentence stops in the side field: plain 59 / the whole of it in a bold run 52 / plain words in a field that says bold 52 / a bold=off run in that field 59 / a bold run over the break 52 / the same run by a style holding a bold font 52 / a bold italic run 52 / an italic run 65. Bold is wider and moves the break, the same from a run and from the field; off puts it back" "$(for _s in m1 m2 m3 m4 m5 m6 m7 m8; do printf '%s ' "$(_bdStop $_s)"; done | sed 's/ $//')" "59 52 52 59 52 52 52 65"
 _ofeq "boldT BD-2..8 the measure and the draw count with the same face, in all eight: the side field draws what its measure stopped at, the next field starts there and measures and draws the rest, 140 in all" "$(for _s in m1 m2 m3 m4 m5 m6 m7 m8; do printf '%s ' "$(_bdAgree $_s)"; done | sed 's/ $//')" "agree agree agree agree agree agree agree agree"
 _ofeq "boldT BD-6, BD-7 a bold run that goes on in the Helvetica 14 field is bold in THAT field's font: its two lines need 36 points, as plain words do (BD-2) / the same run by a style holding the Palatino 18 bold font needs 45: it kept its own" "$(_bdNeeds m5) $(_bdNeeds m1) / $(_bdNeeds m6)" "36 36 / 45"
+
+#  ⚑ spaceAboveT -- spaceAbove=N (Tony's ruling of 2026-12-30 15:38; Clay's GO 1 of 16:18; SEQ 960; branch space-above). On a member of a
+#  field that stacks down: N more points above it, over the parent's gap. It adds to the gap and does not replace it. The first member SHOWN
+#  takes none; an isHidden member takes none; under across it does nothing. The field's own word or its style's (merged); not inherited.
+#  Seats, all in utilities, each reading the attribute where it uses it: frameMembers' sizing loop (the room shared out), its placing loop, fitAdd (height=fit),
+#  and fillDownAcross's step (a repeated member). With no spaceAbove written every frame is as it was (SA-7, and every other row here).
+#  H7 (2026-12-30, the sizing and placing reads taken out of utilities, then put back from git): SA-1 and SA-6 go red.
+echo "-- spaceAbove, more room above a field than below it (spaceAboveT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip spaceAboveT)" > "$T/sa.o" 2> "$T/sa.e"; _sax=$?
+_say () { grep "^$1 " "$T/sa.e" | awk '{for(i=1;i<=NF;i++) if($i=="y") printf "%s ", $(i+1)} END{print ""}' | sed 's/ $//'; }
+_ofeq "spaceAboveT exit / sentinel / REFUSED lines / WARNING lines" "$_sax $(grep -c '^SPACEABOVE SENTINEL' "$T/sa.e") $(grep -c '^REFUSED' "$T/sa.e") $(grep -c 'WARNING' "$T/sa.e")" "0 1 0 0"
+_ofeq "spaceAboveT SA-1 gap=12: the first member takes none (0); a plain member 12 below (32); spaceAbove=24 adds to the gap, 36 (88); a style's spaceAbove=10, 22 (130); then 12 (162)" "$(_say SA-1)" "0 32 88 130 162"
+_ofeq "spaceAboveT SA-1 the open member takes what is left and the stack ends at the foot (162 + 238 = 400)" "$(grep '^SA-1 saE ' "$T/sa.e" | awk '{print $NF}')" "238"
+_ofeq "spaceAboveT SA-2 a hidden first member: the next is the first shown and takes none (0); a hidden member's spaceAbove takes no room, the one after stands 36 below (56)" "$(_say SA-2) / $(grep -c '^SA-2 sh[AC] hidden' "$T/sa.e")" "0 56 / 2"
+_ofeq "spaceAboveT SA-3 height=fit counts it: 20 + 12 + 24 + 20" "$(grep '^SA-3 saFit ' "$T/sa.e" | awk '{print $NF}') / $(_say SA-3)" "76 / 0 56"
+_ofeq "spaceAboveT SA-4 under across it does nothing: both at y 0, side by side (x)" "$(_say SA-4) / $(grep '^SA-4 sx' "$T/sa.e" | awk '{printf "%s ", $4}' | sed 's/ $//')" "0 0 / 0 50"
+_ofeq "spaceAboveT SA-5 a repeated member (down=\"*\", gap=4, spaceAbove=8, 20 high in 100): three fit, 32 apart" "$(_say SA-5 | cut -d' ' -f2-)" "0 32 64"
+_ofeq "spaceAboveT SA-6 a resize (600 high): the same places, and the open member takes the new room (438)" "$(_say SA-6) / $(grep '^SA-6 saE ' "$T/sa.e" | awk '{print $NF}')" "0 32 88 130 162 / 438"
+_ofeq "spaceAboveT SA-7 the control, no spaceAbove written: 12 between, as before" "$(_say SA-7) / $(grep '^SA-7 snC ' "$T/sa.e" | awk '{print $NF}')" "0 32 64 / 336"
 
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,

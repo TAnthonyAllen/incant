@@ -1,0 +1,77 @@
+Start();
+include(styles);
+include(utilities);
+register(sTYLEs);
+define
+    saStyle spaceAbove=10;
+    ;
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs Utilities;
+define
+    saSheet x=0 y=0 width=200 height=400 down gap=12
+        saA height=20 spaceAbove=24;
+        saB height=20;
+        saC height=20 spaceAbove=24;
+        saD height=20 style:=saStyle;
+        saE;
+    saHid x=0 y=0 width=200 height=400 down gap=12
+        shA height=20 isHiddeN;
+        shB height=20 spaceAbove=24;
+        shC height=20 isHiddeN spaceAbove=24;
+        shD height=20 spaceAbove=24;
+    saFit x=0 y=0 width=200 height=fit down gap=12
+        sfA height=20;
+        sfB height=20 spaceAbove=24;
+    saAcr x=0 y=0 width=200 height=100 across
+        sxA width=50;
+        sxB width=50 spaceAbove=24;
+    saRep x=0 y=0 width=200 height=100 down
+        srBody down="*" gap=4
+            srRow height=20 spaceAbove=8;
+    saNone x=0 y=0 width=200 height=400 down gap=12
+        snA height=20;
+        snB height=20;
+        snC;
+    ;
+register(SpaceAboveT);
+define
+    saReq form frame;
+    saTag;
+    saBig x=0 y=0 width=200 height=600;
+    saDump newRoad code={
+        for members grup in argument;
+            sdX = *grup["x"];  sdY = *grup["y"];  sdH = *grup["height"];
+            sdN = string $*grup.taG$;
+            sdHid = *grup.isHiddeN;
+            if sdHid == 0;  cerr saTag sdN "x" sdX "y" sdY "height" sdH:;
+            if sdHid == 1;  cerr saTag sdN "hidden":;
+            if *grup.hasMemberS;    saDump(*grup);
+        };
+    saLay code={
+        saReq.form := argument;
+        slLaid := setFrame(saReq);
+        slH = *slLaid["height"];
+        cerr saTag argument.taG "height" slH:;
+        saDump(*slLaid);
+        };
+    ;
+search SpaceAboveT FORMs cOLOr fONTs sTYLEs Utilities;
+saReq.frame = 0;
+saTag = "SA-1";
+saLay(saSheet);
+saTag = "SA-2";
+saLay(saHid);
+saTag = "SA-3";
+saLay(saFit);
+saTag = "SA-4";
+saLay(saAcr);
+saTag = "SA-5";
+saLay(saRep);
+saTag = "SA-6";
+saReq.frame := saBig;
+saLay(saSheet);
+saReq.frame = 0;
+saTag = "SA-7";
+saLay(saNone);
+cerr "SPACEABOVE SENTINEL":;
+stop();
