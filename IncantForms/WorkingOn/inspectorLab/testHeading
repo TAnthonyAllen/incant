@@ -1,0 +1,21 @@
+Start();
+include("IncantForms/WorkingOn/inspectorLab/inspector");
+register(HeadingTest);
+define
+    specimenAction newRoad code={
+        //findFont
+        if argument["font"];
+            //takeFont
+            return 1;
+        //noFont
+        return 0;
+        };
+    ;
+search HeadingTest;
+labTrace = 1;
+inspectBody(specimenAction);
+expanded +% new("rm1");
+expanded +% new("rm1m2");
+expanded +% new("rm2");
+paintTree();
+stop();

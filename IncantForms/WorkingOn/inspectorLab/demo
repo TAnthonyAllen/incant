@@ -1,6 +1,6 @@
 Start();
 include("IncantForms/WorkingOn/inspectorLab/inspector");
-inspect(Specimen["drawText"]);
+inspectBody(Utilities["drawText"]);
 windows = 1;
 show(inspectorLab);
 stop();

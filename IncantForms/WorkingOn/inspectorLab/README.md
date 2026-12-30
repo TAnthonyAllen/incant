@@ -1,23 +1,16 @@
-# kant Inspector · scratch trial
+# kant Inspector · live source trial
 
-From Groups with the new folder at IncantForms/WorkingOn/inspectorLab, run
+From Groups run
 
     incant IncantForms/WorkingOn/inspectorLab/demo
 
-The normal window run expects INCANT_NOVIEW to be unset. In PDF mode the target is IncantForms/PDF/Chati.pdf.
+Leave INCANT_NOVIEW unset for a window. PDF mode refreshes IncantForms/PDF/Chati.pdf.
 
-Select a branch to expand or fold it. Each branch shows attributes first in burnt orange, followed by members in dark teal. Both share the same indentation. A triangle after a field toggles its list. Leaves are unmarked. Select a reference arrow row to follow it. The top buttons change the inspected root. Use Next and Previous for pages of 16 rows.
+The source button reads the loaded Utilities action. Open sourceHeld to see Clod’s note in blue and the code below it. Expand imageText and page forward twice to reach the font lookup. The field button shows attributes and members of the same action. Follow this to see a reference. The third button inspects a snapshot of Inspector before its own rows were filled.
 
-* drawText · words is a reading specimen. Open resolveLook → walkParents → findFont. Choose Next for the last two lines of its code. Code rows print only their indented text. Their line identifiers remain internal.
-* drawText · live action is the real Utilities field. Follow the this reference. A reference opens only on demand. The trial caps depth at 20 steps.
-* Inspector itself reads a snapshot taken before the first row was populated so the form cannot echo its own changing text.
-
-To inspect a different field, change the argument to inspect in demo. Call it after loading the desired definitions. The source buttons are examples. There is no editing or execution of the selected word. The walker reads attributes and members, not internal properties.
-
-The prepared words file is included. importWords.py is only a build helper for the trusted drawText.words specimen. It turns the indented outline into kant definitions, supplies sourceLine attributes, breaks long source lines into display pieces, and renders // as ¶ to avoid comment scanning. No Python is needed to run Inspector.
-
-For the offscreen test run
+For another multiline action, pass it to inspectBody in demo. Use inspect for a field tree. The three top buttons remain shortcuts. Read the notes below bail in inspector for the folding convention and its limits.
 
     INCANT_NOVIEW=1 incant IncantForms/WorkingOn/inspectorLab/testClicks
+    incant IncantForms/WorkingOn/inspectorLab/testHeading
 
-Look for 14 onClick firings, the four findFont statements, the live this reference and inspectorLab as the root. No engine, utilities or original Inspector edits are required.
+The first exercises 14 offscreen clicks. The second prints the tree for a small action with explicit headings, including findFont. Neither needs a generated field file.

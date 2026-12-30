@@ -1,9 +1,118 @@
 include(utilities);
 include(styles);
-include("IncantForms/WorkingOn/inspectorLab/words");
+register(Body);
+define savedLimit; ;
+savedLimit = maxLimit;
+maxLimit = 1024;
+define
+    indentChar isRule tab^=[ \t];
+    namedRow isRule nl^=[\n] indentChar^* slash^="/" slashB^="/" space*^=[ \t] title+^=[a-zA-Z0-9] more*^=[^\n];
+    plainRow isRule nl^=[\n] indentChar^* raw*^=[^\n];
+    sourceRow isRule
+        namedRow^;
+        plainRow^;
+    labBody isRule open^="{" sourceRow^+;
+    noteWord isRule blanks*^=[ \t] piece+^=[^ \t\n];
+    noteWords isRule noteWord^+;
+    ;
+maxLimit = savedLimit;
+search Body;
 search FORMs Utilities cOLOr fONTs sTYLEs;
 register(Lab);
 define
+    bodyRoot;
+    isRootSection=0;
+    sourceMargin=0;
+    bodyLine;
+    lineNo=0;
+    leading=0;
+    isHeading=0;
+    lineKey=0;
+    lineContents;
+    lineOwner;
+    labCodeLine;
+    labNote;
+    nextLine newRoad code={
+        bodyLine := *bodyLine.nexT;
+        lineNo += 1;
+        leading = 0;
+        isHeading = 0;
+        if bodyLine.datA == 0; return;
+        for part in *bodyLine;
+            if *part.taG == "indentChar"; leading += 1;
+        if *bodyLine["title"]; isHeading = 1;
+        };
+    appendSource newRoad code={
+        lineKey += 1;
+        nm = string $"line", lineKey$;
+        leaf := new(nm);
+        *leaf = argument;
+        *leaf :% copyOf(labCodeLine);
+        if isHeading == 1; *leaf :% copyOf(labNote);
+        *lineOwner +/ *leaf;
+        };
+    wrapNote newRoad code={
+        proseTree := noteWords(argument);
+        bit := *proseTree.firsT;
+        countHere = 0;
+        while bit.datA != 0;
+            one := *bit["piece"];
+            if countHere == 0; chunk = string $*one$;
+            else               chunk = string $chunk, " ", *one$;
+            countHere += 1;
+            if countHere == 9;
+                appendSource(chunk);
+                countHere = 0;
+            bit := *bit.nexT;
+        if countHere > 0; appendSource(chunk);
+        };
+    readSection newRoad code={
+        boundary = leading;
+        if isRootSection == 1;
+            boundary = -1;
+            isRootSection = 0;
+        else
+            lineOwner := argument;
+            if *bodyLine["more"]; wrapNote(*bodyLine["more"]);
+            nextLine();
+        while bodyLine.datA != 0;
+            if leading < boundary; return;
+            if isHeading == 1;
+                if leading == boundary; return;
+                caption = string $*bodyLine["title"]$;
+                branch := new(caption);
+                readSection(*branch);
+                argument +/ *branch;
+            else
+                raw := *bodyLine["raw"];
+                following := *bodyLine.nexT;
+                if following.datA == 0;
+                    if *raw == "}"; return;
+                lineOwner := argument;
+                if *bodyLine["raw"];
+                    extra = leading - boundary;
+                    if boundary < 0; extra = leading - sourceMargin;
+                    lineContents = string $*raw$;
+                    while extra > 0;
+                        lineContents = string $" ", lineContents$;
+                        extra -= 1;
+                    appendSource(lineContents);
+                nextLine();
+        };
+    inspectBody newRoad code={
+        sourceHere := argument.CodE;
+        treeHere := labBody(*sourceHere);
+        bodyLine := *treeHere.firsT;
+        lineNo = 1;
+        lineKey = 0;
+        rootName = string $argument.taG$;
+        bodyRoot := new(rootName);
+        nextLine();
+        sourceMargin = leading;
+        isRootSection = 1;
+        readSection(*bodyRoot);
+        inspect(*bodyRoot);
+        };
     expanded;
     rootField;
     labTrace = 0;
@@ -17,6 +126,7 @@ define
     rowKind=0;
     isOpen=0;
     asAttribute=0;
+    isNote=0;
     showBranch=0;
     displayRow newRoad code={
         isOpen = 0;
@@ -35,7 +145,8 @@ define
         if showBranch == 1;
             if isOpen == 1; rowText = string $rowText, " ▾"$;
             else            rowText = string $rowText, " ▸"$;
-        if asAttribute == 1; *slot :% copyOf(attrPaint.color);
+        if isNote == 1; *slot :% copyOf(notePaint.color);
+        or asAttribute == 1; *slot :% copyOf(attrPaint.color);
         else                 *slot :% copyOf(wordPaint.color);
         *slot = string $padText, rowText$;
         rowKey = string $trail$;
@@ -66,6 +177,8 @@ define
         if argument["labCodeLine"];
             rowText = string $argument$;
             rowKind = 0;
+        isNote = 0;
+        if argument["labNote"]; isNote = 1;
         showBranch = 0;
         if rowKind > 0;
             if isLink == 0; showBranch = 1;
@@ -142,7 +255,7 @@ define
         refreshLab();
         };
     openWords newRoad code={
-        inspect(Specimen["drawText"]);
+        inspectBody(Utilities["drawText"]);
         refreshLab();
         };
     openAction newRoad code={
@@ -171,6 +284,7 @@ search Lab;
 register(cOLOr);
 define
     amberInk=#a34015;
+    noteInk=#536d84;
     deepInk=#163c3c;
     softInk=#ecf5f1;
     linen=#f6f7f4;
@@ -182,13 +296,14 @@ define
     ;
 register(FORMs);
 define
+    notePaint color:=noteInk;
     attrPaint color:=amberInk;
     wordPaint color:=deepInk;
     inspectorLab window closable title="kant Inspector" down x=70 y=60 width=820 height=604 fill:=white path="IncantForms/PDF/Chati.pdf"
         labTitle="kant   /   Inspector" height=50 text font:=titleFont fill:=deepInk color:=white align=center valign=center;
         labSources across height=38
-            wordsView="drawText   ·   words" text onClick:=openWords align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
-            actionView="drawText   ·   live action" text onClick:=openAction align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+            wordsView="drawText   ·   source" text onClick:=openWords align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
+            actionView="drawText   ·   field" text onClick:=openAction align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
             selfView="Inspector itself" text onClick:=openSelf align=center valign=center font:=labLabel fill:=softInk color:=deepInk;
         slot1 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=white;
         slot2 text height=30 rowKey=0 kind=0 onClick:=foldRow font:=labMono literal valign=center color:=deepInk fill:=linen;
@@ -215,67 +330,48 @@ search Lab FORMs Utilities cOLOr fONTs sTYLEs;
 selfSnapshot := copyDeep(inspectorLab);
 bail();
 
-CHATI AND HAPS — WHAT WE ARE TRYING IN INSPECTOR LAB
+CHATI AND HAPS — ONE drawText, TWO READINGS
 
-Clay, can we give a reader a short account of an action and let the reader decide
-how much of the implementation to see? And can we use that same account to put
-the action back together?
+Clay, the answer to your question is yes. argument.CodE kept all 146 lines
+of drawText, including the comments and indentation, before and after we ran
+measureText. The first two buttons now read the same Utilities field.
 
-From Groups, run
+    inspectBody(Utilities["drawText"]);
+    inspect(Utilities["drawText"]);
 
-    incant IncantForms/WorkingOn/inspectorLab/demo
+The first builds a temporary tree in kant. No other copy of the body, word file
+or Python step. The second walks the field's attributes and members as before.
+Inspector itself is a snapshot. We learnt the hard way what happens when the
+Inspector reports on the rows it is changing as it reports on them.
 
-Open resolveLook, then walkParents, then findFont. You are now inside the loop
-that looks up the enclosing fields for a font. Next takes you to the rest of the
-code. Fold resolveLook and you are back at the big picture.
+THE READING CONVENTION
 
-TWO drawTexts
+A whole-line //name or // name starts a section. The first alphanumeric word
+names it. The rest of the comment shows in blue. A deeper heading opens a child.
+A peer heading or a return to shallower indentation ends a section. Code before
+the first heading stays visible. See testHeading for the small case.
 
-The first button shows Specimen["drawText"]. We took the body of drawText from
-utilities and gave its parts names. In drawText.words a word on a line of its
-own introduces an indented body. The body can hold more words, ordinary kant
-statements, or both. We kept the while and if lines where the reader can see
-what repeats and what is conditional. That is why the tree differs a little
-from our original four-word sketch at theBar.
+The grammar reads the opening brace, then consumes each newline and its indentation
+explicitly. The position of the modifiers matters. raw+^ keeps the spaces and
+comments that our first raw^ with the plus after the set lost. savedLimit lets
+us define rules for longer lines and put maxLimit back immediately.
 
-The second button shows Utilities["drawText"], the field kant actually runs.
-Try following this. The live field does not acquire findFont as a member just
-because we gave four of its lines that name.
+WHAT THE EXPERIMENT DOES AND DOESN'T KNOW
 
-For this trial importWords.py turns drawText.words into the kant definitions
-in words. That step is already done. The sourceLine attributes are ours.
-A code line is a field whose value is the line to display. Inspector suppresses
-its housekeeping name. We reassemble from drawText.words, since words has
-already split long lines for display and changed comment marks.
+Clod's twelve comments make useful landmarks. They were never intended as exact
+section boundaries. For example, imageText also collects the font search because
+no peer heading separates the two. The earlier findFont heading was ours. Try
+testHeading to see it work without touching utilities. A word boundary need not
+be an action boundary. These headings neither open a scope nor change execution.
 
-ONE INSPECTOR
+Our earlier reassembly kept the headings as comments and matched the original
+traces and rendered pages on italicT, boldT, alongsideT and typesetT. Moving just
+findFont into an action required passing the field and keeping its answer so
+the parent could not override a font already found. That trial is separate.
+This reader neither edits nor reassembles code.
 
-inspect takes a field. inspectNode visits its attributes first, then its members.
-One click opens both lists. Colour tells them apart. The path to an occurrence
-holds its place in the expansion list, so opening a reference here need not open
-it elsewhere. We follow references on demand and stop at depth 20. paintTree
-fills a page of 16 rows. The third button inspects a snapshot taken before we
-filled those rows. Inspecting the changing rows themselves made Inspector
-report what it had just written about itself. The snake was quick off the mark.
-
-WHAT WE LEARNED BY PUTTING IT BACK TOGETHER
-
-In a separate scratch trial we removed the word headings and their indentation
-and recovered the original drawText body exactly. We then kept the headings as
-kant comments. italicT, boldT, alongsideT and typesetT gave identical traces
-and identical rendered pages to the original.
-
-Making just findFont a separate action exposed a dependency. It needs the field
-we are examining, and the enclosing loop needs to know when to quit looking
-for a font. Pass the field but ignore the answer and a parent's Palatino 14
-can replace the heading's Palatino 24. This call restored agreement in all four
-fixtures, with findFont writing textReq.font and returning 1 on a hit, 0 otherwise.
-
-    if dtFont == 0;
-        dtFont = findFont(*dtCur);
-
-That is the question we would like to keep open. Can a word give a piece of
-code a name and a place in the tree while sharing the enclosing action's locals?
-A reader may want to open a word without the programmer having to open a new
-scope. Inspector lets us try the reading part today. It neither edits nor runs
-the word list. The original Windows/inspector and utilities are untouched.
+Trial limits: multiline bodies laid out like drawText, one indentation character
+per step, no awareness of multiline literals or block comments. Notes wrap in
+groups of nine words. Wide lines can clip. The form shows sixteen rows at a
+time and stops expanding at depth twenty. Folding is a reading aid, not a parse
+of the action's control flow.
