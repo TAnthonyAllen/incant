@@ -610,6 +610,7 @@ extern "C" GroupItem *setParse(GroupItem *field);
 extern "C" GroupItem *setParseWalk(GroupItem *field);
 extern "C" GroupItem *setRuleAction(GroupItem *block);
 extern "C" void setTargetFlag(RuleStuff *stuff, GroupItem *field);
+extern "C" GroupItem *shortcutBumpTest(GroupItem *group);
 extern "C" GroupItem *shortcutTest(GroupItem *group);
 extern "C" int showTree(GroupItem *node, char *pad);
 extern "C" int starOnPlainArgument(GroupItem *raw);

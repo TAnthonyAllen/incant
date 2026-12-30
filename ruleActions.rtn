@@ -1133,6 +1133,13 @@ extern GroupItem shortcutTest(GroupItem group)
     return group;
 }
 
+// shortcutBumpTest the new road's SHORTCUt match test: a run that is exactly ++ or -- is no shortcut, so EXPRESSIOn reads the item and the name is bumped; every other run, :+ and :- and $$ among them, stays shortcuts (Tony, 2026-12-30; SEQ 599 A3 stands)
+extern GroupItem shortcutBumpTest(GroupItem group)
+{
+    if gCount == 2 && (text eq "++" || text eq "--")    return null;
+    return group;
+}
+
 /*******************************************************************************
 	Process a statement (if we are not parsing code), otherwise return it.
 *******************************************************************************/

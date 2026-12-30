@@ -537,8 +537,10 @@ _ofeq "shortcutOpT SC-10 anti-vacuity: print + + ~ qa:; reads two tabs" "$(_scv 
 #  RE-PINNED SEQ 469 R2 (shortcut-one): no two-character refusal on the new road -- `,` already separates a shortcut from an
 #  operator in a print line (Tony, 2026-10-29). So ++ / -- / $$ are shortcut runs there and qa prints 2; the old road keeps its
 #  refusal (shortcutTest, called by aCTionShortcuT) and increments / decrements.
-_ofeq "shortcutOpT SC-15 new road by value: print ++ qa:; (++ is a shortcut run; no two-character refusal on the new road)" "$(_scv "$T/sc.SC-15.n")" "2 |"
-_ofeq "shortcutOpT SC-16 new road by value: print -- qa:; (-- is a shortcut run; no two-character refusal on the new road)" "$(_scv "$T/sc.SC-16.n")" "2 |"
+#  RE-PINNED 2026-12-30 (plusplus-print; Tony, 2026-12-30 09:26: ++ alone bumps, ,++ glued indents): SC-15 and SC-16 read 3 and 1 on the new
+#  road too. The refusal is ++ and -- only (shortcutBumpTest, on the rule SHORTCUt's term names); $$ and every other run stay shortcuts.
+_ofeq "shortcutOpT SC-15 new road by value: print ++ qa:; (++ alone bumps: Tony, 2026-12-30)" "$(_scv "$T/sc.SC-15.n")" "3 |"
+_ofeq "shortcutOpT SC-16 new road by value: print -- qa:; (-- alone steps back: Tony, 2026-12-30)" "$(_scv "$T/sc.SC-16.n")" "1 |"
 _ofeq "shortcutOpT SC-17 new road by value: print \$\$ qa:; (\$\$ is a shortcut run; no two-character refusal on the new road)" "$(_scv "$T/sc.SC-17.n")" "2 |"
 _ofeq "shortcutOpT SC-15 / SC-16 / SC-17 old road by value (the old road keeps its refusal)" "$(_scv "$T/sc.SC-15.o") $(_scv "$T/sc.SC-16.o") $(_scv "$T/sc.SC-17.o")" "3 | 1 | 2 |"
 { cat "$T/sc.pre"; printf 'traceParse();\npf0 = PRINt("print qa:;");\ncerr "SCMARK":;\npf1 = PRINt("print qa _ qb:;");\ncerr "SCEND";\ncerr "":;\ntestOP(pf1);\ncerr "SC SENTINEL":;\nstop();\n'; } > "$T/sc.cut.k"
@@ -10970,6 +10972,50 @@ _ofeq "fourSmallT D4 an empty statement before an else or an or refused by name,
 _ofeq "fourSmallT D4 the control, a good if / or / else, argument 1, 0, and 0 with the or false too: new road / after jitter" "$(grep '^FS good' "$T/f4.N" | sed 's/^FS good //; s/ *$//' | tr '\n' '|') / $(grep '^FS good' "$T/f4.J" | sed 's/^FS good //; s/ *$//' | tr '\n' '|')" "1 5 5|0 6 7|0 7 7| / 1 5 5|0 6 7|0 7 7|"
 _ofeq "fourSmallT REFUSED lines in the run: the three of D4 twice, A4's two, and the empty-statement three, two lines each, twice" "$(grep -c '^REFUSED' "$T/f4.e")" "20"
 
+#  printBumpT (Clay's GO 1 of 2026-12-30 09:29 and 09:47; Tony's ruling of 09:26; SEQ 956, assigned by Clod; docs/oneRoadRecon.md section 13): ++ IN A PRINT,
+#  NEW ROAD ONLY. Ambiguity from shortcuts is gated by the comma: ++ or -- as a run of its own bumps the name after it, space or not; ,++ glued is shortcuts.
+#  Seat: kantGrammar's SHORTCUt names the rule SHORTCUTs, whose match test shortcutBumpTest (ruleActions.rtn) fails a run that is exactly ++ or --.
+#  Each case prints the item, the names after it, and the indent (tabs before the word ind). Read on the new road, then again after jitter;.
+#  H7 (run 2026-12-30): the sealed binary of seal 675 with trunk's kantGrammar reads spaced, glued, minus 2 2 2, commaSpace "9 3", plusOne 4, dot 7,
+#  family 92, and the indent climbs two at each ++ (2, 4, 2, 4 tabs after the first four cases).
+run2 printBumpT "$T/pb.o" "$T/pb.e"; check "printBumpT runs" 0 $?
+sentinel "printBumpT sentinel" "$T/pb.e" "PRINTBUMPT SENTINEL"
+sed -n '/^PB BEFORE/,/^PB AFTER/p' "$T/pb.e" > "$T/pb.N"; sed -n '/^PB AFTER/,$p' "$T/pb.e" | grep -v '^=== jitter' > "$T/pb.J"
+#  one case: the lines after its name up to the next name, blank lines dropped (a shortcut-only line ends in its newline), tabs shown as ^I, joined by |
+_pbC () { awk -v c="PB $2" '$0 ~ "^PB " {on = ($0 ~ "^" c " *$")} on && $0 !~ "^PB " && $0 !~ "^PRINTBUMPT" && $0 !~ "^ *$"' "$T/pb.$1" | cat -t | sed 's/ *$//' | tr '\n' '|'; }
+_pbRow () { _ofeq "printBumpT $1: new road / after jitter" "$(_pbC N "$2") / $(_pbC J "$2")" "$3 / $3"; }
+_pbRow "print ++ qa (a space): the item 3, qa after 3, the indent where it was" spaced "3|after 3|ind|"
+_pbRow "print ++qa (glued to the name): 3, 3, the indent where it was" glued "3|after 3|ind|"
+_pbRow "print -- qa: 1, 1, the indent where it was" minus "1|after 1|ind|"
+_pbRow "print a, ++x (a space after the comma, so ++ stands alone): 9 4, x after 4, the indent where it was" commaSpace "9 4|after 4|ind|"
+_pbRow "print a,++x (the comma glued to the signs: shortcuts): 9 3, x unbumped, the indent two deeper; then ,-- takes it back" commaGlued "9 3|after 3|^I^Iind|ind|"
+_pbRow "print ++x + 1: the bump, then the sum, 5; x after 4" plusOne "5|after 4|ind|"
+_pbRow "print ++x.y: y is bumped, 8" dot "8|after 8|ind|"
+_pbRow "print + + ~ qa unmoved: two indents and qa unbumped; then - - takes them back" singles "^I^I2|after 2|^I^Iind|ind|"
+_pbRow "print qa ++:; (a trailing ++ and the newline) as before: 3" trailing "3|after 3|ind|"
+_pbRow "cerr with a string built from a, ++qa after print and cout each bumped it once: 95, qa after 5" family "95|after 5|ind|"
+_ofeq "printBumpT print and cout, a, ++qa on stdout: bumped once each, both passes" "$(grep -v '^stop: \|^Search list: \|^ *$' "$T/pb.o" | sed 's/ *$//' | tr '\n' '|')" "9 3|9 4|9 3|9 4|"
+#  PINNED AS READ, NOT RULED (docs/silentOnes.md, 8): the second ++ is built as an operator between two operands and the left value is lost, no word.
+_pbRow "print ++x ++y, PINNED AS READ, not ruled: prints 6 only, x 4 and y 6 (the left value is lost, no word)" twoBumps "6|after 4 6|ind|"
+_ofeq "printBumpT nothing refused" "$(grep -c '^REFUSED' "$T/pb.e")" "0"
+
+#  listFlagT (Clay's GO 1 of 2026-12-30 09:47, pick 2; A2 of docs/oneRoadRecon.md section 8; SEQ 956; section 13): A FIELD FLAGGED isList THAT HOLDS NO LIST, NEW
+#  ROAD ONLY. The builder attaches every operand with +%, whose list arm walked a flagged operand and attached its items in its place: with no list the
+#  operand was dropped from its statement when the body was built. One line: opAddAttribute's list arm asks for a list as well as the flag (flaggedNoList).
+#  NOT CURED: a flagged field that HOLDS a list is still replaced by its items in a statement built after that (incant/fixits/isListHeldSpreadAtBuild).
+#  H7 (run 2026-12-30): on the sealed binary of seal 675 listLengtH of the flagged field reads 11 (lastREF's), nine nextGroup lines print, the first +%
+#  refuses "an operand that is nothing" and the action ends there, exit 4.
+run2 listFlagT "$T/lf.o" "$T/lf.e"; check "listFlagT runs" 0 $?
+sentinel "listFlagT sentinel" "$T/lf.e" "LISTFLAGT SENTINEL"
+sed -n '/^LF BEFORE/,/^LF AFTER/p' "$T/lf.e" > "$T/lf.N"; sed -n '/^LF AFTER/,$p' "$T/lf.e" > "$T/lf.J"
+_lfV () { _f=$1; shift; for _n in "$@"; do _v=$(sed -n "s/^LF $_n \(.*[^ ]\) *\$/\1/p" "$T/lf.$_f"); printf '%s;' "${_v:-none}"; done; }
+_lfRow () { _l=$1; _w=$2; shift 2; _ofeq "listFlagT $_l: new road / after jitter" "$(_lfV N "$@") / $(_lfV J "$@")" "$_w / $_w"; }
+_lfRow "listLengtH of a flagged field with no list reads 0, as its plain sibling does" "0;0;" "len flagged" "len plain"
+_lfRow "a loop over it runs no times: for attributes, for members, for" "0;0;0;" "loop attributes" "loop members" "loop all"
+_lfRow "+% attaches to it (the non-zero siblings): once 1, twice 2; the plain sibling 1" "1;2;1;" "attached flagged" "attached twice" "attached plain"
+_lfRow "given as the operand of +% it is attached itself: the receiver holds 1, named for it" "1 lfLoop;" "flagged as the operand"
+_ofeq "listFlagT no nextGroup error line, nothing refused, both bodies compiled by the kant jitter" "$(grep -c '^nextGroup: ERROR' "$T/lf.e") $(grep -c '^REFUSED' "$T/lf.e") $(grep -c '^=== jitter: lf[A-Za-z]* built 1 called 1 ===' "$T/lf.e")" "0 0 2"
+
 #  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
 #  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked
 #  oldRoad and N marked newRoad; a row reads the value per shape on the old road, the new road, and the new road after `jitter;`. What comes back is runAction's
@@ -12091,7 +12137,9 @@ _ofeq "warmupT WU-2 THE SILENT HALF: a refused statement refuses its body (refus
 #  WU-3's expected count is read off the file: a rule with its own code={ } plus a rule sharing one by ruleMethod=. A rule added
 #  with an action is walked by construction; this row fails if a walked rule is left unbuilt.
 _wuOwn=$(awk '/^registry\(KantGrammar\);/{on=1} on && /^    ;$/{exit} on' $_wuK | grep -c 'code={')
-_wuShare=$(awk '/^registry\(KantGrammar\);/{on=1} on && /^    ;$/{exit} on' $_wuK | grep -c 'ruleMethod=')
+#  cppTestNotCounted 2026-12-30 (plusplus-print): SHORTCUTs' ruleMethod is a C++ match test (shortcutBumpTest), not a coded kant action another
+#  rule shares, so it is not counted; the walk never builds it.
+_wuShare=$(awk '/^registry\(KantGrammar\);/{on=1} on && /^    ;$/{exit} on' $_wuK | grep 'ruleMethod=' | grep -vc 'ruleMethod=shortcutBumpTest')
 _ofeq "warmupT WU-3 COMPLETE: every KantGrammar rule that carries a coded action is built before any new-road use (coded / built = own $_wuOwn + shared $_wuShare)" "$(grep '^WU-3 coded' "$T/wu.e" | xargs)" "WU-3 coded $((_wuOwn+_wuShare)) built $((_wuOwn+_wuShare))"
 _ofeq "warmupT WU-3 the two plain actions the rule actions call are built too" "$(grep '^WU-3 plain' "$T/wu.e" | awk '{printf "%s %s;", $3, $5}')" "makeInstruct 1;makePrint 1;"
 #  A plain action added to kantGrammar's first Utilities block is NOT walked: the warm-up names each. This row fails until it does.

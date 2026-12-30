@@ -1,0 +1,44 @@
+Start();
+include(utilities);
+include(unitTests);
+search reset stack Grokking UnitTests Utilities list;
+register(PrintBumpT);
+define
+    qa = 2; x = 3; y = 5; a = 9;
+    qs;
+    pbBag
+        y=7;
+    pbInd newRoad code={ cerr ~ "ind":; };
+    pb1 newRoad code={ qa = 2; cerr "PB spaced":; cerr ++ qa:; cerr "after" qa:; pbInd(); };
+    pb2 newRoad code={ qa = 2; cerr "PB glued":; cerr ++qa:; cerr "after" qa:; pbInd(); };
+    pb3 newRoad code={ qa = 2; cerr "PB minus":; cerr -- qa:; cerr "after" qa:; pbInd(); };
+    pb4 newRoad code={ x = 3; cerr "PB commaSpace":; cerr a, ++x:; cerr "after" x:; pbInd(); };
+    pb5 newRoad code={ x = 3; cerr "PB commaGlued":; cerr a,++x:; cerr "after" x:; pbInd(); cerr ,--:; pbInd(); };
+    pb6 newRoad code={ x = 3; cerr "PB plusOne":; cerr ++x + 1:; cerr "after" x:; pbInd(); };
+    pb7 newRoad code={ pbBag.y = 7; cerr "PB dot":; cerr ++pbBag.y:; cerr "after" pbBag.y:; pbInd(); };
+    pb8 newRoad code={ x = 3; y = 5; cerr "PB twoBumps":; cerr ++x ++y:; cerr "after" x y:; pbInd(); };
+    pb9 newRoad code={ qa = 2; cerr "PB singles":; cerr + + ~ qa:; cerr "after" qa:; pbInd(); cerr - -:; pbInd(); };
+    pb10 newRoad code={ qa = 2; cerr "PB trailing":; cerr qa ++:; cerr "after" qa:; pbInd(); };
+    pb11 newRoad code={ qa = 2; cerr "PB family":; print a, ++qa:; cout a, ++qa:; qs = string $a, ++qa$; cerr qs:; cerr "after" qa:; pbInd(); };
+    pbAll newRoad code={ pb1(); pb2(); pb3(); pb4(); pb5(); pb6(); pb7(); pb8(); pb9(); pb10(); pb11(); };
+    ;
+cerr "PB BEFORE":;
+pbAll();
+jitter;
+cerr "PB AFTER":;
+pbAll();
+cerr "PRINTBUMPT SENTINEL -- reached the foot":;
+stop();
+
+What this asks (Clay's GO 1 of 2026-12-30 09:29 and 09:47; Tony's ruling of 2026-12-30 09:26; docs/oneRoadRecon.md section 13). New road only.
+The ruling: ambiguity from shortcuts is gated by the comma. In a print, cerr, cout or string item, ++ standing as a run of its own bumps the
+name after it, with a space or without; -- the same. A run with the comma glued to the signs (,++) is shortcuts: a comma and two indents.
+The seat is the grammar: SHORTCUt's term names the rule SHORTCUTs, whose match test (shortcutBumpTest, C++) fails a run that is exactly ++ or --,
+so EXPRESSIOn reads the whole item. Every other run stays shortcuts (:+ and :- by Tony's SEQ 599 A3; prefixOpT PX-44 and PX-45 pin them).
+Each case prints its name, the item, the names after it, and the indent (a ~ and the word ind: the tabs in front are the indent).
+  spaced ++ qa 3; glued ++qa 3; minus -- qa 1; commaSpace a, ++x "9 4"; commaGlued a,++x "9 3" and the indent two deeper, then ,-- takes it back;
+  plusOne ++x + 1 is 5 and x is 4 (the bump, then the sum); dot ++pbBag.y bumps y (8); singles + + ~ qa is two indents and qa unbumped, then - - back;
+  trailing qa ++:; as before today (3); family: print and cout on stdout (9 3, 9 4), string 95.
+  twoBumps ++x ++y is PINNED AS READ, not ruled: it prints 6 only and leaves x 4 and y 6. The second ++ is built as an operator between two operands
+  and the left value is lost with no word (docs/silentOnes.md, 8). x ++ y reads the same way and did before today.
+Everything is run again after jitter;.

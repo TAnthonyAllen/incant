@@ -93,8 +93,9 @@ define
     STATEMENt guard=[{A-Za-z0-9+-;(=];
     ELSe;
 
-    // oneRule the + on the label makes the set match a run, one SHORTCUt per run, as [set]+ did; no two-character refusal on the new road: `,` separates a shortcut from an operator (Tony, SEQ 469)
-    SHORTCUt        shortcut+=[-+~`$_:,];
+    // shortcutBumpTest the comma gates it (Tony, 2026-12-30): a run that is exactly ++ or -- is no shortcut, so EXPRESSIOn reads the whole item and the name is bumped; a longer run (,++ glued) is shortcuts, and so is every other run (:+ and :- stay shortcuts, SEQ 599 A3). The match test lives on the rule SHORTCUt's term names, as SEQ 462 had it
+    SHORTCUTs=[-+~`$_:,]+ ruleMethod=shortcutBumpTest;
+    SHORTCUt        shortcut=SHORTCUTs;
     ANYSTRINg=[^ \n\r\t;]+;
     BLOCk           leftCurly="{"- STATEMENt+ rightCurly="}"-;
     BRANCHEs bin
