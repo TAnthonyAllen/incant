@@ -47,8 +47,8 @@ define
     loUnmarked newRoad code={ loX = loTerms loSize; cerr "LO ran on":; };
     loNoOp newRoad code={ loX = loTerms, loSize; cerr "LO ran on":; };
     loAfter newRoad code={ loR := new("rec"); *loR +% q, at i; cerr "LO ran on":; };
-    loOldMix code={ loR := new("rec"); *loR +% q = loTerms at; loDump(*loR); };
-    loOldPlain code={ loR := new("rec"); *loR +% q at i; loDump(*loR); };
+    loOldMix oldRoad code={ loR := new("rec"); *loR +% q = loTerms at; loDump(*loR); };
+    loOldPlain oldRoad code={ loR := new("rec"); *loR +% q at i; loDump(*loR); };
     ;
 search ListOperandsT Utilities UnitTests KantJitter;
 cerr "LO SEP":;

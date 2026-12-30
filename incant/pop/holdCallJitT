@@ -25,7 +25,7 @@ define
     hWarm newRoad code={
         hV = 1;
         };
-    r1O code={
+    r1O oldRoad code={
         cerr "R1 old":;
         *hH(7);
         };
@@ -33,7 +33,7 @@ define
         cerr "R1 new":;
         *hH(7);
         };
-    r3O code={
+    r3O oldRoad code={
         cerr "R3 old":;
         hH(7);
         };
@@ -41,7 +41,7 @@ define
         cerr "R3 new":;
         hH(7);
         };
-    r4O code={
+    r4O oldRoad code={
         cerr "R4 old":;
         *hE(7);
         };
@@ -49,7 +49,7 @@ define
         cerr "R4 new":;
         *hE(7);
         };
-    r5O code={
+    r5O oldRoad code={
         cerr "R5 old":;
         hL := hPlain;
         *hL(7);
@@ -59,7 +59,7 @@ define
         hL := hPlain;
         *hL(7);
         };
-    r6lO code={
+    r6lO oldRoad code={
         cerr "R6L old":;
         hL := hA;
         *hL(7);
@@ -73,7 +73,7 @@ define
         hL := hB;
         *hL(8);
         };
-    r6aO code={
+    r6aO oldRoad code={
         cerr "R6A old":;
         *argument(7);
         };
@@ -81,7 +81,7 @@ define
         cerr "R6A new":;
         *argument(7);
         };
-    r6bO code={
+    r6bO oldRoad code={
         cerr "R6B old":;
         argument(7);
         };
@@ -89,7 +89,7 @@ define
         cerr "R6B new":;
         argument(7);
         };
-    r7O code={
+    r7O oldRoad code={
         cerr "R7 old":;
         sfHas = 1;
         sfF := HoldCall["hPlain"];
@@ -107,7 +107,7 @@ define
         if sfHas == 0;      cerr "    no form":;
         return 0;
         };
-    r9O code={
+    r9O oldRoad code={
         cerr "R9 old":;
         *hH();
         };

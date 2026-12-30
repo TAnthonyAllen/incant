@@ -16,7 +16,7 @@ define
         nmS = 3 + 4;
         print "NM-2" nmS argument.taG:;
         };
-    nmGoodOld code={
+    nmGoodOld oldRoad code={
         print "NM-1 [" 7 #5d "]":;
         nmS = 3 + 4;
         print "NM-2" nmS argument.taG:;

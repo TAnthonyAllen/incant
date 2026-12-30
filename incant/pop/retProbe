@@ -70,7 +70,7 @@ define
         data returns its own TAG (CLAIM KANT-10). A leak, never a semantics.
         Fixed in aCTionBlocK -- see its header for why it could not live in
         aCTionBrancH alone.                                                    */
-    tailBare code={ zqv = 44; return; };
+    tailBare oldRoad code={ zqv = 44; return; };
 
     /*  an early return with statements AFTER it: proves isBranch really does
         break the loop rather than merely marking the value                     */

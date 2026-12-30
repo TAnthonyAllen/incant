@@ -28,7 +28,7 @@ define
     laPair=10
         laP=1;
     laEcho code={ return argument; };
-    laLoopO code={
+    laLoopO oldRoad code={
         laN = 0;
         while laN < 2;
             laN = laN + 1;
@@ -80,7 +80,7 @@ define
             print "while, back" taG:;
         lastRefOf("after while back");
         };
-    laNestO code={
+    laNestO oldRoad code={
         iterate c on argument;
         while ++c;
             laK = *c;
@@ -170,7 +170,7 @@ define
             if taG == "laOne";  continue;
             print "past a continue" taG:;
         };
-    laAtO code={
+    laAtO oldRoad code={
         print "at before" taG:;
         @laDeep;
         print "at alone" taG listLengtH:;
@@ -248,7 +248,7 @@ define
         while laN < 1;
         print "at after the do" taG:;
         };
-    laDotO code={
+    laDotO oldRoad code={
         laR = @argument.laTwo;
         print "dot" laR taG:;
         ++laPair.laP;
@@ -260,7 +260,7 @@ define
         ++laPair.laP;
         print "bumped" laPair laPair.laP:;
         };
-    laItemO code={
+    laItemO oldRoad code={
         print "item" @laTwo:;
         lastRefOf("item");
         };

@@ -685,6 +685,8 @@ fi
 #  rule directly, which only the old road can. CT-H has no break: it ends only if the zero count is read false (H7: with
 #  loopCondition reverted it runs until the alarm, exit 142). Before the cure the old road read 3 at CT-1, CT-3 and CT-7's
 #  while and 1 at CT-7D's if; the new road already read as ruled.
+#  oldRoadTwin 2026-12-30 (the road to one road, step 5; Clay's GO 2): every old-road row's body, ctGo, is written with the mark oldRoad, so the row asks the
+#  old grammar with the switch on as with it off. These rows go at step 8, when incant/grammar retires.
 _ctF=$(ip callTruthT)
 if [ -f "$_ctF" ]; then
 sed '/^stop();/,$d' "$_ctF" > "$T/ct.pre"
@@ -715,7 +717,7 @@ while IFS='|' read -r _id _call _what _roads; do
         else
             _so="while $_call;\n            ctN = ctN + 1;\n            if ctN == 3; break;"; _sn="it1 = WHILe(\"while ${_call//\"/\\\"}; { ctN = ctN + 1; if ctN == 3; break; }\");"; _rp='cerr "CT while " ctN:;'
         fi
-        { cat "$T/ct.pre"; printf 'define\n    ctGo code={\n        %b\n        };\n    ;\nctGo();\n%s\ncerr "CT SENTINEL":;\nstop();\n' "$_so" "$_rp"; } > "$T/ct.$_id.$_form.ok"
+        { cat "$T/ct.pre"; printf 'define\n    ctGo oldRoad code={\n        %b\n        };\n    ;\nctGo();\n%s\ncerr "CT SENTINEL":;\nstop();\n' "$_so" "$_rp"; } > "$T/ct.$_id.$_form.ok"
         _ofeq "callTruthT $_id old road, $_form on $_what (value / exit / sentinel)" "$(_ctrun "$T/ct.$_id.$_form.ok" $_form)" "$(_ctwant $_id $_form) x0 s1"
         _ctn=$((_ctn+1))
         if [ "$_roads" = b ]; then
@@ -734,11 +736,11 @@ for _e in "ctVal()|no argument" "ctVal(ctEmpty)|an argument that has no text"; d
     { cat "$T/ct.pre"; printf '%s\ntestOP(it1);\n%s\ncerr "CT SENTINEL":;\nstop();\n' "it1 = If(\"if ctX = $_ec; ctR = 1;\");" 'cerr "CT if " ctR:;'; } > "$T/ct.err.nk"
     perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.err.nk" > "$T/ct.err.out" 2> "$T/ct.err.err"; _ecx=$?
     _ofeq "callTruthT a rule called from the new road with $_ew refuses by name, reads false (refusal / if / exit)" "$(grep -c "^REFUSED .* -- a rule called with $_ew" "$T/ct.err.err") $(grep '^CT if' "$T/ct.err.err" | tr -d ' ') x$_ecx" "1 CTif0 x4"
-    { cat "$T/ct.pre"; printf 'define\n    ctGo code={\n        if ctX = %s;\n            ctR = 1;\n        };\n    ;\nctGo();\ncerr "CT if " ctR:;\ncerr "CT SENTINEL":;\nstop();\n' "$_ec"; } > "$T/ct.err.ok"
+    { cat "$T/ct.pre"; printf 'define\n    ctGo oldRoad code={\n        if ctX = %s;\n            ctR = 1;\n        };\n    ;\nctGo();\ncerr "CT if " ctR:;\ncerr "CT SENTINEL":;\nstop();\n' "$_ec"; } > "$T/ct.err.ok"
     perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.err.ok" > "$T/ct.err.out" 2> "$T/ct.err.err"; _ecx=$?
     _ofeq "callTruthT the same on the OLD road reads false in SILENCE, pinned as reported (refusals / if / exit)" "$(grep -c '^REFUSED' "$T/ct.err.err") $(grep '^CT if' "$T/ct.err.err" | tr -d ' ') x$_ecx" "0 CTif0 x0"
 done
-{ cat "$T/ct.pre"; printf 'define\n    ctGo code={\n        while ctZero(ctR);\n            ctN = ctN + 1;\n        };\n    ;\nctGo();\ncerr "CT while " ctN:;\ncerr "CT SENTINEL":;\nstop();\n'; } > "$T/ct.CT-H.ok"
+{ cat "$T/ct.pre"; printf 'define\n    ctGo oldRoad code={\n        while ctZero(ctR);\n            ctN = ctN + 1;\n        };\n    ;\nctGo();\ncerr "CT while " ctN:;\ncerr "CT SENTINEL":;\nstop();\n'; } > "$T/ct.CT-H.ok"
 _ofeq "callTruthT CT-H old road, a while on a zero count with no break ends without entering (value / exit / sentinel)" "$(_ctrun "$T/ct.CT-H.ok" while)" "0 x0 s1"
 else echo "  FAIL  callTruthT MISSING"; fail=1
 fi
@@ -1959,6 +1961,10 @@ fi
 #  action and the helpers the row names to kantGrammar), one process each under an alarm, each read as
 #  `stdout | R<REFUSED lines> x<exit>` with its sentinel. Every action prints its arm and then "after", so a swallowed
 #  statement or a dropped else is a missing line. A row's own define (DEF-<id>| lines) goes into that row's input only.
+#  oldRoadTwin 2026-12-30 (step 5; Clay's GO 2): the old-road copy of ruleResultT and of ifElseShapeT has every plain action body marked oldRoad (_oldTwin: a
+#  line with code={ and no isRule, newRoad or oldRoad), so an old-road row asks the old grammar with the switch on as with it off. The new-road copy is the
+#  file as written. The old-road rows go at step 8.
+_oldTwin () { sed -E '/isRule|newRoad|oldRoad/!s/ code=\{/ oldRoad code={/' "$@"; }
 _ieF=$(ip ifElseShapeT)
 _iev () { _o=$(grep -v '^stop: \|^Search list: \|^Assign at end\|^ *$' "$1" | cat -t | tr '\n' '|'); echo "$_o R$(grep -c '^REFUSED' "$2") x$(cat "$3")"; }
 if [ -f "$_ieF" ]; then
@@ -1966,7 +1972,7 @@ sed '/^stop();/,$d' "$_ieF" > "$T/ie.pre"
 grep '^IE-[0-9]*|' "$_ieF" > "$T/ie.list"
 while IFS='|' read -r _id _act _help; do
     sed -n "s/^DEF-$_id|//p" "$_ieF" > "$T/ie.$_id.def"
-    { cat "$T/ie.pre" "$T/ie.$_id.def"; printf '%s();\ncerr "IE SENTINEL":;\nstop();\n' "$_act"; } > "$T/ie.$_id.ok"
+    { _oldTwin "$T/ie.pre" "$T/ie.$_id.def"; printf '%s();\ncerr "IE SENTINEL":;\nstop();\n' "$_act"; } > "$T/ie.$_id.ok"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/ie.$_id.ok" > "$T/ie.$_id.o" 2> "$T/ie.$_id.oe"; echo $? > "$T/ie.$_id.ox"
     { cat "$T/ie.pre" "$T/ie.$_id.def"; printf 'ieNew(%s);\n' "$_act"; for _h in $_help; do printf 'ieNew(%s);\n' "$_h"; done
       printf '%s();\ncerr "IE SENTINEL":;\nstop();\n' "$_act"; } > "$T/ie.$_id.nk"
@@ -2051,7 +2057,7 @@ sed '/^stop();/,$d' "$_rrF" > "$T/rr.pre"
 grep '^RR-[0-9]*|' "$_rrF" > "$T/rr.list"
 while IFS='|' read -r _id _act _help; do
     sed -n "s/^DEF-$_id|//p" "$_rrF" > "$T/rr.$_id.def"
-    { cat "$T/rr.pre" "$T/rr.$_id.def"; printf '%s();\ncerr "RR SENTINEL":;\nstop();\n' "$_act"; } > "$T/rr.$_id.ok"
+    { _oldTwin "$T/rr.pre" "$T/rr.$_id.def"; printf '%s();\ncerr "RR SENTINEL":;\nstop();\n' "$_act"; } > "$T/rr.$_id.ok"
     perl -e 'alarm 20; exec @ARGV' "$B" "$T/rr.$_id.ok" > "$T/rr.$_id.o" 2> "$T/rr.$_id.oe"; echo $? > "$T/rr.$_id.ox"
     { cat "$T/rr.pre" "$T/rr.$_id.def"; printf 'rrNew(%s);\n' "$_act"; for _h in $_help; do printf 'rrNew(%s);\n' "$_h"; done
       printf '%s();\ncerr "RR SENTINEL":;\nstop();\n' "$_act"; } > "$T/rr.$_id.nk"
@@ -11015,6 +11021,18 @@ _lfRow "a loop over it runs no times: for attributes, for members, for" "0;0;0;"
 _lfRow "+% attaches to it (the non-zero siblings): once 1, twice 2; the plain sibling 1" "1;2;1;" "attached flagged" "attached twice" "attached plain"
 _lfRow "given as the operand of +% it is attached itself: the receiver holds 1, named for it" "1 lfLoop;" "flagged as the operand"
 _ofeq "listFlagT no nextGroup error line, nothing refused, both bodies compiled by the kant jitter" "$(grep -c '^nextGroup: ERROR' "$T/lf.e") $(grep -c '^REFUSED' "$T/lf.e") $(grep -c '^=== jitter: lf[A-Za-z]* built 1 called 1 ===' "$T/lf.e")" "0 0 2"
+
+#  holderMissT (Clay's GO 2 of 2026-12-30 10:35; docs/oneRoadRecon.md section 8, D2, D3, B, and section 14): THREE ANSWERS RULED AS THE NEW ROAD READS THEM, that no
+#  row asked the new road for. D2 and D3 are Tony's of 2026-12-28 11:27 (today's reading, rows only); clear(h) is SEQ 561 R3. New road only; the old road's
+#  answers stay pinned in bodies marked oldRoad (ruleThisT, ruleReturnT, newReturnKindT, clearHolderT) and go at step 8.
+run2 holderMissT "$T/hm.o" "$T/hm.e"; check "holderMissT runs" 0 $?
+sentinel "holderMissT sentinel" "$T/hm.e" "HOLDERMISST SENTINEL"
+_hmB () { sed -n "/^HM $1 *\$/,/^HM $2 *\$/p" "$T/hm.o" | sed '1d;$d' | grep -v '(no list)' | sed 's/ *$//' | tr '\n' '|'; }
+_ofeq "holderMissT D2 a holder handed to a call is the holder itself; *h is what it holds: dumpField(h) / dumpField(*h)" "$(_hmB 'dump holder' 'dump star') / $(_hmB 'dump star' 'dump end')" "hmH=hmLeaf| / hmLeaf=5|"
+_ofeq "holderMissT D2 return h; hands back the holder: the receiver holds something / what it dumps as" "$(sed -n 's/^HM back holds \([0-9]*\) *$/\1/p' "$T/hm.e") / $(_hmB 'back dump' 'back end')" "1 / hmV=hmH|"
+_ofeq "holderMissT D3 a lookup that finds nothing prints nothing; the hit beside it prints its value" "$(grep '^HM miss\|^HM hit' "$T/hm.o" | sed 's/ *$//' | tr '\n' '|')" "HM miss [ ]|HM hit [ 1 ]|"
+_ofeq "holderMissT clear(h) empties the holder and leaves the target (SEQ 561 R3): bound / target, holder after" "$(sed -n 's/^HM bound \([0-9]*\) *$/\1/p' "$T/hm.e") / $(sed -n 's/^HM cleared //p' "$T/hm.e" | sed 's/ *$//')" "1 / target t holder holds 0"
+_ofeq "holderMissT nothing refused" "$(grep -c '^REFUSED' "$T/hm.e")" "0"
 
 #  returnArgT (Clay's GO 1 of 2026-12-29 09:17; A3 of docs/oneRoadRecon.md section 8; SEQ 952, assigned by Clod): ON THE NEW ROAD `return argument;` HANDS BACK
 #  THE CALLER'S FIELD, not a field named argument. One seat: opReturnValue (Instruct.rtn, returnedArgument). Each shape is one body written twice, O marked

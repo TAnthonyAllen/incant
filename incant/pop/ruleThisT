@@ -21,7 +21,7 @@ define
         print "RT-2 tester's InvokeR shape ran past $$this":;
         return ANYtoken;
         };
-    rtAct code={
+    rtAct oldRoad code={
         atFirst = 7;
         atSecond = 8;
         $$this;

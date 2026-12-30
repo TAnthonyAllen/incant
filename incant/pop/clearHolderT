@@ -32,8 +32,8 @@ define
     chNClrArg code={ clear(argument); };
     chSee code={ print "CH TS argument tag" argument.taG:; };
     chBind code={ cH2 := tH2; };
-    chClrIn code={ clear(cH3); };
-    chClrLate code={ clear(cH4); };
+    chClrIn oldRoad code={ clear(cH3); };
+    chClrLate oldRoad code={ clear(cH4); };
     chOwn code={ cHA := tHA; clear(cHA); };
     chJit code={ clear(cH9); };
     ;
