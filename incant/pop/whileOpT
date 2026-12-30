@@ -19,7 +19,7 @@ define
     wc=0;
     wo=0;
     it1;
-    woAct code={ while wc < 2; qa qb + 1; print "O-NEXT":; };
+    woAct oldRoad code={ while wc < 2; qa qb + 1; print "O-NEXT":; };
     ;
 search WhileOpT Utilities UnitTests list;
 stop();

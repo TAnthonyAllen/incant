@@ -19,14 +19,14 @@ define
     pm;
     pe;
     pn;
-    puSetUp code={
+    puSetUp oldRoad code={
         hOp := nOp;
         hTgt := nTgt;
         hArg := nArg;
         hDataless := nEmpty;
         hNull := Grokking["zzzNoSuchRule"];
         };
-    puRun code={
+    puRun oldRoad code={
         pb +% hOp hTgt hArg;
         pm +% hOp nTgt nArg;
         pe +% hDataless nArg;

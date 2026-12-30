@@ -1,0 +1,36 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(HolderMissT);
+define
+    hmLeaf=5;
+    hmBag
+        one=1;
+    hmTgt="t";
+    hmCh;
+    hmV;
+    hmDump newRoad code={ hmH := hmLeaf; print "HM dump holder":; dumpField(hmH); print "HM dump star":; dumpField(*hmH); print "HM dump end":; };
+    hmRet newRoad code={ hmH := hmLeaf; return hmH; };
+    hmBack newRoad code={
+        hmV := hmRet();
+        cerr "HM back holds" hmV.isGrouP:;
+        print "HM back dump":; dumpField(hmV); print "HM back end":;
+        };
+    hmMiss newRoad code={ print "HM miss [" hmBag["noSuch"] "]":; print "HM hit [" hmBag["one"] "]":; };
+    hmClear newRoad code={ hmCh := hmTgt; cerr "HM bound" hmCh.isGrouP:; clear(hmCh); cerr "HM cleared target" hmTgt "holder holds" hmCh.isGrouP:; };
+    ;
+hmDump(); hmBack(); hmMiss(); hmClear();
+cerr "HOLDERMISST SENTINEL -- reached the foot":;
+stop();
+
+What this asks (Clay's GO 2 of 2026-12-30 10:35; docs/oneRoadRecon.md section 8, D2, D3 and B, and section 14). New road only: three answers that are
+ruled as the new road reads them and that no row asked the new road for.
+  D2 (Tony, 2026-12-28 11:27): a holder handed to a call or returned is the holder itself; what it holds is written *h.
+     hmDump: dumpField(hmH) prints the holder (hmH=hmLeaf); dumpField(*hmH) prints what it holds (hmLeaf=5).
+     hmBack: an action's `return hmH;` hands back the holder: the receiver holds something (1) and dumps as hmH=hmLeaf.
+     (newReturnKindT's nh row has the kind of a returned holder; returnArgT RA-6 has `return argument;` when the caller handed in a holder.)
+  D3 (Tony, 2026-12-28 11:27): a lookup that finds nothing prints nothing. hmMiss: "[ ]" for the miss, "[ 1 ]" for the hit beside it.
+  B, clear(h) (SEQ 561 R3, 2026-11-08: clear(h) empties the holder). hmClear: bound reads 1, then the target keeps its value (t) and the holder holds
+     nothing (0). clearHolderT's X2 and Z2 pin the old road's reading (the target emptied) in bodies marked oldRoad.
+The old road's answers to the same questions are pinned where they were: ruleThisT, ruleReturnT, newReturnKindT, pointerT X, clearHolderT. They go at step 8.

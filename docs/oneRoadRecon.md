@@ -512,3 +512,65 @@ times, `clear(x)` clears the items and leaves the list. Only a define that write
 **Switch on, in scratch** (two trees, `oneRoad=1` in a copy of `incant/setup`; trunk with seal 674's binary, the branch
 with its own): pop 255 red before, 247 now; no row red on the branch only. The eight: baselineTests' two (xpTest's
 `, ++result, ++result` reads 4 5 again: D5), flagNearT's one and replaceFlagT's five (A2).
+
+## 14. The fixtures that ask about the old road take oldRoad, and what is left (2026-12-30, SEQ 957, assigned by Clod)
+
+Branch `oldroad-fixtures`; Clay's GO 2 of 2026-12-30 10:35. Fixtures and rows only: no engine change, no library change.
+**Switch off: no row moves** (pop 4839 green, 4832 + 7 new rows, and the same 59 red).
+
+### ONE. What was marked
+
+A body whose QUESTION is the old road now carries the mark `oldRoad`, nothing respelled. These rows go at **step 8**,
+when `incant/grammar` retires (emptyStaysT's ES-5 at **7b**: its question is the old C++ jit's).
+
+| what | fixtures |
+|---|---|
+| section 8's C: the O twin of a body written twice, or the old road's control | loopAccessorT (5 bodies), callTruthT, ruleResultT, ifElseShapeT, holdCallT and holdCallJitT (9 each), listOperandsT (2), kwExprT (kO1), whileOpT, ifOpT, forOpT, doOpT (one control each), unaryClassT, emptyStaysT (esO1 to esO7, and esEmpty for ES-5) |
+| section 8's B, where the row pins the old answer | plusUnwrapT (the new road's is listOperandsT LO-8), clearHolderT (chClrIn, chClrLate), retProbe (tailBare; the new road's is newReturnT RT-5) |
+| section 8's D2 and D4, the old road's side | newReturnKindT (the ten o bodies), ruleReturnT (3), ruleThisT (rtAct), refuseLastT (4; the new road's is fourSmallT) |
+| not in section 8, but the same case: a twin named for the old road | takesTwoT (ttO1 to ttO8), postfixT (pxO1 to pxO9, pxK1), emptyCallT (the seven o bodies), newRoadMarkT (nmGoodOld) |
+
+callTruthT's old-road body is written by pop.sh, and ruleResultT and ifElseShapeT run one file twice: there pop.sh marks
+the OLD-ROAD COPY (`_oldTwin`: every plain action body; a rule's body is left alone) and the new-road copy is the file
+as written. Seen on the way: a RULE's body given the mark refuses (ruleResultT RR-19 went red until the helper left
+rules alone). Not looked into; no fixture marks a rule.
+
+**New rows, new road, for answers that were ruled and that nobody asked the new road for:** `incant/pop/holderMissT`
+(7 rows). D2 (Tony, 2026-12-28 11:27): `dumpField(h)` dumps the holder and `dumpField(*h)` what it holds; `return h;`
+hands back the holder. D3: a lookup that finds nothing prints nothing, the hit beside it prints. `clear(h)` empties the
+holder and leaves the target (SEQ 561 R3).
+
+**Named, not marked** (their question is not the old road):
+- **ruleExprT RE-6** (my pick of the two): re-pinned at the flip by a sentence, 2 fires to 3. The row asks the new
+  road's rule door; fId is only a helper whose own body is read through EXPRESSIOn once more. Marking fId would hide a
+  count that changes anyway the day the mark goes.
+- **traitFlagsT (4)**: its walk tests a holder (`tfA := hasAttributeS; if tfA;`), true while it holds something (Tony,
+  2026-12-23). The fixture's question is the trait flags; it wants `*tfA`, a respell.
+- **pointerT X and the dot's right-operand row (2)**: D3, the pin holds the old road's printed 0. Re-pinned at the flip.
+- **kgSwapT (2)**: counts new-road call lines in a run it expects to have none; every library body is one with the
+  switch on. It cannot be marked from inside the fixture. It goes at step 8 with the way back it tests.
+- **unaryNoTargetT (1)**: intended on both roads; with the switch on the body's refusal is two lines, not one.
+
+### TWO. What is still red with the switch on, beyond the bank, by cause (read-only; scratch)
+
+Two overlays of the tree, `oneRoad=1` in a copy of `incant/setup`; pop, the ladder and formsPop once each.
+**pop 151 rows** (188 before this stroke, 255 less the bank's 59 at seal 675); **formsPop 20; the ladder 2.**
+
+| cause | rows | fixtures | step |
+|---|---|---|---|
+| pushed text handed to `StatemenT()`, "a rule called with no argument" | pop 83, formsPop 14 | defineKeepT 22, defineNotEndedT 18, redefineCodeT 12, attrEmptiedT 10, unknownNameT 5, defineBodyT 5, heldFieldEndT 3, upToSetT 3, redefineLocalsT 3, attrEmptiedKT 1, collectStmtT 1; refusalsT 14 | **6** |
+| a body refuses: a keyword inside an expression | pop 19 | kindLiftT 9, kindJ1T 5, ctlStampT 2, iterT1m 2, iterT1 1 (iterT3's exit row is not printed) | 5: each body read, then the mark (7b where it is the old jit's) or a respell |
+| a body refuses: the left of an assignment is an instruct | pop 15 | valueTargetT 8, opEqFoldT 5, refuseScopeT 2 | 5, the same |
+| a body refuses: a list of adjacent operands | pop 3, ladder 2 | exprPinT 3; JPl | 5, the same (JPl: 7b) |
+| a body refuses: an operator given one operand | pop 3 | compileFloorT 2, percentT 1 | 5, the same |
+| a body refuses, one of a kind | pop 5 | queryT 3 (If handed up nothing), chainTruthT 1, unaryNoTargetT 1 | 5 |
+| a body I do not own has a trailing members | formsPop 6 | pourMembersT (`makeFieldList` in IncantForms/Windows) | 5, Tony's file |
+| the format is written after its item (ruled 2026-11-18: the format first) | pop 6 | reference 4 (the table's columns), baselineTests 1, baselineTestsNew 1 (unitTests' formatTest) | 5: a respell in a library and in WorkingOn/reference |
+| a holder tested for truth | pop 4 | traitFlagsT | 5: a respell |
+| D3's old pins | pop 2 | pointerT X, the dot's right-operand row | 5: re-pinned at the flip |
+| A5: a kantGrammar without its warm-up call ends at exit 139 | pop 3 | warmupT (its controls) | 5: not looked into |
+| re-pinned at the flip | pop 1 | ruleExprT RE-6 | 5 |
+| rows about the switch or the way back themselves | pop 7 | oneRoadT 3 (its own switch-off rows), kgSwapT 2, sayRoadT 1 (the say line out), the marked-bodies foot 1 (it follows sayRoadT) | 8 |
+
+151 = 83 + 19 + 15 + 3 + 3 + 5 + 6 + 4 + 2 + 3 + 1 + 7. **Step 6's 83 are more than half of it.** The five "a body
+refuses" lines are 45 rows in 14 fixtures: the next stroke of step 5 is to read each body and say mark or respell.

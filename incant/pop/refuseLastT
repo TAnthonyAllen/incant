@@ -6,10 +6,10 @@ registry(RefuseLastT);
 define
     ltOne=1;
     ltN=0;
-    ltIf code={ cerr "LT if before":; if ltOne; ; cerr "LT if after":; };
-    ltWhile code={ cerr "LT while before":; while ltOne; ; cerr "LT while after":; };
-    ltDo code={ cerr "LT do before":; do; while ltOne; };
-    ltControl code={ if ltOne; ltN = 5; cerr "LT control" ltN:; };
+    ltIf oldRoad code={ cerr "LT if before":; if ltOne; ; cerr "LT if after":; };
+    ltWhile oldRoad code={ cerr "LT while before":; while ltOne; ; cerr "LT while after":; };
+    ltDo oldRoad code={ cerr "LT do before":; do; while ltOne; };
+    ltControl oldRoad code={ if ltOne; ltN = 5; cerr "LT control" ltN:; };
     ;
 ltIf();
 ltWhile();

@@ -24,7 +24,7 @@ register(UnaryClass);
 define
     ucAlpha; ucBeta; ucGamma;
     ucBag   ucAlpha ucBeta ucGamma;
-    ucRun code={
+    ucRun oldRoad code={
         ucH := ucBag;
         cerr "UC-0 control  ucBag.listLengtH  bare  = " ucBag.listLengtH " (want 3 -- the bag really has three)":;
         cerr "UC-1 access   *ucH.listLengtH         = " ,*ucH.listLengtH " (want 3 -- deref bound to the PRIMARY)":;

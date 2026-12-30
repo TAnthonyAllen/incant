@@ -31,7 +31,7 @@ define
             argument +< *kBlock;
         };
     kA1 code={ qr = "preA"; qr = if qa; 1 else 2; print "A-NEXT" qr:; };
-    kO1 code={ qr = "preO"; qr = if qa; 1 else 2; print "O-NEXT" qr:; };
+    kO1 oldRoad code={ qr = "preO"; qr = if qa; 1 else 2; print "O-NEXT" qr:; };
     ;
 search KwExprT Utilities UnitTests list;
 qr = "pre";
