@@ -2752,7 +2752,11 @@ _ofeq "describeOwnT DQ-2 after an action body writes a bare describe: the same (
 #  property: the field's own word, its style's, or the nearest enclosing field's, as lineHeight. drawText (utilities) resolves it into the request
 #  and the floor (drawSpans) uses it in the loop that both measures and draws, and in the block count for valign. Every sheet but PG-7's says
 #  lineHeight=20 in Helvetica 12, so one line needs 20 and each further line 20 more; baselines are read from the PDF as the last ink row of an H.
-#  H7 (run 2026-12-31 on the branch, each change alone, then put back): see the commit; the reds are named there.
+#  H7 (run 2026-12-31 on the branch after the fix was committed, each change alone, then put back from git and checked by md5):
+#    (a) drawText never puts paragraphGap in the request (the climb's test made false): twelve of the fifteen rows fail; the three that stand are
+#        the ones that want the unsaid reading (PG-6 literal, PG-9's control, the marked-bodies foot is not this fixture's).
+#    (b) the floor's block count without its gaps (the spare computed from lines alone, rebuilt): PG-9's valign=bottom band reads
+#        "first 133 then 20 26 last 179" for "first 121 then 20 26 26 last 193", and its sheet draws 4 of 5 characters: the block is placed too low.
 echo ""
 echo "-- paragraph spacing, paragraphGap (paragraphGapT)."
 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip paragraphGapT)" > "$T/pg.o" 2> "$T/pg.e"; _pgx=$?
