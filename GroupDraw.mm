@@ -525,7 +525,9 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	if (isGROUP(kind)) {
 	::refusedSay("drawSpans", field->groupBody->tag, "its text is a group holding a group; one level only");
 	return 0; }
-	if (!isSTRING(kind) && !isTOKEN(kind)) return request;
+	//  aNumberShows a field holding a count or a number is drawn as print prints it, its percent sign with it, and measured the same; whether it holds one is asked of its KIND, never of its count, since a string has a count too, its length (Tony, 2026-12-31 15:47 and 16:00)
+	int numeric = isCOUNT(kind) || isNUMBER(kind);
+	if (!isSTRING(kind) && !isTOKEN(kind) && !numeric) return request;
 	//  topText a top's pointer slot shares its union with the text slot, so a top that holds a display and a string has lost the string
 	if (source->groupBody->flags.isPointer) {
 	::refusedSay("drawSpans", source->groupBody->tag, "a top keeps its display in its text slot; put the text on a child");
@@ -548,6 +550,12 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	GroupItem *literalSlot = request->get("literal");
 	int literal = (literalSlot && isCOUNT(literalSlot->groupBody->flags.data) && literalSlot->getCount() != 0);
 	char *text = source->getText();
+	//  itsOwnCopy getText prints a number into malloc memory; the floor keeps its own copy for this call and frees that one
+	char printedNumber[48];
+	if (numeric && text) {
+	snprintf(printedNumber, sizeof printedNumber, "%s", text);
+	free(text);
+	text = printedNumber; }
 	if (!text || !*text) return request;
 	CGContextRef ctx = 0;
 	if (!measuring) {

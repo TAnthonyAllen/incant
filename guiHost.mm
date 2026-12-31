@@ -347,6 +347,27 @@ static void editFinish(bool write, const char *why)
     else          printf("=== window edit ended: %s %s by %s, text [%s] ===\n", was.form, was.field, why, text);
     fflush(stdout);
     WindowRecord *w = windowOf(was.host);
+    //  typedIntoANumber the box was opened on a field that holds a count or a number (asked of its kind): what was typed is read as a number, a percent sign at its end kept. If it is not one, or the box was emptied, it is refused by name, nothing is written, and the window shows the old number again
+    unsigned int holds = was.spec ? was.spec->groupBody->flags.data : 0;
+    bool numeric = isCOUNT(holds) || isNUMBER(holds), whole = false, percent = false;
+    double typedNumber = 0;
+    if ( write && numeric ) {
+        const char *at = text;
+        while ( *at == ' ' || *at == '\n' || *at == '\t' ) at++;
+        char *end = 0;
+        typedNumber = strtod(at, &end);
+        bool read = end != at && (isdigit((unsigned char)*at) || *at == '-' || *at == '+' || *at == '.');
+        whole = read && !memchr(at, '.', end - at) && !memchr(at, 'e', end - at) && !memchr(at, 'E', end - at) && fabs(typedNumber) < 2.0e9;
+        if ( read && *end == '%' ) { percent = true; end++; }
+        while ( read && (*end == ' ' || *end == '\n' || *end == '\t') ) end++;
+        if ( !read || *end || typedNumber != typedNumber || fabs(typedNumber) > 1.0e300 ) {
+            refusedSayF("editDone", was.field, "it holds a number, and what was typed ([%s]) is not one; nothing written, the number stays", text);
+            write = false; } }
+    //  aCountTakesAFraction 5.5 typed over a count: kant's = keeps the kind of the field it writes, and would round. The field is made a number first, holding what it held, so the write that follows is a number into a number
+    if ( write && numeric && !whole && isCOUNT(holds) ) {
+        int percentWas = was.spec->groupBody->flags.isPercent;
+        was.spec->setNumber((double)was.spec->getCount());
+        was.spec->groupBody->flags.isPercent = percentWas; }
     GroupItem *done = write ? utilityAction("editDone") : 0;
     if ( done ) {
         GroupItem *edited = new GroupItem((char *)"edited");
@@ -359,6 +380,10 @@ static void editFinish(bool write, const char *why)
             memcpy(own, values[i], len + 1);
             //  emptiedIsAText an emptied box hands a text of no characters: the field then holds a string that is there and empty, which every reader measured takes (windowEditT E-6, E-7)
             part->setText(own);
+            //  asANumber text= is handed as the number it was read as, so editDone writes a number into a field that holds one
+            if ( i == 2 && numeric ) {
+                if ( whole ) part->setCount((int)typedNumber); else part->setNumber(typedNumber);
+                part->groupBody->flags.isPercent = percent ? 1 : 0; }
             edited->addAttribute(part); }
         //  toItsOwn the definition's field the box was opened on, held: editDone writes through it and looks nothing up by name
         if ( was.spec ) {
@@ -521,7 +546,8 @@ static bool editOpenNow(Layout *view, const char *form, const char *name, GroupI
     double asc = CTFontGetAscent(ct), desc = CTFontGetDescent(ct), lead = CTFontGetLeading(ct), lineH = asc + desc + lead;
     int fit = lineH > 0 ? (int)((f.size.height - 8) / lineH) : 1;
     unsigned int kind = field->groupBody->flags.data;
-    char *text = (isSTRING(kind) || isTOKEN(kind)) ? field->getText() : 0;
+    //  aNumberOpens a field holding a count or a number opens showing it as the floor draws it
+    char *text = (isSTRING(kind) || isTOKEN(kind) || isCOUNT(kind) || isNUMBER(kind)) ? field->getText() : 0;
     NSString *shown = (text && *text) ? [NSString stringWithUTF8String:text] : nil;
     //  insideTheBorder the widths of the field's sides, read as displayBorder reads them: a plain border is all four; naming a side draws only the sides named; a bare name is 1
     auto widthOf = [&](const char *side) -> double {

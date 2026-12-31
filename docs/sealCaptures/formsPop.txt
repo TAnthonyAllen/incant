@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2478928 bytes  Dec 31 15:22
+  bin   2479616 bytes  Dec 31 16:16
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -1021,5 +1021,25 @@
   ok    paragraphGapT PG-9 paragraphGap=0: every line 20 from the one above = [first 13 then 20 20 20 last 73]
   ok    paragraphGapT PG-9 valign=bottom in a frame 200 high: the block is counted with its gaps, so the last baseline is the foot's (193) and the distances are the same = [first 121 then 20 26 26 last 193]
   ok    paragraphGapT PG-10 the alongside pour, cut between two paragraphs: pgSide holds the first one's two lines and stops before the second (stop 1 0) / pgTail starts it at its top with no gap above and has one gap inside: two lines, 18 + 20 + 6 = [m pgSide 68/138 needs 40 stop 1 0 | m pgTail 70/70 needs 44 from 1 0 | d pgSide 68/138 next paragraph | d pgTail 70/70 next end from 1 0]
+
+-- a field shows what it holds: quoted names, two alike, numbers (fieldShowsT).
+  ok    fieldShowsT exit / sentinel / refusals on stderr (the three it makes on purpose: F-6, F-7, F-12) / on stdout = [4 1 3 0]
+  ok    fieldShowsT F-0 ONE: in a form a quoted name holds its own text, a string (two fields named 5, the multiplication sign, two words); a bare name holds nothing = [5=5(13) ×=×(13) 5=5(13) gutter=gutter(0) two words=two words(13)]
+  ok    fieldShowsT F-0 ONE: the floor draws each quoted name, every character, and never the bare name (gutter) / in another registry a quoted name is named and holds nothing, as before = [5 1/1;× 1/1;5 1/1;two words 9/9 / gutter drawn 0 / FS-ELSEWHERE elsewhere datA 0]
+  ok    fieldShowsT F-1 TWO: X typed in the SECOND of two fields named 5: the box opens on it, the second holds 5X and the first still 5; onEdit is handed the one typed in; the floor draws 1 and 2 characters = [5=5(13) 5=5X(13) / opened 5 [5];ended 5 [5X];editDone wrote 5X to fsHost 5;editDone fsHost 5 fired onEdit;FS-ONEDIT handed 5 holding [ 5X ] / 5 1/1;5 2/2]
+  ok    fieldShowsT F-2 TWO: then Y typed in the FIRST: it holds 5Y and the second keeps 5X = [5=5Y(13) 5=5X(13) / opened 5 [5];ended 5 [5Y];editDone wrote 5Y to fsHost 5;editDone fsHost 5 fired onEdit;FS-ONEDIT handed 5 holding [ 5Y ]]
+  ok    fieldShowsT F-0 THREE: what the fields hold as defined: counts 6, 42, 0; -3 a token; 5.5 a number; 55% a count (print leaves its sign off, the floor does not); "6" and hello strings; a field with no value = [six=6(5) big=42(5) zero=0(5) minus=-3(14) half=5.5(9) share=55(5) / quoted=6(13) hello=hello(13) empty=empty(0)]
+  ok    fieldShowsT F-0 THREE: the floor draws every one, by characters: 6 one, 42 two, 0 one (a zero shows), -3 two, 5.5 three, 55% three (its sign with it), "6" one, hello five (never its count); the field with no value is not drawn = [six 1/1;big 2/2;zero 1/1;minus 2/2;half 3/3;share 3/3;quoted 1/1;hello 5/5]
+  ok    fieldShowsT F-0b THREE: each box opened and left by Escape shows exactly what was written = [opened six [6];left six;opened big [42];left big;opened zero [0];left zero;opened minus [-3];left minus;opened half [5.5];left half;opened share [55%];left share;opened quoted [6];left quoted;opened hello [hello];left hello]
+  ok    fieldShowsT F-3 42 typed over six=6: a count, 42 (never 2, the length of what was typed); onEdit handed it; two characters drawn = [six=42(5) / opened six [6];ended six [42];editDone wrote 42 to fsHost six;editDone fsHost six fired onEdit;FS-ONEDIT handed six holding [ 42 ] / six 2/2]
+  ok    fieldShowsT F-4 0 typed over it: the count 0, and it shows (one character) = [six=0(5) / six 1/1]
+  ok    fieldShowsT F-5 5.5 typed over the count: it is the number 5.5, not rounded; three characters = [six=5.5(9) / six 3/3]
+  ok    fieldShowsT F-6 a word typed over zero=0: refused by name, nothing written, zero still the count 0 and still drawn = [1 / zero=0(5) / opened zero [0];ended zero [word] / zero 1/1]
+  ok    fieldShowsT F-7 half=5.5 emptied: refused by name, 5.5 stays and shows = [1 / half=5.5(9) / half 3/3]
+  ok    fieldShowsT F-8 7 typed over the number 5.5: the number 7, one character = [half=7(9) / half 1/1]
+  ok    fieldShowsT F-9 70% typed over share=55%: 70, its sign kept (three characters drawn) = [share=70(5) / opened share [55%];ended share [70%];editDone wrote 70 to fsHost share / share 3/3]
+  ok    fieldShowsT F-10 -8 typed over zero: the count -8 = [zero=-8(5) / zero 2/2]
+  ok    fieldShowsT F-11 42 typed over "6" and over hello: each holds a string and takes what is typed as a string = [quoted=42(13) hello=42(13)]
+  ok    fieldShowsT F-12 editDone handed a text for a field holding a number, by name and with no window reading it: refused by name, 42 stays; nothing else moved on the way = [1 / six=5.5(9) big=42(5) zero=-8(5) half=7(9) share=70(5) quoted=42(13) hello=42(13)]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 897 green, see above
+FORMS POP FAILED -- 915 green, see above

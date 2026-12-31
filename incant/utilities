@@ -4541,8 +4541,25 @@ define
         if edVia == 1;      edToH := *edR["to"];
         if edVia == 1;      edTo := **edToH;
         edV = string $*edR["text"]$;
+        // numberIntoNumber a field that holds a count or a number (asked of its kind) takes a number: the window read what was typed as one and hands text= as that number. A text handed for such a field is refused by name and nothing is written; written with =, the field would keep its kind and take the text's LENGTH
+        edPart := *edR["text"];
+        edHolds = *edTo.datA;
+        edGiven = *edPart.datA;
+        edNumF = 0;
+        if edHolds == 5;    edNumF = 1;
+        if edHolds == 9;    edNumF = 1;
+        edNumG = 0;
+        if edGiven == 5;    edNumG = 1;
+        if edGiven == 9;    edNumG = 1;
+        if edNumF == 1;
+            if edNumG == 0;
+                cerr "REFUSED" edN "-- it holds a number, and a text ([" edV "]) was handed for it; nothing written, the number stays (editDone)":;
+                popOwn.form := *edOwner;
+                windowRedraw(popOwn);
+                return;
         // textOnly the text alone is written, so the field keeps its attributes (F-169)
-        *edTo = edV.texT;
+        if edNumF == 0;     *edTo = edV.texT;
+        if edNumF == 1;     *edTo = *edPart;
         cout "=== editDone wrote" edV "to" edF edN "===":;
         edHas = 0;
         edL = *edTo.listLengtH;

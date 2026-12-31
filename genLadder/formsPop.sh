@@ -2796,6 +2796,43 @@ _ofeq "paragraphGapT PG-9 paragraphGap=0: every line 20 from the one above" "$(_
 _ofeq "paragraphGapT PG-9 valign=bottom in a frame 200 high: the block is counted with its gaps, so the last baseline is the foot's (193) and the distances are the same" "$(_pgb foot)" "first 121 then 20 26 26 last 193"
 _ofeq "paragraphGapT PG-10 the alongside pour, cut between two paragraphs: pgSide holds the first one's two lines and stops before the second (stop 1 0) / pgTail starts it at its top with no gap above and has one gap inside: two lines, 18 + 20 + 6" "$(_pgc)" "m pgSide 68/138 needs 40 stop 1 0 | m pgTail 70/70 needs 44 from 1 0 | d pgSide 68/138 next paragraph | d pgTail 70/70 next end from 1 0"
 
+#  ⚑ fieldShowsT -- A FIELD SHOWS WHAT IT HOLDS (Clay's GO 1 of 2026-12-31 15:59; Tony's rulings of 15:47 and 16:00; SEQ 964; branch field-shows).
+#  ONE: in a form a field named by a quoted text keeps that text as its value (aCTionDefinE's naming seat, FORMs only), so the floor draws it.
+#  TWO: the window keeps the definition's field the box was opened on (the clicked copy's spec) and hands it to editDone as to:=, so of two fields
+#  named alike each takes what was typed in it; with none handed, the first of that name, as before. THREE: a field holding a count or a number is
+#  drawn and measured as getText prints it, its percent sign with it; a box on such a field reads what is typed as a number and refuses by name what
+#  is not one. Kinds below: 13 a string, 14 a token, 5 a count, 9 a number, 0 nothing. windowEditT's shape and helpers. GCSTRESS=1000, not shown.
+#  H7: see the comment after the rows.
+echo ""
+echo "-- a field shows what it holds: quoted names, two alike, numbers (fieldShowsT)."
+GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$(ip fieldShowsT)" > "$T/fs.o" 2> "$T/fs.e"; _fsx=$?
+_fsb () { awk -v p="FS-PAGE $1 " '$0 == p {f=1; next} /^FS-PAGE /{f=0} f' "$2"; }
+#  _fsm <page> <names>: what the named members hold in the DEFINITION after the page, as name=value(kind)
+_fsm () { _fsb "$1" "$T/fs.o" | sed -n 's/^FS-MEMBER \(.*\) \[ \(.*\) \] datA \([0-9]*\) *$/\1=\2(\3)/p' | grep -E "^($2)=" | tr '\n' ' ' | sed 's/ $//'; }
+#  _fsd <page> <names>: the floor's first drawing of the named fields on the page (twelve fields are drawn each time), as name drawn/of
+_fsd () { _fsb "$1" "$T/fs.o" | sed -n 's/^=== drawSpans \(.*\) font .* drawn \([0-9]*\) of \([0-9]*\) next .*/\1 \2\/\3/p' | awk 'NR <= 12' | grep -E "^($2) " | tr '\n' ';' | sed 's/;$//'; }
+#  _fsw <page>: the window's and editDone's own lines on the page, cut down
+_fsw () { _fsb "$1" "$T/fs.o" | grep 'window edit opened\|window edit ended\|window edit cancelled\|editDone\|^FS-ONEDIT' | sed 's/^=== //; s/ *=== *$//; s/ *$//; s/window edit opened: fsHost \(.*\), one line (1 fit), text/opened \1/; s/window edit ended: fsHost \(.*\) by return, text/ended \1/; s/window edit cancelled: fsHost \(.*\) by escape, nothing written/left \1/' | tr '\n' ';' | sed 's/;$//'; }
+_fsN='six|big|zero|half|share|quoted|hello'
+_ofeq "fieldShowsT exit / sentinel / refusals on stderr (the three it makes on purpose: F-6, F-7, F-12) / on stdout" "$_fsx $(grep -c '^FIELDSHOWS SENTINEL' "$T/fs.e") $(grep -c 'REFUS' "$T/fs.e") $(grep -c 'REFUS' "$T/fs.o")" "4 1 3 0"
+_ofeq "fieldShowsT F-0 ONE: in a form a quoted name holds its own text, a string (two fields named 5, the multiplication sign, two words); a bare name holds nothing" "$(_fsm F-0 '5|×|gutter|two words')" "5=5(13) ×=×(13) 5=5(13) gutter=gutter(0) two words=two words(13)"
+_ofeq "fieldShowsT F-0 ONE: the floor draws each quoted name, every character, and never the bare name (gutter) / in another registry a quoted name is named and holds nothing, as before" "$(_fsd F-0 '5|×|gutter|two words') / gutter drawn $(_fsb F-0 "$T/fs.o" | grep -c '^=== drawSpans gutter ') / $(_fsb F-0 "$T/fs.o" | grep '^FS-ELSEWHERE' | sed 's/ *$//')" "5 1/1;× 1/1;5 1/1;two words 9/9 / gutter drawn 0 / FS-ELSEWHERE elsewhere datA 0"
+_ofeq "fieldShowsT F-1 TWO: X typed in the SECOND of two fields named 5: the box opens on it, the second holds 5X and the first still 5; onEdit is handed the one typed in; the floor draws 1 and 2 characters" "$(_fsm F-1 '5') / $(_fsw F-1) / $(_fsd F-1 '5')" "5=5(13) 5=5X(13) / opened 5 [5];ended 5 [5X];editDone wrote 5X to fsHost 5;editDone fsHost 5 fired onEdit;FS-ONEDIT handed 5 holding [ 5X ] / 5 1/1;5 2/2"
+_ofeq "fieldShowsT F-2 TWO: then Y typed in the FIRST: it holds 5Y and the second keeps 5X" "$(_fsm F-2 '5') / $(_fsw F-2)" "5=5Y(13) 5=5X(13) / opened 5 [5];ended 5 [5Y];editDone wrote 5Y to fsHost 5;editDone fsHost 5 fired onEdit;FS-ONEDIT handed 5 holding [ 5Y ]"
+_ofeq "fieldShowsT F-0 THREE: what the fields hold as defined: counts 6, 42, 0; -3 a token; 5.5 a number; 55% a count (print leaves its sign off, the floor does not); \"6\" and hello strings; a field with no value" "$(_fsm F-0 'six|big|zero|minus|half|share') / $(_fsm F-0 'quoted|hello|empty')" "six=6(5) big=42(5) zero=0(5) minus=-3(14) half=5.5(9) share=55(5) / quoted=6(13) hello=hello(13) empty=empty(0)"
+_ofeq "fieldShowsT F-0 THREE: the floor draws every one, by characters: 6 one, 42 two, 0 one (a zero shows), -3 two, 5.5 three, 55% three (its sign with it), \"6\" one, hello five (never its count); the field with no value is not drawn" "$(_fsd F-0 'six|big|zero|minus|half|share|quoted|hello|empty')" "six 1/1;big 2/2;zero 1/1;minus 2/2;half 3/3;share 3/3;quoted 1/1;hello 5/5"
+_ofeq "fieldShowsT F-0b THREE: each box opened and left by Escape shows exactly what was written" "$(_fsw F-0b)" "opened six [6];left six;opened big [42];left big;opened zero [0];left zero;opened minus [-3];left minus;opened half [5.5];left half;opened share [55%];left share;opened quoted [6];left quoted;opened hello [hello];left hello"
+_ofeq "fieldShowsT F-3 42 typed over six=6: a count, 42 (never 2, the length of what was typed); onEdit handed it; two characters drawn" "$(_fsm F-3 'six') / $(_fsw F-3) / $(_fsd F-3 'six')" "six=42(5) / opened six [6];ended six [42];editDone wrote 42 to fsHost six;editDone fsHost six fired onEdit;FS-ONEDIT handed six holding [ 42 ] / six 2/2"
+_ofeq "fieldShowsT F-4 0 typed over it: the count 0, and it shows (one character)" "$(_fsm F-4 'six') / $(_fsd F-4 'six')" "six=0(5) / six 1/1"
+_ofeq "fieldShowsT F-5 5.5 typed over the count: it is the number 5.5, not rounded; three characters" "$(_fsm F-5 'six') / $(_fsd F-5 'six')" "six=5.5(9) / six 3/3"
+_ofeq "fieldShowsT F-6 a word typed over zero=0: refused by name, nothing written, zero still the count 0 and still drawn" "$(_fsb F-6 "$T/fs.e" | grep -c '^REFUSED zero -- it holds a number, and what was typed (\[word\]) is not one; nothing written, the number stays (editDone)$') / $(_fsm F-6 'zero') / $(_fsw F-6) / $(_fsd F-6 'zero')" "1 / zero=0(5) / opened zero [0];ended zero [word] / zero 1/1"
+_ofeq "fieldShowsT F-7 half=5.5 emptied: refused by name, 5.5 stays and shows" "$(_fsb F-7 "$T/fs.e" | grep -c '^REFUSED half -- it holds a number, and what was typed (\[\]) is not one; nothing written, the number stays (editDone)$') / $(_fsm F-7 'half') / $(_fsd F-7 'half')" "1 / half=5.5(9) / half 3/3"
+_ofeq "fieldShowsT F-8 7 typed over the number 5.5: the number 7, one character" "$(_fsm F-8 'half') / $(_fsd F-8 'half')" "half=7(9) / half 1/1"
+_ofeq "fieldShowsT F-9 70% typed over share=55%: 70, its sign kept (three characters drawn)" "$(_fsm F-9 'share') / $(_fsw F-9) / $(_fsd F-9 'share')" "share=70(5) / opened share [55%];ended share [70%];editDone wrote 70 to fsHost share / share 3/3"
+_ofeq "fieldShowsT F-10 -8 typed over zero: the count -8" "$(_fsm F-10 'zero') / $(_fsd F-10 'zero')" "zero=-8(5) / zero 2/2"
+_ofeq "fieldShowsT F-11 42 typed over \"6\" and over hello: each holds a string and takes what is typed as a string" "$(_fsm F-11 'quoted|hello')" "quoted=42(13) hello=42(13)"
+_ofeq "fieldShowsT F-12 editDone handed a text for a field holding a number, by name and with no window reading it: refused by name, 42 stays; nothing else moved on the way" "$(_fsb F-12 "$T/fs.e" | grep -c '^REFUSED big -- it holds a number, and a text (\[ abc \]) was handed for it; nothing written, the number stays (editDone) *$') / $(_fsm F-12 "$_fsN")" "1 / six=5.5(9) big=42(5) zero=-8(5) half=7(9) share=70(5) quoted=42(13) hello=42(13)"
+
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
