@@ -2802,7 +2802,11 @@ _ofeq "paragraphGapT PG-10 the alongside pour, cut between two paragraphs: pgSid
 #  named alike each takes what was typed in it; with none handed, the first of that name, as before. THREE: a field holding a count or a number is
 #  drawn and measured as getText prints it, its percent sign with it; a box on such a field reads what is typed as a number and refuses by name what
 #  is not one. Kinds below: 13 a string, 14 a token, 5 a count, 9 a number, 0 nothing. windowEditT's shape and helpers. GCSTRESS=1000, not shown.
-#  H7: see the comment after the rows.
+#  H7 (2026-12-31, each run after the commit and restored from git, md5 checked; the pages of the fixture that then read differently):
+#    the naming seat clearing the text in FORMs too, as before (a build): every page; the quoted names hold nothing (kind 0) and are not drawn.
+#    the floor passing over counts and numbers, as before (a build): every page; of the numbers only -3, a text, is drawn.
+#    editDone ignoring to:=: F-1 on; X typed in the second of the two alike lands in the first.
+#    editDone's own guard off: F-12 alone; big=42 handed a text reads 3, the text's length.
 echo ""
 echo "-- a field shows what it holds: quoted names, two alike, numbers (fieldShowsT)."
 GCSTRESS=1000 perl -e 'alarm 120; exec @ARGV' "$B" "$(ip fieldShowsT)" > "$T/fs.o" 2> "$T/fs.e"; _fsx=$?
