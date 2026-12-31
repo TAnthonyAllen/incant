@@ -5,7 +5,7 @@ only built where it says BUILT. Everything else is a sketch for Tony to mark up.
 
 `r4` is `Dropbox/data/theBar-round4-2026-12-20`, theBar as it stood before the trim of 2026-12-20. A turn there is
 found by its writer and date, written here as (r4: CLOD 12-18). Rounds 1 to 3 are beside it, and `r5`,
-`theBar-round5-2026-12-23`, the trim of 2026-12-23.
+`theBar-round5-2026-12-23`, and `r6`, `theBar-round6-2026-12-31`, the trims of those days.
 
 ## How this book works
 
@@ -312,6 +312,9 @@ pay off big." The query is the AI's door: a model that can ask needs a much smal
   kant: its kind, where it is defined, its marks. Derived: where it is used. Nobody should type the third.
 - **Where-used is a walk, not a kept index.** An index goes stale without a word. New-road bodies can be walked for
   their calls; old-road bodies and bodies not yet built cannot (r4: CLOD 12-07, 12-10).
+- **Structure first, then the details** (Tony, 2026-12-30; r6, theBar CLAY and CLOD 12-30). The structure of an action is
+  for reading it, not running it: what for, handed, changes, calls, sections. One tree, a form for a person, text for an
+  AI. Calls can be generated; what it changes only in part, since a write through a holder lands where the holder points.
 - **One way of asking, several printers.** Paige wants a sentence, the app fields, an AI fixed places, Clod file and
   line. The answer is fields first; printing is separate.
 - **Source, query, pour.** A source is a field of records (delimitedData's runDelimit). A pour pours a field. Zero
@@ -332,9 +335,8 @@ Sort is its own thing (DOCKETED 12-19). Kant cannot read a clock; an action's co
   the reads are still wrong. His question: what does "next" mean for a field you named, when a field can sit in many
   lists?
 - **Nothing.** A field with no value reads as its own name. Kant lacks an empty value (`docs/languageGaps.md`).
-  BUILT: an empty answer stays empty (seal 624). Open: a cleared local reads true, so `if sortDescending;` is yes
-  when the word is left off (r4: CHATI 12-19 afternoon, not answered). Chati's two questions to keep apart: is the
-  attribute there, and what does its value say.
+  BUILT: an empty answer stays empty (seal 624); truth by value on the new road, a field with no value and no list
+  is false (seal 647). Chati's two questions to keep apart: is the attribute there, and what does its value say.
 - **Sameness.** `a is b`, BUILT seal 623.
 - **Globals an action can change.** lastREF (becoming a local; steps 1 to 3 BUILT), the one search list (a local one
   is RULED, not built), runDelimit's and treeWalk's working fields. The cure each time is a request field.
@@ -348,7 +350,7 @@ summary). Flags to attributes (docketed).
 
 **Where it stands.** `docs/setFrameInstanceRecon.md` and Topics/forms hold the design and its five rulings. BUILT:
 the instance (seal 617); resolve, measure, place (619); a poured row known by its record (627); a pour takes a
-record's cells as members (629). Next: the list form onto it (stroke 2), then stroke 3b.
+record's cells as members (629); the list form onto it (651). A manuscript builds its form (668) and pours on (673).
 
 **Open parts.**
 
