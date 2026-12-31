@@ -4534,6 +4534,12 @@ define
             cerr "REFUSED" edN "-- a write to it in" edF "and the form has no field of that name; nothing written (editDone)":;
             return;
         edTo := *tsFound;
+        // toItsOwn the window hands to:= the definition's field the box was opened on; the write goes through it, so of two fields named alike each takes what was typed in it (Tony, 2026-12-31 15:47). With none handed, the first of that name, as before
+        edVia = 0;
+        if *edR["to"];      edVia = 1;
+        // twoStars the first star reaches the to part, which holds the field; the second reaches the field
+        if edVia == 1;      edToH := *edR["to"];
+        if edVia == 1;      edTo := **edToH;
         edV = string $*edR["text"]$;
         // textOnly the text alone is written, so the field keeps its attributes (F-169)
         *edTo = edV.texT;
