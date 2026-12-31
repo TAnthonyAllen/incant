@@ -1,0 +1,133 @@
+register(fONTs);
+define
+    sourceFace family="Menlo" size=12;
+    ;
+register(FORMs);
+define
+    srcWord isRule chars^=[^ \t\r\n]+;
+    srcPart isRule srcWord^ tsSp^* tsLine^*;
+    srcText isRule srcPart+;
+    sourcePages;
+    srcName="formLesson";
+    srcAnchor="formLesson";
+    loadedName="none";
+    sourceCount=0;
+    formStart=1;
+    sourceIndex=1;
+    sourceRequest form;
+    lineEnd=(
+#);
+    ;
+define
+    sourceBuild newRoad code={
+        pathHere = string $"IncantForms/WorkingOn/belleBook/", srcName$;
+        getFile(pathHere);
+        bodyHere = string $pathHere$;
+        treeHere := srcText(bodyHere);
+        nodeHere := *treeHere.firsT;
+        indentHere = 0;
+        colNo = 0;
+        pageRows = 0;
+        fresh = 1;
+        while nodeHere.datA;
+            midHere := *nodeHere.firsT;
+            pieceHere := *midHere.firsT;
+            wordHere = string $*pieceHere$;
+            lengthHere = 0;
+            lengthHere = wordHere;
+            if wordHere == srcAnchor;
+                fresh = 1;
+                formStart = sourceCount + 1;
+            rightHere = colNo + lengthHere;
+            if rightHere > 100;
+                pageRows += 1;
+                colNo = indentHere + 4;
+                if pageRows < 39; *leafHere = string $*leafHere, lineEnd$;
+            if pageRows >= 39; fresh = 1;
+            if fresh;
+                sourceCount += 1;
+                nameHere = string $srcName, "page", sourceCount$;
+                leafHere := new(nameHere);
+                sourcePages :% *leafHere;
+                pageRows = 0;
+                fresh = 0;
+                padHere = colNo;
+                *leafHere = wordHere;
+                while padHere > 0;
+                    *leafHere = string $_ *leafHere$;
+                    padHere -= 1;
+            else
+                if rightHere > 100;
+                    padHere = colNo;
+                    while padHere > 0;
+                        *leafHere = string $*leafHere _$;
+                        padHere -= 1;
+                *leafHere = string $*leafHere, wordHere$;
+            colNo += lengthHere;
+            gapHere := *midHere.nexT;
+            while gapHere.datA;
+                if *gapHere.taG == "tsLine";
+                    indentHere = *gapHere.listLengtH;
+                    indentHere -= 1;
+                    colNo = indentHere;
+                    pageRows += 1;
+                    *leafHere = string $*leafHere, lineEnd$;
+                    padHere = indentHere;
+                    if pageRows >= 39; padHere = 0;
+                    while padHere > 0;
+                        *leafHere = string $*leafHere _$;
+                        padHere -= 1;
+                else
+                    *leafHere = string $*leafHere _$;
+                    colNo += 1;
+                gapHere := *gapHere.nexT;
+            nodeHere := *nodeHere.nexT;
+        };
+    sourcePaint newRoad code={
+        keyHere = string $srcName, "page", sourceIndex$;
+        sourcePanel.srcBody = sourcePages[keyHere];
+        sourcePanel.sourceBar.srcFolio = string $sourceIndex, " / ", sourceCount$;
+        print "SOURCE", sourceIndex, sourceCount:;
+        };
+    sourceRefresh newRoad code={
+        sourcePaint();
+        sourceRequest.form := sourcePanel;
+        windowLay(sourceRequest);
+        };
+    sourceForm newRoad code={ sourceIndex = formStart; sourceRefresh(); };
+    sourceActions newRoad code={ sourceIndex = 1; sourceRefresh(); };
+    sourcePrevious newRoad code={
+        if sourceIndex > 1; sourceIndex -= 1;
+        sourceRefresh();
+        };
+    sourceNext newRoad code={
+        if sourceIndex < sourceCount; sourceIndex += 1;
+        sourceRefresh();
+        };
+    openSource newRoad code={
+        srcName = argument.sourceFile;
+        srcAnchor = argument.sourceStart;
+        if loadedName != srcName;
+            sourceCount = 0;
+            sourceBuild();
+            loadedName = string $srcName$;
+        sourcePanel.sourceBar.srcLabel = string $srcName, "   /   kant"$;
+        sourcePanel.srcFooter = string $"IncantForms/WorkingOn/belleBook/", srcName, "     /     Saved source   ·   Long lines wrap"$;
+        sourceIndex = formStart;
+        sourcePaint();
+        show(sourcePanel);
+        };
+    ;
+define
+    sourcePanel window down x=35 y=35 width=794 height=758 margin=18 gap=8 title="What Is a Form?   /   Code" path="IncantForms/PDF/Chati.pdf" fill:=linen color:=ink font:=smallFace
+        sourceBar across height=32 gap=6
+            srcLabel="formLesson   /   kant" font:=emphasis valign=center;
+            jumpForm="Form" width=74 align=center valign=center fill:=rust color:=white onClick:=sourceForm;
+            jumpActions="Actions" width=78 align=center valign=center fill:=ink color:=white onClick:=sourceActions;
+            srcPrev="Previous" width=80 align=center valign=center fill:=ink color:=white onClick:=sourcePrevious;
+            srcFolio width=54 align=center valign=center;
+            srcNext="Next" width=64 align=center valign=center fill:=ink color:=white onClick:=sourceNext;
+        srcBody literal font:=sourceFace fill:=white lineHeight=16 margin=9;
+        srcFooter="IncantForms/WorkingOn/belleBook/formLesson     /     Saved source   ·   Long lines wrap" height=21 valign=center;
+    ;
+bail();

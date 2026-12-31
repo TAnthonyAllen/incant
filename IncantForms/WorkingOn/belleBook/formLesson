@@ -1,7 +1,13 @@
 register(FORMs);
 define
     readForm newRoad code={ show(formLesson); };
-    formLink="What Is a Form?     /     Rearrange the rehearsal   ›" text height=37 font:=headerFont color:=white fill:=ink align=center valign=center onClick:=readForm;
+    leaveLesson form;
+    nextGallery newRoad code={
+        show(gallery);
+        leaveLesson.form := formLesson;
+        windowClose(leaveLesson);
+        };
+    formLink="What Is a Form?     /     Take the forms tour   ›" text height=37 font:=headerFont color:=white fill:=ink align=center valign=center onClick:=readForm;
     wholeNumber newRoad code={
         digitsHere = argument.texT;
         lengthHere = 0;
@@ -101,8 +107,11 @@ define
     turnInner newRoad code={ innerWay = 1 - innerWay; arrangeLesson(); };
     restoreRow newRoad code={ outerWay = 0; innerWay = 0; arrangeLesson(); };
     formLesson window down x=760 y=50 width=665 height=808 margin=21 gap=4 title="What Is a Form?" path="IncantForms/PDF/Chati.pdf" fill:=linen color:=ink font:=readingFace
-        runningHead="WHAT IS INCANT?     /     AT REHEARSAL" text height=20 font:=smallFace color:=rust;
-        lessonTitle="What Is a Form?" text height=52 font:=displayFace;
+        runningHead="FORMS     /     01     AT REHEARSAL" text height=20 font:=smallFace color:=rust;
+        titleLine across height=52 gap=6
+            lessonTitle="What Is a Form?" font:=displayFace;
+            codeButton="Code" width=72 font:=emphasis color:=white fill:=ink align=center valign=center onClick:=openSource sourceFile="formLesson" sourceStart="formLesson";
+            nextForm="Next   /   Bigify  ›" width=136 font:=emphasis color:=white fill:=rust align=center valign=center onClick:=nextGallery;
         firstThought="Six pieces at five minutes each fill half an hour. Can you fit in a seventh? Change 6 to 7 and click outside the box. Then try four minutes apiece." text height=53 lineHeight=23;
         practice across height=250 gap=6 margin=6 border strokeColor:=rust
             factors across gap=3 margin=4 fill:=wash

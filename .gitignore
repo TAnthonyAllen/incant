@@ -122,3 +122,8 @@ IncantForms/PDF/whatIsIncant.pdf
 # IncantForms/WorkingOn/belleBook is Chati's (What Is Incant as a reader, with sound): its pictures and sound stay on disk, never tracked (Tony, 2026-11-17: no pictures in the repo; Clay's GO 1 of 2026-12-31)
 IncantForms/WorkingOn/belleBook/*.png
 IncantForms/WorkingOn/belleBook/*.wav
+# and tourArt (Tony's paintings), any .jpg, .jpeg or .mid there (Clay's note of 2026-12-31 16:45)
+IncantForms/WorkingOn/belleBook/tourArt/
+IncantForms/WorkingOn/belleBook/**/*.jpg
+IncantForms/WorkingOn/belleBook/**/*.jpeg
+IncantForms/WorkingOn/belleBook/**/*.mid
