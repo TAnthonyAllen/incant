@@ -1,0 +1,56 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(OperatorsNameHandsUpNothing);
+define
+    onN = 0;
+    onFor newRoad code={ onN = 0;
+        for onO in Operators;
+            onN = onN + 1;
+        cerr "PIN for x in Operators; counted (want the registry's count, as the control; today the body is refused):" onN:; };
+    onArg newRoad code={ cerr "PIN f(Operators) handed the registry on (want the same count; today refused):" onLen(Operators):; };
+    onHold newRoad code={ onH := Operators; cerr "PIN h := Operators; holds it (want 1; today refused):" onH.isGrouP:; };
+    onLen newRoad code={ onN = 0;
+        for onO in argument;
+            onN = onN + 1;
+        return onN; };
+    onSub newRoad code={ onS := Operators["call"]; cerr "CONTROL Operators[call] finds the op (want 1):" onS.isGrouP:; };
+    onOther newRoad code={ cerr "CONTROL another registry by its bare name, f(Utilities), is handed on:" onLen(Utilities):; };
+    ;
+cerr "ANCHOR operatorsNameHandsUpNothing -- the bare name Operators as an operand in a new-road body":;
+cerr "CONTROL handed in from the top level, onLen(Operators):" onLen(Operators):;
+fixOperatorsNameHandsUpNothingHere = 0;
+onFor();
+onArg();
+onHold();
+onSub();
+onOther();
+cerr "SENTINEL operatorsNameHandsUpNothing reached the foot":;
+stop();
+
+LANE:  kant
+BLAST: DISJOINT
+OWNER: Clod     (Clay's GO 1 of 2026-12-31 10:07, Tony approved 10:03: "FILE TWO FIXITS, your lane, not cured")
+NEEDED BEFORE THE SWITCH IS ON (the road to one road, step 5): queryT's QT-1h, QT-3h and their run row wait on this.
+SEVERITY: refused by a name that is not the cause. Narrow: one name. MIND step 7: kantGrammar's own rule actions say
+Operators["call"], Operators["seq"] and the like, which work; none says the bare name.
+
+operatorsNameHandsUpNothing -- on the new road the bare name Operators, standing as an operand, hands up nothing, and the
+body is refused under another name: `for x in Operators;` says "FORWARd -- its EXPRESSIOn handed up nothing";
+`f(Operators)` says "kgInst -- Operator +% -- an operand that is nothing"; `h := Operators;` says ":= takes two, it was
+given one"; `n = Operators.listLengtH;` says "Operators -- an operator in a prefix position with no target".
+Found 2026-12-31 (SEQ 961) reading queryT's two hand loops with oneRoad on; the same with the switch off in bodies marked
+newRoad, as here. Measured in kant, new road, action bodies, trunk at seal 682.
+
+The last message is the lead: the name is taken as an OPERATOR. Not looked into further. Operators["call"] works, the
+registry handed in as an argument from the top level works, and another registry's bare name (Utilities) works.
+Seen beside it, not varied: chainTruthT's ctReEmit, `generateParse(NamE);` with NamE a rule, is refused the same way
+("kgInst -- Operator +% -- an operand that is nothing"). It may be the same seat (a name that is not a plain field) or
+its own; that body is the old parser road's and carries oldRoad.
+
+NEXT: BEST GUESS -- one candidate, not ruled, not a recommendation.
+  1. The builder's test for "is this name an operator" finds the registry itself by its name. Grade: a reading of one
+     refusal message, nothing run. Promoted by reading where kantGrammar's name rule asks Operators for a name, and
+     running Operators[...]'s own name through it; killed if `Operators` is refused before that test.
+  Taken: the three PIN lines print (the two counts equal the top-level control's), and nothing is refused.
