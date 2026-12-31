@@ -574,3 +574,76 @@ Two overlays of the tree, `oneRoad=1` in a copy of `incant/setup`; pop, the ladd
 
 151 = 83 + 19 + 15 + 3 + 3 + 5 + 6 + 4 + 2 + 3 + 1 + 7. **Step 6's 83 are more than half of it.** The five "a body
 refuses" lines are 45 rows in 14 fixtures: the next stroke of step 5 is to read each body and say mark or respell.
+
+## 14b. Two computed sides: a wrong sum on the new road, cured (2026-12-31, branch `two-sides`, SEQ 962, assigned by Clod)
+
+Clay's GO 1 of 2026-12-31 10:07 (Tony's yes of 10:03). Found the same morning reading valueTargetT with the switch on (SEQ 961).
+Section 15 is kept for the redone table of section 14 (GO 2).
+
+**The defect.** Every arithmetic operator answers in one scratch field (`ruler.tempField`). `testOP` runs an instruct's right
+side (field[3]), then its left (field[2]). Nothing owned the right side's answer, so when BOTH sides were computed the left's
+answer stood in both: `-a + -b` read -6 for a 3, b 4. The old road copies the first answer out (copyOut in runAccCompare and
+runAccFold).
+
+**The count, before the cure** (trunk at seal 682; a 3, b 4, c 10, e 12, x 1.5, y 2.5; the old road's answer is the right one;
+the new road read the same interpreted, compiled by the kant jitter, and after `jitter;`):
+
+| shape | right | new road read |
+|---|---|---|
+| `-a + -b` | -7 | -6 |
+| `-a * -b` | 12 | 9 |
+| `a * b + -c` | 2 | 24 |
+| `a + b - -c` | 17 | 0 |
+| `a - b - -c - -e` | 21 | 0 |
+| `-a - -b` | 1 | 0 |
+| `a - b > -c` | 1 | 0 |
+| `a - b <= -c` | 0 | 1 |
+| `a * b == -c`, `a * b == -e` | 0 | 1 |
+| `a * b != -c` | 1 | 0 |
+| numbers `-x + -y` | -4 | -3 |
+| `x * y + -x` into a count | 2 | 8 |
+| a print item `,a * b + -c` | 2 | 24 |
+| `bag.one = -a + -b` | -7 | -6 |
+| `neg(a) + -b` (a user's action on the left) | -7 | -6 |
+| `-bag.two + -bag.one` (5 and 6) | -11 | -12 |
+
+Right before the cure too: `a - b < -c` and `a - b >= -c` (by luck: the wrong pair compares the same way), `if -a + -b == -7`
+(a literal side), `-a + neg(b)`, `neg(a) + neg(b)`, `dbl(a) * dbl(b)` (what a call hands back is a copy when it ran LAST; the
+right side runs first, so a call on the right is owned and a call on the left is not), `bag[one] = -a`, `bag.one += -a`,
+`bag[two] += a * b`, text (`s + -a`, `s + t + s`), and every shape with one computed side.
+
+**Does a shipped body write one?** The witness (`measureTwoSides`, armed by INCANT_TWOSIDES_PROBE) over 639 files (every
+fixture in incant/pop, incant/pop/jit and incant/fixits, tester, chati, scratch, runList, frontier, which load utilities,
+unitTests, kantGrammar, the jitter and the forms they show): two files reach the seat, twoSidesT and prefixDotT (one `==`, twice;
+its rows did not move). No shipped body does today. With the switch on every unmarked body is on this road, so that census is
+owed again in GO 2's proof.
+
+**The cure, one seat** (`testOP`, GroupActions.rtn, `twoSides`): when the right side's answer IS the scratch field and the left
+side is an instruct still to run, the answer is copied out first (`ownAnswer`: a new field, setContent, jitCarryCopy; the old
+road's copyOut). The compiled half needed no second seat: the kant jitter emits `call ptr @testOP` for a nested instruct, and the
+C++ walk after `jitter;` reads the same. A body with one computed side copies nothing. Extern canary 528 to 530.
+
+**A computed target is still refused by name:** valueTargetT, refuseScopeT and unaryNoTargetT's rows did not move.
+
+**What a show costs:** see the commit message of the stroke (chati alone, and the forms fleet, before and after).
+
+**The order of the sides, LOOKED AT, NOT CURED, Tony rules** (pinned as read in twoSidesT TS-41 to 45):
+
+| shape | old road (left first) | new road (right first), interpreted, compiled, after jitter |
+|---|---|---|
+| `next() - next()` (a counter) | -1 | 1 |
+| `next() * 10 + next()` | 12 | 21 |
+| `next() < next()` | 1 | 0 |
+| `++k - k` (k 5) | 0 | 0 |
+| `k - ++k` | 0 | 0 |
+
+Clod's lean: left first, as the old road and as the line reads. It is a change in testOP's order and in what the kant jitter
+emits, and argument-before-target is assumed in more seats than this one (the assignment family wants its right side first),
+so it is a stroke of its own with a census, not a line.
+
+**Seen beside it, not cured:** after `jitter;` a new-road body holding a chain of three that starts with text
+(`q = s + t + s;`) ends exit 139 in runOPslots with no target. The old C++ jit's path (pinned, not cured; step 7b retires it).
+Interpreted and compiled by the kant jitter it reads abcdab.
+
+**Two fixits filed, Clod's lane, not cured, both needed before the switch is on:** `incant/fixits/failedBuildSpoilsNext`
+(compileFloorT's 2 rows wait on it) and `incant/fixits/operatorsNameHandsUpNothing` (queryT's 3 rows wait on it).

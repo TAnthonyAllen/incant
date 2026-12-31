@@ -10545,6 +10545,15 @@ int 		made = 0;
 	return made;
 }
 
+// measureTwoSides witness of ownAnswer: an instruct's first side answered in the scratch field and was owned before its other side ran. Armed by INCANT_TWOSIDES_PROBE, inert otherwise; names the op
+extern "C" void measureTwoSides(GroupItem *op)
+{
+	
+	if ( !::getenv("INCANT_TWOSIDES_PROBE") ) return;
+	::fprintf(stderr,"TWOSIDES %s\n",op && op->groupBody->tag ? op->groupBody->tag : "(no op)");
+	
+}
+
 /*******************************************************************************
     A member's children point at the field the parse built. When addGroup adds a
     copy, they point at the copy instead (Tony, 2026-11-05; docs/parseLabelParent.md (retired 2026-11-11, git c3180398)).
@@ -12664,6 +12673,16 @@ GroupItem 	*body = arms->get(2);
 	if ( whileRuler->branchKind == 3 ) return bodyResult;
 	
 	return 0;
+}
+
+// ownAnswer the new road's copyOut (runAccCompare's and runAccFold's on the old road): an answer standing in the scratch field every arithmetic operator writes is copied out, its compiled value with it, before the instruct's other side runs
+extern "C" GroupItem *ownAnswer(GroupItem *op, GroupItem *answer)
+{
+GroupItem 	*keep = new GroupItem("acRun");
+	keep->setContent(answer);
+	::jitCarryCopy(keep,answer);
+	::measureTwoSides(op);
+	return keep;
 }
 
 /*******************************************************************************
@@ -15916,7 +15935,10 @@ GroupItem 	*argument = field->get(3);
 	 if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( !logicSkip && argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
 GroupItem 	*target = field->get(2);
 GroupItem 	*lookup = 0;
-	 if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) { lookup = target; target = ::testOP(target); } 
+	// twoSides the right side ran first: when it answered in the scratch field and the left side is still to run, it is owned first, or the left's answer would stand in both (-a + -b read -6 for a 3, b 4). One computed side pays nothing
+	 if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) {
+	if ( argument && argument == GroupControl::groupController->groupRules->tempField ) argument = ::ownAnswer(op,argument);
+	lookup = target; target = ::testOP(target); } 
 	// lookupMiss a by-name lookup on the left of an assign that finds nothing refuses by name, and the assign never sees the null (SEQ 443 R1')
 	if ( !target && ::refuseLookupMiss(op,lookup) )
 		return 0;

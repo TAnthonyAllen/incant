@@ -1,0 +1,579 @@
+Start();
+include(utilities);
+include(unitTests);
+registry(fILEs);
+define
+    kantGrammar File='incant/kantGrammar';
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantGrammar);
+include(kantJitter);
+search reset stack KantGrammar Grokking;
+search Utilities UnitTests KantJitter;
+registry(TwoSidesT);
+define
+    tsR = 0; tsQ = "q"; tsF = 0.5; tsK = 0; tsA = 3; tsB = 4; tsC = 10; tsE = 12; tsX = 1.5; tsY = 2.5; tsS = "ab"; tsT = "cd";
+    tsBag
+        one=5;
+        two=6;
+    tsNext newRoad code={ tsK = tsK + 1; return tsK; };
+    tsNeg newRoad code={ return -argument; };
+    tsDbl newRoad code={ return argument * 2; };
+    ts1O oldRoad code={
+        tsR = 0;
+        tsR = -tsA + -tsB;
+        cerr "TS-1 O" tsR:;
+        };
+    ts1N newRoad code={
+        tsR = 0;
+        tsR = -tsA + -tsB;
+        cerr "TS-1 N" tsR:;
+        };
+    ts2O oldRoad code={
+        tsR = 0;
+        tsR = -tsA * -tsB;
+        cerr "TS-2 O" tsR:;
+        };
+    ts2N newRoad code={
+        tsR = 0;
+        tsR = -tsA * -tsB;
+        cerr "TS-2 N" tsR:;
+        };
+    ts3O oldRoad code={
+        tsR = 0;
+        tsR = tsA * tsB + -tsC;
+        cerr "TS-3 O" tsR:;
+        };
+    ts3N newRoad code={
+        tsR = 0;
+        tsR = tsA * tsB + -tsC;
+        cerr "TS-3 N" tsR:;
+        };
+    ts4O oldRoad code={
+        tsR = 0;
+        tsR = tsA + tsB - -tsC;
+        cerr "TS-4 O" tsR:;
+        };
+    ts4N newRoad code={
+        tsR = 0;
+        tsR = tsA + tsB - -tsC;
+        cerr "TS-4 N" tsR:;
+        };
+    ts5O oldRoad code={
+        tsR = 0;
+        tsR = tsA - tsB - -tsC - -tsE;
+        cerr "TS-5 O" tsR:;
+        };
+    ts5N newRoad code={
+        tsR = 0;
+        tsR = tsA - tsB - -tsC - -tsE;
+        cerr "TS-5 N" tsR:;
+        };
+    ts6O oldRoad code={
+        tsR = 0;
+        tsR = -tsA - -tsB;
+        cerr "TS-6 O" tsR:;
+        };
+    ts6N newRoad code={
+        tsR = 0;
+        tsR = -tsA - -tsB;
+        cerr "TS-6 N" tsR:;
+        };
+    ts7O oldRoad code={
+        tsR = 0;
+        if tsA - tsB > -tsC; tsR = 1;
+        cerr "TS-7 O" tsR:;
+        };
+    ts7N newRoad code={
+        tsR = 0;
+        if tsA - tsB > -tsC; tsR = 1;
+        cerr "TS-7 N" tsR:;
+        };
+    ts8O oldRoad code={
+        tsR = 0;
+        if tsA - tsB < -tsC; tsR = 1;
+        cerr "TS-8 O" tsR:;
+        };
+    ts8N newRoad code={
+        tsR = 0;
+        if tsA - tsB < -tsC; tsR = 1;
+        cerr "TS-8 N" tsR:;
+        };
+    ts9O oldRoad code={
+        tsR = 0;
+        if tsA - tsB >= -tsC; tsR = 1;
+        cerr "TS-9 O" tsR:;
+        };
+    ts9N newRoad code={
+        tsR = 0;
+        if tsA - tsB >= -tsC; tsR = 1;
+        cerr "TS-9 N" tsR:;
+        };
+    ts10O oldRoad code={
+        tsR = 0;
+        if tsA - tsB <= -tsC; tsR = 1;
+        cerr "TS-10 O" tsR:;
+        };
+    ts10N newRoad code={
+        tsR = 0;
+        if tsA - tsB <= -tsC; tsR = 1;
+        cerr "TS-10 N" tsR:;
+        };
+    ts11O oldRoad code={
+        tsR = 0;
+        if tsA * tsB == -tsC; tsR = 1;
+        cerr "TS-11 O" tsR:;
+        };
+    ts11N newRoad code={
+        tsR = 0;
+        if tsA * tsB == -tsC; tsR = 1;
+        cerr "TS-11 N" tsR:;
+        };
+    ts12O oldRoad code={
+        tsR = 0;
+        if tsA * tsB != -tsC; tsR = 1;
+        cerr "TS-12 O" tsR:;
+        };
+    ts12N newRoad code={
+        tsR = 0;
+        if tsA * tsB != -tsC; tsR = 1;
+        cerr "TS-12 N" tsR:;
+        };
+    ts13O oldRoad code={
+        tsR = 0;
+        if tsA * tsB == -tsE; tsR = 1;
+        cerr "TS-13 O" tsR:;
+        };
+    ts13N newRoad code={
+        tsR = 0;
+        if tsA * tsB == -tsE; tsR = 1;
+        cerr "TS-13 N" tsR:;
+        };
+    ts14O oldRoad code={
+        tsR = 0;
+        if -tsA + -tsB == -7; tsR = 1;
+        cerr "TS-14 O" tsR:;
+        };
+    ts14N newRoad code={
+        tsR = 0;
+        if -tsA + -tsB == -7; tsR = 1;
+        cerr "TS-14 N" tsR:;
+        };
+    ts15O oldRoad code={
+        tsR = 0;
+        tsF = 0.5; tsF = -tsX + -tsY; tsR = tsF;
+        cerr "TS-15 O" tsR:;
+        };
+    ts15N newRoad code={
+        tsR = 0;
+        tsF = 0.5; tsF = -tsX + -tsY; tsR = tsF;
+        cerr "TS-15 N" tsR:;
+        };
+    ts16O oldRoad code={
+        tsR = 0;
+        tsR = tsX * tsY + -tsX;
+        cerr "TS-16 O" tsR:;
+        };
+    ts16N newRoad code={
+        tsR = 0;
+        tsR = tsX * tsY + -tsX;
+        cerr "TS-16 N" tsR:;
+        };
+    ts17O oldRoad code={
+        tsR = 0;
+        tsR = 7; cerr "TS-17 O item" ,tsA * tsB + -tsC:;
+        cerr "TS-17 O" tsR:;
+        };
+    ts17N newRoad code={
+        tsR = 0;
+        tsR = 7; cerr "TS-17 N item" ,tsA * tsB + -tsC:;
+        cerr "TS-17 N" tsR:;
+        };
+    ts18O oldRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.one = -tsA + -tsB; tsR = tsBag.one;
+        cerr "TS-18 O" tsR:;
+        };
+    ts18N newRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.one = -tsA + -tsB; tsR = tsBag.one;
+        cerr "TS-18 N" tsR:;
+        };
+    ts19O oldRoad code={
+        tsR = 0;
+        tsR = tsNeg(tsA) + -tsB;
+        cerr "TS-19 O" tsR:;
+        };
+    ts19N newRoad code={
+        tsR = 0;
+        tsR = tsNeg(tsA) + -tsB;
+        cerr "TS-19 N" tsR:;
+        };
+    ts20O oldRoad code={
+        tsR = 0;
+        tsR = -tsA + tsNeg(tsB);
+        cerr "TS-20 O" tsR:;
+        };
+    ts20N newRoad code={
+        tsR = 0;
+        tsR = -tsA + tsNeg(tsB);
+        cerr "TS-20 N" tsR:;
+        };
+    ts21O oldRoad code={
+        tsR = 0;
+        tsR = tsNeg(tsA) + tsNeg(tsB);
+        cerr "TS-21 O" tsR:;
+        };
+    ts21N newRoad code={
+        tsR = 0;
+        tsR = tsNeg(tsA) + tsNeg(tsB);
+        cerr "TS-21 N" tsR:;
+        };
+    ts22O oldRoad code={
+        tsR = 0;
+        tsR = tsDbl(tsA) * tsDbl(tsB);
+        cerr "TS-22 O" tsR:;
+        };
+    ts22N newRoad code={
+        tsR = 0;
+        tsR = tsDbl(tsA) * tsDbl(tsB);
+        cerr "TS-22 N" tsR:;
+        };
+    ts23O oldRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag["one"] = -tsA; tsR = tsBag.one;
+        cerr "TS-23 O" tsR:;
+        };
+    ts23N newRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag["one"] = -tsA; tsR = tsBag.one;
+        cerr "TS-23 N" tsR:;
+        };
+    ts24O oldRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.one += -tsA; tsR = tsBag.one;
+        cerr "TS-24 O" tsR:;
+        };
+    ts24N newRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.one += -tsA; tsR = tsBag.one;
+        cerr "TS-24 N" tsR:;
+        };
+    ts25O oldRoad code={
+        tsR = 0;
+        tsBag.two = 6; tsBag["two"] += tsA * tsB; tsR = tsBag.two;
+        cerr "TS-25 O" tsR:;
+        };
+    ts25N newRoad code={
+        tsR = 0;
+        tsBag.two = 6; tsBag["two"] += tsA * tsB; tsR = tsBag.two;
+        cerr "TS-25 N" tsR:;
+        };
+    ts26O oldRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.two = 6; tsR = -tsBag.two + -tsBag.one;
+        cerr "TS-26 O" tsR:;
+        };
+    ts26N newRoad code={
+        tsR = 0;
+        tsBag.one = 5; tsBag.two = 6; tsR = -tsBag.two + -tsBag.one;
+        cerr "TS-26 N" tsR:;
+        };
+    ts27O oldRoad code={
+        tsR = 0;
+        tsR = tsA + -tsB;
+        cerr "TS-27 O" tsR:;
+        };
+    ts27N newRoad code={
+        tsR = 0;
+        tsR = tsA + -tsB;
+        cerr "TS-27 N" tsR:;
+        };
+    ts28O oldRoad code={
+        tsR = 0;
+        tsR = tsA * tsB + tsC;
+        cerr "TS-28 O" tsR:;
+        };
+    ts28N newRoad code={
+        tsR = 0;
+        tsR = tsA * tsB + tsC;
+        cerr "TS-28 N" tsR:;
+        };
+    ts29O oldRoad code={
+        tsR = 0;
+        tsQ = "q"; tsQ = tsS + -tsA; cerr "TS-29 O text" tsQ:; tsR = 1;
+        cerr "TS-29 O" tsR:;
+        };
+    ts29N newRoad code={
+        tsR = 0;
+        tsQ = "q"; tsQ = tsS + -tsA; cerr "TS-29 N text" tsQ:; tsR = 1;
+        cerr "TS-29 N" tsR:;
+        };
+    ts30O oldRoad code={
+        tsR = 0;
+        tsQ = "q"; tsQ = tsS + tsT + tsS; cerr "TS-30 O text" tsQ:; tsR = 1;
+        cerr "TS-30 O" tsR:;
+        };
+    ts30N newRoad code={
+        tsR = 0;
+        tsQ = "q"; tsQ = tsS + tsT + tsS; cerr "TS-30 N text" tsQ:; tsR = 1;
+        cerr "TS-30 N" tsR:;
+        };
+    ts41O oldRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsNext() - tsNext();
+        cerr "TS-41 O" tsR:;
+        };
+    ts41N newRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsNext() - tsNext();
+        cerr "TS-41 N" tsR:;
+        };
+    ts42O oldRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsNext() * 10 + tsNext();
+        cerr "TS-42 O" tsR:;
+        };
+    ts42N newRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsNext() * 10 + tsNext();
+        cerr "TS-42 N" tsR:;
+        };
+    ts43O oldRoad code={
+        tsR = 0;
+        tsK = 0; if tsNext() < tsNext(); tsR = 1;
+        cerr "TS-43 O" tsR:;
+        };
+    ts43N newRoad code={
+        tsR = 0;
+        tsK = 0; if tsNext() < tsNext(); tsR = 1;
+        cerr "TS-43 N" tsR:;
+        };
+    ts44O oldRoad code={
+        tsR = 0;
+        tsK = 5; tsR = ++tsK - tsK;
+        cerr "TS-44 O" tsR:;
+        };
+    ts44N newRoad code={
+        tsR = 0;
+        tsK = 5; tsR = ++tsK - tsK;
+        cerr "TS-44 N" tsR:;
+        };
+    ts45O oldRoad code={
+        tsR = 0;
+        tsK = 5; tsR = tsK - ++tsK;
+        cerr "TS-45 O" tsR:;
+        };
+    ts45N newRoad code={
+        tsR = 0;
+        tsK = 5; tsR = tsK - ++tsK;
+        cerr "TS-45 N" tsR:;
+        };
+    ;
+search TwoSidesT;
+cerr "TS BEFORE":;
+ts1O();
+ts1N();
+ts2O();
+ts2N();
+ts3O();
+ts3N();
+ts4O();
+ts4N();
+ts5O();
+ts5N();
+ts6O();
+ts6N();
+ts7O();
+ts7N();
+ts8O();
+ts8N();
+ts9O();
+ts9N();
+ts10O();
+ts10N();
+ts11O();
+ts11N();
+ts12O();
+ts12N();
+ts13O();
+ts13N();
+ts14O();
+ts14N();
+ts15O();
+ts15N();
+ts16O();
+ts16N();
+ts17O();
+ts17N();
+ts18O();
+ts18N();
+ts19O();
+ts19N();
+ts20O();
+ts20N();
+ts21O();
+ts21N();
+ts22O();
+ts22N();
+ts23O();
+ts23N();
+ts24O();
+ts24N();
+ts25O();
+ts25N();
+ts26O();
+ts26N();
+ts27O();
+ts27N();
+ts28O();
+ts28N();
+ts29O();
+ts29N();
+ts30O();
+ts30N();
+ts41O();
+ts41N();
+ts42O();
+ts42N();
+ts43O();
+ts43N();
+ts44O();
+ts44N();
+ts45O();
+ts45N();
+cerr "TS COMPILED":;
+krResolve(ts1N);
+kwCompile(ts1N);
+ts1N();
+krResolve(ts2N);
+kwCompile(ts2N);
+ts2N();
+krResolve(ts3N);
+kwCompile(ts3N);
+ts3N();
+krResolve(ts4N);
+kwCompile(ts4N);
+ts4N();
+krResolve(ts5N);
+kwCompile(ts5N);
+ts5N();
+krResolve(ts6N);
+kwCompile(ts6N);
+ts6N();
+krResolve(ts7N);
+kwCompile(ts7N);
+ts7N();
+krResolve(ts8N);
+kwCompile(ts8N);
+ts8N();
+krResolve(ts9N);
+kwCompile(ts9N);
+ts9N();
+krResolve(ts10N);
+kwCompile(ts10N);
+ts10N();
+krResolve(ts11N);
+kwCompile(ts11N);
+ts11N();
+krResolve(ts12N);
+kwCompile(ts12N);
+ts12N();
+krResolve(ts13N);
+kwCompile(ts13N);
+ts13N();
+krResolve(ts14N);
+kwCompile(ts14N);
+ts14N();
+krResolve(ts15N);
+kwCompile(ts15N);
+ts15N();
+krResolve(ts16N);
+kwCompile(ts16N);
+ts16N();
+krResolve(ts17N);
+kwCompile(ts17N);
+ts17N();
+krResolve(ts18N);
+kwCompile(ts18N);
+ts18N();
+krResolve(ts19N);
+kwCompile(ts19N);
+ts19N();
+krResolve(ts20N);
+kwCompile(ts20N);
+ts20N();
+krResolve(ts21N);
+kwCompile(ts21N);
+ts21N();
+krResolve(ts22N);
+kwCompile(ts22N);
+ts22N();
+krResolve(ts23N);
+kwCompile(ts23N);
+ts23N();
+krResolve(ts24N);
+kwCompile(ts24N);
+ts24N();
+krResolve(ts25N);
+kwCompile(ts25N);
+ts25N();
+krResolve(ts26N);
+kwCompile(ts26N);
+ts26N();
+krResolve(ts27N);
+kwCompile(ts27N);
+ts27N();
+krResolve(ts28N);
+kwCompile(ts28N);
+ts28N();
+krResolve(ts29N);
+kwCompile(ts29N);
+ts29N();
+krResolve(ts30N);
+kwCompile(ts30N);
+ts30N();
+krResolve(ts41N);
+kwCompile(ts41N);
+ts41N();
+krResolve(ts42N);
+kwCompile(ts42N);
+ts42N();
+krResolve(ts43N);
+kwCompile(ts43N);
+ts43N();
+krResolve(ts44N);
+kwCompile(ts44N);
+ts44N();
+krResolve(ts45N);
+kwCompile(ts45N);
+ts45N();
+cerr "TWOSIDEST SENTINEL":;
+stop();
+
+twoSidesT -- TWO COMPUTED SIDES (Clay's GO 1 of 2026-12-31 10:07; Tony's yes of 10:03; SEQ 962, assigned by Clod).
+
+Every arithmetic operator answers in one scratch field (ruler.tempField). On the new road an instruct runs its RIGHT side, then its
+LEFT; before the cure nothing owned the right side's answer, so when both sides were computed the left's answer stood in both:
+-a + -b read -6 for a 3, b 4. The cure is one seat, testOP (GroupActions.rtn, twoSides): the right side's answer, when it stands in
+the scratch field and the left side is an instruct still to run, is copied out first (ownAnswer, the old road's copyOut). A body with
+one computed side copies nothing. The witness is measureTwoSides, armed by INCANT_TWOSIDES_PROBE.
+
+Each shape is one body written twice, O marked oldRoad and N marked newRoad. Every body runs once (TS BEFORE); then each N body is
+compiled by the kant jitter (krResolve, kwCompile) and runs again (TS COMPILED). pop.sh also runs a copy with the compile lines taken
+out and `jitter;` put at TS COMPILED: the frozen C++ walk. It leaves out TS-29 and TS-30 there: after `jitter;` a chain of three
+that starts with text ends exit 139 (seen 2026-12-31; the old C++ jit's path, pinned not cured, fixit jitterCrashTester's family).
+
+TS-1 to TS-6    sums, products and chains with two computed sides
+TS-7 to TS-14   compares in an if
+TS-15, TS-16    numbers; numbers into a count
+TS-17           a print item (the item is printed by the body; the row reads it)
+TS-18           an assignment through a dot
+TS-19 to TS-22  a user's action on a side (what a call hands back is a copy; the action's own body still writes the scratch field)
+TS-23 to TS-26  = and += whose left is found by a dot or a subscript; two dots negated
+TS-27, TS-28    controls, one computed side: right before the cure and after
+TS-29, TS-30    text
+TS-41 to TS-45  THE ORDER OF THE SIDES, PINNED AS READ, NOT RULED: the new road runs the right side first, the old road the left.
+                next() - next() is -1 on the old road and 1 on the new. Tony rules.
+H7, 2026-12-31, the binary before the cure (trunk at seal 682): TS-1 to 7, 10 to 13, 15 to 19 and 26 read wrong on the new road,
+interpreted, compiled by the kant jitter, and after jitter; (-6 9 24 0 0 0; 0 1 1 0 1; -3 8; item 24; -6 -6; -12).
