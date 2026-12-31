@@ -17,7 +17,7 @@ define
     ofK1;
     ofK2;
     ofN;
-    ofAct code={
+    ofAct oldRoad code={
         ofA = 10; ofB = 4; ofA < ofB += 1; ofC1 = ofA; ofC2 = ofB;
         ofS = "ab"; ofT = "cd"; ofS + ofT += "x"; ofK1 = ofS; ofK2 = ofT;
         ofA = 10; ofB = 4; ofQ = ofA < ofB += 1;

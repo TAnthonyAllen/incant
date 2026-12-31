@@ -9,7 +9,7 @@ define
     rsA="av"; rsB="bv"; rsC=1; rsD=5; rsN=10; rsZ=0;
     rfA="av"; rfB="bv"; rfC=1; rfD=5;
     ruN=10; ruB="bv"; ruC=1; ruD=5; ruZ=0;
-    rsBody code={
+    rsBody oldRoad code={
         -rsN += 3;
         rsB.noPrinT = 1;
         rsC = 7;
@@ -21,7 +21,7 @@ define
         rfC = 7;
         ++rfD;
         };
-    ruBody code={
+    ruBody oldRoad code={
         if ruZ == 1;    -ruN += 3;
         ruB.noPrinT = 1;
         ruC = 7;

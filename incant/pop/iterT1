@@ -37,7 +37,7 @@ define
     leafB   k l;
     trunk   leafA leafB;
 
-    walk code={
+    walk oldRoad code={
         print "at " taG argument:;
         iterate grup on argument;
         while ++grup

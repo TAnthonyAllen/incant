@@ -32,14 +32,14 @@ define
     leafB   k l;
     trunk   leafA leafB;
 
-    walkA code={
+    walkA oldRoad code={
         print "A " taG argument:;
         iterate grup on argument;
         while ++grup
             walkB(*grup);
         };
 
-    walkB code={
+    walkB oldRoad code={
         print "B " taG argument:;
         iterate grup on argument;
         while ++grup

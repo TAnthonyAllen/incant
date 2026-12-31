@@ -28,7 +28,7 @@ define
     triple  a b c;
     pair    x y;
 
-    twice code={
+    twice oldRoad code={
         iterate grup on argument;
         while ++grup
             print "P1 " taG grup:;
@@ -36,7 +36,7 @@ define
             print "P2 " taG grup:;
         };
 
-    rebind code={
+    rebind oldRoad code={
         iterate grup on argument;
         while ++grup
             print "R1 " taG grup:;
@@ -45,7 +45,7 @@ define
             print "R2 " taG grup:;
         };
 
-    resetSame code={
+    resetSame oldRoad code={
         iterate grup on argument;
         ++grup;
         grup := argument;
@@ -59,7 +59,7 @@ define
         handle and stamps the current entry instead; with it, and with iterBind
         reusing the existing source rather than stacking another, `iterate`
         is idempotent as TODO.md requires.  */
-    reIterate code={
+    reIterate oldRoad code={
         iterate grup on argument;
         ++grup;
         iterate grup on pair;
