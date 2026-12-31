@@ -7,6 +7,20 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-31 morning, seals 683 (stroke, bought: two-sides), 684 (stroke, bought: bodies-refuse) and 685 (SHUTDOWN). SEQ 962, 961 (assigned by Clod). STEP 5 OF THE ROAD, and a defect it turned up.
+    683, TWO COMPUTED SIDES: every arithmetic operator answers in one scratch field, and testOP runs an instruct's right side, then its left, so with both sides computed the left's answer stood in both
+        (-a + -b read -6 for 3 and 4; 16 shapes, the same interpreted, compiled by the kant jitter and after jitter;). Cured in one seat (GroupActions.rtn, testOP, twoSides): the right side's answer is
+        copied out (ownAnswer) only when it IS the scratch field and the left side is an instruct still to run. Witness measureTwoSides (INCANT_TWOSIDES_PROBE). Fleet: incant/pop/twoSidesT, 15 rows.
+        No library, form or driver body reaches the seat, switch off or on. docs/oneRoadRecon.md 14b.
+    NOT RULED, Tony's: the new road runs the RIGHT side first, the old road the left. next() - next() is -1 old, 1 new. Pinned as read (TS-41 to 45). Clay and Clod lean left first, a stroke of its own.
+    684, THE BODIES THAT REFUSE: 27 bodies in 12 fixtures marked oldRoad (step 8, or 7b where the question is the old jit's); unaryNoTargetT's row counts the named refusal. THE SMALL ONES respelled and
+        marked newRoad: the format first in WorkingOn/reference and unitTests' formatTest, traitFlagsT's *tfA, makeFieldList's for members grup in header;. docs/oneRoadRecon.md 15.
+        ON THE NEW ROAD A FORMAT STANDS FOR EVERY ITEM AFTER IT until the next format: "the format first" needs a closing #s before an item that is not to be padded. Taken as kant's, not ruled.
+    WITH THE SWITCH ON, beyond the bank: pop 102, formsPop 14, the ladder 0 (116 for 173). Step 6 is 97 of them. Left in step 5: queryT 3 and compileFloorT 2 (fixits operatorsNameHandsUpNothing and
+        failedBuildSpoilsNext, Clod's lane, both needed before the switch is on); percentT w = 50%; not ruled; warmupT's exit 139: an endless recursion (a body built on kantGrammar needs a helper whose
+        body, with the switch on, is read on kantGrammar again), cure one seat (refuse by name a body whose build is under way), not ordered.
+    SEEN, context: after jitter; a new-road chain of three that starts with text ends exit 139 in runOPslots (the old C++ jit's; step 7b).
+    NEXT: step 6, a read-only look Clay orders; GO 3 (a rule called with no argument reads the input) waits in incant++.
 2026-12-30 morning, seals 676 (stroke, bought: plusplus-print), 677 (stroke, bought: oldroad-fixtures) and 678 (SHUTDOWN). SEQ 956, 957 (assigned by Clod). STEP 5 GOING ON.
     676, D5: in a print, cerr, cout or string item, ++ or -- standing as a run of its own bumps the name after it, space or not; ,++ glued to the comma is shortcuts (Tony, 09:26:
         ambiguity from shortcuts is gated by the comma). Seat: kantGrammar's SHORTCUt names the rule SHORTCUTs, whose match test is shortcutBumpTest (C++, ++ and -- only; :+ :- $$ stay
