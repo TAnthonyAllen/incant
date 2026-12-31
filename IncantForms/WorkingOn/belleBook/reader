@@ -1,0 +1,108 @@
+include("IncantForms/WorkingOn/wikiBand/fields");
+include("IncantForms/WorkingOn/belleBook/concert");
+include("IncantForms/WorkingOn/belleBook/words");
+include("IncantForms/WorkingOn/belleBook/formLesson");
+register(FORMs);
+define
+    storyFile File="IncantForms/WorkingOn/belleBook/belle.txt";
+    noteFile File="IncantForms/WorkingOn/belleBook/notes.txt";
+    insideFile File="IncantForms/WorkingOn/belleBook/inside.txt";
+    insideCopy;
+    belleInside form:=insideCopy height=660;
+    storyCopy;
+    noteCopy;
+    belleStory form:=storyCopy height=660;
+    belleNotes form:=noteCopy height=660;
+    leafCopy;
+    articleFile File="IncantForms/WorkingOn/belleBook/article.txt";
+    pageNo=3;
+    portraitSize=130;
+    updateReq form;
+    ;
+paper.path = "IncantForms/PDF/Chati.pdf";
+paper.margin = 12;
+paper.gap = 10;
+openLines.lineHeight = 23;
+readingFace.size = 17;
+termFace.size = 17;
+define
+    turnPage newRoad code={
+        solo.height = portraitSize;
+        solo.portrait.width = portraitSize;
+        storyCopy := typeset(storyFile);
+        insideCopy := typeset(insideFile);
+        if pageNo == 4;
+            plainNotes := typeset(noteFile);
+            noteCopy := notesWithWords(*plainNotes);
+        whole := typeset(articleFile);
+        pageHere := copyDeep(paper);
+        sectionNo = 1;
+        for members piece in *whole;
+            partName = string $*piece.taG$;
+            if partName == "illustratedRehearsal"; sectionNo = 2;
+            if partName == "belleStory"; sectionNo = 3;
+            if partName == "belleNotes"; sectionNo = 4;
+            if partName == "belleInside"; sectionNo = 5;
+            if partName == "sectionHead";
+                if sectionNo >= 5; sectionNo += 1;
+            if sectionNo == pageNo;
+                *pageHere +/ copyDeep(*piece);
+        if pageNo == 2; *pageHere :% copyOf(*whole["pourOnward"]);
+        leafCopy := *pageHere;
+        print "BOOK", pageNo, portraitSize:;
+        };
+    refreshBook newRoad code={
+        turnPage();
+        readerBook.barTop.folio = string $pageNo, " / 8"$;
+        readerBook.barTop.sizeLabel = string $portraitSize, " pt"$;
+        updateReq.form := readerBook;
+        windowLay(updateReq);
+        };
+    backOne newRoad code={
+        if pageNo > 1; pageNo -= 1;
+        refreshBook();
+        };
+    forwardOne newRoad code={
+        if pageNo < 8; pageNo += 1;
+        refreshBook();
+        };
+    visitBelle newRoad code={
+        pageNo = 3;
+        portraitSize = 130;
+        refreshBook();
+        };
+    shrinkBelle newRoad code={
+        pageNo = 3;
+        if portraitSize > 90; portraitSize -= 20;
+        refreshBook();
+        };
+    growBelle newRoad code={
+        pageNo = 3;
+        if portraitSize < 210; portraitSize += 20;
+        refreshBook();
+        };
+    ;
+turnPage();
+define
+    readerBook window down x=50 y=40 width=666 height=770 margin=12 gap=8 path="IncantForms/PDF/Chati.pdf" title="What Is Incant?" fill:=linen color:=ink font:=roman
+        barTop across height=34 font:=smallFace gap=4
+            backPage="Previous" text width=80 align=center valign=center onClick:=backOne fill:=ink color:=white;
+            folio="3 / 8" text width=55 align=center valign=center;
+            nextPage="Next" text width=70 align=center valign=center onClick:=forwardOne fill:=ink color:=white;
+            spacer;
+            jump="Belle  /  Reset" text width=110 align=center valign=center onClick:=visitBelle fill:=rust color:=white;
+            less="Smaller" text width=68 align=center valign=center onClick:=shrinkBelle fill:=ink color:=white;
+            sizeLabel="130 pt" text width=60 align=center valign=center;
+            more="Larger" text width=68 align=center valign=center onClick:=growBelle fill:=ink color:=white;
+        bodySlot form:=leafCopy
+            editSource isHiddeN;
+    ;
+define
+    bookEdited newRoad code={ turnPage(); };
+    writing onEdit:=bookEdited;
+    ;
+rehearsal.program.title :% copyOf(writing.onEdit);
+rehearsal.duration.minutes :% copyOf(writing.onEdit);
+// Keep the original reachable for edits. The typeset page draws the visible rehearsal.
+readerBook.bodySlot.editSource +/ rehearsal;
+bail();

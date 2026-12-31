@@ -1,0 +1,81 @@
+register(cOLOr);
+define
+    ink=#103b40; rust=#ad3720; linen=#fff9ed; wash=#f4e8cf;
+    ;
+register(fONTs);
+define
+    roman family="Palatino" size=15;
+    emphasis family="Palatino" size=15 bold;
+
+    displayFace family="Palatino" size=38;
+    smallFace family="Helvetica" size=11 bold;
+    codeFace family="Courier" size=11;
+    ;
+register(sTYLEs);
+define
+    belleAccent font:=emphasis;
+    ;
+registry(Pieces);
+define
+    first="The Entertainer"; second="Clair de lune"; third="The Blue Danube"; waltz="Belle’s Waltz";
+    ;
+registry(Composers);
+define
+    third="Johann Strauss II"; first="Scott Joplin"; second="Claude Debussy"; waltz="Viola & Belle";
+    ;
+registry(Queued);
+define
+    first="·"; second="·"; third="·"; waltz="▶";
+    ;
+register(FORMs);
+define
+    trackKey="waltz";
+    chooseTune newRoad code={
+        picked = string $argument["pourEntry"]$;
+        print "PICK", picked:;
+        if picked == trackKey; return;
+        if Pieces[picked];
+            system("sh IncantForms/WorkingOn/belleBook/soundcheck stop");
+            Queued[trackKey] = "·";
+            trackKey = picked;
+            Queued[trackKey] = "▶";
+            soundcheck.tuneName = Pieces[trackKey];
+            soundcheck.artist = Composers[trackKey];
+            refreshBook();
+        };
+    ;
+define
+    programme down x=0 y=0 width=504 height=720 margin=17 gap=7 fill:=linen color:=ink font:=roman path="IncantForms/PDF/Chati.pdf";
+    labelText text width=100% height=21 font:=smallFace color:=rust;
+    concertTitle text width=100% height=51 font:=displayFace;
+    intro text width=100% lineHeight=20;
+    belleSample text width=100% literal font:=codeFace lineHeight=15;
+    ruleBar height=1 fill:=rust;
+    bill down="*" pour:=Pieces height=112
+        tune across height=28 onClick:=chooseTune
+            pickedMark="{Queued.each}" text width=24 color:=rust;
+            workName="{each}" text width=55% italic;
+            authorName="{Composers.each}" text align=right;
+    ;
+define
+    hearBelle newRoad code={
+        commandHere = string $"sh IncantForms/WorkingOn/belleBook/soundcheck ", trackKey, " </dev/null >/dev/null 2>&1 &"$;
+        print "PLAY", trackKey:;
+        system(commandHere);
+        };
+    soundcheck across height=42 margin=10 fill:=wash font:=smallFace
+        cue="SOUNDCHECK   ▶ / ■" text width=32% align=center valign=center fill:=rust color:=white onClick:=hearBelle;
+        tuneName="Belle’s Waltz" text width=36% align=center valign=center;
+        artist="Viola & Belle" text align=right valign=center;
+    ;
+define
+    portrait image="IncantForms/WorkingOn/belleBook/Belle.png" width=130;
+    spaceBeside width=15;
+    side text font:=readingFace lineHeight=22;
+    below text width=100% font:=readingFace lineHeight=22;
+    solo across height=130 receives:=side continues:=below;
+    ;
+solo +/ portrait;
+solo +/ spaceBeside;
+solo +/ side;
+bail();

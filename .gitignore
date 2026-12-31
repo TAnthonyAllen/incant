@@ -119,3 +119,6 @@ IncantForms/PDF/test.pdf
 # docs/sealCaptures/*.pdf: the form captures (genLadder/pdfCaptures.sh, SEQ 684) embed Tony's own pictures; kept on disk, never tracked (Tony, 2026-11-17: no pictures in the repo)
 docs/sealCaptures/*.pdf
 IncantForms/PDF/whatIsIncant.pdf
+# IncantForms/WorkingOn/belleBook is Chati's (What Is Incant as a reader, with sound): its pictures and sound stay on disk, never tracked (Tony, 2026-11-17: no pictures in the repo; Clay's GO 1 of 2026-12-31)
+IncantForms/WorkingOn/belleBook/*.png
+IncantForms/WorkingOn/belleBook/*.wav

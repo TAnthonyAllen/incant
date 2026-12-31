@@ -1,0 +1,104 @@
+register(dESCRIPTIONs);
+define
+    pour="pour makes a source available. Here the source is Pieces, and the bill makes one row for each piece.";
+    each="each is the current piece. Composers.each looks up the composer using the same key.";
+    soundcheck="soundcheck is a form. Its button plays or stops the recording chosen on the bill. Try it on page 3.";
+    receives="receives names the field that gets the story. Here it’s the narrow column beside Belle.";
+    continues="continues names the field that takes up the story where the narrow column ran out of room.";
+    Pieces="Pieces supplies the titles and the order of the bill. Its keys also identify the recordings.";
+    Composers="Composers matches each piece with its composer by name, even if the lists are in different orders.";
+    chooseTune="chooseTune uses the key of the row you clicked. It moves the arrow and sets up Soundcheck.";
+    belleAccent="belleAccent is the name of a style. Change it once to redress every phrase that wears it.";
+    ;
+register(FORMs);
+define
+    explainHere newRoad code={
+        keyHere = string $argument$;
+        if dESCRIPTIONs[keyHere];
+            wordBox = dESCRIPTIONs[keyHere];
+            print "EXPLAIN", keyHere, wordBox:;
+            refreshBook();
+        };
+    wordBox="Kant looks up each word in dESCRIPTIONs. Write one explanation and every occurrence of that word in these examples can use it.";
+    glossaryTitle text font:=sectionFace height=34;
+    wordPanel text height=52 width=100% font:=roman color:=ink fill:=wash;
+    codeRow overlay height=21 font:=codeFace;
+    wordX=0;
+    codeBit text x=0 y=0 height=21 width=12 literal;
+    codeKey text x=0 y=0 height=21 width=12 literal color:=rust onClick:=explainHere;
+    wName isRule wAlpha^=[a-zA-Z0-9];
+    wRest isRule wOther^=[^a-zA-Z0-9 \t\n\r];
+    wPiece isRule
+        wName^;
+        wRest^;
+    wSp isRule sp^-=[\t\r ];
+    wNl isRule nl^-=[\n];
+    wLine isRule wNl^ wSp^*;
+    wUnit isRule wPiece^ wSp^* wLine^*;
+    wList isRule wUnit+;
+    wordSheet;
+    oneRow;
+    wordValue;
+    wordSize=0;
+    emitBit newRoad code={
+        if wordSize == 0; return;
+        bit := copyDeep(codeBit);
+        if dESCRIPTIONs[wordValue]; bit := copyDeep(codeKey);
+        *bit = wordValue;
+        *bit.width = wordSize * 7 + 8;
+        *bit.x = wordX;
+        wordX += wordSize * 7;
+        *oneRow +/ *bit;
+        wordSize = 0;
+        };
+    endRow newRoad code={
+        emitBit();
+        *wordSheet +/ *oneRow;
+        oneRow := copyDeep(codeRow);
+        wordX = 0;
+        };
+    showWords newRoad code={
+        oneRow := copyDeep(codeRow);
+        wordX = 0;
+        wordSize = 0;
+        lastKind = "";
+        tree := wList(argument);
+        unit := *tree.firsT;
+        while unit.datA != 0;
+            pc := *unit.firsT;
+            leaf := *pc.firsT;
+            kindHere = string $*leaf.taG$;
+            if kindHere != lastKind; emitBit();
+            lastKind = kindHere;
+            if wordSize == 0; wordValue = string $*leaf.texT$;
+            else wordValue = string $wordValue, *leaf.texT$;
+            wordSize += 1;
+            spaceHere := *pc.nexT;
+            while spaceHere.datA != 0;
+                emitBit();
+                gapName = string $*spaceHere.taG$;
+                if gapName == "wSp";
+                    wordX += 7;
+                if gapName == "wLine";
+                    endRow();
+                    indentHere = *spaceHere.listLengtH;
+                    if indentHere > 1;
+                        wordX = indentHere * 7 - 7;
+                spaceHere := *spaceHere.nexT;
+            unit := *unit.nexT;
+        if wordSize > 0; endRow();
+        };
+    notesWithWords newRoad code={
+        wordSheet := copyDeep(programme);
+        for members partHere in argument;
+            nameHere = string $*partHere.taG$;
+            if nameHere == "belleSample";
+                showWords(*partHere);
+            else
+                *wordSheet +/ copyDeep(*partHere);
+        wordPanel = wordBox;
+        *wordSheet +/ copyDeep(wordPanel);
+        return *wordSheet;
+        };
+    ;
+bail();

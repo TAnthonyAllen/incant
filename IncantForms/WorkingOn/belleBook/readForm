@@ -1,0 +1,9 @@
+// From Groups run incant IncantForms/WorkingOn/belleBook/readForm
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+include("IncantForms/WorkingOn/belleBook/reader");
+windows = 1;
+show(formLesson);
+stop();

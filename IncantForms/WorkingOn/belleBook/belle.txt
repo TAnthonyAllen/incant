@@ -1,0 +1,17 @@
+{programme:}
+{labelText:}
+THE LANTERN ROOM     /     NEW YEAR’S EVE     /     8 PM
+{concertTitle:}
+The Southern Belle
+{intro:}
+Ten fingers, one squeeze and {belleAccent: a whole orchestra}.
+{ruleBar:}
+{labelText:}
+ON THE BILL     /     Choose a title or composer, then click Soundcheck
+{bill:}
+{ruleBar:}
+{labelText:}
+MEET BELLE
+{solo:}
+Belle learnt to waltz standing on her father’s shoes. He played the accordion and she counted the steps. One night he put the instrument in her hands and asked her to play while he danced. “I knew what to do with my right hand,” she says. “It was the left that kept trying to lead.” Listen for that left hand tonight. By the time the Danube comes round it will have the whole room on its feet.
+{soundcheck:}

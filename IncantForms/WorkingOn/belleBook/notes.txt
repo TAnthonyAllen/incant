@@ -1,0 +1,38 @@
+{programme:}
+{glossaryTitle:}
+We don’t need no stinking hyperlinks
+{intro:}
+Click a red word. The author put no links in these examples.
+{labelText:}
+01     /     GIVE A PHRASE A STYLE
+{belleSample:}
+Ten fingers, one squeeze and {belleAccent: a whole orchestra}.
+{intro:}
+Change the font in belleAccent. Leave the manuscript alone.
+{ruleBar:}
+{labelText:}
+02     /     ONE ROW, TWO SOURCES
+{belleSample:}
+bill down="*" pour:=Pieces height=112
+    tune across height=28 onClick:=chooseTune
+        workName="{each}" text width=55% italic;
+        authorName="{Composers.each}" text align=right;
+{intro:}
+Pieces sets the order. Composers matches by key.
+{ruleBar:}
+{labelText:}
+03     /     BRING IN A FORM
+{belleSample:}
+    {soundcheck:}
+{intro:}
+That one line puts the soundcheck form on the sheet.
+{ruleBar:}
+{labelText:}
+04     /     LET THE WORDS FIND THEIR WAY ROUND BELLE
+{belleSample:}
+solo across height=130 receives:=side continues:=below;
+solo +/ portrait;
+solo +/ spaceBeside;
+solo +/ side;
+{intro:}
+The story starts beside Belle and continues below her.

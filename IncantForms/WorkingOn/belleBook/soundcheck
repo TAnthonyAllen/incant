@@ -1,0 +1,25 @@
+#!/bin/sh
+cd "$(dirname "$0")" || exit 1
+lock="${TMPDIR:-/tmp}/incant-belle-$UID.playing"
+case "$1" in
+    stop) if test -d "$lock"; then
+              mkdir "$lock/stop" 2>/dev/null
+              for n in 1 2 3 4 5 6 7 8 9 10; do test -d "$lock" || break; sleep 0.02; done
+          fi
+          exit 0;;
+    first|second|third) file="$1.wav";;
+    waltz) file=Belle.wav;;
+    *) exit 1;;
+esac
+if ! mkdir -m 700 "$lock" 2>/dev/null; then
+    mkdir "$lock/stop" 2>/dev/null
+    exit 0
+fi
+trap 'rmdir "$lock/stop" 2>/dev/null; rmdir "$lock"' EXIT
+/usr/bin/afplay "$file" &
+player=$!
+while kill -0 "$player" 2>/dev/null; do
+    if [ -d "$lock/stop" ]; then kill "$player" 2>/dev/null; break; fi
+    sleep 0.08
+done
+wait "$player"

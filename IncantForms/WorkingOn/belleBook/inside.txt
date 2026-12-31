@@ -1,0 +1,29 @@
+{programme:}
+{concertTitle:}
+Under the covers
+{intro:}
+Click Claude Debussy. How did the arrow find Clair de lune?
+{labelText:}
+ONE NAME IN THREE PLACES
+{intro:}
+The bill takes its rows from Pieces. The key {belleAccent: second} names Clair de lune in Pieces and Claude Debussy in Composers. Click either cell and the row’s action gets the same key. Soundcheck now plays second.wav.
+{ruleBar:}
+{labelText:}
+WHERE DID THE MUSIC COME FROM?
+{intro:}
+For three pieces we began with MIDI scores from the Mutopia Project. MIDI tells us which notes to play and when. We made short piano recordings from those instructions.
+{intro:}
+For Belle we wrote the score in kant. Here’s the first bar.
+{belleSample:}
+invitation chord="Am" tempo=146 viola="E5 D#5 E5 A5 C6 B5" belle="R:6";
+{intro:}
+Viola plays six notes. Belle waits a bar. That’s what R:6 says. Kant works out who plays what and when. From that performance Swift makes both a MIDI score and a WAV recording. Soundcheck plays the WAV in all four cases.
+{ruleBar:}
+{labelText:}
+NO HTML
+{intro:}
+There’s no HTML anywhere on Belle’s page. Here’s the entire line that puts the concert programme in this article.
+{belleSample:}
+    {belleStory:}
+{intro:}
+The programme has a manuscript of its own. Incant typesets it into a form. The field named {belleAccent: belleStory} gives that form a place in the article, with its portrait, its bill and its working Soundcheck button.

@@ -1,0 +1,159 @@
+register(FORMs);
+define
+    readForm newRoad code={ show(formLesson); };
+    formLink="What Is a Form?     /     Rearrange the rehearsal   ›" text height=37 font:=headerFont color:=white fill:=ink align=center valign=center onClick:=readForm;
+    wholeNumber newRoad code={
+        digitsHere = argument.texT;
+        lengthHere = 0;
+        lengthHere = digitsHere;
+        if lengthHere == 0; return -1;
+        sumHere = 0;
+        while digitsHere.datA;
+            dHere = digitsHere.numbeR;
+            if dHere == 0; break;
+            if dHere == 10;
+                if lengthHere == 1; return -1;
+                ++digitsHere;
+                if digitsHere.datA != 0; return -1;
+                break;
+            if dHere < 48; return -1;
+            if dHere > 57; return -1;
+            sumHere = sumHere * 10 + dHere - 48;
+            if sumHere > 999; return -1;
+            ++digitsHere;
+        return sumHere;
+        };
+    recalculate newRoad code={
+        piecesHere = wholeNumber(formLesson.practice.factors.countBox);
+        minutesHere = wholeNumber(formLesson.practice.factors.timeBox);
+        formLesson.practice.timeResult.balance = "Use whole numbers";
+        if piecesHere < 0;
+            formLesson.practice.timeResult.answerBox = "Check pieces";
+            return;
+        if minutesHere < 0;
+            formLesson.practice.timeResult.answerBox = "Check minutes";
+            return;
+        totalHere = piecesHere * minutesHere;
+        formLesson.practice.timeResult.answerBox = string $"= ", totalHere _ "min"$;
+        leftHere = 30 - totalHere;
+        if leftHere < 0;
+            overHere = totalHere - 30;
+            formLesson.practice.timeResult.balance = string $overHere _ "min over"$;
+        if leftHere == 0; formLesson.practice.timeResult.balance = "A perfect fit";
+        if leftHere > 0; formLesson.practice.timeResult.balance = string $leftHere _ "min to spare"$;
+        print "TIMING", piecesHere, minutesHere, totalHere:;
+        };
+
+    lessonReq form;
+    outerWay=0;
+    innerWay=0;
+    sketchMiddle=(
+    factors #);
+    sketchEnd=(
+        countBox text editable;
+        '×';
+        timeBox text editable;
+    timeResult down
+        heading text editable;
+        answerBox text;
+        balance text;#);
+    sketchPractice newRoad code={
+        rowDir = "across";
+        fieldDir = "across";
+        panelHere := formLesson.practice;
+        pairHere := formLesson.practice.factors;
+        if *panelHere["down"]; rowDir = "down";
+        if *pairHere["down"]; fieldDir = "down";
+
+        formLesson.underneath.liveSketch = string $"practice " , rowDir, sketchMiddle, fieldDir, sketchEnd$;
+        };
+    arrangeLesson newRoad code={
+        rHere := formLesson.practice;
+        fHere := formLesson.practice.factors;
+        if outerWay == 0;
+            *rHere -% new("down");
+            *rHere :% new("across");
+
+            formLesson.outerLine.outerState = "across";
+            formLesson.outerLine.outerButton = "Set down";
+        if outerWay == 1;
+            *rHere -% new("across");
+            *rHere :% new("down");
+
+            formLesson.outerLine.outerState = "down";
+            formLesson.outerLine.outerButton = "Set across";
+        if innerWay == 0;
+            *fHere -% new("down");
+            *fHere :% new("across");
+            formLesson.innerLine.innerState = "across";
+            formLesson.innerLine.innerButton = "Set down";
+        if innerWay == 1;
+            *fHere -% new("across");
+            *fHere :% new("down");
+            formLesson.innerLine.innerState = "down";
+            formLesson.innerLine.innerButton = "Set across";
+        sketchPractice();
+        print "ARRANGED", outerWay, innerWay:;
+        lessonReq.form := formLesson;
+        windowLay(lessonReq);
+        };
+    turnOuter newRoad code={ outerWay = 1 - outerWay; arrangeLesson(); };
+    turnInner newRoad code={ innerWay = 1 - innerWay; arrangeLesson(); };
+    restoreRow newRoad code={ outerWay = 0; innerWay = 0; arrangeLesson(); };
+    formLesson window down x=760 y=50 width=665 height=808 margin=21 gap=4 title="What Is a Form?" path="IncantForms/PDF/Chati.pdf" fill:=linen color:=ink font:=readingFace
+        runningHead="WHAT IS INCANT?     /     AT REHEARSAL" text height=20 font:=smallFace color:=rust;
+        lessonTitle="What Is a Form?" text height=52 font:=displayFace;
+        firstThought="Six pieces at five minutes each fill half an hour. Can you fit in a seventh? Change 6 to 7 and click outside the box. Then try four minutes apiece." text height=53 lineHeight=23;
+        practice across height=250 gap=6 margin=6 border strokeColor:=rust
+            factors across gap=3 margin=4 fill:=wash
+                countBox="6" text align=center valign=center font:=sectionFace fill:=white border strokeColor:=rust editable onEdit:=recalculate;
+                '×' align=center valign=center font:=sectionFace;
+                timeBox="5" text align=center valign=center font:=sectionFace fill:=white border strokeColor:=rust editable onEdit:=recalculate;
+            timeResult down fill:=ink color:=white
+                heading="REHEARSAL" text editable font:=smallFace align=center valign=center;
+                answerBox text align=center valign=center font:=sectionFace;
+                balance text align=center valign=center font:=roman;
+        howLabel="THE PAGE IS A FORM, TOO" text font:=smallFace color:=rust height=19;
+        howText="A form is a field that arranges the fields inside it. This page lays them out from top to bottom. The rust frame holds two more forms." text lineHeight=22 height=49;
+        pageLine="formLesson    down" text height=26 font:=emphasis;
+        outerLine across height=32
+            indentA width=24;
+            outerName="practice" text font:=emphasis valign=center width=137;
+            outerState="across" text font:=emphasis width=80 valign=center;
+            outerButton="Set down" text font:=emphasis align=center valign=center width=104 onClick:=turnOuter fill:=rust color:=white;
+            indentF width=12;
+            spaceHere="the rust frame" text font:=roman valign=center;
+            resetButton="Reset layout" text font:=smallFace align=center valign=center width=100 onClick:=restoreRow fill:=ink color:=white;
+        innerLine across height=32 gap=0
+            indentB width=48;
+            innerName="factors" text font:=emphasis width=113 valign=center;
+            innerState="across" text font:=emphasis width=80 valign=center;
+            innerButton="Set down" text font:=emphasis width=104 align=center valign=center onClick:=turnInner fill:=rust color:=white;
+            indentD width=12;
+            fieldNames="    pieces   ×   minutes each" text font:=roman valign=center;
+        resultLine across height=26
+            indentC width=48;
+            resultName="timeResult" text font:=emphasis width=113 valign=center;
+            resultDir="down" text font:=emphasis width=80 valign=center;
+            indentE width=116;
+            resultFields="heading, answer, time left" text font:=roman valign=center;
+        ruleOne height=1 fill:=rust;
+        underneath across height=160 gap=18
+            explanation down width=289 gap=5
+                lastLabel="THE LIVE STRUCTURE" text height=20 font:=smallFace color:=rust;
+                lastText="Move the result below the numbers. Then stack the numbers. Watch which word changes each time." text height=79 lineHeight=22;
+                editNote="Rename REHEARSAL. Its field is still called heading." text font:=roman lineHeight=19;
+            liveSketch text literal font:=fixedFace fill:=wash lineHeight=16 margin=6;
+    ;
+define
+    showBareTags newRoad code={
+        for members item in argument;
+            if *item.datA == 0;
+                if *item.hasMemberS == 0;
+                    *item = string $*item.taG$;
+        };
+    ;
+recalculate();
+showBareTags(formLesson.practice.factors);
+sketchPractice();
+bail();

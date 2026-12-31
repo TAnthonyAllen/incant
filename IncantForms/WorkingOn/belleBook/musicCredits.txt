@@ -1,0 +1,16 @@
+Soundcheck • The Southern Belle
+
+These are short synthesized piano excerpts rendered from Mutopia MIDI scores for the reader. The printed programme is fictional.
+
+The Entertainer — Scott Joplin. Public domain score, Chris Sawer.
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263
+
+Clair de lune — Claude Debussy. Public domain score, Keith OHara.
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778
+
+The Blue Danube Waltz (main theme) — Johann Strauss II. Piano arrangement by Nikos Kouremenos, via Christian Mondrup and the Werner Icking Music Archive. Mutopia-2014/03/24-519.
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=519
+The arrangement and third.wav (opening excerpt, synthesized piano, stereo processing and shortened ending) are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Belle’s Waltz — the existing Belle.wav from the Viola and the Southern Belle experiment. Viola & Belle are the parts in the programme.
