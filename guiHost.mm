@@ -320,9 +320,10 @@ static WindowRecord *windowOf(Layout *view)
 @interface EditWatcher : NSObject <NSTextViewDelegate>
 @end
 
-struct EditState { NSTextView *text; Layout *host; char *form; char *field; bool oneLine; };
+//  spec the field in the DEFINITION that the edited copy was laid out from (layInstance's spec property). It lives in FORMs and no layout replaces it, so it is held here, in static storage the collector scans; what is typed is written through it, so of two fields named alike each takes its own (Tony, 2026-12-31 15:47). Null where the click handed none: then by name, as before
+struct EditState { NSTextView *text; Layout *host; char *form; char *field; bool oneLine; GroupItem *spec; };
 static EditState gEdit;
-static struct { char *form; char *field; bool set; } gEditAsked;
+static struct { char *form; char *field; bool set; GroupItem *spec; } gEditAsked;
 static bool gClicking;
 static EditWatcher *gEditWatcher;
 
@@ -331,7 +332,7 @@ static void editFinish(bool write, const char *why)
 {
     if ( !gEdit.text ) return;
     EditState was = gEdit;
-    gEdit.text = nil; gEdit.host = nil; gEdit.form = 0; gEdit.field = 0;
+    gEdit.text = nil; gEdit.host = nil; gEdit.form = 0; gEdit.field = 0; gEdit.spec = 0;
     const char *typed = [[was.text string] UTF8String];
     size_t n = typed ? strlen(typed) : 0;
     char *text = (char *)GC_MALLOC_ATOMIC(n + 1);
@@ -346,6 +347,27 @@ static void editFinish(bool write, const char *why)
     else          printf("=== window edit ended: %s %s by %s, text [%s] ===\n", was.form, was.field, why, text);
     fflush(stdout);
     WindowRecord *w = windowOf(was.host);
+    //  typedIntoANumber the box was opened on a field that holds a count or a number (asked of its kind): what was typed is read as a number, a percent sign at its end kept. If it is not one, or the box was emptied, it is refused by name, nothing is written, and the window shows the old number again
+    unsigned int holds = was.spec ? was.spec->groupBody->flags.data : 0;
+    bool numeric = isCOUNT(holds) || isNUMBER(holds), whole = false, percent = false;
+    double typedNumber = 0;
+    if ( write && numeric ) {
+        const char *at = text;
+        while ( *at == ' ' || *at == '\n' || *at == '\t' ) at++;
+        char *end = 0;
+        typedNumber = strtod(at, &end);
+        bool read = end != at && (isdigit((unsigned char)*at) || *at == '-' || *at == '+' || *at == '.');
+        whole = read && !memchr(at, '.', end - at) && !memchr(at, 'e', end - at) && !memchr(at, 'E', end - at) && fabs(typedNumber) < 2.0e9;
+        if ( read && *end == '%' ) { percent = true; end++; }
+        while ( read && (*end == ' ' || *end == '\n' || *end == '\t') ) end++;
+        if ( !read || *end || typedNumber != typedNumber || fabs(typedNumber) > 1.0e300 ) {
+            refusedSayF("editDone", was.field, "it holds a number, and what was typed ([%s]) is not one; nothing written, the number stays", text);
+            write = false; } }
+    //  aCountTakesAFraction 5.5 typed over a count: kant's = keeps the kind of the field it writes, and would round. The field is made a number first, holding what it held, so the write that follows is a number into a number
+    if ( write && numeric && !whole && isCOUNT(holds) ) {
+        int percentWas = was.spec->groupBody->flags.isPercent;
+        was.spec->setNumber((double)was.spec->getCount());
+        was.spec->groupBody->flags.isPercent = percentWas; }
     GroupItem *done = write ? utilityAction("editDone") : 0;
     if ( done ) {
         GroupItem *edited = new GroupItem((char *)"edited");
@@ -358,7 +380,16 @@ static void editFinish(bool write, const char *why)
             memcpy(own, values[i], len + 1);
             //  emptiedIsAText an emptied box hands a text of no characters: the field then holds a string that is there and empty, which every reader measured takes (windowEditT E-6, E-7)
             part->setText(own);
+            //  asANumber text= is handed as the number it was read as, so editDone writes a number into a field that holds one
+            if ( i == 2 && numeric ) {
+                if ( whole ) part->setCount((int)typedNumber); else part->setNumber(typedNumber);
+                part->groupBody->flags.isPercent = percent ? 1 : 0; }
             edited->addAttribute(part); }
+        //  toItsOwn the definition's field the box was opened on, held: editDone writes through it and looks nothing up by name
+        if ( was.spec ) {
+            GroupItem *to = new GroupItem((char *)"to");
+            to->setGroup(was.spec);
+            edited->addAttribute(to); }
         runUnder(w ? w->held[2] : 0, edited, done); }
     free(was.form);
     free(was.field);
@@ -434,6 +465,27 @@ static GroupItem *fieldNamed(GroupItem *base, const char *name)
     return 0;
 }
 
+//  specOf the field in the definition a laid-out field was made from, or null
+static GroupItem *specOf(GroupItem *field)
+{
+    GroupItem *link = field ? field->getProperty((char *)"spec") : 0;
+    return (link && isGROUP(link->groupBody->flags.data)) ? link->getGroup() : 0;
+}
+
+//  fieldOfSpec the first field on a laid-out copy that was made from that field of the definition; walked as fieldNamed walks
+static GroupItem *fieldOfSpec(GroupItem *base, GroupItem *spec)
+{
+    if ( !base || !spec ) return 0;
+    GroupItem *from = specOf(base);
+    if ( from && from->groupBody == spec->groupBody ) return base;
+    std::vector<GroupItem *> kids;
+    for ( GroupItem *item = base->nextMember(0); item; item = base->nextMember(item) ) kids.push_back(item);
+    for ( GroupItem *kid : kids ) {
+        GroupItem *found = fieldOfSpec(kid, spec);
+        if ( found ) return found; }
+    return 0;
+}
+
 //  nearest the field's own attribute of that name, else the enclosing field's, up to the copy's top (as kant's drawText resolves font and color), followed through holders to what it holds
 static GroupItem *nearest(GroupItem *field, GroupItem *top, const char *name)
 {
@@ -454,11 +506,13 @@ static NSColor *colourOf(GroupItem *node)
 }
 
 //  editOpenNow the editor on the field of that name in the copy the window holds now. Refuses by name, nothing opened: no field of that name on the copy
-static bool editOpenNow(Layout *view, const char *form, const char *name)
+static bool editOpenNow(Layout *view, const char *form, const char *name, GroupItem *spec)
 {
     if ( gEdit.text ) editFinish(true, "another edit");
     GroupItem *top = view->base;
-    GroupItem *field = fieldNamed(top, name);
+    //  itsOwnCopy the copy made from the clicked field's definition, so the box opens where the click was; with none handed, or none found on this copy, the first of that name, as before
+    GroupItem *field = fieldOfSpec(top, spec);
+    if ( !field ) { field = fieldNamed(top, name); spec = 0; }
     if ( !field ) {
         refusedSayF("windowEdit", name, "the laid-out copy of %s in its window has no field of that name; nothing opened", form);
         return false; }
@@ -492,7 +546,8 @@ static bool editOpenNow(Layout *view, const char *form, const char *name)
     double asc = CTFontGetAscent(ct), desc = CTFontGetDescent(ct), lead = CTFontGetLeading(ct), lineH = asc + desc + lead;
     int fit = lineH > 0 ? (int)((f.size.height - 8) / lineH) : 1;
     unsigned int kind = field->groupBody->flags.data;
-    char *text = (isSTRING(kind) || isTOKEN(kind)) ? field->getText() : 0;
+    //  aNumberOpens a field holding a count or a number opens showing it as the floor draws it
+    char *text = (isSTRING(kind) || isTOKEN(kind) || isCOUNT(kind) || isNUMBER(kind)) ? field->getText() : 0;
     NSString *shown = (text && *text) ? [NSString stringWithUTF8String:text] : nil;
     //  insideTheBorder the widths of the field's sides, read as displayBorder reads them: a plain border is all four; naming a side draws only the sides named; a bare name is 1
     auto widthOf = [&](const char *side) -> double {
@@ -554,6 +609,7 @@ static bool editOpenNow(Layout *view, const char *form, const char *name)
     gEdit.host = view;
     gEdit.form = strdup(form);
     gEdit.field = strdup(name);
+    gEdit.spec = spec;
     gEdit.oneLine = fit < 2;
     printf("=== window edit opened: %s %s, %s (%d fit), text [%s] ===\n", form, name, gEdit.oneLine ? "one line" : "several lines", fit, shown ? text : "");
     fflush(stdout);
@@ -875,7 +931,8 @@ static void windowClickAt(Layout *view, NSPoint inView, NSEventModifierFlags key
     //  openAfterTheLayout an editor asked for during the click opens now, on the copy the click's layout made
     if ( gEditAsked.set ) {
         gEditAsked.set = false;
-        if ( windowOf(view) ) editOpenNow(view, gEditAsked.form, gEditAsked.field);
+        if ( windowOf(view) ) editOpenNow(view, gEditAsked.form, gEditAsked.field, gEditAsked.spec);
+        gEditAsked.spec = 0;
         free(gEditAsked.form);
         free(gEditAsked.field); }
 }
@@ -1076,12 +1133,16 @@ extern "C" GroupItem *windowEdit(GroupItem *request)
     if ( onText && strchr(onText, '{') ) {
         refusedSayF("windowEdit", name, "in %s its text holds an insert ({...}); insert-bearing text is not edited yet; nothing opened", form);
         return 0; }
+    //  clickedSpec the definition's field the clicked copy came from, taken only when it bears the name asked for
+    GroupItem *spec = specOf(on);
+    if ( spec && strcmp(spec->groupBody->tag, name) ) spec = 0;
     if ( gClicking ) {
         gEditAsked.form = strdup(form);
         gEditAsked.field = strdup(name);
+        gEditAsked.spec = spec;
         gEditAsked.set = true;
         return request; }
-    @autoreleasepool { if ( !editOpenNow(w->view, form, name) ) return 0; }
+    @autoreleasepool { if ( !editOpenNow(w->view, form, name, spec) ) return 0; }
     return request;
 }
 

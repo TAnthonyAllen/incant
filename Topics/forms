@@ -64,6 +64,18 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-31 afternoon, SEQ 964 (assigned by Clod). Clay's GO 1 of 15:59; Tony's rulings of 15:47 and 16:00. A FIELD SHOWS WHAT IT HOLDS. Branch field-shows.
+   THE RULE FOR AUTHORS (Tony, 15:47): a field you will need to find again gets a name; quotes alone are for labels and signs.
+   ONE. In a form (FORMs being filled) a field defined by a quoted text keeps that text as its value, so it shows it: the multiplication sign in quotes
+      draws itself. A bare name holds nothing and stays quiet. Operators, Modifiers, Utilities and every other registry: named, holding nothing, as before.
+   TWO. What is typed goes into the box it was typed in. The window keeps the DEFINITION's field the box was opened on (the clicked copy's spec) and hands
+      it to editDone as to:=; of two members named alike each takes its own. With no to:= handed, the first of that name, as before.
+   THREE. A field holding a count or a number is drawn and measured as print prints it, its percent sign with it; a zero shows; an empty field stays quiet.
+      Whether it holds a number is asked of its KIND, never of its count (a string has a count too, its length; Tony, 16:00). A box on such a field reads
+      what is typed as a number; a word or an emptied box is REFUSED by name and the old number stays and shows. A fraction typed over a count makes the
+      field a number. A field holding a string takes what is typed as a string. A negative written in a definition (minus=-3) is held as text; it shows.
+   Seats: aCTionDefinE's naming seat (ruleActions.rtn); guiHost.mm's editing; editDone (utilities); drawSpans (GroupDraw.twk).
+   Rows: incant/pop/fieldShowsT (formsPop, 18). No new word: the list stays 44, DF-1 89.
 2026-12-31 afternoon, SEQ 963 (assigned by Clod). Clay's GO 1 of 15:20; Tony's ruling of 15:17. PARAGRAPH SPACING. Branch paragraph-gap.
    paragraphGap=N on a text field: N points between two paragraphs of its text, in place of the whole blank line that stands there when it is not said.
    A text property, resolved as lineHeight is: the field's own word, its style's, or the nearest enclosing field's (drawText's climb). 0 is said (no space);

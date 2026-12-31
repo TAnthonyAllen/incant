@@ -1,0 +1,130 @@
+Start();
+include(kantGrammar);
+windows = 2;
+show(firstLight);
+registry(FsOther);
+define
+    "elsewhere";
+    ;
+register(FORMs);
+search FORMs cOLOr fONTs sTYLEs FsOther;
+define
+    fsFired=0;
+    fsHeard code={
+        fsFired = fsFired + 1;
+        cout "FS-ONEDIT handed" argument.taG "holding [" argument "]":;
+        };
+    fsHost window x=40 y=60 width=420 height=330 down fill:=white font:=normalFont color:=blue
+        fsRow across height=30
+            "5" width=60 editable onEdit:=fsHeard;
+            '×' width=30;
+            "5" width=60 editable onEdit:=fsHeard;
+            gutter width=30;
+            "two words" width=120;
+        fsNums across height=30
+            six=6 width=50 editable onEdit:=fsHeard;
+            big=42 width=50 editable;
+            zero=0 width=50 editable;
+            minus=-3 width=50 editable;
+            half=5.5 width=50 editable;
+            share=55% width=50 editable;
+        fsTexts across height=30
+            quoted="6" width=50 editable;
+            hello="hello" width=80 editable;
+            empty width=50 editable;
+    ;
+show(fsHost);
+search FORMs;
+register(FieldShowsT);
+define
+    fsOnFirst form:=fsHost px=30 py=15;
+    fsOnSecond form:=fsHost px=120 py=15;
+    fsOnSix form:=fsHost px=25 py=45;
+    fsOnBig form:=fsHost px=75 py=45;
+    fsOnZero form:=fsHost px=125 py=45;
+    fsOnMinus form:=fsHost px=175 py=45;
+    fsOnHalf form:=fsHost px=225 py=45;
+    fsOnShare form:=fsHost px=275 py=45;
+    fsOnQuoted form:=fsHost px=25 py=75;
+    fsOnHello form:=fsHost px=90 py=75;
+    fsOnEmpty form:=fsHost px=155 py=75;
+    fsTyX form:=fsHost text="X";
+    fsTyY form:=fsHost text="Y";
+    fsTy42 form:=fsHost text="42";
+    fsTy0 form:=fsHost text="0";
+    fsTy55 form:=fsHost text="5.5";
+    fsTy7 form:=fsHost text="7";
+    fsTy70p form:=fsHost text="70%";
+    fsTyWord form:=fsHost text="word";
+    fsTyMinus form:=fsHost text="-8";
+    fsRet form:=fsHost key="return";
+    fsEsc form:=fsHost key="escape";
+    fsAll form:=fsHost key="selectAll";
+    fsDel form:=fsHost key="delete";
+    fsAsk form field text;
+    fsNow form:=fsHost;
+    fsWalk newRoad code={
+        for members item in argument;
+            print "FS-MEMBER", *item.taG, "[", *item, "] datA", *item.datA:;
+        };
+    fsSay code={
+        cout "FS-SAY" argument "onEdit" fsFired:;
+        fsWalk(fsHost["fsRow"]);
+        fsWalk(fsHost["fsNums"]);
+        fsWalk(fsHost["fsTexts"]);
+        readWindow(fsNow);
+        };
+    fsElse newRoad code={
+        for members item in FsOther;
+            print "FS-ELSEWHERE", *item.taG, "datA", *item.datA:;
+        };
+    ;
+search FieldShowsT Utilities;
+cout "FS-PAGE F-0":;    cerr "FS-PAGE F-0":;    fsSay("F-0");   fsElse();
+cout "FS-PAGE F-0b":;   cerr "FS-PAGE F-0b":;   windowClick(fsOnSix);   windowEditKey(fsEsc);   windowClick(fsOnBig);   windowEditKey(fsEsc);   windowClick(fsOnZero);  windowEditKey(fsEsc);   windowClick(fsOnMinus); windowEditKey(fsEsc);   windowClick(fsOnHalf);  windowEditKey(fsEsc);   windowClick(fsOnShare); windowEditKey(fsEsc);   windowClick(fsOnQuoted);    windowEditKey(fsEsc);   windowClick(fsOnHello); windowEditKey(fsEsc);
+cout "FS-PAGE F-1":;    cerr "FS-PAGE F-1":;    windowClick(fsOnSecond);    windowType(fsTyX);  windowEditKey(fsRet);   fsSay("F-1");
+cout "FS-PAGE F-2":;    cerr "FS-PAGE F-2":;    windowClick(fsOnFirst);     windowType(fsTyY);  windowEditKey(fsRet);   fsSay("F-2");
+cout "FS-PAGE F-3":;    cerr "FS-PAGE F-3":;    windowClick(fsOnSix);       windowEditKey(fsAll);   windowType(fsTy42);     windowEditKey(fsRet);   fsSay("F-3");
+cout "FS-PAGE F-4":;    cerr "FS-PAGE F-4":;    windowClick(fsOnSix);       windowEditKey(fsAll);   windowType(fsTy0);      windowEditKey(fsRet);   fsSay("F-4");
+cout "FS-PAGE F-5":;    cerr "FS-PAGE F-5":;    windowClick(fsOnSix);       windowEditKey(fsAll);   windowType(fsTy55);     windowEditKey(fsRet);   fsSay("F-5");
+cout "FS-PAGE F-6":;    cerr "FS-PAGE F-6":;    windowClick(fsOnZero);      windowEditKey(fsAll);   windowType(fsTyWord);   windowEditKey(fsRet);   fsSay("F-6");
+cout "FS-PAGE F-7":;    cerr "FS-PAGE F-7":;    windowClick(fsOnHalf);      windowEditKey(fsAll);   windowEditKey(fsDel);   windowEditKey(fsRet);   fsSay("F-7");
+cout "FS-PAGE F-8":;    cerr "FS-PAGE F-8":;    windowClick(fsOnHalf);      windowEditKey(fsAll);   windowType(fsTy7);      windowEditKey(fsRet);   fsSay("F-8");
+cout "FS-PAGE F-9":;    cerr "FS-PAGE F-9":;    windowClick(fsOnShare);     windowEditKey(fsAll);   windowType(fsTy70p);    windowEditKey(fsRet);   fsSay("F-9");
+cout "FS-PAGE F-10":;   cerr "FS-PAGE F-10":;   windowClick(fsOnZero);      windowEditKey(fsAll);   windowType(fsTyMinus);  windowEditKey(fsRet);   fsSay("F-10");
+cout "FS-PAGE F-11":;   cerr "FS-PAGE F-11":;   windowClick(fsOnQuoted);    windowEditKey(fsAll);   windowType(fsTy42);     windowEditKey(fsRet);   windowClick(fsOnHello);     windowEditKey(fsAll);   windowType(fsTy42);     windowEditKey(fsRet);   fsSay("F-11");
+cout "FS-PAGE F-12":;   cerr "FS-PAGE F-12":;   fsAsk.form = "fsHost";      fsAsk.field = "big";    fsAsk.text = "abc";     editDone(fsAsk);        fsSay("F-12");
+cout "FS-PAGE END":;    cerr "FS-PAGE END":;
+cerr "FIELDSHOWS SENTINEL":;
+stop();
+
+fieldShowsT -- A FIELD SHOWS WHAT IT HOLDS (Clay's GO 1 of 2026-12-31 15:59; Tony's rulings of 15:47 and 16:00; SEQ 964; branch field-shows).
+windowEditT's shape: a real window, clicked and typed into through the window's own calls. Each page prints what every member of the three
+rows holds in the DEFINITION (tag, value, datA: 13 a string, 5 a count, 9 a number, 0 nothing), and the floor's and the window's own lines
+are read by the rows in genLadder/formsPop.sh. Each page ends by reading the window (readWindow), which is what makes an offscreen
+window draw: the floor's lines for a page follow its FS-MEMBER lines.
+
+ONE, a quoted name shows its text.
+F-0   as defined. "5", the multiplication sign and "two words" hold their own text (datA 13) and the floor draws each; gutter, a bare
+      name, holds nothing and is not drawn. Outside FORMs (the registry FsOther) a quoted name is named and holds nothing, as before.
+
+TWO, what is typed goes into the box it was typed in.
+F-1   a click on the SECOND of the two fields named 5, X typed: the second holds 5X, the first still 5. The box opened on the second
+      (its text was [5], and it is the second's frame that was clicked); onEdit is handed the second.
+F-2   then the first, Y typed: the first holds 5Y and the second keeps 5X.
+
+THREE, a number shows, and a number typed over a number is a number.
+F-0   also: 6, 42, 0, -3, 5.5 and 55% are drawn as written; "6" beside 6; hello is drawn as hello (five characters, never the count 5);
+      a field with no value is not drawn.
+F-0b  each box opened and left by Escape: the open box shows the text the floor draws, read here exactly as written: 6, 42, 0, -3, 5.5,
+      55%, 6 and hello. (-3 written in a definition is held as a text, the token -3; it shows as written and takes what is typed as text.)
+F-3   42 typed over six=6: a count, 42 (never 2, the length of what was typed).
+F-4   0 typed over it: 0, and it shows.
+F-5   5.5 typed over it: a number.
+F-6   a word typed over zero=0: refused by name, zero stays 0.
+F-7   half=5.5 emptied: refused by name, 5.5 stays.
+F-8   7 typed over half: 7.
+F-9   70% typed over share=55%: 70%, its sign kept.
+F-10  -8 typed over zero.
+F-11  42 typed over quoted="6" and over hello: each holds a STRING and takes what is typed as a string (datA 13).
+F-12  editDone handed a text for a field that holds a number, by name and with no window's reading: refused by name, 42 stays.
