@@ -11483,7 +11483,7 @@ kindRow "jitBlockCtlT interpreted, pz"          "$(_bjv jitBlockCtlT int)"  "7" 
 #  unary); switch off the old road refuses `&` by name.
 run2 unaryNoTargetT "$T/ut.o" "$T/ut.e"; _ute=$?
 fdRow "unaryNoTargetT x &= y, exit" "$_ute" "139" "4"  # the old road retired, 2026-10-13
-fdRow "unaryNoTargetT x &= y, refused by name, lines" "$(grep -c '^REFUSED' "$T/ut.e")" "0" "1"  # the old road retired, 2026-10-13
+fdRow "unaryNoTargetT x &= y, refused by name (the named refusal is counted, SEQ 961: with oneRoad on the body's own does-not-build line follows it), lines" "$(grep -c '^REFUSED = -- an operator in a prefix position with no target' "$T/ut.e")" "0" "1"  # the old road retired, 2026-10-13
 
 #  ⚑ opMixT -- SEQ 347 R3 (Tony, 2026-10-12): mixed operands. Count / NUMBER left reads a STRING / TOKEN right as its count;
 #  STRING / TOKEN left concatenates. Cells "text datA": jitF first fire into a no-kind target, jitR refire (kept kind), int,
