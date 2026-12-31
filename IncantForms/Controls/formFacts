@@ -40,6 +40,7 @@ define
     pour group="layout" values="a held registry (pour:=cOLOr)" inherits="no" status="built" does="on a down=* field, one row a member of the registry: derived from what the member is, or a written template row copied, each standing for its member";
     bold group="text" values="bare, or off" inherits="yes" status="built" does="draws the text in the bold face of the font and size it stands in";
     lineHeight group="text" values="points" inherits="yes" status="built" does="the distance from one baseline to the next; with it written a taller run does not move its line";
+    paragraphGap group="text" values="points" inherits="yes" status="built" does="the space between two paragraphs of a text, in place of the whole blank line; none before the first or after the last";
     literal group="text" values="bare" inherits="no" status="built" does="draws the field's text as written: nothing is looked up, a line ends only where the text's does, and one wider than the frame is cut and warned";
     receives group="layout" values="a field of the form (receives:=aField)" inherits="no" status="built" does="on a form a manuscript's pour line names: the text after that line goes into this field";
     continues group="layout" values="a text field (continues:=another)" inherits="no" status="built" does="with receives: a copy of that field follows the form on the sheet and takes the text that does not fit";

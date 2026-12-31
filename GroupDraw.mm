@@ -472,7 +472,9 @@ extern "C" GroupItem *displayPath(GroupItem *request)
     fixed 4 points (R3). align: left, center, right or justify; justify leaves
     a paragraph's last line left. valign: top, center or bottom; the block of
     lines that fit is counted first, then moved down as one inside the inset.
-    One line's height stands between two paragraphs.
+    One line's height stands between two paragraphs, or paragraphGap:= points
+    in its place when the request holds it (2026-12-31); none before the first
+    paragraph a call draws and none after the last. Not for a literal text.
     A line per call on stdout says what was used -- font, colour, lines drawn,
     characters drawn, and what follows the last drawn word -- so a row
     compares values (H4).
@@ -734,6 +736,13 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	::refusedSay("drawSpans", field->groupBody->tag, "its lineHeight is not a number of points above 0; the font's own is used");
 	lineSet = 0; }
 	if (lineSet > 0) lineH = lineSet;
+	//  paragraphGapSet points between two paragraphs, in place of the whole line that stands there (Tony, 2026-12-31 15:17); unsaid it is that line, and 0 is said
+	GroupItem *gapNode = heldBy(request->get("paragraphGap"));
+	CGFloat gapSet = pointsOf(gapNode);
+	int gapSaid = gapNode != 0;
+	if (gapSaid && (gapSet < 0 || !(isCOUNT(gapNode->groupBody->flags.data) || isNUMBER(gapNode->groupBody->flags.data)))) {
+	::refusedSay("drawSpans", field->groupBody->tag, "its paragraphGap is not a number of points, 0 or more; a whole line is used");
+	gapSaid = 0; }
 	CGFloat baseline = framed.origin.y + inset + asc, foot = 0;
 	int lines = 0, tooWide = 0, clipped = 0;
 	long drawn = 0, total = 0;
@@ -768,12 +777,12 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	//  A blank line stands between two paragraphs and counts as a line of the block
 	if (valignKind && !measuring) {
 	int fit = 0, full = 0;
-	CGFloat line0 = baseline;
+	CGFloat line0 = baseline, gaps = 0;
 	for (int p = fromPara; p < nParas && !full; p++) {
 	Para &pa = paras[p];
 	CFIndex len = [pa.str length], at = (p == fromPara) ? fromAt : 0;
 	int inPara = at > 0;
-	if (p && fit) { line0 += lineH; fit++; }
+	if (p && fit) { if (gapSaid) { line0 += gapSet; gaps += gapSet; } else { line0 += lineH; fit++; } }
 	while (at < len) {
 	if (inPara) while (at < len && [pa.str characterAtIndex:at] == ' ') at++;
 	if (at >= len) break;
@@ -784,7 +793,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	//  literalBlock a literal text's block is its lines that fit, blank ones counted
 	for (NSUInteger i = 0; i < [literalLines count] && line0 + desc <= bottom; i++) { fit++; line0 += lineH; }
 	if (fit) {
-	CGFloat spare = (framed.size.height - 2 * inset) - ((fit - 1) * lineH + asc + desc);
+	CGFloat spare = (framed.size.height - 2 * inset) - ((fit - 1) * lineH + gaps + asc + desc);
 	if (spare > 0) baseline += (valignKind == 1) ? spare / 2 : spare; } }
 	if (ctx) {
 	CGContextSaveGState(ctx);
@@ -808,7 +817,7 @@ extern "C" GroupItem *drawSpans(GroupItem *request)
 	//  midParagraph a start inside a paragraph is the start of a wrapped line
 	int inPara = first > 0;
 	//  blankLineBetween one line's height stands between two paragraphs
-	if (p && lines) baseline += lineH;
+	if (p && lines) baseline += gapSaid ? gapSet : lineH;
 	while (start < len) {
 	//  noIndent a wrapped line starts at its first character that is not a space
 	if (inPara) while (start < len && [pa.str characterAtIndex:start] == ' ') start++;

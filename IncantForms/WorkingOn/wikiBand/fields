@@ -21,16 +21,16 @@ define
     example text width=100% font:=fixedFace style:=codeLines literal fill:=paleGray;
     bookTitle text width=100% font:=bookFace style:=closeLines;
     sectionHead text width=100% font:=sectionFace style:=sectionLines spaceAbove=24;
-    prose text width=100% font:=readingFace style:=openLines;
+    prose text width=100% font:=readingFace style:=openLines paragraphGap=12;
     ;
 include("IncantForms/WorkingOn/wikiBand/rehearsal");
 define
     codeSource="IncantForms/WorkingOn/wikiBand/rehearsal";
     listing text width=100% font:=fixedFace style:=codeLines literal fill:=paleGray;
     whySource="IncantForms/WorkingOn/wikiBand/why.txt";
-    why text width=100% font:=readingFace style:=openLines;
+    why text width=100% font:=readingFace style:=openLines paragraphGap=12;
     sideProse text font:=readingFace style:=openLines;
-    continuation text width=100% font:=insideFace lineHeight=21;
+    continuation text width=100% font:=insideFace lineHeight=21 paragraphGap=12;
     gutter width=12;
     illustratedRehearsal across height=108 receives:=sideProse continues:=continuation;
     ;

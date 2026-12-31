@@ -49,7 +49,7 @@ define
     strokeColor virtual; font virtual; color virtual; align virtual; valign virtual; italic virtual; rounded virtual;
     shadow virtual; opacity virtual; style virtual; text virtual; image virtual; fit virtual; onClick virtual; pour virtual; margin virtual; gap virtual;
     bold virtual; lineHeight virtual; literal virtual; receives virtual; continues virtual;
-    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual; describe virtual; spaceAbove virtual;
+    shape virtual; formats virtual; editable virtual; onEdit virtual; looks virtual; describe virtual; spaceAbove virtual; paragraphGap virtual;
     PoinT isRule toX=NumbeR toY=NumbeR;
     ArC isRule from=PoinT to=PoinT RadiuS=NumbeR;
     CurvE isRule target=PoinT control1=PoinT control2=PoinT;
@@ -64,6 +64,14 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2026-12-31 afternoon, SEQ 963 (assigned by Clod). Clay's GO 1 of 15:20; Tony's ruling of 15:17. PARAGRAPH SPACING. Branch paragraph-gap.
+   paragraphGap=N on a text field: N points between two paragraphs of its text, in place of the whole blank line that stands there when it is not said.
+   A text property, resolved as lineHeight is: the field's own word, its style's, or the nearest enclosing field's (drawText's climb). 0 is said (no space);
+   a value that is no number is refused by name and a whole line is used. None before the first paragraph a field draws or after the last, so a text that
+   pours on and is cut between two paragraphs starts its next field with no gap. Two or more blank lines are one break, as before. literal: nothing.
+   Seats: drawText (utilities) puts it in the request; the floor (drawSpans) uses it in the one loop that measures and draws, and in valign's block count.
+   The list is 44 (text group, beside lineHeight). Rows: incant/pop/paragraphGapT (formsPop, 15). DF-1 89; 45 of 46 facts.
+   The wiki page: prose, why and continuation say 12 (WorkingOn/wikiBand/fields); the page needs about 2720 of its 3100 (205 less). sideProse does not say it.
 2026-12-30 afternoon, seal 682, SHUTDOWN after stroke seals 679, 680 and 681. Nothing more bought. Trunk and main equal and pushed; dirCheck passed (108 of 116 inject, 8 parked dark).
    NEXT FORMS SESSION, Clay's proposal in parked, NOT RULED: paragraph spacing (a blank line in a text is 26, two prose fields stand 12 apart), then the hanging bullet.
    SMALL, NOT RULED: a word for spaceAbove under across; tabs, card, cards; a form named like a listed attribute (docs/silentOnes.md, 9).

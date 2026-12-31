@@ -2316,7 +2316,7 @@ define
                         tyOpen = 0;
                     tyUnit := *tyBack.nexT;
         };
-    textReq field source font color align valign italic bold spans runs lineHeight measure needs lineCount literal high fromPara fromAt stopPara stopAt remains hushed;
+    textReq field source font color align valign italic bold spans runs lineHeight paragraphGap measure needs lineCount literal high fromPara fromAt stopPara stopAt remains hushed;
     // measureMode drawText hands the floor measureAt as the request's measure: 0 draws, a width in points measures and paints nothing
     measureAt = 0;
     // measureWithin a measure may also be given a height, measureHigh: it then stops where a frame that high would, and says where (the alongside pour)
@@ -2389,7 +2389,9 @@ define
         textReq.italic = 0;
         textReq.bold = 0;
         textReq.lineHeight = 0;
+        textReq.paragraphGap = 0;
         dtLineH = 0;
+        dtParaGap = 0;
         dtItalic = 0;
         dtBold = 0;
         dtFont = 0;
@@ -2430,6 +2432,12 @@ define
                 if *dtCur["lineHeight"];
                     textReq.lineHeight := *dtCur["lineHeight"];
                     dtLineH = 1;
+            // paragraphGapInherits points between two paragraphs, in place of the whole line that stands there (Tony, 2026-12-31 15:17); a text property, resolved as lineHeight is
+            if dtParaGap == 0;
+                dtPgKind = *dtCur["paragraphGap"].datA;
+                if dtPgKind != 0;
+                    textReq.paragraphGap := *dtCur["paragraphGap"];
+                    dtParaGap = 1;
             dtTop = *dtCur.isPointeR;
             if dtTop == 1;      dtHops = 32;
             if dtFont == 1;
@@ -2438,7 +2446,8 @@ define
                         if dtValign == 1;
                             if dtItalic == 1;
                                 if dtBold == 1;
-                                    if dtLineH == 1;    dtHops = 32;
+                                    if dtLineH == 1;
+                                        if dtParaGap == 1;  dtHops = 32;
             // climbUp the walk goes on to the enclosing field (style is scoped to the subtree, 2026-11-03)
             dtCur := *dtCur.parenT;
             dtHops += 1;
