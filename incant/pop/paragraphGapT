@@ -1,0 +1,229 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(fONTs);
+define
+    pgFace family="Helvetica" size=12;
+    pgSmall family="Helvetica" size=10;
+    ;
+register(sTYLEs);
+define
+    pgTight paragraphGap=6;
+    pgWrong paragraphGap=wide;
+    ;
+register(FORMs);
+define
+    pgPlain window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgPlainT="H one\n\nH two\n\nH three" text;
+    pgOwn window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgOwnT="H one\n\nH two\n\nH three" text paragraphGap=6;
+    pgStyled window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgStyledT="H one\n\nH two\n\nH three" text style:=pgTight;
+    pgAbove window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20 paragraphGap=6
+        pgAboveT="H one\n\nH two\n\nH three" text;
+    pgNearest window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20 paragraphGap=6
+        pgNearestT="H one\n\nH two\n\nH three" text paragraphGap=10;
+    pgZero window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgZeroT="H one\n\nH two\n\nH three" text paragraphGap=0;
+    pgBad window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgBadT="H one\n\nH two\n\nH three" text style:=pgWrong;
+    pgSolo window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgSoloT="H one" text paragraphGap=30;
+    pgSoloNone window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgSoloNoneT="H one" text;
+    pgEdges window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgEdgesT="\n\nH one\n\nH two\n\nH three\n\n" text paragraphGap=6;
+    pgMany window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgManyT="H one\n\n\n\nH two\n\n\n\n\nH three" text paragraphGap=6;
+    pgManyNone window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgManyNoneT="H one\n\n\n\nH two\n\n\n\n\nH three" text;
+    pgLit window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgLitT="H one\n\nH two\n\nH three" text literal paragraphGap=6;
+    pgLitNone window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgLitNoneT="H one\n\nH two\n\nH three" text literal;
+    pgFont window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace
+        pgFontT="H one\n\nH two\n\nH three" text paragraphGap=6;
+    pgFontNone window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace
+        pgFontNoneT="H one\n\nH two\n\nH three" text;
+    pgWrap window down x=0 y=0 width=300 height=2000 fill:=white color:=black font:=pgFace lineHeight=20
+        pgWrapT="Words enough in this first paragraph to need more than one line at any of the widths this sheet is laid out in, three hundred or six.\n\nAnd a second paragraph that is also long enough to be wrapped at the narrow width, though it fits the wide one in fewer lines." text paragraphGap=6;
+    pgLines window across x=0 y=0 width=320 height=200 fill:=white color:=black font:=pgFace lineHeight=20
+        pgSet="H\nH\n\nH\n\nH" text width=80 paragraphGap=6;
+        pgNone="H\nH\n\nH\n\nH" text width=80;
+        pgFlush="H\nH\n\nH\n\nH" text width=80 paragraphGap=0;
+        pgFoot="H\nH\n\nH\n\nH" text width=80 paragraphGap=6 valign=bottom;
+    pgPaper down x=0 y=0 width=400 height=900 margin=20 gap=10 fill:=white color:=black font:=pgFace lineHeight=20 path="/tmp/incantTest.pdf";
+    pgBox width=120 fill:=paleGray;
+    pgGut width=12;
+    pgSide text paragraphGap=6;
+    pgTail text width=100% font:=pgSmall paragraphGap=6;
+    pgBand across height=60 receives:=pgSide continues:=pgTail;
+    pgProse text width=100%;
+    ;
+pgBand +/ pgBox;
+pgBand +/ pgGut;
+pgBand +/ pgSide;
+register(ParagraphGapT);
+define
+    pgCut=({pgPaper:}
+{pgBand:}
+A first paragraph of two lines in the side field, no more than that.
+
+A second paragraph, which starts below the band.
+
+And a third, below it.
+{pgProse:}
+After.
+#);
+    pgX = 0;
+    pgY = 0;
+    pgX0 = 0;
+    pgX1 = 0;
+    pgAt code={
+        px = pgX;
+        py = pgY;
+        argument :% copyOf(px);
+        argument :% copyOf(py);
+        };
+    pgBandRead newRoad code={
+        pgY = 0;
+        while pgY < 200;
+            pgX = pgX0;
+            while pgX < pgX1;
+                pgAt(argument);
+                pixelAt(argument);
+                pgX += 1;
+            pgY += 1;
+        };
+    pdfRead path="/tmp/incantTest.pdf";
+    pgReq form frame look path="/tmp/incantTest.pdf";
+    pgNarrow x=0 y=0 width=300 height=2000;
+    pgBroad x=0 y=0 width=600 height=2000;
+    pgLaid;
+    pgNeeds = 0;
+    pgLess = 0;
+    pgEach newRoad code={
+        for members grup in argument;
+            measureText(*grup);
+        };
+    pgMeasure newRoad code={
+        pgReq.form := argument;
+        pgLaid := setFrame(pgReq);
+        pgEach(*pgLaid);
+        pgNeeds = textNeeds;
+        pgLess = textNeeds - 1;
+        cerr "PG measured" argument.taG "needs" pgNeeds "lines" textLines:;
+        };
+    ;
+search ParagraphGapT sTYLEs FORMs UnitTests Utilities cOLOr fONTs list;
+pgReq.frame = 0;
+pgReq.look = 0;
+cerr "PG-1 the height with and without it":;
+cout "PG STEP plain measure":;
+pgMeasure(pgPlain);
+cout "PG STEP own measure":;
+pgMeasure(pgOwn);
+cout "PG STEP own exact":;
+pgOwn.height = pgNeeds;
+redrawForm(pgReq);
+cout "PG STEP own less":;
+pgOwn.height = pgLess;
+redrawForm(pgReq);
+cerr "PG-2 a style's, the sheet's, and the nearest field naming it":;
+cout "PG STEP styled measure":;
+pgMeasure(pgStyled);
+cout "PG STEP above measure":;
+pgMeasure(pgAbove);
+cout "PG STEP nearest measure":;
+pgMeasure(pgNearest);
+cerr "PG-3 zero is said; a value that is no number is refused":;
+cout "PG STEP zero measure":;
+pgMeasure(pgZero);
+cout "PG STEP bad measure":;
+pgMeasure(pgBad);
+cerr "PG-4 first and last":;
+cout "PG STEP solo measure":;
+pgMeasure(pgSolo);
+cout "PG STEP soloNone measure":;
+pgMeasure(pgSoloNone);
+cout "PG STEP edges measure":;
+pgMeasure(pgEdges);
+cerr "PG-5 more blank lines than one":;
+cout "PG STEP many measure":;
+pgMeasure(pgMany);
+cout "PG STEP manyNone measure":;
+pgMeasure(pgManyNone);
+cerr "PG-6 a literal text":;
+cout "PG STEP lit measure":;
+pgMeasure(pgLit);
+cout "PG STEP litNone measure":;
+pgMeasure(pgLitNone);
+cerr "PG-7 no lineHeight: the font's own line":;
+cout "PG STEP font measure":;
+pgMeasure(pgFont);
+cout "PG STEP fontNone measure":;
+pgMeasure(pgFontNone);
+cerr "PG-8 a resize":;
+cout "PG STEP wrapNarrow measure":;
+pgReq.frame := pgNarrow;
+pgMeasure(pgWrap);
+cout "PG STEP wrapNarrow exact":;
+pgNarrow.height = pgNeeds;
+redrawForm(pgReq);
+cout "PG STEP wrapBroad measure":;
+pgReq.frame := pgBroad;
+pgMeasure(pgWrap);
+cout "PG STEP wrapBroad exact":;
+pgBroad.height = pgNeeds;
+redrawForm(pgReq);
+pgReq.frame = 0;
+cerr "PG-9 baselines read from the PDF":;
+cout "PG STEP lines draw":;
+pgReq.form := pgLines;
+redrawForm(pgReq);
+readPDF(pdfRead);
+cout "PG BAND set":;
+pgX0 = 5; pgX1 = 12; pgBandRead(pdfRead);
+cout "PG BAND none":;
+pgX0 = 85; pgX1 = 92; pgBandRead(pdfRead);
+cout "PG BAND flush":;
+pgX0 = 165; pgX1 = 172; pgBandRead(pdfRead);
+cout "PG BAND foot":;
+pgX0 = 245; pgX1 = 252; pgBandRead(pdfRead);
+cout "PG BAND end":;
+cerr "PG-10 a text that pours on, cut between two paragraphs":;
+cout "PG STEP cut":;
+show(typeset(pgCut));
+cout "PG STEP end":;
+cerr "PARAGRAPHGAPT SENTINEL":;
+stop();
+bail();
+
+paragraphGapT -- paragraph spacing (Clay's GO 1 of 2026-12-31 15:20; Tony's ruling of 15:17; branch paragraph-gap). The rows are in
+genLadder/formsPop.sh, which says what each one reads.
+
+paragraphGap=N on a text field: N points stand between two paragraphs of its text, in place of the whole blank line that stands
+there when it is not said. It is a text property: the field's own word, its style's, or the nearest enclosing field's, as lineHeight.
+Every sheet here but pgFont says lineHeight=20, and the face is Helvetica 12, so one line needs 20 points (4 above, 4 below, the
+face's 12) and each further line 20 more. Three one-line paragraphs: 100 with a whole line between each two (20 + 40 + 40), 72 with
+a gap of 6 (20 + 26 + 26), 60 with 0.
+
+PG-1  the height with and without it; then the sheet is drawn exactly as high as the measure said (every character), and one point
+      less (the last line is cut): the measure and the draw agree.
+PG-2  a style's; the sheet's (the member says nothing); and the nearest field naming it decides (the member's 10 over the sheet's 6).
+PG-3  paragraphGap=0 is said: no space. A value that is no number is refused by name and a whole line is used.
+PG-4  one paragraph: nothing before the first and nothing after the last, so 30 changes nothing. Blank lines before the first
+      paragraph and after the last make no paragraph and take no gap.
+PG-5  more blank lines than one between two paragraphs: one gap, as one blank line stands there today when it is not said.
+PG-6  a literal text: its lines are lines, a blank one too; paragraphGap does nothing.
+PG-7  no lineHeight: the lines stand the font's own distance apart and the gap is still 6.
+PG-8  one sheet laid out in a 300-point frame and a 600-point one: fewer lines, one gap in each; drawn whole at each.
+PG-9  baselines from the PDF (each line starts with H, whose last ink row is the baseline). Lines inside a paragraph stay 20 apart;
+      across a paragraph break they are 26 with a gap of 6, 40 with none said, 20 with 0. valign=bottom: the same distances, the
+      block counted with its gaps, so the last baseline stands where the frame's foot puts it.
+PG-10 the alongside pour. pgSide (60 high) holds the first paragraph's two lines; the second paragraph does not fit under them even
+      with the gap, so the text stops between two paragraphs. pgTail starts the second paragraph at its top, with no gap above it,
+      and has one gap between the second and the third.

@@ -1249,7 +1249,8 @@ _ofeq "drawFieldsT exit / sentinel" "$_dfx $(grep -c '^DRAWFIELDS SENTINEL' "$T/
 #  RE-PINNED SEQ 959: shape, formats, editable, onEdit and looks joined the form attributes and the facts (six more names, stroke ONE; Tony's ruling of 2026-12-30 15:28, Clay's GO 1 of 15:41, SEQ 959), 36 -> 41, so 86.
 #  RE-PINNED SEQ 959, stroke TWO: describe joined them (each form's describe= is now its own, not utilities' one describe field), 41 -> 42, so 87.
 #  RE-PINNED SEQ 960: spaceAbove joined the form attributes and the facts (Tony's ruling of 2026-12-30 15:38, Clay's GO 1 of 16:18, SEQ 960), 42 -> 43, so 88.
-_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 43 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "88"
+#  RE-PINNED SEQ 963: paragraphGap joined the form attributes and the facts (Tony's ruling of 2026-12-31 15:17, Clay's GO 1 of 15:20, SEQ 963), 43 -> 44, so 89.
+_ofeq "drawFieldsT DF-1 FORMs holds 35 drawing fields, 44 form attributes, 7 unparked drawing entries and this file's three" "$(grep '^DF-1' "$T/df.e" | sed 's/.*holds *//' | xargs)" "89"
 _ofeq "drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined" "$(grep -c '^	LinE function=CGContextAddLineToPoint signature=v:pdY;' "$T/df.o") $(grep -c '^	X;' "$T/df.o")" "1 1"
 #  DF-3 / DF-4 (Tony, 2026-11-12, rulings 1 and then 3 of the next dispatch): every FORMs field a form writes is virtual, the drawing fields included, so each
 #  write is the writing field's own copy and the registry's definition keeps no value. The control is dfShared, defined in the fixture and NOT virtual: the same
@@ -2745,6 +2746,55 @@ _dqWant="dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carr
 _ofeq "describeOwnT exit / sentinel / REFUSED lines" "$_dqx $(grep -c '^DESCRIBEOWN SENTINEL' "$T/dq.e") $(grep -c '^REFUSED' "$T/dq.e")" "0 1 0"
 _ofeq "describeOwnT DQ-1 two fields of one form, two describe texts: each reads its own; neither is utilities' describe, nor the other's, nor carries the action's code" "$(grep '^DQ-1 ' "$T/dq.e" | sed 's/^DQ-1 //; s/ *$//')" "$_dqWant"
 _ofeq "describeOwnT DQ-2 after an action body writes a bare describe: the same (the body's is its own local)" "$(grep '^DQ-2 ' "$T/dq.e" | sed 's/^DQ-2 //; s/ *$//')" "$_dqWant"
+
+#  ⚑ paragraphGapT -- PARAGRAPH SPACING (Tony's ruling of 2026-12-31 15:17; Clay's GO 1 of 15:20; SEQ 963; branch paragraph-gap). paragraphGap=N on
+#  a text field: N points between two paragraphs of its text, in place of the whole blank line that stands there when it is not said. A text
+#  property: the field's own word, its style's, or the nearest enclosing field's, as lineHeight. drawText (utilities) resolves it into the request
+#  and the floor (drawSpans) uses it in the loop that both measures and draws, and in the block count for valign. Every sheet but PG-7's says
+#  lineHeight=20 in Helvetica 12, so one line needs 20 and each further line 20 more; baselines are read from the PDF as the last ink row of an H.
+#  H7 (run 2026-12-31 on the branch after the fix was committed, each change alone, then put back from git and checked by md5):
+#    (a) drawText never puts paragraphGap in the request (the climb's test made false): twelve of the fifteen rows fail; the three that stand are
+#        PG-6 (literal) and PG-9's control, which want the unsaid reading, and PG-1's second row, which draws at the height the measure gave
+#        and so agrees with it either way (it certifies that the two agree, not the number).
+#    (b) the floor's block count without its gaps (the spare computed from lines alone, rebuilt): PG-9's valign=bottom band reads
+#        "first 133 then 20 26 last 179" for "first 121 then 20 26 26 last 193", and its sheet draws 4 of 5 characters: the block is placed too low.
+echo ""
+echo "-- paragraph spacing, paragraphGap (paragraphGapT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip paragraphGapT)" > "$T/pg.o" 2> "$T/pg.e"; _pgx=$?
+#  _pgn <sheet>: what the measure said the sheet's text needs.  _pgs <step> <what>: the floor's line after "PG STEP <step> <what>", cut down
+_pgn () { grep "^PG measured $1 needs " "$T/pg.e" | sed -n "${2:-1}p" | awk '{print $5 " lines " $7}'; }
+_pgs () { awk -v a="$1" -v b="$2" '$1 == "PG" && $2 == "STEP" { on = ($3 == a && $4 == b); next } on && $1 == "===" && ($2 == "measureSpans" || $2 == "drawSpans")' "$T/pg.o" |
+    sed 's/^=== drawSpans .* \(lines [0-9]* drawn [0-9]* of [0-9]*\) next \([a-z]*\) .*/\1 next \2/'; }
+#  _pgb <band>: the first baseline, the distances between baselines and the last one, in the band of pixels after "PG BAND <band>"
+_pgb () { awk -v band="$1" '
+    $1 == "PG" && $2 == "BAND" { on = ($3 == band); next }
+    on && $1 == "===" && $2 == "pixelAt" { split($4, c, /[(,)]/); y = c[3] + 0; if ($6 " " $7 " " $8 " " $9 != "r255 g255 b255 a255") ink[y] = 1; if (y > my) my = y }
+    END { out = ""; for (y = 0; y <= my + 1; y++) { if (ink[y]) last = y; else if (y > 0 && ink[y - 1]) { if (had) out = out " " (last - prev); else first = last; prev = last; had = 1 } } print "first " first " then" out " last " prev }' "$T/pg.o"; }
+#  _pgc: the cut step's trace lines for pgSide and pgTail, cut down to field, done/of, needs, stop, from, next
+_pgc () { awk '$1 == "PG" && $2 == "STEP" { on = ($3 == "cut"); next } on && ($2 == "measureSpans" || $2 == "drawSpans") && ($3 == "pgSide" || $3 == "pgTail") {
+        out = (($2 == "measureSpans") ? "m" : "d") " " $3
+        for (i = 4; i <= NF; i++) {
+            if ($i == "characters" || $i == "drawn") out = out " " $(i + 1) "/" $(i + 3)
+            if ($i == "needs") out = out " needs " $(i + 1)
+            if ($i == "stop") out = out " stop " $(i + 1) " " $(i + 2)
+            if ($i == "from") out = out " from " $(i + 1) " " $(i + 2)
+            if ($i == "next") out = out " next " $(i + 1) }
+        printf "%s%s", (n++ ? " | " : ""), out } END { print "" }' "$T/pg.o"; }
+_ofeq "paragraphGapT exit (it refuses on purpose, once) / sentinel / REFUSED lines / WARNING lines (the one sheet drawn a point short)" "$_pgx $(grep -c '^PARAGRAPHGAPT SENTINEL' "$T/pg.e") $(grep -c '^REFUSED' "$T/pg.e") $(grep -c 'WARNING' "$T/pg.e")" "4 1 1 1"
+_ofeq "paragraphGapT PG-1 three one-line paragraphs: not said, a whole line between each two (20 + 40 + 40) / paragraphGap=6 (20 + 26 + 26)" "$(_pgn pgPlain) / $(_pgn pgOwn)" "100 lines 3 / 72 lines 3"
+_ofeq "paragraphGapT PG-1 the measure and the draw agree: drawn in a sheet exactly 72 high, every character / one point less cuts the last paragraph" "$(_pgs own exact) / $(_pgs own less)" "lines 3 drawn 17 of 17 next end / lines 2 drawn 10 of 17 next paragraph"
+_ofeq "paragraphGapT PG-2 a style's (72) / the sheet's, the member saying nothing (72) / the nearest field naming it decides: the member's 10 over the sheet's 6 (20 + 30 + 30)" "$(_pgn pgStyled) / $(_pgn pgAbove) / $(_pgn pgNearest)" "72 lines 3 / 72 lines 3 / 80 lines 3"
+_ofeq "paragraphGapT PG-3 paragraphGap=0 is said: no space (60) / a value that is no number is refused by name and a whole line is used (100)" "$(_pgn pgZero) / $(grep -c '^REFUSED pgBadT -- its paragraphGap is not a number of points, 0 or more; a whole line is used (drawSpans)' "$T/pg.e") $(_pgn pgBad)" "60 lines 3 / 1 100 lines 3"
+_ofeq "paragraphGapT PG-4 one paragraph: none before the first and none after the last, so 30 changes nothing (with / without) / blank lines before the first paragraph and after the last take no gap (72, as PG-1)" "$(_pgn pgSolo) / $(_pgn pgSoloNone) / $(_pgn pgEdges)" "20 lines 1 / 20 lines 1 / 72 lines 3"
+_ofeq "paragraphGapT PG-5 three and four blank lines between paragraphs: one gap each (72), as one whole line stands there when it is not said (100)" "$(_pgn pgMany) / $(_pgn pgManyNone)" "72 lines 3 / 100 lines 3"
+_ofeq "paragraphGapT PG-6 a literal text: its lines are lines, the blank ones too, and paragraphGap does nothing (with / without)" "$(_pgn pgLit) / $(_pgn pgLitNone)" "100 lines 5 / 100 lines 5"
+_ofeq "paragraphGapT PG-7 no lineHeight: the font's own line, and the gap is still 6 in place of it (with / without)" "$(_pgn pgFont) / $(_pgn pgFontNone)" "56 lines 3 / 68 lines 3"
+_ofeq "paragraphGapT PG-8 a resize: one sheet laid out 300 wide (4 + 2 lines and one gap: 20 + 5 x 20 + 6) and 600 wide (2 + 2 lines: 20 + 3 x 20 + 6) / drawn whole at each" "$(_pgn pgWrap 1) / $(_pgn pgWrap 2) / $(_pgs wrapNarrow exact) / $(_pgs wrapBroad exact)" "126 lines 6 / 86 lines 4 / lines 6 drawn 259 of 259 next end / lines 4 drawn 259 of 259 next end"
+_ofeq "paragraphGapT PG-9 baselines from the PDF, paragraphGap=6: 20 inside a paragraph, 26 across each break" "$(_pgb set)" "first 13 then 20 26 26 last 85"
+_ofeq "paragraphGapT PG-9 the control, not said: 20 inside a paragraph, 40 across each break, as before" "$(_pgb none)" "first 13 then 20 40 40 last 113"
+_ofeq "paragraphGapT PG-9 paragraphGap=0: every line 20 from the one above" "$(_pgb flush)" "first 13 then 20 20 20 last 73"
+_ofeq "paragraphGapT PG-9 valign=bottom in a frame 200 high: the block is counted with its gaps, so the last baseline is the foot's (193) and the distances are the same" "$(_pgb foot)" "first 121 then 20 26 26 last 193"
+_ofeq "paragraphGapT PG-10 the alongside pour, cut between two paragraphs: pgSide holds the first one's two lines and stops before the second (stop 1 0) / pgTail starts it at its top with no gap above and has one gap inside: two lines, 18 + 20 + 6" "$(_pgc)" "m pgSide 68/138 needs 40 stop 1 0 | m pgTail 70/70 needs 44 from 1 0 | d pgSide 68/138 next paragraph | d pgTail 70/70 next end from 1 0"
 
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,

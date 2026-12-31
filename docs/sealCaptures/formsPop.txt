@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2462240 bytes  Dec 30 09:47
+  bin   2478928 bytes  Dec 31 15:22
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -459,7 +459,7 @@
 
 -- the drawing fields in FORMs (drawFieldsT).
   ok    drawFieldsT exit / sentinel = [0 1]
-  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 43 form attributes, 7 unparked drawing entries and this file's three = [88]
+  ok    drawFieldsT DF-1 FORMs holds 35 drawing fields, 44 form attributes, 7 unparked drawing entries and this file's three = [89]
   ok    drawFieldsT DF-2 LinE carries its Core Graphics call, once; X is defined = [1 1]
   ok    drawFieldsT DF-3 width= and WidtH= are each field's own (100, 300); dfShared=, not virtual, is the registry's one field (300, 300) = [dfA width 100 dfB width 300 dfA WidtH 100 dfB WidtH 300 dfA dfShared 300 dfB dfShared 300]
   ok    drawFieldsT DF-4 the registry's width, fill and WidtH keep no value; dfShared holds the last write = [1 1 1 1]
@@ -1004,5 +1004,22 @@
   ok    describeOwnT exit / sentinel / REFUSED lines = [0 1 0]
   ok    describeOwnT DQ-1 two fields of one form, two describe texts: each reads its own; neither is utilities' describe, nor the other's, nor carries the action's code = [dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carries the action's code 0 ; utilities' describe holds a value 0]
   ok    describeOwnT DQ-2 after an action body writes a bare describe: the same (the body's is its own local) = [dqA FORM-A dqB FORM-B ; dqA's is utilities' 0 ; dqA's is dqB's 0 ; carries the action's code 0 ; utilities' describe holds a value 0]
+
+-- paragraph spacing, paragraphGap (paragraphGapT).
+  ok    paragraphGapT exit (it refuses on purpose, once) / sentinel / REFUSED lines / WARNING lines (the one sheet drawn a point short) = [4 1 1 1]
+  ok    paragraphGapT PG-1 three one-line paragraphs: not said, a whole line between each two (20 + 40 + 40) / paragraphGap=6 (20 + 26 + 26) = [100 lines 3 / 72 lines 3]
+  ok    paragraphGapT PG-1 the measure and the draw agree: drawn in a sheet exactly 72 high, every character / one point less cuts the last paragraph = [lines 3 drawn 17 of 17 next end / lines 2 drawn 10 of 17 next paragraph]
+  ok    paragraphGapT PG-2 a style's (72) / the sheet's, the member saying nothing (72) / the nearest field naming it decides: the member's 10 over the sheet's 6 (20 + 30 + 30) = [72 lines 3 / 72 lines 3 / 80 lines 3]
+  ok    paragraphGapT PG-3 paragraphGap=0 is said: no space (60) / a value that is no number is refused by name and a whole line is used (100) = [60 lines 3 / 1 100 lines 3]
+  ok    paragraphGapT PG-4 one paragraph: none before the first and none after the last, so 30 changes nothing (with / without) / blank lines before the first paragraph and after the last take no gap (72, as PG-1) = [20 lines 1 / 20 lines 1 / 72 lines 3]
+  ok    paragraphGapT PG-5 three and four blank lines between paragraphs: one gap each (72), as one whole line stands there when it is not said (100) = [72 lines 3 / 100 lines 3]
+  ok    paragraphGapT PG-6 a literal text: its lines are lines, the blank ones too, and paragraphGap does nothing (with / without) = [100 lines 5 / 100 lines 5]
+  ok    paragraphGapT PG-7 no lineHeight: the font's own line, and the gap is still 6 in place of it (with / without) = [56 lines 3 / 68 lines 3]
+  ok    paragraphGapT PG-8 a resize: one sheet laid out 300 wide (4 + 2 lines and one gap: 20 + 5 x 20 + 6) and 600 wide (2 + 2 lines: 20 + 3 x 20 + 6) / drawn whole at each = [126 lines 6 / 86 lines 4 / lines 6 drawn 259 of 259 next end / lines 4 drawn 259 of 259 next end]
+  ok    paragraphGapT PG-9 baselines from the PDF, paragraphGap=6: 20 inside a paragraph, 26 across each break = [first 13 then 20 26 26 last 85]
+  ok    paragraphGapT PG-9 the control, not said: 20 inside a paragraph, 40 across each break, as before = [first 13 then 20 40 40 last 113]
+  ok    paragraphGapT PG-9 paragraphGap=0: every line 20 from the one above = [first 13 then 20 20 20 last 73]
+  ok    paragraphGapT PG-9 valign=bottom in a frame 200 high: the block is counted with its gaps, so the last baseline is the foot's (193) and the distances are the same = [first 121 then 20 26 26 last 193]
+  ok    paragraphGapT PG-10 the alongside pour, cut between two paragraphs: pgSide holds the first one's two lines and stops before the second (stop 1 0) / pgTail starts it at its top with no gap above and has one gap inside: two lines, 18 + 20 + 6 = [m pgSide 68/138 needs 40 stop 1 0 | m pgTail 70/70 needs 44 from 1 0 | d pgSide 68/138 next paragraph | d pgTail 70/70 next end from 1 0]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 882 green, see above
+FORMS POP FAILED -- 897 green, see above
