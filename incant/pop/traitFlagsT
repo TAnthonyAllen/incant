@@ -6,19 +6,19 @@ search reset stack Grokking UnitTests Utilities list;
 register(TraitFlagsT);
 define
     tfSeen; tfAttrs; tfTraits; tfDisagree; tfBoth; tfNeither;
-    tfProbe code={
+    tfProbe newRoad code={
         tfA := hasAttributeS;
         tfB := hasTraitS;
         tfMix = 0;
-        if tfA;             tfMix = 1;
-        if tfB;             tfMix = tfMix + 1;
+        if *tfA;            tfMix = 1;
+        if *tfB;            tfMix = tfMix + 1;
         if tfMix == 0;      ++tfNeither;
         if tfMix == 1;
             ++tfDisagree;
             tfDisagree  +% argument;
         if tfMix == 2;      ++tfBoth;
-        if tfB;             ++tfTraits;
-        if tfA;             ++tfAttrs;
+        if *tfB;            ++tfTraits;
+        if *tfA;            ++tfAttrs;
         ++tfSeen;
         };
     tfWalk code={

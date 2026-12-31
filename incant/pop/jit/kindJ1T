@@ -19,12 +19,12 @@ define
         while ++g
             *g += 2;
         };
-    kjWalkI code={
+    kjWalkI oldRoad code={
         iterate g members on kjiList;
         while ++g
             *g += 2;
         };
-    kjShow code={
+    kjShow oldRoad code={
         iterate h members on argument;
         while ++h
             cerr "J1 value " ,*h:;

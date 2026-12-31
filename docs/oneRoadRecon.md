@@ -647,3 +647,81 @@ Interpreted and compiled by the kant jitter it reads abcdab.
 
 **Two fixits filed, Clod's lane, not cured, both needed before the switch is on:** `incant/fixits/failedBuildSpoilsNext`
 (compileFloorT's 2 rows wait on it) and `incant/fixits/operatorsNameHandsUpNothing` (queryT's 3 rows wait on it).
+
+## 15. The bodies that refuse, and the small ones: what is left with the switch on (2026-12-31, branch `bodies-refuse`, SEQ 961, assigned by Clod)
+
+Clay's GO 2 of 2026-12-31 (GO 1 of 09:21, with the lines added at 10:07). Fixtures, rows and spellings only: no engine change,
+no kantGrammar change. Built on trunk at seal 683 (two-sides).
+
+### ONE. The 14 fixtures whose bodies refuse
+
+**Marked `oldRoad`, 27 bodies in 12 fixtures, nothing respelled** (the row's question is the old road's, or the old C++ jit's):
+
+| fixture | bodies | why | goes at step |
+|---|---|---|---|
+| kindLiftT | kiWalk, klShow | the old jit's kind lift, a keyword inside an expression | 7b |
+| pop/jit/kindJ1T | kjWalkI, kjShow | the same, the jitted twin | 7b |
+| ctlStampT | ctContOp | reads the old road's control stamp | 8 |
+| iterT1m, iterT1, iterT3 | walkA, walkB; walk; twice, rebind, resetSame, reIterate | the old road's iterate / while ++ walk | 8 |
+| valueTargetT | vt1 to vt8 | the old road's refuseValueTarget by name | 8 |
+| opEqFoldT | ofAct | the old road's op= fold | 8 |
+| refuseScopeT | rsBody, ruBody | what a refusal in the old jit's emit walk reaches | 7b |
+| exprPinT | C5, ST1 | pins of the old road's juxtaposition | 8 |
+| pop/jit/jitJPl | jitJPlI | the ladder's JPl, the old jit's print list | 7b |
+| chainTruthT | ctReEmit | the old parser road's re-emit | 8 |
+
+**unaryNoTargetT:** its row now counts the named refusal (Clay, 10:07), nothing marked.
+
+**Named, left, waiting on a fixit or a ruling (6 rows):**
+- queryT QT-1h, QT-3h and the run row (3): `incant/fixits/operatorsNameHandsUpNothing`.
+- compileFloorT CF-2 and its run row (2): `incant/fixits/failedBuildSpoilsNext`.
+- percentT `w = 50%;` (1): refused as "% takes two, it was given one", not as "a % after a value". Not ruled; left.
+
+### TWO. The small ones (their own commit, f088340e)
+
+| what | respelled | rows that came back |
+|---|---|---|
+| IncantForms/WorkingOn/reference, refGroup | the format before its item, both print lines; newRoad; the last column given `#s` | pop 4 |
+| incant/unitTests, formatTest | `Is #12s "Formatted" #s maybe`; newRoad | pop 2 (baselineTests, baselineTestsNew) |
+| incant/pop/traitFlagsT, tfProbe | `*tfA`, `*tfB`; newRoad | pop 4 |
+| IncantForms/WorkingOn/delimitedData, makeFieldList | `for members grup in header;` and the mark newRoad | formsPop 6 (pourMembersT) |
+
+Each reads byte for byte the same with the switch off and on.
+**Seen in the respell, kant's and not a defect:** on the new road a format stands for every item after it until the next
+format (`print #-5s a b c` pads all three). So "the format first" needs a closing `#s` where the last item is not to be padded.
+**makeFieldList took two lines, not one:** the old grammar does not read the filter before the cursor ("makeFieldList parse
+failed"), so with the switch off the respelled body needs the mark newRoad.
+
+**warmupT's exit 139 (A5), LOOKED AT ONLY.** It is a stack overflow, an endless recursion, not a bad pointer. With the switch
+on and a kantGrammar that has not run its warm-up: building a body on kantGrammar fires a rule action; the action calls a helper
+(makeInstruct and its kin) whose own body is not built; with the switch on that body is read on kantGrammar too, which fires the
+same rule action, which calls the same helper. The cycle, from the stack (28 turns in the top 700 frames): parse,
+fireLabelMethod, processAction, aCTionBlocK, aCTionXpress, runAccAssign, runOPaccum, opCall, runAction, processCode, driveStep,
+parse. With the switch off the helper's body is read on the old grammar and the cycle never closes. **Size of a cure:** small,
+one seat. Either processCode refuses by name a body whose build is already under way (a mark on the action for the length of
+its build; it also turns any other such loop into a refusal), or the switch is not asked of a body while the warm-up has not
+run. Clod's lean: the first. It is reached only by a kantGrammar with its warm-up line taken out, which is warmupT's control.
+
+### PROOF
+
+**Switch off, no row moves:** pop 4854 green 59 red (the banked 59 by name), the ladder 239 ok, formsPop 882 green 1 red,
+printPop, ddPop, decodePop and frontier as banked.
+
+**Switch on, in scratch** (a copy of the tree with `oneRoad=1`; pop, the ladder and formsPop once each), beyond the bank:
+**pop 102 rows (151 in section 14), formsPop 14 (20), the ladder 0 (2). 116 for 173: 57 fewer.** About 64 was expected: the
+six rows that wait on a fixit or a ruling and warmupT's three (looked at only) are the difference, less the ladder's two.
+
+| cause | rows | fixtures | step |
+|---|---|---|---|
+| pushed text handed to `StatemenT()`, "a rule called with no argument" | pop 83, formsPop 14 | defineKeepT 22, defineNotEndedT 18, redefineCodeT 12, attrEmptiedT 10, unknownNameT 5, defineBodyT 5, heldFieldEndT 3, upToSetT 3, redefineLocalsT 3, attrEmptiedKT 1, collectStmtT 1; refusalsT 14 | **6** |
+| a body refuses, waiting on a fixit | pop 5 | queryT 3 (operatorsNameHandsUpNothing), compileFloorT 2 (failedBuildSpoilsNext) | 5: the fixit, then nothing |
+| a body refuses, not ruled | pop 1 | percentT `w = 50%;` | 5: Tony or Clay |
+| D3's old pins | pop 2 | pointerT X, the dot's right-operand row | re-pinned at the flip |
+| A5: a kantGrammar without its warm-up ends at exit 139 | pop 3 | warmupT (its controls) | 5: cause known (above), cure not ordered |
+| re-pinned at the flip | pop 1 | ruleExprT RE-6 | at the flip |
+| rows about the switch or the way back themselves | pop 7 | oneRoadT 3, kgSwapT 2, sayRoadT 1, the marked-bodies foot 1 | 8 |
+
+102 = 83 + 5 + 1 + 2 + 3 + 1 + 7. **Step 6 is now 97 of the 116.**
+
+**The two-sides census, owed from section 14b, with the switch on:** the witness over 642 files finds the seat reached by
+twoSidesT, prefixDotT and valueTargetT. No library, form or driver body reaches it.

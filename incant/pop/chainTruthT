@@ -72,7 +72,7 @@ define
         wzNum("0");
         cerr "CT-ROWEND":;
         };
-    ctReEmit code={
+    ctReEmit oldRoad code={
         NamE("foo");
         cerr "CT-REEMIT":;
         generateParse(NamE);

@@ -18,14 +18,14 @@ define
         kjLe += "a" "b" "c";
         kjLs += "a" "b";
         };
-    kiWalk code={
+    kiWalk oldRoad code={
         iterate g members on kiList;
         while ++g
             *g += klArg;
         kiLe += "a" "b" "c";
         kiLs += "a" "b";
         };
-    klShow code={
+    klShow oldRoad code={
         iterate h members on argument;
         while ++h
             klOne(*h);

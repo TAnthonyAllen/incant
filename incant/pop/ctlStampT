@@ -28,7 +28,7 @@ define
             ctOne();
             ++ctK;
         };
-    ctContOp code={
+    ctContOp oldRoad code={
         ctK = 0;
         while ctK < 2;
             ++ctK;
