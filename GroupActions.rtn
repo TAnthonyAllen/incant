@@ -2004,6 +2004,27 @@ String      name;
 }
 
 
+// measureTwoSides witness of ownAnswer: an instruct's first side answered in the scratch field and was owned before its other side ran. Armed by INCANT_TWOSIDES_PROBE, inert otherwise; names the op
+extern void measureTwoSides(GroupItem op)
+{
+    -%
+    if ( !::getenv("INCANT_TWOSIDES_PROBE") ) return;
+    ::fprintf(stderr,"TWOSIDES %s\n",op && op->groupBody->tag ? op->groupBody->tag : "(no op)");
+    %-
+}
+
+
+// ownAnswer the new road's copyOut (runAccCompare's and runAccFold's on the old road): an answer standing in the scratch field every arithmetic operator writes is copied out, its compiled value with it, before the instruct's other side runs
+extern GroupItem ownAnswer(GroupItem op,GroupItem answer)
+{
+GroupItem   keep = new("acRun");
+    keep.setContent(answer);
+    jitCarryCopy(keep,answer);
+    measureTwoSides(op);
+    return keep;
+}
+
+
 extern GroupItem testOP(GroupItem field)
 {
 GroupItem   result,
@@ -2023,7 +2044,10 @@ GroupItem   result,
     -% if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( !logicSkip && argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); %-
 GroupItem   target = field[2],
             lookup;
-    -% if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) { lookup = target; target = ::testOP(target); } %-
+    // twoSides the right side ran first: when it answered in the scratch field and the left side is still to run, it is owned first, or the left's answer would stand in both (-a + -b read -6 for a 3, b 4). One computed side pays nothing
+    -% if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) {
+        if ( argument && argument == GroupControl::groupController->groupRules->tempField ) argument = ::ownAnswer(op,argument);
+        lookup = target; target = ::testOP(target); } %-
     // lookupMiss a by-name lookup on the left of an assign that finds nothing refuses by name, and the assign never sees the null (SEQ 443 R1')
     if !target && refuseLookupMiss(op,lookup)   return null;
     // refusedOperand an operand that refused hands up null, and a binary op must never run on it (exit 139); the statement ends here, the next one still runs
