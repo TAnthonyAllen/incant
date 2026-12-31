@@ -28,10 +28,10 @@ define
 
     // Walk the header in file order. One position in fieldList for every
     // column, including the ones the customer did not select.
-    makeFieldList code={
+    makeFieldList newRoad code={
         clear(fieldList);
         fieldCount = 0;
-        for grup in header; members
+        for members grup in header;
             hName = string $*grup.taG$;
             if argument[hName];
                 fieldList +/ new(hName);
