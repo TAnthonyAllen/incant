@@ -2754,7 +2754,8 @@ _ofeq "describeOwnT DQ-2 after an action body writes a bare describe: the same (
 #  lineHeight=20 in Helvetica 12, so one line needs 20 and each further line 20 more; baselines are read from the PDF as the last ink row of an H.
 #  H7 (run 2026-12-31 on the branch after the fix was committed, each change alone, then put back from git and checked by md5):
 #    (a) drawText never puts paragraphGap in the request (the climb's test made false): twelve of the fifteen rows fail; the three that stand are
-#        the ones that want the unsaid reading (PG-6 literal, PG-9's control, the marked-bodies foot is not this fixture's).
+#        PG-6 (literal) and PG-9's control, which want the unsaid reading, and PG-1's second row, which draws at the height the measure gave
+#        and so agrees with it either way (it certifies that the two agree, not the number).
 #    (b) the floor's block count without its gaps (the spare computed from lines alone, rebuilt): PG-9's valign=bottom band reads
 #        "first 133 then 20 26 last 179" for "first 121 then 20 26 26 last 193", and its sheet draws 4 of 5 characters: the block is placed too low.
 echo ""
