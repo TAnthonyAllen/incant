@@ -473,7 +473,16 @@ int 		kept = 0;
 		{
 		NewGroup->groupBody->tag = NewGroup->getText();
 		NewGroup->groupBody->flags.isLiteral = 0;
-		NewGroup->setText((char*)0);
+		// quotedNameShows in a form a field named by a quoted text keeps that text as its value, so it shows it; an operator, a modifier and every other registry's entry are named and hold nothing, as before (Tony, 2026-12-31 15:47)
+		// bracedForTheString unbraced, tok joins the string and the statement after it into one text
+		// itsNameAsText a one-character quoted name is held as a character, which nothing draws; the name itself is written back as the text, so every quoted name in a form holds a string
+		if ( !ruler->currentRegistry || ::compare(ruler->currentRegistry->groupBody->tag,"FORMs") != 0 )
+			{
+			NewGroup->setText((char*)0);
+			}
+		else {
+			NewGroup->setText(NewGroup->groupBody->tag);
+			}
 		}
 	if ( NewGroup )
 		{
