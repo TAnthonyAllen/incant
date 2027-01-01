@@ -7,7 +7,11 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
-2027-01-01 morning, branch switch-on-rows, SEQ 966 (assigned by Clod). BUILT, NOT BOUGHT. THE LAST OF STEP 5. Clay's GO 4. The switch is not turned on.
+2027-01-01 morning, seal 691, SHUTDOWN after stroke seals 689 and 690 (Tony: "bought: switch-on-rows, then shutdown"). Nothing more bought.
+    WHERE STEP 5 STANDS: with the switch on pop has 13 rows beyond the bank and formsPop none; nine of the 13 only need their pin said, one needs Tony's ruling (percentT), three are new-road reads
+        not yet looked into (pointerT X, the dot's miss DN-2, ruleExprT RE-6). The order of a sum's two sides (section 14b) is Tony's. The switch is still 0 as shipped.
+    NEXT: a file's own lines on kantGrammar (the big half of step 6), a read-only look first, Clay's order.
+2027-01-01 morning, seal 690 (stroke, bought: switch-on-rows, 1160d5be), SEQ 966 (assigned by Clod). THE LAST OF STEP 5. Clay's GO 4. The switch is not turned on.
     THREE CURES: (a) a body whose build on kantGrammar is under way refuses by name (was exit 139 with no warm-up and the switch on); (b) a body that did not parse no longer spoils the next build
         (refusalSaid stood); (c) the bare name Operators is a name in a new-road body (the registry is itself marked an operator). Fixits failedBuildSpoilsNext and operatorsNameHandsUpNothing
         are cured and promoted: incant/pop/failedBuildT, incant/pop/operatorsNameT. One standing row moved with the switch off, cure (b)'s own: defineBodyT's control body dbGoodN, refused only as the body after a failed parse, builds now (the foot's list, 20 to 19).
@@ -15,7 +19,7 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
         that differ (pointerT X, the dot's miss DN-2, ruleExprT RE-6). docs/oneRoadRecon.md section 17, with how each of the nine should be pinned.
     COST of the switch: a start and a show of IBkant take the same time on and off (five runs each).
     OPEN, Tony's: the order in which a sum's two sides run (section 14b). NEXT: a file's own lines on kantGrammar, a read-only look first.
-2027-01-01 morning, branch bare-rule-reads, SEQ 965 (assigned by Clod). BUILT, NOT BOUGHT. STEP 6's PUSHED TEXT. Clay's GO 3.
+2027-01-01 morning, seal 689 (stroke, bought: bare-rule-reads, a8bf8340), SEQ 965 (assigned by Clod). STEP 6's PUSHED TEXT. Clay's GO 3.
     RULED (Tony, 2026-12-31 10:11 and 10:14), the design as he made it:
         StatemenT();          reads whatever the input is now: the file, or a text that was pushed. So does any rule.
         StatemenT(argument);  diverts the input to argument's text, reads that, and puts the input back.
