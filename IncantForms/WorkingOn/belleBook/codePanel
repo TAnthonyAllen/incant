@@ -19,8 +19,12 @@ define
 #);
     ;
 define
+    sourcePath newRoad code={
+        if srcName == "bigify"; return "IncantForms/Windows/bigify";
+        return string $"IncantForms/WorkingOn/belleBook/", srcName$;
+        };
     sourceBuild newRoad code={
-        pathHere = string $"IncantForms/WorkingOn/belleBook/", srcName$;
+        pathHere = sourcePath();
         getFile(pathHere);
         bodyHere = string $pathHere$;
         treeHere := srcText(bodyHere);
@@ -112,7 +116,8 @@ define
             sourceBuild();
             loadedName = string $srcName$;
         sourcePanel.sourceBar.srcLabel = string $srcName, "   /   kant"$;
-        sourcePanel.srcFooter = string $"IncantForms/WorkingOn/belleBook/", srcName, "     /     Saved source   ·   Long lines wrap"$;
+        whereHere = sourcePath();
+        sourcePanel.srcFooter = string $whereHere, "     /     Saved source   ·   Long lines wrap"$;
         sourceIndex = formStart;
         sourcePaint();
         show(sourcePanel);

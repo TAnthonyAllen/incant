@@ -1,0 +1,9 @@
+// From Groups run incant IncantForms/WorkingOn/runBigify
+Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+include("IncantForms/Windows/bigify");
+windows = 1;
+show(gallery);
+stop();

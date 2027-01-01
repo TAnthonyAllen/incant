@@ -3,6 +3,7 @@ include("IncantForms/WorkingOn/belleBook/concert");
 include("IncantForms/WorkingOn/belleBook/words");
 include("IncantForms/WorkingOn/belleBook/codePanel");
 include("IncantForms/WorkingOn/belleBook/formLesson");
+include("IncantForms/Windows/bigify");
 include("IncantForms/WorkingOn/belleBook/bigifyLesson");
 register(FORMs);
 define

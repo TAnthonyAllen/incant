@@ -2,86 +2,44 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+include(utilities);
+include(styles);
+search FORMs Utilities cOLOr fONTs sTYLEs;
+include("IncantForms/Windows/bigify");
+windows = 1;
+show(gallery);
+stop();
+
+// Saved layout examples
+Start();
 windows = 1;
 include(styles);
 include(utilities);
 include(unitTests);
 search FORMs cOLOr fONTs sTYLEs;
 search Utilities UnitTests list;
+// simpleWin an even grid: the two stars repeat a row 10% high and a column 20% wide, so ten rows of five
+// bigWin a grid three wide and four high with one big square over four of its places: rows inside rows, no x or y, and no size in points but the window's
 register(Practice);
 define
     simpleWin window x=300 y=450 width=500 height=200 down=* rounded
         row rounded fill:=lightGreen across=* height=10%
             col width=20% border rounded fill:=wall;
     simpleReq form:=simpleWin;
+    bigWin window x=300 y=300 width=660 height=536 down
+        upperRow across=3 height=25%
+            square border rounded fill:=wall;
+        bigRow across height=50%
+            sidePair down=2 width=33.33%
+                square border rounded fill:=wall;
+            bigOne border rounded fill:=lightGreen;
+        lowerRow across=3 height=25%
+            square border rounded fill:=wall;
+    bigReq form:=bigWin;
     laid;
     ;
-show(simpleWin);
-laid := setFrame(simpleReq);
+// to see the even grid instead, write simpleWin and simpleReq in the next two lines
+show(bigWin);
+laid := setFrame(bigReq);
 printDefinition(laid);
 stop();
-
-/*****************************************************************************
-	Saved stuff
-*****************************************************************************/
-register(Operators);
-define
-    addMember           operateMethod=opAddMember  assignTier  eachOperand;  // +/
-    '+Member'           operateMethod=opAddMember  assignTier  eachOperand;  // +/
-    '+Property'         operateMethod=opAddProperty  assignTier;  // +<
-    addProperty         operateMethod=opAddProperty  assignTier;  // +<
-    getProperty         operateMethod=opGetProperty;  // =<
-    addAttribute        operateMethod=opAddAttribute  assignTier  eachOperand;  // +%
-    '+Attribute'        operateMethod=opAddAttribute  assignTier  eachOperand;  // +%
-    replaceMember       operateMethod=opReplaceMember  assignTier;  // :+
-    replaceAttribute    operateMethod=opReplaceAttribute  assignTier;  // :%
-    removeAttribute     operateMethod=opRemoveAttribute  assignTier;  // -%
-    '-Attribute'        operateMethod=opRemoveAttribute  assignTier;  // -%
-    getMember           operateMethod=opGetMember;  // =/
-    getAttribute        operateMethod=opGetAttribute;  // =%
-    ;
-register(Practice);
-define
-    addMember;
-    check=2;
-    sample;
-    price=3;
-    ink=7;
-    size=4;
-    found;
-    note=11;
-    other=12;
-    testProperties code={
-        sample +Property note;
-        sample addProperty other;
-        found := sample getProperty note;
-        print *found:;
-        found := sample getProperty other;
-        print *found:;
-        };
-    testParts code={
-        sample +Member copyOf(price);
-        sample +Attribute copyOf(ink);
-        sample addAttribute size;
-        dumpField(sample);
-        price=97;
-        ink=42;
-        sample replaceMember price;
-        sample replaceAttribute ink;
-        dumpField(sample);
-        found := sample getMember price;
-        print "member "; print *found:;
-        found := sample getAttribute ink;
-        print "attribute "; print *found:;
-        sample removeAttribute size;
-        dumpField(sample);
-        sample -Attribute ink;
-        dumpField(sample);
-        };
-    someList;
-    testAlias code={
-        someList addMember check;
-        someList +Member check;
-        dumpField(someList);
-        };
-    ;
