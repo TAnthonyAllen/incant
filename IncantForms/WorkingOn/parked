@@ -73,12 +73,14 @@ PARKED, RULED, NOT YET A GO (Clay, 2027-01-01 09:20). KANT, AFTER GO 4. ON THE N
    KEEP seal 683's cure: a right side no longer overwrites the left's answer in the scratch field; with the order turned round it is the LEFT's answer that has to be kept.
    Interpreted, kant jitter, and after jitter; (the old C++ jit as read, not cured). Time a show before and after. docs/kantPatterns.md gets the rule in one line.
 
-PARKED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 16:14). THE JSON RULES IN utilities, CHATI'S REPAIR (by an ABT AI). Her write-up and Clay's review are atop theBar; the patch is in Tony's
+PARKED, ON THE NEXT KANT MORNING'S DOCKET (Tony, 2027-01-01 16:50), NOT YET A GO (Clay, 2027-01-01 16:14). THE JSON RULES IN utilities, CHATI'S REPAIR (by an ABT AI). Her write-up and Clay's review are atop theBar; the patch is in Tony's
      ~/Documents/Codex/2026-12-26/st/outputs/jsonTrial. NEXT: Clod reads both, between strokes. Then a branch of its own, for Tony's buy. utilities is not touched before that.
    RULED (Tony, 16:12): "i will accept whatever works and true is 1 and false is 0 works fine for me; if it works". Clay's leans, not ruled: null is a field with no value; "" [] {} may look alike
      until kant writes JSON.
    TRIED SINCE (Chati, 16:15; the second patch is in jsonTrial/clay): true 1 and false 0 work with a favourites test; null is a field with no value; a quote inside a caption comes through from a file;
-     a reply cut off fails whole. LEFT BEFORE IT IS ADOPTED: \u00e9 comes out u00e9 in silence (turn it into the letter, or refuse); jsonTest JT-5 re-pinned.
+     a reply cut off fails whole. \u00e9: Chati has two cures (16:22 and 16:28), both tried. jsonTrial/unicode, all kant: readJSON refuses a reply that holds such an escape, by name. jsonTrial/foundation: a small Swift helper
+     decodes each quoted text with Apple's own decoder before kant sees it; Chloé comes out right in values, a literal backslash stays, bad escapes refuse the whole reply.
+   CLAY'S LEAN, NOT RULED: the kant refusal goes in with the cutover, the decoder later if the photo app sends such escapes. LEFT: jsonTest JT-5 re-pinned.
    KANT'S OWN, MEASURED: 1700000000000 reads -807049216 and nothing is said (aCTionNumbeR, atoi). A fixit for Clod's lane, severity wrong, and near the front of it. Lean: refuse by name.
 
 NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
@@ -96,7 +98,11 @@ CLAY'S HANDOFF, THE LATEST (Clay, 2027-01-01 16:55, at the afternoon's end; read
    NEXT FORMS SESSION: GO 3 in incant++, scrolling, the read-only look, written and on HOLD. Tony wants scrolling; it is the opener. Then sideProse's paragraphGap=12 (one attribute).
      SEEN at 693, NOT RULED: a rounded field that holds members draws its line before them, so their fills cover most of it, as a border on a container does. Clay's lean: look at it on a real form first.
      Tony's scratch can lose simpleReq and bigReq, and border where rounded stands beside it.
-   NEXT KANT MORNING: the 10:15 entry below stands: left side first, then the switch ships on. A SMALL ONE TO FIT IN: a whole number past an int comes back wrong and says nothing (1700000000000 reads
+   BORDERS LAST, for the next forms session, a small stroke after GO 3's look or before it if Clod wants a warm-up (Tony, 16:50: "old GUI made a point of stroking borders last. We should probably do
+     that now too"). It answers the container line seen at 693: a field's line goes on after its members. FIRST, read-only: what the old GUI did (GUI/, read, not run), which seats draw after the members
+     today (drawOver, the selection outline, a popup), and which rows and forms move. Every container with a border will look different, so Tony sees the list before he buys.
+   NEXT KANT MORNING: the 10:15 entry below stands: left side first, then the switch ships on. THIRD, ON THE DOCKET (Tony, 16:50): THE JSON RULES CUT OVER INTO utilities, its own branch and buy; the JSON
+     entry above says what is ruled and what is left. Clod reads Chati's patch and the bar first. It waits for \u00e9; if that has not come, Clod's own cure or a refusal by name will do. A SMALL ONE TO FIT IN: a whole number past an int comes back wrong and says nothing (1700000000000 reads
      -807049216; the JSON entry above). A wrong answer, so near the front of Clod's lane.
    WITH CHATI: the JSON repair needs \u00e9 first, then Clod reads it, then its own branch; the photo app and HTTP; bigify's simplifying pass, and its timing after that.
    THEBAR was trimmed today to round 7; what is live is carried into design book chapter 11. Clod owes the bar an answer on "a pour makes a source available" (for docs/sourcePourRecon.md).

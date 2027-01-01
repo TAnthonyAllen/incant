@@ -64,6 +64,14 @@ bail();
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2027-01-01 afternoon, seal 694, SHUTDOWN after stroke seals 692 and 693 (Tony: "bought: rounded-border, then shutdown"). Nothing more bought. Trunk and main equal and pushed; dirCheck passed (108 of 116 inject, 8 parked dark).
+   The afternoon: 692 setFrame takes a form as well as a request (SEQ 967): a field with a width and a height of its own is a form, and setFrame makes the request itself (formReq), under the form's own look.
+   693 rounded replaces border (SEQ 968; Tony, 08:43): a field that names rounded and no border is stroked one point wide round its corners, in strokeColor or black; border=N beside it is the width.
+      Two seats, displayBorder (GroupDraw.twk) and drawBorder (utilities). Every form with such a field gains a thin outline there (the list is in the commit, cbb43b18).
+   formsPop 929 green, 1 red (F-149). Rows: setFrameFormT SF-1 to SF-8, roundedT RD-9 to RD-13; RD-1, RD-6 and RD-8 re-pinned (their edge pixels are the line).
+   Open, not ruled: a rounded field that holds members draws its line before them, as a border does, so their fills cover most of it; border=0 beside rounded draws no line and rounded=0 is square
+      with none (RD-12, as read). A named side on a rounded field is still Topics/drawing, Waiting on Tony 5.
+   Next forms session: GO 3 in incant++ on HOLD, scrolling, a read-only look into docs/scrollRecon.md; then sideProse's paragraphGap=12; bigify's timing waits (Clay's handoff in WorkingOn/parked).
 2026-12-31 afternoon, seal 688, SHUTDOWN after stroke seals 686 and 687. Nothing more bought. Trunk and main equal and pushed; dirCheck passed (108 of 116 inject, 8 parked dark).
    The afternoon: 686 paragraphGap=N (SEQ 963); 687 a field shows what it holds (SEQ 964). formsPop 915 green, 1 red (F-149). belleBook's pictures (tourArt, .jpg, .jpeg, .mid) are ignored.
    Open: whether sideProse says paragraphGap=12; whether a form should hear of a refused edit (Chati's "Check pieces" has nothing to fire it now); Windows/toggles does not run (it calls initFORMs).
@@ -313,7 +321,7 @@ SIZE (Tony, 2026-11-22, standing): forms tend to be drawn small. When something 
     6   setFrame finished: the definition stays unchanged, setFrame returns a laid-out result that is used and dropped, a resize re-runs it. STROKES 1-3 DONE (456-458): a deep copy is laid out and returned; a frame in the request resizes; redrawForm is the mock resize; a named overlay keeps a child's x and y. noRoom and isHidden DONE (459). Stroke 4 FIRST RUN (460): the resize by listening, in kant; the firing command is Tony's to rule. Done when a second run reads as one run, a resize reads as a fresh run, and noRoom / isHidden are in. (docs/setFrameSecondRunDesign.md; the proposed strokes, with what waits on listening and the five points to rule: docs/setFrameRerunProposal.md)
     7   Runs inside text: the first typesetting step. See Topics/typesetting.
     8   The descriptions form as a layout test.                        STARTED (440-441): respelled, draws; the click waits for step 10.
-    9   Rounded fields.                                                DONE for the fill and a plain border (451). A side on a rounded field is still open (Waiting on Tony 5); a rounded image is not built.
+    9   Rounded fields.                                                DONE for the fill and a plain border (451); rounded alone draws the line too (693, 2027-01-01). A side on a rounded field is still open (Waiting on Tony 5); a rounded image is not built.
     10  Windows: its own topic, Topics/windows (2026-11-19).
     11  DONE, bought (seal 588, SEQ 851, 2026-12-07; docketed 2026-12-03): THE PICTURE IS KEPT BETWEEN SHOWS. displayImage keeps a decoded picture by its path (in C++, for the run); two fields naming one file share it. At every draw it asks the disk for the file's number, size and change time: any differing, or the file gone, and the file is read again (pictureKeptT). Not caught: a file rewritten with all three unchanged.
     12  DONE, bought with it: INCANT_NOVIEW IS READ WITH NO SHELL. A command, envSet(name) (C++ envIsSet), answers what the shell's test did; showForm and popup ask it (envSetT, viewerUnsetT). A repeat show of firstLight: 34 ms before, 4 after (9 with the picture alone).
