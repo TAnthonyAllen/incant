@@ -1,0 +1,49 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(OperatorsNameHandsUpNothing);
+define
+    onN = 0;
+    onFor newRoad code={ onN = 0;
+        for onO in Operators;
+            onN = onN + 1;
+        cerr "PIN for x in Operators; counted:" onN:; };
+    onArg newRoad code={ cerr "PIN f(Operators) handed the registry on:" onLen(Operators):; };
+    onHold newRoad code={ onH := Operators; cerr "PIN h := Operators; holds it:" onH.isGrouP:; };
+    onLen newRoad code={ onN = 0;
+        for onO in argument;
+            onN = onN + 1;
+        return onN; };
+    onDot newRoad code={ onD = Operators.listLengtH; cerr "PIN n = Operators.listLengtH; reads the count:" onD:; };
+    onSub newRoad code={ onS := Operators["call"]; cerr "CONTROL Operators[call] finds the op (want 1):" onS.isGrouP:; };
+    onOther newRoad code={ cerr "CONTROL another registry by its bare name, f(Utilities), is handed on:" onLen(Utilities):; };
+    ;
+cerr "ON the bare name Operators as an operand in a new-road body":;
+cerr "CONTROL handed in from the top level, onLen(Operators):" onLen(Operators):;
+onFor();
+onArg();
+onHold();
+onDot();
+onSub();
+onOther();
+cerr "OPERATORSNAMET SENTINEL":;
+stop();
+
+What this fixture is
+
+operatorsNameT -- the fixit operatorsNameHandsUpNothing, cured and promoted (Clay's GO 4 of 2027-01-01, ONE (c); branch
+switch-on-rows). On the new road the bare name Operators, standing as an operand, handed up nothing, and the body was
+refused under another name: FORWARd ("its EXPRESSIOn handed up nothing"), kgInst ("Operator +% -- an operand that is
+nothing"), := ("takes two, it was given one"), Operators ("an operator in a prefix position with no target").
+
+THE CAUSE: the registry Operators is itself marked an operator (GroupControl.twk sets opFields.isOperator at startup),
+and kantGrammar's EXPRESSIOn tells an operator from an operand by that mark (instructTypE), so the registry's own name
+was taken as an operator.
+THE CURE: incant/kantGrammar EXPRESSIOn (registryIsAName): in the four places that ask, a token whose tag is Operators
+is a name. The engine's mark is left as it is; nothing was measured about who else reads it.
+
+The rows: the four spellings print the registry's count (or 1 for the hold), equal to the top-level control's; the
+two controls (Operators["call"], another registry's bare name) read as before; nothing is refused, exit 0.
+NOT IN IT: chainTruthT's ctReEmit, generateParse(NamE) with NamE a rule, refused "kgInst -- Operator +% -- an operand
+that is nothing" on the new road. Not the same seat (NamE is not the registry); that body carries oldRoad.

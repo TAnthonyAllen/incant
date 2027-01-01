@@ -1,0 +1,37 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(FailedBuildSpoilsNext);
+define
+    fbN = 0;
+    fbBad newRoad code={ fbN = ) ; };
+    fbNext newRoad code={ fbN = 9; cerr "PIN the body built right after the failed one ran:" fbN:; };
+    fbThird newRoad code={ fbN = 4; cerr "CONTROL the body after that ran:" fbN:; };
+    fbBad2 newRoad code={ fbN = 5 +; };
+    fbNext2 newRoad code={ fbN = 6; cerr "CONTROL the body built after another kind of failure (5 +) ran:" fbN:; };
+    ;
+cerr "FB a new-road body fails to build on x = ) ; and the next body built is its own build":;
+fbBad();
+fbNext();
+fbThird();
+fbBad2();
+fbNext2();
+cerr "FAILEDBUILDT SENTINEL":;
+stop();
+
+What this fixture is
+
+failedBuildT -- the fixit failedBuildSpoilsNext, cured and promoted (Clay's GO 4 of 2027-01-01, ONE (b); branch
+switch-on-rows). On the new road, after a body failed to build on `fbN = ) ;` ("= takes two, it was given one"), the
+NEXT body built was refused too, with no refusal line of its own; the body after that built.
+
+THE CAUSE: kantGrammar's refusalSaid (a kant action has already printed the refusal for the statement being built) is
+cleared in one place, STARt's action. A body whose text does not PARSE never reaches that action (the stray `)` stops
+the parse; `5 +;` parses and is refused in the build, so STARt ran and cleared it). The mark stood, and the next build's
+STARt read it as its own refusal.
+THE CURE: GroupActions.rtn processCode (saidStartsClean): each build on kantGrammar starts with refusalSaid 0, and what
+it was before is put back after.
+
+The rows: fbBad and fbBad2 refuse on purpose (exit 4); fbNext, built right after fbBad, runs and prints 9; the two
+controls print 4 and 6. Before the cure fbNext read REFUSED fbNext -- is marked newRoad, and its body does not build.

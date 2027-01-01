@@ -513,7 +513,11 @@ define
                         refusalSaid = 1;
                         clear(*actionLabel);
                         return *actionLabel;
-            if *cur.instructTypE != 0;
+            // registryIsAName the registry Operators is itself marked an operator (GroupControl sets it at startup), so its bare name was taken as one and the body refused under another name; it is a name, an operand, wherever an operator is asked for here (fixit operatorsNameHandsUpNothing; Clay's GO 4 of 2027-01-01)
+            curOp = 0;
+            if *cur.instructTypE != 0;  curOp = 1;
+            if *cur.taG == "Operators"; curOp = 0;
+            if curOp == 1;
                 // prefixRun a run of prefixes is counted; the operand wraps them innermost first (SEQ 571 R0)
                 if prevOp == 1;
                     pre = cur;
@@ -538,6 +542,7 @@ define
                         pfN := *pf.nexT;
                         if pfN.datA != 0;
                             if *pfN.instructTypE == 0;  pfIs = 0;
+                            if *pfN.taG == "Operators"; pfIs = 0;
                 if pfIs == 1;
                     pfOp = pf;
                     pfBase := *cur;
@@ -606,6 +611,7 @@ define
                                 dotR := *dotOp.nexT;
                                 if dotR.datA != 0;
                                     if *dotR.instructTypE == 0;     bindIs = 3;
+                                    if *dotR.taG == "Operators";    bindIs = 3;
                                     // dotStar a star on the right of a dot refuses by name with the cure, the old road's wording (refuseDotUnaryOp); without this the statement did nothing and said nothing (Tony, 2026-12-28 11:27, A4)
                                     if *dotR.taG == "*";
                                         cerr "REFUSED . -- unary deref on the right of a dot is never seen by opDot -- move it inside a subscript: a[*b], not a.*b":;
@@ -678,6 +684,7 @@ define
                 nxOpnd = 0;
                 if nx.datA != 0;
                     if *nx.instructTypE == 0;   nxOpnd = 1;
+                    if *nx.taG == "Operators";  nxOpnd = 1;
                 // wrappedJoins a prefixed operand joins as its prefix instruct, so - qa inside a run keeps its - (SEQ 468 R3)
                 // sideBySideBreaks under an operator marked eachOperand (+% and +/) an operand followed by an operand ends one operand and starts the next; it never makes a run (Tony, 2026-12-19 10:08)
                 splitHere = 0;

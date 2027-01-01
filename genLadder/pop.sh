@@ -11122,6 +11122,21 @@ for _b in 1 2 3 4 5; do [ "$(_bwB $_b o)" = "$(_bwB $_b i)" ] || printf '%s ' "$
 _ofeq "bareRuleT every body marked oldRoad: BLOCKS 1 to 5 read the same lines as the new road (blocks that differ) / exit / sentinel" "$(cat "$T/bw.dis") / $(cat "$T/bw.o.x") $(grep -c '^BARERULET SENTINEL' "$T/bw.o.n")" " / 0 1"
 _ofeq "bareRuleT AS READ, the old road in BLOCKS 6 and 7 (not cured: the freeze): nothing refused, the action goes on, and THE CALL READS THE FILE'S NEXT LINE, the trap itself" "$(_bwB 6 o)$(_bwB 7 o)" "BR-6 before|BR-6 after the call|BR-7 before|BR-7 after the call|"
 
+#  failedBuildT (Clay's GO 4 of 2027-01-01, ONE (b); the fixit failedBuildSpoilsNext, cured and promoted): after a new-road body whose text does not PARSE (x = ) ;), the next body
+#  built was refused with no line of its own: refusalSaid is cleared only by STARt's action, which a failed parse never reaches. processCode (saidStartsClean) starts each build
+#  with it 0 and puts it back. H7 (seal 689's binary): REFUSED fbNext, and no PIN line.
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip failedBuildT)" > "$T/fbt.o" 2> "$T/fbt.e"; _fbx=$?
+_ofeq "failedBuildT the body built right after a body that did not parse is its own build: exit / sentinel / REFUSED fbNext lines / fbNext ran and reads / the two controls" "$_fbx $(grep -c '^FAILEDBUILDT SENTINEL' "$T/fbt.e") / $(grep -c '^REFUSED fbNext ' "$T/fbt.e") / $(grep '^PIN ' "$T/fbt.e" | awk '{print $NF}') / $(grep '^CONTROL ' "$T/fbt.e" | awk '{printf "%s ", $NF}')" "4 1 / 0 / 9 / 4 6 "
+_ofeq "failedBuildT the two bodies that are wrong still refuse by name (fbBad, fbBad2) with their reasons (= and +)" "$(grep -c '^REFUSED fbBad -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED fbBad2 -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED = -- = takes two' "$T/fbt.e") $(grep -c '^REFUSED + -- + takes two' "$T/fbt.e")" "1 1 1 1"
+
+#  operatorsNameT (Clay's GO 4 of 2027-01-01, ONE (c); the fixit operatorsNameHandsUpNothing, cured and promoted): the registry Operators is itself marked an operator, so on the
+#  new road its bare name was taken as one and the body refused under another name. kantGrammar's EXPRESSIOn (registryIsAName) takes it as a name. H7 (kantGrammar at seal 689):
+#  the four PIN lines are absent and four bodies refuse.
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip operatorsNameT)" > "$T/ont.o" 2> "$T/ont.e"; _onx=$?
+_onC=$(grep '^CONTROL handed in from the top level' "$T/ont.e" | awk '{print $NF}')
+_ofeq "operatorsNameT the bare name Operators is an operand in a new-road body: exit / sentinel / refusals / the control's count is a real one / for, f(), n = .listLengtH each read that count / the hold reads" "$_onx $(grep -c '^OPERATORSNAMET SENTINEL' "$T/ont.e") / $(grep -c '^REFUSED' "$T/ont.e") / $([ "${_onC:-0}" -gt 50 ] && echo yes || echo no) / $(grep '^PIN for \|^PIN f(\|^PIN n = ' "$T/ont.e" | awk -v c="$_onC" '{printf "%s ", ($NF==c ? "same" : $NF)}')/ $(grep '^PIN h := ' "$T/ont.e" | awk '{print $NF}')" "0 1 / 0 / yes / same same same / 1"
+_ofeq "operatorsNameT the controls read as before: Operators[call] finds the op, and another registry's bare name is handed on (a count over 100)" "$(grep '^CONTROL Operators\[call\]' "$T/ont.e" | awk '{print $NF}') $([ "$(grep '^CONTROL another registry' "$T/ont.e" | awk '{print $NF}')" -gt 100 ] && echo yes || echo no)" "1 yes"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
@@ -12254,6 +12269,12 @@ _ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and 
 #  same without it: a first draft of the warm-up counted with n = n + 1, left a value in the shared scratch field, and turned
 #  both red (SEQ 816). The warm-up does no arithmetic.
 _ofeq "warmupT sentinelT's two ST-2 lines read as banked with the warm-up, and the same without it" "$(grep '^ST-2 ' "$T/snt" | sed 's/ *(.*//' | tr '\n' ';') | $(grep '^ST-2 ' "$T/wuNo/wsn.o" | sed 's/ *(.*//' | tr '\n' ';')" "ST-2 caller read       = 222;ST-2 statement after   = 0; | ST-2 caller read       = 222;ST-2 statement after   = 0;"
+#  buildUnderWay (Clay's GO 4 of 2027-01-01, ONE (a); branch switch-on-rows): WITH oneRoad ON and no warm-up, building a body on kantGrammar needs makeInstruct, whose own body is
+#  then read on kantGrammar too and needs makeInstruct: an endless recursion, exit 139. processCode now refuses by name a body whose build is under way. The control is a second
+#  scratch directory, kantGrammar without its two call lines and a setup with oneRoad=1. H7 (seal 689's binary a8bf8340): exit 139, no sentinel.
+mkdir -p "$T/wuOn/incant"; grep -vxF -e 'kgBindAll();' -e 'kgSayRoad(pROPERTIEs);' $_wuK > "$T/wuOn/incant/kantGrammar"; sed 's/^    oneRoad=0;/    oneRoad=1;/' incant/setup > "$T/wuOn/incant/setup"
+( cd "$T/wuOn" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wuo.o 2> wuo.e; echo $? > wuo.x )
+_ofeq "warmupT NO WARM-UP AND oneRoad ON: a body whose build is under way refuses by name, no crash (the setup copy has the switch on / exit / sentinel / makeInstruct refused as being built already, at least once)" "$(grep -c '^    oneRoad=1;' "$T/wuOn/incant/setup") / $(cat "$T/wuOn/wuo.x") / $(grep -c '^WARMUPT SENTINEL' "$T/wuOn/wuo.e") / $([ "$(grep -c '^REFUSED makeInstruct -- its body is being built already' "$T/wuOn/wuo.e")" -ge 1 ] && echo yes || echo no)" "1 / 4 / 1 / yes"
 echo "-- the stash file and incant's root (SEQ 688)."
 #  ⚑ stashCheck -- incant/stash is GENERATED from the hand-kept list incant/stashList (Tony, 2026-11-17): a fresh regeneration
 #  must equal the committed file. The walk's three refusals (a listed name with no file, with two files, a directory that cannot
@@ -12366,13 +12387,17 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  lop.e is listOperandsT's (four, refused on purpose: LO-6b and LO-9 read them; SEQ 913).
 #  sr.e is sayRoadT's (srBad, once, refused on purpose: its own row reads it; GO 4, 2026-12-22).
 #  f4.e is fourSmallT's (fsDotStar, once: a.*b in its body; fsEmptyElse, fsEmptyOr and fsOrEmpty, twice each: an empty statement before an else or an or; all refused on purpose, its own rows read them; SEQ 953).
+#  RE-PINNED BY SENTENCE 2027-01-01 (GO 4, cure (b)): dbo.e dbGoodN left the list, 20 lines to 19. dbGoodN is a good body; it was refused only because it was the body built right
+#  after dbInN's failed parse, which is the fixit failedBuildSpoilsNext itself. It builds and runs now.
+#  fbt.e is failedBuildT's capture: fbBad and fbBad2 refuse on purpose (GO 4 of 2027-01-01).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
-_nrBank='dbo.e dbGoodN 1
-dbo.e dbInN 1
+_nrBank='dbo.e dbInN 1
 f4.e fsDotStar 1
 f4.e fsEmptyElse 2
 f4.e fsEmptyOr 2
 f4.e fsOrEmpty 2
+fbt.e fbBad 1
+fbt.e fbBad2 1
 lop.e loAfter 1
 lop.e loInner 1
 lop.e loNoOp 1
