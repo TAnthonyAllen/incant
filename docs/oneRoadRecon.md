@@ -776,7 +776,7 @@ Switch off: ONE standing row moved, and it is cure (b)'s own: the foot that list
 
 **TWO, read only: left with the switch on.** pop 72 red: the 59, and 13 more (19 before; queryT's 3, compileFloorT's 2 and the marked-bodies foot came back). formsPop: none beyond F-149.
 
-*Heap 1, rows that ask about the switch or the old road themselves (8). None is a defect; each needs its pin said.*
+*Heap 1, rows that ask about the switch or the old road themselves (9). None is a defect; each needs its pin said.*
 
 | rows | why red with the switch on | how to pin when the switch ships on |
 |---|---|---|
@@ -787,7 +787,7 @@ Switch off: ONE standing row moved, and it is cure (b)'s own: the foot that list
 
 *Heap 2, waits for a ruling (1).* percentT: `w = 50%;` in a body, born red (SEQ 345), intended to refuse; the new road reads 0 refusals of 2.
 
-*Heap 3, new-road reads that differ (4 rows, 3 things). Measured, not respelled, cause not looked into.*
+*Heap 3, new-road reads that differ (3 rows). Measured, not respelled, cause not looked into.*
 - pointerT X "star binds tightest" reads 0 and its witness line is missing (F2 beside it is a banked red).
 - the dot's right-operand rows: DN-2, a miss (`dnBag.zzNoSuchMember`), prints nothing where the old road prints 0.
 - ruleExprT RE-6 "through the door: built 1 fired 2" reads 0.
@@ -796,4 +796,4 @@ Switch off: ONE standing row moved, and it is cure (b)'s own: the foot that list
 - **Cost.** Five runs each, same binary: a start (`Start(); include(utilities);`) 0.11 s off and 0.11 s on; a show of IBkant to the test PDF 0.22 s off and 0.22 to 0.28 s on, nothing refused, the same three show lines. No cost that these runs can see.
 - **What is built before kantGrammar is loaded.** By the code (processCode, `oneRoadSwitch`) the switch is asked at a body's FIRST build and only once kantGrammar has joined loadedFiles: a body built before that is read on the old grammar and stays there (oneRoadT's "A BUILT BODY STAYS" is that row). Not counted here: no tap was made of which bodies those are in a start.
 - **The order in which a sum's two sides run** (section 14b): Tony's to rule, not in this order.
-- The eight rows of heap 1 re-pinned as said, heap 2 ruled, heap 3 looked into.
+- The nine rows of heap 1 re-pinned as said, heap 2 ruled, heap 3 looked into.
