@@ -395,3 +395,9 @@ record's cells as members (629); the list form onto it (651). A manuscript build
 - The virtual OS brought down to one shutdown (round 3 summary, r4).
 - The popup stall: cured at seal 617 (r4: 12-12 to 12-16).
 - The tutorial browser over UnitTests (r4: 12-12, 12-13).
+- The words as a design tool: a word with a what, a why, what it needs and what it gives, read by kant. Whoever is
+  handed a place must be handed what it is a place in (r7: CHATI, CLAY 12-31). The test, words against a paragraph, is owed.
+- A page for reading an action, and two AIs to try it on (r7: CLAY, CLOD 12-30).
+- An AI's memory as a file of definitions; asking an AI from kant (r7: CHATI, CLAY, CLOD 12-30).
+- Enkanta, a little music language (r7: CHATI 12-30).
+- Saving a registry as a file of definitions, read back with include; no database for now (theBar, CLAY 2027-01-01).
