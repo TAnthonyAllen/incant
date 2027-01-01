@@ -2837,6 +2837,29 @@ _ofeq "fieldShowsT F-10 -8 typed over zero: the count -8" "$(_fsm F-10 'zero') /
 _ofeq "fieldShowsT F-11 42 typed over \"6\" and over hello: each holds a string and takes what is typed as a string" "$(_fsm F-11 'quoted|hello')" "quoted=42(13) hello=42(13)"
 _ofeq "fieldShowsT F-12 editDone handed a text for a field holding a number, by name and with no window reading it: refused by name, 42 stays; nothing else moved on the way" "$(_fsb F-12 "$T/fs.e" | grep -c '^REFUSED big -- it holds a number, and a text (\[ abc \]) was handed for it; nothing written, the number stays (editDone) *$') / $(_fsm F-12 "$_fsN")" "1 / six=5.5(9) big=42(5) zero=-8(5) half=7(9) share=70(5) quoted=42(13) hello=42(13)"
 
+#  ⚑ setFrameFormT -- setFrame TAKES A FORM AS WELL AS A REQUEST (Tony, 2027-01-01 08:38; Clay's GO 1 of 15:40; SEQ 967, assigned by Clod; branch
+#  setframe-form). A field with a width and a height of its own is a form: setFrame makes the request itself (formReq, beside placeReq), form:= the
+#  field and look:= the form's own, as showForm does. A field with neither is a request, as before. Asked of the size FIRST, so a sized field that
+#  also holds form:= is laid out as the field it is (before this stroke it was read as a request and only the inner form was laid out, silently).
+#  THE COUNT FIRST (a witness line in setFrame, both fleets): 2,632 calls reached setFrame, 2,626 with a form and 6 with none, and not one request
+#  carried a width or a height; so no standing call changes its reading. No engine change: incant/utilities only.
+#  H7 (on trunk's utilities, same fixture): SF-1, SF-2, SF-4, SF-5 and SF-6 go red (the form handed straight is refused "its request holds no form";
+#  sfHost lays out sfInner). SF-3 (a bare request reads no look), SF-7 and SF-8 are the controls and stay green.
+echo "-- setFrame takes a form as well as a request (setFrameFormT)."
+perl -e 'alarm 60; exec @ARGV' "$B" "$(ip setFrameFormT)" > "$T/sff.o" 2> "$T/sff.e"; _sffx=$?
+_sffl() { awk -v a="SF-LAY $1 " -v b="SF-LAYEND $1 " 'index($0,b)==1{f=0} f&&!/^SF-STAMP/{print} index($0,a)==1{f=1}' "$T/sff.o"; }
+_sffs() { awk -v a="SF-LAY $1 " -v b="SF-LAYEND $1 " 'index($0,b)==1{f=0} f&&/^SF-STAMP/{print $3} index($0,a)==1{f=1}' "$T/sff.o" | head -1; }
+_sffb() { awk -v a="SF-$1 $3 " -v b="SF-$2 $3 " 'index($0,b)==1{f=0} f{print} index($0,a)==1{f=1}' "$T/sff.o"; }
+_ofeq "setFrameFormT exit (4: the two refusals) / sentinel / REFUSED lines" "$_sffx $(grep -c '^SETFRAMEFORM SENTINEL' "$T/sff.e") $(grep -c '^REFUSED' "$T/sff.e")" "4 1 2"
+_ofeq "setFrameFormT SF-1 Tony's case, the even grid handed straight: the layout reads line for line as through its request (lines, ten rows of five)" "$([ -n "$(_sffl sfGrid)" ] && [ "$(_sffl sfGrid)" = "$(_sffl sfGridReq | head -61)" ] && echo same || echo differ) $(_sffl sfGrid | wc -l | xargs) $(_sffl sfGrid | grep -c '^		sfCol .* w=100 h=20')" "same 61 50"
+_ofeq "setFrameFormT SF-2 a small form with a percent, handed straight: as through its request; half is 100 of 200" "$([ -n "$(_sffl sfPlain)" ] && [ "$(_sffl sfPlain)" = "$(_sffl sfPlainReq | head -3)" ] && echo same || echo differ) $(_sffl sfPlain | grep '^	sfHalf ' | sed 's/.*w=\([0-9]*\).*/\1/')" "same 100"
+_ofeq "setFrameFormT SF-3 its look: the form's own look:= is the look it is laid out under (handed straight / the request naming that look / a request naming none / a form naming none)" "$(_sffs sfLooked) $(_sffs sfLookedReq) $(_sffs sfLookedBareReq) $(_sffs sfPlain)" "sfNight sfNight none none"
+_ofeq "setFrameFormT SF-4 the definition is not written: it prints the same before and after two runs, still 50, and the second run reads like the first" "$([ -n "$(_sffb DEF-BEFORE RUN1 sfPlain)" ] && [ "$(_sffb DEF-BEFORE RUN1 sfPlain)" = "$(_sffb DEF-AFTER END sfPlain)" ] && echo same || echo differ) $(_sffb DEF-AFTER END sfPlain | grep -c 'sfHalf width=50;') $([ -n "$(_sffb RUN1 RUN2 sfPlain)" ] && [ "$(_sffb RUN1 RUN2 sfPlain)" = "$(_sffb RUN2 DEF-AFTER sfPlain)" ] && echo same || echo differ)" "same 1 same"
+_ofeq "setFrameFormT SF-5 a sized field that holds a form is laid out as the field it is (its own frame, its own name)" "$(_sffl sfHost | head -1 | xargs)" "sfHost x=10 y=20 w=300 h=120"
+_ofeq "setFrameFormT SF-6 the control: a height and no width is still a request, and the form it names is what is laid out" "$(_sffl sfHostTall | head -1 | xargs) / $(_sffl sfHostTall | grep -c '^	sfIn[AB] ')" "sfInner x=- y=- w=80 h=40 / 2"
+_ofeq "setFrameFormT SF-7 a width alone and no form, and a field with neither: each a request with no form, refused by name, nothing laid out (reframeT RF-6's line)" "$(grep -c '^REFUSED sfWideOnly -- its request holds no form; write form:=theForm (setFrame)' "$T/sff.e") $(grep -c '^REFUSED sfNothing -- its request holds no form; write form:=theForm (setFrame)' "$T/sff.e") $(grep -c '^SF-NONE sf[A-Za-z]* laid 0' "$T/sff.o")" "1 1 2"
+_ofeq "setFrameFormT SF-8 a request laid out after all of that reads as it did at the top" "$(awk 'index($0,"SF-LAY sfPlainReq ")==1{n++} n==2&&/^	sf/{print}' "$T/sff.o" | xargs)" "sfHalf x=- y=- w=100 h=100 sfRest x=100 y=- w=100 h=100"
+
 #  newRoadRefusedFoot (Clay's GO 3 item 3c, Tony's ruling 2026-11-29; SEQ 810). Every capture this run left in $T is read for the line
 #  "REFUSED <action> -- is marked newRoad, and its body does not build", and the result is compared BY NAME with the bank below: capture file,
 #  action, count. A refused marked body can leave every stdout row green (setLook was refused in baselineTestsNew from seal 563, group 4, and no
