@@ -95,6 +95,7 @@ define
     tARGET;
     dIRECTion;
     placeReq form frame look;
+    formReq form look;
     sfChain;
     fwOk = 0;
     /***************************************************************************
@@ -1323,12 +1324,34 @@ define
         first, so a held form (placeForm names its host field) never reads it.
         Refuses by name and returns nothing: a request with no form; a frame
         that lacks any of x y width height (frameWhole).
+        A FORM MAY BE HANDED STRAIGHT (Tony, 2027-01-01): laid := setFrame(aForm)
+        lays it out as a request holding form:=aForm does, under the form's own
+        look:= if it names one, as show does. A form is told from a request by
+        having a width and a height of its own; that is asked first, so a sized
+        field that also holds form:= is laid out as the field it is.
     ***************************************************************************/
     setFrame code={
         // heldRead placeForm's word that this layout is of a held form: read and cleared FIRST, ahead of every refusal's return below -- left set by a refused layout it made the next plain layout write heldIn from a frame it did not have, and that refused the whole layout (found by formNestT NF-5, SEQ 764)
         sfHeldBy = sfHeldNext;
         sfHeldNext = 0;
+        // formOrRequest a field with a width and a height of its own is a form, and setFrame makes the request itself, in formReq, as showForm does: form:= the field, look:= the form's own. A request has neither (Tony, 2027-01-01). Asked first, so a sized field that holds a form is laid out as the field it is
+        sfArg := argument;
+        sfIsForm = 0;
+        sfWide = 0;
+        if *sfArg["width"];     sfWide = 1;
+        if sfWide == 1;
+            if *sfArg["height"];    sfIsForm = 1;
         sfReq := argument;
+        if sfIsForm == 1;
+            formReq.form := argument;
+            formReq.look = 0;
+            sfOwnLook = 0;
+            if *sfArg["look"];      sfOwnLook = 1;
+        if sfIsForm == 1;
+            if sfOwnLook == 1;
+                sfItsLook := *sfArg["look"];
+                formReq.look := **sfItsLook;
+        if sfIsForm == 1;       sfReq := formReq;
         sfHas = 0;
         if *sfReq["form"];      sfHas = 1;
         if sfHas == 0;
@@ -1374,7 +1397,7 @@ define
             framePart("width");
             framePart("height");
             formFrames -% *sfEnt;
-        setLook(argument);
+        setLook(*sfReq);
         // lookRefused a look asked for by name that the form's looks list lacks (SEQ 723 R2): refused by name in setLookByName, nothing laid out
         if lkRefused == 1;
             sfChain -% *sfMark;

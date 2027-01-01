@@ -1,0 +1,95 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking;
+include(styles);
+search cOLOr fONTs sTYLEs;
+register(SetFrameFormT);
+define
+    sfNight merge accent:=green defaultLook;
+    sfGrid x=300 y=450 width=500 height=200 down=*
+        sfRow across=* height=10%
+            sfCol width=20%;
+    sfGridReq form:=sfGrid;
+    sfPlain x=0 y=0 width=200 height=100 across
+        sfHalf width=50%;
+        sfRest;
+    sfPlainReq form:=sfPlain;
+    sfLooked x=0 y=0 width=200 height=100 look:=sfNight down
+        sfOnly;
+    sfLookedReq form:=sfLooked look:=sfNight;
+    sfLookedBareReq form:=sfLooked;
+    sfInner x=0 y=0 width=80 height=40 across
+        sfInA width=50%;
+        sfInB;
+    sfHost x=10 y=20 width=300 height=120 down form:=sfInner;
+    sfHostTall height=120 form:=sfInner;
+    sfWideOnly width=300;
+    sfNothing other=1;
+    sfStamp code={
+        ssTop := argument;
+        ssAt := *ssTop["laidLook"];
+        ssIs = *ssAt.isGrouP;
+        ssName = string $*ssAt$;
+        if ssIs == 1;   ssName = string $**ssAt.taG$;
+        ssTag = string $*ssTop.taG$;
+        print "SF-STAMP" ssTag ssName:;
+        };
+    sfLay code={
+        slA := setFrame(argument);
+        print "SF-LAY" argument.taG:;
+        tsfLine(*slA);
+        sfStamp(*slA);
+        print "SF-LAYEND" argument.taG:;
+        };
+    sfTwice code={
+        print "SF-DEF-BEFORE" argument.taG:;
+        printDefinition(argument);
+        stA := setFrame(argument);
+        print "SF-RUN1" argument.taG:;
+        tsfLine(*stA);
+        stB := setFrame(argument);
+        print "SF-RUN2" argument.taG:;
+        tsfLine(*stB);
+        print "SF-DEF-AFTER" argument.taG:;
+        printDefinition(argument);
+        print "SF-END" argument.taG:;
+        };
+    sfNone code={
+        snA := setFrame(argument);
+        snGot = 0;
+        if *snA.listLengtH;     snGot = 1;
+        print "SF-NONE" argument.taG "laid" snGot:;
+        };
+    ;
+search SetFrameFormT UnitTests Utilities list;
+sfLay(sfGridReq);
+sfLay(sfGrid);
+sfLay(sfPlainReq);
+sfLay(sfPlain);
+sfLay(sfLookedReq);
+sfLay(sfLooked);
+sfLay(sfLookedBareReq);
+sfTwice(sfPlain);
+sfLay(sfHost);
+sfLay(sfHostTall);
+sfNone(sfWideOnly);
+sfNone(sfNothing);
+sfLay(sfPlainReq);
+cerr "SETFRAMEFORM SENTINEL":;
+stop();
+
+setFrameFormT -- setFrame takes a form as well as a request (Tony, 2027-01-01 08:38; Clay's GO 1 of 15:40; branch setframe-form).
+A field with a width and a height of its own is a form: setFrame makes the request itself (formReq, beside placeReq), form:= the
+field and look:= the form's own look, as showForm does. A field with neither is a request, as before.
+Rows in genLadder/formsPop.sh.
+sfGrid       Tony's scratch case (simpleWin): handed straight, the layout reads line for line as through sfGridReq.
+sfPlain      the same for a small form with a percent; then twice over with the definition printed before and after: it is not written.
+sfLooked     a form naming its own look: handed straight it is laid out under that look (the stamp reads sfNight), as the request
+             that names the look is; sfPlain, naming none, reads none. sfLookedBareReq, a request that names no look for the
+             same form, reads none: a request is not given its form's look, before this stroke or after.
+sfHost       a field with a size of its own that also holds form:=sfInner. Read as a request before this stroke (only sfInner laid
+             out, silently); now it is laid out as the field it is, sfInner inside it.
+sfHostTall   the control: a height and no width, so it is still a request and only sfInner is laid out.
+sfWideOnly   a width and no height and no form: a request with no form, refused by name as reframeT RF-6's is. sfNothing the same.
+The last line lays sfPlainReq out again after everything: a request still reads as it did at the top.
