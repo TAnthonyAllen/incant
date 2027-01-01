@@ -14,14 +14,14 @@ define
         };
     bsNew newRoad code={
         pushInputField(argument);
-        StatemenT();
+        StatemenT(bsText.noSuch);
         popInputField();
         cerr "PIN the new-road body came back from its push and run":;
         };
     ;
 registry(BsPractice);
 search NewRoadBareStatementAfterPush BsPractice Utilities;
-cerr "ANCHOR newRoadBareStatementAfterPush -- a bare StatemenT() after a push, in a new-road body, is refused and the push is left standing":;
+cerr "ANCHOR newRoadBareStatementAfterPush -- a refusal between a push and its pop, in a new-road body, leaves the push standing":;
 bsOld(bsText);
 fixNewRoadBareStatementAfterPushHere = 0;
 cerr "PIN the file's next line after the old-road call is read":;
@@ -34,18 +34,20 @@ LANE:  kant
 BLAST: DISJOINT
 OWNER: Clod     (Tony, 2026-12-14, at the buy of define-in-body: "file the bare StatemenT() one in your lane")
 
-newRoadBareStatementAfterPush -- an action that pushes a text and then calls a rule with no argument, StatemenT();,
-reads the pushed text on the old road (the lesson's runner, utilities' runPushed, is spelled so). In a body marked
-newRoad the bare call is refused by name: REFUSED StatemenT -- a rule called with no argument -- it runs on its
-argument's text. A refusal ends the action, so popInputField() never runs and the push is left standing: the rest of
-this file is not read, there is no ABANDONED line, and the run exits 4 with no sentinel.
-Found building defineBodyT (SEQ 885); its DB-8 drives the text instead, StatemenT(argument), which works.
-Nothing meets it today: runPushed is an old-road body. It will be met when runPushed is marked newRoad.
-Two things are in it, not separated: whether the new road should read the pushed input on a bare rule call as the
-old road does, and that a refusal between a push and its pop leaves the push standing (on either road).
+newRoadBareStatementAfterPush -- TWO THINGS WERE IN IT. THE FIRST IS ANSWERED AND BUILT; THE SECOND IS WHAT THIS FILE NOW SHOWS.
+
+THE FIRST (answered, Tony's ruling of 2026-12-31 10:11; built on branch bare-rule-reads, 2027-01-01): a bare rule call,
+StatemenT();, in a new-road body reads whatever the input is now, a pushed text or the file, as the old road does. It
+was refused by name (a rule called with no argument). Fleet: incant/pop/bareRuleT.
+
+THE SECOND (open): a refusal between a push and its pop leaves the push standing. A refusal ends the action, so
+popInputField() never runs: the file then goes on reading the PUSHED text, not its own next line. bsNew now makes
+the refusal with the trap, StatemenT(bsText.noSuch);, an argument written that came to nothing, which refuses by name.
+On the old road the same line refuses nothing (bsOld is the bare call, unchanged, and comes back).
+Clay's lean (GO 3, noted, not in it): an action's end puts back the input it found, as a loop does lastREF.
 
 NEXT: OPEN
-  Taken: all four PIN lines and the SENTINEL print, and bsMade is defined twice over without a refusal.
-  Not taken (today): the run stops after the REFUSED StatemenT line; the last two PIN lines and the SENTINEL are absent.
-  What would generate a cure: a ruling on the first question above; for the second, a count of the bodies that
-  push and pop in one action.
+  Taken: all four PIN lines and the SENTINEL print, and the pushed define is not read by the file after the refusal.
+  Not taken (today): the run stops after the REFUSED StatemenT line; the last two PIN lines and the SENTINEL are absent,
+  and the exit is 4.
+  What would generate a cure: a ruling on Clay's lean; and a count of the bodies that push and pop in one action.

@@ -1,0 +1,129 @@
+Start();
+include(utilities);
+registry(BareRuleT);
+define
+    brOne=(define
+    brMadeA = "one";
+    ;
+#);
+    brTwo=(define
+    brMadeB = "two";
+    ;
+define
+    brMadeC = "three";
+    ;
+#);
+    brThree=(brN = brN + 10;
+brN = brN + 10;
+brN = brN + 10;
+#);
+    brEmpty;
+    brBag one=1;
+    brN = 0;
+    brK = 0;
+    br1 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "BR-1 back":;
+        };
+    br2 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        StatemenT();
+        popInputField();
+        cerr "BR-2 back":;
+        };
+    br3 newRoad code={
+        StatemenT();
+        cerr "BR-3 back":;
+        };
+    br4 newRoad code={
+        brK = 0;
+        pushInputField(argument);
+        while StatemenT();
+            ++brK;
+        popInputField();
+        cerr "BR-4 statements read" brK "brN" brN:;
+        };
+    br5 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        brK = 7;
+        if StatemenT();     brK = 1;
+        else                brK = 0;
+        popInputField();
+        cerr "BR-5 second call on a text that has run out matched" brK:;
+        };
+    br6 newRoad code={
+        cerr "BR-6 before":;
+        StatemenT(brBag.noSuch);
+        cerr "BR-6 after the call":;
+        };
+    br7 newRoad code={
+        cerr "BR-7 before":;
+        StatemenT(brEmpty);
+        cerr "BR-7 after the call":;
+        };
+    ;
+registry(BrPractice);
+search BareRuleT BrPractice Utilities;
+cerr "BR BLOCK 1":;
+br1(brOne);
+cerr "BR-1 brMadeA" brMadeA:;
+cerr "BR BLOCK 2":;
+br2(brTwo);
+cerr "BR-2 brMadeB" brMadeB "brMadeC" brMadeC:;
+cerr "BR BLOCK 3":;
+br3();
+cerr "BR-3 the file's next line":;
+cerr "BR-3 the line after it":;
+cerr "BR BLOCK 4":;
+br4(brThree);
+cerr "BR-4 the file's next line":;
+cerr "BR BLOCK 5":;
+br5(brOne);
+cerr "BR-5 the file's next line":;
+cerr "BR BLOCK 6":;
+br6();
+cerr "BR-6 the file's next line":;
+cerr "BR BLOCK 7":;
+br7();
+cerr "BR-7 the file's next line":;
+cerr "BARERULET SENTINEL":;
+stop();
+
+What this fixture is
+
+bareRuleT -- a rule called with no argument reads the input (Tony's ruling of 2026-12-31, 10:11 and 10:14; Clay's GO 3;
+branch bare-rule-reads, 2027-01-01). New road: every body here is marked newRoad.
+
+    StatemenT();          reads whatever the input is now: the file, or a text that was pushed. So does any rule.
+    StatemenT(argument);  diverts the input to the argument's text, reads that, and puts the input back.
+
+Before it, a bare rule call in a new-road body was refused by name (a rule called with no argument), the action ended
+there, and a push made before the call was left standing (fixit newRoadBareStatementAfterPush).
+
+BLOCK 1  a push read by a bare call: the pushed define is taken, brMadeA reads one.
+BLOCK 2  two bare calls read two statements of one push: brMadeB and brMadeC.
+BLOCK 3  no push: the bare call reads the file's next line. That line is read by the call, so it is not run as a line of
+         the file: "the file's next line" is not printed, "the line after it" is. (The old road does the same.)
+BLOCK 4  read until there is no more: while StatemenT(); counts three statements and ends. Input that has run out
+         makes the rule fail, as a rule does that finds nothing to match; it is not refused. The three statements are
+         read, not run: brN stays 0, on both roads.
+BLOCK 5  one statement pushed, two calls: the second finds nothing and reads false, nothing refused.
+BLOCK 6  THE TRAP. StatemenT(brBag.noSuch); WROTE an argument and it came to nothing. It refuses by name and ends the
+         action; it does not read the file's next line, which is printed by the file.
+BLOCK 7  an argument with no text refuses by name, as before.
+
+NOT A ROW: no input at all. The engine refuses by name when the input mark points at nothing (opCallTest), but no
+kant line reaches that state: the mark is never emptied once a file is being read.
+
+pop.sh runs this file four ways: as written (interpreted); with kantJit = 1 and jitNotes() (the kant jitter compiles
+all seven bodies, same lines); with jitter; ahead of BLOCK 1 (the old C++ jit: same lines, six bodies built, br6 named
+not jittable and run interpreted); and with every body marked oldRoad (BLOCKS 1 to 5 read the same; in 6 and 7 the
+old road refuses nothing, the action goes on, and the call reads the file's next line: the trap itself, pinned as
+read and not cured, the old road being frozen).
+
+H7 (2027-01-01, trunk's binary 1a8d3898 on this file): BLOCK 1 reads REFUSED StatemenT -- a rule called with no
+argument, and the run stops there with no sentinel.
