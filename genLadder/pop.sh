@@ -11129,6 +11129,14 @@ INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip failedBuildT)" > "$T/f
 _ofeq "failedBuildT the body built right after a body that did not parse is its own build: exit / sentinel / REFUSED fbNext lines / fbNext ran and reads / the two controls" "$_fbx $(grep -c '^FAILEDBUILDT SENTINEL' "$T/fbt.e") / $(grep -c '^REFUSED fbNext ' "$T/fbt.e") / $(grep '^PIN ' "$T/fbt.e" | awk '{print $NF}') / $(grep '^CONTROL ' "$T/fbt.e" | awk '{printf "%s ", $NF}')" "4 1 / 0 / 9 / 4 6 "
 _ofeq "failedBuildT the two bodies that are wrong still refuse by name (fbBad, fbBad2) with their reasons (= and +)" "$(grep -c '^REFUSED fbBad -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED fbBad2 -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED = -- = takes two' "$T/fbt.e") $(grep -c '^REFUSED + -- + takes two' "$T/fbt.e")" "1 1 1 1"
 
+#  operatorsNameT (Clay's GO 4 of 2027-01-01, ONE (c); the fixit operatorsNameHandsUpNothing, cured and promoted): the registry Operators is itself marked an operator, so on the
+#  new road its bare name was taken as one and the body refused under another name. kantGrammar's EXPRESSIOn (registryIsAName) takes it as a name. H7 (kantGrammar at seal 689):
+#  the four PIN lines are absent and four bodies refuse.
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip operatorsNameT)" > "$T/ont.o" 2> "$T/ont.e"; _onx=$?
+_onC=$(grep '^CONTROL handed in from the top level' "$T/ont.e" | awk '{print $NF}')
+_ofeq "operatorsNameT the bare name Operators is an operand in a new-road body: exit / sentinel / refusals / the control's count is a real one / for, f(), n = .listLengtH each read that count / the hold reads" "$_onx $(grep -c '^OPERATORSNAMET SENTINEL' "$T/ont.e") / $(grep -c '^REFUSED' "$T/ont.e") / $([ "${_onC:-0}" -gt 50 ] && echo yes || echo no) / $(grep '^PIN for \|^PIN f(\|^PIN n = ' "$T/ont.e" | awk -v c="$_onC" '{printf "%s ", ($NF==c ? "same" : $NF)}')/ $(grep '^PIN h := ' "$T/ont.e" | awk '{print $NF}')" "0 1 / 0 / yes / same same same / 1"
+_ofeq "operatorsNameT the controls read as before: Operators[call] finds the op, and another registry's bare name is handed on (a count over 100)" "$(grep '^CONTROL Operators\[call\]' "$T/ont.e" | awk '{print $NF}') $([ "$(grep '^CONTROL another registry' "$T/ont.e" | awk '{print $NF}')" -gt 100 ] && echo yes || echo no)" "1 yes"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
