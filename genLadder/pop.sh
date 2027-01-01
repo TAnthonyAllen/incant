@@ -731,7 +731,12 @@ _ofeq "callTruthT rows ran (60: 15 on both roads, two forms each; the D rows on 
 #  ⚑ F-162 (SEQ 691): a rule called from the new road with no argument, or with one that has no text, refuses by name; the old road
 #  reads both false in silence (reported, not copied). H7 (committed file): opCallTest's rule arm out -> every new-road D row !R
 #  ("has no method" / processCode) and both refusals 0.
-for _e in "ctVal()|no argument" "ctVal(ctEmpty)|an argument that has no text"; do
+#  ⚑ RE-PINNED 2027-01-01 (Tony's ruling of 2026-12-31 10:11, branch bare-rule-reads): a rule called with NO ARGUMENT WRITTEN reads the input, as on the
+#  old road; here the input is the file's next text, which ctVal does not match, so the if is false and NOTHING IS REFUSED. It read [1 CTif0 x4].
+{ cat "$T/ct.pre"; printf '%s\ntestOP(it1);\n%s\ncerr "CT SENTINEL":;\nstop();\n' "it1 = If(\"if ctX = ctVal(); ctR = 1;\");" 'cerr "CT if " ctR:;'; } > "$T/ct.bare.nk"
+perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.bare.nk" > "$T/ct.bare.out" 2> "$T/ct.bare.err"; _ecx=$?
+_ofeq "callTruthT a rule called from the new road with no argument reads the input and finds no match: false, nothing refused (refusals / if / exit / sentinel)" "$(grep -c '^REFUSED' "$T/ct.bare.err") $(grep '^CT if' "$T/ct.bare.err" | tr -d ' ') x$_ecx s$(grep -c '^CT SENTINEL' "$T/ct.bare.err")" "0 CTif0 x0 s1"
+for _e in "ctVal(ctEmpty)|an argument that has no text"; do
     _ec=${_e%%|*}; _ew=${_e#*|}
     { cat "$T/ct.pre"; printf '%s\ntestOP(it1);\n%s\ncerr "CT SENTINEL":;\nstop();\n' "it1 = If(\"if ctX = $_ec; ctR = 1;\");" 'cerr "CT if " ctR:;'; } > "$T/ct.err.nk"
     perl -e 'alarm 10; exec @ARGV' "$B" "$T/ct.err.nk" > "$T/ct.err.out" 2> "$T/ct.err.err"; _ecx=$?
@@ -2090,7 +2095,8 @@ _rrR RR-17 "an empty CSV cell, val*^=[^,]: ab, and , both match; the comma piece
 _rrR RR-18 "cells+ over ,, matches two pieces and ends" "cells ,, true |cells pieces 2 |after | R0 x0"
 _rrR RR-19 "a rule's code reads its label as *actionLabel and returns it; the piece reads after" "piece after cd |after | R0 x0"
 _ofeq "ruleResultT RR-19 the rule's code ran on its label, reading val (old / new)" "$(grep -c '^RR its val cd' "$T/rr.RR-19.oe") $(grep -c '^RR its val cd' "$T/rr.RR-19.ne")" "1 1"
-_rrR RR-20 "a rule with no argument: old road false in silence, new road refuses by name" "before |no argument false |after | R0 x0" "before | R1 x4"
+#  RR-20 RE-PINNED 2027-01-01 (Tony's ruling of 2026-12-31 10:11): a rule called with no argument written reads the input on the new road too. It read [before | R1 x4] there.
+_rrR RR-20 "a rule with no argument reads the input and finds no match: false on both roads, nothing refused" "before |no argument false |after | R0 x0"
 _rrR RR-21 "a rule with an argument that has no text: old false in silence, new refuses" "before |no text false |after | R0 x0" "before | R1 x4"
 _rrR RR-22 "an action takes anything as argument and hands back what return gives" "argument 5 |argument ab |argument aGrp |value 7 |after | R0 x0"
 #  RE-PIN 2026-11-19 (Tony, R1 and R2): a returned 0 reads false on both grammars (RR-23's new road read true); an action
@@ -11090,6 +11096,31 @@ _ofeq "returnArgT RA-6, 7 ARE D2's: a holder comes back as the holder, so **g re
 _ofeq "returnArgT RA-15 AS READ, both roads: echo(x) is x says no, what a call hands back is a copy (old / new / after jitter)" "$(_raV O 15) / $(_raV N 15) / $(_raV J 15)" "0 / 0 / 0"
 _ofeq "returnArgT AS READ, NOT CURED (the old C++ jit's return, the freeze): after jitter a compiled body that returns a field holding a COUNT hands back the bare count, so its parts and name are gone: RA-2 3 4 10 12 13, and the two refusals" "$(_raV J "2 3 4 10 12 13") / $(sed -n '/^RA AFTER/,$p' "$T/ra.e" | grep -c '^REFUSED')" "raR none argument raR raR none / 2"
 _ofeq "returnArgT nothing refused before jitter, and the bodies the statement jitter built: REFUSED lines / raEchoN, raLoopN built" "$(sed -n '/^RA BEFORE/,/^RA AFTER/p' "$T/ra.e" | grep -c '^REFUSED') / $(grep -c '^=== jitter: ra\(Echo\|Loop\)N built 1' "$T/ra.e")" "0 / 2"
+
+#  bareRuleT (Clay's GO 3, Tony's ruling of 2026-12-31 10:11 and 10:14; branch bare-rule-reads, 2027-01-01): ON THE NEW ROAD A RULE CALLED WITH NO ARGUMENT
+#  WRITTEN READS THE INPUT, the file or a pushed text, as on the old road; an argument written that came to nothing still refuses by name (testOP,
+#  writtenCameToNothing), and so does one with no text. Seats: Instruct.rtn opCallTest (bareReads), GroupActions.rtn testOP. Run four ways: as written; the
+#  kant jitter on, with its notes; jitter; ahead of BLOCK 1; every body marked oldRoad. H7 (trunk's binary 1a8d3898): BLOCK 1 refuses, no sentinel.
+_bwF=$(ip bareRuleT)
+_bwRun () { INCANT_NOVIEW=1 perl -e 'alarm 60; exec @ARGV' "$B" "$1" > "$T/bw.$2.o" 2> "$T/bw.$2.e"; echo $? > "$T/bw.$2.x"; sed 's/ \[line [0-9]*\]$//; s/ *$//' "$T/bw.$2.e" | grep -v '^Search list\|^stop: \|^$\|^=== ' > "$T/bw.$2.n"; }
+_bwB () { awk -v want="BR BLOCK $1" '$0 == want { on = 1; next } /^BR BLOCK |SENTINEL/ { on = 0 } on { printf "%s|", $0 }' "$T/bw.$2.n"; }
+sed -e 's/^Start();$/Start();\nkantJit = 1;/' -e 's/^search BareRuleT BrPractice Utilities;$/search BareRuleT BrPractice Utilities KantJitter;\njitNotes();/' "$_bwF" > "$T/bw.k.src"
+sed 's/^search BareRuleT BrPractice Utilities;$/search BareRuleT BrPractice Utilities;\njitter;/' "$_bwF" > "$T/bw.j.src"
+sed 's/ newRoad code=/ oldRoad code=/' "$_bwF" > "$T/bw.o.src"
+_bwRun "$_bwF" i; _bwRun "$T/bw.k.src" k; _bwRun "$T/bw.j.src" j; _bwRun "$T/bw.o.src" o
+_ofeq "bareRuleT runs as written: exit (two refusals on purpose) / sentinel / REFUSED lines" "$(cat "$T/bw.i.x") $(grep -c '^BARERULET SENTINEL' "$T/bw.i.n") $(grep -c '^REFUSED' "$T/bw.i.n")" "4 1 2"
+_ofeq "bareRuleT BLOCK 1 a push read by a bare call: the pushed define is taken" "$(_bwB 1 i)" "BR-1 back|BR-1 brMadeA one|"
+_ofeq "bareRuleT BLOCK 2 two bare calls read two statements of one push" "$(_bwB 2 i)" "BR-2 back|BR-2 brMadeB two brMadeC three|"
+_ofeq "bareRuleT BLOCK 3 no push: the bare call reads the file's next line (read, not run), and the file goes on at the line after it" "$(_bwB 3 i)" "BR-3 back|BR-3 the line after it|"
+_ofeq "bareRuleT BLOCK 4 while StatemenT(); reads three statements and ends when the text has run out, nothing refused, the file's next line untouched" "$(_bwB 4 i)" "BR-4 statements read 3 brN 0|BR-4 the file's next line|"
+_ofeq "bareRuleT BLOCK 5 a second call on a text that has run out fails (0), nothing refused" "$(_bwB 5 i)" "BR-5 second call on a text that has run out matched 0|BR-5 the file's next line|"
+_ofeq "bareRuleT BLOCK 6 THE TRAP: an argument written that came to nothing refuses by name, ends the action, and the file's next line is not read by the call" "$(_bwB 6 i)" "BR-6 before|REFUSED StatemenT -- a rule called with an argument that came to nothing -- it runs on its argument's text; write no argument to read the input|BR-6 the file's next line|"
+_ofeq "bareRuleT BLOCK 7 an argument with no text refuses by name, as before" "$(_bwB 7 i)" "BR-7 before|REFUSED brEmpty -- a rule called with an argument that has no text|BR-7 the file's next line|"
+_ofeq "bareRuleT the kant jitter on: seven bodies compiled (kw_br1 to kw_br7) / exit / its lines = the interpreted run's" "$(grep -c '^=== compileIR: kw_br[1-7] COMPILED' "$T/bw.k.e") $(cat "$T/bw.k.x") $(cmp -s "$T/bw.i.n" "$T/bw.k.n" && echo same || echo differs)" "7 4 same"
+_ofeq "bareRuleT after jitter; (the old C++ jit): bodies built / br6 named not jittable and run interpreted / exit / its lines = the interpreted run's" "$(grep -c '^=== jitter: br[1-7] built 1 called 1' "$T/bw.j.e") $(grep -c '^=== jitter: br6 not jittable, called 1 interpreted' "$T/bw.j.e") $(cat "$T/bw.j.x") $(cmp -s "$T/bw.i.n" "$T/bw.j.n" && echo same || echo differs)" "6 1 4 same"
+for _b in 1 2 3 4 5; do [ "$(_bwB $_b o)" = "$(_bwB $_b i)" ] || printf '%s ' "$_b"; done > "$T/bw.dis"
+_ofeq "bareRuleT every body marked oldRoad: BLOCKS 1 to 5 read the same lines as the new road (blocks that differ) / exit / sentinel" "$(cat "$T/bw.dis") / $(cat "$T/bw.o.x") $(grep -c '^BARERULET SENTINEL' "$T/bw.o.n")" " / 0 1"
+_ofeq "bareRuleT AS READ, the old road in BLOCKS 6 and 7 (not cured: the freeze): nothing refused, the action goes on, and THE CALL READS THE FILE'S NEXT LINE, the trap itself" "$(_bwB 6 o)$(_bwB 7 o)" "BR-6 before|BR-6 after the call|BR-7 before|BR-7 after the call|"
 
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;

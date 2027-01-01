@@ -136,9 +136,11 @@ it reads as `*actionLabel` and hands back with `return *actionLabel;`.
     if *t;      p := *t.val;            // the piece named val
 
 Rows: `ruleResultT RR-22` (an action takes anything and returns a value), `RR-23`, `RR-24` (an action's truth), `RR-1`,
-`RR-11` (a rule's truth), `RR-19` (a rule's code and its label). One thing to watch, pinned as it reads today: a rule
-called with no argument, or with an argument that has no text, refuses by name on the newer grammar and reads false in
-silence on the older one (`RR-20`, `RR-21`).
+`RR-11` (a rule's truth), `RR-19` (a rule's code and its label). A rule called with NO argument reads whatever the input is now, a pushed text or the file (Tony, 2026-12-31; `RR-20`,
+`incant/pop/bareRuleT`): `StatemenT();` after a push reads the pushed text, and `while StatemenT();` reads until the
+text has run out. One thing to watch, pinned as it reads today: a rule called with an argument that has no text, or
+with an argument written that came to nothing, refuses by name on the newer grammar and reads false in silence on the
+older one (`RR-21`, bareRuleT BLOCK 6).
 
 **16. Try a change to a kant library in a cheat first: a registry of your own, first on the search list, before the first call.**
 

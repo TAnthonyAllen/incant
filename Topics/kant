@@ -7,6 +7,19 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2027-01-01 morning, branch bare-rule-reads, SEQ 965 (assigned by Clod). BUILT, NOT BOUGHT. STEP 6's PUSHED TEXT. Clay's GO 3.
+    RULED (Tony, 2026-12-31 10:11 and 10:14), the design as he made it:
+        StatemenT();          reads whatever the input is now: the file, or a text that was pushed. So does any rule.
+        StatemenT(argument);  diverts the input to argument's text, reads that, and puts the input back.
+        No input at all: refused by name. Input that has run out: the rule fails, as a rule does that finds nothing to match; it does not refuse, so a loop can read until there is no more.
+    BUILT, new road only: opCallTest (Instruct.rtn, bareReads) runs the rule with no field; testOP (GroupActions.rtn, writtenCameToNothing) refuses by name a rule call whose argument was
+        WRITTEN and came to nothing (the trap: StatemenT(x.noSuch); must never read the file's next lines). An argument with no text refuses as before. Fleet: incant/pop/bareRuleT, 12 rows,
+        interpreted, compiled by the kant jitter, after jitter;, and the old road beside it.
+    THE COUNT, switch on, no fixture touched: all 97 pushed-text rows come back (pop 83, formsPop 14). docs/oneRoadRecon.md section 16. Left with the switch on: pop 19 beyond the bank, formsPop 0.
+    RE-PINNED by sentence, the ruling's own two rows (they pinned the refusal): callTruthT's bare call, ruleResultT RR-20. No other row moved with the switch off.
+    AS READ, both roads: a statement read by a bare rule call is read, not run (a define takes effect; an assignment does not). Old road, not cured: the trap reads the file's next line in silence.
+    FIXIT newRoadBareStatementAfterPush: its first question is answered by this; it now shows the second (a refusal between a push and its pop leaves the push standing). Clay's lean: an action's end puts back the input it found.
+    NEXT: the big half of step 6, a file's own lines on kantGrammar: a read-only look first, Clay's order.
 2026-12-31 morning, seals 683 (stroke, bought: two-sides), 684 (stroke, bought: bodies-refuse) and 685 (SHUTDOWN). SEQ 962, 961 (assigned by Clod). STEP 5 OF THE ROAD, and a defect it turned up.
     683, TWO COMPUTED SIDES: every arithmetic operator answers in one scratch field, and testOP runs an instruct's right side, then its left, so with both sides computed the left's answer stood in both
         (-a + -b read -6 for 3 and 4; 16 shapes, the same interpreted, compiled by the kant jitter and after jitter;). Cured in one seat (GroupActions.rtn, testOP, twoSides): the right side's answer is

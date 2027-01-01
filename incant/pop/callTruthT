@@ -75,8 +75,9 @@ Three facts the rows are built round (measured 2026-11-16, before the cure):
     - a rule could not be called from the new road (opCallTest: no method for a bare rule; a rule with code={ } failed in
       processCode, reached end of input), so the D rows were old road only. Cured 2026-11-18, SEQ 691 (F-162): opCallTest asks
       for a rule first, as opCall does, and runs it on the argument's text. The D rows now run on both roads; CT-9D is a rule
-      with no code={ }, CT-10D and CT-11D call a rule on a quoted literal. pop.sh also pins the two refusals the new road adds:
-      a rule called with no argument, or with an argument that has no text (the old road reads both false, silently).
+      with no code={ }, CT-10D and CT-11D call a rule on a quoted literal. pop.sh also pins the refusal the new road adds:
+      a rule called with an argument that has no text (the old road reads it false, silently). A rule called with no
+      argument reads the input on both roads (Tony, 2026-12-31; it was a second new-road refusal until 2027-01-01).
 
 ROWS -- id | the call | what it hands back | roads (b both, o old only)
 CT-1|ctZero(ctR)|a zero count|b

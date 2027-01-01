@@ -725,3 +725,37 @@ six rows that wait on a fixit or a ruling and warmupT's three (looked at only) a
 
 **The two-sides census, owed from section 14b, with the switch on:** the witness over 642 files finds the seat reached by
 twoSidesT, prefixDotT and valueTargetT. No library, form or driver body reaches it.
+
+## 16. A rule called with no argument reads the input: step 6's pushed-text rows come back (2027-01-01, branch `bare-rule-reads`, SEQ 965, assigned by Clod)
+
+Clay's GO 3; Tony's ruling of 2026-12-31 (10:11, 10:14). `StatemenT();` reads whatever the input is now, the file or a
+pushed text, and so does any rule; `StatemenT(argument);` diverts to the argument's text and puts the input back.
+
+**Seats, new road only.** `Instruct.rtn` opCallTest (`bareReads`): a rule call that arrives with no argument runs the
+rule with no field, which driveStep already takes (its `commandRoot` arm reads on in the caller's input). `GroupActions.rtn`
+testOP (`writtenCameToNothing`): a rule call whose instruct HAS a third slot and whose argument came to nothing refuses by
+name there, because opCallTest sees the same null for both. An argument with no text refuses as before. The kant jitter
+compiles a call as a testOP call, and the old C++ jit does not compile a call to a rule from a new-road body, so the two
+seats cover the compiled runs (bareRuleT runs all three ways).
+
+**The count, switch on, no fixture touched** (two overlays of the tree, `oneRoad=1` in a copy of `incant/setup`; trunk's
+binary 1a8d3898 and the branch's, pop and formsPop once each):
+
+| | trunk's binary | the branch's | came back |
+|---|---|---|---|
+| pop | 4752 green, 161 red | 4833 green, 80 red | **83** |
+| formsPop | 901 green, 15 red | 915 green, 1 red (F-149) | **14** |
+
+**All 97 of section 14's pushed-text rows come back; none is left by this cause.** Red on the branch only: the two rows
+that pinned the refusal itself (callTruthT's bare call, ruleResultT RR-20), re-pinned by sentence. With the switch on,
+beyond the switch-off reds, pop now has 19: warmupT 3, queryT 3, oneRoadT 3, kgSwapT 2, compileFloorT 2, and one each of
+sayRoadT, the marked-bodies foot, ruleExprT, pointerT, percentT (section 15's list, less step 6).
+
+**Switch off:** exactly those two rows moved, and they are the ruling's own; nothing else.
+
+**As read, both roads:** a statement read by a bare rule call is READ, not run (a define takes effect as it is read; an
+assignment or a print does not run). BLOCK 4 of bareRuleT pins it (brN stays 0). **Old road, not cured:** the trap itself
+(`StatemenT(x.noSuch);` reads the file's next line in silence).
+
+**No input at all** refuses by name in opCallTest; no kant line reaches that state (the input mark is never emptied
+once a file is being read), so there is no row for it.

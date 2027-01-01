@@ -275,7 +275,8 @@ RR-17 TO RR-24 back docs/kantPatterns.md's "calling an action vs calling a rule"
   RR-17  cell isRule val*^=[^,] comma^=",": "ab," and "," both match; after "," the comma piece reads ",".
   RR-18  cells isRule cell+ over ",,": matches, two pieces, and ENDS (an empty piece inside a repeat does not loop).
   RR-19  a rule's code reads its label as *actionLabel (its pieces by name) and hands it back with return *actionLabel.
-  RR-20  a rule called with no argument: REFUSES BY NAME on the new road; on the old road it reads false in silence.
+  RR-20  a rule called with no argument reads the input (Tony, 2026-12-31): nothing there matches rv, so it reads false on
+         both roads and nothing is refused. (Until 2027-01-01 the new road refused it by name.)
   RR-21  a rule called with an argument that has no text: the same split.
   RR-22  an action takes anything as its argument (a count, a string, a group) and hands back what return gives.
   RR-23  an action returning its argument: 1 true, 0 false, on both roads. (Before Tony's ruling R2 of 2026-11-19, 0
