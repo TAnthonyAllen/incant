@@ -32,6 +32,18 @@ define
         rdBig x=0 y=0 width=20 height=20 fill=red rounded=500;
     rdBadTop x=0 y=0 width=20 height=20 fill=white
         rdBad x=0 y=0 width=20 height=20 fill=red rounded="much";
+    rdLineTop x=0 y=0 width=40 height=40 fill=white
+        rdInk x=0 y=0 width=40 height=40 fill=lightGreen rounded=10 strokeColor=blue;
+    rdOpenTop x=0 y=0 width=40 height=40 fill=white
+        rdOpen x=0 y=0 width=40 height=40 rounded;
+    rdBothTop x=0 y=0 width=40 height=40 fill=white
+        rdBoth x=0 y=0 width=40 height=40 fill=lightGreen border rounded strokeColor=blue;
+    rdZeroTop x=0 y=0 width=40 height=40 fill=white
+        rdZero x=0 y=0 width=40 height=20 fill=red rounded border=0;
+        rdFlat x=0 y=20 width=40 height=20 fill=red rounded=0;
+    rdSt2 rounded=8 fill="blue";
+    rdStyleTop x=0 y=0 width=40 height=40 fill=white
+        rdStyle2 x=0 y=0 width=40 height=40 style:=rdSt2;
     pdfRead path="/tmp/incantTest.pdf";
     ;
 search RoundedT FORMs UnitTests Utilities cOLOr fONTs sTYLEs list;
@@ -101,6 +113,38 @@ rdX = 98; rdY = 70; rdAt(pdfRead); pixelAt(pdfRead);
 rdX = 150; rdAt(pdfRead); pixelAt(pdfRead);
 rdX = 200; rdAt(pdfRead); pixelAt(pdfRead);
 rdX = 300; rdAt(pdfRead); pixelAt(pdfRead);
+cerr "RD-9 rounded alone draws the line, one point wide, in strokeColor (rounded=10 strokeColor=blue, no border): corner (0,0) white, edge middle (20,0) blue, just inside (20,1) lightGreen, on the arc (3,3) blue, inside it (6,6) lightGreen":;
+mergeStyles(rdLineTop);
+drawWalk(rdLineTop);
+rdX = 0; rdY = 0; rdAt(rdLineTop); pixelAt(rdLineTop);
+rdX = 20; rdAt(rdLineTop); pixelAt(rdLineTop);
+rdY = 1; rdAt(rdLineTop); pixelAt(rdLineTop);
+rdX = 3; rdY = 3; rdAt(rdLineTop); pixelAt(rdLineTop);
+rdX = 6; rdY = 6; rdAt(rdLineTop); pixelAt(rdLineTop);
+cerr "RD-10 rounded on a field with no fill: the line alone, black: corner (0,0) white, edge middle (20,0) black, left edge (0,20) black, centre (20,20) white":;
+mergeStyles(rdOpenTop);
+drawWalk(rdOpenTop);
+rdX = 0; rdY = 0; rdAt(rdOpenTop); pixelAt(rdOpenTop);
+rdX = 20; rdAt(rdOpenTop); pixelAt(rdOpenTop);
+rdX = 0; rdY = 20; rdAt(rdOpenTop); pixelAt(rdOpenTop);
+rdX = 20; rdAt(rdOpenTop); pixelAt(rdOpenTop);
+cerr "RD-11 border rounded, both written, reads as rounded alone does: corner (0,0) white, edge middle (20,0) blue, just inside (20,1) lightGreen":;
+mergeStyles(rdBothTop);
+drawWalk(rdBothTop);
+rdX = 0; rdY = 0; rdAt(rdBothTop); pixelAt(rdBothTop);
+rdX = 20; rdAt(rdBothTop); pixelAt(rdBothTop);
+rdY = 1; rdAt(rdBothTop); pixelAt(rdBothTop);
+cerr "RD-12 a border written 0 beside rounded draws no line (edge middle (20,0) red); rounded=0 is square and draws none (corner (0,20) red, edge (20,39) red)":;
+mergeStyles(rdZeroTop);
+drawWalk(rdZeroTop);
+rdX = 20; rdY = 0; rdAt(rdZeroTop); pixelAt(rdZeroTop);
+rdX = 0; rdY = 20; rdAt(rdZeroTop); pixelAt(rdZeroTop);
+rdX = 20; rdY = 39; rdAt(rdZeroTop); pixelAt(rdZeroTop);
+cerr "RD-13 rounded from a style draws the line too: edge middle (20,0) black, centre (20,20) blue":;
+mergeStyles(rdStyleTop);
+drawWalk(rdStyleTop);
+rdX = 20; rdY = 0; rdAt(rdStyleTop); pixelAt(rdStyleTop);
+rdY = 20; rdAt(rdStyleTop); pixelAt(rdStyleTop);
 cerr "ROUNDED SENTINEL":;
 stop();
 
@@ -111,3 +155,7 @@ anti-aliased, so the harness reads each pixel as a class (white, red, blue, gree
 RD-8 draws IncantForms/Windows/simple to /tmp/incantTest.pdf and reads it back.
 
 FILL RESPELLED (SEQ 657, Tony R1 2026-11-14): a style spells its fill fill; fillColor is retired. A style is merged into its field by setFrame; this fixture frames by hand, so it calls mergeStyles on a field before drawing it.
+RD-9 to RD-13 (Tony, 2027-01-01 08:43, "rounded should work like border, just a rounded border"; SEQ 968): a field that names rounded
+and no border is stroked as a bare border is, one point wide, in strokeColor or black, round its corners; filled or not; from a style
+too. border=N beside it gives the width (RD-3). A border written 0 still draws none, and rounded=0 is square with no line: both as
+read, not ruled. RD-1, RD-6 and RD-8 were re-pinned by that sentence: their edge pixels are the line now.

@@ -795,20 +795,37 @@ _rdc () { grep -h "^=== pixelAt $1 " "$T/rd.o" | sed -n "$2,$3p" | sed 's/.*= r\
       else if ($1 == 175 && $2 == 211 && $3 == 120) c = "green"
       else if ($1 == 0 && $2 == 158 && $3 == 15) c = "green2"
       else if ($1 == 0 && $2 == 0 && $3 == 0) c = "black"
+      else if ($1 <= 40 && $2 <= 40 && $3 <= 40) c = "dark"
       else if ($1 == $2 && $2 == $3 && $1 >= 150) c = "shade"
       printf "%s%s", (NR > 1 ? " " : ""), c } END { print "" }'; }
+#  RE-PIN (SEQ 968, 2027-01-01; Tony, 08:43: "rounded should work like border, just a rounded border"): a field that names rounded and no border is
+#  now stroked one point wide, so three rows' EDGE pixels are the line: RD-1's edge middle (20,0) red -> black; RD-6's (10,0), where the circle touches
+#  the edge, red -> dark (a blend of the line and white; the class dark, r g b all at most 40, is new with this re-pin and no other row's pixel falls
+#  in it); RD-8's (0,140) clear -> black (simple itself is rounded, so that is simple's own line down its left edge) and (2,142) green -> other (on
+#  fourth's arc, a blend of the line and lightGreen). No other row in either fleet moved.
 _ofeq "roundedT exit / sentinel" "$_rdx $(grep -c '^ROUNDED SENTINEL' "$T/rd.e")" "4 1"
-_ofeq "roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0), centre (20,10)" "$(_rdc rdPlain 1 4)" "white red red red"
+_ofeq "roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0) is the line, centre (20,10)" "$(_rdc rdPlain 1 4)" "white red black red"
 _ofeq "roundedT RD-2 rounded=10.0: (2,22) white where radius 5 paints, (3,23) red, the four corners white" "$(_rdc rdPlain 5 10)" "white red white white white white"
 _ofeq "roundedT RD-3 a plain border on a rounded field follows the corner: (0,0), edge (20,0), inside (20,2), on the arc (3,3), inside it (6,6)" "$(_rdc rdEdge 1 5)" "white blue green blue green"
 _ofeq "roundedT RD-4 rounded from the style (rounded=8): (0,0), (1,1), (4,4), centre (20,10)" "$(_rdc rdMore 1 4)" "white white blue blue"
 _ofeq "roundedT RD-5 no rounded stays square: corner (0,20)" "$(_rdc rdMore 5 5)" "red"
-_ofeq "roundedT RD-6 a radius past half the side draws at half: (0,0), (2,2), centre (10,10), edge middle (10,0)" "$(_rdc rdBigTop 1 4)" "white white red red"
+_ofeq "roundedT RD-6 a radius past half the side draws at half: (0,0), (2,2), centre (10,10), edge middle (10,0) where the line touches" "$(_rdc rdBigTop 1 4)" "white white red dark"
 _ofeq "roundedT RD-7 a value that is not a number refuses by name (count) and draws square: corner (0,0)" "$(grep -c "^REFUSED rdBad -- rounded's value is not a radius.* (roundedOf)$" "$T/rd.e") $(_rdc rdBadTop 1 1)" "1 red"
 #  RE-PIN (SEQ 622 R0, R1, 2026-11-11): simple's width=50% and its second text field restored, so the points moved: was "wrap (100,135), two (220,70)"
 #  reading "clear green green white red". three is 50% of 400, so its leftBorder sits at x=200: that pixel is the percent row.
-_ofeq "roundedT RD-8 the simple form as a PDF, read back: fourth's corner (0,140), (2,142), centre (200,170), wrap (98,70), two (150,70), three's leftBorder at 50% (200,70), three (300,70)" "$(_rdc pdfRead 1 7)" "clear green green white red black white"
+_ofeq "roundedT RD-8 the simple form as a PDF, read back: simple's own line at fourth's corner (0,140), fourth's arc (2,142), its centre (200,170), wrap (98,70), two (150,70), three's leftBorder at 50% (200,70), three (300,70)" "$(_rdc pdfRead 1 7)" "black other green white red black white"
 _ofeq "roundedT RD-8 the PDF is one page, simple's frame" "$(grep -h '^=== readPDF pdfRead' "$T/rd.o" | sed 's/.*pdfRead //; s/ ===.*//')" "pages 1 size 400x200"
+#  ⚑ RD-9 to RD-13 -- ROUNDED IS A BORDER (Clay's GO 2 of 2027-01-01 15:40; Tony's ruling of 08:43; SEQ 968, assigned by Clod; branch rounded-border).
+#  Two seats: displayBorder (GroupDraw.twk) strokes a field that names rounded and no border one point wide, and drawBorder (utilities) calls it for
+#  such a field. border=N beside rounded is the width, as before (RD-3). displayBorder asks the radius QUIETLY (roundedAsk), so RD-7's refusal is still
+#  said once, by the fill. AS READ, NOT RULED: a border written 0 beside rounded draws no line; rounded=0 is square and draws none (RD-12).
+#  H7 (trunk's binary and utilities, 2027-01-01): RD-9, RD-10 and RD-13 go red (no line: the edge reads the fill, or white); RD-11 and RD-12 are the
+#  controls and read the same there.
+_ofeq "roundedT RD-9 rounded alone draws the line, one point wide, in strokeColor: corner (0,0), edge middle (20,0), just inside (20,1), on the arc (3,3), inside it (6,6)" "$(_rdc rdLineTop 1 5)" "white blue green blue green"
+_ofeq "roundedT RD-10 rounded on a field with no fill draws the line alone, black: corner (0,0), edge middle (20,0), left edge (0,20), centre (20,20)" "$(_rdc rdOpenTop 1 4)" "white black black white"
+_ofeq "roundedT RD-11 border rounded, both written, reads as rounded alone: corner (0,0), edge middle (20,0), just inside (20,1)" "$(_rdc rdBothTop 1 3)" "white blue green"
+_ofeq "roundedT RD-12 as read: a border written 0 beside rounded draws no line (20,0); rounded=0 is square with no line, corner (0,20) and edge (20,39)" "$(_rdc rdZeroTop 1 3)" "red red red"
+_ofeq "roundedT RD-13 rounded from a style draws the line too: edge middle (20,0), centre (20,20)" "$(_rdc rdStyleTop 1 2)" "black blue"
 
 #  ⚑ shadowT -- shadow, a field attribute (Tony, 2026-11-11, SEQ 622 R3): one part of the field is drawn with a shadow -- its fill, else its
 #  border, else its text -- 2 right, 2 down, blur 3, black at 30%. A shaded pixel is a CLASS (an even grey, not white): its exact value is the

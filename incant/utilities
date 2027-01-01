@@ -2916,6 +2916,7 @@ define
         or argument["bottomBorder"];    displayBorder(argument);
         or argument["leftBorder"];      displayBorder(argument);
         or argument["rightBorder"];     displayBorder(argument);
+        or argument["rounded"];         displayBorder(argument);
         };
     drawKids code={
         for members grup in argument;
