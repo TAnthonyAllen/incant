@@ -1046,7 +1046,7 @@
   ok    setFrameFormT SF-1 Tony's case, the even grid handed straight: the layout reads line for line as through its request (lines, ten rows of five) = [same 61 50]
   ok    setFrameFormT SF-2 a small form with a percent, handed straight: as through its request; half is 100 of 200 = [same 100]
   ok    setFrameFormT SF-3 its look: the form's own look:= is the look it is laid out under (handed straight / the request naming that look / a request naming none / a form naming none) = [sfNight sfNight none none]
-  ok    setFrameFormT SF-4 the definition is not written: it prints the same before and after two runs, still 50, and the second run reads like the first = [same 1 same]
+  ok    setFrameFormT SF-4 the definition is not written: it prints the same before and after two runs, still 50, the second run reads like the first, and the run did lay it out (half is 100) = [same 1 same 1]
   ok    setFrameFormT SF-5 a sized field that holds a form is laid out as the field it is (its own frame, its own name) = [sfHost x=10 y=20 w=300 h=120]
   ok    setFrameFormT SF-6 the control: a height and no width is still a request, and the form it names is what is laid out = [sfInner x=- y=- w=80 h=40 / 2]
   ok    setFrameFormT SF-7 a width alone and no form, and a field with neither: each a request with no form, refused by name, nothing laid out (reframeT RF-6's line) = [1 1 2]
