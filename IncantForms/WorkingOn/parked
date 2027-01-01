@@ -73,6 +73,13 @@ PARKED, RULED, NOT YET A GO (Clay, 2027-01-01 09:20). KANT, AFTER GO 4. ON THE N
    KEEP seal 683's cure: a right side no longer overwrites the left's answer in the scratch field; with the order turned round it is the LEFT's answer that has to be kept.
    Interpreted, kant jitter, and after jitter; (the old C++ jit as read, not cured). Time a show before and after. docs/kantPatterns.md gets the rule in one line.
 
+PARKED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 16:14). THE JSON RULES IN utilities, CHATI'S REPAIR (by an ABT AI). Her write-up and Clay's review are atop theBar; the patch is in Tony's
+     ~/Documents/Codex/2026-12-26/st/outputs/jsonTrial. NEXT: Clod reads both, between strokes. Then a branch of its own, for Tony's buy. utilities is not touched before that.
+   RULED (Tony, 16:12): "i will accept whatever works and true is 1 and false is 0 works fine for me; if it works". Clay's leans, not ruled: null is a field with no value; "" [] {} may look alike
+     until kant writes JSON.
+   BEFORE IT IS ADOPTED: a backslash and a quote mark inside a text (QuotE reads to the next quote mark; read, not run); a reply cut off in the middle fails whole; jsonTest JT-5 re-pinned.
+   KANT'S OWN, a fixit for Clod's lane if it reads so: aCTionNumbeR uses atoi, so a whole number past an int comes back wrong and says nothing. Lean: refuse by name.
+
 NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
    KANT. SAVE A REGISTRY AS A FILE OF DEFINITIONS, RESTORE IT WITH include. No database for now. Clay's sketch is atop theBar (2027-01-01).
    THERE ALREADY (read, not run): printTO, a buffer, modedOP and closeFile; printDefinition (unitTests), which prints to be looked at, not read back (texts lose their quotes, 50% prints 50).
