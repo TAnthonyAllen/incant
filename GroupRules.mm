@@ -10884,8 +10884,15 @@ GroupItem 	*result = 0;
 	// ruleCall a rule called from the new road runs on its argument's text and hands back its label, or nothing when it fails -- as opCall does on the old road; a rule is asked first, as there (Tony, F-162, SEQ 691)
 	if ( ::callIsRule(target) )
 		{
+		// bareReads a rule called with no argument WRITTEN reads whatever the input is now, the file or a pushed text; an argument written that came to nothing is refused in testOP, which has the instruct in hand (Tony, 2026-12-31 10:11)
 		if ( !argument )
-			return ::refuse(target,"a rule called with no argument -- it runs on its argument's text");
+			{
+			
+			if ( !GroupControl::groupController->groupRules->atRuleMark ) return ::refuse(target,(char*)"a rule called with no argument and there is no input to read -- push a text, or write its argument");
+			++gTermCallCount;
+			return ::runRule(0,target);
+			
+			}
 		if ( !argument->groupBody->flags.data )
 			return ::refuse(argument,"a rule called with an argument that has no text");
 		
@@ -15991,6 +15998,8 @@ GroupItem 	*lookup = 0;
 	argument = ::followArgument(argument);
 	return ::truthAsked(field->get(3),argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
 	
+	// writtenCameToNothing a rule call whose argument was WRITTEN and came to nothing refuses by name here, where the instruct's third slot says one was written: opCallTest sees the same null as a bare call and would read the input (Tony, 2026-12-31 10:14)
+	 if ( (void*)op->groupBody->gOp == (void*)&opCallTest && !argument && field->get(3) && ::callIsRule(target) ) return ::refuse(target,(char*)"a rule called with an argument that came to nothing -- it runs on its argument's text; write no argument to read the input"); 
 	if ( op->groupBody->flags.isUnary && argument )
 		result = op->groupBody->gMethod(argument);
 	else

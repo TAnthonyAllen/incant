@@ -1,0 +1,94 @@
+Start();
+include(utilities);
+registry(BareRuleT);
+define
+    brOne=(define
+    brMadeA = "one";
+    ;
+#);
+    brTwo=(define
+    brMadeB = "two";
+    ;
+define
+    brMadeC = "three";
+    ;
+#);
+    brThree=(brN = brN + 10;
+brN = brN + 10;
+brN = brN + 10;
+#);
+    brEmpty;
+    brBag one=1;
+    brN = 0;
+    brK = 0;
+    br1 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        popInputField();
+        cerr "BR-1 back":;
+        };
+    br2 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        StatemenT();
+        popInputField();
+        cerr "BR-2 back":;
+        };
+    br3 newRoad code={
+        StatemenT();
+        cerr "BR-3 back":;
+        };
+    br4 newRoad code={
+        brK = 0;
+        pushInputField(argument);
+        while StatemenT();
+            ++brK;
+        popInputField();
+        cerr "BR-4 statements read" brK "brN" brN:;
+        };
+    br5 newRoad code={
+        pushInputField(argument);
+        StatemenT();
+        brK = 7;
+        if StatemenT();     brK = 1;
+        else                brK = 0;
+        popInputField();
+        cerr "BR-5 second call on a text that has run out matched" brK:;
+        };
+    br6 newRoad code={
+        cerr "BR-6 before":;
+        StatemenT(brBag.noSuch);
+        cerr "BR-6 after the call":;
+        };
+    br7 newRoad code={
+        cerr "BR-7 before":;
+        StatemenT(brEmpty);
+        cerr "BR-7 after the call":;
+        };
+    ;
+registry(BrPractice);
+search BareRuleT BrPractice Utilities;
+cerr "BR BLOCK 1":;
+br1(brOne);
+cerr "BR-1 brMadeA" brMadeA:;
+cerr "BR BLOCK 2":;
+br2(brTwo);
+cerr "BR-2 brMadeB" brMadeB "brMadeC" brMadeC:;
+cerr "BR BLOCK 3":;
+br3();
+cerr "BR-3 the file's next line":;
+cerr "BR-3 the line after it":;
+cerr "BR BLOCK 4":;
+br4(brThree);
+cerr "BR-4 the file's next line":;
+cerr "BR BLOCK 5":;
+br5(brOne);
+cerr "BR-5 the file's next line":;
+cerr "BR BLOCK 6":;
+br6();
+cerr "BR-6 the file's next line":;
+cerr "BR BLOCK 7":;
+br7();
+cerr "BR-7 the file's next line":;
+cerr "BARERULET SENTINEL":;
+stop();

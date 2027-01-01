@@ -2081,6 +2081,8 @@ GroupItem   target = field[2],
         argument = ::followArgument(argument);
         return ::truthAsked(field->get(3),argument) ? GroupControl::groupController->groupRules->trueResult : GroupControl::groupController->groupRules->falseResult; }
     %-
+    // writtenCameToNothing a rule call whose argument was WRITTEN and came to nothing refuses by name here, where the instruct's third slot says one was written: opCallTest sees the same null as a bare call and would read the input (Tony, 2026-12-31 10:14)
+    -% if ( (void*)op->groupBody->gOp == (void*)&opCallTest && !argument && field->get(3) && ::callIsRule(target) ) return ::refuse(target,(char*)"a rule called with an argument that came to nothing -- it runs on its argument's text; write no argument to read the input"); %-
     if op.isUnary && argument   result = op.method(argument);
     or op.isUnary               result = op.method(target);
     else                        result = op.operat(argument,target);
