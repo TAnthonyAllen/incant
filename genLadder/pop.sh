@@ -12392,12 +12392,12 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  fbt.e is failedBuildT's capture: fbBad and fbBad2 refuse on purpose (GO 4 of 2027-01-01).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
 _nrBank='dbo.e dbInN 1
-fbt.e fbBad 1
-fbt.e fbBad2 1
 f4.e fsDotStar 1
 f4.e fsEmptyElse 2
 f4.e fsEmptyOr 2
 f4.e fsOrEmpty 2
+fbt.e fbBad 1
+fbt.e fbBad2 1
 lop.e loAfter 1
 lop.e loInner 1
 lop.e loNoOp 1
