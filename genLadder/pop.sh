@@ -12254,6 +12254,12 @@ _ofeq "warmupT WU-H7 WITHOUT THE CALL (the fixit as it was): nothing built, and 
 #  same without it: a first draft of the warm-up counted with n = n + 1, left a value in the shared scratch field, and turned
 #  both red (SEQ 816). The warm-up does no arithmetic.
 _ofeq "warmupT sentinelT's two ST-2 lines read as banked with the warm-up, and the same without it" "$(grep '^ST-2 ' "$T/snt" | sed 's/ *(.*//' | tr '\n' ';') | $(grep '^ST-2 ' "$T/wuNo/wsn.o" | sed 's/ *(.*//' | tr '\n' ';')" "ST-2 caller read       = 222;ST-2 statement after   = 0; | ST-2 caller read       = 222;ST-2 statement after   = 0;"
+#  buildUnderWay (Clay's GO 4 of 2027-01-01, ONE (a); branch switch-on-rows): WITH oneRoad ON and no warm-up, building a body on kantGrammar needs makeInstruct, whose own body is
+#  then read on kantGrammar too and needs makeInstruct: an endless recursion, exit 139. processCode now refuses by name a body whose build is under way. The control is a second
+#  scratch directory, kantGrammar without its two call lines and a setup with oneRoad=1. H7 (seal 689's binary a8bf8340): exit 139, no sentinel.
+mkdir -p "$T/wuOn/incant"; grep -vxF -e 'kgBindAll();' -e 'kgSayRoad(pROPERTIEs);' $_wuK > "$T/wuOn/incant/kantGrammar"; sed 's/^    oneRoad=0;/    oneRoad=1;/' incant/setup > "$T/wuOn/incant/setup"
+( cd "$T/wuOn" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wuo.o 2> wuo.e; echo $? > wuo.x )
+_ofeq "warmupT NO WARM-UP AND oneRoad ON: a body whose build is under way refuses by name, no crash (the setup copy has the switch on / exit / sentinel / makeInstruct refused as being built already, at least once)" "$(grep -c '^    oneRoad=1;' "$T/wuOn/incant/setup") / $(cat "$T/wuOn/wuo.x") / $(grep -c '^WARMUPT SENTINEL' "$T/wuOn/wuo.e") / $([ "$(grep -c '^REFUSED makeInstruct -- its body is being built already' "$T/wuOn/wuo.e")" -ge 1 ] && echo yes || echo no)" "1 / 4 / 1 / yes"
 echo "-- the stash file and incant's root (SEQ 688)."
 #  ⚑ stashCheck -- incant/stash is GENERATED from the hand-kept list incant/stashList (Tony, 2026-11-17): a fresh regeneration
 #  must equal the committed file. The walk's three refusals (a listed name with no file, with two files, a directory that cannot

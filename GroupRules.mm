@@ -13781,9 +13781,16 @@ char 		*failText = 0;
 	GroupItem *nrReg = GroupControl::groupController->getRegistry((char*)"KantGrammar");
 	GroupItem *nrStart = nrReg ? nrReg->get((char*)"STARt") : 0;
 	ruler->refused = 0;
+	//  buildUnderWay a body whose build on kantGrammar is already under way is refused by name, not built again inside itself: a helper the build needs, read on kantGrammar too, called the same helper without end (exit 139, a kantGrammar with no warm-up and oneRoad on; Clay's GO 4 of 2027-01-01). The mark is the body's address, kept for the length of its build
+	static void *nrBuilding[64]; static int nrDepth = 0; int nrLoop = 0;
+	for ( int nrI = 0; nrI < nrDepth && nrI < 64; nrI++ ) if ( nrBuilding[nrI] == (void*)field->groupBody ) nrLoop = 1;
 	if ( !nrStart ) nrFailed = 1;
+	else if ( nrLoop ) { nrFailed = 2; ::refuse(field,(char*)"its body is being built already, and building it called it again -- a helper that building a body on kantGrammar needs must be built before it is needed (kantGrammar's warm-up call does that)"); }
 	else {
+	if ( nrDepth < 64 ) nrBuilding[nrDepth] = (void*)field->groupBody;
+	nrDepth++;
 	result = ::driveStep(code,nrStart,codeReport,0,action);
+	nrDepth--;
 	GroupItem *nrUtil = GroupControl::groupController->getRegistry((char*)"Utilities");
 	GroupItem *nrSaid = nrUtil ? nrUtil->get((char*)"bodyRefused") : 0;
 	if ( result && result != ruler->falseResult && !ruler->refused && !(nrSaid && nrSaid->getCount()) ) {
@@ -13792,7 +13799,8 @@ char 		*failText = 0;
 	result->setContent(nrSeq);
 	::setCompiledMethod(result,(char*)"testOP"); }
 	else nrFailed = 1; }
-	if ( nrFailed ) {
+	if ( nrFailed == 2 ) result = 0;
+	else if ( nrFailed ) {
 	result = 0;
 	//  bodyDefineSaid a define refused in the body has named the action already; the line about kantGrammar would send the reader to the wrong place
 	if ( !::bodyDefineNote(field,6) ) ::refuse(field,(char*)(nrSwitch ? "does not build on kantGrammar, and oneRoad is on; it is not read on the old grammar (the mark oldRoad keeps a body there)"
