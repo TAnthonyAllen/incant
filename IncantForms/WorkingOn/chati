@@ -1,3 +1,15 @@
+/* From Groups run incant IncantForms/WorkingOn/chati.
+   The bridge prepares the local face index and runs the kant people chooser.
+   Close Bigify to return to the chooser. Close the chooser to finish. */
+Start();
+include(utilities);
+if system("cd ~/Documents/Codex/2026-12-26/st && work/faceenv/bin/python outputs/picFilter/launch.py --picker");
+    stop();
+cerr "Photo Catalog did not finish normally. Check the local workspace and Desktop portraits.":;
+stop();
+bail();
+
+Previous What Is Incant driver
 /* Run from Groups with incant IncantForms/WorkingOn/chati.
    The former tutorial driver is preserved in belleBook/tutorialDriver. */
 Start();

@@ -61,25 +61,7 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
    DOCKETED for forms (Tony, 2026-12-23 14:24; a gap filler, Chati's try): the draw form's stamp inset by one point inside an
    outer field, so its outer line is not half cut off, and the outer fill is what the bites show.
 
-PARKED, APPROVED FOR THE AFTERNOON OF 2027-01-01, NOT YET A GO (Clay, 2027-01-01 08:40; Tony, 08:38: "Put it on the list for this afternoon").
-   FORMS, the opener, small. setFrame TAKES A FORM AS WELL AS A REQUEST. A branch, a try-and-buy. Clay READ the code, did not run it.
-   WANTED: laid := setFrame(simpleWin);  lays out simpleWin as  simpleReq form:=simpleWin; laid := setFrame(simpleReq);  does today. WorkingOn/scratch is the case.
-   HOW: what showForm does already (showReq.form := argument; the form's own look copied). Handed a form, setFrame makes the request itself, in a field of its own beside
-     placeReq; setLook is handed that request too, not argument. Handed a request: as now.
-   TELLING THEM APART: a form has a width and height of its own, a request has none. Ask that first. A request with neither form nor size refuses as now (reframeT RF-6).
-   COUNT FIRST: does any request in utilities, pop, unitTests or the forms carry a width and height? Does any caller hand setFrame a field that has a size AND form:=other?
-     Today that one is read as a request and only the inner form is laid out, silently; with the size asked first it is laid out as the field it is.
-   ROWS: the form handed straight, same layout as through a request; its look; the definition not written; a sized field holding a form; RF-6 as it stands.
-   STOP if the count turns up anything awkward, or a standing row moves: Tony wants it only if it is easy.
-
-ON THE LIST FOR THE AFTERNOON OF 2027-01-01, SECOND, NOT YET A GO (Clay, 2027-01-01 08:45; Tony, 08:41, and to Clod the same morning).
-   FORMS. rounded REPLACES border. TONY: "rounded should be a replacement for border; you should not need to specify both."
-   TODAY (Clay read, did not run): rounded gives only the radius (roundedOf, GroupDraw.twk); displayBorder strokes only when a border is asked, so rounded alone draws a rounded fill and no line.
-   WANTED: rounded alone draws the line too, one point wide as a bare border does. border rounded still reads as now; border=2 rounded still gives a width of 2.
-   RULED (Tony, 2027-01-01 08:43): "yes rounded should work like border, just a rounded border". So rounded always draws the line, on a filled field that has none today too;
-     its colour is found as a border's is (strokeColor). rounded=N stays the radius; border=N beside it gives the width.
-   COUNT FIRST, read-only: fields with rounded and no border, in the forms and the fixtures (roundedT RD-1, RD-2, RD-4 and RD-6 are some), and the rows that would move. styleTest in unitTests merges rounded too.
-   NOT IN IT: a named side on a rounded field (Topics/drawing, Waiting on Tony 5).
+MOVED TO GO ORDERS (incant++) 2027-01-01 15:40: setFrame takes a form (GO 1); rounded replaces border (GO 2); scrolling, the read-only look (GO 3).
 
 PARKED, RULED, NOT YET A GO (Clay, 2027-01-01 09:20). KANT, AFTER GO 4. ON THE NEW ROAD THE LEFT SIDE RUNS FIRST. A branch, a try-and-buy.
    RULED (Tony, 2027-01-01 09:17; it closes question (a) of the 2026-12-31 11:32 handoff): "left first works. It is a simple rule that will not surprise anyone".
@@ -91,6 +73,15 @@ PARKED, RULED, NOT YET A GO (Clay, 2027-01-01 09:20). KANT, AFTER GO 4. ON THE N
    KEEP seal 683's cure: a right side no longer overwrites the left's answer in the scratch field; with the order turned round it is the LEFT's answer that has to be kept.
    Interpreted, kant jitter, and after jitter; (the old C++ jit as read, not cured). Time a show before and after. docs/kantPatterns.md gets the rule in one line.
 
+NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
+   KANT. SAVE A REGISTRY AS A FILE OF DEFINITIONS, RESTORE IT WITH include. No database for now. Clay's sketch is atop theBar (2027-01-01).
+   THERE ALREADY (read, not run): printTO, a buffer, modedOP and closeFile; printDefinition (unitTests), which prints to be looked at, not read back (texts lose their quotes, 50% prints 50).
+   BUFFER IS THE ONLY WAY OUT TO A FILE (Tony, 15:36; Clay read InProcess/Buffer.mm, a copy of Dec 2024): flush writes raw characters and knows nothing of fields; it opens with O_TRUNC, so the old file
+     is emptied before the new one is written, and a write that fails ends the run at exit 1. So a save writes a new file, checks it, then takes the old one's place. Check against the Buffer in use.
+   FIRST STEP, read-only: put every kind of field through printDefinition and back through include, in two processes; the table of what survives. THE TEST (Chati): a registry with a text, a zero and
+     a field with no value, saved, incant stopped, started fresh, got back; then saved again, and the two files the same. What cannot be saved refuses by name.
+   FIRST CUSTOMER: photoCatalog's yes and no, one answer per picture per person. The tax form's save and reopen is the older one (design book, chapter 2).
+
 CLAY'S HANDOFF, THE LATEST (Clay, 2027-01-01 10:15, at the morning's end; read this one first, then docs/wakeup.md).
    THE MORNING (kant): bare-rule-reads bought (689), all 97 pushed-text rows back; switch-on-rows built, read by Clay, who leans buy (690 if bought); it waits on Tony's word, then the
      morning's shutdown. Check that the seals landed.
@@ -101,6 +92,8 @@ CLAY'S HANDOFF, THE LATEST (Clay, 2027-01-01 10:15, at the morning's end; read t
    NEXT KANT MORNING, two strokes: (1) LEFT SIDE FIRST, ruled and written, above. (2) THE SWITCH SHIPS ON, a try-and-buy, NOT ORDERED, Clay writes it: heap 1's nine pinned as section 17
      says, heap 3 confirmed and re-pinned, percentT's wording as ruled, then oneRoad = 1 in setup. oneRoad = 0 stays as the way back, with a row that keeps it running. Payoff: no more newRoad marks.
      AFTER THEM: a file's own lines on kantGrammar, the read-only look (the 2026-12-31 11:32 entry has Clay's notes for it).
+   THE JITTER (Tony asked, 10:14; Clay's plan, NOT ORDERED): nothing until the switch ships on. Then ONE READ-ONLY RUN with the kant jitter on for every body: what compiles, what does not,
+     what it costs. kantJit takes marked bodies only today. Then 7b (the old C++ jit retires, by mapping), then saving what the jitter makes (docs/jitSaveRecon.md), then native coverage (>= first).
    WAITING FOR TONY, one at a time: (a) w = 50%; in a body is refused on both roads; which wording. Clay's and Clod's lean: the old one (a % after a value is a unit, and only a define's value
      carries one), since it says why. (b) on the new road a print format stands for every item until the next format: wanted, or one item only as on the old road? RULED since: left side first.
    THIS AFTERNOON (forms), in this order: setFrame takes a form; rounded replaces border; both above, both approved, neither a go until Clay moves them to incant++. Then sideProse's paragraphGap=12.
