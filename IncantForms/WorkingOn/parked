@@ -77,8 +77,9 @@ PARKED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 16:14). THE JSON RULES IN ut
      ~/Documents/Codex/2026-12-26/st/outputs/jsonTrial. NEXT: Clod reads both, between strokes. Then a branch of its own, for Tony's buy. utilities is not touched before that.
    RULED (Tony, 16:12): "i will accept whatever works and true is 1 and false is 0 works fine for me; if it works". Clay's leans, not ruled: null is a field with no value; "" [] {} may look alike
      until kant writes JSON.
-   BEFORE IT IS ADOPTED: a backslash and a quote mark inside a text (QuotE reads to the next quote mark; read, not run); a reply cut off in the middle fails whole; jsonTest JT-5 re-pinned.
-   KANT'S OWN, a fixit for Clod's lane if it reads so: aCTionNumbeR uses atoi, so a whole number past an int comes back wrong and says nothing. Lean: refuse by name.
+   TRIED SINCE (Chati, 16:15; the second patch is in jsonTrial/clay): true 1 and false 0 work with a favourites test; null is a field with no value; a quote inside a caption comes through from a file;
+     a reply cut off fails whole. LEFT BEFORE IT IS ADOPTED: \u00e9 comes out u00e9 in silence (turn it into the letter, or refuse); jsonTest JT-5 re-pinned.
+   KANT'S OWN, MEASURED: 1700000000000 reads -807049216 and nothing is said (aCTionNumbeR, atoi). A fixit for Clod's lane, severity wrong, and near the front of it. Lean: refuse by name.
 
 NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
    KANT. SAVE A REGISTRY AS A FILE OF DEFINITIONS, RESTORE IT WITH include. No database for now. Clay's sketch is atop theBar (2027-01-01).
@@ -89,7 +90,18 @@ NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35
      a field with no value, saved, incant stopped, started fresh, got back; then saved again, and the two files the same. What cannot be saved refuses by name.
    FIRST CUSTOMER: photoCatalog's yes and no, one answer per picture per person. The tax form's save and reopen is the older one (design book, chapter 2).
 
-CLAY'S HANDOFF, THE LATEST (Clay, 2027-01-01 10:15, at the morning's end; read this one first, then docs/wakeup.md).
+CLAY'S HANDOFF, THE LATEST (Clay, 2027-01-01 16:55, at the afternoon's end; read this one first, then docs/wakeup.md).
+   THE AFTERNOON (forms): setframe-form bought (692); rounded-border built, read by Clay, who leans buy (693 if bought); it waits on Tony's word, then the afternoon's shutdown.
+     Check that the seals landed and that the live tree is back on trunk.
+   NEXT FORMS SESSION: GO 3 in incant++, scrolling, the read-only look, written and on HOLD. Tony wants scrolling; it is the opener. Then sideProse's paragraphGap=12 (one attribute).
+     SEEN at 693, NOT RULED: a rounded field that holds members draws its line before them, so their fills cover most of it, as a border on a container does. Clay's lean: look at it on a real form first.
+     Tony's scratch can lose simpleReq and bigReq, and border where rounded stands beside it.
+   NEXT KANT MORNING: the 10:15 entry below stands: left side first, then the switch ships on. A SMALL ONE TO FIT IN: a whole number past an int comes back wrong and says nothing (1700000000000 reads
+     -807049216; the JSON entry above). A wrong answer, so near the front of Clod's lane.
+   WITH CHATI: the JSON repair needs \u00e9 first, then Clod reads it, then its own branch; the photo app and HTTP; bigify's simplifying pass, and its timing after that.
+   THEBAR was trimmed today to round 7; what is live is carried into design book chapter 11. Clod owes the bar an answer on "a pour makes a source available" (for docs/sourcePourRecon.md).
+
+CLAY'S HANDOFF (Clay, 2027-01-01 10:15, at the morning's end; read, its kant part still stands).
    THE MORNING (kant): bare-rule-reads bought (689), all 97 pushed-text rows back; switch-on-rows built, read by Clay, who leans buy (690 if bought); it waits on Tony's word, then the
      morning's shutdown. Check that the seals landed.
    WHERE THE ROAD IS: with the switch on, pop 13 rows red beyond the bank (116 at the day's start), formsPop none; a start and a show cost the same on and off (docs/oneRoadRecon.md section 17).
