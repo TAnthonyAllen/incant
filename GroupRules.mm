@@ -13789,9 +13789,14 @@ char 		*failText = 0;
 	else {
 	if ( nrDepth < 64 ) nrBuilding[nrDepth] = (void*)field->groupBody;
 	nrDepth++;
-	result = ::driveStep(code,nrStart,codeReport,0,action);
-	nrDepth--;
+	//  saidStartsClean each build starts with nothing said, and what was said before it is put back after: a body whose text does not parse never reaches STARt's action, the one place refusalSaid is cleared, so the mark stood and the NEXT body built read it as its own refusal (fixit failedBuildSpoilsNext; Clay's GO 4 of 2027-01-01)
 	GroupItem *nrUtil = GroupControl::groupController->getRegistry((char*)"Utilities");
+	GroupItem *nrWas = nrUtil ? nrUtil->get((char*)"refusalSaid") : 0;
+	int nrWasSaid = nrWas ? (int)nrWas->getCount() : 0;
+	if ( nrWas ) nrWas->setCount(0);
+	result = ::driveStep(code,nrStart,codeReport,0,action);
+	if ( nrWas ) nrWas->setCount(nrWasSaid);
+	nrDepth--;
 	GroupItem *nrSaid = nrUtil ? nrUtil->get((char*)"bodyRefused") : 0;
 	if ( result && result != ruler->falseResult && !ruler->refused && !(nrSaid && nrSaid->getCount()) ) {
 	GroupItem *nrSeq = result->get(1);

@@ -11122,6 +11122,13 @@ for _b in 1 2 3 4 5; do [ "$(_bwB $_b o)" = "$(_bwB $_b i)" ] || printf '%s ' "$
 _ofeq "bareRuleT every body marked oldRoad: BLOCKS 1 to 5 read the same lines as the new road (blocks that differ) / exit / sentinel" "$(cat "$T/bw.dis") / $(cat "$T/bw.o.x") $(grep -c '^BARERULET SENTINEL' "$T/bw.o.n")" " / 0 1"
 _ofeq "bareRuleT AS READ, the old road in BLOCKS 6 and 7 (not cured: the freeze): nothing refused, the action goes on, and THE CALL READS THE FILE'S NEXT LINE, the trap itself" "$(_bwB 6 o)$(_bwB 7 o)" "BR-6 before|BR-6 after the call|BR-7 before|BR-7 after the call|"
 
+#  failedBuildT (Clay's GO 4 of 2027-01-01, ONE (b); the fixit failedBuildSpoilsNext, cured and promoted): after a new-road body whose text does not PARSE (x = ) ;), the next body
+#  built was refused with no line of its own: refusalSaid is cleared only by STARt's action, which a failed parse never reaches. processCode (saidStartsClean) starts each build
+#  with it 0 and puts it back. H7 (seal 689's binary): REFUSED fbNext, and no PIN line.
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip failedBuildT)" > "$T/fbt.o" 2> "$T/fbt.e"; _fbx=$?
+_ofeq "failedBuildT the body built right after a body that did not parse is its own build: exit / sentinel / REFUSED fbNext lines / fbNext ran and reads / the two controls" "$_fbx $(grep -c '^FAILEDBUILDT SENTINEL' "$T/fbt.e") / $(grep -c '^REFUSED fbNext ' "$T/fbt.e") / $(grep '^PIN ' "$T/fbt.e" | awk '{print $NF}') / $(grep '^CONTROL ' "$T/fbt.e" | awk '{printf "%s ", $NF}')" "4 1 / 0 / 9 / 4 6 "
+_ofeq "failedBuildT the two bodies that are wrong still refuse by name (fbBad, fbBad2) with their reasons (= and +)" "$(grep -c '^REFUSED fbBad -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED fbBad2 -- is marked newRoad' "$T/fbt.e") $(grep -c '^REFUSED = -- = takes two' "$T/fbt.e") $(grep -c '^REFUSED + -- + takes two' "$T/fbt.e")" "1 1 1 1"
+
 #  prefixDotT SEQ 900 (Clay's GO 1 of 2026-12-17 09:20; Tony's ruling of 2026-12-16): ON THE NEW ROAD ONLY * BINDS ITS NAME BEFORE A DOT; every other prefix takes the
 #  whole operand, so ++x.y bumps y, as on the old road. H7 (run SEQ 900: trunk's EXPRESSIOn): the new road prints 3 of the 29 lines, all 3 wrong, then refuses at !x.y;
 #  the form's click bumps the form and refuses; the top level reads 3 11 and pdTop.
