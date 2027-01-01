@@ -27,7 +27,7 @@ define
     align group="text" values="left center right justify" inherits="yes" status="built" does="where each line of text sits across";
     valign group="text" values="top center bottom" inherits="yes" status="built" does="where the text sits down the frame";
     italic group="text" values="bare, or off" inherits="yes" status="built" does="slants the text";
-    rounded group="box" values="bare, or a radius in points" inherits="no" status="built" does="rounds the corners of the fill and of a plain border";
+    rounded group="box" values="bare, or a radius in points" inherits="no" status="built" does="rounds the corners of the fill and draws the line round them, one point wide unless border=N says otherwise";
     shadow group="box" values="bare" inherits="no" status="built" does="shadows the fill, else the border, else the text";
     opacity group="box" values="0 to 1" inherits="no" status="built" does="how opaque the field's fill, border and text are drawn";
     style group="style" values="a held style (style:=name)" inherits="no" status="built" does="merges the style's attributes into the field at layout; the field's own always win";

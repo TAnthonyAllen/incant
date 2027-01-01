@@ -28,6 +28,7 @@ The old form, respelled by the forms rulings (Topics/forms). What changed, and w
     height=60          added to fourth, so third keeps most of the form
     pad=5 on stuff, border=off on stuff     dropped with the others above
     rounded            kept on simple and on fourth. simple names no fill and no border, so its rounded draws nothing; fourth draws at the default radius, 5.
+                       DATED 2027-01-01 (Tony: rounded works like border): rounded alone now draws the line, so simple and fourth each have a one-point outline.
 
 Issues with this form (form issues are noted here, on each form; Tony, 2026-11-11, SEQ 622 R1):
     stuff text=one     draws nothing. One field showing another field's text is listening, which is Tony's to sort out (Topics/forms, Listening). Nothing reads text=one today.

@@ -326,7 +326,7 @@ GroupItem   node = styleOf(field);
     IncantForms/Controls/styles). Not inherited from the enclosing field, as
     fill is not. A value that is not a number refuses by name and draws square.
 *****************************************************************************/
-double roundedOf(GroupItem field)
+double roundedAsk(GroupItem field, int quiet)
 {
 GroupItem   comp,
             style,
@@ -340,18 +340,24 @@ double      radius = 0.0;
         comp = null;
         if node     comp = node["rounded"];
         if !comp {
-            cerr "roundedOf: " field.tag " asks a bare rounded and no defaultStyle with a rounded resolves -- drawn square":;
+            if !quiet { cerr "roundedOf: " field.tag " asks a bare rounded and no defaultStyle with a rounded resolves -- drawn square":; }
             return 0.0; } }
     -%
     unsigned int d = comp->groupBody->flags.data;
     if (isCOUNT(d))         radius = comp->getCount();
     else if (isNUMBER(d))   radius = comp->getNumber();
     else {
-        ::refusedSay("roundedOf", field->groupBody->tag, "rounded's value is not a radius; drawn square");
+        if (!quiet) ::refusedSay("roundedOf", field->groupBody->tag, "rounded's value is not a radius; drawn square");
         radius = 0.0; }
     if (radius < 0) radius = 0.0;
     %-
     return radius;
+}
+
+// saysOnce roundedOf is the asking that says a refusal; displayBorder asks quietly (roundedAsk, quiet), so a radius that cannot be read is said once, by the fill, as before
+double roundedOf(GroupItem field)
+{
+    return roundedAsk(field, 0);
 }
 
 /*****************************************************************************
@@ -488,6 +494,8 @@ String      value;
     ROUNDED (step 9, SEQ 621): a plain border on a rounded field strokes the
     rounded outline, radius from roundedOf. Named sides on a rounded field are
     drawn straight, as before: that case is open (Tony, 2026-11-04).
+    ROUNDED IS A BORDER (Tony, 2027-01-01): a field that names rounded and no
+    border is stroked as a bare border is, one point wide, round the corners.
 *****************************************************************************/
 extern GroupItem displayBorder(GroupItem field)
 {
@@ -531,7 +539,11 @@ String      value;
         return 0; }
     int plain = 0;
     if (!t && !b && !l && !r) {
-        if (all <= 0) return field;
+        //  roundedIsABorder rounded alone draws the line too, one point wide as a bare border does (Tony, 2027-01-01); border=N beside it gives the width, and a border written 0 still draws none
+        if (all <= 0) {
+            if (field->get((char*)"border") || roundedAsk(field, 1) <= 0) return field;
+            all = 1;
+            wAll = 1; }
         plain = 1;
         t = b = l = r = 1;
         wT = wB = wL = wR = wAll; }

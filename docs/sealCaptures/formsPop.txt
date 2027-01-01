@@ -1,5 +1,5 @@
   bin   /Users/anthony/bin/incant
-  bin   2479776 bytes  Jan  1 12:52
+  bin   2479920 bytes  Jan  1 16:24
 
 -- displayFill, INTERPRETED (dsFill).
   ok    dsFill runs
@@ -257,15 +257,20 @@
 
 -- rounded (roundedT).
   ok    roundedT exit / sentinel = [4 1]
-  ok    roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0), centre (20,10) = [white red red red]
+  ok    roundedT RD-1 bare rounded, the default radius 5: corner (0,0), then (2,2), edge middle (20,0) is the line, centre (20,10) = [white red black red]
   ok    roundedT RD-2 rounded=10.0: (2,22) white where radius 5 paints, (3,23) red, the four corners white = [white red white white white white]
   ok    roundedT RD-3 a plain border on a rounded field follows the corner: (0,0), edge (20,0), inside (20,2), on the arc (3,3), inside it (6,6) = [white blue green blue green]
   ok    roundedT RD-4 rounded from the style (rounded=8): (0,0), (1,1), (4,4), centre (20,10) = [white white blue blue]
   ok    roundedT RD-5 no rounded stays square: corner (0,20) = [red]
-  ok    roundedT RD-6 a radius past half the side draws at half: (0,0), (2,2), centre (10,10), edge middle (10,0) = [white white red red]
+  ok    roundedT RD-6 a radius past half the side draws at half: (0,0), (2,2), centre (10,10), edge middle (10,0) where the line touches = [white white red dark]
   ok    roundedT RD-7 a value that is not a number refuses by name (count) and draws square: corner (0,0) = [1 red]
-  ok    roundedT RD-8 the simple form as a PDF, read back: fourth's corner (0,140), (2,142), centre (200,170), wrap (98,70), two (150,70), three's leftBorder at 50% (200,70), three (300,70) = [clear green green white red black white]
+  ok    roundedT RD-8 the simple form as a PDF, read back: simple's own line at fourth's corner (0,140), fourth's arc (2,142), its centre (200,170), wrap (98,70), two (150,70), three's leftBorder at 50% (200,70), three (300,70) = [black other green white red black white]
   ok    roundedT RD-8 the PDF is one page, simple's frame = [pages 1 size 400x200]
+  ok    roundedT RD-9 rounded alone draws the line, one point wide, in strokeColor: corner (0,0), edge middle (20,0), just inside (20,1), on the arc (3,3), inside it (6,6) = [white blue green blue green]
+  ok    roundedT RD-10 rounded on a field with no fill draws the line alone, black: corner (0,0), edge middle (20,0), left edge (0,20), centre (20,20) = [white black black white]
+  ok    roundedT RD-11 border rounded, both written, reads as rounded alone: corner (0,0), edge middle (20,0), just inside (20,1) = [white blue green]
+  ok    roundedT RD-12 as read: a border written 0 beside rounded draws no line (20,0); rounded=0 is square with no line, corner (0,20) and edge (20,39) = [red red red]
+  ok    roundedT RD-13 rounded from a style draws the line too: edge middle (20,0), centre (20,20) = [black blue]
 
 -- shadow (shadowT).
   ok    shadowT exit / sentinel = [0 1]
@@ -1052,4 +1057,4 @@
   ok    setFrameFormT SF-7 a width alone and no form, and a field with neither: each a request with no form, refused by name, nothing laid out (reframeT RF-6's line) = [1 1 2]
   ok    setFrameFormT SF-8 a request laid out after all of that reads as it did at the top = [sfHalf x=- y=- w=100 h=100 sfRest x=100 y=- w=100 h=100]
   ok    marked newRoad bodies refused in this run, by capture and action, are exactly the bank (lines) = [0 same]
-FORMS POP FAILED -- 924 green, see above
+FORMS POP FAILED -- 929 green, see above
