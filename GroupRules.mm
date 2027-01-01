@@ -16774,4 +16774,3 @@ RuleStuff *GroupRules::stuffOf(ParseActivation *rec)
 	defineKeep(null*,int)
 	floor(double)
 */
-// Ignoring declaration of unused variable ruler in method: opDebug(GroupItem*)

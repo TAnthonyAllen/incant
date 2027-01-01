@@ -2,7 +2,28 @@
 	Working file for testing new features. It changes when there is a new feature in the works.
 *****************************************************************************/
 Start();
+windows = 1;
+include(styles);
 include(utilities);
+include(unitTests);
+search FORMs cOLOr fONTs sTYLEs;
+search Utilities UnitTests list;
+register(Practice);
+define
+    simpleWin window x=300 y=450 width=500 height=200 down=* rounded
+        row rounded fill:=lightGreen across=* height=10%
+            col width=20% border rounded fill:=wall;
+    simpleReq form:=simpleWin;
+    laid;
+    ;
+show(simpleWin);
+laid := setFrame(simpleReq);
+printDefinition(laid);
+stop();
+
+/*****************************************************************************
+	Saved stuff
+*****************************************************************************/
 register(Operators);
 define
     addMember           operateMethod=opAddMember  assignTier  eachOperand;  // +/
@@ -64,20 +85,3 @@ define
         dumpField(someList);
         };
     ;
-search Utilities list;
-testAlias();
-testParts();
-testProperties();
-stop();
-include(styles);
-include(utilities);
-include(unitTests);
-registry(fILEs);
-define
-    tutorialFile File='IncantForms/WorkingOn/tutorial';
-    ;
-search FORMs cOLOr fONTs sTYLEs UnitTests Utilities;
-include(tutorialFile);
-windows=0;
-show(tutorial);
-

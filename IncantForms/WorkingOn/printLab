@@ -1,5 +1,5 @@
 // Chati and Haps being irritating again. Run incant printLab from a scratch Groups.
-// Writes printLab.pdf in the working directory. No changes to the engine.
+// Writes IncantForms/PDF/Chati.pdf. No changes to the engine.
 // The trial rule reads the proposed spelling. Ordinary print still does its usual job.
 Start();
 include(utilities);
@@ -20,7 +20,7 @@ define
     page window x=40 y=40 width=520 height=150 margin=24 down fill:=white color:=black
         heading="What Is Incant?" text height=42 font:=titleFont;
         body="{PrintLab.manuscript}" text font:=face;
-    proof form:=page path="printLab.pdf";
+    proof form:=page path="IncantForms/PDF/Chati.pdf";
     manuscript asPage:=proof;
 
     rehearsal window x=40 y=40 width=360 height=90 down fill:=white color:=black font:=normalFont

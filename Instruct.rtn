@@ -301,7 +301,6 @@ String      printText   = string();
 // opDebug the $$ debug marker: an Xcode inspection point that unwraps a group and hands it back
 extern GroupItem opDebug(GroupItem result)
 {
-GroupRules  ruler = groupRules;
 GroupItem   field,
             lastRef;
     lastRef = lastRefSlot();
