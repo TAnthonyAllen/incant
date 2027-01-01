@@ -7,6 +7,14 @@ ONE LINE: kant is being rewritten in kant -- rules whose actions build instructs
 /*****************************************************************************
     DATED ENTRIES, newest first (the lighter writing, Tony, 2026-12-23: a new entry goes here; older ones fold into the body below when it pays)
 *****************************************************************************/
+2027-01-01 morning, branch switch-on-rows, SEQ 966 (assigned by Clod). BUILT, NOT BOUGHT. THE LAST OF STEP 5. Clay's GO 4. The switch is not turned on.
+    THREE CURES: (a) a body whose build on kantGrammar is under way refuses by name (was exit 139 with no warm-up and the switch on); (b) a body that did not parse no longer spoils the next build
+        (refusalSaid stood); (c) the bare name Operators is a name in a new-road body (the registry is itself marked an operator). Fixits failedBuildSpoilsNext and operatorsNameHandsUpNothing
+        are cured and promoted: incant/pop/failedBuildT, incant/pop/operatorsNameT. No standing row moved with the switch off.
+    LEFT WITH THE SWITCH ON: pop 14 beyond the bank (was 19), formsPop none. Nine ask about the switch or the old road themselves, one waits for a ruling (percentT), four are new-road reads
+        that differ (pointerT X, the dot's miss DN-2, ruleExprT RE-6). docs/oneRoadRecon.md section 17, with how each of the nine should be pinned.
+    COST of the switch: a start and a show of IBkant take the same time on and off (five runs each).
+    OPEN, Tony's: the order in which a sum's two sides run (section 14b). NEXT: a file's own lines on kantGrammar, a read-only look first.
 2027-01-01 morning, branch bare-rule-reads, SEQ 965 (assigned by Clod). BUILT, NOT BOUGHT. STEP 6's PUSHED TEXT. Clay's GO 3.
     RULED (Tony, 2026-12-31 10:11 and 10:14), the design as he made it:
         StatemenT();          reads whatever the input is now: the file, or a text that was pushed. So does any rule.

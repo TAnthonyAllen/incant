@@ -12387,9 +12387,12 @@ _ofeq "lateAttrT LA-8 no attribute and one member: both late attributes land bef
 #  lop.e is listOperandsT's (four, refused on purpose: LO-6b and LO-9 read them; SEQ 913).
 #  sr.e is sayRoadT's (srBad, once, refused on purpose: its own row reads it; GO 4, 2026-12-22).
 #  f4.e is fourSmallT's (fsDotStar, once: a.*b in its body; fsEmptyElse, fsEmptyOr and fsOrEmpty, twice each: an empty statement before an else or an or; all refused on purpose, its own rows read them; SEQ 953).
+#  fbt.e is failedBuildT's capture: fbBad and fbBad2 refuse on purpose (GO 4 of 2027-01-01).
 #  dbo.e is defineBodyT's H7 capture (BODY_DEFINE_OFF: the define in a body is let through, and two bodies then do not build, as before the stroke; SEQ 885).
 _nrBank='dbo.e dbGoodN 1
 dbo.e dbInN 1
+fbt.e fbBad 1
+fbt.e fbBad2 1
 f4.e fsDotStar 1
 f4.e fsEmptyElse 2
 f4.e fsEmptyOr 2
