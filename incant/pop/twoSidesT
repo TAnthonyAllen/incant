@@ -12,13 +12,15 @@ search reset stack KantGrammar Grokking;
 search Utilities UnitTests KantJitter;
 registry(TwoSidesT);
 define
-    tsR = 0; tsQ = "q"; tsF = 0.5; tsK = 0; tsA = 3; tsB = 4; tsC = 10; tsE = 12; tsX = 1.5; tsY = 2.5; tsS = "ab"; tsT = "cd";
+    tsR = 0; tsQ = "q"; tsF = 0.5; tsK = 0; tsA = 3; tsB = 4; tsC = 10; tsE = 12; tsI = 0; tsX = 1.5; tsY = 2.5; tsS = "ab"; tsT = "cd";
     tsBag
         one=5;
         two=6;
     tsNext newRoad code={ tsK = tsK + 1; return tsK; };
     tsNeg newRoad code={ return -argument; };
     tsDbl newRoad code={ return argument * 2; };
+    tsLft newRoad code={ tsK = tsK * 10 + 1; return 1; };
+    tsRgt newRoad code={ tsK = tsK * 10 + 2; return 2; };
     ts1O oldRoad code={
         tsR = 0;
         tsR = -tsA + -tsB;
@@ -369,6 +371,56 @@ define
         tsK = 5; tsR = tsK - ++tsK;
         cerr "TS-45 N" tsR:;
         };
+    ts46O oldRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() + tsRgt(); tsR = tsK;
+        cerr "TS-46 O" tsR:;
+        };
+    ts46N newRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() + tsRgt(); tsR = tsK;
+        cerr "TS-46 N" tsR:;
+        };
+    ts47O oldRoad code={
+        tsR = 0;
+        tsI = 0; tsBag.one = 5; tsBag[++tsI] = tsI * 100 + 7; tsR = tsBag.one; tsBag.one = 5;
+        cerr "TS-47 O" tsR:;
+        };
+    ts47N newRoad code={
+        tsR = 0;
+        tsI = 0; tsBag.one = 5; tsBag[++tsI] = tsI * 100 + 7; tsR = tsBag.one; tsBag.one = 5;
+        cerr "TS-47 N" tsR:;
+        };
+    ts48O oldRoad code={
+        tsR = 0;
+        tsI = 0; tsBag.one = 5; tsBag[++tsI] += tsI * 100 + 7; tsR = tsBag.one; tsBag.one = 5;
+        cerr "TS-48 O" tsR:;
+        };
+    ts48N newRoad code={
+        tsR = 0;
+        tsI = 0; tsBag.one = 5; tsBag[++tsI] += tsI * 100 + 7; tsR = tsBag.one; tsBag.one = 5;
+        cerr "TS-48 N" tsR:;
+        };
+    ts49O oldRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() + tsRgt() + tsRgt(); tsR = tsK;
+        cerr "TS-49 O" tsR:;
+        };
+    ts49N newRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() + tsRgt() + tsRgt(); tsR = tsK;
+        cerr "TS-49 N" tsR:;
+        };
+    ts50O oldRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() * 10 - tsRgt() * 3; tsR = tsK;
+        cerr "TS-50 O" tsR:;
+        };
+    ts50N newRoad code={
+        tsR = 0;
+        tsK = 0; tsR = tsLft() * 10 - tsRgt() * 3; tsR = tsK;
+        cerr "TS-50 N" tsR:;
+        };
     ;
 search TwoSidesT;
 cerr "TS BEFORE":;
@@ -442,6 +494,16 @@ ts44O();
 ts44N();
 ts45O();
 ts45N();
+ts46O();
+ts46N();
+ts47O();
+ts47N();
+ts48O();
+ts48N();
+ts49O();
+ts49N();
+ts50O();
+ts50N();
 cerr "TS COMPILED":;
 krResolve(ts1N);
 kwCompile(ts1N);
@@ -548,6 +610,21 @@ ts44N();
 krResolve(ts45N);
 kwCompile(ts45N);
 ts45N();
+krResolve(ts46N);
+kwCompile(ts46N);
+ts46N();
+krResolve(ts47N);
+kwCompile(ts47N);
+ts47N();
+krResolve(ts48N);
+kwCompile(ts48N);
+ts48N();
+krResolve(ts49N);
+kwCompile(ts49N);
+ts49N();
+krResolve(ts50N);
+kwCompile(ts50N);
+ts50N();
 cerr "TWOSIDEST SENTINEL":;
 stop();
 
@@ -573,7 +650,17 @@ TS-19 to TS-22  a user's action on a side (what a call hands back is a copy; the
 TS-23 to TS-26  = and += whose left is found by a dot or a subscript; two dots negated
 TS-27, TS-28    controls, one computed side: right before the cure and after
 TS-29, TS-30    text
-TS-41 to TS-45  THE ORDER OF THE SIDES, PINNED AS READ, NOT RULED: the new road runs the right side first, the old road the left.
-                next() - next() is -1 on the old road and 1 on the new. Tony rules.
+TS-41 to TS-45  THE ORDER OF THE SIDES, RULED (Tony, 2027-01-01 09:17: "left first works. It is a simple rule that will not surprise
+                anyone"): when both sides of an operator are computed the LEFT runs first, on every road. next() - next() is -1.
+                Until 2027-01-02 (SEQ 969) the new road ran the right side first and these read 1 21 0 0 0 there, pinned as read.
+TS-46, 49, 50   the order read off a trail: tsLft writes a 1 onto tsK and tsRgt a 2, so 12 is left then right. A sum; a chain of
+                three, lft() + rgt() + rgt() (122); two products under a minus.
+TS-47, TS-48    AN ASSIGNMENT WORKS OUT ITS RIGHT SIDE FIRST, then its target: bag[++i] = i * 100 + 7 stores 7 (i was still 0 when
+                the right side ran; target first would store 107), and += makes 5 into 12 (not 112). Both roads agree.
+The cure of 2026-12-31 is kept with the order turned round: it is now the LEFT side's answer that is owned when it stands in the
+scratch field and the right side is still to run (an assignment: the right's, as before). The witness of the order is
+measureSideOrder, armed by INCANT_SIDEORDER_PROBE: it names the op and which side ran first.
+H7, 2027-01-02: on trunk's binary at seal 694 (right side first) TS-41, 42, 43, 46, 49 and 50 read 1 21 0 21 221 21 on the three
+new-road readings; TS-47 and 48 read the same before and after (the control: the assignment family did not move).
 H7, 2026-12-31, the binary before the cure (trunk at seal 682): TS-1 to 7, 10 to 13, 15 to 19 and 26 read wrong on the new road,
 interpreted, compiled by the kant jitter, and after jitter; (-6 9 24 0 0 0; 0 1 1 0 1; -3 8; item 24; -6 -6; -12).

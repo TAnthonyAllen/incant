@@ -797,3 +797,57 @@ Switch off: ONE standing row moved, and it is cure (b)'s own: the foot that list
 - **What is built before kantGrammar is loaded.** By the code (processCode, `oneRoadSwitch`) the switch is asked at a body's FIRST build and only once kantGrammar has joined loadedFiles: a body built before that is read on the old grammar and stays there (oneRoadT's "A BUILT BODY STAYS" is that row). Not counted here: no tap was made of which bodies those are in a start.
 - **The order in which a sum's two sides run** (section 14b): Tony's to rule, not in this order.
 - The nine rows of heap 1 re-pinned as said, heap 2 ruled, heap 3 looked into.
+
+## 18. The left side runs first on the new road (2027-01-02, branch `left-first`, SEQ 969, assigned by Clod)
+
+Clay's GO 4 of 2027-01-02 10:15. RULED (Tony, 2027-01-01 09:17; it closes section 14b's open question): "left first works.
+It is a simple rule that will not surprise anyone". When both sides of an operator are computed the left runs first, as the
+old road does; an assignment works out its right side first, then stores.
+
+**The seat, one** (`testOP`, GroupActions.rtn, `leftFirst`). When both slots of an instruct are instructs still to run, the
+op is not unary and it does not carry `assignTier`, the left runs, then the right. Everything else runs as before: the right,
+then the left. `&&` and `||` already ran their left first (logicSkip). Seal 683's cure is kept with the order turned round:
+whichever side ran first is owned (`ownAnswer`) when its answer stands in the scratch field and the other side is still to
+run. A left side that refuses ends the statement before the right runs. The kant jitter and the C++ walk after `jitter;`
+needed no second seat: a nested instruct is a `call ptr @testOP`. Extern canary 530 to 531 (the witness).
+
+**The assignment family, by its own mark:** every Operators entry that carries `assignTier` in `incant/setup`, read off the
+op at the seat (as refuseLookupMiss reads it), not a list of names: `=` `:=` `<:` `<-` `:+` `:%` `/=` `:.` `-=` `-%` `+=`
+`+*` `+%` `+<` `+/` `*=`, and `call`. So a call finds its argument first, then what it calls, as before.
+
+**The count** (the witness `measureSideOrder`, armed by INCANT_SIDEORDER_PROBE, names the op and which side ran first; 649
+files: every fixture in incant/pop, incant/pop/jit and incant/fixits, frontier, tester, chati, scratch, the three list
+drivers, belleBook, runBigify, printLab, inspectorLab). Fires with both sides computed:
+
+| | switch off | switch on |
+|---|---|---|
+| left first now: `=[` (a subscript) | 11,860 | 11,867 |
+| `>=` | 8,332 | 8,332 |
+| `!=` | 2,582 | 2,582 |
+| `==` | 793 | 794 |
+| `is` | 407 | 411 |
+| `+` `<=` `-` `<` `*` `>` | 32, 28, 12, 4, 4, 2 | 34, 28, 12, 4, 4, 2 |
+| right first, as before: `:=` | 1,057,043 | 1,088,144 |
+| `+%` `:%` `=` `+/` `:.` `call` `+<` `+=` `-=` `-%` | 248,948; 47,994; 34,460; 8,197; 2,387; 2,008; 54; 6; 0; 1 | 253,033; 47,973; 34,771; 11,005; 7,820; 2,028; 1,937; 6; 3; 1 |
+
+This is wider than section 14b's count, which saw only a side that answered in the scratch field (three files): 89 files
+reach the seat left first with the switch off, 90 with it on, nearly all through utilities' layout and drawing bodies
+(subscripts and compares whose two sides are both lookups). **None depends on the order:** with the switch off the one row
+that moved in any instrument is the order row itself (twoSidesT TS-41 to 45), and with the switch on, in scratch, pop is
+red on the same 13 rows as section 17 and formsPop on none.
+
+**A computed target.** `bag[key()] = x` does not build (refused by name: the left of = is a call; valueTargetT's rows did
+not move). What does build is a target found by a stepped subscript: `bag[++i] = i * 100 + 7;` stores 7 on both roads, and
+`+=` makes a 5 into 12: the right side ran while i was still 0. Pinned, TS-47 and 48; they read the same before the change
+(the control: the family did not move).
+
+**Rows.** twoSidesT TS-41 to 45 re-pinned by sentence (1 21 0 0 0 on the new road's three readings became -1 12 1 0 0,
+the old road's). New: TS-46, 49, 50 (the order read off a trail: a sum, a chain of three, two products under a minus) and
+TS-47, 48. H7 on trunk's binary at seal 694: TS-41, 42, 43, 46, 49, 50 read 1 21 0 21 221 21 on the three new-road
+readings. pop 4870 to 4872 green, the same 59 red; every other instrument as banked.
+
+**Time.** Five runs each, the sealed binary and this one: ibkantT 0.24 to 0.25 s both; chati 0.83 s both.
+
+**Seen beside it, not changed.** With the switch on, in scratch, eight of the 649 files end with a different exit than
+with it off (fixits codedFlagClears, elseSemicolonCrash, multiArgLosesBody, opEqFoldsMidRun; frontier; containerT;
+printLab; runClickList: 0 or 139 off, 4 on). Not this stroke's; GO 5's first item reads them.

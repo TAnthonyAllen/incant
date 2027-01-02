@@ -10955,7 +10955,7 @@ _ofeq "logicSkipT nothing refused, and the kant jitter built the N bodies it cou
 #  testOP (GroupActions.rtn, twoSides): the right side's answer is owned (ownAnswer) before a computed left side runs. A row reads one shape four ways: the old
 #  road, the new road, the new road compiled by the kant jitter, and (a copy with the compile lines out and `jitter;` in) the new road after jitter; all four
 #  want the pin. H7 (2026-12-31, trunk's binary at seal 682, no cure): the sums, compares, kinds, print-item, dot and call rows all red on the three new-road
-#  readings (the fixture's foot has the values). THE ORDER ROW IS PINNED AS READ, NOT RULED: the new road runs the right side first.
+#  readings (the fixture's foot has the values). THE ORDER IS RULED LEFT FIRST (Tony, 2027-01-01 09:17; SEQ 969): testOP's leftFirst; an assignment (assignTier) keeps its right side first.
 run2 twoSidesT "$T/ts.o" "$T/ts.e"; check "twoSidesT runs" 0 $?
 sentinel "twoSidesT sentinel" "$T/ts.e" "TWOSIDEST SENTINEL"
 grep -v -e '^krResolve(' -e '^kwCompile(' -e '^ts29[ON]();$' -e '^ts30[ON]();$' "$(ip twoSidesT)" | sed 's/^cerr "TS COMPILED":;$/jitter;\
@@ -10977,8 +10977,11 @@ _tsRow "18 23 24 25 26" "bag.one = -a + -b; bag[one] = -a; bag.one += -a; bag[tw
 _tsRow "19 20 21 22" "a user's action on a side: neg(a) + -b, -a + neg(b), neg(a) + neg(b), dbl(a) * dbl(b)" "-7 -7 -7 48"
 _tsRow "27 28" "one computed side (controls, right before the cure too): a + -b, a * b + c" "-1 22"
 _ofeq "twoSidesT TS-29, 30 text, s + -a and s + t + s (the text, then the body's 1): old road / new road / compiled by the kant jitter (not after jitter: a chain of three that starts with text ends exit 139 there, the old C++ jit's)" "$(_tsV O "29 30") / $(_tsV N "29 30") / $(_tsV K "29 30")" "ab-3 1 abcdab 1 / ab-3 1 abcdab 1 / ab-3 1 abcdab 1"
-_ofeq "twoSidesT TS-41 to 45 THE ORDER OF THE SIDES, PINNED AS READ, NOT RULED (next() - next(), next() * 10 + next(), next() < next(), ++k - k, k - ++k): the old road runs the left side first / the new road the right, interpreted / compiled / after jitter" "$(_tsV O "41 42 43 44 45") / $(_tsV N "41 42 43 44 45") / $(_tsV K "41 42 43 44 45") / $(_tsV J "41 42 43 44 45")" "-1 12 1 0 0 / 1 21 0 0 0 / 1 21 0 0 0 / 1 21 0 0 0"
-_ofeq "twoSidesT nothing refused in either run, the kant jitter compiled every N body (35), and after jitter the C++ walk built or handed back each (built / handed back)" "$(grep -c '^REFUSED' "$T/ts.e") $(grep -c '^REFUSED' "$T/tsj.e") / $(grep -c '^=== compileIR: kw_ts[0-9]*N COMPILED' "$T/ts.e") / $(grep -c '^=== jitter: ts[0-9][0-9]*N built 1 called 1 ===' "$T/tsj.e") $(grep -c '^=== jitter: ts[0-9][0-9]*N not jittable, called 1 interpreted ===' "$T/tsj.e")" "0 0 / 35 / 28 5"
+#  RE-PINNED 2027-01-02 (SEQ 969, assigned by Clod; Tony's ruling of 2027-01-01 09:17, "left first works"): the new road read 1 21 0 0 0 (right side first), pinned as read at seal 683; with both sides computed the left now runs first on every road, so all four columns read the old road's -1 12 1 0 0.
+_ofeq "twoSidesT TS-41 to 45 THE ORDER OF THE SIDES, RULED LEFT FIRST (next() - next(), next() * 10 + next(), next() < next(), ++k - k, k - ++k): old road / new road interpreted / compiled by the kant jitter / after jitter" "$(_tsV O "41 42 43 44 45") / $(_tsV N "41 42 43 44 45") / $(_tsV K "41 42 43 44 45") / $(_tsV J "41 42 43 44 45")" "-1 12 1 0 0 / -1 12 1 0 0 / -1 12 1 0 0 / -1 12 1 0 0"
+_tsRow "46 49 50" "THE ORDER READ OFF A TRAIL (lft writes a 1, rgt a 2): lft() + rgt(), lft() + rgt() + rgt(), lft() * 10 - rgt() * 3" "12 122 12"
+_tsRow "47 48" "AN ASSIGNMENT WORKS OUT ITS RIGHT SIDE FIRST: bag[++i] = i * 100 + 7 (target first would store 107), bag[++i] += i * 100 + 7 on a 5 (112)" "7 12"
+_ofeq "twoSidesT nothing refused in either run, the kant jitter compiled every N body (40), and after jitter the C++ walk built or handed back each (built / handed back)" "$(grep -c '^REFUSED' "$T/ts.e") $(grep -c '^REFUSED' "$T/tsj.e") / $(grep -c '^=== compileIR: kw_ts[0-9]*N COMPILED' "$T/ts.e") / $(grep -c '^=== jitter: ts[0-9][0-9]*N built 1 called 1 ===' "$T/tsj.e") $(grep -c '^=== jitter: ts[0-9][0-9]*N not jittable, called 1 interpreted ===' "$T/tsj.e")" "0 0 / 40 / 31 7"
 
 #  fourSmallT (Clay's GO 2 of 2026-12-29; Tony's yes of 2026-12-28 11:27; SEQ 953, assigned by Clod; docs/oneRoadRecon.md section 12): THREE OF THE FOUR SMALL
 #  ONES, NEW ROAD ONLY. D1: a thing found by x[k] is true when it is there, a value or not (truthAsked, asked by opIf, opWhile, opDo and testOP's !, && and ||);
