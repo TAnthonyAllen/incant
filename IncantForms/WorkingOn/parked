@@ -88,6 +88,14 @@ DOCKETED, NOT RULED, NOT BUILT, A GAP FILLER (Tony, 2027-01-02 10:16; Clay). KAN
    TO FIND OUT, read-only: where print picks its default; what asking each item for an attribute costs; whether the list form's formats:= and zero= (row by row, tsZeroText) and this are one idea;
      whether a form's drawn number should use it too (seal 687: a number is drawn as print prints it). The design book, chapter 2, has  Plays count format="%d" zero="-";  and % or # is open there.
 
+DOCKETED, NOT RULED, NOT BUILT, A GAP FILLER (Haps and Chati, 2027-01-02; docs/indexFlags.md). KANT. BITMAPS AS AN INDEX FOR QUERIES. A registry's entries carry a number; a field keeps a map of the names it has.
+   CLAY'S LEAN: time today's query first, on a list as long as Tony's real one. docs/isQueryRecon.md measured about 1 microsecond a child, so 1,000 pictures of 10 names and 3 terms is about 0.03 s of
+     walking, calls not counted. No rival before there is a wait. THE RISK is a stale map: a record left out, silently. THE PIECE WORTH HAVING ANYWAY: an index on the entry, apart from its value.
+   A FIXIT, whatever becomes of the rest: BitMAP contains and ands answer wrong past 64 bits ({65} contains {1}: yes; outputs/mapTrial/probe.cpp). Nothing in kant uses a BitMAP today (read, not run).
+
+DOCKETED, NOT RULED, A GAP FILLER (Chati, 2027-01-02, theBar). getText() APPLIES THE FIELD'S FORMAT: a try-and-buy for a vacant morning. CLAY'S LEAN AGAINST: getText also serves compares, saving and queries, and
+     #8.0f would make 3.5 a 4 to all of them. Better at the doors where a value becomes something to see: print, and typeset's text (tsZeroText's seat). Goes with the field's-own-format entry above.
+
 NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
    KANT. SAVE A REGISTRY AS A FILE OF DEFINITIONS, RESTORE IT WITH include. No database for now. Clay's sketch is atop theBar (2027-01-01).
    THERE ALREADY (read, not run): printTO, a buffer, modedOP and closeFile; printDefinition (unitTests), which prints to be looked at, not read back (texts lose their quotes, 50% prints 50).
