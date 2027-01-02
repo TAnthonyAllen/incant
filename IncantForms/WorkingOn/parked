@@ -63,15 +63,7 @@ CLAY, 2026-12-24 09:40: stamp-path is bought and sealed (645, 646). Today is one
 
 MOVED TO GO ORDERS (incant++) 2027-01-01 15:40: setFrame takes a form (GO 1); rounded replaces border (GO 2); scrolling, the read-only look (GO 3).
 
-PARKED, RULED, NOT YET A GO (Clay, 2027-01-01 09:20). KANT, AFTER GO 4. ON THE NEW ROAD THE LEFT SIDE RUNS FIRST. A branch, a try-and-buy.
-   RULED (Tony, 2027-01-01 09:17; it closes question (a) of the 2026-12-31 11:32 handoff): "left first works. It is a simple rule that will not surprise anyone".
-     When both sides of an operator are computed, the left runs first, as the line reads and as the old road does. So next() - next() is -1, not 1.
-   AN ASSIGNMENT works out its right side first, then stores: = := += and the rest of that family stay as they read today.
-   COUNT FIRST, read-only, switch off and on: which operators reach the seat with two computed sides, which bodies shipped or in the fleet depend on the order, which rows move.
-     Say which operators you take for the assignment family, by their own mark and not by a list of names if one exists (assignTier). A computed target is the case to look at.
-   EXPECTED TO MOVE: twoSidesT TS-41 to 45, pinned as read for this ruling; re-pinned by sentence. Any other row that moves with the switch off: stop and say.
-   KEEP seal 683's cure: a right side no longer overwrites the left's answer in the scratch field; with the order turned round it is the LEFT's answer that has to be kept.
-   Interpreted, kant jitter, and after jitter; (the old C++ jit as read, not cured). Time a show before and after. docs/kantPatterns.md gets the rule in one line.
+MOVED TO GO ORDERS (incant++) 2027-01-02 10:15: left side first (GO 4); the switch ships on (GO 5); the JSON rules into utilities, with the big number (GO 6; the JSON entry here still holds the record).
 
 PARKED, ON THE NEXT KANT MORNING'S DOCKET (Tony, 2027-01-01 16:50), NOT YET A GO (Clay, 2027-01-01 16:14). THE JSON RULES IN utilities, CHATI'S REPAIR (by an ABT AI). Her write-up and Clay's review are atop theBar; the patch is in Tony's
      ~/Documents/Codex/2026-12-26/st/outputs/jsonTrial. NEXT: Clod reads both, between strokes. Then a branch of its own, for Tony's buy. utilities is not touched before that.
