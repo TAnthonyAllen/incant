@@ -75,6 +75,18 @@ PARKED, ON THE NEXT KANT MORNING'S DOCKET (Tony, 2027-01-01 16:50), NOT YET A GO
    CLAY'S LEAN, NOT RULED: the kant refusal goes in with the cutover, the decoder later if the photo app sends such escapes. LEFT: jsonTest JT-5 re-pinned.
    KANT'S OWN, MEASURED: 1700000000000 reads -807049216 and nothing is said (aCTionNumbeR, atoi). A fixit for Clod's lane, severity wrong, and near the front of it. Lean: refuse by name.
 
+DOCKETED, NOT RULED, NOT BUILT, A GAP FILLER (Tony, 2027-01-02 10:16; Clay). KANT. A FIELD CARRIES ITS OWN DEFAULT PRINT FORMAT. HIS WORDS: "I think it would be interesting to provide a field with a
+     default format in an attribute. The print already uses default formats that it figures out at runtime based on data type but those defaults are set in stone."
+   CLAY'S SKETCH: price=3.5 format="#8.2f";  then  print price:;  uses it. First a format written in the print, then the field's own, then the one print picks by kind. (Clay wrote here that a plain = does not carry it. WRONG, see next.)
+   CHATI TRIED IT, theBar 2027-01-02, outputs/priceTrial: three fresh AIs read the two lines right, unaided. FOUND: total = price;  carries price's attributes, and the two then SHARE them: writing
+     total.format changes price.format. A receiver with a format of its own loses it. setContent does it (GroupItem.twk, copyListFrom), and a whole list through one = is used on purpose (a frame's four
+     values). TONY'S TO RULE, AFTER A COUNT, and it is bigger than formats: should = share the attributes, or give the receiver its own? See pattern 7 (copyOf shares, by design). Nothing built before that.
+     RULED OUT, leaving them behind (Tony, 2027-01-02 10:41): "I consider = delivering both value and list of attributes to its target is our assigns best feature." So = goes on delivering both.
+   HER PROPOSAL, good, not ruled: the first format that SUITS the value wins, in this order: the print, the column, the field, the style, kant's default (an f leaves a text and a count alone); zero= wins over
+     the format; and a form formats before it measures. Her wrinkle: after styles merge, nobody can tell an unsuitable field format from a suitable one in the style under it.
+   TO FIND OUT, read-only: where print picks its default; what asking each item for an attribute costs; whether the list form's formats:= and zero= (row by row, tsZeroText) and this are one idea;
+     whether a form's drawn number should use it too (seal 687: a number is drawn as print prints it). The design book, chapter 2, has  Plays count format="%d" zero="-";  and % or # is open there.
+
 NOTED, NOT RULED, NOT ORDERED, A GAP FILLER (Clay, 2027-01-01 15:45; Tony, 15:35: "fine with making do with using the file system for persistence for now. It will mean work on getting save and restore to work").
    KANT. SAVE A REGISTRY AS A FILE OF DEFINITIONS, RESTORE IT WITH include. No database for now. Clay's sketch is atop theBar (2027-01-01).
    THERE ALREADY (read, not run): printTO, a buffer, modedOP and closeFile; printDefinition (unitTests), which prints to be looked at, not read back (texts lose their quotes, 50% prints 50).
@@ -111,8 +123,7 @@ CLAY'S HANDOFF (Clay, 2027-01-01 10:15, at the morning's end; read, its kant par
      AFTER THEM: a file's own lines on kantGrammar, the read-only look (the 2026-12-31 11:32 entry has Clay's notes for it).
    THE JITTER (Tony asked, 10:14; Clay's plan, NOT ORDERED): nothing until the switch ships on. Then ONE READ-ONLY RUN with the kant jitter on for every body: what compiles, what does not,
      what it costs. kantJit takes marked bodies only today. Then 7b (the old C++ jit retires, by mapping), then saving what the jitter makes (docs/jitSaveRecon.md), then native coverage (>= first).
-   WAITING FOR TONY, one at a time: (a) w = 50%; in a body is refused on both roads; which wording. Clay's and Clod's lean: the old one (a % after a value is a unit, and only a define's value
-     carries one), since it says why. (b) on the new road a print format stands for every item until the next format: wanted, or one item only as on the old road? RULED since: left side first.
+   BOTH RULED SINCE, both in GO 5: (a) (Tony, 2027-01-02 10:20) w = 50%; in an action keeps the new road's wording, "% takes two, it was given one", over Clay's and Clod's lean. (b) RULED (Tony, 2027-01-02 10:16): a print format covers one item only. RULED since: left side first.
    THIS AFTERNOON (forms), in this order: setFrame takes a form; rounded replaces border; both above, both approved, neither a go until Clay moves them to incant++. Then sideProse's paragraphGap=12.
      BIGIFY'S TIMING WAITS: Chati's ABT AI has rebuilt it on rows inside rows (it resizes) straight into Windows/bigify, on Tony's word, still work in progress, and a simplifying pass is to
      come. This replaces "Windows/bigify stays as it is" below. His notes on the paintings are in belleBook/tourData; the old form's design notes are in git only.
