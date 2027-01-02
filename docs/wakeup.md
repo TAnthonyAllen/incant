@@ -5,6 +5,7 @@ into its topic file's digest (one paragraph) and in full into its commit message
 and any number that moved. One seal sequence and one SEQ sequence across topics, each seal tagged by topic.
 
 ## Last seal
+Seal 695 (kant), SEQ 969 (assigned by Clod), 2027-01-02, STROKE, bought (Tony: "bought: left-first"): on the new road, when both sides of an operator are computed the left runs first, as the line reads and as the old road does; an assignment still works out its right side first
 **694, 2027-01-01 afternoon, topic: forms, SHUTDOWN after stroke seals 692 and 693 (Tony: "bought: rounded-border, then shutdown").** Nothing more bought. The afternoon: 692 setFrame takes a form as well as a request (SEQ 967); 693 rounded replaces border, a field that names rounded and no border is stroked one point wide (SEQ 968). Numbers: `docs/sealCaptures/counts.txt` (formsPop 929 green, 1 red; pop 4870 green, 59 red). Fixits: Tony's 0, Clod's 42. dirCheck passed (108 of 116 inject, 8 parked dark). Next forms session: scrolling, the read-only look (GO 3, on HOLD in incant++).
 Seal 693 (forms), SEQ 968 (assigned by Clod), 2027-01-01, STROKE, bought (Tony: "bought: rounded-border"): rounded replaces border: a field that names rounded and no border is stroked one point wide round its corners; border=N beside it gives the width
 Seal 692 (forms), SEQ 967 (assigned by Clod), 2027-01-01, STROKE, bought (Tony: "bought: setframe-form"): setFrame takes a form as well as a request: laid := setFrame(aForm); lays it out as a request holding form:=aForm does, under the form's own look

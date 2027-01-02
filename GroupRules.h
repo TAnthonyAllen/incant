@@ -418,6 +418,7 @@ extern "C" GroupItem *makeDataType(GroupItem *target, GroupItem *argument);
 extern "C" GroupItem *makeNew(GroupItem *input);
 extern "C" GroupItem *markWindow(GroupItem *input);
 extern "C" int materialiseTerms(GroupItem *rule);
+extern "C" void measureSideOrder(GroupItem *op, int leftFirst);
 extern "C" void measureTwoSides(GroupItem *op);
 extern "C" void memberRehome(GroupItem *source, GroupItem *copy);
 extern "C" int modifierIsRepeat(char *modifier);

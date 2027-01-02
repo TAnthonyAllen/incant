@@ -229,3 +229,5 @@ field's part: after `@booking;`, `.paid = 1;` writes booking's paid, and a named
 (`customer.balance = 0;`) does not move it. With no `@` at all, `.paid = 1;` writes the argument's paid. A `.part` the
 current field lacks refuses by name, the part and the field, as `booking.part = 1;` does. No command is needed for this;
 it is what Tok's `use` was for. Rows: `incant/pop/currentFieldT`.
+
+**22. The left side runs first.** When both sides of an operator are computed, the left runs first, as the line reads: with `next` a counter, `next() - next()` is -1. An assignment (`=`, `:=`, `+=` and that family) works out its right side first, then finds its target and stores: `bag[++i] = i * 100;` stores 0 when i starts at 0. The same on both grammars, before and after `jitter;` (Tony, 2027-01-01). Rows: `incant/pop/twoSidesT` TS-41 to 50.

@@ -10554,6 +10554,15 @@ int 		made = 0;
 	return made;
 }
 
+// measureSideOrder witness of leftFirst: an instruct reached testOP with BOTH sides computed. Armed by INCANT_SIDEORDER_PROBE, inert otherwise; names the op and which side ran first (an assignment's right, any other's left)
+extern "C" void measureSideOrder(GroupItem *op, int leftFirst)
+{
+	
+	if ( !::getenv("INCANT_SIDEORDER_PROBE") ) return;
+	::fprintf(stderr,"SIDEORDER %s %s\n",op && op->groupBody->tag ? op->groupBody->tag : "(no op)",leftFirst ? "left-first" : op->groupBody->flags.isUnary ? "unary" : "assign-right-first");
+	
+}
+
 // measureTwoSides witness of ownAnswer: an instruct's first side answered in the scratch field and was owned before its other side ran. Armed by INCANT_TWOSIDES_PROBE, inert otherwise; names the op
 extern "C" void measureTwoSides(GroupItem *op)
 {
@@ -15961,13 +15970,26 @@ GroupItem 	*argument = field->get(3);
 	// flagIsAName a :. takes its flag by name, as runAccAssign does on the old road
 	// logicSkip the right side of && and || waits for the left's answer: it is run in truthSeats below, or not at all (Tony's buy of 2026-12-28, A1)
 	 bool logicSkip = ( (void*)op->groupBody->gOp == (void*)&opAND || (void*)op->groupBody->gOp == (void*)&opOR ); 
-	 if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( !logicSkip && argument && (void*)argument->groupBody->gMethod == (void*)&testOP ) argument = ::testOP(argument); 
 GroupItem 	*target = field->get(2);
 GroupItem 	*lookup = 0;
-	// twoSides the right side ran first: when it answered in the scratch field and the left side is still to run, it is owned first, or the left's answer would stand in both (-a + -b read -6 for a 3, b 4). One computed side pays nothing
-	 if ( target && (void*)target->groupBody->gMethod == (void*)&testOP ) {
+	// leftFirst when both sides are computed the LEFT runs first, as the line reads and as the old road does: next() - next() is -1 (Tony, 2027-01-01 09:17). An assignment (assignTier, read off the op's own mark) works out its right side first, then its target. One computed side has no order
+	// twoSides whichever side ran first: when it answered in the scratch field and the other side is still to run, it is owned first, or the second answer would stand in both (-a + -b read -6 for a 3, b 4). One computed side pays nothing
+	
+	bool leftRuns  = ( target && (void*)target->groupBody->gMethod == (void*)&testOP ),
+	rightRuns = ( !logicSkip && argument && (void*)argument->groupBody->gMethod == (void*)&testOP ),
+	leftFirst = ( leftRuns && rightRuns && !op->groupBody->flags.isUnary && !op->getAttribute((char*)"assignTier") );
+	if ( leftRuns && rightRuns ) ::measureSideOrder(op,leftFirst);
+	if ( leftFirst ) {
+	lookup = target; target = ::testOP(target);
+	if ( !target && GroupControl::groupController->groupRules->refused && !GroupControl::groupController->groupRules->jitting ) return 0;
+	if ( target == GroupControl::groupController->groupRules->tempField ) target = ::ownAnswer(op,target);
+	argument = ::testOP(argument); }
+	else {
+	if ( GroupItem *flag = ::flagNameOf(op,argument) ) argument = flag; else if ( rightRuns ) argument = ::testOP(argument);
+	if ( leftRuns ) {
 	if ( argument && argument == GroupControl::groupController->groupRules->tempField ) argument = ::ownAnswer(op,argument);
-	lookup = target; target = ::testOP(target); } 
+	lookup = target; target = ::testOP(target); } }
+	
 	// lookupMiss a by-name lookup on the left of an assign that finds nothing refuses by name, and the assign never sees the null (SEQ 443 R1')
 	if ( !target && ::refuseLookupMiss(op,lookup) )
 		return 0;
