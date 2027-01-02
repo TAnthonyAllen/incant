@@ -53,8 +53,8 @@ define
                 if refInGroup == 0;
                     print :;
                     print refWant:;
-                    print #-13s "name" #-39s "values" #-10s "inherited" #-16s "status" #s "what it does":;
-                print #-13s rgName #-39s rgVt #-10s rgIt #-16s rgSt #s rgDt:;
+                    print #-13s "name" #-39s "values" #-10s "inherited" #-16s "status" "what it does":;
+                print #-13s rgName #-39s rgVt #-10s rgIt #-16s rgSt rgDt:;
                 refInGroup = refInGroup + 1;
                 refRows = refRows + 1;
         };
@@ -111,7 +111,7 @@ text, style, typeset, action), by name inside a group. A group with no attribute
 COLUMNS are padded to a fixed width, so the rows line up (Tony, SEQ 659): name 13, values 39, inherited 10, status 16, each
 followed by print's one space; what it does is last and not padded. The widths are typed in the two print lines of refGroup
 (heading and row) and must be widened there, both lines, when a longer name or value arrives. The spelling is kant's
-(ruled 2026-11-18), the format BEFORE its item (#-13s name), so refGroup is marked newRoad; a format stands for every item after it until the next, so the last column is given #s. refCheck names a fact whose
+(ruled 2026-11-18), the format BEFORE its item (#-13s name), so refGroup is marked newRoad; a format covers the one item after it (Tony, 2027-01-02), so the last column needs none (until then a format stood until the next, and the last column was given #s to stop the padding). refCheck names a fact whose
 attribute is not in FORMs, and a form attribute in FORMs with no fact; a drawing field (a capital first) is skipped and counted.
 A fact is printed only when its attribute exists and its group is one of the six, so "rows N of M facts" shows any left out.
 TWO CONTROLS, defined here and not in formFacts: ghost is a fact with no attribute, and lonely is a bare lowercase definition in

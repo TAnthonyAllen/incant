@@ -28,6 +28,13 @@ This file is not run alone. pop.sh builds one input per row: everything above th
 statements (` @@ ` splits lines), then a sentinel on stderr. One process per row; the row's STDOUT, less the run's noise
 lines, newlines read as `|`, is what is compared.
 
+ONE ITEM ONLY (Tony, 2027-01-02 10:16, "I would be surprised if it were not one item only"; SEQ 970): a format covers the
+one item after it, and the next item is back on its default. This replaces "for every later item of that type, to the end
+of its print statement" in the rule below, which is dated. PF-9 `#5d qa qb` is `    2 3 ` (was `    2     3 `). PF-10
+`#5d qs qa`: the format is spent on qs, which its letter does not fit, so both print by default, `ab 2 ` (was
+`ab     2 `). PF-11: a shortcut between the format and its item is spacing, not an item; the format waits, `    2 3 `.
+PF-12 `qa #5d qb qc` is `2     3 4 `. H7 (the binary of seal 695): PF-9 `    2     3 `, PF-10 `ab     2 `, PF-12 `2     3     4 `.
+
 THE RULE (Tony, SEQ 449 R4; the design in his offline note of 2026-10-28): a format item sets the implicit format for
 ITS data type -- the type its letter names (d i u x X o c: a count; f e E g G: a number; s: a string or token) -- for
 every later item of that type, to the end of its print statement. Another format for the same type replaces it. Items
@@ -51,6 +58,10 @@ PF-5|pf1 = PRINt("print #8.2f qn:;"); @@ testOP(pf1);
 PF-6|pf1 = PRINt("print #5d qa #3d qb:;"); @@ testOP(pf1);
 PF-7|pf1 = PRINt("print #6s qs:;"); @@ testOP(pf1);
 PF-8|pf1 = PRINt("print #5d qa:;"); @@ pf2 = PRINt("print qa:;"); @@ testOP(pf1); @@ testOP(pf2);
+PF-9|pf1 = PRINt("print #5d qa qb:;"); @@ testOP(pf1);
+PF-10|pf1 = PRINt("print #5d qs qa:;"); @@ testOP(pf1);
+PF-11|pf1 = PRINt("print #5d , qa qb:;"); @@ testOP(pf1);
+PF-12|pf1 = PRINt("print qa #5d qb qc:;"); @@ testOP(pf1);
 
 PF-0 the build alone prints nothing.
 PF-1 the control: no format, `2 `.

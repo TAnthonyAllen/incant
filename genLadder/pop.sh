@@ -9012,6 +9012,12 @@ fdRow "printFormatT PF-5 a number format on a number: print #8.2f qn" "$(_pfv PF
 fdRow "printFormatT PF-6 a second count format replaces the first: print #5d qa #3d qb" "$(_pfv PF-6)" "" "    2   3 |"
 fdRow "printFormatT PF-7 a string format: print #6s qs" "$(_pfv PF-7)" "" "    ab |"
 fdRow "printFormatT PF-8 the format ends with its statement: print #5d qa, then print qa" "$(_pfv PF-8)" "2 |" "    2 |2 |"
+#  ONE ITEM ONLY (Tony, 2027-01-02 10:16; SEQ 970, Clay's GO 5 item THREE): a format covers the one item after it. Until then it stood for every later item of
+#  its type to the end of the statement; the "today" column is that reading, measured on seal 695's binary (PF-11 read the same on both).
+fdRow "printFormatT PF-9 ONE ITEM ONLY: print #5d qa qb -- the second count is back on its default" "$(_pfv PF-9)" "    2     3 |" "    2 3 |"
+fdRow "printFormatT PF-10 a format is spent on the item after it even when its letter does not fit: print #5d qs qa" "$(_pfv PF-10)" "ab     2 |" "ab 2 |"
+kindRow "printFormatT PF-11 a shortcut is not an item, the format waits across it: print #5d , qa qb" "$(_pfv PF-11)" "    2 3 |"
+fdRow "printFormatT PF-12 after an expression, one item: print qa #5d qb qc" "$(_pfv PF-12)" "2     3     4 |" "2     3 4 |"
 fi
 
 #  ⚑ seqT -- SEQ 446 S0 (2026-10-28): the seq half of rung 1 -- STARt builds one seq instruct (op seq, its operand the

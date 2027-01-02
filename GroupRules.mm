@@ -13462,7 +13462,7 @@ debugHere:
 	return GroupControl::groupController->groupRules->trueResult;
 }
 
-// printWalk the print walk all three sinks share (SEQ 496): each item, an instruct run first, goes through appendGroup into a buffer the caller's sink flushes; a format sets its type's slot and prints nothing
+// printWalk the print walk all three sinks share (SEQ 496): each item, an instruct run first, goes through appendGroup into a buffer the caller's sink flushes; a format sets its type's slot, prints nothing, and covers the one item after it
 extern "C" Buffer *printWalk(GroupItem *items)
 {
 GroupItem 	*grup = 0;
@@ -13472,11 +13472,12 @@ GroupItem 	*fmtNumber = 0;
 GroupItem 	*fmtString = 0;
 Buffer 		*buffer = (Buffer*)GroupControl::groupController->groupRules->bufferSTAK->pop();
 int 		kind = 0;
+int 		shortcut = 0;
 	if ( !buffer )
 		buffer = new Buffer("print buffer");
 	while ( grup = items->next(grup) )
 		{
-		// formatItem a format (it carries formatTYPE) prints nothing: it sets its type's slot, and the slots are this call's locals, so a format ends with its statement (Tony, SEQ 449 R4)
+		// formatItem a format (it carries formatTYPE) prints nothing: it sets its type's slot for the one item after it (oneItemOnly, below); the slots are this call's locals (Tony, SEQ 449 R4)
 		if ( grup->get("formatTYPE") )
 			{
 			kind = printFormatKind(grup);
@@ -13490,10 +13491,20 @@ int 		kind = 0;
 			}
 		value = grup;
 		// shortcutHandover a printShortcut instruct writes into THIS print's buffer, so the buffer goes on the pool for its op to take (SEQ 461)
-		if ( isShortcutInstruct(value) )
+		shortcut = isShortcutInstruct(value);
+		if ( shortcut )
 			GroupControl::groupController->groupRules->bufferSTAK->push(buffer);
 		 if ( value && (void*)value->groupBody->gMethod == (void*)&testOP ) value = ::testOP(value); 
 		::appendGroup(value,implicitFormat(value,fmtCount,fmtNumber,fmtString),buffer);
+		// oneItemOnly a format covers one item only, the one after it, whether or not its letter fits that item (Tony, 2027-01-02 10:16); a shortcut is spacing, not an item, so a format waits across one
+		if ( !shortcut && value && value->groupBody->flags.isShortcut )
+			shortcut = 1;
+		if ( !shortcut )
+			{
+			fmtCount = 0;
+			fmtNumber = 0;
+			fmtString = 0;
+			}
 		}
 	return buffer;
 }
