@@ -13495,6 +13495,8 @@ int 		shortcut = 0;
 		if ( shortcut )
 			GroupControl::groupController->groupRules->bufferSTAK->push(buffer);
 		 if ( value && (void*)value->groupBody->gMethod == (void*)&testOP ) value = ::testOP(value); 
+		// printedArgument a rule's LABEL handed to a call prints as what it matched, as it does in the rule's own action: the binding is read first when it is bound to a label. Any other holder handed in still prints as the holder (D2, Tony 2026-12-28), so the test is the label's own mark, never "a holder" (SEQ 970; strLabelArgT, holderMissT)
+		 if ( value && value->groupBody->flags.isArgument && isGROUP(value->groupBody->flags.data) && value->getGroup() && value->getGroup()->groupBody->flags.isLabel ) value = value->getGroup(); 
 		::appendGroup(value,implicitFormat(value,fmtCount,fmtNumber,fmtString),buffer);
 		// oneItemOnly a format covers one item only, the one after it, whether or not its letter fits that item (Tony, 2027-01-02 10:16); a shortcut is spacing, not an item, so a format waits across one
 		if ( !shortcut && value && value->groupBody->flags.isShortcut )
@@ -13791,7 +13793,7 @@ char 		*failText = 0;
 	buildWas = bodyDefineNote(field,1);
 	
 	GroupItem *nrMark = field->groupBody->flags.isRule ? 0 : field->get((char*)"newRoad");
-	int nrRefusedSave = ruler->refused, nrFailed = 0, nrSwitch = 0;
+	int nrRefusedSave = ruler->refused, nrFailed = 0, nrSwitch = 0, nrHint = 0;
 	//  oneRoadSwitch step 5 of the road to one road (Tony, 2026-12-23; Clay's GO 1 of 2026-12-27): with pROPERTIEs' oneRoad on, an action's body with no mark is read on kantGrammar once kantGrammar has joined loadedFiles, and refuses by name as a marked body does, with no fallback. THE WAY BACK: a body marked oldRoad stays on the old grammar, and so does a body the old C++ jit takes (Tony, 2026-12-26 11:03) -- told here by the emit walk running (jitSave: testing(), an inlined callee) or by jitter; being on. A rule's action is never switched (step 7). Off, as shipped, nothing here is true
 	if ( !nrMark && !field->groupBody->flags.isRule && !jitSave && !gJitter && !field->get((char*)"oldRoad") ) {
 	GroupItem *orProps = GroupControl::groupController->getRegistry((char*)"pROPERTIEs");
@@ -13815,9 +13817,11 @@ char 		*failText = 0;
 	int nrWasSaid = nrWas ? (int)nrWas->getCount() : 0;
 	if ( nrWas ) nrWas->setCount(0);
 	result = ::driveStep(code,nrStart,codeReport,0,action);
+	nrHint = ( nrWas && nrWas->getCount() ) || ruler->refused;
 	if ( nrWas ) nrWas->setCount(nrWasSaid);
 	nrDepth--;
 	GroupItem *nrSaid = nrUtil ? nrUtil->get((char*)"bodyRefused") : 0;
+	if ( nrSaid && nrSaid->getCount() ) nrHint = 1;
 	if ( result && result != ruler->falseResult && !ruler->refused && !(nrSaid && nrSaid->getCount()) ) {
 	GroupItem *nrSeq = result->get(1);
 	result = new GroupItem("BlocK");
@@ -13827,8 +13831,9 @@ char 		*failText = 0;
 	if ( nrFailed == 2 ) result = 0;
 	else if ( nrFailed ) {
 	result = 0;
+	//  plainWording the line a user reads with the switch on names no road, grammar or mark (Tony and Clay, 2027-01-02, GO 5 THE FINISH): the refusal printed while the body was read is the line to act on, and where none was printed this line says so
 	//  bodyDefineSaid a define refused in the body has named the action already; the line about kantGrammar would send the reader to the wrong place
-	if ( !::bodyDefineNote(field,6) ) ::refuse(field,(char*)(nrSwitch ? "does not build on kantGrammar, and oneRoad is on; it is not read on the old grammar (the mark oldRoad keeps a body there)"
+	if ( !::bodyDefineNote(field,6) ) ::refuse(field,(char*)(nrSwitch ? ( nrHint ? "this action's body could not be read; the line above says what it met" : "this action's body could not be read; no hint was given" )
 	: nrStart ? "is marked newRoad, and its body does not build on kantGrammar; it is not read on the old grammar"
 	: "is marked newRoad, and KantGrammar's STARt is not loaded; it is not read on the old grammar")); }
 	else ruler->refused = nrRefusedSave; }

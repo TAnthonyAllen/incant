@@ -58,7 +58,7 @@ define
         argument = totalHere;
         };
     playlistCounts code={
-        for track in argument; members
+        for members track in argument;
             playlistCount(*track.Plays);
             playlistCount(*track.Skips);
         };
@@ -78,7 +78,7 @@ define
         };
     // An old-road for does not walk what a holder holds, so the result is handed in.
     shownTracks code={
-        for shownRow in argument; members
+        for members shownRow in argument;
             titleText := *shownRow[1];
             cout "TRACK" titleText:;
         };

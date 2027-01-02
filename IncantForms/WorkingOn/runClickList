@@ -57,7 +57,7 @@ define
         argument = totalHere;
         };
     playlistCounts code={
-        for track in argument; members
+        for members track in argument;
             playlistCount(*track.Plays);
             playlistCount(*track.Skips);
         };

@@ -1,7 +1,12 @@
 Start();
 include(utilities);
+registry(fILEs);
+define
+    kantJitter File='incant/kantJitter';
+    ;
+include(kantJitter);
 registry(StrLabelArgT);
-search StrLabelArgT Utilities;
+search StrLabelArgT Utilities KantJitter;
 define
     slHow = "plain";
     slSeen = "plain";
@@ -17,22 +22,47 @@ define
         slHow = string $argument$;
         cerr "SL-4 string of a plain field argument:" slHow:;
         };
+    slInner code={
+        cerr "SL-6 handed on to a second action, printed:" argument:;
+        slHow = string $argument$;
+        cerr "SL-7 handed on, its string:" slHow:;
+        };
+    slOuter code={ slInner(argument); };
     slOld oldRoad code={
         slHow = string $argument$;
         cerr "SL-5 the old road, string of a label argument:" slHow:;
         };
-    slSet isRule "mode"- "="- slKind=[a-zA-Z]+ code={ slMode(slKind); slOld(slKind); return *actionLabel; };
+    slSet isRule "mode"- "="- slKind=[a-zA-Z]+ code={ slMode(slKind); slOuter(slKind); slOld(slKind); return *actionLabel; };
     ;
+slSet("mode=form");
+cerr "KJ COMPILED":;
+krResolve(slMode); kwCompile(slMode); krResolve(slInner); kwCompile(slInner);
 slSet("mode=form");
 slDirect(slWord);
 cerr "STRLABELARGT SENTINEL":;
 stop();
 
-strLabelArgT -- BORN RED (SEQ 970, 2027-01-02; found shipping the switch on, in IncantForms/WorkingOn/printLab, Chati's).
-In a new-road body called from a rule's action with one of the rule's labels as its argument, a PRINT of the argument
-reads the label's NAME (slKind) where the old road reads what the label matched (form): through the string join (SL-1)
-and through cerr (SL-3). Nothing is refused. `= argument` reads the matched text (SL-2), and a plain field as the argument
-prints its value (SL-4), so only the print of a label argument is off. SL-5 is SL-1's line in a body marked oldRoad: the
-reference.
+strLabelArgT -- a print of a label argument reads what the label matched (SEQ 970, 2027-01-02; found shipping the switch
+on, in IncantForms/WorkingOn/printLab, Chati's; born red, cured on the same branch: Clay's GO 5, THE FINISH).
 
-Cause not looked into. No cure in this stroke (Clod reports; the rows keep it in sight).
+What it was. In a new-road body called from a rule's action with one of the rule's labels as its argument, a print of
+the argument (cerr, print, the string join) read the label's NAME (slKind) and said nothing. `= argument` read the matched
+text. The cause: argument is a BINDING, and the print walk followed one holder from it as it does from any field. The
+binding was that one holder, and the label, a holder of what it matched, printed as a name. The cure is one line in
+printWalk (Instruct.rtn, printedArgument): a binding bound to a LABEL is read first. Any other holder handed to a call
+still prints as the holder (D2, Tony 2026-12-28; holderMissT's rows): a first cut that read every binding first moved
+those rows and ruleReturnT's control, and was narrowed to the label's own mark.
+
+SL-1 the string join, SL-3 cerr, SL-2 the = (the control that always read right), SL-4 a plain field as the argument,
+SL-6 and SL-7 the argument handed on to a second action. SL-5 is SL-1's line in a body marked oldRoad.
+
+The old road is not the oracle for SL-3: it prints a LONE argument as what it matched and an argument beside another
+item as the label's name (measured, not changed: no cure on the old road). The new road reads the same in every place.
+
+The rule is called twice: plain, then after slMode and slInner are compiled by the kant jitter (KJ COMPILED); the seven
+lines read the same. pop.sh also runs a copy with the compile line out and `jitter;` in its place: the bodies were
+built on the new road by the first pass and stay there, so it reads the same. With `jitter;` BEFORE the first call the
+bodies are the old C++ jit's, on the old grammar, and SL-3 and SL-6 read the name as the old road does (measured, not
+pinned, not cured).
+
+H7 (the binary of branch commit 4d6d8935, before the cure): SL-1 and SL-3 read slKind. SL-6 and SL-7 were written after it.

@@ -1178,6 +1178,8 @@ int         kind,
         shortcut = isShortcutInstruct(value);
         if shortcut     bufferSTAK += buffer;
         -% if ( value && (void*)value->groupBody->gMethod == (void*)&testOP ) value = ::testOP(value); %-
+        // printedArgument a rule's LABEL handed to a call prints as what it matched, as it does in the rule's own action: the binding is read first when it is bound to a label. Any other holder handed in still prints as the holder (D2, Tony 2026-12-28), so the test is the label's own mark, never "a holder" (SEQ 970; strLabelArgT, holderMissT)
+        -% if ( value && value->groupBody->flags.isArgument && isGROUP(value->groupBody->flags.data) && value->getGroup() && value->getGroup()->groupBody->flags.isLabel ) value = value->getGroup(); %-
         appendGroup(value,implicitFormat(value,fmtCount,fmtNumber,fmtString),buffer);
         // oneItemOnly a format covers one item only, the one after it, whether or not its letter fits that item (Tony, 2027-01-02 10:16); a shortcut is spacing, not an item, so a format waits across one
         if !shortcut && value && value.isShortcut   shortcut = 1;

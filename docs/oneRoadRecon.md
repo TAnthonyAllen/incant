@@ -864,6 +864,7 @@ Clay's GO 5. `incant/setup` now reads `oneRoad=1`. Two commits: the print format
 | WorkingOn/testClickList | 0 | 4 | the same, `playlistCounts` and `shownTracks` |
 | WorkingOn/ergoSpecimen | 4 | 4 | the same, `ergoLook` |
 | WorkingOn/printLab (Chati's) | 0 | 4 | not a refusal of a body: a print of a label argument reads the label's name (below); `mode(kind)` then sets "kind", nothing is shown, and `windowClose` refuses for want of a shown form |
+| (after THE FINISH) | | | printLab 0 and 0, the same output; runClickList and testClickList 0 on, respelled; ergoSpecimen as above, Chati's, left |
 | incant/lookup | 0 | 0 | `lookupIndex` prints `grup -- 0 [ 0 ]` off and `grup -- [ ]` on: a lookup that misses prints nothing (D3). The line was wrong before (it prints the cursor's own name) |
 | incant/pop/containerT | 0 | 4 | `tilGrup` holds `zed ~~grup`, which parses on neither road: off it says ERROR and exits 0, on it is refused by name. containerPop.sh is not on the checklist |
 | seven fixits (bodyParseFailExitsZero, codedFlagClears, elseSemicolonCrash, multiArgLosesBody, oldRoadForStarWalk, opEqFoldsMidRun, silencedCompileSucceeds) | | | each shows an old-road defect in an unmarked body; on, the body is read on the new road, which refuses the spelling by name or reads it right. Candidates to retire by mapping |
@@ -872,7 +873,7 @@ A form file run alone builds only the bodies its show reaches; a body reached by
 
 **Found on the way, cured in kant: a rule named as a call's argument.** `incant/frontier` station 1 calls `parser(frRule)` and did not build. EXPRESSIOn took a rule that carries an action for an operator (its action is its method, so it has an instruct type). One line in `incant/kantGrammar` (`ruleIsAName`); `incant/pop/ruleArgT`, 3 rows, H7 run. The frontier reads exit 0 as banked.
 
-**Found on the way, NOT cured, pinned red: a print of a label argument.** In a new-road body called from a rule's action with one of the rule's labels as its argument, `string $argument$` and `cerr argument` read the label's NAME where the old road reads what it matched; `= argument` reads the matched text on both. Nothing is refused. `incant/pop/strLabelArgT`, 2 rows born red, 2 green controls. One customer found: printLab.
+**Found on the way, cured in THE FINISH (below): a print of a label argument** read the label's name. `incant/pop/strLabelArgT`. One customer found: printLab.
 
 **TWO, the 13 rows.** Heap 1, nine, pinned as section 17's table says: oneRoadT's second line is `oneRoad = 0;` (the way back, before any body is built), its off run keeps that line and is the row that keeps the way back running, and a new run with both switch lines out is the shipped state; kgSwapT counts the 23 bodies' own lines and says every other line is one of the fixture's ko and sw bodies; sayRoadT's control marks its two bodies `oldRoad`; warmupT's no-warm-up directory carries a setup with the switch off. Heap 3: DN-2 prints nothing (D3), RE-6 fires 3 for 2, both re-pinned by sentence.
 
@@ -899,7 +900,31 @@ Row 1 reads as row 4 on both roads, never as row 3. The new road prints nothing 
 
 The first line is the one to act on and it carries the cure when the grammar has a named refusal for the spelling. The second names the body and the line of the call. A reader who has never heard of two roads cannot act on the second line: "kantGrammar", "oneRoad", "the old grammar" and "the mark oldRoad" are all ours, and "[line 98]" is where it was called, not where it is written. Where the first line is missing or is about the machinery (`kgInst -- Operator +% -- an operand that is nothing`, the rule-as-argument case before its cure), the reader has nothing. Proposed wording, not built: `REFUSED playlistCounts -- this action's body could not be read; the line above says what it met`.
 
-**Fleet, the switch on as shipped.** pop 4887 green, 61 red: the banked 59 and strLabelArgT's two born red. formsPop 929 and 1 (F-149). Ladder PASSED, printPop 0, ddPop 5 and 1, decodePop 0, frontier 0: as banked. Canary 531.
+**Fleet, the switch on as shipped.** pop 4890 green, 59 red: the banked 59 by name. formsPop 929 and 1 (F-149). Ladder PASSED, printPop 0, ddPop 5 and 1, decodePop 0, frontier 0: as banked. Canary 531.
 
 **FIVE, once bought.** Clod need not: mark a new body `newRoad`; say `kgSayRoad` for a new registry; write an old-road twin row for a new fixture; run anything twice with the switch off and on. The marks still in the tree: `newRoad` 492 under incant (464 in incant/pop over 77 files, 11 in fixits, 4 in unitTests), 14 in IncantForms/Windows, 68 in WorkingOn; `oldRoad` 219 over 47 files. Proposed sweep, NOT done: (1) take `newRoad` off every body, a directory a commit, the fleet unmoved as the certificate (a mark on a body that is new-road anyway changes nothing); (2) take out the two `kgSayRoad` lines and the action; (3) list the 219 `oldRoad` marks by reason (a reference arm a row reads; a spelling the new road refuses; the old jit's) as the work list for step 7b and step 8; (4) retire the seven fixits above by mapping.
+
+### 19b. THE FINISH (Clay's GO 5 THE FINISH of 2027-01-02 12:00; the same branch, before its buy)
+
+**ONE, the label argument, cured.** The cause in a line: the print walk follows one holder from any field, `argument` is a binding that is itself a holder, and a rule's label is a holder of what it matched, so a label handed to a call printed as its own name. The other operators read the binding first (`followArgument`); print did not.
+
+| where the label argument is printed | old road | new road before | new road now |
+|---|---|---|---|
+| alone (`cerr argument`, `print argument`, `string $argument$`) | what it matched | the name | what it matched |
+| beside another item (`cerr "x" argument`) | the name | the name | what it matched |
+| `= argument` | what it matched | what it matched | what it matched |
+| handed on to a second action and printed there | not run | not run | what it matched |
+| the body compiled by the kant jitter | | not run | what it matched |
+
+The old road is left as it reads (the freeze). With `jitter;` before a body's first call the body is the old C++ jit's, on the old grammar, and reads as the old road's column.
+
+**The cut.** First cut: read every binding before printing. It moved four rows: holderMissT's two D2 rows (`dumpField(h)` printed `hmH=5` for the ruled `hmH=hmLeaf`: a holder handed to a call is the holder itself, Tony 2026-12-28), ruleReturnT RR-0 and RR-2. Narrowed to a binding bound to a LABEL (the label's own mark): the four rows read as banked, and a holder still prints as the holder. Seat: `printWalk`, `Instruct.rtn`, `printedArgument`, one line. Not looked at: a label in a form's `{text}`; a `{name}` there is read by its path in a registry, and no call hands it an argument.
+
+printLab: exit 0, its output byte for byte the switch-off output.
+
+**TWO, the wording.** With the switch on, a body that cannot be read says `REFUSED name -- this action's body could not be read; the line above says what it met`, and where nothing was printed while it was read, `... no hint was given` (the engine's `parse failed ... failed at` lines follow either). Seat: processCode, `plainWording`. The hint is the grammar's own mark (`refusalSaid`, `bodyRefused`) or an engine refusal during the read. A body marked `newRoad` keeps its old wording. Rows: oneRoadT's three and percentT's read the first wording; a new row reads the second.
+
+**THREE.** runClickList and testClickList respelled (`for members x in y;`), three lines; both exit 0 with the output they had with the switch off. ergoSpecimen is Chati's and is left.
+
+**Fleet.** pop 4890 green, 59 red, the banked 59 by name. formsPop 929 and 1, ladder PASSED, printPop 0, ddPop 5 and 1, decodePop 0, frontier 0. Canary 531. Outside the fleet, 144 files off against on: 132 the same; the two respelled drivers now differ the other way round (their new spelling is refused with the switch off).
 
