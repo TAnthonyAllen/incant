@@ -1,3 +1,4 @@
+# RE-BANKED 2027-01-02 on branch switch-on (SEQ 970, the switch ships on; not bought): the 59 + strLabelArgT's two rows, born red and not cured (a print of a label argument reads the label's name on the new road) = 61. 4887 green: 15 new rows (oneRoadT as shipped, pointerT X2, printFormatT's eight, ruleArgT's three, strLabelArgT's two green). Thirteen rows were re-pinned by sentence and are green.
 # SEAL 635, 2026-12-21 (SEQ 928, bought: refusal-last): the same 59 by name and text; nothing re-banked. 4718 green (refuseLastT's four rows are new and green).
 # RE-BANKED 2026-12-20 at seal 628 (SEQ 921, bought: jitter-newroad-callee): 60 less oldCallsNewT's row, born red at SEQ 345 and green now that a new-road callee's statement is handed to run time = 59.
 # SEAL 625, 2026-12-19 (SEQ 912-913, bought: list-operands): the same 60 by name and text; nothing re-banked. The rows that moved in the stroke were re-pinned by sentence in pop.sh and read green.
@@ -79,3 +80,5 @@ FAIL  starT S6  a.b     holder   = stH -- moved
 FAIL  testerChainT TC-10 kant: qa[qb] + qc born red (SEQ 345): today [4], intended [0]
 FAIL  trigDO attached under DO 0 times, want exactly 1
 FAIL  walkRefT row 3 = wrHeld -- THE FLIP HAS LANDED, or the binary is
+  FAIL  strLabelArgT SL-1 string $argument$ of a label argument, new road born red (SEQ 345): today [slKind], intended [form]
+  FAIL  strLabelArgT SL-3 cerr of a label argument, new road born red (SEQ 345): today [slKind], intended [form]

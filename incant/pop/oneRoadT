@@ -1,4 +1,5 @@
 Start();
+oneRoad = 0;
 include(utilities);
 include(unitTests);
 registry(fILEs);
@@ -84,3 +85,7 @@ was read on kantGrammar, by the action's name.
 
 pop.sh runs this file as written, and once more with the `oneRoad = 1;` line taken out (the switch off: orOn's
 spelling then fails on the old grammar and no witness line is printed).
+
+SINCE 2027-01-02 (SEQ 970) THE SWITCH SHIPS ON. The file's second line, `oneRoad = 0;`, is the way back, said before any
+body is built, so the file still starts off and turns the switch on itself; the copy with the `oneRoad = 1;` line out
+runs whole with the switch off: the row that keeps the way back running.

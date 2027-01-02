@@ -101,7 +101,9 @@ define
         ptBagD +* ptInner;
         print "pointerT D  depth        =" ptBagD["ptInner"] "  want ptOther -- the holder, not the leaf":;
 
-        print "pointerT X  star binds tightest =" ,*ptBagP["ptSrc"] "  want 0 -- LAW 3, the star took ptBagP":;
+        print "pointerT X  star binds tightest =" ,*ptBagP["ptSrc"] "  want nothing -- LAW 3, the star took ptBagP":;
+        ptXe := ptBagP["ptSrc"];
+        print "pointerT X2 subscript first by hand =" ,*ptXe "  want the value -- what X would print if the subscript bound first":;
 
         ptBagT +* nosuchFieldAtAll;
         print "pointerT F1 undeclared   =" ptBagT.listLengtH "  want 1 -- NOT a refusal, see the note":;
@@ -196,6 +198,11 @@ The star never reached the subscript's result. It bound to `ptBagP` -- law 3,
 `(*a)[0]` -- so the refusal is about the BAG, not about a read that had already
 happened. pop.sh now asserts that error BY ITS TEXT (H4), because a row pinned
 only at 0 would go green the day the star started binding the other way.
+
+⚠ ROW X ON THE NEW ROAD (2027-01-02, SEQ 970, the switch ships on; this body has no mark). The star still binds to
+the bag: row X prints NOTHING (a star on a field that holds no group yields null, Tony's star ruling), where the old
+road printed 0 and the ERROR line above. The new road says no line there, so the witness row in pop.sh stays red as
+banked. Row X2 is the discriminator by value: the subscript first, by hand, then the star, prints the value; X does not.
 
 ⚠⚠ LAW 4's SPELLING IS `<-` AND NOT `=`, MEASURED IN minionWork/probeFollowLaws
 AND PINNED AS ROWS L2/L3:

@@ -231,3 +231,7 @@ current field lacks refuses by name, the part and the field, as `booking.part = 
 it is what Tok's `use` was for. Rows: `incant/pop/currentFieldT`.
 
 **22. The left side runs first.** When both sides of an operator are computed, the left runs first, as the line reads: with `next` a counter, `next() - next()` is -1. An assignment (`=`, `:=`, `+=` and that family) works out its right side first, then finds its target and stores: `bag[++i] = i * 100;` stores 0 when i starts at 0. The same on both grammars, before and after `jitter;` (Tony, 2027-01-01). Rows: `incant/pop/twoSidesT` TS-41 to 50.
+
+**23. A print format covers the one item after it.** `print #5d count total;` pads count and leaves total as it would print anyway; `print "n" #5d count;` puts the format beside the item it is for. A format whose letter does not fit the item after it is spent on that item all the same. A shortcut between a format and its item is spacing, not an item. No closing `#s` is needed to stop a padding. (Tony, 2027-01-02.) Rows: `incant/pop/printFormatT` PF-9 to PF-12.
+
+**24. A rule is a name when it is handed to a call.** `parser(myRule);`, `copyOf(myRule);` and `myAction(myRule);` hand the rule itself, whether or not it carries an action. Rows: `incant/pop/ruleArgT`.

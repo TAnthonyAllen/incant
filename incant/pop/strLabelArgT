@@ -1,0 +1,38 @@
+Start();
+include(utilities);
+registry(StrLabelArgT);
+search StrLabelArgT Utilities;
+define
+    slHow = "plain";
+    slSeen = "plain";
+    slWord = "form";
+    slMode code={
+        slHow = string $argument$;
+        slSeen = argument;
+        cerr "SL-1 string of a label argument:" slHow:;
+        cerr "SL-2 = of the same argument:" slSeen:;
+        cerr "SL-3 the argument printed:" argument:;
+        };
+    slDirect code={
+        slHow = string $argument$;
+        cerr "SL-4 string of a plain field argument:" slHow:;
+        };
+    slOld oldRoad code={
+        slHow = string $argument$;
+        cerr "SL-5 the old road, string of a label argument:" slHow:;
+        };
+    slSet isRule "mode"- "="- slKind=[a-zA-Z]+ code={ slMode(slKind); slOld(slKind); return *actionLabel; };
+    ;
+slSet("mode=form");
+slDirect(slWord);
+cerr "STRLABELARGT SENTINEL":;
+stop();
+
+strLabelArgT -- BORN RED (SEQ 970, 2027-01-02; found shipping the switch on, in IncantForms/WorkingOn/printLab, Chati's).
+In a new-road body called from a rule's action with one of the rule's labels as its argument, a PRINT of the argument
+reads the label's NAME (slKind) where the old road reads what the label matched (form): through the string join (SL-1)
+and through cerr (SL-3). Nothing is refused. `= argument` reads the matched text (SL-2), and a plain field as the argument
+prints its value (SL-4), so only the print of a label argument is off. SL-5 is SL-1's line in a body marked oldRoad: the
+reference.
+
+Cause not looked into. No cure in this stroke (Clod reports; the rows keep it in sight).

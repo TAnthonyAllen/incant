@@ -517,6 +517,8 @@ define
             curOp = 0;
             if *cur.instructTypE != 0;  curOp = 1;
             if *cur.taG == "Operators"; curOp = 0;
+            // ruleIsAName a rule that carries an action has an instruct type too (its action is its method), so a rule named as an operand, f(aRule), was taken as an operator and the body refused on kgInst; a rule is a name here (found shipping the switch on, SEQ 970: incant/frontier's parser(frRule))
+            if *cur.isRulE != 0;    curOp = 0;
             if curOp == 1;
                 // prefixRun a run of prefixes is counted; the operand wraps them innermost first (SEQ 571 R0)
                 if prevOp == 1;

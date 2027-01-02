@@ -36,7 +36,7 @@ define
         dnRes := dnBag.dnKid;
         cerr "DN-1 member   dnBag.dnKid       taG   = " ,*dnRes.taG " (want dnKid)":;
         dnRes := dnBag.zzNoSuchMember;
-        cerr "DN-2 miss     dnBag.zzNoSuchMember    = " ,*dnRes.taG " (want 0 -- a miss mints nothing)":;
+        cerr "DN-2 miss     dnBag.zzNoSuchMember    = " ,*dnRes.taG " (want nothing -- a miss mints nothing; D3, Tony 2026-12-28: a lookup that finds nothing prints nothing. The old road printed 0)":;
         cerr "DN-3 accessor dnBag.noPrinT  BEFORE   = " dnBag.noPrinT " (want 0)":;
         dnBag :. noPrinT;
         cerr "DN-4 accessor dnBag.noPrinT  AFTER    = " dnBag.noPrinT " (want 1 -- DN-3's non-zero sibling; a dead accessor reads 0 both times)":;

@@ -851,3 +851,55 @@ readings. pop 4870 to 4872 green, the same 59 red; every other instrument as ban
 **Seen beside it, not changed.** With the switch on, in scratch, eight of the 649 files end with a different exit than
 with it off (fixits codedFlagClears, elseSemicolonCrash, multiArgLosesBody, opEqFoldsMidRun; frontier; containerT;
 printLab; runClickList: 0 or 139 off, 4 on). Not this stroke's; GO 5's first item reads them.
+
+## 19. The switch ships on (2027-01-02, branch `switch-on`, SEQ 970, assigned by Clod)
+
+Clay's GO 5. `incant/setup` now reads `oneRoad=1`. Two commits: the print format (item THREE), then the switch.
+
+**ONE, read only: every incantation outside the fleet, switch off against on, the finished binary.** 144 files (IncantForms Windows, Controls, IBkant, Tests, WorkingOn with belleBook, wikiBand and inspectorLab; incant/fixits; frontier, containerT, lookup, decoder, designDocs), each run alone, stdout, stderr and exit compared. **131 the same.** Among them: tester, scratch, chati, runBigify, runList, runPlaylist, runSortedList, every belleBook and inspectorLab file, every Windows form, tutorial, stash, IBkant. None of Tony's or Chati's files was changed.
+
+| file | off | on | cause |
+|---|---|---|---|
+| WorkingOn/runClickList | 0 | 4 | `playlistCounts` spells the for filter the old way (`for x in y; members`); refused by name, with the new spelling in the line |
+| WorkingOn/testClickList | 0 | 4 | the same, `playlistCounts` and `shownTracks` |
+| WorkingOn/ergoSpecimen | 4 | 4 | the same, `ergoLook` |
+| WorkingOn/printLab (Chati's) | 0 | 4 | not a refusal of a body: a print of a label argument reads the label's name (below); `mode(kind)` then sets "kind", nothing is shown, and `windowClose` refuses for want of a shown form |
+| incant/lookup | 0 | 0 | `lookupIndex` prints `grup -- 0 [ 0 ]` off and `grup -- [ ]` on: a lookup that misses prints nothing (D3). The line was wrong before (it prints the cursor's own name) |
+| incant/pop/containerT | 0 | 4 | `tilGrup` holds `zed ~~grup`, which parses on neither road: off it says ERROR and exits 0, on it is refused by name. containerPop.sh is not on the checklist |
+| seven fixits (bodyParseFailExitsZero, codedFlagClears, elseSemicolonCrash, multiArgLosesBody, oldRoadForStarWalk, opEqFoldsMidRun, silencedCompileSucceeds) | | | each shows an old-road defect in an unmarked body; on, the body is read on the new road, which refuses the spelling by name or reads it right. Candidates to retire by mapping |
+
+A form file run alone builds only the bodies its show reaches; a body reached by a click is built at the click. Not forced here.
+
+**Found on the way, cured in kant: a rule named as a call's argument.** `incant/frontier` station 1 calls `parser(frRule)` and did not build. EXPRESSIOn took a rule that carries an action for an operator (its action is its method, so it has an instruct type). One line in `incant/kantGrammar` (`ruleIsAName`); `incant/pop/ruleArgT`, 3 rows, H7 run. The frontier reads exit 0 as banked.
+
+**Found on the way, NOT cured, pinned red: a print of a label argument.** In a new-road body called from a rule's action with one of the rule's labels as its argument, `string $argument$` and `cerr argument` read the label's NAME where the old road reads what it matched; `= argument` reads the matched text on both. Nothing is refused. `incant/pop/strLabelArgT`, 2 rows born red, 2 green controls. One customer found: printLab.
+
+**TWO, the 13 rows.** Heap 1, nine, pinned as section 17's table says: oneRoadT's second line is `oneRoad = 0;` (the way back, before any body is built), its off run keeps that line and is the row that keeps the way back running, and a new run with both switch lines out is the shipped state; kgSwapT counts the 23 bodies' own lines and says every other line is one of the fixture's ko and sw bodies; sayRoadT's control marks its two bodies `oldRoad`; warmupT's no-warm-up directory carries a setup with the switch off. Heap 3: DN-2 prints nothing (D3), RE-6 fires 3 for 2, both re-pinned by sentence.
+
+**pointerT X: the star still binds before the subscript.** Measured with a subscript-first-by-hand control in one body, both roads:
+
+| spelling | old road | new road |
+|---|---|---|
+| `*bag["k"]`, the bag a plain field | 0, and the ERROR line | nothing |
+| `bag["k"]` | the value | the value |
+| `e := bag["k"]; *e` (subscript first, by hand) | the value | the value |
+| `*bag` alone | 0 | nothing |
+
+Row 1 reads as row 4 on both roads, never as row 3. The new road prints nothing and says no line (a star on a field that holds no group yields null, Tony's star ruling); the old road printed 0 and `ERROR unary * on ptBagP`. X is pinned at nothing with X2, the by-hand row, as its discriminator by value. The witness row was red in the bank already and stays.
+
+**THREE.** (a) A print format covers one item only, the one after it (Tony, 2027-01-02 10:16). The seat is `printWalk` (`Instruct.rtn`, `oneItemOnly`): the three slots are cleared after each item; a shortcut is spacing, not an item. Count first, 733 files with a probe armed (not kept): ONE print relied on a format lasting past one item, kgOnceT's `cerr "KO-BODY [" 7 #5d "]" koV`, respelled with the format before its item. The closing `#s` is out of unitTests' formatTest and reference's two lines. printFormatT PF-9 to PF-12, with the old reading as the "today" column (H7, seal 695's binary). (b) `w = 50%;` in an action keeps the new road's wording, "% takes two, it was given one" (Tony, 10:20); percentT's row re-pinned by sentence.
+
+**FOUR. Cost, five runs each, the same binary, seconds.** A start 0.13 off, 0.13 on. A show of IBkant to the test PDF 0.30 off, 0.29 to 0.30 on. chati 0.84 both. tester 0.73 both.
+
+**What a user reads when a body does not build.** Two lines, then the engine's:
+
+    REFUSED FOr a trailing attributes / members -- on the new road the filter goes before the cursor: for members x in y; or for attributes x in y;
+    REFUSED playlistCounts -- does not build on kantGrammar, and oneRoad is on; it is not read on the old grammar (the mark oldRoad keeps a body there) [line 98]
+    ERROR processCode: playlistCounts parse failed
+
+The first line is the one to act on and it carries the cure when the grammar has a named refusal for the spelling. The second names the body and the line of the call. A reader who has never heard of two roads cannot act on the second line: "kantGrammar", "oneRoad", "the old grammar" and "the mark oldRoad" are all ours, and "[line 98]" is where it was called, not where it is written. Where the first line is missing or is about the machinery (`kgInst -- Operator +% -- an operand that is nothing`, the rule-as-argument case before its cure), the reader has nothing. Proposed wording, not built: `REFUSED playlistCounts -- this action's body could not be read; the line above says what it met`.
+
+**Fleet, the switch on as shipped.** pop 4887 green, 61 red: the banked 59 and strLabelArgT's two born red. formsPop 929 and 1 (F-149). Ladder PASSED, printPop 0, ddPop 5 and 1, decodePop 0, frontier 0: as banked. Canary 531.
+
+**FIVE, once bought.** Clod need not: mark a new body `newRoad`; say `kgSayRoad` for a new registry; write an old-road twin row for a new fixture; run anything twice with the switch off and on. The marks still in the tree: `newRoad` 492 under incant (464 in incant/pop over 77 files, 11 in fixits, 4 in unitTests), 14 in IncantForms/Windows, 68 in WorkingOn; `oldRoad` 219 over 47 files. Proposed sweep, NOT done: (1) take `newRoad` off every body, a directory a commit, the fleet unmoved as the certificate (a mark on a body that is new-road anyway changes nothing); (2) take out the two `kgSayRoad` lines and the action; (3) list the 219 `oldRoad` marks by reason (a reference arm a row reads; a spelling the new road refuses; the old jit's) as the work list for step 7b and step 8; (4) retire the seven fixits above by mapping.
+

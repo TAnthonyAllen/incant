@@ -1,0 +1,34 @@
+Start();
+include(unitTests);
+include(utilities);
+search reset stack Grokking UnitTests Utilities list;
+register(RuleArgT);
+define
+    raPlain = 3;
+    raRule isRule raE=ANYstring+ SemI?- code={ return *actionLabel; };
+    raBare isRule raB=ANYstring+ SemI?-;
+    raAct code={ cerr "RA act got" argument.taG:; };
+    ra1 code={ raAct(raPlain); cerr "RA-1 ran":; };
+    ra2 code={ raAct(raRule); cerr "RA-2 ran":; };
+    ra3 code={ raAct(raBare); cerr "RA-3 ran":; };
+    ra4 code={ copyOf(raRule); cerr "RA-4 ran":; };
+    ;
+ra1(); ra2(); ra3(); ra4();
+cerr "RULEARGT SENTINEL":;
+stop();
+
+ruleArgT -- a rule named as a call's argument builds on the new road (SEQ 970, 2027-01-02; found shipping the switch on:
+incant/frontier's station 1 calls parser(frRule) and its body did not build).
+
+The cause. EXPRESSIOn (incant/kantGrammar) tells an operator from an operand by the token's instruct type. A rule that
+carries an action has one too, its action being its method, so raRule in raAct(raRule) was taken as an operator with no
+operand: the body refused on `kgInst -- Operator +% -- an operand that is nothing`, then by its own name. The cure is one
+line of kant in EXPRESSIOn (ruleIsAName): a rule is a name there. The registry Operators was the same case (registryIsAName).
+
+The bodies carry no mark: since this stroke an unmarked body is read on kantGrammar. RA-1 is the control, a plain field.
+RA-2 a rule with an action, handed to an action. RA-3 a rule with no action (it built before the cure too: the sibling).
+RA-4 a rule with an action handed to a command.
+
+RA-4 calls copyOf for effect and drops the copy (a copy of a rule is a specimen; nothing here reads it).
+
+H7 (run, the ruleIsAName line out of kantGrammar): RA-2 and RA-4 do not run; each refuses on kgInst and by name, exit 4.

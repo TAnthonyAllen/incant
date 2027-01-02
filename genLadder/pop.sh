@@ -1139,11 +1139,16 @@ _ofeq "kgSwapT KS-2 the swapped run: exit / sentinel / bodies seen, built" "$(_k
 _ofeq "kgSwapT KS-3 the 23 swaps: built on kantGrammar with nothing refused / swaps tried" "$(grep -c '^SW pass two built .* 1 bodyRefused 0' "$T/ksB.e") $(grep -c '^SW pass two built' "$T/ksB.e")" "23 23"
 _ksn=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
     [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/ksB.e")" -gt 0 ] && _ksn=$((_ksn+1)); done
-_ofeq "kgSwapT KS-4 NONE PASSES WITHOUT HAVING RUN, by the new-road call witness: the plain run's lines / of the 23 swapped bodies, by name, those that ran (OPERATOr's as If)" "$(grep -c '^NEWROADCALL' "$T/ksA.e") $_ksn" "0 23"
+#  RE-PINNED BY SENTENCE 2027-01-02 (SEQ 970, the switch ships on; oneRoadRecon.md section 17): the plain run's count is of lines naming one of the 23, as
+#  the swapped run's is. With oneRoad on the fixture's own plain bodies (koTry, koRule, koAction, koAll, swShow...) are new-road bodies and say 213 lines;
+#  the row never asked about them. The field after it says that every line there is one of theirs.
+_ksn0=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
+    [ "$(grep -c "^NEWROADCALL $_kb\$" "$T/ksA.e")" -gt 0 ] && _ksn0=$((_ksn0+1)); done
+_ofeq "kgSwapT KS-4 NONE PASSES WITHOUT HAVING RUN, by the new-road call witness: the plain run, of the 23 by name those that ran / its lines that are not the fixture's own ko and sw bodies / of the 23 swapped bodies, by name, those that ran (OPERATOr's as If)" "$_ksn0 $(grep '^NEWROADCALL' "$T/ksA.e" | grep -cvE '^NEWROADCALL (ko|sw)[A-Z]') $_ksn" "0 0 23"
 _ofeq "kgSwapT KS-5 THE SAME CHAINS: the two prints, whole, are the same bytes / stdout too / and not empty (over 30,000 chain lines)" "$(cmp -s "$T/ksA.c" "$T/ksB.c" && echo same) $(cmp -s "$T/ksA.o" "$T/ksB.o" && echo same) $([ "$(grep -c '^CHAIN ' "$T/ksA.c")" -gt 30000 ] && echo over30000)" "same same over30000"
 _ksOwn () { _kso=0; for _kb in XPRESs LOOPRESTRICt FORWORd PRINt CERr COUt SHORTCUt STRINGXp SEARCh DEBUg SCOPEXp SCOPEVALUe BLOCk STARt TOPSTATEMENt INVOKEr If kgBindAll kgBindAction kgBindOne makePrint makeInstruct EXPRESSIOn; do
     [ "$(grep -c "^NEWROADCALL $_kb\$" "$1")" -gt 0 ] && _kso=$((_kso+1)); done; echo $_kso; }
-_ofeq "kgSwapT OFF, THE WAY BACK: kgPassTwo = 0; before utilities loads -- the line is in the file / exit, sentinel, seen, built / kantPassTwo not loaded: of the 23 bodies, those that ran from a new-road chain / new-road call lines at all" "$(sed -n 2p "$T/ksA.k") / $(_ksRun $_ksax "$T/ksA.e") / $(_ksOwn "$T/ksA.e") / $(grep -c '^NEWROADCALL' "$T/ksA.e")" "kgPassTwo = 0; / 4 1 82 82 / 0 / 0"
+_ofeq "kgSwapT OFF, THE WAY BACK: kgPassTwo = 0; before utilities loads -- the line is in the file / exit, sentinel, seen, built / kantPassTwo not loaded: of the 23 bodies, those that ran from a new-road chain / new-road call lines that are not the fixture's own ko and sw bodies (re-pinned with KS-4, SEQ 970)" "$(sed -n 2p "$T/ksA.k") / $(_ksRun $_ksax "$T/ksA.e") / $(_ksOwn "$T/ksA.e") / $(grep '^NEWROADCALL' "$T/ksA.e" | grep -cvE '^NEWROADCALL (ko|sw)[A-Z]')" "kgPassTwo = 0; / 4 1 82 82 / 0 / 0"
 _ofeq "kgSwapT DEFAULT, THE FLIP (the sibling: the same file with no switch line): pROPERTIEs ships kgPassTwo=1 / exit, sentinel, seen, built / of the 23 bodies, by name, those that ran from a new-road chain / lines naming the switch in the file" "$(grep -c '^    kgPassTwo=1;' incant/setup) / $(_ksRun $_ksdx "$T/ksD.e") / $(_ksOwn "$T/ksD.e") / $(grep -c 'kgPassTwo' "$T/ksBase.k")" "1 / 4 1 82 82 / 23 / 0"
 _ofeq "kgSwapT KS-6 every return landed: lines saying a rule 'ran off its end' in the swapped run" "$(grep -c 'ran off its end' "$T/ksB.e")" "0"
 _ksFire () { awk '/^FIRE BEGIN/,/^FIRE END/' "$1" > "$T/ksF.t"; echo "$(grep -c '^REFUSED FOr a trailing attributes' "$T/ksF.t") $(grep -c '^REFUSED FOr bogus' "$T/ksF.t") $(grep -c '^FIRE top level 5' "$T/ksF.t") $(grep -c '^FIRE swFq after FILe 5' "$T/ksF.t") $(grep '^FIRE bound block of rule SWTWIn' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n') $(grep '^FIRE bound block of swDummy' "$T/ksF.t" | sed 's/.*isGrouP //' | tr -d ' \n')"; }
@@ -2494,6 +2499,28 @@ sed '/^jitter;$/d' "$_ppF" > "$T/pp.p"
 _ppv () { echo "$(grep '^PP-' "$T/$1.o" | sed 's/.*= *//' | tr -s ' \n' ' ')x$(cat "$T/$1.x") s$(grep -c '^PLUSPROVEN SENTINEL' "$T/$1.e") r$(grep -c '^REFUSED song -- Operator ++' "$T/$1.e")$(grep -c '^REFUSED back -- Operator --' "$T/$1.e")"; }
 _ofeq "plusProvenT plain (the control): PP-0 1 2 3 4 6 7 8, exit, sentinel, the two refusals" "$(_ppv ppp)" "0 6 1 2 1 3 11 31 x4 s1 r11"
 _ofeq "plusProvenT under jitter; = plain: a ++ compiled before its cursor exists decides at run time" "$(_ppv pp)" "0 6 1 2 1 3 11 31 x4 s1 r11"
+#  ---- ruleArgT: A RULE NAMED AS A CALL'S ARGUMENT BUILDS ON THE NEW ROAD (SEQ 970, 2027-01-02; found shipping the switch on: incant/frontier's parser(frRule)).
+#  EXPRESSIOn took a rule that carries an action for an operator (its action is its method, so it has an instruct type) and the body refused on kgInst. The cure
+#  is one line of kant in EXPRESSIOn (ruleIsAName). H7 (run, that line out): RA-2 and RA-4 do not run, 2 kgInst refusals, the two bodies refused by name, exit 4.
+_raF=$(ip ruleArgT)
+if [ -f "$_raF" ]; then
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$_raF" > "$T/ra.o" 2> "$T/ra.e"; _rax=$?
+_ofeq "ruleArgT exit / sentinel / refusals" "$_rax $(grep -c '^RULEARGT SENTINEL' "$T/ra.e") $(grep -c '^REFUSED' "$T/ra.e")" "0 1 0"
+_ofeq "ruleArgT the four bodies ran: a plain field (control), a rule with an action, a rule with none (sibling), a rule handed to a command" "$(grep '^RA-[0-9] ran' "$T/ra.e" | awk '{printf "%s ", $1}')" "RA-1 RA-2 RA-3 RA-4 "
+_ofeq "ruleArgT the callee was handed the rule itself, by its tag" "$(sed -n 's/^RA act got \([A-Za-z]*\) *$/\1/p' "$T/ra.e" | tr '\n' ' ')" "raPlain raRule raBare "
+else echo "  FAIL  ruleArgT MISSING"; fail=1; fi
+#  ---- strLabelArgT: BORN RED (SEQ 970, 2027-01-02; found shipping the switch on, in WorkingOn/printLab). In a new-road body called from a rule's action with one of
+#  the rule's labels as its argument, a print of the argument (the string join, cerr) reads the label's NAME where the old road reads what it matched. Not refused,
+#  not cured here. SL-2 (= argument), SL-4 (a plain field) and SL-5 (the same line marked oldRoad) are the controls and read the matched text.
+_slF=$(ip strLabelArgT)
+if [ -f "$_slF" ]; then
+INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$_slF" > "$T/sla.o" 2> "$T/sla.e"; _slx=$?
+_slv () { grep "^$1 " "$T/sla.e" | sed 's/^.*: *//; s/ *$//'; }
+_ofeq "strLabelArgT exit / sentinel / refusals" "$_slx $(grep -c '^STRLABELARGT SENTINEL' "$T/sla.e") $(grep -c '^REFUSED' "$T/sla.e")" "0 1 0"
+_ofeq "strLabelArgT the controls read what the label matched: = of the argument, a plain field's string, the old road's string" "$(_slv SL-2) $(_slv SL-4) $(_slv SL-5)" "form form form"
+fdRow "strLabelArgT SL-1 string \$argument\$ of a label argument, new road" "$(_slv SL-1)" "slKind" "form"
+fdRow "strLabelArgT SL-3 cerr of a label argument, new road" "$(_slv SL-3)" "slKind" "form"
+else echo "  FAIL  strLabelArgT MISSING"; fail=1; fi
 #  ---- sayRoadT: ONE LINE SAYS newRoad FOR A REGISTRY (GO 4, Tony's ruling (a), 2026-12-22). kgSayRoad(registry) marks every action the registry
 #  holds at that moment that carries code and is not built; utilities says it once for itself and kantGrammar once for pROPERTIEs, in place of
 #  the thirty-three marks and the eight lines. The fixture tells the roads apart by the for filter's spelling, which each grammar reads only
@@ -2504,9 +2531,11 @@ _ofeq "plusProvenT under jitter; = plain: a ++ compiled before its cursor exists
 _srv () { echo "$(sed -n 's/^SR-[0-9] .*: \([0-9]*\) *$/\1/p' "$1" | tr '\n' ' ' | xargs) x$2 s$(grep -c 'SAYROAD SENTINEL' "$1" | tr -d ' ') r$(grep -c 'REFUSED srBad -- is marked newRoad, and its body does not build on kantGrammar' "$1" | tr -d ' ')"; }
 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$(ip sayRoadT)" > "$T/sr.e" 2>&1; _srx=$?
 _ofeq "sayRoadT the say: SR-0 to SR-5, exit, sentinel, srBad refused by name" "$(_srv "$T/sr.e" $_srx)" "300 3 0 300 3000 3 x4 s1 r1"
-grep -v '^kgSayRoad(SayRoad);$' "$(ip sayRoadT)" > "$T/sr.ctl"
+#  RE-PINNED BY SENTENCE 2027-01-02 (SEQ 970; section 17's table): the control's two unmarked bodies carry oldRoad. With the switch shipped on an unmarked body
+#  is a new-road body whether or not the say line is there, so the control said nothing about the say; marked, it asks what it asked: without the say, the old road.
+grep -v '^kgSayRoad(SayRoad);$' "$(ip sayRoadT)" | sed -E 's/^    (srGood|srBad) code=/    \1 oldRoad code=/' > "$T/sr.ctl"
 INCANT_NOVIEW=1 perl -e 'alarm 30; exec @ARGV' "$B" "$T/sr.ctl" > "$T/sr.ctl.o" 2>&1; _srx=$?
-_ofeq "sayRoadT CONTROL, the say line out: the new spelling does not parse and the old one runs" "$(_srv "$T/sr.ctl.o" $_srx)" "300 0 30 300 3000 3 x0 s1 r0"
+_ofeq "sayRoadT CONTROL, the say line out and the two said bodies marked oldRoad (marks added / say lines left): the new spelling does not parse and the old one runs" "$(grep -c -E '^    (srGood|srBad) oldRoad code=' "$T/sr.ctl") $(grep -c '^kgSayRoad(' "$T/sr.ctl") / $(_srv "$T/sr.ctl.o" $_srx)" "2 0 / 300 0 30 300 3000 3 x0 s1 r0"
 else echo "  FAIL  plusProvenT MISSING"; fail=1; fi
 #  kindNumberT / kindZeroT / kindArmNetT -- SEQ 524 R1 (2026-11-04): a NUMBER into a kindless local, on the old road's compiled code.
 _knv () { sed -n 's/^'"$1"'  *\([^ ]*\)  *kind  *\([0-9]*\) *$/\1 \2/p' "$2"; }
@@ -3668,7 +3697,8 @@ for _arm in "pointerT P0 both added   = 1 1" \
             "pointerT L2 name-then-star = CHANGED" \
             "pointerT L3 assign-then-star = CHANGED" \
             "pointerT D  depth        = ptOther" \
-            "pointerT X  star binds tightest = 0" \
+            "pointerT X  star binds tightest = want nothing" \
+            "pointerT X2 subscript first by hand = CHANGED" \
             "pointerT L5c flag road   = ptFlagRead" \
             "pointerT F2 null operand = 0"; do
     if grep -qF "$_arm" "$T/ptr"; then
@@ -3677,6 +3707,10 @@ for _arm in "pointerT P0 both added   = 1 1" \
         echo "  FAIL  $_arm -- moved"; fail=1
     fi
 done
+#  ⚑ ROW X RE-PINNED BY SENTENCE 2027-01-02 (SEQ 970, the switch ships on; heap 3 of oneRoadRecon.md section 17). pointerT's body has no mark, so it is a
+#  new-road body now. The star still binds before the subscript (measured: X reads as the star on the bag alone reads, not as the subscript-first-by-hand
+#  reads); the new road prints NOTHING there where the old road printed 0 and an ERROR line. X is pinned at nothing and X2, new, is its discriminator by
+#  value: the day `*a[k]` binds as `*(a[k])`, X prints what X2 prints and goes red. The witness row below was red in the bank already and stays so.
 #  ⚠ THE STAR'S REFUSAL ASSERTED BY ITS TEXT, NOT BY ROW X's ZERO (H4). Row X
 #  reads 0 whenever the star refuses ANYTHING; this names WHAT it refused, and it
 #  is the only thing in the fleet that would go red if `*a[0]` ever started
@@ -7071,14 +7105,14 @@ run2 dotNameT "$T/dn.o" "$T/dn.e"; check "dotNameT runs" 0 $?
 sentinel "dotNameT sentinel (no truncation)" "$T/dn.o" "DOTNAME SENTINEL"
 if grep -q "DN-0 control  dnBag.listLengtH        =  2 " "$T/dn.e" \
    && grep -q "DN-1 member   dnBag.dnKid       taG   =  dnKid " "$T/dn.e" \
-   && grep -q "DN-2 miss     dnBag.zzNoSuchMember    =  0 " "$T/dn.e" \
+   && grep -q "DN-2 miss     dnBag.zzNoSuchMember    =  (want nothing" "$T/dn.e" \
    && grep -q "DN-3 accessor dnBag.noPrinT  BEFORE   =  0 " "$T/dn.e" \
    && grep -q "DN-4 accessor dnBag.noPrinT  AFTER    =  1 " "$T/dn.e"; then
     echo "  ok    dot right-operand is a NAME: member resolves, miss stays empty, accessor road live -- PINNED BY VALUE"; green=$((green+1))
 else
     echo "  FAIL  the dot's right-operand rows moved:"
     grep "^DN-" "$T/dn.e" | sed 's/^/          actual:   /'
-    echo "          expected: DN-0 2, DN-1 dnKid, DN-2 0, DN-3 0, DN-4 1."
+    echo "          expected: DN-0 2, DN-1 dnKid, DN-2 nothing (D3; re-pinned by sentence 2027-01-02, SEQ 970: 0 on the old road), DN-3 0, DN-4 1."
     echo "          DN-1 falling back to 0 means the operand is being EVALUATED again."
     echo "          DN-4 falling to 0 means the accessor exemption was lost -- a re-minted"
     echo "          groupFields entry loses its registry and the whole accessor family goes dark."; fail=1
@@ -10866,6 +10900,10 @@ _ofeq "currentFieldT runs: exit (4, it refuses on purpose) / sentinel" "$_cfX $(
 _ofeq "currentFieldT interpreted: three dot writes after @ / a while with an @ inside gives it back / a call with an @ inside gives it back / no @, the argument is current" "$(_cfB 'CF NEW' 'CF COMPILED')" "three 1 1 1 0|while 1 0 1 5|call 1 0 1 0|arg 1 1 1 0|"
 _ofeq "currentFieldT compiled by the kant jitter reads the same four lines / bodies compiled" "$([ -n "$(_cfB 'CF COMPILED' 'CF REFUSED')" ] && [ "$(_cfB 'CF COMPILED' 'CF REFUSED')" = "$(_cfB 'CF NEW' 'CF COMPILED')" ] && echo same || echo differs) $(grep -c '^=== compileIR: kw_cf[A-Za-z]* COMPILED' "$T/cf.e")" "same 7"
 _ofeq "currentFieldT THE REFUSAL: .part on a field with no such part names the part and the field, after @, named, and on the argument; compiled the same (lines interpreted / compiled / lines that still say the left of = is nothing)" "$(sed -n '/^CF REFUSED *$/,/^=== compileIR/p' "$T/cf.e" | grep -c '^REFUSED cfNoSuch -- cfBooking has no part named cfNoSuch, so there is nothing for = to write') $(sed -n '/^CF REFUSED COMPILED/,/^CF END/p' "$T/cf.e" | grep -c '^REFUSED cfNoSuch -- cfBooking has no part named cfNoSuch, so there is nothing for = to write') $(grep -c 'is nothing, not a field' "$T/cf.e")" "3 2 0"
+#  ⚑ SHIPPED ON 2027-01-02 (SEQ 970, Clay's GO 5; re-pinned by sentence as oneRoadRecon.md section 17's table says). setup now reads oneRoad=1, so the fixture's second
+#  line is `oneRoad = 0;` (the way back, said before any body is built): the first run still starts off and turns the switch on itself, the second (its
+#  `oneRoad = 1;` line out) runs whole with the switch OFF and is the row that keeps the way back running, and a new third run has BOTH switch lines out:
+#  the file as a user writes one, the switch on as shipped. oneRoadStartT lost its own switch line too and reads the shipped value. The text below is dated.
 #  oneRoadT THE SWITCH AND THE WAY BACK (the road to one road, step 5, stroke 1; Clay's GO 1 of 2026-12-27). pROPERTIEs' oneRoad, 0 as shipped: on, a body with
 #  no mark is read on kantGrammar once kantGrammar is loaded and refuses by name if it does not build; a body marked oldRoad, and a body the old C++ jit takes
 #  (testing(), a callee it inlines, a first call after jitter;), stay on the old grammar. The road is read by spelling (a trailing members builds on the old
@@ -10876,17 +10914,23 @@ _orW () { for _a in "$@"; do printf '%s ' "$(grep -c "^NEWROADCALL $_a\$" "$_orE
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip oneRoadT)" > "$T/or.o" 2> "$T/or.e"; _orX=$?
 grep -v '^oneRoad = 1;$' "$(ip oneRoadT)" > "$T/orOff.k"
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$T/orOff.k" > "$T/orOff.o" 2> "$T/orOff.e"; _orOX=$?
+mkdir -p "$T/orShip"; grep -v -e '^oneRoad = 1;$' -e '^oneRoad = 0;$' "$(ip oneRoadT)" > "$T/orShip/orShip.k"
+INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$T/orShip/orShip.k" > "$T/orShip/o" 2> "$T/orShip/e"; _orHX=$?
 INCANT_NEWROAD_CALLS=1 perl -e 'alarm 60; exec @ARGV' "$B" "$(ip oneRoadStartT)" > "$T/orS.o" 2> "$T/orS.e"; _orSX=$?
 _orE="$T/or.e"
-_ofeq "oneRoadT runs, the switch on: exit (4, one body refuses on purpose) / sentinel; the switch line taken out: lines removed / exit / sentinel" "$_orX $(grep -c '^ONEROADT SENTINEL' "$T/or.e") / $(( $(wc -l < "$(ip oneRoadT)") - $(wc -l < "$T/orOff.k") )) $_orOX $(grep -c '^ONEROADT SENTINEL' "$T/orOff.e")" "4 1 / 1 0 1"
+_ofeq "oneRoadT runs, off by its second line then on by its own line: exit (4, one body refuses on purpose) / sentinel; the on line taken out: lines removed / exit / sentinel" "$_orX $(grep -c '^ONEROADT SENTINEL' "$T/or.e") / $(( $(wc -l < "$(ip oneRoadT)") - $(wc -l < "$T/orOff.k") )) $_orOX $(grep -c '^ONEROADT SENTINEL' "$T/orOff.e")" "4 1 / 1 0 1"
 _ofeq "oneRoadT ON: an unmarked body first called with the switch on is read on kantGrammar (its line, three members counted by the new road's spelling / witness lines by its name)" "$(grep '^OR on' "$T/or.e" | sed 's/ *$//') / $(_orW orOn)" "OR on 3 / 1"
 _ofeq "oneRoadT A BUILT BODY STAYS: the body built before the switch went on runs again after, on the old grammar (its two lines / witness lines)" "$(grep -c '^OR off 3' "$T/or.e") / $(_orW orOff)" "2 / 0"
 _ofeq "oneRoadT THE MARK: a body marked oldRoad is read on the old grammar with the switch on (its line, the old spelling counts three / witness lines / refusals naming it)" "$(grep '^OR marked' "$T/or.e" | sed 's/ *$//') / $(_orW orMarked) / $(grep -c '^REFUSED orMarked' "$T/or.e")" "OR marked 3 / 0 / 0"
 _ofeq "oneRoadT REFUSES BY NAME, NO FALLBACK: an unmarked body that does not build on kantGrammar (the refusal naming it / the body ran / witness lines)" "$(grep -c '^REFUSED orRefuse -- does not build on kantGrammar, and oneRoad is on; it is not read on the old grammar (the mark oldRoad keeps a body there)' "$T/or.e") / $(grep -c '^OR refuse ran' "$T/or.e") / $(_orW orRefuse)" "1 / 0 / 0"
 _ofeq "oneRoadT THE OLD JIT'S BODIES STAY: testing() compiles its body and the callee it inlines (entered / degrade count / the answer 5 + 10 + 1), a first call after jitter; compiles (its exit line / the answer); witness lines for the three" "$(grep -c '^=== jitRunAction: entering on orTested' "$T/or.o") / $(sed -n 's/^=== jitDegrade count = \([0-9]*\) ===.*/\1/p' "$T/or.o" | tr '\n' ' ' | sed 's/ $//') / $(grep '^OR tested' "$T/or.e" | sed 's/ *$//'), $(grep -c '^=== jitter: orLate built 1 called 1 ===' "$T/or.e") / $(grep '^OR late' "$T/or.e" | sed 's/ *$//'); $(_orW orTested orInner orLate)" "1 / 0 / OR tested 16, 1 / OR late 8; 0 0 0"
 _orE="$T/orOff.e"
-_ofeq "oneRoadT OFF, AS SHIPPED: the same file without the switch line -- the new road's spelling fails on the old grammar (parse failed lines naming orOn / its line), the body that refused above runs there, no body of the file is read on kantGrammar, nothing is refused" "$(grep -c '^ERROR processCode: orOn parse failed' "$T/orOff.e") $(grep -c '^OR on' "$T/orOff.e") / $(grep '^OR refuse ran' "$T/orOff.e" | sed 's/ *$//') / $(grep -c '^NEWROADCALL or' "$T/orOff.e") / $(grep -c '^REFUSED' "$T/orOff.e")" "1 0 / OR refuse ran 3 / 0 / 0"
-_ofeq "oneRoadStartT ON, kantGrammar NOT LOADED (a Start-only file): the body is read on the old grammar with no word said (exit / sentinel / its line, the old spelling / the switch reads 1 / refusals / witness lines)" "$_orSX $(grep -c '^ONEROADSTARTT SENTINEL' "$T/orS.e") / $(grep '^ORS ran' "$T/orS.e" | sed 's/ *$//') / $(grep '^ORS switch' "$T/orS.e" | sed 's/ *$//') / $(grep -c '^REFUSED' "$T/orS.e") / $(grep -c '^NEWROADCALL' "$T/orS.e")" "0 1 / ORS ran 2 / ORS switch 1 / 0 / 0"
+_ofeq "oneRoadT THE WAY BACK RUNS (oneRoad = 0; on the file's second line, the on line out; setup ships $(grep -c '^    oneRoad=1;' incant/setup) line reading oneRoad=1) -- the new road's spelling fails on the old grammar (parse failed lines naming orOn / its line), the body that refused above runs there, no body of the file is read on kantGrammar, nothing is refused" "$(grep -c '^ERROR processCode: orOn parse failed' "$T/orOff.e") $(grep -c '^OR on' "$T/orOff.e") / $(grep '^OR refuse ran' "$T/orOff.e" | sed 's/ *$//') / $(grep -c '^NEWROADCALL or' "$T/orOff.e") / $(grep -c '^REFUSED' "$T/orOff.e")" "1 0 / OR refuse ran 3 / 0 / 0"
+#  AS SHIPPED (SEQ 970): no switch line in the file at all. The body with the old spelling, first called with nothing said, refuses by name (it ran 3 in the two
+#  runs above); the new spelling counts three; the mark keeps its body; the old jit's body answers 16. The captures sit in their own directory: orOff refused
+#  here is this row's, not the marked-bodies foot's. H7: with setup's line back at 0 this row reads the way-back row's values (parse failed for orOn, no refusal).
+_ofeq "oneRoadT AS SHIPPED, NO SWITCH LINE IN THE FILE: both lines out / exit, sentinel / the old spelling unmarked refuses by name (orOff, orRefuse) / new spelling / marked oldRoad / old jit / parse-failed lines naming orOn" "$(( $(wc -l < "$(ip oneRoadT)") - $(wc -l < "$T/orShip/orShip.k") )) / $_orHX $(grep -c '^ONEROADT SENTINEL' "$T/orShip/e") / $(grep -c '^REFUSED orOff -- does not build on kantGrammar, and oneRoad is on' "$T/orShip/e") $(grep -c '^REFUSED orRefuse -- does not build on kantGrammar, and oneRoad is on' "$T/orShip/e") / $(grep '^OR on' "$T/orShip/e" | sed 's/ *$//') / $(grep '^OR marked' "$T/orShip/e" | sed 's/ *$//') / $(grep '^OR tested' "$T/orShip/e" | sed 's/ *$//') / $(grep -c '^ERROR processCode: orOn parse failed' "$T/orShip/e")" "2 / 4 1 / 2 1 / OR on 3 / OR marked 3 / OR tested 16 / 0"
+_ofeq "oneRoadStartT ON AS SHIPPED (no switch line in the file since SEQ 970), kantGrammar NOT LOADED (a Start-only file): the body is read on the old grammar with no word said (exit / sentinel / its line, the old spelling / the switch reads 1 / refusals / witness lines)" "$_orSX $(grep -c '^ONEROADSTARTT SENTINEL' "$T/orS.e") / $(grep '^ORS ran' "$T/orS.e" | sed 's/ *$//') / $(grep '^ORS switch' "$T/orS.e" | sed 's/ *$//') / $(grep -c '^REFUSED' "$T/orS.e") / $(grep -c '^NEWROADCALL' "$T/orS.e")" "0 1 / ORS ran 2 / ORS switch 1 / 0 / 0"
 #  unitTests ONTO THE NEW ROAD (step 5, stroke 2; Clay's GO 1 of 2026-12-27 09:25). printDefinition, tsfCount and tsfLine carry the mark newRoad and their four
 #  loops are spelled `for members x in y;` / `for attributes x in y;`, which builds on kantGrammar only: the spelling and the road moved together. Marked by
 #  hand, not by a say: many files include unitTests before utilities, where kgSayRoad is not there yet; the mark is read at the first call. baselineTests
@@ -11843,7 +11887,9 @@ fdRow "percentT a plain write clears, same kind" "$(_pcl 'PC plain write, same k
 fdRow "percentT a plain write clears, other kind (castStore)" "$(_pcl 'PC plain write, other kind')" "1 value 3" "0 value 3"
 fdRow "percentT term=5% in a rule host refuses by name" "$(grep -c '^REFUSED pRuleHost -- a % after a value' "$T/pc.e")" "0" "1"
 _ofeq "percentT term=5 in a rule host does not refuse (control)" "$(grep -c '^REFUSED pRuleOK' "$T/pc.e") $(_pcl 'PH control host present')" "0 pRuleOK"
-fdRow "percentT w = 50%; and w = v%; in a body refuse by name" "$(grep -c '^REFUSED % -- a % after a value' "$T/pc.e")" "0" "2"
+#  RE-PINNED BY SENTENCE 2027-01-02 (SEQ 970; Tony's ruling of 10:20): w = 50%; in an action keeps THE NEW ROAD'S WORDING, "% takes two, it was given one". The row was born
+#  red (SEQ 345) wanting the wording "a % after a value"; with the switch shipped on these two bodies are new-road bodies, each refuses with that line, is named, and does not run.
+_ofeq "percentT w = 50%; and w = v%; in a body refuse by name, the new road's wording (the % lines / the two bodies named as not building / either body ran)" "$(grep -c '^REFUSED % -- % takes two, it was given one' "$T/pc.e") / $(grep -c '^REFUSED pRef[AB] -- does not build on kantGrammar' "$T/pc.e") / $(grep -c '^PB after' "$T/pc.o")" "2 / 2 / 0"
 _ofeq "percentT a % between two operands stays modulo" "$(_pcl 'PM modulo literal') $(_pcl 'PM modulo field')" "2 0"
 _pjF=$(ip percentJitT); sed 's/^testing(pjCopy);$/testing(pjClear);/' "$_pjF" > "$T/pj2"
 perl -e 'alarm 20; exec @ARGV' "$B" "$_pjF" > "$T/pj.o" 2> "$T/pj.e"; _pjx=$?
@@ -12259,6 +12305,9 @@ mkdir -p "$T/wuNo/incant"
 #  TWO LINES OUT since 2026-12-22 (GO 4): kgSayRoad(pROPERTIEs); stands straight after the warm-up's call and is an action call too; left in, it builds
 #  kgSayRoad, pass two then swaps that one body on the new road, and the scratch copy is no longer "nothing built" (measured: built 25, 21 refusals).
 grep -vxF -e 'kgBindAll();' -e 'kgSayRoad(pROPERTIEs);' $_wuK > "$T/wuNo/incant/kantGrammar"
+#  SEQ 970 (the switch ships on; section 17's table): this control directory carries a setup with the switch OFF. With it on and no warm-up every body refuses by
+#  name, which is the wuOn row's question below (the on arm), not WU-4's, WU-H7's or the ST-2 pair's.
+sed 's/^    oneRoad=1;/    oneRoad=0;/' incant/setup > "$T/wuNo/incant/setup"
 #  THE FLIP (SEQ 889; Tony's ruling d of 2026-12-15 10:19): WU-4 runs with the switch OFF in its text. It asks whether the WARM-UP prints anything, and
 #  with pass two on a kantGrammar without the warm-up refuses all 23 swaps by name ("pass one bound no chain for it"), which is pass two's line, not the warm-up's.
 printf 'Start();\nkgPassTwo = 0;\ninclude(utilities);\ncerr "WQ SENTINEL":;\nstop();\n' > "$T/wuQuiet"
@@ -12268,7 +12317,7 @@ perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > "$T/wq.o" 2> "$T/wq.e"; _wqx=
 ( cd "$T/wuNo" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$T/wuQuiet" > wqn.o 2> wqn.e; echo $? > wqn.x
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wun.o 2> wun.e; echo $? > wun.x
   INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuSF" > wsn.o 2>&1; echo $? > wsn.x )
-_ofeq "warmupT the scratch copy differs from kantGrammar by the two call lines only (the warm-up's and, since GO 4 of 2026-12-22, the say for pROPERTIEs)" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>')" "2 0"
+_ofeq "warmupT the scratch copy differs from kantGrammar by the two call lines only (the warm-up's and, since GO 4 of 2026-12-22, the say for pROPERTIEs); its setup differs by the one switch line, off there (SEQ 970)" "$(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^<') $(diff $_wuK "$T/wuNo/incant/kantGrammar" | grep -c '^>') / $(diff incant/setup "$T/wuNo/incant/setup" | grep -c '^>') $(grep -c '^    oneRoad=0;' "$T/wuNo/incant/setup")" "2 0 / 1 1"
 _ofeq "warmupT WU-4 THE WARM-UP PRINTS NOTHING: Start(); include(utilities); reads the same on both streams with the call and without (exits / stderr lines / same)" "$_wqx $(cat "$T/wuNo/wqn.x") / $(grep -c . "$T/wq.e") / $(cmp -s "$T/wq.o" "$T/wuNo/wqn.o" && cmp -s "$T/wq.e" "$T/wuNo/wqn.e" && echo same)" "0 0 / 1 / same"
 #  RE-PINNED BY SENTENCE 2026-12-22 (GO 4): pass two's refusals 23 -> 24. kgSayRoad is one more body pass two names, and with no warm-up pass one bound no chain for it either.
 #  RE-PINNED BY SENTENCE, THE FLIP (SEQ 889; ruling d): lines beginning REFUSED makeInstruct 7 -> 8. The eighth is pass two's own: with no warm-up
@@ -12281,7 +12330,7 @@ _ofeq "warmupT sentinelT's two ST-2 lines read as banked with the warm-up, and t
 #  buildUnderWay (Clay's GO 4 of 2027-01-01, ONE (a); branch switch-on-rows): WITH oneRoad ON and no warm-up, building a body on kantGrammar needs makeInstruct, whose own body is
 #  then read on kantGrammar too and needs makeInstruct: an endless recursion, exit 139. processCode now refuses by name a body whose build is under way. The control is a second
 #  scratch directory, kantGrammar without its two call lines and a setup with oneRoad=1. H7 (seal 689's binary a8bf8340): exit 139, no sentinel.
-mkdir -p "$T/wuOn/incant"; grep -vxF -e 'kgBindAll();' -e 'kgSayRoad(pROPERTIEs);' $_wuK > "$T/wuOn/incant/kantGrammar"; sed 's/^    oneRoad=0;/    oneRoad=1;/' incant/setup > "$T/wuOn/incant/setup"
+mkdir -p "$T/wuOn/incant"; grep -vxF -e 'kgBindAll();' -e 'kgSayRoad(pROPERTIEs);' $_wuK > "$T/wuOn/incant/kantGrammar"; sed 's/^    oneRoad=0;/    oneRoad=1;/' incant/setup > "$T/wuOn/incant/setup"   #  a plain copy since SEQ 970: setup ships the line as oneRoad=1
 ( cd "$T/wuOn" && INCANT_ROOT="$_wuRoot" perl -e 'alarm 60; exec @ARGV' "$B" "$_wuF" > wuo.o 2> wuo.e; echo $? > wuo.x )
 _ofeq "warmupT NO WARM-UP AND oneRoad ON: a body whose build is under way refuses by name, no crash (the setup copy has the switch on / exit / sentinel / makeInstruct refused as being built already, at least once)" "$(grep -c '^    oneRoad=1;' "$T/wuOn/incant/setup") / $(cat "$T/wuOn/wuo.x") / $(grep -c '^WARMUPT SENTINEL' "$T/wuOn/wuo.e") / $([ "$(grep -c '^REFUSED makeInstruct -- its body is being built already' "$T/wuOn/wuo.e")" -ge 1 ] && echo yes || echo no)" "1 / 4 / 1 / yes"
 echo "-- the stash file and incant's root (SEQ 688)."
