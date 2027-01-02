@@ -80,8 +80,9 @@ DOCKETED, NOT RULED, NOT BUILT, A GAP FILLER (Tony, 2027-01-02 10:16; Clay). KAN
    CLAY'S SKETCH: price=3.5 format="#8.2f";  then  print price:;  uses it. First a format written in the print, then the field's own, then the one print picks by kind. (Clay wrote here that a plain = does not carry it. WRONG, see next.)
    CHATI TRIED IT, theBar 2027-01-02, outputs/priceTrial: three fresh AIs read the two lines right, unaided. FOUND: total = price;  carries price's attributes, and the two then SHARE them: writing
      total.format changes price.format. A receiver with a format of its own loses it. setContent does it (GroupItem.twk, copyListFrom), and a whole list through one = is used on purpose (a frame's four
-     values). TONY'S TO RULE, AFTER A COUNT, and it is bigger than formats: should = share the attributes, or give the receiver its own? See pattern 7 (copyOf shares, by design). Nothing built before that.
-     RULED OUT, leaving them behind (Tony, 2027-01-02 10:41): "I consider = delivering both value and list of attributes to its target is our assigns best feature." So = goes on delivering both.
+     values). RULED (Tony, 2027-01-02 10:41 and 10:49): = STAYS AS IT IS. "I consider = delivering both value and list of
+     attributes to its target is our assigns best feature." "I expected the fields to go on sharing." No count needed, no warning when a shared format is written ("I do not think that is necessary"):
+     a format written in the print overrides all others, and that is the user's way round a shared one. His remark: kant has no operator for "give me a new list". copyOf shares (pattern 7); copyDeep does not.
    HER PROPOSAL, good, not ruled: the first format that SUITS the value wins, in this order: the print, the column, the field, the style, kant's default (an f leaves a text and a count alone); zero= wins over
      the format; and a form formats before it measures. Her wrinkle: after styles merge, nobody can tell an unsuitable field format from a suitable one in the style under it.
    TO FIND OUT, read-only: where print picks its default; what asking each item for an attribute costs; whether the list form's formats:= and zero= (row by row, tsZeroText) and this are one idea;
